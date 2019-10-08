@@ -447,6 +447,16 @@ class DaveController extends Controller
         //dd($aLoan->people()->get()->first()->pivot->role_id);
         //dd($brad->parentLoans()->get());
         //dd($brad->parentLoans()->get()->first()->pivot->role_id);
+        
+        
+        // relationship: loan->businesses - WORKS
+        
+        //$aLoan->businesses()->save($cBiz, ['role_id' => 3]); // director role is id 3
+        //$bBiz->parentLoans()->save($aLoan, ['role_id' => 3]); 
+        //dd($aLoan->businesses()->get());
+        //dd($aLoan->businesses()->get()->first()->pivot->role_id);
+        //dd($bBiz->parentLoans()->get());
+        //dd($bBiz->parentLoans()->get()->first()->pivot->role_id);
 
         
         
