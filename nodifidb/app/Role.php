@@ -1,0 +1,32 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Role extends Model
+{
+    /**
+     * Primary key type.
+     *
+     * @var string
+     */
+    protected $keyType = 'bigInteger';
+
+    /**
+     * Do not automatically manage timestamps by Eloquent.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'=>'integer',
+        'name'=>'string',
+    ];
+}

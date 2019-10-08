@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models\Base;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Visa extends Model
+{
+    /**
+     * Primary key type.
+     *
+     * @var string
+     */
+    protected $keyType = 'bigInteger';
+
+    /**
+     * Do not automatically manage timestamps by Eloquent.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'=>'integer',
+        'subclass'=>'string',
+        'name'=>'string',
+        'home_affairs_url'=>'string',
+    ];
+}

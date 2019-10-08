@@ -1,0 +1,33 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Box extends Model
+{
+    /**
+     * Primary key type.
+     *
+     * @var string
+     */
+    protected $keyType = 'bigInteger';
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'=>'integer',
+        'folder_id'=>'string',
+        'loan_id'=>'integer',
+        'created_at'=>'datetime',
+        'updated_at'=>'datetime',
+    ];
+    public function application()
+    {
+        return $this->belongsTo('\App\Application');
+    }
+    
+}

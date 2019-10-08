@@ -1,0 +1,123 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Person extends Model
+{
+    /**
+     * Primary key type.
+     *
+     * @var string
+     */
+    protected $keyType = 'bigInteger';
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'=>'integer',
+        'type_id'=>'integer',
+        'first_name'=>'string',
+        'last_name'=>'string',
+        'date_of_birth'=>'datetime:Y-m-d',
+        'marital_status_pvid'=>'integer',
+        'number_of_dependants'=>'integer',
+        'age_of_dependants'=>'string',
+        'mobile_phone'=>'string',
+        'other_phone'=>'string',
+        'email'=>'string',
+        'primary_country_of_citizenship_pvid'=>'integer',
+        'secondary_country_of_citizenship_pvid'=>'integer',
+        'visa_sub_class_id'=>'integer',
+        'visa_expiry_date'=>'datetime:Y-m-d',
+        'previous_bankrupt_pvid'=>'integer',
+        'bankruptcy_status_pvid'=>'integer',
+        'bankruptcy_declared_date'=>'datetime:Y-m-d',
+        'bankruptcy_discharge_date'=>'datetime:Y-m-d',
+        'medicare_number'=>'string',
+        'drivers_licence_number'=>'string',
+        'drivers_licence_state_pvid'=>'integer',
+        'drivers_licence_card_number'=>'string',
+        'drivers_licence_expiry'=>'datetime:Y-m-d',
+        'passport_number'=>'string',
+        'passport_expiry'=>'datetime:Y-m-d',
+        'gender'=>'integer',
+        'credit_status_pvid'=>'integer',
+        'created_at'=>'datetime',
+        'updated_at'=>'datetime',
+    ];
+    
+    /**
+     * Return application this person belongs to
+     */
+    public function application()
+    {
+        return $this->belongsTo('\App\Application');
+    }
+    
+    public function type()
+    {
+        return $this->belongsTo('\App\Type');
+    }
+
+    /**
+     * Return addresses attached
+     */
+    public function addresses()
+    {
+        return $this->morphToMany('\App\Address', 'addressable')
+            ->withPivot('start_date', 'end_date', 'residential_situation_pvid');
+    }
+    
+    /**
+     * Return incomes attached
+     */
+    public function incomes()
+    {
+        return $this->morphToMany('\App\Income', 'incomeable')
+            ->withPivot('start_date', 'end_date', 'situation_pvid');
+    }
+    
+    /**
+     * Return assets attached
+     */
+    public function assets()
+    {
+        return $this->morphToMany('\App\Asset', 'assetable');
+    }
+    
+    /**
+     * Return liabilities attached
+     */
+    public function liabilities()
+    {
+        return $this->morphToMany('\App\Liability', 'liabilityable');
+    }
+    
+    /**
+     * Return expenses attached
+     */
+    public function expenses()
+    {
+        return $this->morphToMany('\App\Expense', 'expenseable');
+    }
+    
+    /**
+     * Return businesses attached as parents to this person
+     */
+    public function parentBusinesses()
+    {
+        return $this->morphedByMany('\App\Business', 'personable')
+            ->withPivot('role_id');
+    }
+    
+    public function occupancies()
+    {
+        return $this->hasMany('\App\Occupancy');
+    }
+    
+}
