@@ -1,0 +1,36 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Reference extends Model
+{
+     /**
+     * Primary key type.
+     *
+     * @var string
+     */
+    protected $keyType = 'bigInteger';
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'=>'integer',
+        'type_id'=>'integer',
+        'created_at'=>'datetime',
+        'updated_at'=>'datetime',
+    ];
+    
+    /**
+     * Return loans attached as parents to this person
+     */
+    public function parentLoans()
+    {
+        return $this->morphedByMany('\App\Loan', 'referenceable')
+            ->withPivot('role_id');
+    }
+}

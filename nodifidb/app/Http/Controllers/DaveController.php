@@ -18,6 +18,7 @@ use App\Liability;
 use App\Expense;
 use App\Purchase;
 use App\Box;
+use App\Reference;
 
 class DaveController extends Controller
 {
@@ -97,6 +98,10 @@ class DaveController extends Controller
         $bBiz = Business::where('business_legal_name', 'B-Biz')->first();
         $cBiz = Business::where('business_legal_name', 'C-Biz')->first();
         $dBiz = Business::where('business_legal_name', 'D-Biz')->first();
+        
+        $aRef = Reference::find(1);
+        $bRef = Reference::find(2);
+        $cRef = Reference::find(3);
         
         $aStreet = Address::where('street_name', 'Apple')->first();
         $bStreet = Address::where('street_name', 'Banana')->first();
@@ -459,6 +464,15 @@ class DaveController extends Controller
         //dd($bBiz->parentLoans()->get()->first()->pivot->role_id);
 
         
+        // relationship: loan->references - WORKS
+        
+        //$aLoan->references()->save($cRef, ['role_id' => 3]); // director role is id 3
+        //$bRef->parentLoans()->save($aLoan, ['role_id' => 3]); 
+        //dd($aLoan->references()->get());
+        //dd($aLoan->references()->get()->first()->pivot->role_id);
+        //dd($bRef->parentLoans()->get());
+        //dd($bRef->parentLoans()->get()->first()->pivot->role_id);
+        
         
         /////////////////////////////////////////////////////////////////////////////////
         /////////////////////////////////////////////////////////////////////////////////
@@ -634,7 +648,18 @@ class DaveController extends Controller
     }
     private function createReferences() {
         
-        echo '<strong>References</strong> not created<br>';
+        if (!Reference::find(1)) {
+            $ref = new Reference();
+            $ref->save();
+        }
+        if (!Reference::find(2)) {
+            $ref = new Reference();
+            $ref->save();
+        }
+        if (!Reference::find(3)) {
+            $ref = new Reference();
+            $ref->save();
+        }
     }
         
     /***********************************************************

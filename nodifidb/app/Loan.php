@@ -64,11 +64,20 @@ class Loan extends Model
     }
     
     /**
-     * Return people attached as children to this business
+     * Return people attached as children to this loan
      */
     public function people()
     {
         return $this->morphToMany('\App\Person', 'personable')
+            ->withPivot('role_id');
+    }
+    
+    /**
+     * Return references attached as children to this loan
+     */
+    public function references()
+    {
+        return $this->morphToMany('\App\Reference', 'referenceable')
             ->withPivot('role_id');
     }
 }
