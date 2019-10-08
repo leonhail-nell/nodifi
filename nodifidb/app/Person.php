@@ -106,6 +106,11 @@ class Person extends Model
         return $this->morphToMany('\App\Expense', 'expenseable');
     }
     
+    public function occupancies()
+    {
+        return $this->hasMany('\App\Occupancy');
+    }
+    
     /**
      * Return businesses attached as parents to this person
      */
@@ -115,9 +120,13 @@ class Person extends Model
             ->withPivot('role_id');
     }
     
-    public function occupancies()
+    /**
+     * Return loans attached as parents to this person
+     */
+    public function parentLoans()
     {
-        return $this->hasMany('\App\Occupancy');
+        return $this->morphedByMany('\App\Loan', 'personable')
+            ->withPivot('role_id');
     }
     
 }
