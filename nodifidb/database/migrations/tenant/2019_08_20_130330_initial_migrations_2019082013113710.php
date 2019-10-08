@@ -396,25 +396,32 @@ class InitialMigrations2019082013113710 extends Migration
   */
   public function down()
   {
-    Schema::dropIfExists('address_pivots');
+    Schema::dropIfExists('addressables');
     Schema::dropIfExists('addresses');
     Schema::dropIfExists('occupancies');
     Schema::dropIfExists('visas');
     Schema::dropIfExists('locations');
-    Schema::dropIfExists('app_objects');
     Schema::dropIfExists('types');
     Schema::dropIfExists('roles');
     Schema::dropIfExists('links');
     Schema::dropIfExists('boxes');
+    Schema::dropIfExists('assetables');
     Schema::dropIfExists('assets');
+    Schema::dropIfExists('liabilityables');
+    Schema::dropIfExists('liabilities');
+    Schema::dropIfExists('expenseables');
     Schema::dropIfExists('expenses');
+    Schema::dropIfExists('incomeables');
     Schema::dropIfExists('incomes');
     Schema::dropIfExists('purchases');
+    Schema::dropIfExists('referenceables');
+    Schema::dropIfExists('references');
+    Schema::dropIfExists('businessables');
     Schema::dropIfExists('businesses');
+    Schema::dropIfExists('personables');
     Schema::dropIfExists('people');
-    Schema::dropIfExists('loan');
+    Schema::dropIfExists('loans');
     Schema::dropIfExists('applications');
-    Schema::dropIfExists('liabilities');
     Schema::dropIfExists('users');
     Schema::dropIfExists('password_resets');
   }
