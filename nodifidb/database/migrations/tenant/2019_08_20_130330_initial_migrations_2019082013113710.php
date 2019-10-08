@@ -274,7 +274,6 @@ class InitialMigrations2019082013113710 extends Migration
       $table->increments('id');
       $table->integer('application_id')->nullable();
       $table->string('folder_id',20)->nullable();
-      $table->integer('loan_id')->nullable();
       $table->timestamps();
     });
     
@@ -297,11 +296,6 @@ class InitialMigrations2019082013113710 extends Migration
       $table->integer('app_object_id')->nullable();
       $table->timestamps();
       $table->timestamp('deactivated_at')->nullable();
-    });
-    
-    Schema::create('app_objects', function (Blueprint $table) {
-      $table->increments('id');
-      $table->string('name')->nullable();
     });
     
     Schema::create('locations', function (Blueprint $table) {
@@ -350,10 +344,6 @@ class InitialMigrations2019082013113710 extends Migration
     Schema::create('addressables', function (Blueprint $table) {
       $table->integer('address_id');
       $table->morphs('addressable');
-      // dave note : pivot fields not needed for addresses anymore. Now stored on occupancies table
-    //   $table->date('start_date')->nullable();
-    //   $table->date('end_date')->nullable();
-    //   $table->integer('residential_situation_pvid')->nullable();
     });
     
     Schema::create('incomeables', function (Blueprint $table) {
@@ -365,21 +355,18 @@ class InitialMigrations2019082013113710 extends Migration
     });
     
     Schema::create('assetables', function (Blueprint $table) {
-      $table->bigInteger('loan_id')->nullable()->unsigned();
-      $table->morphs('assetable');
       $table->bigInteger('asset_id')->nullable();
+      $table->morphs('assetable');
     });
     
     Schema::create('liabilityables', function (Blueprint $table) {
-      $table->bigInteger('loan_id')->nullable()->unsigned();
-      $table->morphs('liabilityable');
       $table->bigInteger('liability_id')->nullable();
+      $table->morphs('liabilityable');
     });
     
     Schema::create('expenseables', function (Blueprint $table) {
-      $table->bigInteger('loan_id')->nullable()->unsigned();
-      $table->morphs('expenseable');
       $table->bigInteger('expense_id')->nullable();
+      $table->morphs('expenseable');
     });
     
     Schema::create('businessables', function (Blueprint $table) {
