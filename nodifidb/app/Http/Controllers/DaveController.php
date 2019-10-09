@@ -540,7 +540,7 @@ class DaveController extends Controller
 
 		// get the other FOs that're attached to the same linker 
 		
-        //dd($cLiab->linked()); // get all linked objects
+        dd($cLiab->linked()); // get all linked objects
         
         dd($dExpense->linked()->get("incomes")); // get all linked objects, then get the income
         

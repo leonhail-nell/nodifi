@@ -3,7 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection;
 
 class Asset extends Model
 {
@@ -124,12 +124,12 @@ class Asset extends Model
      /**
      * Get the other financial objects that're linked to this record via the linker. 
      */
-    public function linked()
+    public function linked() : Collection
     {
         $linker = $this->linker()->first();
         
-        if ($this->linker()->first() == null) {
-	        return null;
+        if ($linker == null) {
+	        return collect([]);
 	    } else {
 		    return collect(
 			    [
