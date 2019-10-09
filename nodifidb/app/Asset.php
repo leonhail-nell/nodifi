@@ -50,14 +50,12 @@ class Asset extends Model
     }
     
     /**
-     * Return link attached to this ID
+     * Return linker attached to this ID
      */
-     
-    // dave note: 'links' should be 'link' (hasOne is non-plural) BUT 'link' may be a reserved word conflict in php. Will need to test
     
-    public function links()
+    public function linker()
     {
-        return $this->hasOne('\App\Link', 'asset_id', 'id');
+        return $this->hasOne('\App\Linker', 'asset_id', 'id');
     }
     
     /**

@@ -19,6 +19,7 @@ use App\Expense;
 use App\Purchase;
 use App\Box;
 use App\Reference;
+use App\Linker;
 
 class DaveController extends Controller
 {
@@ -60,6 +61,7 @@ class DaveController extends Controller
         $this->createLiabilities();
         $this->createIncomes();
         $this->createExpenses();
+        $this->createLinkers();
         
         ////////////////////////////////////////////////////
         // test relationships 
@@ -112,22 +114,31 @@ class DaveController extends Controller
         $aAsset = Asset::where('asset_description', 'A-Asset')->first();
         $bAsset = Asset::where('asset_description', 'B-Asset')->first();
         $cAsset = Asset::where('asset_description', 'C-Asset')->first();
+        $dAsset = Asset::where('asset_description', 'D-Asset')->first();
         
         $aLiab = Liability::where('description_other', 'A-Liab')->first();
         $bLiab = Liability::where('description_other', 'B-Liab')->first();
         $cLiab = Liability::where('description_other', 'C-Liab')->first();
+        $dLiab = Liability::where('description_other', 'D-Liab')->first();
         
         $aExpense = Expense::where('payment_amount', 1000)->first();
         $bExpense = Expense::where('payment_amount', 2000)->first();
         $cExpense = Expense::where('payment_amount', 3000)->first();
+        $dExpense = Expense::where('payment_amount', 4000)->first();
         
         $aIncome = Income::where('additional_notes', 'A-Income')->first();
         $bIncome = Income::where('additional_notes', 'B-Income')->first();
         $cIncome = Income::where('additional_notes', 'C-Income')->first();
+        $dIncome = Income::where('additional_notes', 'D-Income')->first();
         
         $occ1 = Occupancy::find(1);
         $occ2 = Occupancy::find(2);
         $occ3 = Occupancy::find(3);
+        
+        $aLinker = Linker::find(1);
+        $bLinker = Linker::find(2);
+        $cLinker = Linker::find(3);
+        $dLinker = Linker::find(4);
         
         
         // relate
@@ -357,9 +368,9 @@ class DaveController extends Controller
         
         // relationship: business->assets - WORKS
         
-        $alf->assets()->save($aAsset);
-        $alf->assets()->save($cAsset);
-        $bAsset->people()->save($brad); 
+        // $alf->assets()->save($aAsset);
+        // $alf->assets()->save($cAsset);
+        // $bAsset->people()->save($brad); 
         // dd($alf->assets()->get());
         // dd($bAsset->people()->get());
         
@@ -371,9 +382,9 @@ class DaveController extends Controller
         
         // relationship: business->liabilities - WORKS
         
-        $alf->liabilities()->save($aLiab);
-        $alf->liabilities()->save($cLiab);
-        $bLiab->people()->save($brad); 
+        // $alf->liabilities()->save($aLiab);
+        // $alf->liabilities()->save($cLiab);
+        // $bLiab->people()->save($brad); 
         // dd($alf->liabilities()->get());
         // dd($bLiab->people()->get());
         
@@ -385,9 +396,9 @@ class DaveController extends Controller
              
         // relationship: business->incomes - WORKS
         
-        $alf->incomes()->save($aIncome);
-        $alf->incomes()->save($cIncome);
-        $bIncome->people()->save($brad); 
+        // $alf->incomes()->save($aIncome);
+        // $alf->incomes()->save($cIncome);
+        // $bIncome->people()->save($brad); 
         // dd($alf->incomes()->get());
         // dd($bIncome->people()->get());
         
@@ -399,9 +410,9 @@ class DaveController extends Controller
           
         // relationship: business->expenses - WORKS
         
-        $alf->expenses()->save($aExpense);
-        $alf->expenses()->save($cExpense);
-        $bExpense->people()->save($brad); 
+        // $alf->expenses()->save($aExpense);
+        // $alf->expenses()->save($cExpense);
+        // $bExpense->people()->save($brad); 
         // dd($alf->expenses()->get());
         // dd($bExpense->people()->get());
         
@@ -436,8 +447,8 @@ class DaveController extends Controller
         // dd($typeTrust->businesses()->get());
         
         /////////////////////////////////////////////////////////////////////////////////
+        // business structures (loans, businesses, people, references and roles
         /////////////////////////////////////////////////////////////////////////////////
-        // business structures (loan, business, people and roles) (will add references later also)
         
         
         // new tests (parent as the *able column on businessables, personables, referenceables)
@@ -502,6 +513,31 @@ class DaveController extends Controller
         //dd($bRef->parentLoans()->get());
         //dd($bRef->parentLoans()->get()->first()->pivot->role_id);
         
+        
+        /////////////////////////////////////////////////////////////////////////////////
+        // FO links
+        /////////////////////////////////////////////////////////////////////////////////
+       
+/*
+        $aAsset->linker()->save($aLinker);
+        $aLiab->linker()->save($aLinker);
+        $aExpense->linker()->save($aLinker);
+        $aIncome->linker()->save($aLinker);
+        
+		$bLinker->asset()->associate($bAsset);  $bLinker->save();
+		$bLinker->liability()->associate($bLiab);  $bLinker->save();
+		$bLinker->expense()->associate($bExpense);  $bLinker->save();
+		$bLinker->income()->associate($bIncome);  $bLinker->save();
+
+        $cAsset->linker()->save($cLinker);
+        $cLiab->linker()->save($cLinker);
+		$cLinker->expense()->associate($dExpense);  $cLinker->save();
+		$cLinker->income()->associate($dIncome);  $cLinker->save();
+*/
+		
+        //dd($cAsset->linker()->get());
+        //dd($cLinker->asset()->get());
+
         
         /////////////////////////////////////////////////////////////////////////////////
         /////////////////////////////////////////////////////////////////////////////////
@@ -816,6 +852,12 @@ class DaveController extends Controller
             $asset->asset_description = "C-Asset";
             $asset->save();
         }
+        if (!Asset::where('asset_description', 'D-Asset')->count()) {
+            
+            $asset = new Asset();
+            $asset->asset_description = "D-Asset";
+            $asset->save();
+        }
         
     }
     private function createLiabilities() {
@@ -836,6 +878,12 @@ class DaveController extends Controller
             
             $asset = new Liability();
             $asset->description_other = "C-Liab";
+            $asset->save();
+        }
+        if (!Liability::where('description_other', 'D-Liab')->count()) {
+            
+            $asset = new Liability();
+            $asset->description_other = "D-Liab";
             $asset->save();
         }
     }
@@ -859,6 +907,12 @@ class DaveController extends Controller
             $income->additional_notes = "C-Income";
             $income->save();
         }
+        if (!Income::where('additional_notes', 'D-Income')->count()) {
+            
+            $income = new Income();
+            $income->additional_notes = "D-Income";
+            $income->save();
+        }
     }
     private function createExpenses() {
         
@@ -880,5 +934,34 @@ class DaveController extends Controller
             $expense->payment_amount = 3000;
             $expense->save();
         }
+        if (!Expense::where('payment_amount', 4000)->count()) {
+            
+            $expense = new Expense();
+            $expense->payment_amount = 4000;
+            $expense->save();
+        }
     }
+    private function createLinkers() {
+        
+        if (!Linker::find(1)) {
+            $expense = new Linker();
+            $expense->save();
+        }
+        
+        if (!Linker::find(2)) {
+            $expense = new Linker();
+            $expense->save();
+        }
+        
+        if (!Linker::find(3)) {
+            $expense = new Linker();
+            $expense->save();
+        }
+        
+        if (!Linker::find(4)) {
+            $expense = new Linker();
+            $expense->save();
+        }
+    }
+    
 }

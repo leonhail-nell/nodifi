@@ -277,11 +277,13 @@ class InitialMigrations2019082013113710 extends Migration
       $table->timestamps();
     });
     
-    Schema::create('links', function (Blueprint $table) {
+    Schema::create('linkers', function (Blueprint $table) {
+      $table->increments('id');
       $table->integer('asset_id')->nullable()->unsigned();
       $table->integer('liability_id')->nullable()->unsigned();
       $table->integer('income_id')->nullable()->unsigned();
       $table->integer('expense_id')->nullable()->unsigned();
+      $table->timestamps();
     });
     
     Schema::create('roles', function (Blueprint $table) {
@@ -403,7 +405,7 @@ class InitialMigrations2019082013113710 extends Migration
     Schema::dropIfExists('locations');
     Schema::dropIfExists('types');
     Schema::dropIfExists('roles');
-    Schema::dropIfExists('links');
+    Schema::dropIfExists('linkers');
     Schema::dropIfExists('boxes');
     Schema::dropIfExists('assetables');
     Schema::dropIfExists('assets');
