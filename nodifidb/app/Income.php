@@ -144,4 +144,25 @@ class Income extends Model
         return $this->linker()->first() == null ? null : $this->linker()->first()->asset()->first();
     }
     
+     /**
+     * Get the other financial objects that're linked to this record via the linker. 
+     */
+    public function linked()
+    {
+        $linker = $this->linker()->first();
+        
+        if ($this->linker()->first() == null) {
+	        return null;
+	    } else {
+		    return collect(
+			    [
+			    "assets" => $linker->asset()->first(),
+			    "expenses" => $linker->expense()->first(),
+			    "liabilities" => $linker->liability()->first()
+			    ]
+		    );
+	    }
+	          
+    } 
+    
 }

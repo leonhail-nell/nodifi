@@ -98,8 +98,8 @@ class Expense extends Model
      *
      * Usage example: $expense->linkedIncome(); // gets linked income from expense
      *
-     */
-      
+     */ 
+    
      /**
      * Get the liability that's attached to this records linker. 
      */
@@ -123,5 +123,25 @@ class Expense extends Model
     {
         return $this->linker()->first() == null ? null : $this->linker()->first()->income()->first();
     }
-    
+            
+     /**
+     * Get the other financial objects that're linked to this record via the linker. 
+     */
+    public function linked()
+    {
+        $linker = $this->linker()->first();
+        
+        if ($this->linker()->first() == null) {
+	        return null;
+	    } else {
+		    return collect(
+			    [
+			    "assets" => $linker->asset()->first(),
+			    "liabilities" => $linker->liability()->first(),
+			    "incomes" => $linker->income()->first()
+			    ]
+		    );
+	    }
+	          
+    }  
 }

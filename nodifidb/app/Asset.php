@@ -96,7 +96,7 @@ class Asset extends Model
      * Usage example: $asset->linkedIncome(); // gets linked income from asset
      *
      */
-      
+     
      /**
      * Get the liability that's attached to this records linker. 
      */
@@ -121,4 +121,24 @@ class Asset extends Model
         return $this->linker()->first() == null ? null : $this->linker()->first()->income()->first();
     }
     
+     /**
+     * Get the other financial objects that're linked to this record via the linker. 
+     */
+    public function linked()
+    {
+        $linker = $this->linker()->first();
+        
+        if ($this->linker()->first() == null) {
+	        return null;
+	    } else {
+		    return collect(
+			    [
+			    "expenses" => $linker->expense()->first(),
+			    "liabilities" => $linker->liability()->first(),
+			    "incomes" => $linker->income()->first()
+			    ]
+		    );
+	    }
+	          
+    }  
 }
