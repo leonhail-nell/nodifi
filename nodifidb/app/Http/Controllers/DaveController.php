@@ -102,6 +102,7 @@ class DaveController extends Controller
         $aRef = Reference::find(1);
         $bRef = Reference::find(2);
         $cRef = Reference::find(3);
+        $dRef = Reference::find(4);
         
         $aStreet = Address::where('street_name', 'Apple')->first();
         $bStreet = Address::where('street_name', 'Banana')->first();
@@ -161,6 +162,17 @@ class DaveController extends Controller
         // $dBiz->save();
         //dd($application->businesses()->get());
         //dd($cBiz->application()->get());
+        
+        // relationship: application->references - WORKS
+        
+/*
+        $application->references()->save($aRef);
+        $application->references()->save($bRef);
+        $application->references()->save($cRef);
+        $dRef->application()->associate($application); $dRef->save();
+        dd($application->references()->get());
+        dd($cRef->application()->get());
+*/
         
         // relationship: application->addresses
         
@@ -664,6 +676,10 @@ class DaveController extends Controller
             $ref->save();
         }
         if (!Reference::find(3)) {
+            $ref = new Reference();
+            $ref->save();
+        }
+        if (!Reference::find(4)) {
             $ref = new Reference();
             $ref->save();
         }

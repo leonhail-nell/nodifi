@@ -112,6 +112,15 @@ class Application extends Model
     }
     
     /**
+     * Return occupancies attached
+     */
+    
+    public function references()
+    {
+        return $this->hasMany('\App\Reference');
+    }
+    
+    /**
      * Return assets attached
      */
     

@@ -26,6 +26,15 @@ class Reference extends Model
     ];
     
     /**
+     * Return Application attached
+     */
+    
+    public function application()
+    {
+        return $this->belongsTo('\App\Application');
+    }
+    
+    /**
      * Return loans attached as parents to this person
      */
     public function parentLoans()
