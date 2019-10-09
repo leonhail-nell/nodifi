@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class Income extends Model
 {
@@ -106,6 +107,41 @@ class Income extends Model
     public function address()
     {
         return $this->belongsTo('\App\Address');
+    }
+    
+     /**
+	 *
+     * Linked financial object custom methods
+     *
+     * Unlike the standard laravel relationship methods, these return instances of the linked objects (e.g. App\Income etc), NOT the relationship object (e.g. BelongsTo). 
+     * So you can't chain them. They will return the linked object, or null.
+     *
+     * Usage example: $income->linkedAsset(); // gets linked asset from income
+     *
+     */
+      
+     /**
+     * Get the liability that's attached to this records linker. 
+     */
+    public function linkedLiability()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->liability()->first();
+    }
+    
+     /**
+     * Get the expense that's attached to this records linker. 
+     */
+    public function linkedExpense()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->expense()->first();
+    }
+    
+     /**
+     * Get the asset that's attached to this records linker. 
+     */
+    public function linkedAsset()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->asset()->first();
     }
     
 }

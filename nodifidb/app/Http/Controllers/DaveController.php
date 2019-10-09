@@ -538,6 +538,17 @@ class DaveController extends Controller
         //dd($cAsset->linker()->get());
         //dd($cLinker->asset()->get());
 
+		// get the other FOs that're attached to the same linker 
+		
+/*
+        dd($cLiab->linkedAsset());
+        dd($aExpense->linkedAsset());
+        dd($aIncome->linkedAsset());
+        dd($cAsset->linkedLiability());
+*/
+      
+        // etc
+        
         
         /////////////////////////////////////////////////////////////////////////////////
         /////////////////////////////////////////////////////////////////////////////////
