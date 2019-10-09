@@ -118,5 +118,14 @@ class Business extends Model
             ->withPivot('role_id');
     }
     
+    /**
+     * Return loans attached as parents to this person
+     */
+    public function parentLoans()
+    {
+        return $this->morphedByMany('\App\Loan', 'businessable')
+            ->withPivot('role_id');
+    }
+    
     
 }

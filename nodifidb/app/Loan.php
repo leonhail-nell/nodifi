@@ -55,7 +55,7 @@ class Loan extends Model
     }
     
     /**
-     * Return businesses attached to this loan
+     * Return businesses attached as children to this loan
      */
     public function businesses()
     {
@@ -63,9 +63,21 @@ class Loan extends Model
             ->withPivot('role_id');
     }
     
-    //public function personAddresses()
-    //{
-    //    return $this->hasManyThrough('App\Addresses', 'App\Person');
-    //}
+    /**
+     * Return people attached as children to this loan
+     */
+    public function people()
+    {
+        return $this->morphToMany('\App\Person', 'personable')
+            ->withPivot('role_id');
+    }
     
+    /**
+     * Return references attached as children to this loan
+     */
+    public function references()
+    {
+        return $this->morphToMany('\App\Reference', 'referenceable')
+            ->withPivot('role_id');
+    }
 }

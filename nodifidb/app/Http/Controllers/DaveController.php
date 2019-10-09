@@ -18,6 +18,7 @@ use App\Liability;
 use App\Expense;
 use App\Purchase;
 use App\Box;
+use App\Reference;
 
 class DaveController extends Controller
 {
@@ -76,9 +77,9 @@ class DaveController extends Controller
         $application2 = Application::find(2);
         $application3 = Application::find(3);
         
-        $loan1 = Loan::find(1);
-        $loan2 = Loan::find(2);
-        $loan3 = Loan::find(3);
+        $aLoan = Loan::find(1);
+        $bLoan = Loan::find(2);
+        $cLoan = Loan::find(3);
         
         $aBox = Box::find(1);
         $bBox = Box::find(2);
@@ -97,6 +98,10 @@ class DaveController extends Controller
         $bBiz = Business::where('business_legal_name', 'B-Biz')->first();
         $cBiz = Business::where('business_legal_name', 'C-Biz')->first();
         $dBiz = Business::where('business_legal_name', 'D-Biz')->first();
+        
+        $aRef = Reference::find(1);
+        $bRef = Reference::find(2);
+        $cRef = Reference::find(3);
         
         $aStreet = Address::where('street_name', 'Apple')->first();
         $bStreet = Address::where('street_name', 'Banana')->first();
@@ -132,10 +137,10 @@ class DaveController extends Controller
         
         // relationship: application->loan  - WORKS
         
-        // $application->loan()->save($loan1);
-        // $loan2->application()->associate($application);  $loan2->save();
+        // $application->loan()->save($aLoan);
+        // $bLoan->application()->associate($application);  $bLoan->save();
         // dd($application->loan()->get());
-        // dd($loan2->application()->get());
+        // dd($bLoan->application()->get());
         
         // relationship: application->people - WORKS
         
@@ -216,17 +221,19 @@ class DaveController extends Controller
         // dd($cExpense->application()->get());
         
         /////////////////////////////////////////////////////////////////////////////////
-        // addresses (and occupancies)
+        // references (with people)
         /////////////////////////////////////////////////////////////////////////////////
         
-        // relationship: people->addresses - DID WORK  (BUT I HAVE REMOVED THE PIVOT FIELDS ON ADDRESSABLE (NOW ON OCCUPANCY) WE DONT NEED THIS ANYMORE)
+        // relationship: people->references - WORKS
         
-        //$carl->addresses()->save($aStreet, ['residential_situation_pvid' => 15]);
-        //$brad->addresses()->save($aStreet, ['residential_situation_pvid' => 13]);
-        //$carl->addresses()->detach($aStreet);
-        //$aStreet->people()->attach($carl, ['residential_situation_pvid' => 14]); 
-        //dd($carl->addresses()->get());
-        //dd($aStreet->people()->get());
+        //$alf->references()->save($cRef);
+        //$aRef->person()->associate($brad);  $aRef->save();
+        //dd($cRef->person()->get());
+        //dd($brad->references()->get());
+        
+        /////////////////////////////////////////////////////////////////////////////////
+        // addresses (and occupancies)
+        /////////////////////////////////////////////////////////////////////////////////
         
         // relationship: people->occupancies - WORKS
         
@@ -234,14 +241,20 @@ class DaveController extends Controller
         // $occ1->person()->associate($brad);  $occ1->save();
         // dd($occ1->person()->get());
         // dd($brad->occupancies()->get());
-        
-        // relationship: address->occupancies - PENDING...
+       
+        // relationship: address->occupancies - WORKS
         
         // $aStreet->occupancies()->save($occ3);
         // $occ1->address()->associate($bStreet);  $occ1->save();
         // dd($occ1->address()->get());
         // dd($bStreet->occupancies()->get());
         
+        // relationship: address->references - WORKS
+        
+        //$aStreet->references()->save($cRef);
+        //$aRef->address()->associate($bStreet);  $aRef->save();
+        //dd($aRef->address()->get());
+        //dd($bStreet->references()->get());
         
         // relationship: business->addresses - WORKS
         
@@ -249,7 +262,6 @@ class DaveController extends Controller
         //$bStreet->businesses()->save($dBiz); 
         //dd($dBiz->addresses()->get());
         //dd($cStreet->businesses()->get());
-        
         
         // relationship: address->assets - WORKS
         
@@ -392,9 +404,9 @@ class DaveController extends Controller
         
         // relationship: loan->type - WORKS
         
-        // $loan1->type()->associate($typeCompany);  $loan1->save();
-        // $typeSoleTrader->loans()->save($loan2);
-        // dd($loan1->type()->get());
+        // $aLoan->type()->associate($typeCompany);  $aLoan->save();
+        // $typeSoleTrader->loans()->save($bLoan);
+        // dd($aLoan->type()->get());
         // dd($typeSoleTrader->loans()->get());
         
         // relationship: person->type - WORKS
@@ -415,46 +427,6 @@ class DaveController extends Controller
         /////////////////////////////////////////////////////////////////////////////////
         // business structures (loan, business, people and roles) (will add references later also)
         
-        // START OLD TESTS --------
-        
-        // relationship: business->people - OLD TESTS
-        
-        //$aBiz->people()->save($alf, ['role_id' => 3]); // director role is id 3
-        //$aBiz->people()->detach($alf); // detach person from business
-        
-        //$aBiz->people()->save($brad, ['role_id' => 3]); // director role is id 3
-        
-        //$bBiz->people()->save($alf, ['role_id' => 2]); // bene owner role is id 2
-        //$bBiz->people()->save($brad, ['role_id' => 2]); // bene owner role is id 2
-        
-        //$alf->businesses()->save($bBiz, ['role_id' => 3]); 
-        
-        // $bBiz->people()->detach($alf); // detach person from business
-        // $aBiz->people()->detach($alf); // detach person from business
-        // $bBiz->people()->detach($brad); // detach person from business
-        // $aBiz->people()->detach($brad); // detach person from business
-        
-        // get people in a business and their roles - OLD TESTS
-        // $peopleInBizA = $aBiz->people()->get();
-        // $roleIdOfFirstPersonInBizA = $peopleInBizA->first()->pivot->role_id;
-        //$peopleInBizB = $bBiz->people()->get();
-        //$AlfInBizB = $bBiz->people()->where('first_name', 'Alf')->first()->pivot->role_id;
-        //$bizBchildren = $bBiz->children()->get();
-        //$bizBchildrenBrad = $bBiz->children()->where('first_name', 'Brad')->get(); 
-        //$bizBchildrenWhere = $bBiz->children()->wherePivot('role_id', 2)->get(); 
-        // $roleIdOfFirstPersonInBizB = $peopleInBizB->first()->pivot->role_id;
-         //dd($peopleInBizB);
-         //dd($AlfInBizB);
-         //dd($bizBchildrenWhere);
-         //dd($bizBchildrenBrad);
-         //dd($bizBchildren);
-        
-        // get businesses a person is in and get the roles they are assigned to in those businesses - WORKS
-        // $alfsBusinesses =  $alf->businesses()->get(); // get businesses alf is in
-        // $alfsRoleInFirstBusiness = $alfsBusinesses->first()->pivot->role_id;
-        // dd($alfsRoleInFirstBusiness);
-        
-        // END OLD TESTS --------
         
         // new tests (parent as the *able column on businessables, personables, referenceables)
         
@@ -477,6 +449,36 @@ class DaveController extends Controller
         // dd($aBiz->businesses()->get()->first()->pivot->role_id);
         // dd($cBiz->parentBusinesses()->get());
         //dd($cBiz->parentBusinesses()->get()->first()->pivot->role_id);
+        
+        
+        // relationship: loan->people - WORKS
+        
+        //$aLoan->people()->save($carl, ['role_id' => 3]); // director role is id 3
+        //$brad->parentLoans()->save($aLoan, ['role_id' => 3]); 
+        //dd($aLoan->people()->get());
+        //dd($aLoan->people()->get()->first()->pivot->role_id);
+        //dd($brad->parentLoans()->get());
+        //dd($brad->parentLoans()->get()->first()->pivot->role_id);
+        
+        
+        // relationship: loan->businesses - WORKS
+        
+        //$aLoan->businesses()->save($cBiz, ['role_id' => 3]); // director role is id 3
+        //$bBiz->parentLoans()->save($aLoan, ['role_id' => 3]); 
+        //dd($aLoan->businesses()->get());
+        //dd($aLoan->businesses()->get()->first()->pivot->role_id);
+        //dd($bBiz->parentLoans()->get());
+        //dd($bBiz->parentLoans()->get()->first()->pivot->role_id);
+
+        
+        // relationship: loan->references - WORKS
+        
+        //$aLoan->references()->save($cRef, ['role_id' => 3]); // director role is id 3
+        //$bRef->parentLoans()->save($aLoan, ['role_id' => 3]); 
+        //dd($aLoan->references()->get());
+        //dd($aLoan->references()->get()->first()->pivot->role_id);
+        //dd($bRef->parentLoans()->get());
+        //dd($bRef->parentLoans()->get()->first()->pivot->role_id);
         
         
         /////////////////////////////////////////////////////////////////////////////////
@@ -653,7 +655,18 @@ class DaveController extends Controller
     }
     private function createReferences() {
         
-        echo '<strong>References</strong> not created<br>';
+        if (!Reference::find(1)) {
+            $ref = new Reference();
+            $ref->save();
+        }
+        if (!Reference::find(2)) {
+            $ref = new Reference();
+            $ref->save();
+        }
+        if (!Reference::find(3)) {
+            $ref = new Reference();
+            $ref->save();
+        }
     }
         
     /***********************************************************
