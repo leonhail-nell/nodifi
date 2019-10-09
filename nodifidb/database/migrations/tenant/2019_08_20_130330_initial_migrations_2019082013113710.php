@@ -139,8 +139,8 @@ class InitialMigrations2019082013113710 extends Migration
       $table->increments('id');
       $table->integer('application_id')->nullable();
       $table->integer('type_id')->nullable();
-      $table->string('first_name',40)->nullable();
-      $table->string('last_name',40)->nullable();
+      $table->integer('person_id')->nullable();
+      $table->integer('address_id')->nullable();
       /*
       * More fields to be added. TBA.
       */

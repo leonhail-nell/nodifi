@@ -33,4 +33,14 @@ class Reference extends Model
         return $this->morphedByMany('\App\Loan', 'referenceable')
             ->withPivot('role_id');
     }
+    
+    public function address()
+    {
+        return $this->belongsTo('\App\Address');
+    }
+    
+    public function person()
+    {
+        return $this->belongsTo('\App\Person');
+    }
 }

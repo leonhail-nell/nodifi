@@ -106,9 +106,20 @@ class Person extends Model
         return $this->morphToMany('\App\Expense', 'expenseable');
     }
     
+    /**
+     * Return occupancies attached
+     */
     public function occupancies()
     {
         return $this->hasMany('\App\Occupancy');
+    }
+    
+    /**
+     * Return references attached
+     */
+    public function references()
+    {
+        return $this->hasMany('\App\Reference');
     }
     
     /**

@@ -221,17 +221,19 @@ class DaveController extends Controller
         // dd($cExpense->application()->get());
         
         /////////////////////////////////////////////////////////////////////////////////
-        // addresses (and occupancies)
+        // references (with people)
         /////////////////////////////////////////////////////////////////////////////////
         
-        // relationship: people->addresses - DID WORK  (BUT I HAVE REMOVED THE PIVOT FIELDS ON ADDRESSABLE (NOW ON OCCUPANCY) WE DONT NEED THIS ANYMORE)
+        // relationship: people->references - WORKS
         
-        //$carl->addresses()->save($aStreet, ['residential_situation_pvid' => 15]);
-        //$brad->addresses()->save($aStreet, ['residential_situation_pvid' => 13]);
-        //$carl->addresses()->detach($aStreet);
-        //$aStreet->people()->attach($carl, ['residential_situation_pvid' => 14]); 
-        //dd($carl->addresses()->get());
-        //dd($aStreet->people()->get());
+        //$alf->references()->save($cRef);
+        //$aRef->person()->associate($brad);  $aRef->save();
+        //dd($cRef->person()->get());
+        //dd($brad->references()->get());
+        
+        /////////////////////////////////////////////////////////////////////////////////
+        // addresses (and occupancies)
+        /////////////////////////////////////////////////////////////////////////////////
         
         // relationship: people->occupancies - WORKS
         
@@ -239,14 +241,20 @@ class DaveController extends Controller
         // $occ1->person()->associate($brad);  $occ1->save();
         // dd($occ1->person()->get());
         // dd($brad->occupancies()->get());
-        
-        // relationship: address->occupancies - PENDING...
+       
+        // relationship: address->occupancies - WORKS
         
         // $aStreet->occupancies()->save($occ3);
         // $occ1->address()->associate($bStreet);  $occ1->save();
         // dd($occ1->address()->get());
         // dd($bStreet->occupancies()->get());
         
+        // relationship: address->references - WORKS
+        
+        //$aStreet->references()->save($cRef);
+        //$aRef->address()->associate($bStreet);  $aRef->save();
+        //dd($aRef->address()->get());
+        //dd($bStreet->references()->get());
         
         // relationship: business->addresses - WORKS
         
@@ -254,7 +262,6 @@ class DaveController extends Controller
         //$bStreet->businesses()->save($dBiz); 
         //dd($dBiz->addresses()->get());
         //dd($cStreet->businesses()->get());
-        
         
         // relationship: address->assets - WORKS
         
