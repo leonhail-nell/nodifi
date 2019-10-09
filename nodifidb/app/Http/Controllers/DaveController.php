@@ -422,24 +422,24 @@ class DaveController extends Controller
         // $brad->expenses()->detach($bAsset); 
         
         /////////////////////////////////////////////////////////////////////////////////
-        // type relationships
+        // type relationships - I've disabled these (commented out the relationships in the model classes
         /////////////////////////////////////////////////////////////////////////////////
         
-        // relationship: loan->type - WORKS
+        // relationship: loan->type - WORKS - BUT I'VE DISABLED THIS
         
         // $aLoan->type()->associate($typeCompany);  $aLoan->save();
         // $typeSoleTrader->loans()->save($bLoan);
         // dd($aLoan->type()->get());
         // dd($typeSoleTrader->loans()->get());
         
-        // relationship: person->type - WORKS
+        // relationship: person->type - WORKS - BUT I'VE DISABLED THIS
         
         // $alf->type()->associate($typeIndividual);  $alf->save();
         // $typeIndividual->people()->save($brad);
         // dd($alf->type()->get());
         // dd($typeIndividual->people()->get());
         
-        // relationship: business->type - WORKS
+        // relationship: business->type - WORKS - BUT I'VE DISABLED THIS
         
         // $aBiz->type()->associate($typeTrust);  $aBiz->save();
         // $typeTrust->businesses()->save($bBiz);
