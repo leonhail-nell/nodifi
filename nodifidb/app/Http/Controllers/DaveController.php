@@ -357,9 +357,9 @@ class DaveController extends Controller
         
         // relationship: business->assets - WORKS
         
-        // $alf->assets()->save($aAsset);
-        // $alf->assets()->save($cAsset);
-        // $bAsset->people()->save($brad); 
+        $alf->assets()->save($aAsset);
+        $alf->assets()->save($cAsset);
+        $bAsset->people()->save($brad); 
         // dd($alf->assets()->get());
         // dd($bAsset->people()->get());
         
@@ -371,9 +371,9 @@ class DaveController extends Controller
         
         // relationship: business->liabilities - WORKS
         
-        // $alf->liabilities()->save($aLiab);
-        // $alf->liabilities()->save($cLiab);
-        // $bLiab->people()->save($brad); 
+        $alf->liabilities()->save($aLiab);
+        $alf->liabilities()->save($cLiab);
+        $bLiab->people()->save($brad); 
         // dd($alf->liabilities()->get());
         // dd($bLiab->people()->get());
         
@@ -385,9 +385,9 @@ class DaveController extends Controller
              
         // relationship: business->incomes - WORKS
         
-        // $alf->incomes()->save($aIncome);
-        // $alf->incomes()->save($cIncome);
-        // $bIncome->people()->save($brad); 
+        $alf->incomes()->save($aIncome);
+        $alf->incomes()->save($cIncome);
+        $bIncome->people()->save($brad); 
         // dd($alf->incomes()->get());
         // dd($bIncome->people()->get());
         
@@ -399,9 +399,9 @@ class DaveController extends Controller
           
         // relationship: business->expenses - WORKS
         
-        // $alf->expenses()->save($aExpense);
-        // $alf->expenses()->save($cExpense);
-        // $bExpense->people()->save($brad); 
+        $alf->expenses()->save($aExpense);
+        $alf->expenses()->save($cExpense);
+        $bExpense->people()->save($brad); 
         // dd($alf->expenses()->get());
         // dd($bExpense->people()->get());
         
@@ -444,9 +444,11 @@ class DaveController extends Controller
         
         // relationship: business->people - WORKS
         
-        //$aBiz->people()->save($carl, ['role_id' => 3]); // director role is id 3
-        //$brad->parentBusinesses()->save($aBiz, ['role_id' => 3]); 
-        //$doug->parentBusinesses()->save($cBiz, ['role_id' => 3]); 
+/*
+        $aBiz->people()->save($carl, ['role_id' => 3]); // director role is id 3
+        $brad->parentBusinesses()->save($aBiz, ['role_id' => 3]); 
+        $doug->parentBusinesses()->save($cBiz, ['role_id' => 3]); 
+*/
         //dd($aBiz->people()->get());
         //dd($aBiz->people()->get()->first()->pivot->role_id);
         //dd($brad->parentBusinesses()->get());
@@ -455,8 +457,10 @@ class DaveController extends Controller
         
         // relationship: business->businesses - WORKS
         
-        //$aBiz->businesses()->save($bBiz, ['role_id' => 2]); // make bBiz the benefeicial owner role (id 2) or aBiz
-        //$cBiz->parentBusinesses()->save($bBiz, ['role_id' => 2]); // make cBiz the benefeicial owner role (id 2) or bBiz (inverse approach)
+/*
+        $aBiz->businesses()->save($bBiz, ['role_id' => 2]); // make bBiz the benefeicial owner role (id 2) or aBiz
+        $cBiz->parentBusinesses()->save($bBiz, ['role_id' => 2]); // make cBiz the benefeicial owner role (id 2) or bBiz (inverse approach)
+*/
         // dd($aBiz->businesses()->get());
         // dd($aBiz->businesses()->get()->first()->pivot->role_id);
         // dd($cBiz->parentBusinesses()->get());
@@ -465,8 +469,10 @@ class DaveController extends Controller
         
         // relationship: loan->people - WORKS
         
-        //$aLoan->people()->save($carl, ['role_id' => 3]); // director role is id 3
-        //$brad->parentLoans()->save($aLoan, ['role_id' => 3]); 
+/*
+        $aLoan->people()->save($carl, ['role_id' => 3]); // director role is id 3
+        $brad->parentLoans()->save($aLoan, ['role_id' => 3]); 
+*/
         //dd($aLoan->people()->get());
         //dd($aLoan->people()->get()->first()->pivot->role_id);
         //dd($brad->parentLoans()->get());
@@ -475,8 +481,10 @@ class DaveController extends Controller
         
         // relationship: loan->businesses - WORKS
         
-        //$aLoan->businesses()->save($cBiz, ['role_id' => 3]); // director role is id 3
-        //$bBiz->parentLoans()->save($aLoan, ['role_id' => 3]); 
+/*
+        $aLoan->businesses()->save($cBiz, ['role_id' => 3]); // director role is id 3
+        $bBiz->parentLoans()->save($aLoan, ['role_id' => 3]); 
+*/
         //dd($aLoan->businesses()->get());
         //dd($aLoan->businesses()->get()->first()->pivot->role_id);
         //dd($bBiz->parentLoans()->get());
@@ -485,8 +493,10 @@ class DaveController extends Controller
         
         // relationship: loan->references - WORKS
         
-        //$aLoan->references()->save($cRef, ['role_id' => 3]); // director role is id 3
-        //$bRef->parentLoans()->save($aLoan, ['role_id' => 3]); 
+/*
+        $aLoan->references()->save($cRef, ['role_id' => 3]); // director role is id 3
+        $bRef->parentLoans()->save($aLoan, ['role_id' => 3]); 
+*/
         //dd($aLoan->references()->get());
         //dd($aLoan->references()->get()->first()->pivot->role_id);
         //dd($bRef->parentLoans()->get());
