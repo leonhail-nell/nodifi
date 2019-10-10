@@ -243,6 +243,24 @@ class DaveController extends Controller
         // dd($application->expenses()->get());
         // dd($cExpense->application()->get());
         
+        // collection: members
+        
+/*
+        $collection = collect([
+		    ['product_id' => 'prod-100', 'name' => 'Desk'],
+		    ['product_id' => 'prod-200', 'name' => 'Chair'],
+		]);
+        
+        dd($collection->pluck('name'));
+*/
+        
+        //dd($collection->toArray());
+        
+        dd($application->members());
+        //dd($application->members(["expenses"]));
+        //dd($application->members(["loans", "purchases"]));
+        
+        
         /////////////////////////////////////////////////////////////////////////////////
         // references (with people)
         /////////////////////////////////////////////////////////////////////////////////

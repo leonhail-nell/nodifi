@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
+use Illuminate\Support\Collection;
 
 class Application extends Model
 {
@@ -156,4 +157,173 @@ class Application extends Model
         return $this->hasMany('\App\Expense');
     }
     
+    /**
+     * Return all members as an Array (or just those specified in filter)
+     *
+     * usage:
+     *
+     * $application->members(); // get all members (any type)
+     * $application->members(["loans"]); // get loans only
+     * $application->members(["people", "businesses"]); get people and businesses only
+     *
+     */
+     
+    public function members($filter=null) : Array 
+    {
+		
+		if (!$filter) // include all by default
+		{
+			$filter = [
+						"loans", 
+						"boxes",
+						"purchase",
+						"businesses",
+						"people",
+						"references",
+						"addresses",
+						"occupancies",
+						"assets",
+						"liabilities",
+						"expenses",
+						"incomes",
+						];
+		}
+		
+		
+		$members = [];
+		
+		// loan	(one)				
+		
+		if (in_array("loans", $filter)) 
+		{
+			$loan = $this->loan()->first();
+			$members[] = $this->formatMember("loans", $loan->getAttributes()); 
+		}
+		
+		// businesses (many)
+		
+		if (in_array("businesses", $filter)) 
+		{
+			$businesses = $this->businesses()->get()->toArray();
+			foreach ($businesses as $attributes) 
+			{
+				$members[] = $this->formatMember("businesses", $attributes); 
+			}
+		}
+		
+		// people (many)
+		
+		if (in_array("people", $filter)) 
+		{
+			$people = $this->people()->get()->toArray();
+			foreach ($people as $attributes) 
+			{
+				$members[] = $this->formatMember("people", $attributes); 
+			}
+		}
+		
+		// references (many)
+		
+		if (in_array("references", $filter)) 
+		{
+			$references = $this->references()->get()->toArray();
+			foreach ($people as $attributes) 
+			{
+				$members[] = $this->formatMember("references", $attributes); 
+			}
+		}
+		
+		// box (one)
+		
+		if (in_array("boxes", $filter)) 
+		{
+			$loan = $this->box()->first();
+			$members[] = $this->formatMember("boxes", $loan->getAttributes()); 
+		}
+		
+		// purchases (many)
+		
+		if (in_array("purchases", $filter)) 
+		{
+			$purchases = $this->purchases()->get()->toArray();
+			foreach ($purchases as $attributes) 
+			{
+				$members[] = $this->formatMember("purchases", $attributes); 
+			}
+		}
+		
+		// occupancies (many)
+		
+		if (in_array("occupancies", $filter)) 
+		{
+			$occupancies = $this->occupancies()->get()->toArray();
+			foreach ($occupancies as $attributes) 
+			{
+				$members[] = $this->formatMember("occupancies", $attributes); 
+			}
+		}
+		
+		// addresses (many)
+		
+		if (in_array("addresses", $filter)) 
+		{
+			$addresses = $this->addresses()->get()->toArray();
+			foreach ($addresses as $attributes) 
+			{
+				$members[] = $this->formatMember("addresses", $attributes); 
+			}
+		}
+		
+		// assets (many)
+		
+		if (in_array("assets", $filter)) 
+		{
+			$assets = $this->assets()->get()->toArray();
+			foreach ($assets as $attributes) 
+			{
+				$members[] = $this->formatMember("assets", $attributes); 
+			}
+		}				
+		
+		// liabilities (many)
+		
+		if (in_array("liabilities", $filter)) 
+		{
+			$liabilities = $this->liabilities()->get()->toArray();
+			foreach ($assets as $attributes) 
+			{
+				$members[] = $this->formatMember("liabilities", $attributes); 
+			}
+		}				
+		
+		// incomes (many)
+		
+		if (in_array("incomes", $filter)) 
+		{
+			$incomes = $this->incomes()->get()->toArray();
+			foreach ($assets as $attributes) 
+			{
+				$members[] = $this->formatMember("incomes", $attributes); 
+			}
+		}				
+		
+		// expenses (many)
+		
+		if (in_array("expenses", $filter)) 
+		{
+			$expenses = $this->expenses()->get()->toArray();
+			foreach ($expenses as $attributes) 
+			{
+				$members[] = $this->formatMember("expenses", $attributes); 
+			}
+		}			
+			
+	    return $members;
+	    
+    }
+	
+	private function formatMember($type, $attributes) {
+		
+		return ["type" => $type, "attributes" => $attributes];
+	}
 }
