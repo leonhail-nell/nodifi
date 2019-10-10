@@ -24,7 +24,7 @@ class Asset extends Model
         'type_id'=>'integer',
         'address_id'=>'integer',
         'asset_description'=>'string',
-        'asset_value'=>'decimal',
+        'asset_value'=>'double',
         'bank_account_name'=>'string',
         'bank_account_number'=>'string',
         'bsb_number'=>'string',

@@ -196,8 +196,11 @@ class Application extends Model
 		
 		if (in_array("loans", $filter)) 
 		{
-			$loan = $this->loan()->first();
-			$members[] = $this->formatMember("loans", $loan->getAttributes()); 
+			$loans = $this->loan()->get()->toArray();
+			foreach ($loans as $attributes) 
+			{
+				$members[] = $this->formatMember("loans", $attributes); 
+			}
 		}
 		
 		// businesses (many)
@@ -227,7 +230,7 @@ class Application extends Model
 		if (in_array("references", $filter)) 
 		{
 			$references = $this->references()->get()->toArray();
-			foreach ($people as $attributes) 
+			foreach ($references as $attributes) 
 			{
 				$members[] = $this->formatMember("references", $attributes); 
 			}
@@ -237,8 +240,11 @@ class Application extends Model
 		
 		if (in_array("boxes", $filter)) 
 		{
-			$loan = $this->box()->first();
-			$members[] = $this->formatMember("boxes", $loan->getAttributes()); 
+			$boxes = $this->box()->get()->toArray();
+			foreach ($boxes as $attributes) 
+			{
+				$members[] = $this->formatMember("boxes", $attributes); 
+			}
 		}
 		
 		// purchases (many)
@@ -290,7 +296,7 @@ class Application extends Model
 		if (in_array("liabilities", $filter)) 
 		{
 			$liabilities = $this->liabilities()->get()->toArray();
-			foreach ($assets as $attributes) 
+			foreach ($liabilities as $attributes) 
 			{
 				$members[] = $this->formatMember("liabilities", $attributes); 
 			}
@@ -301,7 +307,7 @@ class Application extends Model
 		if (in_array("incomes", $filter)) 
 		{
 			$incomes = $this->incomes()->get()->toArray();
-			foreach ($assets as $attributes) 
+			foreach ($incomes as $attributes) 
 			{
 				$members[] = $this->formatMember("incomes", $attributes); 
 			}

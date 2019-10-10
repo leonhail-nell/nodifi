@@ -237,9 +237,11 @@ class DaveController extends Controller
         
         // relationship: application->expenses
         
-        // $application->expenses()->save($aExpense);
-        // $application->expenses()->save($bExpense);
-        // $cExpense->application()->associate($application); $cExpense->save();
+/*
+        $application->expenses()->save($aExpense);
+        $application->expenses()->save($bExpense);
+        $cExpense->application()->associate($application); $cExpense->save();
+*/
         // dd($application->expenses()->get());
         // dd($cExpense->application()->get());
         
@@ -255,6 +257,9 @@ class DaveController extends Controller
 */
         
         //dd($collection->toArray());
+        
+        
+        //dd($aLoan->toArray());
         
         dd($application->members());
         //dd($application->members(["expenses"]));
