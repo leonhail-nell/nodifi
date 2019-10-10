@@ -158,7 +158,7 @@ class Application extends Model
     }
     
     /**
-     * Return all members as an Array (or just those specified in filter)
+     * Return all members as a Collection (or just those specified in filter)
      *
      * usage:
      *
@@ -168,8 +168,9 @@ class Application extends Model
      *
      */
      
-    public function members($filter=null) : Array 
+    public function members($filter=null) : Collection
     {
+
 		
 		if (!$filter) // include all by default
 		{
@@ -190,38 +191,39 @@ class Application extends Model
 		}
 		
 		
-		$members = [];
+		$members = collect();
 		
 		// loan	(one)				
 		
 		if (in_array("loans", $filter)) 
 		{
-			$loans = $this->loan()->get()->toArray();
+			$loans = $this->loan()->get();
 			foreach ($loans as $attributes) 
 			{
-				$members[] = $this->formatMember("loans", $attributes); 
+				$members->add($this->formatMember("loans", $attributes)); 
 			}
 		}
+
 		
 		// businesses (many)
 		
 		if (in_array("businesses", $filter)) 
 		{
-			$businesses = $this->businesses()->get()->toArray();
+			$businesses = $this->businesses()->get();
 			foreach ($businesses as $attributes) 
 			{
-				$members[] = $this->formatMember("businesses", $attributes); 
+				$members->add($this->formatMember("businesses", $attributes)); 
 			}
 		}
-		
+	
 		// people (many)
 		
 		if (in_array("people", $filter)) 
 		{
-			$people = $this->people()->get()->toArray();
+			$people = $this->people()->get();
 			foreach ($people as $attributes) 
 			{
-				$members[] = $this->formatMember("people", $attributes); 
+				$members->add($this->formatMember("people", $attributes)); 
 			}
 		}
 		
@@ -229,10 +231,10 @@ class Application extends Model
 		
 		if (in_array("references", $filter)) 
 		{
-			$references = $this->references()->get()->toArray();
+			$references = $this->references()->get();
 			foreach ($references as $attributes) 
 			{
-				$members[] = $this->formatMember("references", $attributes); 
+				$members->add($this->formatMember("references", $attributes)); 
 			}
 		}
 		
@@ -240,10 +242,10 @@ class Application extends Model
 		
 		if (in_array("boxes", $filter)) 
 		{
-			$boxes = $this->box()->get()->toArray();
+			$boxes = $this->box()->get();
 			foreach ($boxes as $attributes) 
 			{
-				$members[] = $this->formatMember("boxes", $attributes); 
+				$members->add($this->formatMember("boxes", $attributes)); 
 			}
 		}
 		
@@ -251,10 +253,10 @@ class Application extends Model
 		
 		if (in_array("purchases", $filter)) 
 		{
-			$purchases = $this->purchases()->get()->toArray();
+			$purchases = $this->purchases()->get();
 			foreach ($purchases as $attributes) 
 			{
-				$members[] = $this->formatMember("purchases", $attributes); 
+				$members->add($this->formatMember("purchases", $attributes)); 
 			}
 		}
 		
@@ -262,10 +264,10 @@ class Application extends Model
 		
 		if (in_array("occupancies", $filter)) 
 		{
-			$occupancies = $this->occupancies()->get()->toArray();
+			$occupancies = $this->occupancies()->get();
 			foreach ($occupancies as $attributes) 
 			{
-				$members[] = $this->formatMember("occupancies", $attributes); 
+				$members->add($this->formatMember("occupancies", $attributes)); 
 			}
 		}
 		
@@ -273,10 +275,10 @@ class Application extends Model
 		
 		if (in_array("addresses", $filter)) 
 		{
-			$addresses = $this->addresses()->get()->toArray();
+			$addresses = $this->addresses()->get();
 			foreach ($addresses as $attributes) 
 			{
-				$members[] = $this->formatMember("addresses", $attributes); 
+				$members->add($this->formatMember("addresses", $attributes)); 
 			}
 		}
 		
@@ -284,10 +286,10 @@ class Application extends Model
 		
 		if (in_array("assets", $filter)) 
 		{
-			$assets = $this->assets()->get()->toArray();
+			$assets = $this->assets()->get();
 			foreach ($assets as $attributes) 
 			{
-				$members[] = $this->formatMember("assets", $attributes); 
+				$members->add($this->formatMember("assets", $attributes)); 
 			}
 		}				
 		
@@ -295,10 +297,10 @@ class Application extends Model
 		
 		if (in_array("liabilities", $filter)) 
 		{
-			$liabilities = $this->liabilities()->get()->toArray();
+			$liabilities = $this->liabilities()->get();
 			foreach ($liabilities as $attributes) 
 			{
-				$members[] = $this->formatMember("liabilities", $attributes); 
+				$members->add($this->formatMember("liabilities", $attributes)); 
 			}
 		}				
 		
@@ -306,10 +308,10 @@ class Application extends Model
 		
 		if (in_array("incomes", $filter)) 
 		{
-			$incomes = $this->incomes()->get()->toArray();
+			$incomes = $this->incomes()->get();
 			foreach ($incomes as $attributes) 
 			{
-				$members[] = $this->formatMember("incomes", $attributes); 
+				$members->add($this->formatMember("incomes", $attributes)); 
 			}
 		}				
 		
@@ -317,19 +319,23 @@ class Application extends Model
 		
 		if (in_array("expenses", $filter)) 
 		{
-			$expenses = $this->expenses()->get()->toArray();
+			$expenses = $this->expenses()->get();
 			foreach ($expenses as $attributes) 
 			{
-				$members[] = $this->formatMember("expenses", $attributes); 
+				$members->add($this->formatMember("expenses", $attributes)); 
 			}
-		}			
-			
+		}	
+	
 	    return $members;
 	    
     }
 	
 	private function formatMember($type, $attributes) {
 		
-		return ["type" => $type, "attributes" => $attributes];
+		return [
+				"id" => $attributes->id, 
+				"type" => $type, 
+				"attributes" => $attributes
+				];
 	}
 }

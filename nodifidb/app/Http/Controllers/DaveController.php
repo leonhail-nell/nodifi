@@ -261,8 +261,8 @@ class DaveController extends Controller
         
         //dd($aLoan->toArray());
         
-        dd($application->members());
-        //dd($application->members(["expenses"]));
+        //dd($application->members()->toJson());
+        dd($application->members(["expenses"])->toJson());
         //dd($application->members(["loans", "purchases"]));
         
         
