@@ -141,9 +141,12 @@ class InitialMigrations2019082013113710 extends Migration
       $table->integer('type_id')->nullable();
       $table->integer('person_id')->nullable();
       $table->integer('address_id')->nullable();
-      /*
-      * More fields to be added. TBA.
-      */
+      $table->string('business_name',128)->nullable();
+      $table->string('email',255)->nullable();
+      $table->string('is_business',20)->nullable();
+      $table->string('phone')->nullable();
+      $table->date('date')->nullable();
+      $table->string('relationship',255)->nullable();
       $table->timestamps();
     });
     
