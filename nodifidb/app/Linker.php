@@ -4,33 +4,22 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Link extends Model
+class Linker extends Model
 {
-    /**
-     * Primary key is non-autoincrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
-     * Do not automatically manage timestamps by Eloquent.
-     *
-     * @var bool
-     */
-    public $timestamps = false;
-
     /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
-    'asset_id'=>'integer',
-    'liability_id'=>'integer',
-    'income_id'=>'integer',
-    'expense_id'=>'integer',
-  ];
+	    'id'=>'integer',
+	    'asset_id'=>'integer',
+	    'liability_id'=>'integer',
+	    'income_id'=>'integer',
+	    'expense_id'=>'integer',
+        'created_at'=>'datetime',
+        'updated_at'=>'datetime',
+	];
 
     public function asset()
     {

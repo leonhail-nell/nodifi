@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
+use Illuminate\Support\Collection;
 
 class Application extends Model
 {
@@ -156,4 +157,185 @@ class Application extends Model
         return $this->hasMany('\App\Expense');
     }
     
+    /**
+     * Return all members as a Collection (or just those specified in filter)
+     *
+     * usage:
+     *
+     * $application->members(); // get all members (any type)
+     * $application->members(["loans"]); // get loans only
+     * $application->members(["people", "businesses"]); get people and businesses only
+     *
+     */
+     
+    public function members($filter=null) : Collection
+    {
+
+		
+		if (!$filter) // include all by default
+		{
+			$filter = [
+						"loans", 
+						"boxes",
+						"purchase",
+						"businesses",
+						"people",
+						"references",
+						"addresses",
+						"occupancies",
+						"assets",
+						"liabilities",
+						"expenses",
+						"incomes",
+						];
+		}
+		
+		
+		$members = collect();
+		
+		// loan	(one)				
+		
+		if (in_array("loans", $filter)) 
+		{
+			$loans = $this->loan()->get();
+			foreach ($loans as $attributes) 
+			{
+				$members->add($this->formatMember("loans", $attributes)); 
+			}
+		}
+
+		
+		// businesses (many)
+		
+		if (in_array("businesses", $filter)) 
+		{
+			$businesses = $this->businesses()->get();
+			foreach ($businesses as $attributes) 
+			{
+				$members->add($this->formatMember("businesses", $attributes)); 
+			}
+		}
+	
+		// people (many)
+		
+		if (in_array("people", $filter)) 
+		{
+			$people = $this->people()->get();
+			foreach ($people as $attributes) 
+			{
+				$members->add($this->formatMember("people", $attributes)); 
+			}
+		}
+		
+		// references (many)
+		
+		if (in_array("references", $filter)) 
+		{
+			$references = $this->references()->get();
+			foreach ($references as $attributes) 
+			{
+				$members->add($this->formatMember("references", $attributes)); 
+			}
+		}
+		
+		// box (one)
+		
+		if (in_array("boxes", $filter)) 
+		{
+			$boxes = $this->box()->get();
+			foreach ($boxes as $attributes) 
+			{
+				$members->add($this->formatMember("boxes", $attributes)); 
+			}
+		}
+		
+		// purchases (many)
+		
+		if (in_array("purchases", $filter)) 
+		{
+			$purchases = $this->purchases()->get();
+			foreach ($purchases as $attributes) 
+			{
+				$members->add($this->formatMember("purchases", $attributes)); 
+			}
+		}
+		
+		// occupancies (many)
+		
+		if (in_array("occupancies", $filter)) 
+		{
+			$occupancies = $this->occupancies()->get();
+			foreach ($occupancies as $attributes) 
+			{
+				$members->add($this->formatMember("occupancies", $attributes)); 
+			}
+		}
+		
+		// addresses (many)
+		
+		if (in_array("addresses", $filter)) 
+		{
+			$addresses = $this->addresses()->get();
+			foreach ($addresses as $attributes) 
+			{
+				$members->add($this->formatMember("addresses", $attributes)); 
+			}
+		}
+		
+		// assets (many)
+		
+		if (in_array("assets", $filter)) 
+		{
+			$assets = $this->assets()->get();
+			foreach ($assets as $attributes) 
+			{
+				$members->add($this->formatMember("assets", $attributes)); 
+			}
+		}				
+		
+		// liabilities (many)
+		
+		if (in_array("liabilities", $filter)) 
+		{
+			$liabilities = $this->liabilities()->get();
+			foreach ($liabilities as $attributes) 
+			{
+				$members->add($this->formatMember("liabilities", $attributes)); 
+			}
+		}				
+		
+		// incomes (many)
+		
+		if (in_array("incomes", $filter)) 
+		{
+			$incomes = $this->incomes()->get();
+			foreach ($incomes as $attributes) 
+			{
+				$members->add($this->formatMember("incomes", $attributes)); 
+			}
+		}				
+		
+		// expenses (many)
+		
+		if (in_array("expenses", $filter)) 
+		{
+			$expenses = $this->expenses()->get();
+			foreach ($expenses as $attributes) 
+			{
+				$members->add($this->formatMember("expenses", $attributes)); 
+			}
+		}	
+	
+	    return $members;
+	    
+    }
+	
+	private function formatMember($type, $attributes) {
+		
+		return [
+				"id" => $attributes->id, 
+				"type" => $type, 
+				"attributes" => $attributes
+				];
+	}
 }

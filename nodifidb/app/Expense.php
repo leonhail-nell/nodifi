@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class Expense extends Model
 {
@@ -23,22 +24,22 @@ class Expense extends Model
         'type_id'=>'integer',
         'lead_expense_type_pvid'=>'integer',
         'expense_group_pvid'=>'integer',
-        'payment_amount'=>'decimal',
+        'payment_amount'=>'double',
         'payment_frequency_pvid'=>'integer',
         'financial_institution_pvid'=>'integer',
         'other_institution'=>'string',
         'to_be_paid_out_pvid'=>'integer',
         'address_id'=>'integer',
-        'living_food_and_clothing'=>'decimal',
-        'living_transport'=>'decimal',
-        'living_utilities_and_rates'=>'decimal',
-        'living_lifestyle'=>'decimal',
-        'living_tv_and_communications'=>'decimal',
-        'living_child_care_fees'=>'decimal',
-        'living_family_maintenance'=>'decimal',
-        'living_insurance'=>'decimal',
-        'living_education'=>'decimal',
-        'living_other_living_expenses'=>'decimal',
+        'living_food_and_clothing'=>'double',
+        'living_transport'=>'double',
+        'living_utilities_and_rates'=>'double',
+        'living_lifestyle'=>'double',
+        'living_tv_and_communications'=>'double',
+        'living_child_care_fees'=>'double',
+        'living_family_maintenance'=>'double',
+        'living_insurance'=>'double',
+        'living_education'=>'double',
+        'living_other_living_expenses'=>'double',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
@@ -54,14 +55,12 @@ class Expense extends Model
     }
     
     /**
-     * Return link attached to this ID
+     * Return linker attached to this ID
      */
      
-    // dave note: 'links' should be 'link' (hasOne is non-plural) BUT 'link' may be a reserved word conflict in php. Will need to test
-    
-    public function links()
+    public function linker()
     {
-        return $this->hasOne('\App\Link', 'asset_id', 'id');
+        return $this->hasOne('\App\Linker', 'expense_id', 'id');
     }
     
     /**
@@ -91,4 +90,59 @@ class Expense extends Model
         return $this->belongsTo('\App\Address');
     }
     
+     /**
+	 *
+     * Linked financial object custom methods
+     *
+     * Unlike the standard laravel relationship methods, these return instances of the linked objects (e.g. App\Income etc), NOT the relationship object (e.g. BelongsTo). 
+     * So you can't chain them. They will return the linked object, or null.
+     *
+     * Usage example: $expense->linkedIncome(); // gets linked income from expense
+     *
+     */ 
+    
+     /**
+     * Get the liability that's attached to this records linker. 
+     */
+    public function linkedLiability()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->liability()->first();
+    }
+    
+     /**
+     * Get the asset that's attached to this records linker. 
+     */
+    public function linkedAsset()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->asset()->first();
+    }
+    
+     /**
+     * Get the income that's attached to this records linker. 
+     */
+    public function linkedIncome()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->income()->first();
+    }
+            
+     /**
+     * Get the other financial objects that're linked to this record via the linker. 
+     */
+    public function linked() : Collection
+    {
+        $linker = $this->linker()->first();
+        
+        if ($linker == null) {
+	        return collect([]);
+	    } else {
+		    return collect(
+			    [
+			    "assets" => $linker->asset()->first(),
+			    "liabilities" => $linker->liability()->first(),
+			    "incomes" => $linker->income()->first()
+			    ]
+		    );
+	    }
+	          
+    }  
 }

@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class Liability extends Model
 {
@@ -21,13 +22,13 @@ class Liability extends Model
     protected $casts = [
         'id'=>'integer',
         'type_id'=>'integer',
-        'amount_financed'=>'decimal',
-        'amount_owing'=>'decimal',
-        'credit_limit'=>'decimal',
+        'amount_financed'=>'double',
+        'amount_owing'=>'double',
+        'credit_limit'=>'double',
         'description_other'=>'string',
         'end_date'=>'datetime:Y-m-d',
         'financial_institution_pvid'=>'integer',
-        'interest_rate'=>'decimal',
+        'interest_rate'=>'double',
         'liability_description'=>'string',
         'loan_account_number'=>'string',
         'mortgage_structure_pvid'=>'integer',
@@ -47,14 +48,12 @@ class Liability extends Model
     }
     
     /**
-     * Return link attached to this ID
+     * Return linker attached to this ID
      */
      
-    // dave note: 'links' should be 'link' (hasOne is non-plural) BUT 'link' may be a reserved word conflict in php. Will need to test
-    
-    public function links()
+    public function linker()
     {
-        return $this->hasOne('\App\Link', 'asset_id', 'id');
+        return $this->hasOne('\App\Linker', 'liability_id', 'id');
     }
     
     /**
@@ -74,5 +73,62 @@ class Liability extends Model
     {
         return $this->morphedByMany('\App\Person', 'liabilityable');
     }
+    
+     /**
+	 *
+     * Linked financial object custom methods
+     *
+     * Unlike the standard laravel relationship methods, these return instances of the linked objects (e.g. App\Income etc), NOT the relationship object (e.g. BelongsTo). 
+     * So you can't chain them. They will return the linked object, or null.
+     *
+     * Usage example: $liability->linkedIncome(); // gets linked income from liability
+     *
+     */
+   
+    
+     /**
+     * Get the asset that's attached to this records linker. 
+     */
+    public function linkedAsset()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->asset()->first();
+    }
+    
+     /**
+     * Get the expense that's attached to this records linker. 
+     */
+    public function linkedExpense()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->expense()->first();
+    }
+    
+     /**
+     * Get the income that's attached to this records linker. 
+     */
+    public function linkedIncome()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->income()->first();
+    }
+    
+     /**
+     * Get the other financial objects that're linked to this record via the linker. 
+     */
+    public function linked() : Collection
+    {
+        $linker = $this->linker()->first();
+        
+        if ($linker == null) {
+	        return collect([]);
+	    } else {
+		    return collect(
+			    [
+			    "assets" => $linker->asset()->first(),
+			    "expenses" => $linker->expense()->first(),
+			    "incomes" => $linker->income()->first()
+			    ]
+		    );
+	    }
+	          
+    } 
     
 }

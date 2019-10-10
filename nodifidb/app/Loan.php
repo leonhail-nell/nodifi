@@ -22,24 +22,24 @@ class Loan extends Model
     protected $casts = [
         'id'=>'integer',
         'lead_purpose_pvid'=>'integer',
-        'lead_loan_amount'=>'decimal',
-        'client_ideal_repayment'=>'decimal',
+        'lead_loan_amount'=>'double',
+        'client_ideal_repayment'=>'double',
         'requested_payment_frequency_pvid'=>'integer',
         'quoted_lender_selection'=>'string',
         'quoted_term_months_pvid'=>'integer',
-        'quoted_monthly_payments'=>'decimal',
+        'quoted_monthly_payments'=>'double',
         'quoted_payment_terms'=>'string',
-        'quoted_naf'=>'decimal',
-        'quoted_balloon'=>'decimal',
+        'quoted_naf'=>'double',
+        'quoted_balloon'=>'double',
         'quoted_base_rate'=>'integer',
         'quoted_customer_rate'=>'integer',
-        'quoted_broker_commission_inc_gst'=>'decimal',
-        'quoted_bank_fees'=>'decimal',
-        'quoted_broker_fee'=>'decimal',
-        'quoted_account_fee'=>'decimal',
+        'quoted_broker_commission_inc_gst'=>'double',
+        'quoted_bank_fees'=>'double',
+        'quoted_broker_fee'=>'double',
+        'quoted_account_fee'=>'double',
         'submission_comments'=>'string',
         'sale_type_pvid'=>'integer',
-        'sum_purchase_price'=>'decimal',
+        'sum_purchase_price'=>'double',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
@@ -49,10 +49,15 @@ class Loan extends Model
         return $this->belongsTo('\App\Application');
     }
     
+    
+/*
+	// dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
+	
     public function type()
     {
         return $this->belongsTo('\App\Type');
     }
+*/
     
     /**
      * Return businesses attached as children to this loan

@@ -19,6 +19,7 @@ use App\Expense;
 use App\Purchase;
 use App\Box;
 use App\Reference;
+use App\Linker;
 
 class DaveController extends Controller
 {
@@ -60,6 +61,7 @@ class DaveController extends Controller
         $this->createLiabilities();
         $this->createIncomes();
         $this->createExpenses();
+        $this->createLinkers();
         
         ////////////////////////////////////////////////////
         // test relationships 
@@ -112,22 +114,31 @@ class DaveController extends Controller
         $aAsset = Asset::where('asset_description', 'A-Asset')->first();
         $bAsset = Asset::where('asset_description', 'B-Asset')->first();
         $cAsset = Asset::where('asset_description', 'C-Asset')->first();
+        $dAsset = Asset::where('asset_description', 'D-Asset')->first();
         
         $aLiab = Liability::where('description_other', 'A-Liab')->first();
         $bLiab = Liability::where('description_other', 'B-Liab')->first();
         $cLiab = Liability::where('description_other', 'C-Liab')->first();
+        $dLiab = Liability::where('description_other', 'D-Liab')->first();
         
         $aExpense = Expense::where('payment_amount', 1000)->first();
         $bExpense = Expense::where('payment_amount', 2000)->first();
         $cExpense = Expense::where('payment_amount', 3000)->first();
+        $dExpense = Expense::where('payment_amount', 4000)->first();
         
         $aIncome = Income::where('additional_notes', 'A-Income')->first();
         $bIncome = Income::where('additional_notes', 'B-Income')->first();
         $cIncome = Income::where('additional_notes', 'C-Income')->first();
+        $dIncome = Income::where('additional_notes', 'D-Income')->first();
         
         $occ1 = Occupancy::find(1);
         $occ2 = Occupancy::find(2);
         $occ3 = Occupancy::find(3);
+        
+        $aLinker = Linker::find(1);
+        $bLinker = Linker::find(2);
+        $cLinker = Linker::find(3);
+        $dLinker = Linker::find(4);
         
         
         // relate
@@ -226,11 +237,34 @@ class DaveController extends Controller
         
         // relationship: application->expenses
         
-        // $application->expenses()->save($aExpense);
-        // $application->expenses()->save($bExpense);
-        // $cExpense->application()->associate($application); $cExpense->save();
+/*
+        $application->expenses()->save($aExpense);
+        $application->expenses()->save($bExpense);
+        $cExpense->application()->associate($application); $cExpense->save();
+*/
         // dd($application->expenses()->get());
         // dd($cExpense->application()->get());
+        
+        // collection: members
+        
+/*
+        $collection = collect([
+		    ['product_id' => 'prod-100', 'name' => 'Desk'],
+		    ['product_id' => 'prod-200', 'name' => 'Chair'],
+		]);
+        
+        dd($collection->pluck('name'));
+*/
+        
+        //dd($collection->toArray());
+        
+        
+        //dd($aLoan->toArray());
+        
+        //dd($application->members()->toJson());
+        dd($application->members(["expenses"])->toJson());
+        //dd($application->members(["loans", "purchases"]));
+        
         
         /////////////////////////////////////////////////////////////////////////////////
         // references (with people)
@@ -411,24 +445,24 @@ class DaveController extends Controller
         // $brad->expenses()->detach($bAsset); 
         
         /////////////////////////////////////////////////////////////////////////////////
-        // type relationships
+        // type relationships - I've disabled these (commented out the relationships in the model classes
         /////////////////////////////////////////////////////////////////////////////////
         
-        // relationship: loan->type - WORKS
+        // relationship: loan->type - WORKS - BUT I'VE DISABLED THIS
         
         // $aLoan->type()->associate($typeCompany);  $aLoan->save();
         // $typeSoleTrader->loans()->save($bLoan);
         // dd($aLoan->type()->get());
         // dd($typeSoleTrader->loans()->get());
         
-        // relationship: person->type - WORKS
+        // relationship: person->type - WORKS - BUT I'VE DISABLED THIS
         
         // $alf->type()->associate($typeIndividual);  $alf->save();
         // $typeIndividual->people()->save($brad);
         // dd($alf->type()->get());
         // dd($typeIndividual->people()->get());
         
-        // relationship: business->type - WORKS
+        // relationship: business->type - WORKS - BUT I'VE DISABLED THIS
         
         // $aBiz->type()->associate($typeTrust);  $aBiz->save();
         // $typeTrust->businesses()->save($bBiz);
@@ -436,17 +470,19 @@ class DaveController extends Controller
         // dd($typeTrust->businesses()->get());
         
         /////////////////////////////////////////////////////////////////////////////////
+        // business structures (loans, businesses, people, references and roles
         /////////////////////////////////////////////////////////////////////////////////
-        // business structures (loan, business, people and roles) (will add references later also)
         
         
         // new tests (parent as the *able column on businessables, personables, referenceables)
         
         // relationship: business->people - WORKS
         
-        //$aBiz->people()->save($carl, ['role_id' => 3]); // director role is id 3
-        //$brad->parentBusinesses()->save($aBiz, ['role_id' => 3]); 
-        //$doug->parentBusinesses()->save($cBiz, ['role_id' => 3]); 
+/*
+        $aBiz->people()->save($carl, ['role_id' => 3]); // director role is id 3
+        $brad->parentBusinesses()->save($aBiz, ['role_id' => 3]); 
+        $doug->parentBusinesses()->save($cBiz, ['role_id' => 3]); 
+*/
         //dd($aBiz->people()->get());
         //dd($aBiz->people()->get()->first()->pivot->role_id);
         //dd($brad->parentBusinesses()->get());
@@ -455,8 +491,10 @@ class DaveController extends Controller
         
         // relationship: business->businesses - WORKS
         
-        //$aBiz->businesses()->save($bBiz, ['role_id' => 2]); // make bBiz the benefeicial owner role (id 2) or aBiz
-        //$cBiz->parentBusinesses()->save($bBiz, ['role_id' => 2]); // make cBiz the benefeicial owner role (id 2) or bBiz (inverse approach)
+/*
+        $aBiz->businesses()->save($bBiz, ['role_id' => 2]); // make bBiz the benefeicial owner role (id 2) or aBiz
+        $cBiz->parentBusinesses()->save($bBiz, ['role_id' => 2]); // make cBiz the benefeicial owner role (id 2) or bBiz (inverse approach)
+*/
         // dd($aBiz->businesses()->get());
         // dd($aBiz->businesses()->get()->first()->pivot->role_id);
         // dd($cBiz->parentBusinesses()->get());
@@ -465,8 +503,10 @@ class DaveController extends Controller
         
         // relationship: loan->people - WORKS
         
-        //$aLoan->people()->save($carl, ['role_id' => 3]); // director role is id 3
-        //$brad->parentLoans()->save($aLoan, ['role_id' => 3]); 
+/*
+        $aLoan->people()->save($carl, ['role_id' => 3]); // director role is id 3
+        $brad->parentLoans()->save($aLoan, ['role_id' => 3]); 
+*/
         //dd($aLoan->people()->get());
         //dd($aLoan->people()->get()->first()->pivot->role_id);
         //dd($brad->parentLoans()->get());
@@ -475,8 +515,10 @@ class DaveController extends Controller
         
         // relationship: loan->businesses - WORKS
         
-        //$aLoan->businesses()->save($cBiz, ['role_id' => 3]); // director role is id 3
-        //$bBiz->parentLoans()->save($aLoan, ['role_id' => 3]); 
+/*
+        $aLoan->businesses()->save($cBiz, ['role_id' => 3]); // director role is id 3
+        $bBiz->parentLoans()->save($aLoan, ['role_id' => 3]); 
+*/
         //dd($aLoan->businesses()->get());
         //dd($aLoan->businesses()->get()->first()->pivot->role_id);
         //dd($bBiz->parentLoans()->get());
@@ -485,12 +527,52 @@ class DaveController extends Controller
         
         // relationship: loan->references - WORKS
         
-        //$aLoan->references()->save($cRef, ['role_id' => 3]); // director role is id 3
-        //$bRef->parentLoans()->save($aLoan, ['role_id' => 3]); 
+/*
+        $aLoan->references()->save($cRef, ['role_id' => 3]); // director role is id 3
+        $bRef->parentLoans()->save($aLoan, ['role_id' => 3]); 
+*/
         //dd($aLoan->references()->get());
         //dd($aLoan->references()->get()->first()->pivot->role_id);
         //dd($bRef->parentLoans()->get());
         //dd($bRef->parentLoans()->get()->first()->pivot->role_id);
+        
+        
+        /////////////////////////////////////////////////////////////////////////////////
+        // FO links
+        /////////////////////////////////////////////////////////////////////////////////
+       
+/*
+        $aAsset->linker()->save($aLinker);
+        $aLiab->linker()->save($aLinker);
+        $aExpense->linker()->save($aLinker);
+        $aIncome->linker()->save($aLinker);
+        
+		$bLinker->asset()->associate($bAsset);  $bLinker->save();
+		$bLinker->liability()->associate($bLiab);  $bLinker->save();
+		$bLinker->expense()->associate($bExpense);  $bLinker->save();
+		$bLinker->income()->associate($bIncome);  $bLinker->save();
+
+        $cAsset->linker()->save($cLinker);
+        $cLiab->linker()->save($cLinker);
+		$cLinker->expense()->associate($dExpense);  $cLinker->save();
+		$cLinker->income()->associate($dIncome);  $cLinker->save();
+*/
+		
+        //dd($cAsset->linker()->get());
+        //dd($cLinker->asset()->get());
+
+		// get the other FOs that're attached to the same linker 
+		
+        dd($cLiab->linked()); // get all linked objects
+        
+        dd($dExpense->linked()->get("incomes")); // get all linked objects, then get the income
+        
+        dd($cLiab->linkedIncome()); // get linked Income only
+        dd($aIncome->linkedAsset()); // get linked Asset only
+        dd($cAsset->linkedLiability()); // get linked Liability only
+        dd($cAsset->linkedExpense()); // get linked Expense only
+      
+        // etc
         
         
         /////////////////////////////////////////////////////////////////////////////////
@@ -806,6 +888,12 @@ class DaveController extends Controller
             $asset->asset_description = "C-Asset";
             $asset->save();
         }
+        if (!Asset::where('asset_description', 'D-Asset')->count()) {
+            
+            $asset = new Asset();
+            $asset->asset_description = "D-Asset";
+            $asset->save();
+        }
         
     }
     private function createLiabilities() {
@@ -826,6 +914,12 @@ class DaveController extends Controller
             
             $asset = new Liability();
             $asset->description_other = "C-Liab";
+            $asset->save();
+        }
+        if (!Liability::where('description_other', 'D-Liab')->count()) {
+            
+            $asset = new Liability();
+            $asset->description_other = "D-Liab";
             $asset->save();
         }
     }
@@ -849,6 +943,12 @@ class DaveController extends Controller
             $income->additional_notes = "C-Income";
             $income->save();
         }
+        if (!Income::where('additional_notes', 'D-Income')->count()) {
+            
+            $income = new Income();
+            $income->additional_notes = "D-Income";
+            $income->save();
+        }
     }
     private function createExpenses() {
         
@@ -870,5 +970,34 @@ class DaveController extends Controller
             $expense->payment_amount = 3000;
             $expense->save();
         }
+        if (!Expense::where('payment_amount', 4000)->count()) {
+            
+            $expense = new Expense();
+            $expense->payment_amount = 4000;
+            $expense->save();
+        }
     }
+    private function createLinkers() {
+        
+        if (!Linker::find(1)) {
+            $expense = new Linker();
+            $expense->save();
+        }
+        
+        if (!Linker::find(2)) {
+            $expense = new Linker();
+            $expense->save();
+        }
+        
+        if (!Linker::find(3)) {
+            $expense = new Linker();
+            $expense->save();
+        }
+        
+        if (!Linker::find(4)) {
+            $expense = new Linker();
+            $expense->save();
+        }
+    }
+    
 }

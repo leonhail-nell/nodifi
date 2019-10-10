@@ -59,10 +59,14 @@ class Person extends Model
         return $this->belongsTo('\App\Application');
     }
     
+/*
+	// dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
+	
     public function type()
     {
         return $this->belongsTo('\App\Type');
     }
+*/
 
     /**
      * Return addresses attached

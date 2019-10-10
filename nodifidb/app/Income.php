@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class Income extends Model
 {
@@ -25,40 +26,40 @@ class Income extends Model
         'lead_income_type_pvid'=>'integer',
         'abn'=>'string',
         'additional_notes'=>'string',
-        'benefit_amount'=>'decimal',
-        'bonus_monthly_net'=>'decimal',
+        'benefit_amount'=>'double',
+        'bonus_monthly_net'=>'double',
         'business_address_id'=>'integer',
         'business_name'=>'string',
-        'commission_monthly_net'=>'decimal',
+        'commission_monthly_net'=>'double',
         'contact_person_direct_mobile'=>'string',
-        'depreciation'=>'decimal',
+        'depreciation'=>'double',
         'employer_address_id'=>'integer',
         'employer_name'=>'string',
         'employment_contact_person'=>'string',
         'employment_job_status_pvid'=>'integer',
         'employment_on_probation_pvid'=>'integer',
-        'gross_annual_income'=>'decimal',
+        'gross_annual_income'=>'double',
         'income_additional_comments'=>'string',
         'income_period_pvid'=>'integer',
-        'investment_income'=>'decimal',
+        'investment_income'=>'double',
         'investment_property_address_id'=>'integer',
         'job_title'=>'string',
         'lead_employment_situation_pvid'=>'integer',
         'nature_of_business'=>'string',
-        'net_income'=>'decimal',
-        'net_monthly_amount'=>'decimal',
-        'net_standard_pay'=>'decimal',
+        'net_income'=>'double',
+        'net_monthly_amount'=>'double',
+        'net_standard_pay'=>'double',
         'no_income_reason_pvid'=>'integer',
         'other_benefit_description'=>'string',
-        'overtime_pay_monthly_net'=>'decimal',
-        'profit_before_tax_annual'=>'decimal',
+        'overtime_pay_monthly_net'=>'double',
+        'profit_before_tax_annual'=>'double',
         'reporting_period_pvid'=>'integer',
-        'revenue'=>'decimal',
+        'revenue'=>'double',
         'same_industry_pvid'=>'integer',
         'self_employed_date_registered_abn'=>'datetime:Y-m-d',
         'self_employed_date_registered_gst'=>'datetime:Y-m-d',
         'self_employed_gst_registered_pvid'=>'integer',
-        'work_allowance_net_monthly'=>'decimal',
+        'work_allowance_net_monthly'=>'double',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
@@ -74,14 +75,11 @@ class Income extends Model
     }
     
     /**
-     * Return link attached to this ID
+     * Return linker attached to this ID
      */
-     
-    // dave note: 'links' should be 'link' (hasOne is non-plural) BUT 'link' may be a reserved word conflict in php. Will need to test
-    
-    public function links()
+    public function linker()
     {
-        return $this->hasOne('\App\Link', 'asset_id', 'id');
+        return $this->hasOne('\App\Linker', 'income_id', 'id');
     }
     
     /**
@@ -110,5 +108,61 @@ class Income extends Model
     {
         return $this->belongsTo('\App\Address');
     }
+    
+     /**
+	 *
+     * Linked financial object custom methods
+     *
+     * Unlike the standard laravel relationship methods, these return instances of the linked objects (e.g. App\Income etc), NOT the relationship object (e.g. BelongsTo). 
+     * So you can't chain them. They will return the linked object, or null.
+     *
+     * Usage example: $income->linkedAsset(); // gets linked asset from income
+     *
+     */
+      
+     /**
+     * Get the liability that's attached to this records linker. 
+     */
+    public function linkedLiability()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->liability()->first();
+    }
+    
+     /**
+     * Get the expense that's attached to this records linker. 
+     */
+    public function linkedExpense()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->expense()->first();
+    }
+    
+     /**
+     * Get the asset that's attached to this records linker. 
+     */
+    public function linkedAsset()
+    {
+        return $this->linker()->first() == null ? null : $this->linker()->first()->asset()->first();
+    }
+    
+     /**
+     * Get the other financial objects that're linked to this record via the linker. 
+     */
+    public function linked() : Collection
+    {
+        $linker = $this->linker()->first();
+        
+        if ($linker == null) {
+	        return collect([]);
+	    } else {
+		    return collect(
+			    [
+			    "assets" => $linker->asset()->first(),
+			    "expenses" => $linker->expense()->first(),
+			    "liabilities" => $linker->liability()->first()
+			    ]
+		    );
+	    }
+	          
+    } 
     
 }
