@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
 class Expense extends Model
 {
+
     /**
      * Primary key type.
      *
@@ -20,28 +21,28 @@ class Expense extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'type_id'=>'integer',
-        'lead_expense_type_pvid'=>'integer',
-        'expense_group_pvid'=>'integer',
-        'payment_amount'=>'double',
-        'payment_frequency_pvid'=>'integer',
-        'financial_institution_pvid'=>'integer',
-        'other_institution'=>'string',
-        'to_be_paid_out_pvid'=>'integer',
-        'address_id'=>'integer',
-        'living_food_and_clothing'=>'double',
-        'living_transport'=>'double',
-        'living_utilities_and_rates'=>'double',
-        'living_lifestyle'=>'double',
-        'living_tv_and_communications'=>'double',
-        'living_child_care_fees'=>'double',
-        'living_family_maintenance'=>'double',
-        'living_insurance'=>'double',
-        'living_education'=>'double',
-        'living_other_living_expenses'=>'double',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'id'                           => 'integer',
+        'type_id'                      => 'integer',
+        'lead_expense_type_pvid'       => 'integer',
+        'expense_group_pvid'           => 'integer',
+        'payment_amount'               => 'double',
+        'payment_frequency_pvid'       => 'integer',
+        'financial_institution_pvid'   => 'integer',
+        'other_institution'            => 'string',
+        'to_be_paid_out_pvid'          => 'integer',
+        'address_id'                   => 'integer',
+        'living_food_and_clothing'     => 'double',
+        'living_transport'             => 'double',
+        'living_utilities_and_rates'   => 'double',
+        'living_lifestyle'             => 'double',
+        'living_tv_and_communications' => 'double',
+        'living_child_care_fees'       => 'double',
+        'living_family_maintenance'    => 'double',
+        'living_insurance'             => 'double',
+        'living_education'             => 'double',
+        'living_other_living_expenses' => 'double',
+        'created_at'                   => 'datetime',
+        'updated_at'                   => 'datetime',
     ];
 
 
@@ -51,7 +52,7 @@ class Expense extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application');
+        return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
@@ -60,7 +61,7 @@ class Expense extends Model
 
     public function linker()
     {
-        return $this->hasOne('\App\Models\Linker', 'expense_id', 'id');
+        return $this->hasOne('\App\Models\Application\Linker', 'expense_id', 'id');
     }
 
     /**
@@ -69,7 +70,7 @@ class Expense extends Model
 
     public function businesses()
     {
-        return $this->morphedByMany('\App\Models\Business', 'expenseable');
+        return $this->morphedByMany('\App\Models\Application\Business', 'expenseable');
     }
 
     /**
@@ -78,7 +79,7 @@ class Expense extends Model
 
     public function people()
     {
-        return $this->morphedByMany('\App\Models\Person', 'expenseable');
+        return $this->morphedByMany('\App\Models\Application\Person', 'expenseable');
     }
 
     /**
@@ -87,11 +88,11 @@ class Expense extends Model
 
     public function address()
     {
-        return $this->belongsTo('\App\Models\Address');
+        return $this->belongsTo('\App\Models\Application\Address');
     }
 
-     /**
-	 *
+    /**
+     *
      * Linked financial object custom methods
      *
      * Unlike the standard laravel relationship methods, these return instances of the linked objects (e.g. App\Income etc), NOT the relationship object (e.g. BelongsTo).
@@ -101,7 +102,7 @@ class Expense extends Model
      *
      */
 
-     /**
+    /**
      * Get the liability that's attached to this records linker.
      */
     public function linkedLiability()
@@ -109,7 +110,7 @@ class Expense extends Model
         return $this->linker()->first() == null ? null : $this->linker()->first()->liability()->first();
     }
 
-     /**
+    /**
      * Get the asset that's attached to this records linker.
      */
     public function linkedAsset()
@@ -117,7 +118,7 @@ class Expense extends Model
         return $this->linker()->first() == null ? null : $this->linker()->first()->asset()->first();
     }
 
-     /**
+    /**
      * Get the income that's attached to this records linker.
      */
     public function linkedIncome()
@@ -125,24 +126,24 @@ class Expense extends Model
         return $this->linker()->first() == null ? null : $this->linker()->first()->income()->first();
     }
 
-     /**
+    /**
      * Get the other financial objects that're linked to this record via the linker.
      */
-    public function linked() : Collection
+    public function linked(): Collection
     {
         $linker = $this->linker()->first();
 
         if ($linker == null) {
-	        return collect([]);
-	    } else {
-		    return collect(
-			    [
-			    "assets" => $linker->asset()->first(),
-			    "liabilities" => $linker->liability()->first(),
-			    "incomes" => $linker->income()->first()
-			    ]
-		    );
-	    }
+            return collect([]);
+        } else {
+            return collect(
+                [
+                    "assets"      => $linker->asset()->first(),
+                    "liabilities" => $linker->liability()->first(),
+                    "incomes"     => $linker->income()->first()
+                ]
+            );
+        }
 
     }
 }

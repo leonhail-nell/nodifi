@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
-class AppObject extends Model
+class Visa extends Model
 {
+
     /**
      * Primary key type.
      *
@@ -26,7 +27,9 @@ class AppObject extends Model
      * @var array
      */
     protected $casts = [
-    'id'=>'integer',
-    'name'=>'string',
-  ];
+        'id'               => 'integer',
+        'subclass'         => 'string',
+        'name'             => 'string',
+        'home_affairs_url' => 'string',
+    ];
 }

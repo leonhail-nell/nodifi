@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
 class Liability extends Model
 {
+
     /**
      * Primary key type.
      *
@@ -20,22 +21,22 @@ class Liability extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'type_id'=>'integer',
-        'amount_financed'=>'double',
-        'amount_owing'=>'double',
-        'credit_limit'=>'double',
-        'description_other'=>'string',
-        'end_date'=>'datetime:Y-m-d',
-        'financial_institution_pvid'=>'integer',
-        'interest_rate'=>'double',
-        'liability_description'=>'string',
-        'loan_account_number'=>'string',
-        'mortgage_structure_pvid'=>'integer',
-        'other_institution'=>'string',
-        'to_be_paid_out_pvid'=>'integer',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'id'                         => 'integer',
+        'type_id'                    => 'integer',
+        'amount_financed'            => 'double',
+        'amount_owing'               => 'double',
+        'credit_limit'               => 'double',
+        'description_other'          => 'string',
+        'end_date'                   => 'datetime:Y-m-d',
+        'financial_institution_pvid' => 'integer',
+        'interest_rate'              => 'double',
+        'liability_description'      => 'string',
+        'loan_account_number'        => 'string',
+        'mortgage_structure_pvid'    => 'integer',
+        'other_institution'          => 'string',
+        'to_be_paid_out_pvid'        => 'integer',
+        'created_at'                 => 'datetime',
+        'updated_at'                 => 'datetime',
     ];
 
     /**
@@ -44,7 +45,7 @@ class Liability extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application');
+        return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
@@ -53,7 +54,7 @@ class Liability extends Model
 
     public function linker()
     {
-        return $this->hasOne('\App\Models\Linker', 'liability_id', 'id');
+        return $this->hasOne('\App\Models\Application\Linker', 'liability_id', 'id');
     }
 
     /**
@@ -62,7 +63,7 @@ class Liability extends Model
 
     public function businesses()
     {
-        return $this->morphedByMany('\App\Models\Business', 'liabilityable');
+        return $this->morphedByMany('\App\Models\Application\Business', 'liabilityable');
     }
 
     /**
@@ -71,11 +72,11 @@ class Liability extends Model
 
     public function people()
     {
-        return $this->morphedByMany('\App\Models\Person', 'liabilityable');
+        return $this->morphedByMany('\App\Models\Application\Person', 'liabilityable');
     }
 
-     /**
-	 *
+    /**
+     *
      * Linked financial object custom methods
      *
      * Unlike the standard laravel relationship methods, these return instances of the linked objects (e.g. App\Income etc), NOT the relationship object (e.g. BelongsTo).
@@ -85,8 +86,7 @@ class Liability extends Model
      *
      */
 
-
-     /**
+    /**
      * Get the asset that's attached to this records linker.
      */
     public function linkedAsset()
@@ -94,7 +94,7 @@ class Liability extends Model
         return $this->linker()->first() == null ? null : $this->linker()->first()->asset()->first();
     }
 
-     /**
+    /**
      * Get the expense that's attached to this records linker.
      */
     public function linkedExpense()
@@ -102,7 +102,7 @@ class Liability extends Model
         return $this->linker()->first() == null ? null : $this->linker()->first()->expense()->first();
     }
 
-     /**
+    /**
      * Get the income that's attached to this records linker.
      */
     public function linkedIncome()
@@ -110,24 +110,24 @@ class Liability extends Model
         return $this->linker()->first() == null ? null : $this->linker()->first()->income()->first();
     }
 
-     /**
+    /**
      * Get the other financial objects that're linked to this record via the linker.
      */
-    public function linked() : Collection
+    public function linked(): Collection
     {
         $linker = $this->linker()->first();
 
         if ($linker == null) {
-	        return collect([]);
-	    } else {
-		    return collect(
-			    [
-			    "assets" => $linker->asset()->first(),
-			    "expenses" => $linker->expense()->first(),
-			    "incomes" => $linker->income()->first()
-			    ]
-		    );
-	    }
+            return collect([]);
+        } else {
+            return collect(
+                [
+                    "assets"   => $linker->asset()->first(),
+                    "expenses" => $linker->expense()->first(),
+                    "incomes"  => $linker->income()->first()
+                ]
+            );
+        }
 
     }
 

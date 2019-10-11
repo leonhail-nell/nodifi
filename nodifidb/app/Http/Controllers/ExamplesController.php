@@ -4,15 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Tenant;
 use Illuminate\Http\Request;
-use App\Models\Application;
-use App\Models\Loan;
-use App\Models\Person;
-use App\Models\Business;
-use App\Models\Address;
-use App\Models\Income;
+use App\Models\Application\Application;
+use App\Models\Application\Loan;
+use App\Models\Application\Person;
+use App\Models\Application\Business;
+use App\Models\Application\Address;
+use App\Models\Application\Income;
 
 class ExamplesController extends Controller
 {
+
     /**
      * Basic examples for showing relationships
      *
@@ -29,22 +30,22 @@ class ExamplesController extends Controller
          *
          */
 
-          $application = Application::with(
+        $application = Application::with(
             [
-              'people', 'people.addresses', 'people.incomes', 'people.assets', 'people.liabilities', 'people.expenses',
-              'businesses', 'businesses.addresses', 'businesses.incomes', 'businesses.assets', 'businesses.liabilities', 'businesses.expenses',
+                'people', 'people.addresses', 'people.incomes', 'people.assets', 'people.liabilities', 'people.expenses',
+                'businesses', 'businesses.addresses', 'businesses.incomes', 'businesses.assets', 'businesses.liabilities', 'businesses.expenses',
             ])
             ->where('id', 1)->get();
 
-          dd($application);
+        dd($application);
 
         /***********************************************************
          * Finding basic entities for manipulation
          *
          */
 
-          $person = Person::find(1);
-          $business = Business::find(1);
+        $person   = Person::find(1);
+        $business = Business::find(1);
 
         /***********************************************************
          * Address Relationship
@@ -54,26 +55,25 @@ class ExamplesController extends Controller
 
         // Attach address including the extra pvid field
 
-          $person->addresses()->attach(1, ['residential_situation_pvid' => 12]);
+        $person->addresses()->attach(1, ['residential_situation_pvid' => 12]);
 
         // Other methods of dealing with relationships
         // Populate new address, save and attach in one call
 
-          $address = new Address;
-          $address->street_number = 50;
+        $address                = new Address;
+        $address->street_number = 50;
 
-          $person->addresses()->save($address, ['residential_situation_pvid' => 12]);
+        $person->addresses()->save($address, ['residential_situation_pvid' => 12]);
 
         // If already dealing with a bunch of addresses, 'sync' them all
         // This also deletes any addresses not included within the passed list
 
-          $person->addresses()->sync([1 => ['residential_situation_pvid' => 12], 2, 3]);
+        $person->addresses()->sync([1 => ['residential_situation_pvid' => 12], 2, 3]);
 
         // Get the first person, return all relationships hyrdated
 
-          $example = Person::with(['addresses', 'incomes', 'assets', 'liabilities', 'expenses'])->first();
-          dump($example);
-
+        $example = Person::with(['addresses', 'incomes', 'assets', 'liabilities', 'expenses'])->first();
+        dump($example);
 
         /***********************************************************
          * People Relationships
@@ -82,20 +82,19 @@ class ExamplesController extends Controller
 
         // Attaching an income to a person
 
-          $person->incomes()->attach(1);
+        $person->incomes()->attach(1);
 
         // Attaching an asset to a person
 
-          $person->assets()->attach(1);
+        $person->assets()->attach(1);
 
         // Attaching an income to a person
 
-          $person->liabilities()->attach(1);
+        $person->liabilities()->attach(1);
 
         // Attaching an expense
 
-          $person->expenses()->attach(1);
-
+        $person->expenses()->attach(1);
 
         /***********************************************************
          * Business Relationships
@@ -104,20 +103,19 @@ class ExamplesController extends Controller
 
         // Attaching an income to a business
 
-          $business->incomes()->attach(1);
+        $business->incomes()->attach(1);
 
         // Attaching an asset to a person
 
-          $business->assets()->attach(1);
+        $business->assets()->attach(1);
 
         // Attaching an income to a person
 
-          $business->liabilities()->attach(1);
+        $business->liabilities()->attach(1);
 
         // Attaching an expense
 
-          $business->expenses()->attach(1);
-
+        $business->expenses()->attach(1);
 
         /***********************************************************
          * Dealing with the Loan / Business / Person / Role relationship
@@ -126,24 +124,24 @@ class ExamplesController extends Controller
 
         // Attaching a business to a loan, including the role ID
 
-          $loan = Loan::find(1);
-          $business = Business::find(1);
+        $loan     = Loan::find(1);
+        $business = Business::find(1);
 
-          $loan->businesses()->attach($business, ['role_id' => 1]);
+        $loan->businesses()->attach($business, ['role_id' => 1]);
 
         // Attaching a business to a another business, including the role ID
 
-          $parent_business = Business::find(1);
-          $child_business = Business::find(2);
+        $parent_business = Business::find(1);
+        $child_business  = Business::find(2);
 
-          $child_business->businesses()->attach($parent_business, ['role_id' => 1]);
+        $child_business->businesses()->attach($parent_business, ['role_id' => 1]);
 
         //Attaching a business to a person, including the role ID
 
-          $business = Business::find(1);
-          $person = Person::find(1);
+        $business = Business::find(1);
+        $person   = Person::find(1);
 
-          $person->businesses()->attach($business, ['role_id' => 1]);
+        $person->businesses()->attach($business, ['role_id' => 1]);
 
     }
 

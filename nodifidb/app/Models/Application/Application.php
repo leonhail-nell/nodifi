@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
@@ -46,7 +46,7 @@ class Application extends Model
 
     public function user()
     {
-        return $this->belongsTo('\App\Models\User');
+        return $this->belongsTo('\App\Models\Application\User');
     }
 
     /**
@@ -55,7 +55,7 @@ class Application extends Model
 
     public function loan()
     {
-        return $this->hasOne('\App\Models\Loan');
+        return $this->hasOne('\App\Models\Application\Loan');
     }
 
     /**
@@ -64,7 +64,7 @@ class Application extends Model
 
     public function box()
     {
-        return $this->hasOne('\App\Models\Box');
+        return $this->hasOne('\App\Models\Application\Box');
     }
 
     /**
@@ -73,7 +73,7 @@ class Application extends Model
 
     public function purchases()
     {
-        return $this->hasMany('\App\Models\Purchase');
+        return $this->hasMany('\App\Models\Application\Purchase');
     }
 
     /**
@@ -82,7 +82,7 @@ class Application extends Model
 
     public function addresses()
     {
-        return $this->hasMany('\App\Models\Address');
+        return $this->hasMany('\App\Models\Application\Address');
     }
 
     /**
@@ -91,7 +91,7 @@ class Application extends Model
 
     public function occupancies()
     {
-        return $this->hasMany('\App\Models\Occupancy');
+        return $this->hasMany('\App\Models\Application\Occupancy');
     }
 
     /**
@@ -100,7 +100,7 @@ class Application extends Model
 
     public function people()
     {
-        return $this->hasMany('\App\Models\Person');
+        return $this->hasMany('\App\Models\Application\Person');
     }
 
     /**
@@ -109,7 +109,7 @@ class Application extends Model
 
     public function businesses()
     {
-        return $this->hasMany('\App\Models\Business');
+        return $this->hasMany('\App\Models\Application\Business');
     }
 
     /**
@@ -118,7 +118,7 @@ class Application extends Model
 
     public function references()
     {
-        return $this->hasMany('\App\Models\Reference');
+        return $this->hasMany('\App\Models\Application\Reference');
     }
 
     /**
@@ -127,7 +127,7 @@ class Application extends Model
 
     public function assets()
     {
-        return $this->hasMany('\App\Models\Asset');
+        return $this->hasMany('\App\Models\Application\Asset');
     }
 
     /**
@@ -136,7 +136,7 @@ class Application extends Model
 
     public function liabilities()
     {
-        return $this->hasMany('\App\Models\Liability');
+        return $this->hasMany('\App\Models\Application\Liability');
     }
 
     /**
@@ -145,7 +145,7 @@ class Application extends Model
 
     public function incomes()
     {
-        return $this->hasMany('\App\Models\Income');
+        return $this->hasMany('\App\Models\Application\Income');
     }
 
     /**
@@ -154,7 +154,7 @@ class Application extends Model
 
     public function expenses()
     {
-        return $this->hasMany('\App\Models\Expense');
+        return $this->hasMany('\App\Models\Application\Expense');
     }
 
     /**

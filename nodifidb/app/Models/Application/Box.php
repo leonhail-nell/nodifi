@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -27,7 +27,7 @@ class Box extends Model
     ];
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application');
+        return $this->belongsTo('\App\Models\Application\Application');
     }
 
 }

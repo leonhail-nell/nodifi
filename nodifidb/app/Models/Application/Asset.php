@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -47,7 +47,7 @@ class Asset extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application');
+        return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
@@ -56,7 +56,7 @@ class Asset extends Model
 
     public function linker()
     {
-        return $this->hasOne('\App\Models\Linker', 'asset_id', 'id');
+        return $this->hasOne('\App\Models\Application\Linker', 'asset_id', 'id');
     }
 
     /**
@@ -65,7 +65,7 @@ class Asset extends Model
 
     public function businesses()
     {
-        return $this->morphedByMany('\App\Models\Business', 'assetable');
+        return $this->morphedByMany('\App\Models\Application\Business', 'assetable');
     }
 
     /**
@@ -74,7 +74,7 @@ class Asset extends Model
 
     public function people()
     {
-        return $this->morphedByMany('\App\Models\Person', 'assetable');
+        return $this->morphedByMany('\App\Models\Application\Person', 'assetable');
     }
 
     /**
@@ -83,7 +83,7 @@ class Asset extends Model
 
     public function address()
     {
-        return $this->belongsTo('\App\Models\Address');
+        return $this->belongsTo('\App\Models\Application\Address');
     }
 
      /**

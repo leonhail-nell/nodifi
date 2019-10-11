@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Reference extends Model
 {
-     /**
+
+    /**
      * Primary key type.
      *
      * @var string
@@ -19,10 +20,10 @@ class Reference extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'type_id'=>'integer',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'id'         => 'integer',
+        'type_id'    => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     /**
@@ -31,7 +32,7 @@ class Reference extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application');
+        return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
@@ -39,17 +40,17 @@ class Reference extends Model
      */
     public function parentLoans()
     {
-        return $this->morphedByMany('\App\Models\Loan', 'referenceable')
+        return $this->morphedByMany('\App\Models\Application\Loan', 'referenceable')
             ->withPivot('role_id');
     }
 
     public function address()
     {
-        return $this->belongsTo('\App\Models\Address');
+        return $this->belongsTo('\App\Models\Application\Address');
     }
 
     public function person()
     {
-        return $this->belongsTo('\App\Models\Person');
+        return $this->belongsTo('\App\Models\Application\Person');
     }
 }
