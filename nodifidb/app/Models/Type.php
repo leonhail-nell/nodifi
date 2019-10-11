@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -27,10 +27,10 @@ class Type extends Model
         'updated_at'=>'datetime',
         'deactivated_at'=>'datetime',
     ];
-    
+
 /*
 	// dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
-	
+
     public function loans()
     {
         return $this->hasMany('\App\Loan');
@@ -64,5 +64,5 @@ class Type extends Model
         return $this->hasMany('\App\Expense');
     }
 */
-    
+
 }

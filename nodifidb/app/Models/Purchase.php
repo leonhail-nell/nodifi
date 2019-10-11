@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -50,9 +50,9 @@ class Purchase extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
     public function application()
     {
-        return $this->belongsTo('\App\Application');
+        return $this->belongsTo('\App\Models\Application');
     }
 }

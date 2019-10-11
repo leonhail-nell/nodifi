@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -24,32 +24,32 @@ class Reference extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
     /**
      * Return Application attached
      */
-    
+
     public function application()
     {
-        return $this->belongsTo('\App\Application');
+        return $this->belongsTo('\App\Models\Application');
     }
-    
+
     /**
      * Return loans attached as parents to this person
      */
     public function parentLoans()
     {
-        return $this->morphedByMany('\App\Loan', 'referenceable')
+        return $this->morphedByMany('\App\Models\Loan', 'referenceable')
             ->withPivot('role_id');
     }
-    
+
     public function address()
     {
-        return $this->belongsTo('\App\Address');
+        return $this->belongsTo('\App\Models\Address');
     }
-    
+
     public function person()
     {
-        return $this->belongsTo('\App\Person');
+        return $this->belongsTo('\App\Models\Person');
     }
 }

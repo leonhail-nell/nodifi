@@ -1,10 +1,10 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Location extends Model
+class AppObject extends Model
 {
     /**
      * Primary key type.
@@ -14,18 +14,19 @@ class Location extends Model
     protected $keyType = 'bigInteger';
 
     /**
+     * Do not automatically manage timestamps by Eloquent.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
     'id'=>'integer',
-    'created_at'=>'datetime',
-    'updated_at'=>'datetime',
     'name'=>'string',
-    'postcode'=>'string',
-    'locality'=>'string',
-    'state_abr'=>'string',
-    'country'=>'string',
   ];
 }

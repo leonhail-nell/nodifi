@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -27,19 +27,19 @@ class Occupancy extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
     public function application()
     {
-        return $this->belongsTo('\App\Application');
+        return $this->belongsTo('\App\Models\Application');
     }
-    
+
     public function address()
     {
-        return $this->belongsTo('\App\Address');
+        return $this->belongsTo('\App\Models\Address');
     }
-    
+
     public function person()
     {
-        return $this->belongsTo('\App\Person');
+        return $this->belongsTo('\App\Models\Person');
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -50,7 +50,7 @@ class Person extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
     /**
      * Return application this person belongs to
      */
@@ -58,10 +58,10 @@ class Person extends Model
     {
         return $this->belongsTo('\App\Application');
     }
-    
+
 /*
 	// dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
-	
+
     public function type()
     {
         return $this->belongsTo('\App\Type');
@@ -73,75 +73,75 @@ class Person extends Model
      */
     public function addresses()
     {
-        return $this->morphToMany('\App\Address', 'addressable')
+        return $this->morphToMany('\App\Models\Address', 'addressable')
             ->withPivot('start_date', 'end_date', 'residential_situation_pvid');
     }
-    
+
     /**
      * Return incomes attached
      */
     public function incomes()
     {
-        return $this->morphToMany('\App\Income', 'incomeable')
+        return $this->morphToMany('\App\Models\Income', 'incomeable')
             ->withPivot('start_date', 'end_date', 'situation_pvid');
     }
-    
+
     /**
      * Return assets attached
      */
     public function assets()
     {
-        return $this->morphToMany('\App\Asset', 'assetable');
+        return $this->morphToMany('\App\Models\Asset', 'assetable');
     }
-    
+
     /**
      * Return liabilities attached
      */
     public function liabilities()
     {
-        return $this->morphToMany('\App\Liability', 'liabilityable');
+        return $this->morphToMany('\App\Models\Liability', 'liabilityable');
     }
-    
+
     /**
      * Return expenses attached
      */
     public function expenses()
     {
-        return $this->morphToMany('\App\Expense', 'expenseable');
+        return $this->morphToMany('\App\Models\Expense', 'expenseable');
     }
-    
+
     /**
      * Return occupancies attached
      */
     public function occupancies()
     {
-        return $this->hasMany('\App\Occupancy');
+        return $this->hasMany('\App\Models\Occupancy');
     }
-    
+
     /**
      * Return references attached
      */
     public function references()
     {
-        return $this->hasMany('\App\Reference');
+        return $this->hasMany('\App\Models\Reference');
     }
-    
+
     /**
      * Return businesses attached as parents to this person
      */
     public function parentBusinesses()
     {
-        return $this->morphedByMany('\App\Business', 'personable')
+        return $this->morphedByMany('\App\Models\Business', 'personable')
             ->withPivot('role_id');
     }
-    
+
     /**
      * Return loans attached as parents to this person
      */
     public function parentLoans()
     {
-        return $this->morphedByMany('\App\Loan', 'personable')
+        return $this->morphedByMany('\App\Models\Loan', 'personable')
             ->withPivot('role_id');
     }
-    
+
 }

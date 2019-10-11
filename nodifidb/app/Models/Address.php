@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -31,41 +31,41 @@ class Address extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
     public function application()
     {
-        return $this->belongsTo('\App\Application');
+        return $this->belongsTo('\App\Models\Application');
     }
-    
+
     public function businesses()
     {
-        return $this->morphedByMany('App\Business', 'addressable'); // dave note: businesses dont need the pivot data
+        return $this->morphedByMany('App\Models\Business', 'addressable'); // dave note: businesses dont need the pivot data
     }
-    
+
     public function references()
     {
-        return $this->hasMany('\App\Reference');
+        return $this->hasMany('\App\Models\Reference');
     }
 
     public function assets()
     {
-        return $this->hasMany('\App\Asset');
+        return $this->hasMany('\App\Models\Asset');
     }
-    
+
     public function expenses()
     {
-        return $this->hasMany('\App\Expense');
+        return $this->hasMany('\App\Models\Expense');
     }
-    
+
     public function incomes()
     {
-        return $this->hasMany('\App\Income');
+        return $this->hasMany('\App\Models\Income');
     }
-    
+
     public function occupancies()
     {
-        return $this->hasMany('\App\Occupancy');
+        return $this->hasMany('\App\Models\Occupancy');
     }
-    
+
 
 }

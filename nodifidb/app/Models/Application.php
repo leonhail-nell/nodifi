@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
@@ -14,11 +14,11 @@ class Application extends Model
      * @var string
      */
     protected $keyType = 'bigInteger';
-    
+
     /**
      *  Setup model event hooks for guid
      */
-     
+
     public static function boot()
     {
         parent::boot();
@@ -39,124 +39,124 @@ class Application extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
     /**
      * Return user attached
      */
 
     public function user()
     {
-        return $this->belongsTo('\App\User');
+        return $this->belongsTo('\App\Models\User');
     }
-    
+
     /**
      * Return loan attached
      */
-    
+
     public function loan()
     {
-        return $this->hasOne('\App\Loan');
+        return $this->hasOne('\App\Models\Loan');
     }
-    
+
     /**
      * Return box attached
      */
-    
+
     public function box()
     {
-        return $this->hasOne('\App\Box');
+        return $this->hasOne('\App\Models\Box');
     }
-    
+
     /**
      * Return purchases attached
      */
-    
+
     public function purchases()
     {
-        return $this->hasMany('\App\Purchase');
+        return $this->hasMany('\App\Models\Purchase');
     }
-    
+
     /**
      * Return addresses attached
      */
-    
+
     public function addresses()
     {
-        return $this->hasMany('\App\Address');
+        return $this->hasMany('\App\Models\Address');
     }
-    
+
     /**
      * Return occupancies attached
      */
-    
+
     public function occupancies()
     {
-        return $this->hasMany('\App\Occupancy');
+        return $this->hasMany('\App\Models\Occupancy');
     }
-    
+
     /**
      * Return people attached
      */
-    
+
     public function people()
     {
-        return $this->hasMany('\App\Person');
+        return $this->hasMany('\App\Models\Person');
     }
-    
+
     /**
      * Return businesses attached
      */
-    
+
     public function businesses()
     {
-        return $this->hasMany('\App\Business');
+        return $this->hasMany('\App\Models\Business');
     }
-    
+
     /**
      * Return occupancies attached
      */
-    
+
     public function references()
     {
-        return $this->hasMany('\App\Reference');
+        return $this->hasMany('\App\Models\Reference');
     }
-    
+
     /**
      * Return assets attached
      */
-    
+
     public function assets()
     {
-        return $this->hasMany('\App\Asset');
+        return $this->hasMany('\App\Models\Asset');
     }
-    
+
     /**
      * Return liabilities attached
      */
-    
+
     public function liabilities()
     {
-        return $this->hasMany('\App\Liability');
+        return $this->hasMany('\App\Models\Liability');
     }
-    
+
     /**
      * Return incomes attached
      */
-    
+
     public function incomes()
     {
-        return $this->hasMany('\App\Income');
+        return $this->hasMany('\App\Models\Income');
     }
-    
+
     /**
      * Return expenses attached
      */
-    
+
     public function expenses()
     {
-        return $this->hasMany('\App\Expense');
+        return $this->hasMany('\App\Models\Expense');
     }
-    
+
     /**
      * Return all members as a Collection (or just those specified in filter)
      *
@@ -167,15 +167,15 @@ class Application extends Model
      * $application->members(["people", "businesses"]); get people and businesses only
      *
      */
-     
+
     public function members($filter=null) : Collection
     {
 
-		
+
 		if (!$filter) // include all by default
 		{
 			$filter = [
-						"loans", 
+						"loans",
 						"boxes",
 						"purchase",
 						"businesses",
@@ -189,152 +189,152 @@ class Application extends Model
 						"incomes",
 						];
 		}
-		
-		
+
+
 		$members = collect();
-		
-		// loan	(one)				
-		
-		if (in_array("loans", $filter)) 
+
+		// loan	(one)
+
+		if (in_array("loans", $filter))
 		{
 			$loans = $this->loan()->get();
-			foreach ($loans as $attributes) 
+			foreach ($loans as $attributes)
 			{
-				$members->add($this->formatMember("loans", $attributes)); 
+				$members->add($this->formatMember("loans", $attributes));
 			}
 		}
 
-		
+
 		// businesses (many)
-		
-		if (in_array("businesses", $filter)) 
+
+		if (in_array("businesses", $filter))
 		{
 			$businesses = $this->businesses()->get();
-			foreach ($businesses as $attributes) 
+			foreach ($businesses as $attributes)
 			{
-				$members->add($this->formatMember("businesses", $attributes)); 
+				$members->add($this->formatMember("businesses", $attributes));
 			}
 		}
-	
+
 		// people (many)
-		
-		if (in_array("people", $filter)) 
+
+		if (in_array("people", $filter))
 		{
 			$people = $this->people()->get();
-			foreach ($people as $attributes) 
+			foreach ($people as $attributes)
 			{
-				$members->add($this->formatMember("people", $attributes)); 
+				$members->add($this->formatMember("people", $attributes));
 			}
 		}
-		
+
 		// references (many)
-		
-		if (in_array("references", $filter)) 
+
+		if (in_array("references", $filter))
 		{
 			$references = $this->references()->get();
-			foreach ($references as $attributes) 
+			foreach ($references as $attributes)
 			{
-				$members->add($this->formatMember("references", $attributes)); 
+				$members->add($this->formatMember("references", $attributes));
 			}
 		}
-		
+
 		// box (one)
-		
-		if (in_array("boxes", $filter)) 
+
+		if (in_array("boxes", $filter))
 		{
 			$boxes = $this->box()->get();
-			foreach ($boxes as $attributes) 
+			foreach ($boxes as $attributes)
 			{
-				$members->add($this->formatMember("boxes", $attributes)); 
+				$members->add($this->formatMember("boxes", $attributes));
 			}
 		}
-		
+
 		// purchases (many)
-		
-		if (in_array("purchases", $filter)) 
+
+		if (in_array("purchases", $filter))
 		{
 			$purchases = $this->purchases()->get();
-			foreach ($purchases as $attributes) 
+			foreach ($purchases as $attributes)
 			{
-				$members->add($this->formatMember("purchases", $attributes)); 
+				$members->add($this->formatMember("purchases", $attributes));
 			}
 		}
-		
+
 		// occupancies (many)
-		
-		if (in_array("occupancies", $filter)) 
+
+		if (in_array("occupancies", $filter))
 		{
 			$occupancies = $this->occupancies()->get();
-			foreach ($occupancies as $attributes) 
+			foreach ($occupancies as $attributes)
 			{
-				$members->add($this->formatMember("occupancies", $attributes)); 
+				$members->add($this->formatMember("occupancies", $attributes));
 			}
 		}
-		
+
 		// addresses (many)
-		
-		if (in_array("addresses", $filter)) 
+
+		if (in_array("addresses", $filter))
 		{
 			$addresses = $this->addresses()->get();
-			foreach ($addresses as $attributes) 
+			foreach ($addresses as $attributes)
 			{
-				$members->add($this->formatMember("addresses", $attributes)); 
+				$members->add($this->formatMember("addresses", $attributes));
 			}
 		}
-		
+
 		// assets (many)
-		
-		if (in_array("assets", $filter)) 
+
+		if (in_array("assets", $filter))
 		{
 			$assets = $this->assets()->get();
-			foreach ($assets as $attributes) 
+			foreach ($assets as $attributes)
 			{
-				$members->add($this->formatMember("assets", $attributes)); 
+				$members->add($this->formatMember("assets", $attributes));
 			}
-		}				
-		
+		}
+
 		// liabilities (many)
-		
-		if (in_array("liabilities", $filter)) 
+
+		if (in_array("liabilities", $filter))
 		{
 			$liabilities = $this->liabilities()->get();
-			foreach ($liabilities as $attributes) 
+			foreach ($liabilities as $attributes)
 			{
-				$members->add($this->formatMember("liabilities", $attributes)); 
+				$members->add($this->formatMember("liabilities", $attributes));
 			}
-		}				
-		
+		}
+
 		// incomes (many)
-		
-		if (in_array("incomes", $filter)) 
+
+		if (in_array("incomes", $filter))
 		{
 			$incomes = $this->incomes()->get();
-			foreach ($incomes as $attributes) 
+			foreach ($incomes as $attributes)
 			{
-				$members->add($this->formatMember("incomes", $attributes)); 
+				$members->add($this->formatMember("incomes", $attributes));
 			}
-		}				
-		
+		}
+
 		// expenses (many)
-		
-		if (in_array("expenses", $filter)) 
+
+		if (in_array("expenses", $filter))
 		{
 			$expenses = $this->expenses()->get();
-			foreach ($expenses as $attributes) 
+			foreach ($expenses as $attributes)
 			{
-				$members->add($this->formatMember("expenses", $attributes)); 
+				$members->add($this->formatMember("expenses", $attributes));
 			}
-		}	
-	
+		}
+
 	    return $members;
-	    
+
     }
-	
+
 	private function formatMember($type, $attributes) {
-		
+
 		return [
-				"id" => $attributes->id, 
-				"type" => $type, 
+				"id" => $attributes->id,
+				"type" => $type,
 				"attributes" => $attributes
 				];
 	}

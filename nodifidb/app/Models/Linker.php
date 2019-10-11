@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -23,21 +23,21 @@ class Linker extends Model
 
     public function asset()
     {
-        return $this->belongsTo('\App\Asset', 'asset_id', 'id');
+        return $this->belongsTo('\App\Models\Asset', 'asset_id', 'id');
     }
 
     public function liability()
     {
-        return $this->belongsTo('\App\Liability', 'liability_id', 'id');
+        return $this->belongsTo('\App\Models\Liability', 'liability_id', 'id');
     }
 
     public function income()
     {
-        return $this->belongsTo('\App\Income', 'income_id', 'id');
+        return $this->belongsTo('\App\Models\Income', 'income_id', 'id');
     }
 
     public function expense()
     {
-        return $this->belongsTo('\App\Expense', 'expense_id', 'id');
+        return $this->belongsTo('\App\Models\Expense', 'expense_id', 'id');
     }
 }

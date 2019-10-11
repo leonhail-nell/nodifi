@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -43,46 +43,46 @@ class Loan extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
     public function application()
     {
-        return $this->belongsTo('\App\Application');
+        return $this->belongsTo('\App\Models\Application');
     }
-    
-    
+
+
 /*
 	// dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
-	
+
     public function type()
     {
         return $this->belongsTo('\App\Type');
     }
 */
-    
+
     /**
      * Return businesses attached as children to this loan
      */
     public function businesses()
     {
-        return $this->morphToMany('\App\Business', 'businessable')
+        return $this->morphToMany('\App\Models\Business', 'businessable')
             ->withPivot('role_id');
     }
-    
+
     /**
      * Return people attached as children to this loan
      */
     public function people()
     {
-        return $this->morphToMany('\App\Person', 'personable')
+        return $this->morphToMany('\App\Models\Person', 'personable')
             ->withPivot('role_id');
     }
-    
+
     /**
      * Return references attached as children to this loan
      */
     public function references()
     {
-        return $this->morphToMany('\App\Reference', 'referenceable')
+        return $this->morphToMany('\App\Models\Reference', 'referenceable')
             ->withPivot('role_id');
     }
 }
