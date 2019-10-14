@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models\Application;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Location extends Model
+{
+
+    /**
+     * Primary key type.
+     *
+     * @var string
+     */
+    protected $keyType = 'bigInteger';
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'         => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'name'       => 'string',
+        'postcode'   => 'string',
+        'locality'   => 'string',
+        'state_abr'  => 'string',
+        'country'    => 'string',
+    ];
+}

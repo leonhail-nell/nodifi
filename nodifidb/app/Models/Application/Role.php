@@ -1,11 +1,12 @@
 <?php
 
-namespace App;
+namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
+
     /**
      * Primary key type.
      *
@@ -26,7 +27,7 @@ class Role extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'name'=>'string',
+        'id'   => 'integer',
+        'name' => 'string',
     ];
 }
