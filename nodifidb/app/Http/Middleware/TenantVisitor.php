@@ -16,12 +16,12 @@ class TenantVisitor
      */
     public function handle($request, Closure $next)
     {
-        $visitor_domain = explode('//',$request->fullUrl())[1];
-        $isTenant = Domain::where('domain', $visitor_domain)->first();
-
-        if($isTenant) {
-            return redirect('/no-tenant-page');
-        }
+//        $visitor_domain = explode('//',$request->fullUrl())[1];
+//        $isTenant = Domain::where('domain', $visitor_domain)->first();
+//
+//        if($isTenant) {
+//            return redirect('/no-tenant-page');
+//        }
 
         return $next($request);
     }
