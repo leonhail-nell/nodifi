@@ -11,6 +11,7 @@ class UsersController extends Controller
 {
     public function create(Request $request)
     {
+        dd();
         $response = [];
 
         if($user = User::insert([
