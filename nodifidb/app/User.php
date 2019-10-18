@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models\Application;
 
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -42,10 +42,10 @@ class User extends Authenticatable
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
     public function applications()
     {
         return $this->hasOne('\App\Models\Application', 'user_id', 'id');
     }
-    
+
 }

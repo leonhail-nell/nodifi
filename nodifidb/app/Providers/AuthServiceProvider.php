@@ -30,6 +30,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
         Passport::routes();
+        Passport::$keyPath = storage_path('/');
         Passport::useTokenModel(Token::class);
         Passport::useClientModel(Client::class);
         Passport::useAuthCodeModel(AuthCode::class);
