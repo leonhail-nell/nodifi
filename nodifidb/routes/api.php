@@ -13,6 +13,15 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/user', function (Request $request) {
-    return $request->user();
+//Route::middleware('auth:api')->get('/user', function (Request $request) {
+//    return $request->user();
+//});
+
+use Stancl\Tenancy\Middleware\InitializeTenancy;
+
+Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], function () {
+    Route::post('login', 'Api\v1\UsersController@auth');
+    Route::group(['middleware' => ['auth:api', 'json.api']], function () {
+        Route::post('users', 'Api\v1\UsersController@create');
+    });
 });
