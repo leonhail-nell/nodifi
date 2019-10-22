@@ -40,6 +40,9 @@ class Application extends Model
         'updated_at'=>'datetime',
     ];
 
+    // default `type`
+    public $type = 'applications';
+
     /**
      * Return user attached
      */

@@ -42,10 +42,13 @@ class User extends Authenticatable
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
+    // default `type`
+    public $type = 'people';
+
     public function applications()
     {
         return $this->hasOne('\App\Models\Application', 'user_id', 'id');
     }
-    
+
 }

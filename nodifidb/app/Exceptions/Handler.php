@@ -72,11 +72,13 @@ class Handler extends ExceptionHandler
     {
         $path_arr = explode("\\", $file);
 
-        foreach($path_arr as $k => $v) {
-            if($v == 'app') {
-                break;
-            } else {
-                unset($path_arr[$k]);
+        if(in_array('app', $path_arr) || in_array('vendor', $path_arr)) {
+            foreach($path_arr as $k => $v) {
+                if($v == 'app' || $v == 'vendor') {
+                    break;
+                } else {
+                    unset($path_arr[$k]);
+                }
             }
         }
 

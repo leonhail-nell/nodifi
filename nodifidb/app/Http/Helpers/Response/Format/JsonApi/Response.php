@@ -11,10 +11,13 @@ class Response
     protected $jsonapi;
     protected $links;
     protected $included;
+    //custom vars
+    protected $response;
 
-    public function __construct()
+    public function __construct($model = null)
     {
         $this->errors = new Errors();
+        $this->data   = new Data($model);
     }
 
     public function setErrorFields($field, $val)
@@ -22,12 +25,22 @@ class Response
         $this->errors->set($field, $val);
     }
 
-    public function response()
+    public function new()
     {
-        if($this->errors->hasErrors()) {
-            return $this->errors->response();
+        $response['id']   = $this->response['id'];
+        $response['tyoe'] = $this->response['type'];
+
+        return $this->response($response);
+    }
+
+    public function response($alteredResponse = null)
+    {
+        if ($this->errors->hasErrors()) {
+            $this->response = $this->errors->response();
+        } else {
+            $this->response = $this->data->response();
         }
 
-        return 'sample success';
+        return $this->response;
     }
 }
