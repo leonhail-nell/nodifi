@@ -21,12 +21,13 @@ class JsonApiValidator
         $class = explode('@', $routeAction['uses'])[0];
         $controller = new $class;
         $validations_variable = $request->route()->getActionMethod() . '_validations';
-        $validations = $controller->$validations_variable;
 
         $validator = new \App\Http\Helpers\Validators\JSONApi();
 
-        if(!$validator->validate($request, $validations)) {
-            return Response::make($validator->errors(), 400);
+        if(isset($controller->$validations_variable)) {
+            if(!$validator->validate($request, $controller->$validations_variable)) {
+                return Response::make($validator->errors(), 400);
+            }
         }
 
         return $next($request);

@@ -44,7 +44,9 @@ class User extends Authenticatable
     ];
 
     // default `type`
-    public $type = 'people';
+    public $type = 'users';
+    // base `route`
+    public $baseRoute = 'users';
 
     public function applications()
     {

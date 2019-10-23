@@ -25,20 +25,29 @@ class Response
         $this->errors->set($field, $val);
     }
 
-    public function new()
+    private function new()
     {
-        $response['id']   = $this->response['id'];
-        $response['tyoe'] = $this->response['type'];
-
-        return $this->response($response);
+        if (isset($this->response['data']['attributes'])) {
+            unset($this->response['data']['attributes']);
+        }
+        if (isset($this->response['data']['links'])) {
+            unset($this->response['data']['links']);
+        }
+        if (isset($this->response['data']['relationships'])) {
+            unset($this->response['data']['relationships']);
+        }
     }
 
-    public function response($alteredResponse = null)
+    public function response($new = false)
     {
         if ($this->errors->hasErrors()) {
             $this->response = $this->errors->response();
         } else {
             $this->response = $this->data->response();
+        }
+
+        if ($new) {
+            $this->new();
         }
 
         return $this->response;
