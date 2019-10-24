@@ -12,16 +12,45 @@ class JSONApi
 
     public function validate($request, $validations)
     {
-        $validator = Validator::make($request->all(), $validations);
-
-        if ($validator->fails()) {
-            $this->errors = $this->responseFormat($validator->errors());
+        if ( ! $this->isValidJsonApiRequestFormat($request->all())) {
+            $this->errors = $this->responseFailJsonApiFormat();
             return false;
         }
+
+        $attributes = isset($request->data['attributes']) ? $request->data['attributes'] : [];
+
+        $validator = Validator::make($attributes, $validations);
+
+        if ($validator->fails()) {
+            $this->errors = $this->responseValidationFails($validator->errors());
+            return false;
+        }
+
         return true;
     }
 
-    private function responseFormat($errors)
+    private function isValidJsonApiRequestFormat($inputs)
+    {
+        if (isset($inputs['data'])) {
+            if (isset($inputs['data']['type'])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function responseFailJsonApiFormat()
+    {
+        $response = new Response();
+        $response->setErrorFields('code', '400');
+        $response->setErrorFields('title', 'Bad Request');
+        $response->setErrorFields('details', 'Request payload must be wrapped by `data` key and have at least `type` member');
+
+        return $response->response();
+    }
+
+
+    private function responseValidationFails($errors)
     {
         $response = new Response();
         $response->setErrorFields('code', '400');

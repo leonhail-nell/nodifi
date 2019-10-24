@@ -30,6 +30,8 @@ class JsonApiValidator
             }
         }
 
+
+
         return $next($request);
     }
 }
