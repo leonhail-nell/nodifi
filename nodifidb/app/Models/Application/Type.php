@@ -31,6 +31,8 @@ class Type extends Model
 
     // default `type`
     public $type = 'types';
+    // base `route`
+    public $baseRoute = 'types';
 
     /*
         // dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.

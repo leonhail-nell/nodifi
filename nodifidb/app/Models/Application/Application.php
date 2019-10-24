@@ -42,6 +42,8 @@ class Application extends Model
 
     // default `type`
     public $type = 'applications';
+    // base `route`
+    public $baseRoute = 'applications';
 
     /**
      * Return user attached

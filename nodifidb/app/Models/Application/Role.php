@@ -30,4 +30,9 @@ class Role extends Model
         'id'   => 'integer',
         'name' => 'string',
     ];
+
+    // default `type`
+    public $type = 'roles';
+    // base `route`
+    public $baseRoute = 'roles';
 }

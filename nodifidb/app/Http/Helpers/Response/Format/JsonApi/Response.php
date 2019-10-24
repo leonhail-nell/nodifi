@@ -20,6 +20,13 @@ class Response
         $this->data   = new Data($model);
     }
 
+    public function init($model)
+    {
+        $this->data   = new Data($model);
+
+        return $this;
+    }
+
     public function setErrorFields($field, $val)
     {
         $this->errors->set($field, $val);

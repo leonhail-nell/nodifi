@@ -50,7 +50,7 @@ Class Data
 
     private function format($data, $refData = false)
     {
-        $reference_data = $refData ?? $this->initial_data;
+        $reference_data = $refData ? $refData : $this->initial_data;
 
         $response['id']         = $reference_data->id;
         $response['type']       = isset($reference_data->type) ? $reference_data->type : 'uncategorized';

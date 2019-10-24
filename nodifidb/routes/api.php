@@ -24,5 +24,8 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
     Route::group(['middleware' => ['auth:api', 'json.api', 'json.api.validation']], function () {
         Route::get('users', 'Api\v1\UsersController@list');
         Route::post('users', 'Api\v1\UsersController@create')->name('users');
+        Route::post('applications', 'Api\v1\ApplicationsController@create')->name('applications');
+        Route::post('types', 'Api\v1\TypesController@create')->name('types');
+        Route::post('roles', 'Api\v1\RolesController@create')->name('roles');
     });
 });
