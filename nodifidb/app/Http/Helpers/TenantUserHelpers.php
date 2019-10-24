@@ -33,6 +33,7 @@ class TenantUserHelpers
         $user = User::where('email', $email)->first();
         if ($user) {
             if (Hash::check($password, $user->password)) {
+                $this->user         = $user;
                 $this->isAuthorized = true;
             }
         }
@@ -67,8 +68,8 @@ class TenantUserHelpers
                 'client_id'     => $credentials->client_id,
                 'client_secret' => $credentials->client_secret,
                 'grant_type'    => 'password',
-                'username'      => env('ADMIN_EMAIL'),
-                'password'      => env('ADMIN_PASSWORD')
+                'username'      => $credentials->username,
+                'password'      => $credentials->password
             ]
         ]);
 

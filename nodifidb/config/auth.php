@@ -70,6 +70,11 @@ return [
             'driver' => 'eloquent',
             'model' => App\User::class,
         ],
+        'tenant_users' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Application\User::class,
+        ],
+
 
         // 'users' => [
         //     'driver' => 'database',

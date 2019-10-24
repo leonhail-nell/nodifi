@@ -12,6 +12,20 @@ use Illuminate\Support\Facades\Hash;
 class UsersController extends Controller
 {
 
+    public $create_validations = [
+        'name'     => 'required',
+        'email'    => 'required|email|unique:users',
+        'password' => 'required'
+    ];
+
+    public function list(Request $request)
+    {
+        dd($request->user());
+        $users = User::all();
+
+        return $this->jsonApi->init($users)->response();
+    }
+
     public function create(Request $request)
     {
         $response = [];
@@ -34,17 +48,14 @@ class UsersController extends Controller
     {
         $tenantUser = new TenantUserHelpers();
 
-        if ($tenantUser->isAuthorized($request->username, $request->password)) {
+        $credentials                = new \stdClass();
+        $credentials->client_id     = $request->client_id;
+        $credentials->client_secret = $request->client_secret;
+        $credentials->username      = $request->username;
+        $credentials->password      = $request->password;
 
-            $credentials                = new \stdClass();
-            $credentials->client_id     = $request->client_id;
-            $credentials->client_secret = $request->client_secret;
-
-            $response['oauth_authorization'] = json_decode($tenantUser->getApiAuthorizationFields($request->fullUrl(), $credentials));
-            $response['tenant_domain'] = $tenantUser->domain;
-        } else {
-            $response['error']['message'] = 'Invalid credentials';
-        }
+        $response['oauth_authorization'] = json_decode($tenantUser->getApiAuthorizationFields($request->fullUrl(), $credentials));
+        $response['tenant_domain']       = $tenantUser->domain;
 
         return $response;
     }
