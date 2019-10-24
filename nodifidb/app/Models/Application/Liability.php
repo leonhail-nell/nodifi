@@ -39,6 +39,11 @@ class Liability extends Model
         'updated_at'                 => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'liabilities';
+    // base `route`
+    public $baseRoute = 'liabilities';
+
     /**
      * Return Application attached
      */

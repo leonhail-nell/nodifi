@@ -26,6 +26,11 @@ class Reference extends Model
         'updated_at' => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'references';
+    // base `route`
+    public $baseRoute = 'references';
+
     /**
      * Return Application attached
      */

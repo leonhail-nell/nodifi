@@ -17,18 +17,15 @@ class UsersController extends Controller
         'password' => 'required'
     ];
 
-    public function list(Request $request)
+    public function list()
     {
-        $users = User::all();
-
-        return $this->jsonApi->init($users)->response();
+        return $this->jsonApi->init(User::all())->response();
     }
 
     public function create(Request $request)
     {
-        $user = new User();
-        $user->name = $request->name;
-        $user->email = $request->email;
+        $user           = new User();
+        $user           = $this->parseInputForInsert($user, $request->data['attributes']);
         $user->password = Hash::make($request->password);
         $user->save();
 

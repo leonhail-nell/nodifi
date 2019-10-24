@@ -29,6 +29,11 @@ class Occupancy extends Model
         'updated_at'                 => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'occupancies';
+    // base `route`
+    public $baseRoute = 'occupancies';
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

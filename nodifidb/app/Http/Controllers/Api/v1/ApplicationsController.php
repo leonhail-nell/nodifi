@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class ApplicationsController extends Controller
 {
+    public function list()
+    {
+        return $this->jsonApi->init(Application::all())->response();
+    }
+
     public function create(Request $request)
     {
         $application = new Application();

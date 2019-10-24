@@ -52,6 +52,11 @@ class Purchase extends Model
         'updated_at'              => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'purchases';
+    // base `route`
+    public $baseRoute = 'purchases';
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

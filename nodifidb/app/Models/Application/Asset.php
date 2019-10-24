@@ -41,6 +41,11 @@ class Asset extends Model
         'updated_at'=>'datetime',
     ];
 
+    // default `type`
+    public $type = 'assets';
+    // base `route`
+    public $baseRoute = 'assets';
+
     /**
      * Return Application attached
      */

@@ -29,4 +29,9 @@ class Location extends Model
         'state_abr'  => 'string',
         'country'    => 'string',
     ];
+
+    // default `type`
+    public $type = 'locations';
+    // base `route`
+    public $baseRoute = 'locations';
 }

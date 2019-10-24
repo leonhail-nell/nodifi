@@ -38,6 +38,11 @@ class Business extends Model
         'updated_at'                        => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'businesses';
+    // base `route`
+    public $baseRoute = 'businesses';
+
     /**
      * Return application this business belongs to
      */

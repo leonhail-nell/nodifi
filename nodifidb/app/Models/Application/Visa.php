@@ -32,4 +32,9 @@ class Visa extends Model
         'name'             => 'string',
         'home_affairs_url' => 'string',
     ];
+
+    // default `type`
+    public $type = 'visas';
+    // base `route`
+    public $baseRoute = 'visas';
 }

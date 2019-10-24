@@ -65,6 +65,10 @@ class Income extends Model
         'updated_at'                        => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'incomes';
+    // base `route`
+    public $baseRoute = 'incomes';
 
     /**
      * Return Application attached

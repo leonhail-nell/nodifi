@@ -32,6 +32,11 @@ class Address extends Model
         'updated_at'=>'datetime',
     ];
 
+    // default `type`
+    public $type = 'addresses';
+    // base `route`
+    public $baseRoute = 'addresses';
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

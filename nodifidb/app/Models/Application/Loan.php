@@ -44,6 +44,11 @@ class Loan extends Model
         'updated_at'                       => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'loans';
+    // base `route`
+    public $baseRoute = 'loans';
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

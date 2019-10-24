@@ -12,6 +12,11 @@ class TypesController extends Controller
         'name' => 'required|string|unique:types'
     ];
 
+    public function list()
+    {
+        return $this->jsonApi->init(Type::all())->response();
+    }
+
     public function create(Request $request)
     {
         $type = new Type();

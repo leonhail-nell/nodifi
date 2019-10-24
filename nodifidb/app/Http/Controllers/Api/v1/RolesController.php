@@ -12,6 +12,11 @@ class RolesController extends Controller
         'name' => 'required|string|unique:roles'
     ];
 
+    public function list()
+    {
+        return $this->jsonApi->init(Role::all())->response();
+    }
+
     public function create(Request $request)
     {
         $role = new Role();

@@ -25,6 +25,12 @@ class Box extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
+
+    // default `type`
+    public $type = 'boxes';
+    // base `route`
+    public $baseRoute = 'boxes';
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

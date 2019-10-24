@@ -45,6 +45,11 @@ class Expense extends Model
         'updated_at'                   => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'expenses';
+    // base `route`
+    public $baseRoute = 'expenses';
+
 
     /**
      * Return Application attached

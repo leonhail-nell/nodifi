@@ -52,6 +52,11 @@ class Person extends Model
         'updated_at'                            => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'people';
+    // base `route`
+    public $baseRoute = 'people';
+
     /**
      * Return application this person belongs to
      */

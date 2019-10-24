@@ -22,6 +22,11 @@ class Linker extends Model
         'updated_at'   => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'linkers';
+    // base `route`
+    public $baseRoute = 'linkers';
+
     public function asset()
     {
         return $this->belongsTo('\App\Models\Application\Asset', 'asset_id', 'id');
