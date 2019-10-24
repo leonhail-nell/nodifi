@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Helpers\TenantUserHelpers;
 use Illuminate\Http\Request;
 use App\Models\Application\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
@@ -20,7 +19,6 @@ class UsersController extends Controller
 
     public function list(Request $request)
     {
-        dd($request->user());
         $users = User::all();
 
         return $this->jsonApi->init($users)->response();
@@ -28,20 +26,13 @@ class UsersController extends Controller
 
     public function create(Request $request)
     {
-        $response = [];
+        $user = new User();
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->password = Hash::make($request->password);
+        $user->save();
 
-        if ($user = User::insertGetId([
-            'name'     => $request->name,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password)
-        ])) {
-            $response['type'] = 'user';
-            $response['id']   = $user;
-        } else {
-            $response['error'] = 'Some error';
-        }
-
-        return $response;
+        return $this->jsonApi->init($user)->response(true);
     }
 
     public function auth(Request $request)

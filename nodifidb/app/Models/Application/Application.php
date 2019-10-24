@@ -40,6 +40,11 @@ class Application extends Model
         'updated_at'=>'datetime',
     ];
 
+    // default `type`
+    public $type = 'applications';
+    // base `route`
+    public $baseRoute = 'applications';
+
     /**
      * Return user attached
      */

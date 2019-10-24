@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Controllers\Api\v1;
+
+use App\Http\Controllers\Controller;
+use App\Models\Application\Type;
+use Illuminate\Http\Request;
+
+class TypesController extends Controller
+{
+    public $create_validations = [
+        'name' => 'required|string|unique:types'
+    ];
+
+    public function create(Request $request)
+    {
+        $type = new Type();
+        $type->name = $request->name;
+        $type->save();
+
+        return $this->jsonApi->init($type)->response(true);
+    }
+}
