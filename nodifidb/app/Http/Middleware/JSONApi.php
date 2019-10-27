@@ -8,8 +8,11 @@ use Closure;
 class JSONApi
 {
 
-    private $content_type = 'application/vnd.api+json';
-    private $accept = 'application/vnd.api+json';
+//    private $content_type = 'application/vnd.api+json';
+//    private $accept = 'application/vnd.api+json';
+
+    private $content_type = 'application/json';
+    private $accept = 'application/json';
 
     /**
      * Handle an incoming request.
