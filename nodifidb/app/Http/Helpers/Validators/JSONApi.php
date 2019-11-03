@@ -10,20 +10,36 @@ class JSONApi
 
     protected $errors;
 
-    public function validate($request, $validations)
+    public function validate($request, $controller, $validations)
     {
-        if ( ! $this->isValidJsonApiRequestFormat($request->all())) {
-            $this->errors = $this->responseFailJsonApiFormat();
-            return false;
-        }
-
         $attributes = isset($request->data['attributes']) ? $request->data['attributes'] : [];
 
-        $validator = Validator::make($attributes, $validations);
+        switch ($request->method()) {
+            case 'GET':
+                if(count($attributes) > 0) {
+                    if ( ! $this->isValidJsonApiRequestFormat($request->all())) {
+                        $this->errors = $this->responseFailJsonApiFormat();
+                        return false;
+                    }
+                }
+                break;
+            case 'POST':
+            case 'PUT':
+            case 'Delete':
+                if ( ! $this->isValidJsonApiRequestFormat($request->all())) {
+                    $this->errors = $this->responseFailJsonApiFormat();
+                    return false;
+                }
+            break;
+        }
 
-        if ($validator->fails()) {
-            $this->errors = $this->responseValidationFails($validator->errors());
-            return false;
+        if(isset($controller->$validations)) {
+            $validator = Validator::make($attributes, $controller->$validations);
+
+            if ($validator->fails()) {
+                $this->errors = $this->responseValidationFails($validator->errors());
+                return false;
+            }
         }
 
         return true;
