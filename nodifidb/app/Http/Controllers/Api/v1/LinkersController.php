@@ -16,7 +16,7 @@ class LinkersController extends Controller
     public function create(Request $request)
     {
         $linker = new Linker();
-        $linker = $this->parseInputForInsert($linker, $request->data['attributes']);
+        $linker = $this->mapInputToModelFields($linker, $request->data['attributes']);
         $linker->save();
 
         return $this->jsonApi->init($linker)->response(true);

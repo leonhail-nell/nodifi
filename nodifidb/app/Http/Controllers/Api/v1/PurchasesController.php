@@ -16,7 +16,7 @@ class PurchasesController extends Controller
     public function create(Request $request)
     {
         $purchase = new Purchase();
-        $purchase = $this->parseInputForInsert($purchase, $request->data['attributes']);
+        $purchase = $this->mapInputToModelFields($purchase, $request->data['attributes']);
         $purchase->save();
 
         return $this->jsonApi->init($purchase)->response(true);

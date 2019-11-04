@@ -16,7 +16,7 @@ class AssetsController extends Controller
     public function create(Request $request)
     {
         $asset = new Asset();
-        $asset = $this->parseInputForInsert($asset, $request->data['attributes']);
+        $asset = $this->mapInputToModelFields($asset, $request->data['attributes']);
         $asset->save();
 
         return $this->jsonApi->init($asset)->response(true);

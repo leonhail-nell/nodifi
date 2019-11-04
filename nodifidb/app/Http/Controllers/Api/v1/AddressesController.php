@@ -17,7 +17,7 @@ class AddressesController extends Controller
     public function create(Request $request)
     {
         $address = new Address();
-        $address = $this->parseInputForInsert($address, $request->data['attributes']);
+        $address = $this->mapInputToModelFields($address, $request->data['attributes']);
         $address->save();
 
         return $this->jsonApi->init($address)->response(true);

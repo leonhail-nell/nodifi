@@ -16,7 +16,7 @@ class IncomesController extends Controller
     public function create(Request $request)
     {
         $incomes = new Income();
-        $incomes = $this->parseInputForInsert($incomes, $request->data['attributes']);
+        $incomes = $this->mapInputToModelFields($incomes, $request->data['attributes']);
         $incomes->save();
 
         return $this->jsonApi->init($incomes)->response(true);

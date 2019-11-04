@@ -16,7 +16,7 @@ class ExpensesController extends Controller
     public function create(Request $request)
     {
         $expense = new Expense();
-        $expense = $this->parseInputForInsert($expense, $request->data['attributes']);
+        $expense = $this->mapInputToModelFields($expense, $request->data['attributes']);
         $expense->save();
 
         return $this->jsonApi->init($expense)->response(true);

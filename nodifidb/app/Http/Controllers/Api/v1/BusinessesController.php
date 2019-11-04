@@ -16,7 +16,7 @@ class BusinessesController extends Controller
     public function create(Request $request)
     {
         $business = new Business();
-        $business = $this->parseInputForInsert($business, $request->data['attributes']);
+        $business = $this->mapInputToModelFields($business, $request->data['attributes']);
         $business->save();
 
         return $this->jsonApi->init($business)->response(true);

@@ -16,7 +16,7 @@ class LiabilitiesController extends Controller
     public function create(Request $request)
     {
         $liability = new Liability();
-        $liability = $this->parseInputForInsert($liability, $request->data['attributes']);
+        $liability = $this->mapInputToModelFields($liability, $request->data['attributes']);
         $liability->save();
 
         return $this->jsonApi->init($liability)->response(true);

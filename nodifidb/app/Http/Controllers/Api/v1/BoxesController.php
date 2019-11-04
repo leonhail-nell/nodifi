@@ -16,7 +16,7 @@ class BoxesController extends Controller
     public function create(Request $request)
     {
         $box = new Box();
-        $box = $this->parseInputForInsert($box, $request->data['attributes']);
+        $box = $this->mapInputToModelFields($box, $request->data['attributes']);
         $box->save();
 
         return $this->jsonApi->init($box)->response(true);

@@ -16,7 +16,7 @@ class PeopleController extends Controller
     public function create(Request $request)
     {
         $person = new Person();
-        $person = $this->parseInputForInsert($person, $request->data['attributes']);
+        $person = $this->mapInputToModelFields($person, $request->data['attributes']);
         $person->save();
 
         return $this->jsonApi->init($person)->response(true);

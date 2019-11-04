@@ -25,7 +25,7 @@ class UsersController extends Controller
     public function create(Request $request)
     {
         $user           = new User();
-        $user           = $this->parseInputForInsert($user, $request->data['attributes']);
+        $user           = $this->mapInputToModelFields($user, $request->data['attributes']);
         $user->password = Hash::make($request->password);
         $user->save();
 

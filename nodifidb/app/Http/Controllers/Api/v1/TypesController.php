@@ -20,7 +20,7 @@ class TypesController extends Controller
     public function create(Request $request)
     {
         $type = new Type();
-        $type->name = $request->name;
+        $this->mapInputToModelFields($type, $request->data['attributes']);
         $type->save();
 
         return $this->jsonApi->init($type)->response(true);

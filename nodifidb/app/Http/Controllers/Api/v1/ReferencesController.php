@@ -16,7 +16,7 @@ class ReferencesController extends Controller
     public function create(Request $request)
     {
         $reference = new Reference();
-        $reference = $this->parseInputForInsert($reference, $request->data['attributes']);
+        $reference = $this->mapInputToModelFields($reference, $request->data['attributes']);
         $reference->save();
 
         return $this->jsonApi->init($reference)->response(true);

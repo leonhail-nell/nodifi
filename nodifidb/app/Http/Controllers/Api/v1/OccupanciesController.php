@@ -16,7 +16,7 @@ class OccupanciesController extends Controller
     public function create(Request $request)
     {
         $occupancy = new Occupancy();
-        $occupancy = $this->parseInputForInsert($occupancy, $request->data['attributes']);
+        $occupancy = $this->mapInputToModelFields($occupancy, $request->data['attributes']);
         $occupancy->save();
 
         return $this->jsonApi->init($occupancy)->response(true);

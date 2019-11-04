@@ -16,7 +16,7 @@ class LoansController extends Controller
     public function create(Request $request)
     {
         $loan = new Loan();
-        $loan = $this->parseInputForInsert($loan, $request->data['attributes']);
+        $loan = $this->mapInputToModelFields($loan, $request->data['attributes']);
         $loan->save();
 
         return $this->jsonApi->init($loan)->response(true);
