@@ -5,6 +5,7 @@ namespace App\Http\Helpers\JsonApi;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class Create extends Controller
 {
@@ -18,7 +19,8 @@ class Create extends Controller
 
     public function __construct($model, $userId, $inputs)
     {
-        $this->modelBag = Config::get('jsonapi.models');
+
+        $this->modelBag      = Config::get('jsonapi.models');
         $this->userId        = $userId;
         $this->model         = $model;
         $this->attributes    = isset($inputs['data']['attributes']) && (is_object($inputs['data']['attributes']) || is_array($inputs['data']['attributes'])) ? $inputs['data']['attributes'] : [];
@@ -29,19 +31,25 @@ class Create extends Controller
     {
         $model = new $this->model;
         $model = $this->mapInputToModelFields($model, $this->attributes);
+
+        if (Schema::hasColumn($model->getTable(), 'user_id')) {
+            $model->user_id = $this->userId;
+        }
+
         $model->save();
 
         return $model;
     }
 
-    private function createRelationships($id, $column)
+
+    private function createRelationships($id, $fkColumn)
     {
         foreach ($this->relationships as $k => $vals) {
             if (array_key_exists($k, $this->modelBag)) {
-                foreach($vals as $v) {
+                foreach ($vals as $v) {
+                    $v[$fkColumn] = $id;
                     $model = new $this->modelBag[$k];
                     $model = $this->mapInputToModelFields($model, $v);
-                    $model->$column = $id;
                     $model->save();
                 }
             }
