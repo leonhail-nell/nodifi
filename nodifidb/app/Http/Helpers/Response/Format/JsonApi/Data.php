@@ -35,7 +35,7 @@ Class Data
     private function singleResource($data)
     {
         if ($data) {
-            $this->relationshipBag = method_exists($data, 'getMemberList') ? $data::getMemberList() : [];
+            $this->relationshipBag = method_exists($data, 'getRelated') ? $data::getRelated() : [];
             return $this->format($data->toArray());
         }
         return null;
@@ -47,7 +47,7 @@ Class Data
 
         if (count($data) > 0) {
             foreach ($data as $d) {
-                $this->relationshipBag = method_exists($d, 'getMemberList') ? $d::getMemberList() : [];
+                $this->relationshipBag = method_exists($d, 'getRelated') ? $d::getRelated() : [];
                 $dataSet[] = $this->format($d->toArray(), $d);
             }
             return $dataSet;
