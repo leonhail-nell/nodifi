@@ -21,7 +21,7 @@ class ApplicationsController extends Controller
     {
         $application = new Create(Application::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init(Fetch::make(new Application, $application->make()->id))->response(true);
+        return $this->jsonApi->init(Application::with(Application::getRelated())->where('id', $application->make()->id)->first())->response(true);
     }
 
     public function item(Request $request, $id)
