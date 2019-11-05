@@ -40,9 +40,6 @@ class Response
         if (isset($this->response['data']['links'])) {
             unset($this->response['data']['links']);
         }
-        if (isset($this->response['data']['relationships'])) {
-            unset($this->response['data']['relationships']);
-        }
     }
 
     public function response($new = false)
