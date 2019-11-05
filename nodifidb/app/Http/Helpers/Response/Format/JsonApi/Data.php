@@ -2,6 +2,9 @@
 
 namespace App\Http\Helpers\Response\Format\JsonApi;
 
+use Doctrine\Common\Inflector\Inflector;
+use Illuminate\Support\Facades\Config;
+
 Class Data
 {
 
@@ -9,10 +12,13 @@ Class Data
     protected $data;
     // Custom vars
     protected $initial_data;
+    protected $relationshipBag;
+    protected $relationships;
 
-    public function __construct($model = null)
+    public function __construct($model = null, $rel = [])
     {
         $this->initial_data = $model;
+        $this->relationshipBag = $rel;
     }
 
     public function response()
@@ -29,6 +35,7 @@ Class Data
     private function singleResource($data)
     {
         if ($data) {
+            $this->relationshipBag = method_exists($data, 'getMemberList') ? $data::getMemberList() : [];
             return $this->format($data->toArray());
         }
         return null;
@@ -40,6 +47,7 @@ Class Data
 
         if (count($data) > 0) {
             foreach ($data as $d) {
+                $this->relationshipBag = method_exists($d, 'getMemberList') ? $d::getMemberList() : [];
                 $dataSet[] = $this->format($d->toArray(), $d);
             }
             return $dataSet;
@@ -54,7 +62,12 @@ Class Data
 
         $response['id']         = $reference_data->id;
         $response['type']       = isset($reference_data->type) ? $reference_data->type : 'uncategorized';
+        $data                   = $this->filterRelationships($data);
         $response['attributes'] = $this->setAttributes($data);
+
+        if(count($this->relationships) > 0) {
+            $response['relationships'] = $this->formatRelationships($this->relationships);
+        }
 
         //TODO: make function for this
         $links['self'] = isset($reference_data->baseRoute) ? route($reference_data->baseRoute) . '/' . $response['id'] : null;
@@ -62,6 +75,65 @@ Class Data
         $response['links'] = $links;
 
         return $response;
+    }
+
+    private function formatRelationships()
+    {
+        $relationships = $this->getRelationshipsWithValues();
+
+        return $relationships;
+    }
+
+    private function getRelationshipsWithValues()
+    {
+        $relationships = [];
+
+        foreach($this->relationships as $k => $vals) {
+            $model = Config::get('jsonapi.models.' . $k);
+            $model = new $model;
+
+            $items = [];
+
+            if(is_countable($vals)) {
+                foreach($vals as $v) {
+                    if($v) {
+                        $item = new \stdClass();
+                        $item->id = $v['id'];
+                        $item->type = $model->type;
+                        $items[] = $item;
+                    }
+                }
+            } else {
+                if ($vals) {
+                    $item = new \stdClass();
+                    $item->id = $vals->id;
+                    $item->type = $model->type;
+                    $items[] = $item;
+                }
+            }
+
+            if($items) {
+                $relationships[$k] = $items;
+            }
+        }
+
+        return $relationships;
+    }
+
+    private function filterRelationships($data)
+    {
+        $relationships = [];
+
+        foreach($this->relationshipBag as $rb) {
+            if(array_key_exists($rb, $data)) {
+                $relationships[Inflector::pluralize($rb)] = $data[$rb];
+                unset($data[$rb]);
+            }
+        }
+
+        $this->relationships = $relationships;
+
+        return $data;
     }
 
     private function setAttributes($data)
