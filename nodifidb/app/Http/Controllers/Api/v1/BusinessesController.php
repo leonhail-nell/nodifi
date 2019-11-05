@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Business;
 use Illuminate\Http\Request;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
 
 class BusinessesController extends Controller
 {
@@ -15,10 +18,18 @@ class BusinessesController extends Controller
 
     public function create(Request $request)
     {
-        $business = new Business();
-        $business = $this->mapInputToModelFields($business, $request->data['attributes']);
-        $business->save();
+        $business = new Create(Business::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($business)->response(true);
+        return $this->jsonApi->init(Fetch::make(new Business, $business->make()->id))->response(true);
+    }
+
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new Business, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new Business, $id))->response(true);
     }
 }

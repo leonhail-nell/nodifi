@@ -7,6 +7,9 @@ use App\Http\Helpers\TenantUserHelpers;
 use Illuminate\Http\Request;
 use App\Models\Application\User;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
 
 class UsersController extends Controller
 {
@@ -24,12 +27,19 @@ class UsersController extends Controller
 
     public function create(Request $request)
     {
-        $user           = new User();
-        $user           = $this->mapInputToModelFields($user, $request->data['attributes']);
-        $user->password = Hash::make($request->password);
-        $user->save();
+        $user = new Create(User::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($user)->response(true);
+        return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response(true);
+    }
+
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new User, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new User, $id))->response(true);
     }
 
     public function auth(Request $request)

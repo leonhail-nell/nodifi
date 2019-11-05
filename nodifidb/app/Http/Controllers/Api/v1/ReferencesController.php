@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Reference;
 use Illuminate\Http\Request;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
 
 class ReferencesController extends Controller
 {
@@ -15,10 +18,18 @@ class ReferencesController extends Controller
 
     public function create(Request $request)
     {
-        $reference = new Reference();
-        $reference = $this->mapInputToModelFields($reference, $request->data['attributes']);
-        $reference->save();
+        $reference = new Create(Reference::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($reference)->response(true);
+        return $this->jsonApi->init(Fetch::make(new Reference, $reference->make()->id))->response(true);
+    }
+
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new Reference, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new Reference, $id))->response(true);
     }
 }

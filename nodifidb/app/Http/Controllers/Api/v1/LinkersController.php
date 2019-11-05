@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Linker;
 use Illuminate\Http\Request;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
 
 class LinkersController extends Controller
 {
@@ -15,10 +18,18 @@ class LinkersController extends Controller
 
     public function create(Request $request)
     {
-        $linker = new Linker();
-        $linker = $this->mapInputToModelFields($linker, $request->data['attributes']);
-        $linker->save();
+        $linker = new Create(Linker::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($linker)->response(true);
+        return $this->jsonApi->init(Fetch::make(new Linker, $linker->make()->id))->response(true);
+    }
+
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new Linker, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new Linker, $id))->response(true);
     }
 }

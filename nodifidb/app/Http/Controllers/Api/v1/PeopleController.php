@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Person;
 use Illuminate\Http\Request;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
 
 class PeopleController extends Controller
 {
@@ -15,10 +18,18 @@ class PeopleController extends Controller
 
     public function create(Request $request)
     {
-        $person = new Person();
-        $person = $this->mapInputToModelFields($person, $request->data['attributes']);
-        $person->save();
+        $person = new Create(Person::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($person)->response(true);
+        return $this->jsonApi->init(Fetch::make(new Person, $person->make()->id))->response(true);
+    }
+
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new Person, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new Person, $id))->response(true);
     }
 }

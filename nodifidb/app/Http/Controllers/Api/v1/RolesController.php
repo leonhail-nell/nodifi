@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Role;
 use Illuminate\Http\Request;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
 
 class RolesController extends Controller
 {
@@ -19,10 +22,18 @@ class RolesController extends Controller
 
     public function create(Request $request)
     {
-        $role = new Role();
-        $role->name = $request->name;
-        $role->save();
+        $role = new Create(Role::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($role)->response(true);
+        return $this->jsonApi->init(Fetch::make(new Role, $role->make()->id))->response(true);
+    }
+
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new Role, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new Role, $id))->response(true);
     }
 }

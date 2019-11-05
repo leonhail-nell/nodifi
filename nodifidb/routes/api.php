@@ -25,22 +25,12 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         Route::post('users', 'Api\v1\UsersController@create')->name('users');
 
         // Reference Data : CREATE
-        /*
-         * $this->createRoles();
-         * $this->createTypes();
-         */
 
         Route::post('types', 'Api\v1\TypesController@create');
         Route::post('roles', 'Api\v1\RolesController@create');
 
         // Primary Objects : CREATE
-        /*
-         * $this->createApplications();
-         * $this->createLoans();
-         * $this->createPeople();
-         * $this->createBusinesses();
-         * $this->createReferences();
-        */
+
         Route::post('applications', 'Api\v1\ApplicationsController@create');
         Route::post('loans', 'Api\v1\LoansController@create');
         Route::post('people', 'Api\v1\PeopleController@create');
@@ -48,12 +38,6 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         Route::post('references', 'Api\v1\ReferencesController@create');
 
         // Secondary Objects : CREATE
-        /*
-         * $this->createAddresses();
-         * $this->createOccupancies();
-         * $this->createPurchases();
-         * $this->createBoxes();
-         */
 
         Route::post('addresses', 'Api\v1\AddressesController@create');
         Route::post('occupancies', 'Api\v1\OccupanciesController@create');
@@ -61,13 +45,6 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         Route::post('boxes', 'Api\v1\BoxesController@create');
 
         // Final Objects : CREATE
-        /*
-         * $this->createAssets();
-         * $this->createLiabilities();
-         * $this->createIncomes();
-         * $this->createExpenses();
-         * $this->createLinkers();
-         */
 
         Route::post('assets', 'Api\v1\AssetsController@create');
         Route::post('liabilities', 'Api\v1\LiabilitiesController@create');
@@ -102,6 +79,41 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         Route::get('incomes', 'Api\v1\IncomesController@list')->name('incomes');
         Route::get('expenses', 'Api\v1\ExpensesController@list')->name('businesses');
         Route::get('linkers', 'Api\v1\LinkersController@list')->name('references');
+
+        // Reference Data : DELETE
+
+        Route::delete('types/{id}', 'Api\v1\TypesController@delete');
+        Route::delete('roles/{id}', 'Api\v1\RolesController@delete');
+
+        // Primary Objects : DELETE
+
+        Route::delete('applications/{id}', 'Api\v1\ApplicationsController@delete');
+        Route::delete('loans/{id}', 'Api\v1\LoansController@delete');
+        Route::delete('people/{id}', 'Api\v1\PeopleController@delete');
+        Route::delete('businesses/{id}', 'Api\v1\BusinessesController@delete');
+        Route::delete('references/{id}', 'Api\v1\ReferencesController@delete');
+
+        // Secondary Objects : DELETE
+
+        Route::delete('addresses/{id}', 'Api\v1\AddressesController@delete');
+        Route::delete('occupancies/{id}', 'Api\v1\OccupanciesController@delete');
+        Route::delete('purchases/{id}', 'Api\v1\PurchasesController@delete');
+        Route::delete('boxes/{id}', 'Api\v1\BoxesController@delete');
+
+        // Final Objects : DELETE
+
+        Route::delete('assets/{id}', 'Api\v1\AssetsController@delete');
+        Route::delete('liabilities/{id}', 'Api\v1\LiabilitiesController@delete');
+        Route::delete('incomes/{id}', 'Api\v1\IncomesController@delete');
+        Route::delete('expenses/{id}', 'Api\v1\ExpensesController@delete');
+        Route::delete('linkers/{id}', 'Api\v1\LinkersController@delete');
+
+        /*
+         *  NODIFI BASED API
+         *
+         * */
+
+
 
     });
 });

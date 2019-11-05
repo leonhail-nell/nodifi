@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Type;
 use Illuminate\Http\Request;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
 
 class TypesController extends Controller
 {
@@ -19,10 +22,18 @@ class TypesController extends Controller
 
     public function create(Request $request)
     {
-        $type = new Type();
-        $this->mapInputToModelFields($type, $request->data['attributes']);
-        $type->save();
+        $type = new Create(Type::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($type)->response(true);
+        return $this->jsonApi->init(Fetch::make(new Type, $type->make()->id))->response(true);
+    }
+
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new Type, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new Type, $id))->response(true);
     }
 }

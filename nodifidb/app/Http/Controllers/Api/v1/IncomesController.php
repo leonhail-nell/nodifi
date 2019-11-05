@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Income;
 use Illuminate\Http\Request;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
 
 class IncomesController extends Controller
 {
@@ -15,10 +18,18 @@ class IncomesController extends Controller
 
     public function create(Request $request)
     {
-        $incomes = new Income();
-        $incomes = $this->mapInputToModelFields($incomes, $request->data['attributes']);
-        $incomes->save();
+        $income = new Create(Income::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($incomes)->response(true);
+        return $this->jsonApi->init(Fetch::make(new Income, $income->make()->id))->response(true);
+    }
+
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new Income, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new Income, $id))->response(true);
     }
 }
