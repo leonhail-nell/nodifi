@@ -19,6 +19,7 @@ class ApplicationsController extends Controller
     {
         $application = new Create(Application::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($application->make())->response();
+//        return $this->jsonApi->init($application->make())->response();
+        return $this->jsonApi->init(Application::with(Application::getMemberList())->where('id', $application->make()->id)->get())->response();
     }
 }
