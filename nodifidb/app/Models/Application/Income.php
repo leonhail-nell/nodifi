@@ -69,6 +69,8 @@ class Income extends Model
     public $type = 'incomes';
     // base `route`
     public $baseRoute = 'incomes';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'income_id';
 
     /**
      * Return Application attached
@@ -170,4 +172,10 @@ class Income extends Model
 
     }
 
+    public static function getRelated()
+    {
+        return [
+            'linker'
+        ];
+    }
 }

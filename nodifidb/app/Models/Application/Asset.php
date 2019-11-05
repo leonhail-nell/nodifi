@@ -45,6 +45,8 @@ class Asset extends Model
     public $type = 'assets';
     // base `route`
     public $baseRoute = 'assets';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'asset_id';
 
     /**
      * Return Application attached
@@ -145,5 +147,11 @@ class Asset extends Model
 		    );
 	    }
 
+    }
+
+    public static function getRelated()
+    {
+        return [
+        ];
     }
 }

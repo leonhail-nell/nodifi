@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Address;
 use Illuminate\Http\Request;
+use App\Http\Helpers\JsonApi\Create;
 
 class AddressesController extends Controller
 {
@@ -16,10 +17,8 @@ class AddressesController extends Controller
 
     public function create(Request $request)
     {
-        $address = new Address();
-        $address = $this->mapInputToModelFields($address, $request->data['attributes']);
-        $address->save();
+        $address = new Create(Address::class, $request->user()->id, $request->all());
 
-        return $this->jsonApi->init($address)->response(true);
+        return $this->jsonApi->init(Address::with(Address::getRelated())->where('id', $address->make()->id)->first())->response(true);
     }
 }

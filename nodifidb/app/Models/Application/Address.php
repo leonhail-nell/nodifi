@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Address extends Model
 {
+
     /**
      * Primary key type.
      *
@@ -19,23 +20,25 @@ class Address extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'street_number'=>'string',
-        'street_name'=>'string',
-        'street_type'=>'string',
-        'suburb'=>'string',
-        'state_pvid'=>'integer',
-        'postcode'=>'string',
-        'country_pvid'=>'integer',
-        'location_id'=>'integer',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'id'            => 'integer',
+        'street_number' => 'string',
+        'street_name'   => 'string',
+        'street_type'   => 'string',
+        'suburb'        => 'string',
+        'state_pvid'    => 'integer',
+        'postcode'      => 'string',
+        'country_pvid'  => 'integer',
+        'location_id'   => 'integer',
+        'created_at'    => 'datetime',
+        'updated_at'    => 'datetime',
     ];
 
     // default `type`
     public $type = 'addresses';
     // base `route`
     public $baseRoute = 'addresses';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'address_id';
 
     public function application()
     {
@@ -72,5 +75,14 @@ class Address extends Model
         return $this->hasMany('\App\Models\Application\Occupancy');
     }
 
-
+    public static function getRelated()
+    {
+        return [
+            'references',
+            'assets',
+            'expenses',
+            'incomes',
+            'occupancies'
+        ];
+    }
 }

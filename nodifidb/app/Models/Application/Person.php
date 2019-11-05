@@ -56,6 +56,8 @@ class Person extends Model
     public $type = 'people';
     // base `route`
     public $baseRoute = 'people';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'people_id';
 
     /**
      * Return application this person belongs to
@@ -150,4 +152,11 @@ class Person extends Model
             ->withPivot('role_id');
     }
 
+    public static function getRelated()
+    {
+        return [
+            'occupancies',
+            'references',
+        ];
+    }
 }

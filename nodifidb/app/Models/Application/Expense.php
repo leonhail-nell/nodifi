@@ -49,7 +49,8 @@ class Expense extends Model
     public $type = 'expenses';
     // base `route`
     public $baseRoute = 'expenses';
-
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'expense_id';
 
     /**
      * Return Application attached
@@ -150,5 +151,12 @@ class Expense extends Model
             );
         }
 
+    }
+
+    public static function getRelated()
+    {
+        return [
+            'linker'
+        ];
     }
 }

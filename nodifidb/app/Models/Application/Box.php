@@ -30,10 +30,17 @@ class Box extends Model
     public $type = 'boxes';
     // base `route`
     public $baseRoute = 'boxes';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'box_id';
 
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
 }

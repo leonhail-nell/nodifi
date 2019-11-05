@@ -43,6 +43,8 @@ class Liability extends Model
     public $type = 'liabilities';
     // base `route`
     public $baseRoute = 'liabilities';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'liability_id';
 
     /**
      * Return Application attached
@@ -134,6 +136,13 @@ class Liability extends Model
             );
         }
 
+    }
+
+    public static function getRelated()
+    {
+        return [
+            'linker'
+        ];
     }
 
 }

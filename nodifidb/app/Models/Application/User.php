@@ -45,9 +45,27 @@ class User extends Authenticatable
         'updated_at'=>'datetime',
     ];
 
+    // default `type`
+    public $type = 'users';
+    // base `route`
+    public $baseRoute = 'users';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'user_id';
+
     public function applications()
     {
         return $this->hasOne('\App\Models\Application', 'user_id', 'id');
     }
 
+    public function role()
+    {
+        return $this->belongsTo('\App\Role');
+    }
+
+    public static function getRelated()
+    {
+        return [
+            'applications'
+        ];
+    }
 }

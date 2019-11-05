@@ -26,6 +26,8 @@ class Linker extends Model
     public $type = 'linkers';
     // base `route`
     public $baseRoute = 'linkers';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'linker_id';
 
     public function asset()
     {
@@ -45,5 +47,15 @@ class Linker extends Model
     public function expense()
     {
         return $this->belongsTo('\App\Models\Application\Expense', 'expense_id', 'id');
+    }
+
+    public static function getRelated()
+    {
+        return [
+            'asset',
+            'liability',
+            'income',
+            'expense'
+        ];
     }
 }
