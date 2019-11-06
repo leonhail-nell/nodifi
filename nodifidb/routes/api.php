@@ -19,7 +19,7 @@ use Illuminate\Http\Request;
 use Stancl\Tenancy\Middleware\InitializeTenancy;
 
 Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], function () {
-    Route::post('login', 'Api\v1\UsersController@auth');
+    Route::post('auths', 'Api\v1\UsersController@auth');
     Route::group(['middleware'=> 'auth:api'], function () {
         Route::post('users', 'Api\v1\UsersController@create');
     });
