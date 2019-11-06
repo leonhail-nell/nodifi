@@ -45,6 +45,18 @@ class User extends Authenticatable
         'updated_at'=>'datetime',
     ];
 
+    // default `type`
+    public $type = 'users';
+    // base `route`
+    public $baseRoute = 'users';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'user_id';
+
+    public function findForPassport($username)
+    {
+        return $this->where('username', $username)->first();
+    }
+
     public function applications()
     {
         return $this->hasOne('\App\Models\Application', 'user_id', 'id');
