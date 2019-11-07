@@ -10,6 +10,7 @@ use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Http\Helpers\Response\Format\JsonApi\Response as JsonApiResponse;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
@@ -30,7 +31,11 @@ class Controller extends BaseController
         $fields = Schema::getColumnListing($model->getTable());
         foreach ($input as $k => $v) {
             if (in_array($k, $fields)) {
-                $model->$k = $v;
+                if($k == 'password') {
+                    $model->$k = Hash::make($v);
+                } else {
+                    $model->$k = $v;
+                }
             }
         }
         return $model;
