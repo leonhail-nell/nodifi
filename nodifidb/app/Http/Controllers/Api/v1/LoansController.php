@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Helpers\JsonApi\Create;
 use App\Http\Helpers\JsonApi\Fetch;
 use App\Http\Helpers\JsonApi\Delete;
+use App\Http\Helpers\JsonApi\Update;
 
 class LoansController extends Controller
 {
@@ -31,5 +32,12 @@ class LoansController extends Controller
     public function delete($id)
     {
         return $this->jsonApi->init(Delete::make(new Loan, $id))->response(true);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $loan = new Update(Loan::class, $request->user()->id, $request->all(), $id);
+
+        return $this->jsonApi->init(Fetch::make(new Loan, $loan->make()->id))->response();
     }
 }

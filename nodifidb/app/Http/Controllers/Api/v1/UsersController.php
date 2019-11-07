@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Http\Helpers\JsonApi\Create;
 use App\Http\Helpers\JsonApi\Fetch;
 use App\Http\Helpers\JsonApi\Delete;
+use App\Http\Helpers\JsonApi\Update;
 
 class UsersController extends Controller
 {

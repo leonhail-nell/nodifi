@@ -96,6 +96,34 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         Route::post('expenses', 'Api\v1\ExpensesController@create');
         Route::post('linkers', 'Api\v1\LinkersController@create');
 
+        // Reference Data : UPDATE
+
+        Route::put('types/{id}', 'Api\v1\TypesController@update');
+        Route::put('roles/{id}', 'Api\v1\RolesController@update');
+
+        // Primary Objects : UPDATE
+
+        Route::put('applications/{id}', 'Api\v1\ApplicationsController@update');
+        Route::put('loans/{id}', 'Api\v1\LoansController@update');
+        Route::put('people/{id}', 'Api\v1\PeopleController@update');
+        Route::put('businesses/{id}', 'Api\v1\BusinessesController@update');
+        Route::put('references/{id}', 'Api\v1\ReferencesController@update');
+
+        // Secondary Objects : UPDATE
+
+        Route::put('addresses/{id}', 'Api\v1\AddressesController@update');
+        Route::put('occupancies/{id}', 'Api\v1\OccupanciesController@update');
+        Route::put('purchases/{id}', 'Api\v1\PurchasesController@update');
+        Route::put('boxes/{id}', 'Api\v1\BoxesController@update');
+
+        // Final Objects : UPDATE
+
+        Route::put('assets/{id}', 'Api\v1\AssetsController@update');
+        Route::put('liabilities/{id}', 'Api\v1\LiabilitiesController@update');
+        Route::put('incomes/{id}', 'Api\v1\IncomesController@update');
+        Route::put('expenses/{id}', 'Api\v1\ExpensesController@update');
+        Route::put('linkers/{id}', 'Api\v1\LinkersController@update');
+
         // Reference Data : DELETE
 
         Route::delete('types/{id}', 'Api\v1\TypesController@delete');

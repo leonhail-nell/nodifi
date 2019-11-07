@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Helpers\JsonApi\Create;
 use App\Http\Helpers\JsonApi\Fetch;
 use App\Http\Helpers\JsonApi\Delete;
+use App\Http\Helpers\JsonApi\Update;
 
 class LinkersController extends Controller
 {
@@ -31,5 +32,12 @@ class LinkersController extends Controller
     public function delete($id)
     {
         return $this->jsonApi->init(Delete::make(new Linker, $id))->response(true);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $linker = new Update(Linker::class, $request->user()->id, $request->all(), $id);
+
+        return $this->jsonApi->init(Fetch::make(new Linker, $linker->make()->id))->response();
     }
 }

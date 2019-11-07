@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Helpers\JsonApi\Create;
 use App\Http\Helpers\JsonApi\Fetch;
 use App\Http\Helpers\JsonApi\Delete;
+use App\Http\Helpers\JsonApi\Update;
 
 class RolesController extends Controller
 {
@@ -35,5 +36,12 @@ class RolesController extends Controller
     public function delete($id)
     {
         return $this->jsonApi->init(Delete::make(new Role, $id))->response(true);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $role = new Update(Role::class, $request->user()->id, $request->all(), $id);
+
+        return $this->jsonApi->init(Fetch::make(new Role, $role->make()->id))->response();
     }
 }
