@@ -36,7 +36,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'id'=>'integer',
-        'name'=>'string',
+        'username'=>'string',
         'email'=>'string',
         'email_verified_at'=>'datetime',
         'password'=>'string',
