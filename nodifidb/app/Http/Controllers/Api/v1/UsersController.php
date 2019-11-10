@@ -20,7 +20,6 @@ class UsersController extends Controller
 
     public function list(Request $request)
     {
-        dd($request->user());
         $users = User::all();
 
         return $this->jsonApi->init($users)->response();
@@ -44,7 +43,7 @@ class UsersController extends Controller
         return $response;
     }
 
-    public function auth(Request $request)
+    public function login(Request $request)
     {
         $tenantUser = new TenantUserHelpers();
 
@@ -56,6 +55,16 @@ class UsersController extends Controller
 
         $response['oauth_authorization'] = json_decode($tenantUser->getApiAuthorizationFields($request->fullUrl(), $credentials));
         $response['tenant_domain']       = $tenantUser->domain;
+
+        return $response;
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->token()->revoke();
+
+        $response = [];
+        $response['data']['type'] = 'auths';
 
         return $response;
     }
