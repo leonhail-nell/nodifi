@@ -391,7 +391,20 @@ class InitialMigrations2019082013113710 extends Migration
             $table->morphs('referenceable');
             $table->bigInteger('role_id')->nullable();
         });
-
+		
+		Schema::create('application_permissions', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedInteger('application_id');
+            $table->unsignedInteger('user_id');
+            $table->tinyInteger('create')->default(0);
+            $table->tinyInteger('read')->default(0);
+            $table->tinyInteger('update')->default(0);
+            $table->tinyInteger('delete')->default(0);
+            $table->timestamps();
+            // foreign keys
+            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+        });
     }
 
     /**
@@ -429,5 +442,6 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::dropIfExists('applications');
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_resets');
+        Schema::dropIfExists('application_permissions');
     }
 }
