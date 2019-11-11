@@ -439,9 +439,9 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::dropIfExists('personables');
         Schema::dropIfExists('people');
         Schema::dropIfExists('loans');
+        Schema::dropIfExists('application_permissions');
         Schema::dropIfExists('applications');
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_resets');
-        Schema::dropIfExists('application_permissions');
     }
 }
