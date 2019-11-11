@@ -24,7 +24,7 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
     // Auth : Login
     Route::post('auths', 'Api\v1\UsersController@login');
 
-    Route::group(['middleware' => ['auth:api', 'json.api', 'json.api.validation']], function () {
+    Route::group(['middleware' => ['auth:api']], function () {
 
         // Auth : Logout
         Route::delete('auths', 'Api\v1\UsersController@logout');
