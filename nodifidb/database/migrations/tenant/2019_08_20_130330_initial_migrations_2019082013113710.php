@@ -23,8 +23,8 @@ class InitialMigrations2019082013113710 extends Migration
 
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name', 255)->nullable();
-            $table->string('email')->unique();
+            $table->string('username', 255)->unique();
+            $table->string('email');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password', 255)->nullable();
             $table->rememberToken();
