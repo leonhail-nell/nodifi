@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models\Application;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Group extends Model
+{
+
+    /**
+     * Primary key type.
+     *
+     * @var string
+     */
+    protected $keyType = 'bigInteger';
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'         => 'integer',
+        'name'       => 'string',
+        'slug'       => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    // default `type`
+    public $type = 'groups';
+    // base `route`
+    public $baseRoute = 'groups';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'group_id';
+
+    public function users()
+    {
+        return $this->belongsToMany('\App\Models\Application\User');
+    }
+}
