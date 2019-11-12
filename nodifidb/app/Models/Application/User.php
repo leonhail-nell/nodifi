@@ -72,6 +72,11 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Models\Application\Group');
     }
 
+    public function groups()
+    {
+        return $this->belongsToMany('\App\Models\Application\Group');
+    }
+
     public static function getRelated()
     {
         return [
