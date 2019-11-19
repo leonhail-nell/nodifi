@@ -21,9 +21,14 @@ class UsersController extends Controller
         'password' => 'required'
     ];
 
+    public function __construct()
+    {
+        $this->authorizeResource(User::class, 'create');
+    }
+
     public function list()
     {
-	    
+
         return $this->jsonApi->init(User::all())->response();
 
 /*
@@ -35,6 +40,7 @@ class UsersController extends Controller
 
     public function create(Request $request)
     {
+
         $user = new Create(User::class, $request->user()->id, $request->all());
 
         return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response(true);
@@ -70,7 +76,7 @@ class UsersController extends Controller
     {
         $request->user()->token()->revoke();
 
-        $response = [];
+        $response                 = [];
         $response['data']['type'] = 'auths';
 
         return $response;
