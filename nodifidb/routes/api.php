@@ -121,7 +121,7 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
          *
          * */
 
-        Route::get('proxies/1/quotes/run', 'Api\Nodifi\QuoteController@run');
+        Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
 
     });
 });

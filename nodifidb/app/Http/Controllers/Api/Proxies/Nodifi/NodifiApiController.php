@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Nodifi;
+namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
