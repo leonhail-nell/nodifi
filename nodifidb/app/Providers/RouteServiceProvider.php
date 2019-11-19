@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\Main\Domain;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 
 class RouteServiceProvider extends ServiceProvider
 {
+
     /**
      * This namespace is applied to your controller routes.
      *
@@ -40,6 +43,14 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapWebRoutes();
 
         //
+        $request = app(\Illuminate\Http\Request::class);
+
+        $domain = explode('/', explode('//', $request->url())[1])[0];
+        if (count($domain = Domain::where('domain', $domain)->get()) > 0) {
+            $database = env('TENANT_DATABASE_PREFIX') . '_' . $domain[0]->tenant_id;
+            Config::set('database.connections.mysql.database', $database);
+            Config::set('auth.guards.api.provider', 'tenant_users');
+        }
     }
 
     /**
@@ -52,8 +63,8 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapWebRoutes()
     {
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/web.php'));
+            ->namespace($this->namespace)
+            ->group(base_path('routes/web.php'));
     }
 
     /**
@@ -66,8 +77,8 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapApiRoutes()
     {
         Route::prefix('api')
-             ->middleware('api')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/api.php'));
+            ->middleware('api')
+            ->namespace($this->namespace)
+            ->group(base_path('routes/api.php'));
     }
 }

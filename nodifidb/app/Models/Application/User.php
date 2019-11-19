@@ -1,13 +1,15 @@
 <?php
 
-namespace App;
+namespace App\Models\Application;
 
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Passport\HasApiTokens;
+
 
 class User extends Authenticatable
 {
-    use Notifiable;
+    use HasApiTokens, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -42,10 +44,22 @@ class User extends Authenticatable
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
-    
+
+    // default `type`
+    public $type = 'users';
+    // base `route`
+    public $baseRoute = 'users';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'user_id';
+
+    public function findForPassport($username)
+    {
+        return $this->where('username', $username)->first();
+    }
+
     public function applications()
     {
         return $this->hasOne('\App\Models\Application', 'user_id', 'id');
     }
-    
+
 }

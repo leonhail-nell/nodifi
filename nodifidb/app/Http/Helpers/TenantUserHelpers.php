@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Helpers;
+
+use App\Models\Application\User;
+use GuzzleHttp\Client;
+use App\Http\Helpers\PassportHelpers;
+use Illuminate\Support\Facades\Hash;
+
+class TenantUserHelpers
+{
+
+    private $isAuthorized = false;
+    public $domain = null;
+
+    public function createUser($url, $params)
+    {
+        $client = new Client();
+        $res    = $client->request('POST', $url . '/user', [
+            'headers'  => [
+                'Authorization' => 'Bearer ' . env('ADMIN_PASSPORT_TOKEN')
+            ],
+            'name'     => $params->username,
+            'password' => $params->password,
+            'email'    => $params->email
+        ]);
+
+        return $res->getBody();
+    }
+
+    public function isAuthorized($email, $password)
+    {
+        $user = User::where('email', $email)->first();
+        if ($user) {
+            if (Hash::check($password, $user->password)) {
+                $this->user         = $user;
+                $this->isAuthorized = true;
+            }
+        }
+
+        return $this->isAuthorized;
+    }
+
+    public function getApiAuthorizationFields($url, $credentials)
+    {
+        $domain   = $this->domain = $this->getDomainUrl($url);
+        $oauthBag = $this->curlOAuth($domain, $credentials);
+        return $oauthBag;
+    }
+
+    private function getDomainUrl($url)
+    {
+        $url_arr  = explode('//', $url);
+        $base_arr = explode('/', $url_arr[1]);
+
+        return $url_arr[0] . '//' . $base_arr[0];
+    }
+
+    private function curlOAuth($domain, $credentials)
+    {
+        $client = new Client();
+        $res    = $client->request('POST', $domain . '/oauth/token', [
+            'headers'       => [
+                'Accept' => 'application/json',
+                'Contant-Type' => 'application/x-www-form-urlencoded'
+            ],
+            'form_params' => [
+                'client_id'     => $credentials->client_id,
+                'client_secret' => $credentials->client_secret,
+                'grant_type'    => 'password',
+                'username'      => $credentials->username,
+                'password'      => $credentials->password
+            ]
+        ]);
+
+        return $res->getBody()->getContents();
+    }
+}
