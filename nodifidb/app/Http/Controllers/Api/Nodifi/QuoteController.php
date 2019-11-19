@@ -13,10 +13,10 @@ class QuoteController extends NodifiApiController
         parent::__construct($request);
     }
 
-    public function create(Request $request)
+    public function run(Request $request)
     {
         $client = new Client();
-        $url    = $this->nodifi_api_url . '/v1/quote';
+        $url    = $this->nodifi_api_url . '/v1/quotes/run';
 
         $req = $client->request('POST', $url, [
             'headers'     => $this->headers,

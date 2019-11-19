@@ -23,7 +23,9 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
 	
     Route::post('auths', 'Api\v1\UsersController@login');
     
-    Route::group(['middleware' => ['auth:api', 'json.api', 'json.api.validation']], function () {
+    //Route::group(['middleware' => ['auth:api', 'json.api', 'json.api.validation']], function () {
+	    
+    Route::group(['middleware' => ['auth:api']], function () {
 
         // Auth : Logout
         Route::delete('auths', 'Api\v1\UsersController@logout');
@@ -119,7 +121,7 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
          *
          * */
 
-        Route::post('quote', 'Api\Nodifi\QuoteController@create');
+        Route::get('proxies/1/quotes/run', 'Api\Nodifi\QuoteController@run');
 
     });
 });
