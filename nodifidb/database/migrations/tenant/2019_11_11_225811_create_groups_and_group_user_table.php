@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateGroupsAndGroupUserTable extends Migration
 {
+
     /**
      * Run the migrations.
      *
@@ -17,7 +18,10 @@ class CreateGroupsAndGroupUserTable extends Migration
             $table->bigIncrements('id');
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
+            $table->integer('created_by_user_id')->unsigned();
             $table->timestamps();
+            // foreign keys
+            $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
         Schema::create('group_user', function (Blueprint $table) {
@@ -36,7 +40,7 @@ class CreateGroupsAndGroupUserTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('groups');
         Schema::dropIfExists('group_user');
+        Schema::dropIfExists('groups');
     }
 }
