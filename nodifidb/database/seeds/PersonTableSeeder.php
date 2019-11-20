@@ -12,8 +12,8 @@ class PersonTableSeeder extends Seeder
      */
     public function run()
     {
-        factory(App\Person::class, 2)->create()->each(function($u) {
-            $u->issues()->save(factory(App\Issues::class)->make());
-        });
+//        factory(App\Person::class, 2)->create()->each(function($u) {
+//            $u->issues()->save(factory(App\Issues::class)->make());
+//        });
     }
 }

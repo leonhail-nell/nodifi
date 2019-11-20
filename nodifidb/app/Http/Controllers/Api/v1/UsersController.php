@@ -57,6 +57,13 @@ class UsersController extends Controller
         return $this->jsonApi->init(Delete::make(new User, $id))->response(true);
     }
 
+    public function update(Request $request, $id)
+    {
+        $user = new Update(User::class, $request->user()->id, $request->all(), $id);
+
+        return $this->jsonApi->init(Fetch::make(new Role, $user->make()->id))->response();
+    }
+
     public function login(Request $request)
     {
         $tenantUser = new TenantUserHelpers();

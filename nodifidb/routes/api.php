@@ -20,7 +20,7 @@ use Illuminate\Http\Request;
 use Stancl\Tenancy\Middleware\InitializeTenancy;
 
 Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], function () {
-	
+
 	/*
 	* ------------------------------
 	* ------------------------------
@@ -28,15 +28,15 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 	* ------------------------------
 	* ------------------------------
 	*/
-	
+
     // Auth : CREATE (login)
-    
+
     Route::post('auths', 'Api\v1\UsersController@login');
-    
+
     Route::group(['middleware' => ['headers' , 'auth:api', 'json.api', 'json.api.validation']], function () {
-	    
+
 	//Route::group(['middleware' => ['auth:api']], function () {
-	    		
+
 		/*
 		* ------------------------------
 		* ------------------------------
@@ -44,24 +44,27 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 		* ------------------------------
 		* ------------------------------
 		*/
-	    		
+
 		/*
 		* ------------------------------
 		*	LIST
 		* ------------------------------
 		*/
-		
+
         // Users : LIST
-        
+
         Route::get('users', 'Api\v1\UsersController@list')->name('users');
         Route::get('users/{id}', 'Api\v1\UsersController@item');
 
         // Reference Data : LIST
 
         Route::get('types', 'Api\v1\TypesController@list')->name('types');
-        Route::get('types/{id}', 'Api\v1\TypesController@list');
+
+        Route::get('types/{id}', 'Api\v1\TypesController@item');
         Route::get('roles', 'Api\v1\RolesController@list')->name('roles');
-        Route::get('roles/{id}', 'Api\v1\RolesController@list');
+        Route::get('roles/{id}', 'Api\v1\RolesController@item');
+        Route::get('groups', 'Api\v1\GroupsController@list')->name('groups');
+        Route::get('groups/{id}', 'Api\v1\GroupsController@item');
 
         // Primary Objects : LIST
 
@@ -99,24 +102,25 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         Route::get('expenses/{id}', 'Api\v1\ExpensesController@item');
         Route::get('linkers', 'Api\v1\LinkersController@list')->name('linkers');
         Route::get('linkers/{id}', 'Api\v1\LinkersController@item');
-		
+
 		/*
 		* ------------------------------
 		*	CREATE
 		* ------------------------------
 		*/
-		
+
         // Users : CREATE
-		
+
         Route::post('users', 'Api\v1\UsersController@create');
-        
+
         // Reference Data : CREATE
 
         Route::post('types', 'Api\v1\TypesController@create')->middleware('can:create-types');
         Route::post('roles', 'Api\v1\RolesController@create');
+        Route::post('groups', 'Api\v1\GroupsController@create');
 
         // Primary Objects : CREATE
-        
+
         Route::post('applications', 'Api\v1\ApplicationsController@create');
         Route::post('loans', 'Api\v1\LoansController@create');
         Route::post('people', 'Api\v1\PeopleController@create');
@@ -131,13 +135,13 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         Route::post('boxes', 'Api\v1\BoxesController@create');
 
         // Final Objects : CREATE
-        
+
         Route::post('assets', 'Api\v1\AssetsController@create');
         Route::post('liabilities', 'Api\v1\LiabilitiesController@create');
         Route::post('incomes', 'Api\v1\IncomesController@create');
         Route::post('expenses', 'Api\v1\ExpensesController@create');
         Route::post('linkers', 'Api\v1\LinkersController@create');
-		
+
 		/*
 		* ------------------------------
 		*	UPDATE
@@ -148,6 +152,7 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 
         Route::put('types/{id}', 'Api\v1\TypesController@update');
         Route::put('roles/{id}', 'Api\v1\RolesController@update');
+        Route::put('groups/{id}', 'Api\v1\GroupsController@update');
 
         // Primary Objects : UPDATE
 
@@ -172,7 +177,7 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         Route::put('expenses/{id}', 'Api\v1\ExpensesController@update');
         Route::put('linkers/{id}', 'Api\v1\LinkersController@update');
 
-		
+
 		/*
 		* ------------------------------
 		*	DELETE
@@ -180,17 +185,18 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 		*/
 
         // Auth : DELETE (logout)
-        
+
         Route::delete('auths', 'Api\v1\UsersController@logout');
-        
-        // Users : DELETE 
-        
+
+        // Users : DELETE
+
         Route::delete('users/{id}', 'Api\v1\UsersController@delete');
-        
+
         // Reference Data : DELETE
 
         Route::delete('types/{id}', 'Api\v1\TypesController@delete');
         Route::delete('roles/{id}', 'Api\v1\RolesController@delete');
+        Route::delete('groups/{id}', 'Api\v1\GroupsController@delete');
 
         // Primary Objects : DELETE
 
@@ -222,7 +228,7 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
          * */
 
         Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
-		
+
     });
 });
 
