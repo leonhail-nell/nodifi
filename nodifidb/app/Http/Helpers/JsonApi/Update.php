@@ -20,7 +20,7 @@ class Update extends Controller
     public function __construct($model, $userId, $inputs, $recordId)
     {
         $this->recordId      = $recordId;
-        $this->modelBag      = Config::get('jsonapi.models');
+        $this->modelBag      = Config::get('models.tenants');
         $this->userId        = $userId;
         $this->model         = $model;
         $this->attributes    = isset($inputs['data']['attributes']) && (is_object($inputs['data']['attributes']) || is_array($inputs['data']['attributes'])) ? $inputs['data']['attributes'] : [];
@@ -32,24 +32,33 @@ class Update extends Controller
         $model = $this->model::find($this->recordId);
         $model = $this->mapInputToModelFields($model, $this->attributes);
 
-        if (Schema::hasColumn($model->getTable(), 'user_id')) {
-            $model->user_id = $this->userId;
-        }
-
         $model->update();
 
         return $model;
     }
 
-    private function createRelationships($id, $fkColumn)
+    private function createRelationships($parentModel, $fkColumn)
     {
         foreach ($this->relationships as $k => $vals) {
             if (array_key_exists($k, $this->modelBag)) {
                 foreach ($vals as $v) {
-                    $v[$fkColumn] = $id;
-                    $model        = new $this->modelBag[$k];
-                    $model        = $this->mapInputToModelFields($model, $v);
-                    $model->save();
+                    if ( ! isset($v['id'])) {
+                        $v[$fkColumn] = $parentModel->id;
+                        $model        = new $this->modelBag[$k];
+                        $model        = $this->mapInputToModelFields($model, $v);
+                        $model->save();
+                    } else {
+                        if (method_exists($parentModel, $v['type'])) {
+                            $relModel = new $this->modelBag[$v['type']];
+                            $parentModel->$v['type']()->associate($relModel->where('id', $v['id'])->first());
+                            $parentModel->save();
+                        } elseif (method_exists($parentModel, Inflector::singularize($v['type']))) {
+                            $relationship = Inflector::singularize($v['type']);
+                            $relModel     = new $this->modelBag[$v['type']];
+                            $parentModel->$relationship()->associate($relModel->where('id', $v['id'])->first());
+                            $parentModel->save();
+                        }
+                    }
                 }
             }
         }
@@ -61,7 +70,7 @@ class Update extends Controller
         $model              = $this->update();
 
         if (count($this->relationships) > 0) {
-            $this->createRelationships($model->id, $foreign_key_column);
+            $this->createRelationships($model, $foreign_key_column);
         }
 
         return $model;

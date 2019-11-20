@@ -32,8 +32,15 @@ class Create extends Controller
         $model = new $this->model;
         $model = $this->mapInputToModelFields($model, $this->attributes);
 
+
+        // TODO: make helper for identifying and saving creator id
+
         if (Schema::hasColumn($model->getTable(), 'user_id')) {
             $model->user_id = $this->userId;
+        }
+
+        if (Schema::hasColumn($model->getTable(), 'created_by_user_id')) {
+            $model->created_by_user_id = $this->userId;
         }
 
         $model->save();
