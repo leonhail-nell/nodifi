@@ -42,27 +42,32 @@ class Update extends Controller
         foreach ($this->relationships as $k => $vals) {
             if (array_key_exists($k, $this->modelBag)) {
                 foreach ($vals as $v) {
-                    if ( ! isset($vals['id'])) {
+                    if ( ! isset($v['id'])) {
                         $v[$fkColumn] = $parentModel->id;
                         $model        = new $this->modelBag[$k];
                         $model        = $this->mapInputToModelFields($model, $v);
                         $model->save();
                     } else {
-                        if (method_exists($parentModel, $vals['type'])) {
-                            $relationship = $vals['type'];
-                            $relModel = new $this->modelBag[$vals['type']];
-                            $parentModel->$relationship()->save($relModel->where('id', $vals['id'])->first());
-                            $parentModel->save();
+                        if (method_exists($parentModel, $v['type'])) {
+                            $relationship = $v['type'];
+                            $parentModel  = $this->saveRelationship($parentModel, $relationship, $v['id'], 'save');
                         } elseif (method_exists($parentModel, Inflector::singularize($v['type']))) {
-                            $relationship = Inflector::singularize($vals['type']);
-                            $relModel     = new $this->modelBag[$vals['type']];
-                            $parentModel->$relationship()->associate($relModel->where('id', $vals['id'])->first());
-                            $parentModel->save();
+                            $relationship = Inflector::singularize($v['type']);
+                            $parentModel  = $this->saveRelationship($parentModel, $relationship, $v['id'], 'associate');
                         }
                     }
                 }
             }
         }
+
+        return $parentModel;
+    }
+
+    private function saveRelationship($parentModel, $relationship, $id, $method)
+    {
+        $relModel = new $this->modelBag[$relationship];
+        $parentModel->$relationship()->$method($relModel->where('id', $id)->first());
+        $parentModel->save();
 
         return $parentModel;
     }

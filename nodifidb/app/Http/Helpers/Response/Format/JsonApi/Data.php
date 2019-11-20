@@ -89,26 +89,24 @@ Class Data
         $relationships = [];
 
         foreach($this->relationships as $k => $vals) {
-            $model = Config::get('jsonapi.models.' . $k);
+            $model = Config::get('models.tenants.' . $k);
             $model = new $model;
-
             $items = [];
 
             if(is_countable($vals)) {
-                foreach($vals as $v) {
-                    if($v) {
+                foreach($vals as $key => $val) {
+                    if(is_numeric($key)) {
                         $item = new \stdClass();
-                        $item->id = $v['id'];
+                        $item->id = $val['id'];
                         $item->type = $model->type;
                         $items[] = $item;
+                    } else {
+                        $item = new \stdClass();
+                        $item->id = $vals['id'];
+                        $item->type = $model->type;
+                        $items[] = $item;
+                        break;
                     }
-                }
-            } else {
-                if ($vals) {
-                    $item = new \stdClass();
-                    $item->id = $vals->id;
-                    $item->type = $model->type;
-                    $items[] = $item;
                 }
             }
 

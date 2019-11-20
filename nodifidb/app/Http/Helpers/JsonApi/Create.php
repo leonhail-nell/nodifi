@@ -62,14 +62,11 @@ class Create extends Controller
                         $model->save();
                     } else {
                         if (method_exists($parentModel, $v['type'])) {
-                            $relModel = new $this->modelBag[$v['type']];
-                            $parentModel->$v['type']()->associate($relModel->where('id', $v['id'])->first());
-                            $parentModel->save();
+                            $relationship = $v['type'];
+                            $parentModel  = $this->saveRelationship($parentModel, $relationship, $v['id'], 'save');
                         } elseif (method_exists($parentModel, Inflector::singularize($v['type']))) {
                             $relationship = Inflector::singularize($v['type']);
-                            $relModel     = new $this->modelBag[$v['type']];
-                            $parentModel->$relationship()->associate($relModel->where('id', $v['id'])->first());
-                            $parentModel->save();
+                            $parentModel  = $this->saveRelationship($parentModel, $relationship, $v['id'], 'associate');
                         }
                     }
                 }
@@ -79,6 +76,14 @@ class Create extends Controller
         return $parentModel;
     }
 
+    private function saveRelationship($parentModel, $relationship, $id, $method)
+    {
+        $relModel = new $this->modelBag[Inflector::pluralize($relationship)];
+        $parentModel->$relationship()->$method($relModel->where('id', $id)->first());
+        $parentModel->save();
+
+        return $parentModel;
+    }
 
     public function make()
     {
