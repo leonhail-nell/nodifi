@@ -42,26 +42,29 @@ class Update extends Controller
         foreach ($this->relationships as $k => $vals) {
             if (array_key_exists($k, $this->modelBag)) {
                 foreach ($vals as $v) {
-                    if ( ! isset($v['id'])) {
+                    if ( ! isset($vals['id'])) {
                         $v[$fkColumn] = $parentModel->id;
                         $model        = new $this->modelBag[$k];
                         $model        = $this->mapInputToModelFields($model, $v);
                         $model->save();
                     } else {
-                        if (method_exists($parentModel, $v['type'])) {
-                            $relModel = new $this->modelBag[$v['type']];
-                            $parentModel->$v['type']()->associate($relModel->where('id', $v['id'])->first());
+                        if (method_exists($parentModel, $vals['type'])) {
+                            $relationship = $vals['type'];
+                            $relModel = new $this->modelBag[$vals['type']];
+                            $parentModel->$relationship()->save($relModel->where('id', $vals['id'])->first());
                             $parentModel->save();
                         } elseif (method_exists($parentModel, Inflector::singularize($v['type']))) {
-                            $relationship = Inflector::singularize($v['type']);
-                            $relModel     = new $this->modelBag[$v['type']];
-                            $parentModel->$relationship()->associate($relModel->where('id', $v['id'])->first());
+                            $relationship = Inflector::singularize($vals['type']);
+                            $relModel     = new $this->modelBag[$vals['type']];
+                            $parentModel->$relationship()->associate($relModel->where('id', $vals['id'])->first());
                             $parentModel->save();
                         }
                     }
                 }
             }
         }
+
+        return $parentModel;
     }
 
     public function make()
@@ -70,7 +73,7 @@ class Update extends Controller
         $model              = $this->update();
 
         if (count($this->relationships) > 0) {
-            $this->createRelationships($model, $foreign_key_column);
+            $model = $this->createRelationships($model, $foreign_key_column);
         }
 
         return $model;
