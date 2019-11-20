@@ -3,6 +3,7 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Controllers\Controller;
+use Doctrine\Common\Inflector\Inflector;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -20,7 +21,7 @@ class Create extends Controller
     public function __construct($model, $userId, $inputs)
     {
 
-        $this->modelBag      = Config::get('jsonapi.models');
+        $this->modelBag      = Config::get('models.tenants');
         $this->userId        = $userId;
         $this->model         = $model;
         $this->attributes    = isset($inputs['data']['attributes']) && (is_object($inputs['data']['attributes']) || is_array($inputs['data']['attributes'])) ? $inputs['data']['attributes'] : [];
@@ -49,19 +50,35 @@ class Create extends Controller
     }
 
 
-    private function createRelationships($id, $fkColumn)
+    private function createRelationships($parentModel, $fkColumn)
     {
         foreach ($this->relationships as $k => $vals) {
             if (array_key_exists($k, $this->modelBag)) {
                 foreach ($vals as $v) {
-                    $v[$fkColumn] = $id;
-                    $model = new $this->modelBag[$k];
-                    $model = $this->mapInputToModelFields($model, $v);
-                    $model->save();
+                    if ( ! isset($v['id'])) {
+                        $v[$fkColumn] = $parentModel->id;
+                        $model        = new $this->modelBag[$k];
+                        $model        = $this->mapInputToModelFields($model, $v);
+                        $model->save();
+                    } else {
+                        if (method_exists($parentModel, $v['type'])) {
+                            $relModel = new $this->modelBag[$v['type']];
+                            $parentModel->$v['type']()->associate($relModel->where('id', $v['id'])->first());
+                            $parentModel->save();
+                        } elseif (method_exists($parentModel, Inflector::singularize($v['type']))) {
+                            $relationship = Inflector::singularize($v['type']);
+                            $relModel     = new $this->modelBag[$v['type']];
+                            $parentModel->$relationship()->associate($relModel->where('id', $v['id'])->first());
+                            $parentModel->save();
+                        }
+                    }
                 }
             }
         }
+
+        return $parentModel;
     }
+
 
     public function make()
     {
@@ -69,7 +86,7 @@ class Create extends Controller
         $model              = $this->create();
 
         if (count($this->relationships) > 0) {
-            $this->createRelationships($model->id, $foreign_key_column);
+            $model = $this->createRelationships($model, $foreign_key_column);
         }
 
         return $model;
