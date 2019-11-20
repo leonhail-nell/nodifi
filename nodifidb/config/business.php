@@ -2,15 +2,17 @@
 
 // Rules -> Actor -> Action -> Action Receiver -> sub rules [ 'actor fields' => 'action reciever fields']
 
+// if 'actor fields' have `_r_` => `relationship model`_r_`relationship model field`
+
 return [
     'rules' => [
         'user' => [
             'view'   => [],
             'create' => [
                 'user' => [
-                    '*'                   => 'role=applicant',
-                    'role=group_manager'  => 'role=broker,group_manager|default:group=inherit',
-                    'role=tenant_manager' => 'role=*'
+                    '*'                          => 'role_r_name=applicant',
+                    'role_r_name=group_manager'  => 'role_r_name=broker,group_manager',
+                    'role_r_name=tenant_manager' => 'role_r_name=tenant_manager,group_manager,broker'
                 ]
             ],
             'update' => [

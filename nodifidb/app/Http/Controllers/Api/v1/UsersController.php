@@ -23,6 +23,8 @@ class UsersController extends Controller
 
     public function __construct()
     {
+        parent::__construct();
+
         $this->authorizeResource(User::class, 'create');
     }
 
@@ -40,7 +42,6 @@ class UsersController extends Controller
 
     public function create(Request $request)
     {
-
         $user = new Create(User::class, $request->user()->id, $request->all());
 
         return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response(true);
