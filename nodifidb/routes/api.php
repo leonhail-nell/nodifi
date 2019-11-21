@@ -35,8 +35,6 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 
     Route::group(['middleware' => ['headers' , 'auth:api', 'json.api', 'json.api.validation']], function () {
 
-	//Route::group(['middleware' => ['auth:api']], function () {
-
 		/*
 		* ------------------------------
 		* ------------------------------

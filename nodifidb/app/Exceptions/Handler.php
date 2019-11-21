@@ -5,6 +5,7 @@ namespace App\Exceptions;
 use App\Http\Helpers\Response\Format\JsonApi\Response;
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Routing\Route;
 
 class Handler extends ExceptionHandler
 {

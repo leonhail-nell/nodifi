@@ -64,6 +64,8 @@ class Kernel extends HttpKernel
         'headers' => \App\Http\Middleware\Headers::class,
         'json.api' => \App\Http\Middleware\JSONApi::class,
         'json.api.validation' => \App\Http\Middleware\JsonApiValidator::class,
+        'headers' => \App\Http\Middleware\Headers::class,
+        'group.tenants' => \App\Http\Middleware\GroupTenants::class,
     ];
 
     /**

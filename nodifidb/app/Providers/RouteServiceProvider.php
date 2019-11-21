@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Application\Group;
 use App\Models\Main\Domain;
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 
@@ -42,7 +45,8 @@ class RouteServiceProvider extends ServiceProvider
 
         $this->mapWebRoutes();
 
-        //
+        // Tenants Domain Config
+
         $request = app(\Illuminate\Http\Request::class);
 
         $domain = explode('/', explode('//', $request->url())[1])[0];
@@ -50,7 +54,56 @@ class RouteServiceProvider extends ServiceProvider
             $database = env('TENANT_DATABASE_PREFIX') . '_' . $domain[0]->tenant_id;
             Config::set('database.connections.mysql.database', $database);
             Config::set('auth.guards.api.provider', 'tenant_users');
+
+            /*
+            *  Map tenant group routes
+            * */
         }
+
+        $this->mapTenantGroupsApiRoutes();
+    }
+
+    protected function mapTenantGroupsApiRoutes()
+    {
+        $router    = app()->make('router');
+        $apiRoutes = $this->getApiRoutesOnly(Route::getRoutes()->get());
+        $groups    = DB::connection('mysql')->table('groups')->get();
+
+        foreach ($groups as $g) {
+            foreach ($apiRoutes as $a) {
+                $baseUri = strtolower($g->slug) . str_replace('api/v1', '', $a->uri);
+                // TODO: make helper to make this responsive to api version
+                $uri = 'api/v1/' . $baseUri;
+
+                switch ($a->methods[0]) {
+                    case 'GET':
+                        $router->get($uri, $a->action['controller'])->middleware($a->action['middleware']);
+                        break;
+                    case 'POST':
+                        $router->post($uri, $a->action['controller'])->middleware($a->action['middleware']);
+                        break;
+                    case 'PUT':
+                        $router->put($uri, $a->action['controller'])->middleware($a->action['middleware']);
+                        break;
+                    case 'DELETE':
+                        $router->delete($uri, $a->action['controller'])->middleware($a->action['middleware']);
+                        break;
+                }
+            }
+        }
+    }
+
+    private function getApiRoutesOnly($routes)
+    {
+        $apiRoutes = [];
+
+        foreach ($routes as $r) {
+            if (strpos($r->uri, 'api/v') !== false) {
+                $apiRoutes[] = $r;
+            }
+        }
+
+        return $apiRoutes;
     }
 
     /**

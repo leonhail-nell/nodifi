@@ -76,8 +76,16 @@ class UsersController extends Controller
 
         $response['oauth_authorization'] = json_decode($tenantUser->getApiAuthorizationFields($request->fullUrl(), $credentials));
         $response['tenant_domain']       = $tenantUser->domain;
+        $response['api_url']             = $tenantUser->getApiUrls($response['oauth_authorization']['access_token'], $tenantUser->domain);
 
         return $response;
+    }
+
+    public function getUrls(Request $request)
+    {
+        $groups = $request->user()->groups;
+
+        dd($request->user()->groups);
     }
 
     public function logout(Request $request)

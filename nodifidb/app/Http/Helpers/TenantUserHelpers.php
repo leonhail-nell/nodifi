@@ -75,4 +75,20 @@ class TenantUserHelpers
 
         return $res->getBody()->getContents();
     }
+
+    public function getApiUrls($token, $url)
+    {
+        $client = new Client();
+
+        $res    = $client->request('GET', $url . '/oauth/token', [
+            'headers'       => [
+                'Accept' => 'application/json',
+                'Contant-Type' => 'json',
+                'Authorization' => 'Bearer ' . $token
+            ],
+            'domain' => $url
+        ]);
+
+        return $res->getBody()->getContents();
+    }
 }
