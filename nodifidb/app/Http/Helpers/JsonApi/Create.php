@@ -3,6 +3,8 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Controllers\Controller;
+use App\Http\Helpers\GroupTenantHelpers;
+use App\Models\Application\Group;
 use Doctrine\Common\Inflector\Inflector;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +18,7 @@ class Create extends Controller
     private $attributes;
     private $relationships;
     private $userId;
+    private $group;
     protected $modelBag;
 
     public function __construct($model, $userId, $inputs)
@@ -26,13 +29,15 @@ class Create extends Controller
         $this->model         = $model;
         $this->attributes    = isset($inputs['data']['attributes']) && (is_object($inputs['data']['attributes']) || is_array($inputs['data']['attributes'])) ? $inputs['data']['attributes'] : [];
         $this->relationships = isset($inputs['data']['relationships']) && (is_object($inputs['data']['relationships']) || is_array($inputs['data']['relationships'])) ? $inputs['data']['relationships'] : [];
+        // group tenant
+        $gtHelper      = new GroupTenantHelpers();
+        $this->group = $gtHelper->getGroup();
     }
 
     private function create()
     {
         $model = new $this->model;
         $model = $this->mapInputToModelFields($model, $this->attributes);
-
 
         // TODO: make helper for identifying and saving creator id
 
@@ -92,6 +97,23 @@ class Create extends Controller
 
         if (count($this->relationships) > 0) {
             $model = $this->createRelationships($model, $foreign_key_column);
+        }
+
+        if($this->group instanceof Group) {
+            $model = $this->addGroupToModel($model);
+        }
+
+        return $model;
+    }
+
+    private function addGroupToModel($model)
+    {
+        if(method_exists($model, 'groups')) {
+            $model->groups()->save($this->group);
+            $model->save();
+        } elseif(method_exists($model, 'group')) {
+            $model->group()->associate($this->group);
+            $model->save();
         }
 
         return $model;
