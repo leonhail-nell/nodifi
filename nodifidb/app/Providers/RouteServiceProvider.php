@@ -56,11 +56,11 @@ class RouteServiceProvider extends ServiceProvider
             Config::set('auth.guards.api.provider', 'tenant_users');
 
             /*
-            *  Map tenant group routes
-            * */
+             *  Map tenant group routes
+             *
+             * */
+            $this->mapTenantGroupsApiRoutes();
         }
-
-        $this->mapTenantGroupsApiRoutes();
     }
 
     protected function mapTenantGroupsApiRoutes()
