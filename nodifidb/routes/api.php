@@ -258,6 +258,18 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
          */
          
 		
+/*
+=======
+Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], function () {
+    Route::post('login', 'Api\v1\UsersController@auth');
+    Route::group(['middleware' => ['auth:api', 'json.api', 'json.api.validation']], function () {
+        Route::get('users', 'Api\v1\UsersController@list');
+        Route::post('users', 'Api\v1\UsersController@create')->name('users');
+        Route::post('applications', 'Api\v1\ApplicationsController@create')->name('applications');
+        Route::post('types', 'Api\v1\TypesController@create')->name('types');
+        Route::post('roles', 'Api\v1\RolesController@create')->name('roles');
+>>>>>>> feature/LIG-2553-jsonapi-specifications-be
+*/
     });
 });
 
