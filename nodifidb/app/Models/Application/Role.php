@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
-
+    //protected $table = 'approles';
+    
     /**
      * Primary key type.
      *
@@ -35,7 +36,7 @@ class Role extends Model
     public $type = 'roles';
     // base `route`
     public $baseRoute = 'roles';
-    
+
     // foreign key name
     const FOREIGN_KEY_NAME = 'role_id';
 
@@ -44,5 +45,5 @@ class Role extends Model
         return [
         ];
     }
-    
+
 }
