@@ -60,8 +60,8 @@ class TenantUserHelpers
     {
         $client = new Client();
         $res    = $client->request('POST', $domain . '/oauth/token', [
-            'headers'       => [
-                'Accept' => 'application/json',
+            'headers'     => [
+                'Accept'       => 'application/json',
                 'Contant-Type' => 'application/x-www-form-urlencoded'
             ],
             'form_params' => [
@@ -80,13 +80,15 @@ class TenantUserHelpers
     {
         $client = new Client();
 
-        $res    = $client->request('GET', $url . '/oauth/token', [
-            'headers'       => [
-                'Accept' => 'application/json',
-                'Contant-Type' => 'json',
+        $res = $client->request('GET', $url . '/api/v1/urls', [
+            'headers' => [
+                'Accept'        => 'application/json',
+                'Contant-Type'  => 'application/json',
                 'Authorization' => 'Bearer ' . $token
             ],
-            'domain' => $url
+            'query'   => [
+                'domain' => $url
+            ]
         ]);
 
         return $res->getBody()->getContents();

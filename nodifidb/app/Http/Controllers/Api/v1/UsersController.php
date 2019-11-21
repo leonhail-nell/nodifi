@@ -74,18 +74,31 @@ class UsersController extends Controller
         $credentials->username      = $request->username;
         $credentials->password      = $request->password;
 
-        $response['oauth_authorization'] = json_decode($tenantUser->getApiAuthorizationFields($request->fullUrl(), $credentials));
-        $response['tenant_domain']       = $tenantUser->domain;
-        $response['api_url']             = $tenantUser->getApiUrls($response['oauth_authorization']['access_token'], $tenantUser->domain);
+        $response['data']['type']                              = 'auths';
+        $response['data']['id']                                = '';
+        $response['data']['attributes']['oauth_authorization'] = json_decode($tenantUser->getApiAuthorizationFields($request->fullUrl(), $credentials));
+        $response['data']['attributes']['tenant_domain']       = $tenantUser->domain;
+        $response['data']['attributes']['api_url']             = json_decode($tenantUser->getApiUrls($response['data']['attributes']['oauth_authorization']->access_token, $tenantUser->domain));
 
         return $response;
     }
 
     public function getUrls(Request $request)
     {
-        $groups = $request->user()->groups;
+        $groups = $request->user()->groups->toArray();
 
-        dd($request->user()->groups);
+        $urls = [];
+
+        foreach ($groups as $g) {
+            $url = $request->domain . '/api/v1/' . strtolower($g['slug']);
+            if ( ! in_array($url, $urls))
+                $urls[$g['name']] = $url;
+        }
+
+        if (count($urls) == 0)
+            $urls['default'] = $request->domain . '/api/v1';
+
+        return $urls;
     }
 
     public function logout(Request $request)
