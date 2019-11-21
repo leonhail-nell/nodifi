@@ -52,6 +52,11 @@ class User extends Authenticatable
     // foreign key name
     const FOREIGN_KEY_NAME = 'user_id';
 
+    public function findForPassport($username)
+    {
+        return $this->where('username', $username)->first();
+    }
+
     public function applications()
     {
         return $this->hasOne('\App\Models\Application', 'user_id', 'id');
