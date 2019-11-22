@@ -165,6 +165,15 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\Expense');
     }
 
+    /*
+     *  groups
+     * */
+
+    public function group()
+    {
+        return $this->belongsTo('\App\Models\Application\Group');
+    }
+
     /**
      * Return all members as a Collection (or just those specified in filter)
      *
