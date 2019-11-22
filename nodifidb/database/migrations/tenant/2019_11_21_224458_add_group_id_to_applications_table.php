@@ -28,6 +28,7 @@ class AddGroupIdToApplicationsTable extends Migration
     public function down()
     {
         Schema::table('applications', function (Blueprint $table) {
+            $table->dropForeign('applications_group_id_foreign');
             $table->dropColumn('group_id');
         });
     }
