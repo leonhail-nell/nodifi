@@ -64,7 +64,7 @@ class Person extends Model
      */
     public function application()
     {
-        return $this->belongsTo('\App\Application\Application');
+        return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /*

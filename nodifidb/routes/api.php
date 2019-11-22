@@ -183,6 +183,10 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         
         Route::delete('auths', 'Api\v1\UsersController@logout');
         
+        // Users : DELETE 
+        
+        Route::delete('users/{id}', 'Api\v1\UsersController@delete');
+        
         // Reference Data : DELETE
 
         Route::delete('types/{id}', 'Api\v1\TypesController@delete');

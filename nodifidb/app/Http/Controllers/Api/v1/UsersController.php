@@ -16,8 +16,8 @@ class UsersController extends Controller
 {
 
     public $create_validations = [
-        'name'     => 'required',
-        'email'    => 'required|email|unique:users',
+        'username' => 'required|unique:users',
+        'email'    => 'required|email',
         'password' => 'required'
     ];
 

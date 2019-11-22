@@ -17,7 +17,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name', 'email', 'password',
+        'username', 'email', 'password',
     ];
 
     /**
@@ -59,7 +59,7 @@ class User extends Authenticatable
 
     public function applications()
     {
-        return $this->hasOne('\App\Models\Application', 'user_id', 'id');
+        return $this->hasMany('\App\Models\Application\Application', 'user_id', 'id');
     }
 
     public function role()
