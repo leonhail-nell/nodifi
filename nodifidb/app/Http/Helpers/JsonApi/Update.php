@@ -5,6 +5,7 @@ namespace App\Http\Helpers\JsonApi;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Schema;
+use Doctrine\Common\Inflector\Inflector;
 
 class Update extends Controller
 {
@@ -65,7 +66,7 @@ class Update extends Controller
 
     private function saveRelationship($parentModel, $relationship, $id, $method)
     {
-        $relModel = new $this->modelBag[$relationship];
+        $relModel = new $this->modelBag[Inflector::pluralize($relationship)];
         $parentModel->$relationship()->$method($relModel->where('id', $id)->first());
         $parentModel->save();
 
