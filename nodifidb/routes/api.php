@@ -29,8 +29,6 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 	* ------------------------------
 	*/
 	
-    //Route::post('login', 'Api\v1\UsersController@auth');
-
     // Auth : CREATE (login)
     
     Route::post('auths', 'Api\v1\UsersController@login');
@@ -55,15 +53,15 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 		
         // Users : LIST
         
-        Route::get('users', 'Api\v1\UsersController@list');
+        Route::get('users', 'Api\v1\UsersController@list')->name('users');
         Route::get('users/{id}', 'Api\v1\UsersController@item');
 
         // Reference Data : LIST
 
         Route::get('types', 'Api\v1\TypesController@list')->name('types');
-        Route::get('types', 'Api\v1\TypesController@list');
+        Route::get('types/{id}', 'Api\v1\TypesController@list');
         Route::get('roles', 'Api\v1\RolesController@list')->name('roles');
-        Route::get('roles', 'Api\v1\RolesController@list');
+        Route::get('roles/{id}', 'Api\v1\RolesController@list');
 
         // Primary Objects : LIST
 
@@ -93,13 +91,13 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 
         Route::get('assets', 'Api\v1\AssetsController@list')->name('assets');
         Route::get('assets/{id}', 'Api\v1\AssetsController@item');
-        Route::get('liabilities', 'Api\v1\LiabilitiesController@list')->name('loans');
+        Route::get('liabilities', 'Api\v1\LiabilitiesController@list')->name('liabilities');
         Route::get('liabilities/{id}', 'Api\v1\LiabilitiesController@item');
         Route::get('incomes', 'Api\v1\IncomesController@list')->name('incomes');
         Route::get('incomes/{id}', 'Api\v1\IncomesController@item');
-        Route::get('expenses', 'Api\v1\ExpensesController@list')->name('businesses');
+        Route::get('expenses', 'Api\v1\ExpensesController@list')->name('expenses');
         Route::get('expenses/{id}', 'Api\v1\ExpensesController@item');
-        Route::get('linkers', 'Api\v1\LinkersController@list')->name('references');
+        Route::get('linkers', 'Api\v1\LinkersController@list')->name('linkers');
         Route::get('linkers/{id}', 'Api\v1\LinkersController@item');
 		
 		/*
@@ -110,7 +108,7 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 		
         // Users : CREATE
 		
-        Route::post('users', 'Api\v1\UsersController@create')->name('users');
+        Route::post('users', 'Api\v1\UsersController@create');
         
         // Reference Data : CREATE
 
@@ -221,55 +219,6 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
 
         Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
 		
-		
-		/*
-		* ------------------------------
-		*	TESTING
-		* ------------------------------
-		*/
-        
-        // Primary Objects : CREATE
-        
-        /*
-         * $this->createApplications();
-         * $this->createLoans();
-         * $this->createPeople();
-         * $this->createBusinesses();
-         * $this->createReferences();
-        */
-        
-        // Secondary Objects : CREATE
-        
-        /*
-         * $this->createAddresses();
-         * $this->createOccupancies();
-         * $this->createPurchases();
-         * $this->createBoxes();
-         */
-		
-        // Final Objects : CREATE
-        
-        /*
-         * $this->createAssets();
-         * $this->createLiabilities();
-         * $this->createIncomes();
-         * $this->createExpenses();
-         * $this->createLinkers();
-         */
-         
-		
-/*
-=======
-Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], function () {
-    Route::post('login', 'Api\v1\UsersController@auth');
-    Route::group(['middleware' => ['auth:api', 'json.api', 'json.api.validation']], function () {
-        Route::get('users', 'Api\v1\UsersController@list');
-        Route::post('users', 'Api\v1\UsersController@create')->name('users');
-        Route::post('applications', 'Api\v1\ApplicationsController@create')->name('applications');
-        Route::post('types', 'Api\v1\TypesController@create')->name('types');
-        Route::post('roles', 'Api\v1\RolesController@create')->name('roles');
->>>>>>> feature/LIG-2553-jsonapi-specifications-be
-*/
     });
 });
 
