@@ -44,6 +44,13 @@ class Loan extends Model
         'updated_at'                       => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'loans';
+    // base `route`
+    public $baseRoute = 'loans';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'loan_id';
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
@@ -84,5 +91,11 @@ class Loan extends Model
     {
         return $this->morphToMany('\App\Models\Application\Reference', 'referenceable')
             ->withPivot('role_id');
+    }
+
+    public static function getRelated()
+    {
+        return [
+        ];
     }
 }

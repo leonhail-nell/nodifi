@@ -29,4 +29,17 @@ class Location extends Model
         'state_abr'  => 'string',
         'country'    => 'string',
     ];
+
+    // default `type`
+    public $type = 'locations';
+    // base `route`
+    public $baseRoute = 'locations';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'location_id';
+
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
 }

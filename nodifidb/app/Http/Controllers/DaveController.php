@@ -261,7 +261,7 @@ class DaveController extends Controller
         //dd($aLoan->toArray());
 
         //dd($application->members()->toJson());
-        dd($application->members(["expenses"])->toJson());
+        //dd($application->members(["expenses"])->toJson());
         //dd($application->members(["loans", "purchases"]));
 
         /////////////////////////////////////////////////////////////////////////////////
@@ -302,10 +302,12 @@ class DaveController extends Controller
 
         // relationship: business->addresses - WORKS
 
-        //$aBiz->addresses()->save($cStreet);
-        //$bStreet->businesses()->save($dBiz);
-        //dd($dBiz->addresses()->get());
-        //dd($cStreet->businesses()->get());
+/*
+        $aBiz->addresses()->save($cStreet);
+        $bStreet->businesses()->save($dBiz);
+        dd($dBiz->addresses()->get());
+        dd($cStreet->businesses()->get());
+*/
 
         // relationship: address->assets - WORKS
 
@@ -337,11 +339,11 @@ class DaveController extends Controller
 
         // relationship: business->assets - WORKS
 
-        // $aBiz->assets()->save($aAsset);
-        //$aBiz->assets()->save($cAsset);
-        //$bAsset->businesses()->save($bBiz);
-        //dd($aBiz->assets()->get());
-        //dd($bAsset->businesses()->get());
+        $aBiz->assets()->save($aAsset);
+        $aBiz->assets()->save($cAsset);
+        $bAsset->businesses()->save($bBiz);
+        dd($aBiz->assets()->get());
+        dd($bAsset->businesses()->get());
 
         // relationship: business->liabilities - WORKS
 

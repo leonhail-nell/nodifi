@@ -32,4 +32,18 @@ class Visa extends Model
         'name'             => 'string',
         'home_affairs_url' => 'string',
     ];
+
+    // default `type`
+    public $type = 'visas';
+    // base `route`
+    public $baseRoute = 'visas';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'visa_id';
+
+
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
 }

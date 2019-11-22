@@ -22,6 +22,13 @@ class Linker extends Model
         'updated_at'   => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'linkers';
+    // base `route`
+    public $baseRoute = 'linkers';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'linker_id';
+
     public function asset()
     {
         return $this->belongsTo('\App\Models\Application\Asset', 'asset_id', 'id');
@@ -40,5 +47,15 @@ class Linker extends Model
     public function expense()
     {
         return $this->belongsTo('\App\Models\Application\Expense', 'expense_id', 'id');
+    }
+
+    public static function getRelated()
+    {
+        return [
+            'asset',
+            'liability',
+            'income',
+            'expense'
+        ];
     }
 }

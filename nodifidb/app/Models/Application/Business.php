@@ -38,6 +38,13 @@ class Business extends Model
         'updated_at'                        => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'businesses';
+    // base `route`
+    public $baseRoute = 'businesses';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'business_id';
+
     /**
      * Return application this business belongs to
      */
@@ -133,5 +140,9 @@ class Business extends Model
             ->withPivot('role_id');
     }
 
-
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
 }

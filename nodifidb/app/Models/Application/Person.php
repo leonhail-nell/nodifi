@@ -52,12 +52,19 @@ class Person extends Model
         'updated_at'                            => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'people';
+    // base `route`
+    public $baseRoute = 'people';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'people_id';
+
     /**
      * Return application this person belongs to
      */
     public function application()
     {
-        return $this->belongsTo('\App\Application\Application');
+        return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /*
@@ -145,4 +152,11 @@ class Person extends Model
             ->withPivot('role_id');
     }
 
+    public static function getRelated()
+    {
+        return [
+            'occupancies',
+            'references',
+        ];
+    }
 }

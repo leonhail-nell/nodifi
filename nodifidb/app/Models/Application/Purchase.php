@@ -52,8 +52,21 @@ class Purchase extends Model
         'updated_at'              => 'datetime',
     ];
 
+    // default `type`
+    public $type = 'purchases';
+    // base `route`
+    public $baseRoute = 'purchases';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'purchase_id';
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
+    }
+
+    public static function getRelated()
+    {
+        return [
+        ];
     }
 }

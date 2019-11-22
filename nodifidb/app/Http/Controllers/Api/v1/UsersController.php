@@ -6,41 +6,48 @@ use App\Http\Controllers\Controller;
 use App\Http\Helpers\TenantUserHelpers;
 use Illuminate\Http\Request;
 use App\Models\Application\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Helpers\JsonApi\Create;
+use App\Http\Helpers\JsonApi\Fetch;
+use App\Http\Helpers\JsonApi\Delete;
+use App\Http\Helpers\JsonApi\Update;
 
 class UsersController extends Controller
 {
 
     public $create_validations = [
-        'name'     => 'required',
-        'email'    => 'required|email|unique:users',
+        'username' => 'required|unique:users',
+        'email'    => 'required|email',
         'password' => 'required'
     ];
 
-    public function list(Request $request)
+    public function list()
     {
+	    
+        return $this->jsonApi->init(User::all())->response();
+
+/*
         $users = User::all()->toArray();
 
         return $users;
+*/
     }
 
     public function create(Request $request)
     {
-        $response = [];
+        $user = new Create(User::class, $request->user()->id, $request->all());
 
-        if ($user = User::insertGetId([
-            'name'     => $request->name,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password)
-        ])) {
-            $response['type'] = 'user';
-            $response['id']   = $user;
-        } else {
-            $response['error'] = 'Some error';
-        }
+        return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response(true);
+    }
 
-        return $response;
+    public function item(Request $request, $id)
+    {
+        return $this->jsonApi->init(Fetch::make(new User, $id))->response();
+    }
+
+    public function delete($id)
+    {
+        return $this->jsonApi->init(Delete::make(new User, $id))->response(true);
     }
 
     public function login(Request $request)

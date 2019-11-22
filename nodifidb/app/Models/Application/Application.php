@@ -40,6 +40,14 @@ class Application extends Model
         'updated_at'=>'datetime',
     ];
 
+    // default `type`
+    public $type = 'applications';
+    // base `route`
+    public $baseRoute = 'applications';
+    
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'application_id';
+
     /**
      * Return user attached
      */
@@ -328,6 +336,24 @@ class Application extends Model
 
 	    return $members;
 
+    }
+
+    public static function getRelated()
+    {
+        return [
+            "loan",
+            "box",
+            "purchases",
+            "addresses",
+            "occupancies",
+            "people",
+            "businesses",
+            "references",
+            "assets",
+            "liabilities",
+            "incomes",
+            "expenses",
+        ];
     }
 
 	private function formatMember($type, $attributes) {

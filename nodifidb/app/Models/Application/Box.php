@@ -25,9 +25,22 @@ class Box extends Model
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
+
+    // default `type`
+    public $type = 'boxes';
+    // base `route`
+    public $baseRoute = 'boxes';
+    // foreign key name
+    const FOREIGN_KEY_NAME = 'box_id';
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
 }
