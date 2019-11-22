@@ -16,13 +16,13 @@ class GroupTenantHelpers
         $groups = Group::all();
 
         foreach ($groups as $g) {
-            if (strpos($url, '/' . strtolower($g->slug)) . '/' !== false) {
+            if (strpos($url, '/' . strtolower($g->slug) . '/') !== false) {
                 $this->group = $g;
             }
         }
     }
 
-    public  function getGroup()
+    public function getGroup()
     {
         return $this->group;
     }
