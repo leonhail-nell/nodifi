@@ -107,4 +107,13 @@ class Income extends Model
     {
         return $this->belongsTo('\App\Models\Application\Address');
     }
+
+    /**
+     * Return assets attached
+     */
+
+    public function assets()
+    {
+        return $this->belongsToMany('\App\Models\Application\Asset', 'asset_income');
+    }
 }

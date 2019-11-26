@@ -72,4 +72,22 @@ class Liability extends Model
     {
         return $this->morphedByMany('\App\Models\Application\Person', 'liabilityable');
     }
+
+    /**
+     * Return assets attached
+     */
+
+    public function assets()
+    {
+        return $this->belongsToMany('\App\Models\Application\Asset', 'asset_liability');
+    }
+
+    /**
+     * Return expenses attached
+     */
+
+    public function expenses()
+    {
+        return $this->belongsToMany('\App\Models\Application\Expense', 'expense_liability');
+    }
 }

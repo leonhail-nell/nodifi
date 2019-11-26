@@ -83,4 +83,31 @@ class Asset extends Model
     {
         return $this->belongsTo('\App\Models\Application\Address');
     }
+
+    /**
+     * Return incomes attached
+     */
+
+    public function incomes()
+    {
+        return $this->belongsToMany('\App\Models\Application\Income', 'asset_income');
+    }
+
+    /**
+     * Return liabilities attached
+     */
+
+    public function liabilities()
+    {
+        return $this->belongsToMany('\App\Models\Application\Liability', 'asset_liability');
+    }
+
+    /**
+     * Return expenses attached
+     */
+
+    public function expenses()
+    {
+        return $this->belongsToMany('\App\Models\Application\Expense', 'asset_expense');
+    }
 }
