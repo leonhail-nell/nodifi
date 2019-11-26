@@ -3,6 +3,8 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Controllers\Controller;
+use App\Models\Application\Application;
+use App\Models\Application\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Fetch extends Controller
@@ -10,19 +12,61 @@ class Fetch extends Controller
 
     public static function make(Model $model, $id = null)
     {
+        /*
+         *  TODO: Remove Fetch, Create, Update and Delete from JSON-API specs files. These functions should be on the `Tenant Groups` helpers
+         *
+         * */
+
         $relationships = $model::getRelated();
-        $result        = $model;
+        $resultModel   = $model;
 
         if ($relationships) {
-            $result = $result->with($relationships);
+            $resultModel = $resultModel->with($relationships);
+        }
+
+        if ( ! self::isTenantManager()) {
+            if (count(request()->user()->groups) > 0) {
+                $resultModel = self::getInGroupRecordsOnly($resultModel, $model);
+            }
         }
 
         if ($id) {
-            $result = $result->where('id', $id)->first();
+            $resultModel = $resultModel->where('id', $id)->first();
         } else {
-            $result = $result->get();
+            $resultModel = $resultModel->get();
         }
 
-        return $result;
+        return $resultModel;
+    }
+
+    private static function getInGroupRecordsOnly($model, $baseModel)
+    {
+        $userGroups = request()->user()->groups;
+
+        $groupIds = [];
+        foreach ($userGroups as $ug) {
+            $groupIds[] = $ug->id;
+        }
+
+        if ($baseModel instanceof User) {
+            $model = $model->whereHas('groups', function ($q) use ($groupIds) {
+                $q->whereIn('group_id', $groupIds);
+            });
+        } elseif ($baseModel instanceof Application) {
+            $model = $model->whereIn('group_id', $groupIds);
+        } else {
+            $model = $model->whereHas('application', function ($q) use ($groupIds) {
+                $q->whereIn('group_id', $groupIds);
+            });
+        }
+
+        return $model;
+    }
+
+    private static function isTenantManager()
+    {
+        $user = request()->user();
+
+        return isset($user->role) ? ($user->role->name == 'tenant_manager' || $user->role->name == 'admin') : false;
     }
 }
