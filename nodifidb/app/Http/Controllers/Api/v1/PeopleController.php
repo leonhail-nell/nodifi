@@ -14,7 +14,7 @@ class PeopleController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Person::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Person))->response();
     }
 
     public function create(Request $request)

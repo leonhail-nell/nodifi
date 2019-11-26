@@ -14,7 +14,7 @@ class PurchasesController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Purchase::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Purchase))->response();
     }
 
     public function create(Request $request)

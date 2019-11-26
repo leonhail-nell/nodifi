@@ -14,7 +14,7 @@ class LoansController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Loan::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Loan))->response();
     }
 
     public function create(Request $request)

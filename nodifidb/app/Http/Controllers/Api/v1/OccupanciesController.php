@@ -14,7 +14,7 @@ class OccupanciesController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Occupancy::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Occupancy))->response();
     }
 
     public function create(Request $request)

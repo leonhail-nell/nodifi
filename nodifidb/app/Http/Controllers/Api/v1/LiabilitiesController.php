@@ -14,7 +14,7 @@ class LiabilitiesController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Liability::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Liability))->response();
     }
 
     public function create(Request $request)

@@ -14,7 +14,7 @@ class IncomesController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Income::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Income))->response();
     }
 
     public function create(Request $request)

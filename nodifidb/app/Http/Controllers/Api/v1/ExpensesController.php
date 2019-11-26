@@ -14,7 +14,7 @@ class ExpensesController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Expense::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Expense))->response();
     }
 
     public function create(Request $request)

@@ -14,7 +14,7 @@ class BoxesController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Box::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Box))->response();
     }
 
     public function create(Request $request)

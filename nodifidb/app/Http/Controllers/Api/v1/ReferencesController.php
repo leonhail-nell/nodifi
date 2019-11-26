@@ -14,7 +14,7 @@ class ReferencesController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Reference::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Reference))->response();
     }
 
     public function create(Request $request)

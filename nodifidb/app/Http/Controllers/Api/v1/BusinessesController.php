@@ -14,7 +14,7 @@ class BusinessesController extends Controller
 {
     public function list()
     {
-        return $this->jsonApi->init(Business::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Business))->response();
     }
 
     public function create(Request $request)

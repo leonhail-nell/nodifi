@@ -15,7 +15,7 @@ class AddressesController extends Controller
 
     public function list()
     {
-        return $this->jsonApi->init(Address::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Address))->response();
     }
 
     public function create(Request $request)

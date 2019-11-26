@@ -15,7 +15,7 @@ class ApplicationsController extends Controller
 
     public function list()
     {
-        return $this->jsonApi->init(Application::all())->response();
+        return $this->jsonApi->init(Fetch::make(new Application))->response();
     }
 
     public function create(Request $request)

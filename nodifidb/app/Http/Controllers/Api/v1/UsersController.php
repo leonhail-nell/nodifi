@@ -30,14 +30,7 @@ class UsersController extends Controller
 
     public function list()
     {
-
-        return $this->jsonApi->init(User::all())->response();
-
-/*
-        $users = User::all()->toArray();
-
-        return $users;
-*/
+        return $this->jsonApi->init(Fetch::make(new User))->response();
     }
 
     public function create(Request $request)
