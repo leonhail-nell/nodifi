@@ -332,11 +332,11 @@ class DaveController extends Controller
 
         // relationship: business->assets - WORKS
 
-        $aBiz->assets()->save($aAsset);
-        $aBiz->assets()->save($cAsset);
-        $bAsset->businesses()->save($bBiz);
-        dd($aBiz->assets()->get());
-        dd($bAsset->businesses()->get());
+        // $aBiz->assets()->save($aAsset);
+        // $aBiz->assets()->save($cAsset);
+        // $bAsset->businesses()->save($bBiz);
+        // dd($aBiz->assets()->get());
+        // dd($bAsset->businesses()->get());
 
         // relationship: business->liabilities - WORKS
 
@@ -516,6 +516,88 @@ class DaveController extends Controller
         //dd($aLoan->references()->get()->first()->pivot->role_id);
         //dd($bRef->parentLoans()->get());
         //dd($bRef->parentLoans()->get()->first()->pivot->role_id);
+
+        /////////////////////////////////////////////////////////////////////////////////
+        // FO relationships
+        /////////////////////////////////////////////////////////////////////////////////
+
+        // Uncomment and check for errors
+
+        $output = [];
+
+        /* income -> assets */
+            // $aIncome->assets()->save($aAsset);
+            // $aAsset->incomes()->save($bIncome); // inverse
+            // $output['aIncome_assets'] = $aIncome->assets()->get();
+            // $output['aAsset_incomes'] = $aAsset->incomes()->get(); // inverse
+
+        /* asset -> liabilities */
+            // $aAsset->liabilities()->save($aLiab);
+            // $aLiab->assets()->save($bAsset); // inverse
+            // $output['aAsset_liabilities'] = $aAsset->liabilities()->get();
+            // $output['aLiability_assets'] = $aLiab->assets()->get(); // inverse
+
+        /* asset -> expenses */
+            // $aAsset->expenses()->save($aExpense);
+            // $aExpense->assets()->save($bAsset); // inverse
+            // $output['aAsset_expenses'] = $aAsset->expenses()->get();
+            // $output['aExpense_assets'] = $aExpense->assets()->get(); // inverse
+
+        /* liability -> expenses */
+            // $aLiab->expenses()->save($aExpense);
+            // $aExpense->liabilities()->save($bLiab); // inverse
+            // $output['aLiability_expenses'] = $aLiab->expenses()->get();
+            // $output['aExpense_liabilities'] = $aExpense->liabilities()->get(); // inverse
+
+        // dd($output);
+
+        // verify relationship in database using queries below
+
+        /* DB QUERIES
+
+            -- income -> assets
+            SELECT
+                a.id 'asset_id', a.asset_description,
+                i.id 'income_id', i.additional_notes
+            FROM asset_income ai
+            INNER JOIN assets a ON
+                ai.asset_id = a.id
+            INNER JOIN incomes i ON
+                ai.income_id = i.id;
+
+            -- asset -> liabilities
+            SELECT
+                a.id 'asset_id', a.asset_description,
+                l.id 'liability_id', l.description_other
+            FROM asset_liability al
+            INNER JOIN assets a ON
+                al.asset_id = a.id
+            INNER JOIN liabilities l ON
+                al.liability_id = l.id;
+
+            -- asset -> expenses
+            SELECT
+                a.id 'asset_id', a.asset_description,
+                e.id 'expense_id', e.payment_amount
+            FROM asset_expense ae
+            INNER JOIN assets a ON
+                ae.asset_id = a.id
+            INNER JOIN expenses e ON
+                ae.expense_id = e.id;
+
+            -- liability -> expenses
+            SELECT
+                l.id 'liability_id', l.description_other,
+                e.id 'expense_id', e.payment_amount
+            FROM expense_liability el
+            INNER JOIN liabilities l ON
+                el.liability_id = l.id
+            INNER JOIN expenses e ON
+                el.expense_id = e.id;
+        */
+
+
+        // dd($aIncome->assets()->where('asset_id', $aAsset->id)->get());
 
         // etc
 
