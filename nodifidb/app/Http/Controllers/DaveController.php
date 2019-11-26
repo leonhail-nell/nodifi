@@ -19,7 +19,6 @@ use App\Models\Application\Expense;
 use App\Models\Application\Purchase;
 use App\Models\Application\Box;
 use App\Models\Application\Reference;
-use App\Models\Application\Linker;
 
 class DaveController extends Controller
 {
@@ -62,7 +61,6 @@ class DaveController extends Controller
         $this->createLiabilities();
         $this->createIncomes();
         $this->createExpenses();
-        $this->createLinkers();
 
         ////////////////////////////////////////////////////
         // test relationships
@@ -135,11 +133,6 @@ class DaveController extends Controller
         $occ1 = Occupancy::find(1);
         $occ2 = Occupancy::find(2);
         $occ3 = Occupancy::find(3);
-
-        $aLinker = Linker::find(1);
-        $bLinker = Linker::find(2);
-        $cLinker = Linker::find(3);
-        $dLinker = Linker::find(4);
 
         // relate
 
@@ -523,41 +516,6 @@ class DaveController extends Controller
         //dd($aLoan->references()->get()->first()->pivot->role_id);
         //dd($bRef->parentLoans()->get());
         //dd($bRef->parentLoans()->get()->first()->pivot->role_id);
-
-        /////////////////////////////////////////////////////////////////////////////////
-        // FO links
-        /////////////////////////////////////////////////////////////////////////////////
-
-        /*
-                $aAsset->linker()->save($aLinker);
-                $aLiab->linker()->save($aLinker);
-                $aExpense->linker()->save($aLinker);
-                $aIncome->linker()->save($aLinker);
-
-                $bLinker->asset()->associate($bAsset);  $bLinker->save();
-                $bLinker->liability()->associate($bLiab);  $bLinker->save();
-                $bLinker->expense()->associate($bExpense);  $bLinker->save();
-                $bLinker->income()->associate($bIncome);  $bLinker->save();
-
-                $cAsset->linker()->save($cLinker);
-                $cLiab->linker()->save($cLinker);
-                $cLinker->expense()->associate($dExpense);  $cLinker->save();
-                $cLinker->income()->associate($dIncome);  $cLinker->save();
-        */
-
-        //dd($cAsset->linker()->get());
-        //dd($cLinker->asset()->get());
-
-        // get the other FOs that're attached to the same linker
-
-        dd($cLiab->linked()); // get all linked objects
-
-        dd($dExpense->linked()->get("incomes")); // get all linked objects, then get the income
-
-        dd($cLiab->linkedIncome()); // get linked Income only
-        dd($aIncome->linkedAsset()); // get linked Asset only
-        dd($cAsset->linkedLiability()); // get linked Liability only
-        dd($cAsset->linkedExpense()); // get linked Expense only
 
         // etc
 
@@ -981,30 +939,6 @@ class DaveController extends Controller
 
             $expense                 = new Expense();
             $expense->payment_amount = 4000;
-            $expense->save();
-        }
-    }
-
-    private function createLinkers()
-    {
-
-        if ( ! Linker::find(1)) {
-            $expense = new Linker();
-            $expense->save();
-        }
-
-        if ( ! Linker::find(2)) {
-            $expense = new Linker();
-            $expense->save();
-        }
-
-        if ( ! Linker::find(3)) {
-            $expense = new Linker();
-            $expense->save();
-        }
-
-        if ( ! Linker::find(4)) {
-            $expense = new Linker();
             $expense->save();
         }
     }

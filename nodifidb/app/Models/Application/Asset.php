@@ -58,15 +58,6 @@ class Asset extends Model
     }
 
     /**
-     * Return linker attached to this ID
-     */
-
-    public function linker()
-    {
-        return $this->hasOne('\App\Models\Application\Linker', 'asset_id', 'id');
-    }
-
-    /**
      * Return businesses attached
      */
 
@@ -91,67 +82,5 @@ class Asset extends Model
     public function address()
     {
         return $this->belongsTo('\App\Models\Application\Address');
-    }
-
-     /**
-	 *
-     * Linked financial object custom methods
-     *
-     * Unlike the standard laravel relationship methods, these return instances of the linked objects (e.g. App\Income etc), NOT the relationship object (e.g. BelongsTo).
-     * So you can't chain them. They will return the linked object, or null.
-     *
-     * Usage example: $asset->linkedIncome(); // gets linked income from asset
-     *
-     */
-
-     /**
-     * Get the liability that's attached to this records linker.
-     */
-    public function linkedLiability()
-    {
-        return $this->linker()->first() == null ? null : $this->linker()->first()->liability()->first();
-    }
-
-     /**
-     * Get the expense that's attached to this records linker.
-     */
-    public function linkedExpense()
-    {
-        return $this->linker()->first() == null ? null : $this->linker()->first()->expense()->first();
-    }
-
-     /**
-     * Get the income that's attached to this records linker.
-     */
-    public function linkedIncome()
-    {
-        return $this->linker()->first() == null ? null : $this->linker()->first()->income()->first();
-    }
-
-     /**
-     * Get the other financial objects that're linked to this record via the linker.
-     */
-    public function linked() : Collection
-    {
-        $linker = $this->linker()->first();
-
-        if ($linker == null) {
-	        return collect([]);
-	    } else {
-		    return collect(
-			    [
-			    "expenses" => $linker->expense()->first(),
-			    "liabilities" => $linker->liability()->first(),
-			    "incomes" => $linker->income()->first()
-			    ]
-		    );
-	    }
-
-    }
-
-    public static function getRelated()
-    {
-        return [
-        ];
     }
 }
