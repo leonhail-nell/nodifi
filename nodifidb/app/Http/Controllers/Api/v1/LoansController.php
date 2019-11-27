@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api\v1;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\ApiController;
 use App\Models\Application\Loan;
 use Illuminate\Http\Request;
 use App\Http\Helpers\JsonApi\Create;
@@ -10,7 +10,7 @@ use App\Http\Helpers\JsonApi\Fetch;
 use App\Http\Helpers\JsonApi\Delete;
 use App\Http\Helpers\JsonApi\Update;
 
-class LoansController extends Controller
+class LoansController extends ApiController
 {
     public function list()
     {

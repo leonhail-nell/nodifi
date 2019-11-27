@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api\v1;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\ApiController;
 use App\Http\Helpers\TenantUserHelpers;
 use Illuminate\Http\Request;
 use App\Models\Application\User;
@@ -12,7 +12,7 @@ use App\Http\Helpers\JsonApi\Fetch;
 use App\Http\Helpers\JsonApi\Delete;
 use App\Http\Helpers\JsonApi\Update;
 
-class UsersController extends Controller
+class UsersController extends ApiController
 {
 
     public $create_validations = [
@@ -28,7 +28,7 @@ class UsersController extends Controller
         $this->authorizeResource(User::class, 'create');
     }
 
-    public function list()
+    public function list(Request $request)
     {
         return $this->jsonApi->init(Fetch::make(new User))->response();
     }

@@ -2,12 +2,12 @@
 
 namespace App\Http\Helpers\JsonApi;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\ApiController;
 use App\Models\Application\Application;
 use App\Models\Application\User;
 use Illuminate\Database\Eloquent\Model;
 
-class Fetch extends Controller
+class Fetch extends ApiController
 {
 
     public static function make(Model $model, $id = null)

@@ -2,12 +2,12 @@
 
 namespace App\Http\Helpers\JsonApi;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\ApiController;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Schema;
 use Doctrine\Common\Inflector\Inflector;
 
-class Update extends Controller
+class Update extends ApiController
 {
 
     private $model;

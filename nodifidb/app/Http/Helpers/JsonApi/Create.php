@@ -2,15 +2,14 @@
 
 namespace App\Http\Helpers\JsonApi;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\ApiController;
 use App\Http\Helpers\GroupTenantHelpers;
 use App\Models\Application\Group;
 use Doctrine\Common\Inflector\Inflector;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-class Create extends Controller
+class Create extends ApiController
 {
 
     private $model;
