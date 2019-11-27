@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'rules' => [
+    'rules'    => [
         /*
         *  `PERMISSIONS`
         *
         *  Rules -> Actor -> Action -> Action Receiver -> sub rules [ 'actor fields' => 'action reciever fields']
-        *  if 'actor fields' have `_r_` => `relationship model`_r_`relationship model field`
+        *  if 'actor fields' have `_r_` it means => `relationship model`_r_`relationship model field`
         *
         * */
         'permissions' => [
@@ -24,9 +24,6 @@ return [
                 'update' => [],
                 'delete' => []
             ],
-            'third_party_apps' => [
-
-            ]
         ],
 
         /*
@@ -41,5 +38,28 @@ return [
          *  `
          *
          * */
+    ],
+    'no_auths' => [
+        env('TPA_1') => [
+            'get'  => [
+                'types',
+            ],
+            'post' => [
+                'applications',
+                'loans',
+                'people',
+                'businesses',
+                'references',
+                'addresses',
+                'occupancies',
+                'purchases',
+                'boxes',
+                'assets',
+                'liabilities',
+                'incomes',
+                'expenses',
+                'linkers'
+            ]
+        ]
     ]
 ];
