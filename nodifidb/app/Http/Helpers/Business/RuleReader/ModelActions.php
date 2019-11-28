@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Helpers\Business;
+namespace App\Http\Helpers\Business\RuleReader;
 
 use Doctrine\Common\Inflector\Inflector;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Config;
 
-class RuleReader
+class ModelActions
 {
 
     protected $actor;

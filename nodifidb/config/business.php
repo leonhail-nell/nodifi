@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'rules'    => [
+    'rules'     => [
         /*
         *  `PERMISSIONS`
         *
@@ -39,27 +39,40 @@ return [
          *
          * */
     ],
-    'no_auths' => [
-        env('TPA_1') => [
-            'get'  => [
-                'types',
+    'authscope' => [
+        'api' => [
+            'default'    => [
+                'login'        => [],
+                'logout'       => [],
+                'users-create' => [
+                    'auth:api',
+                    'can:create,App\Models\Application\User'
+                ]
             ],
-            'post' => [
-                'applications',
-                'loans',
-                'people',
-                'businesses',
-                'references',
-                'addresses',
-                'occupancies',
-                'purchases',
-                'boxes',
-                'assets',
-                'liabilities',
-                'incomes',
-                'expenses',
-                'linkers'
+            env('TPA_1') => [
+                'noauth' => [
+                    'get'  => [
+                        'types',
+                    ],
+                    'post' => [
+                        'login',
+                        'applications',
+                        'loans',
+                        'people',
+                        'businesses',
+                        'references',
+                        'addresses',
+                        'occupancies',
+                        'purchases',
+                        'boxes',
+                        'assets',
+                        'liabilities',
+                        'incomes',
+                        'expenses',
+                        'linkers'
+                    ]
+                ]
             ]
-        ]
+        ],
     ]
 ];

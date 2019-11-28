@@ -2,7 +2,7 @@
 
 namespace App\Policies\Application;
 
-use App\Http\Helpers\Business\RuleReader;
+use App\Http\Helpers\Business\RuleReader\ModelActions;
 use App\Models\Application\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Support\Facades\Config;
@@ -21,7 +21,7 @@ class UserPolicy
 
     public function __construct()
     {
-        $this->ruleReader = new RuleReader();
+        $this->ruleReader = new ModelActions();
     }
 
     public function create(User $user)

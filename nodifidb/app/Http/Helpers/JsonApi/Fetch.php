@@ -24,7 +24,7 @@ class Fetch extends ApiController
             $resultModel = $resultModel->with($relationships);
         }
 
-        if (request()->user() && ! self::isTenantManager()) {
+        if ( request()->user() && ! self::isTenantManager()) {
             if (count(request()->user()->groups) > 0) {
                 $resultModel = self::getInGroupRecordsOnly($resultModel, $model);
             }

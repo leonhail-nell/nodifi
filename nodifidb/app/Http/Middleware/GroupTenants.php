@@ -18,10 +18,21 @@ class GroupTenants
      */
     public function handle($request, Closure $next)
     {
-        if ($request->user()->role->name == 'tenant_manager') {
-            return $next($request);
+        if($request->user()) {
+            if (isset($request->user()->role)) {
+                $role = $request->user()->role->name;
+            } else {
+                $role = '';
+            }
+
+            if ($role == 'tenant_manager') {
+                return $next($request);
+            }
+
+            return $this->validateUserGroup($request, $next, $role);
         }
-        return $this->validateUserGroup($request, $next);
+
+        return $next($request);
     }
 
     private function validateUserGroup($request, $next)

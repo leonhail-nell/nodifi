@@ -24,8 +24,6 @@ class UsersController extends ApiController
     public function __construct()
     {
         parent::__construct();
-
-        $this->authorizeResource(User::class, 'create');
     }
 
     public function list(Request $request)

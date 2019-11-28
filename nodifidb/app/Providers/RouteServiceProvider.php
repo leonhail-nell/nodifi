@@ -74,22 +74,30 @@ class RouteServiceProvider extends ServiceProvider
                 $baseUri = strtolower($g->slug) . str_replace('api/v1', '', $a->uri);
                 // TODO: make helper to make this responsive to api version
                 $uri = 'api/v1/' . $baseUri;
-
                 switch ($a->methods[0]) {
                     case 'GET':
-                        $router->get($uri, $a->action['controller'])->middleware($a->action['middleware']);
+                        $this->setRoute($router, 'get', $a, $g, $uri);
                         break;
                     case 'POST':
-                        $router->post($uri, $a->action['controller'])->middleware($a->action['middleware']);
+                        $this->setRoute($router, 'post', $a, $g, $uri);
                         break;
                     case 'PUT':
-                        $router->put($uri, $a->action['controller'])->middleware($a->action['middleware']);
+                        $this->setRoute($router, 'put', $a, $g, $uri);
                         break;
                     case 'DELETE':
-                        $router->delete($uri, $a->action['controller'])->middleware($a->action['middleware']);
+                        $this->setRoute($router, 'delete', $a, $g, $uri);
                         break;
                 }
             }
+        }
+    }
+
+    private function setRoute($router, $action, $refRoute, $group, $uri)
+    {
+        if(isset($refRoute->action['as'])) {
+            $router->$action($uri, $refRoute->action['controller'])->middleware($refRoute->action['middleware'])->name($refRoute->action['as'] . '*' . strtolower($group->slug));
+        } else {
+            $router->$action($uri, $refRoute->action['controller'])->middleware($refRoute->action['middleware']);
         }
     }
 

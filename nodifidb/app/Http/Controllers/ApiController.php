@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Helpers\Business\RuleReader\AuthScope;
 use App\Http\Helpers\Response\Format\JsonApi\Response as JsonApiResponse;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -15,6 +16,9 @@ class ApiController extends Controller
     public function __construct()
     {
         $this->jsonApi = new JsonApiResponse();
+        // Filter EP's authentication scope | set middleware(s) to use
+        $authScope = new AuthScope();
+        $this->middleware($authScope->middlewares());
     }
 
     protected function mapInputToModelFields(Model $model, $input)

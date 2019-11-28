@@ -27,7 +27,7 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
     // Api base url
     Route::get('urls', 'Api\v1\UsersController@getUrls')->middleware('auth:api');
 
-    Route::group(['middleware' => ['group.tenants', 'auth:api', 'headers', 'json.api', 'json.api.validation']], function () {
+    Route::group(['middleware' => ['group.tenants', 'headers', 'json.api', 'json.api.validation']], function () {
 
         /*
 		* ------------------------------
