@@ -116,4 +116,10 @@ class Income extends Model
     {
         return $this->belongsToMany('\App\Models\Application\Asset', 'asset_income');
     }
+
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
 }

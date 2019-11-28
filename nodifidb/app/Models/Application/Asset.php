@@ -110,4 +110,10 @@ class Asset extends Model
     {
         return $this->belongsToMany('\App\Models\Application\Expense', 'asset_expense');
     }
+
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
 }

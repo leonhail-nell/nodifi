@@ -90,4 +90,10 @@ class Liability extends Model
     {
         return $this->belongsToMany('\App\Models\Application\Expense', 'expense_liability');
     }
+
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
 }
