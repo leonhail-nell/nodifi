@@ -19,11 +19,13 @@ class AuthScope
 
     private function haveCustomConfig()
     {
-        $originScope = Config::get('business.authscope.api.' . $this->origin);
-
-        if ($originScope) {
-            return true;
+        if($this->origin) {
+            $originScope = Config::get('business.authscope.api.' . $this->origin);
+            if ($originScope) {
+                return true;
+            }
         }
+        
         return false;
     }
 
