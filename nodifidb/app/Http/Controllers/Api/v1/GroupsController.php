@@ -25,7 +25,7 @@ class GroupsController extends ApiController
 
     public function create(Request $request)
     {
-        $role = new Create(Group::class, $request->user()->id, $request->all());
+        $role = new Create(Group::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Group, $role->make()->id))->response(true);
     }

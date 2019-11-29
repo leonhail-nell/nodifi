@@ -19,7 +19,7 @@ class LiabilitiesController extends ApiController
 
     public function create(Request $request)
     {
-        $liability = new Create(Liability::class, $request->user()->id, $request->all());
+        $liability = new Create(Liability::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Liability, $liability->make()->id))->response(true);
     }

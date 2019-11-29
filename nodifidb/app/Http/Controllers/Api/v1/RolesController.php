@@ -23,7 +23,7 @@ class RolesController extends ApiController
 
     public function create(Request $request)
     {
-        $role = new Create(Role::class, $request->user()->id, $request->all());
+        $role = new Create(Role::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Role, $role->make()->id))->response(true);
     }

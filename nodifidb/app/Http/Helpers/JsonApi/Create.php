@@ -20,11 +20,10 @@ class Create extends ApiController
     private $group;
     protected $modelBag;
 
-    public function __construct($model, $userId, $inputs)
+    public function __construct($model, $user, $inputs)
     {
-
         $this->modelBag      = Config::get('models.tenants');
-        $this->userId        = $userId;
+        $this->userId        = isset($user->id) ? $user->id : null;
         $this->model         = $model;
         $this->attributes    = isset($inputs['data']['attributes']) && (is_object($inputs['data']['attributes']) || is_array($inputs['data']['attributes'])) ? $inputs['data']['attributes'] : [];
         $this->relationships = isset($inputs['data']['relationships']) && (is_object($inputs['data']['relationships']) || is_array($inputs['data']['relationships'])) ? $inputs['data']['relationships'] : [];

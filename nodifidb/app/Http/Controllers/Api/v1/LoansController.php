@@ -19,7 +19,7 @@ class LoansController extends ApiController
 
     public function create(Request $request)
     {
-        $loan = new Create(Loan::class, $request->user()->id, $request->all());
+        $loan = new Create(Loan::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Loan, $loan->make()->id))->response(true);
     }

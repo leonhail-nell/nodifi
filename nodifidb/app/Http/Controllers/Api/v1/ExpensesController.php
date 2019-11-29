@@ -19,7 +19,7 @@ class ExpensesController extends ApiController
 
     public function create(Request $request)
     {
-        $expense = new Create(Expense::class, $request->user()->id, $request->all());
+        $expense = new Create(Expense::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Expense, $expense->make()->id))->response(true);
     }

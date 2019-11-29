@@ -54,8 +54,7 @@ class AuthScope
         if (isset($originScope['noauth'])) {
             $noauthRoutes = $originScope['noauth'][strtolower(request()->method())];
             $route        = Route::currentRouteName();
-            $routeBase    = explode('.', $route)[0];
-
+            $routeBase    = explode('-', $route)[0];
             if (in_array($routeBase, $noauthRoutes)) {
                 return [];
             }

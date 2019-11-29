@@ -19,7 +19,7 @@ class BoxesController extends ApiController
 
     public function create(Request $request)
     {
-        $box = new Create(Box::class, $request->user()->id, $request->all());
+        $box = new Create(Box::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Box, $box->make()->id))->response(true);
     }

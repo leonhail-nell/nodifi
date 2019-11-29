@@ -20,7 +20,7 @@ class ApplicationsController extends ApiController
 
     public function create(Request $request)
     {
-        $application = new Create(Application::class, $request->user()->id, $request->all());
+        $application = new Create(Application::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Application, $application->make()->id))->response(true);
     }

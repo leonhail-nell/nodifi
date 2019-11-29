@@ -19,7 +19,7 @@ class IncomesController extends ApiController
 
     public function create(Request $request)
     {
-        $income = new Create(Income::class, $request->user()->id, $request->all());
+        $income = new Create(Income::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Income, $income->make()->id))->response(true);
     }

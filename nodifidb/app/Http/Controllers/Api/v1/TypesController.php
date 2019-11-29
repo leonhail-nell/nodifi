@@ -23,7 +23,7 @@ class TypesController extends ApiController
 
     public function create(Request $request)
     {
-        $type = new Create(Type::class, $request->user()->id, $request->all());
+        $type = new Create(Type::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Type, $type->make()->id))->response(true);
     }

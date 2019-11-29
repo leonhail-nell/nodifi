@@ -19,7 +19,7 @@ class PurchasesController extends ApiController
 
     public function create(Request $request)
     {
-        $purchase = new Create(Purchase::class, $request->user()->id, $request->all());
+        $purchase = new Create(Purchase::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Purchase, $purchase->make()->id))->response(true);
     }

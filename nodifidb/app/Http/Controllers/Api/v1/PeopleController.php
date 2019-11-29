@@ -19,7 +19,7 @@ class PeopleController extends ApiController
 
     public function create(Request $request)
     {
-        $person = new Create(Person::class, $request->user()->id, $request->all());
+        $person = new Create(Person::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Person, $person->make()->id))->response(true);
     }

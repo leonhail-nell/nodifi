@@ -19,7 +19,7 @@ class OccupanciesController extends ApiController
 
     public function create(Request $request)
     {
-        $occupancy = new Create(Occupancy::class, $request->user()->id, $request->all());
+        $occupancy = new Create(Occupancy::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Occupancy, $occupancy->make()->id))->response(true);
     }

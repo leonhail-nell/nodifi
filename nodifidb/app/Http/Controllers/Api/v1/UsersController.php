@@ -33,7 +33,7 @@ class UsersController extends ApiController
 
     public function create(Request $request)
     {
-        $user = new Create(User::class, $request->user()->id, $request->all());
+        $user = new Create(User::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response(true);
     }

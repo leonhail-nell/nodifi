@@ -20,7 +20,7 @@ class ReferencesController extends ApiController
 
     public function create(Request $request)
     {
-        $reference = new Create(Reference::class, $request->user()->id, $request->all());
+        $reference = new Create(Reference::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Reference, $reference->make()->id))->response(true);
     }

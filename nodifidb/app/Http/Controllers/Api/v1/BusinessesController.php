@@ -19,7 +19,7 @@ class BusinessesController extends ApiController
 
     public function create(Request $request)
     {
-        $business = new Create(Business::class, $request->user()->id, $request->all());
+        $business = new Create(Business::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Business, $business->make()->id))->response(true);
     }

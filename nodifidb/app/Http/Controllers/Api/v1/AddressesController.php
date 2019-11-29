@@ -20,7 +20,7 @@ class AddressesController extends ApiController
 
     public function create(Request $request)
     {
-        $address = new Create(Address::class, $request->user()->id, $request->all());
+        $address = new Create(Address::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Address, $address->make()->id))->response(true);
     }

@@ -19,7 +19,7 @@ class LinkersController extends ApiController
 
     public function create(Request $request)
     {
-        $linker = new Create(Linker::class, $request->user()->id, $request->all());
+        $linker = new Create(Linker::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Linker, $linker->make()->id))->response(true);
     }

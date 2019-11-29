@@ -19,7 +19,7 @@ class AssetsController extends ApiController
 
     public function create(Request $request)
     {
-        $asset = new Create(Asset::class, $request->user()->id, $request->all());
+        $asset = new Create(Asset::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new Asset, $asset->make()->id))->response(true);
     }
