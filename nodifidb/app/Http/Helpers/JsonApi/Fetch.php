@@ -24,7 +24,7 @@ class Fetch extends Controller
             $resultModel = $resultModel->with($relationships);
         }
 
-        if ( ! self::isTenantManager()) {
+        if (request()->user() && ! self::isTenantManager()) {
             if (count(request()->user()->groups) > 0) {
                 $resultModel = self::getInGroupRecordsOnly($resultModel, $model);
             }
@@ -55,12 +55,25 @@ class Fetch extends Controller
         } elseif ($baseModel instanceof Application) {
             $model = $model->whereIn('group_id', $groupIds);
         } else {
-            $model = $model->whereHas('application', function ($q) use ($groupIds) {
-                $q->whereIn('group_id', $groupIds);
-            });
+            if ($apprel = self::checkIfModelHasApplications($baseModel)) {
+                $model = $model->whereHas($apprel, function ($q) use ($groupIds) {
+                    $q->whereIn('group_id', $groupIds);
+                });
+            }
         }
 
         return $model;
+    }
+
+    private static function checkIfModelHasApplications(Model $model)
+    {
+        if (method_exists($model, 'application')) {
+            return 'application';
+        } elseif (method_exists($model, 'applications')) {
+            return 'applications';
+        }
+
+        return false;
     }
 
     private static function isTenantManager()
