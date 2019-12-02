@@ -90,7 +90,7 @@ class Asset extends Model
 
     public function incomes()
     {
-        return $this->belongsToMany('\App\Models\Application\Income', 'asset_income');
+        return $this->morphedByMany('\App\Models\Application\Income', 'assetable');
     }
 
     /**
@@ -99,7 +99,7 @@ class Asset extends Model
 
     public function liabilities()
     {
-        return $this->belongsToMany('\App\Models\Application\Liability', 'asset_liability');
+        return $this->morphedByMany('\App\Models\Application\Liability', 'assetable');
     }
 
     /**
@@ -108,7 +108,7 @@ class Asset extends Model
 
     public function expenses()
     {
-        return $this->belongsToMany('\App\Models\Application\Expense', 'asset_expense');
+        return $this->morphedByMany('\App\Models\Application\Expense', 'assetable');
     }
 
     public static function getRelated()

@@ -114,7 +114,7 @@ class Income extends Model
 
     public function assets()
     {
-        return $this->belongsToMany('\App\Models\Application\Asset', 'asset_income');
+        return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
 
     public static function getRelated()

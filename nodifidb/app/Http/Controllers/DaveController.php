@@ -526,25 +526,25 @@ class DaveController extends Controller
         $output = [];
 
         /* income -> assets */
-            // $aIncome->assets()->save($aAsset);
+            // $aIncome->assets()->save($bAsset);
             // $aAsset->incomes()->save($bIncome); // inverse
             // $output['aIncome_assets'] = $aIncome->assets()->get();
             // $output['aAsset_incomes'] = $aAsset->incomes()->get(); // inverse
 
         /* asset -> liabilities */
-            // $aAsset->liabilities()->save($aLiab);
+            // $aAsset->liabilities()->save($bLiab);
             // $aLiab->assets()->save($bAsset); // inverse
             // $output['aAsset_liabilities'] = $aAsset->liabilities()->get();
             // $output['aLiability_assets'] = $aLiab->assets()->get(); // inverse
 
         /* asset -> expenses */
-            // $aAsset->expenses()->save($aExpense);
+            // $aAsset->expenses()->save($bExpense);
             // $aExpense->assets()->save($bAsset); // inverse
             // $output['aAsset_expenses'] = $aAsset->expenses()->get();
             // $output['aExpense_assets'] = $aExpense->assets()->get(); // inverse
 
         /* liability -> expenses */
-            // $aLiab->expenses()->save($aExpense);
+            // $aLiab->expenses()->save($bExpense);
             // $aExpense->liabilities()->save($bLiab); // inverse
             // $output['aLiability_expenses'] = $aLiab->expenses()->get();
             // $output['aExpense_liabilities'] = $aExpense->liabilities()->get(); // inverse
@@ -556,44 +556,48 @@ class DaveController extends Controller
         /* DB QUERIES
 
             -- income -> assets
-            SELECT
-                a.id 'asset_id', a.asset_description,
-                i.id 'income_id', i.additional_notes
-            FROM asset_income ai
-            INNER JOIN assets a ON
-                ai.asset_id = a.id
-            INNER JOIN incomes i ON
-                ai.income_id = i.id;
+            select
+                ables.asset_id, a.asset_description,
+                ables.assetable_id as 'income_id', i.additional_notes
+            from assetables ables
+            inner join assets a on
+                ables.asset_id = a.id
+            inner join incomes i on
+                ables.assetable_id = i.id
+            where assetable_type = 'incomes';
 
             -- asset -> liabilities
-            SELECT
-                a.id 'asset_id', a.asset_description,
-                l.id 'liability_id', l.description_other
-            FROM asset_liability al
-            INNER JOIN assets a ON
-                al.asset_id = a.id
-            INNER JOIN liabilities l ON
-                al.liability_id = l.id;
+            select
+                ables.asset_id, a.asset_description,
+                ables.assetable_id as 'liability_id', l.description_other
+            from assetables ables
+            inner join assets a on
+                ables.asset_id = a.id
+            inner join liabilities l on
+                ables.assetable_id = l.id
+            where assetable_type = 'liabilities';
 
             -- asset -> expenses
-            SELECT
-                a.id 'asset_id', a.asset_description,
-                e.id 'expense_id', e.payment_amount
-            FROM asset_expense ae
-            INNER JOIN assets a ON
-                ae.asset_id = a.id
-            INNER JOIN expenses e ON
-                ae.expense_id = e.id;
+            select
+                ables.asset_id, a.asset_description,
+                ables.assetable_id as 'expense_id', e.payment_amount
+            from assetables ables
+            inner join assets a on
+                ables.asset_id = a.id
+            inner join expenses e on
+                ables.assetable_id = e.id
+            where assetable_type = 'expenses';
 
             -- liability -> expenses
-            SELECT
-                l.id 'liability_id', l.description_other,
-                e.id 'expense_id', e.payment_amount
-            FROM expense_liability el
-            INNER JOIN liabilities l ON
-                el.liability_id = l.id
-            INNER JOIN expenses e ON
-                el.expense_id = e.id;
+            select
+                eables.expense_id, e.payment_amount,
+                eables.expenseable_id 'liability_id', l.description_other
+            from expenseables eables
+            inner join expenses e on
+                eables.expense_id = e.id
+            inner join liabilities l on
+                eables.expenseable_id = l.id
+            where expenseable_type = 'liabilities';
         */
 
 
