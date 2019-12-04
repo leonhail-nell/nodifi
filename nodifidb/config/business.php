@@ -29,7 +29,7 @@ return [
                         'role_r_name=applicant' => 'role_r_name=guest',
                         'role_r_name=broker' => 'role_r_name=broker,guest',
                         'role_r_name=group_manager' => 'role_r_name=broker,group_manager,guest',
-                        'role_r_name=tenant_manager' => 'role_r_name=tenant_manager,group_manager,broker,guest'
+                        'role_r_name=tenant_manager' => 'role_r_name=tenant_manager,group_manager,broker,guest,applicant'
                     ]
                 ],
                 'update' => [
