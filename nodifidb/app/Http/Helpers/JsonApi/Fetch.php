@@ -31,12 +31,22 @@ class Fetch extends ApiController
         }
 
         if ($id) {
-            $resultModel = $resultModel->where('id', $id)->first();
+            $resultModel = self::optionalRecordIdFinder($resultModel, $model, $id);
         } else {
             $resultModel = $resultModel->get();
         }
 
         return $resultModel;
+    }
+
+    private static function optionalRecordIdFinder($query, $model, $id)
+    {
+        if($model instanceof Application)
+            $query = $query->where('id', $id)->orWhere('guid', $id)->first();
+        else
+            $query = $query->where('id', $id)->first();
+
+        return $query;
     }
 
     private static function getInGroupRecordsOnly($model, $baseModel)
