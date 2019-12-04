@@ -25,13 +25,12 @@ class AuthScope
                 return true;
             }
         }
-        
         return false;
     }
 
     private function setMiddlewares()
     {
-        if ($this->haveCustomConfig()) {
+        if (!request()->headers->get('authorization') && $this->haveCustomConfig()) {
             return $this->getCustomMiddlewares();
         }
 
