@@ -22,8 +22,6 @@ class GroupTenantHelpers
                 $this->group = $g;
             }
         }
-
-        dd($this->guestUser());
     }
 
     public function getGroup()
@@ -39,7 +37,7 @@ class GroupTenantHelpers
                 $q->where('id', $g->id);
             }])
             ->get();
-        dd($users);
+
         return $users->groups()->where('id', $this->group->id)->first();
     }
 }
