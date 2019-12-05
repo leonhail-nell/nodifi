@@ -19,7 +19,6 @@ use App\Models\Application\Expense;
 use App\Models\Application\Purchase;
 use App\Models\Application\Box;
 use App\Models\Application\Reference;
-use App\Models\Application\Linker;
 
 class DaveController extends Controller
 {
@@ -62,7 +61,6 @@ class DaveController extends Controller
         $this->createLiabilities();
         $this->createIncomes();
         $this->createExpenses();
-        $this->createLinkers();
 
         ////////////////////////////////////////////////////
         // test relationships
@@ -135,11 +133,6 @@ class DaveController extends Controller
         $occ1 = Occupancy::find(1);
         $occ2 = Occupancy::find(2);
         $occ3 = Occupancy::find(3);
-
-        $aLinker = Linker::find(1);
-        $bLinker = Linker::find(2);
-        $cLinker = Linker::find(3);
-        $dLinker = Linker::find(4);
 
         // relate
 
@@ -339,11 +332,11 @@ class DaveController extends Controller
 
         // relationship: business->assets - WORKS
 
-        $aBiz->assets()->save($aAsset);
-        $aBiz->assets()->save($cAsset);
-        $bAsset->businesses()->save($bBiz);
-        dd($aBiz->assets()->get());
-        dd($bAsset->businesses()->get());
+        // $aBiz->assets()->save($aAsset);
+        // $aBiz->assets()->save($cAsset);
+        // $bAsset->businesses()->save($bBiz);
+        // dd($aBiz->assets()->get());
+        // dd($bAsset->businesses()->get());
 
         // relationship: business->liabilities - WORKS
 
@@ -525,39 +518,90 @@ class DaveController extends Controller
         //dd($bRef->parentLoans()->get()->first()->pivot->role_id);
 
         /////////////////////////////////////////////////////////////////////////////////
-        // FO links
+        // FO relationships
         /////////////////////////////////////////////////////////////////////////////////
 
-        /*
-                $aAsset->linker()->save($aLinker);
-                $aLiab->linker()->save($aLinker);
-                $aExpense->linker()->save($aLinker);
-                $aIncome->linker()->save($aLinker);
+        // Uncomment and check for errors
 
-                $bLinker->asset()->associate($bAsset);  $bLinker->save();
-                $bLinker->liability()->associate($bLiab);  $bLinker->save();
-                $bLinker->expense()->associate($bExpense);  $bLinker->save();
-                $bLinker->income()->associate($bIncome);  $bLinker->save();
+        $output = [];
 
-                $cAsset->linker()->save($cLinker);
-                $cLiab->linker()->save($cLinker);
-                $cLinker->expense()->associate($dExpense);  $cLinker->save();
-                $cLinker->income()->associate($dIncome);  $cLinker->save();
+        /* income -> assets */
+            // $aIncome->assets()->save($bAsset);
+            // $aAsset->incomes()->save($bIncome); // inverse
+            // $output['aIncome_assets'] = $aIncome->assets()->get();
+            // $output['aAsset_incomes'] = $aAsset->incomes()->get(); // inverse
+
+        /* asset -> liabilities */
+            // $aAsset->liabilities()->save($bLiab);
+            // $aLiab->assets()->save($bAsset); // inverse
+            // $output['aAsset_liabilities'] = $aAsset->liabilities()->get();
+            // $output['aLiability_assets'] = $aLiab->assets()->get(); // inverse
+
+        /* asset -> expenses */
+            // $aAsset->expenses()->save($bExpense);
+            // $aExpense->assets()->save($bAsset); // inverse
+            // $output['aAsset_expenses'] = $aAsset->expenses()->get();
+            // $output['aExpense_assets'] = $aExpense->assets()->get(); // inverse
+
+        /* liability -> expenses */
+            // $aLiab->expenses()->save($bExpense);
+            // $aExpense->liabilities()->save($bLiab); // inverse
+            // $output['aLiability_expenses'] = $aLiab->expenses()->get();
+            // $output['aExpense_liabilities'] = $aExpense->liabilities()->get(); // inverse
+
+        // dd($output);
+
+        // verify relationship in database using queries below
+
+        /* DB QUERIES
+
+            -- income -> assets
+            select
+                ables.asset_id, a.asset_description,
+                ables.assetable_id as 'income_id', i.additional_notes
+            from assetables ables
+            inner join assets a on
+                ables.asset_id = a.id
+            inner join incomes i on
+                ables.assetable_id = i.id
+            where assetable_type = 'incomes';
+
+            -- asset -> liabilities
+            select
+                ables.asset_id, a.asset_description,
+                ables.assetable_id as 'liability_id', l.description_other
+            from assetables ables
+            inner join assets a on
+                ables.asset_id = a.id
+            inner join liabilities l on
+                ables.assetable_id = l.id
+            where assetable_type = 'liabilities';
+
+            -- asset -> expenses
+            select
+                ables.asset_id, a.asset_description,
+                ables.assetable_id as 'expense_id', e.payment_amount
+            from assetables ables
+            inner join assets a on
+                ables.asset_id = a.id
+            inner join expenses e on
+                ables.assetable_id = e.id
+            where assetable_type = 'expenses';
+
+            -- liability -> expenses
+            select
+                eables.expense_id, e.payment_amount,
+                eables.expenseable_id 'liability_id', l.description_other
+            from expenseables eables
+            inner join expenses e on
+                eables.expense_id = e.id
+            inner join liabilities l on
+                eables.expenseable_id = l.id
+            where expenseable_type = 'liabilities';
         */
 
-        //dd($cAsset->linker()->get());
-        //dd($cLinker->asset()->get());
 
-        // get the other FOs that're attached to the same linker
-
-        dd($cLiab->linked()); // get all linked objects
-
-        dd($dExpense->linked()->get("incomes")); // get all linked objects, then get the income
-
-        dd($cLiab->linkedIncome()); // get linked Income only
-        dd($aIncome->linkedAsset()); // get linked Asset only
-        dd($cAsset->linkedLiability()); // get linked Liability only
-        dd($cAsset->linkedExpense()); // get linked Expense only
+        // dd($aIncome->assets()->where('asset_id', $aAsset->id)->get());
 
         // etc
 
@@ -981,30 +1025,6 @@ class DaveController extends Controller
 
             $expense                 = new Expense();
             $expense->payment_amount = 4000;
-            $expense->save();
-        }
-    }
-
-    private function createLinkers()
-    {
-
-        if ( ! Linker::find(1)) {
-            $expense = new Linker();
-            $expense->save();
-        }
-
-        if ( ! Linker::find(2)) {
-            $expense = new Linker();
-            $expense->save();
-        }
-
-        if ( ! Linker::find(3)) {
-            $expense = new Linker();
-            $expense->save();
-        }
-
-        if ( ! Linker::find(4)) {
-            $expense = new Linker();
             $expense->save();
         }
     }

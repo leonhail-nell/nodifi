@@ -19,6 +19,7 @@ use Illuminate\Http\Request;
 
 use Stancl\Tenancy\Middleware\InitializeTenancy;
 
+
 Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], function () {
 
     // Auth : Login
@@ -83,14 +84,13 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         Route::get('incomes/{id}', 'Api\v1\IncomesController@item')->name('incomes-item');
         Route::get('expenses', 'Api\v1\ExpensesController@list')->name('expenses');
         Route::get('expenses/{id}', 'Api\v1\ExpensesController@item')->name('expenses-item');
-        Route::get('linkers', 'Api\v1\LinkersController@list')->name('linkers');
-        Route::get('linkers/{id}', 'Api\v1\LinkersController@item')->name('linkers-item');
 
-        /*
-        * ------------------------------
-        *	CREATE
-        * ------------------------------
-        */
+
+		/*
+		* ------------------------------
+		*	CREATE
+		* ------------------------------
+		*/
 
         // Users : CREATE
 
@@ -123,7 +123,6 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         Route::post('liabilities', 'Api\v1\LiabilitiesController@create')->name('liabilities-create');
         Route::post('incomes', 'Api\v1\IncomesController@create')->name('incomes-create');
         Route::post('expenses', 'Api\v1\ExpensesController@create')->name('expenses-create');
-        Route::post('linkers', 'Api\v1\LinkersController@create')->name('linkers-create');
 
         /*
         * ------------------------------
@@ -162,7 +161,6 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         Route::put('liabilities/{id}', 'Api\v1\LiabilitiesController@update')->name('liabilities-update');
         Route::put('incomes/{id}', 'Api\v1\IncomesController@update')->name('incomes-update');
         Route::put('expenses/{id}', 'Api\v1\ExpensesController@update')->name('expenses-update');
-        Route::put('linkers/{id}', 'Api\v1\LinkersController@update')->name('linkers-update');
 
 
         /*
@@ -206,8 +204,6 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         Route::delete('liabilities/{id}', 'Api\v1\LiabilitiesController@delete')->name('liabilities-delete');
         Route::delete('incomes/{id}', 'Api\v1\IncomesController@delete')->name('incomes-delete');
         Route::delete('expenses/{id}', 'Api\v1\ExpensesController@delete')->name('expenses-delete');
-        Route::delete('linkers/{id}', 'Api\v1\LinkersController@delete')->name('linkers-delete');
-
 
         /*
          *  NODIFI BASED API
