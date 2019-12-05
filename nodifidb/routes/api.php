@@ -131,6 +131,10 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         * ------------------------------
         */
 
+        // Users : UPDATE
+
+        Route::put('users/{id}', 'Api\v1\UsersController@update')->name('user-update');
+
         // Reference Data : UPDATE
 
         Route::put('types/{id}', 'Api\v1\TypesController@update')->name('types-update');
