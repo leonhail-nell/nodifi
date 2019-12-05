@@ -10,7 +10,6 @@ return [
         'expenses'     => \App\Models\Application\Expense::class,
         'incomes'      => \App\Models\Application\Income::class,
         'liabilities'  => \App\Models\Application\Liability::class,
-        'linkers'      => \App\Models\Application\Linker::class,
         'loans'        => \App\Models\Application\Loan::class,
         'locations'    => \App\Models\Application\Location::class,
         'occupancies'  => \App\Models\Application\Occupancy::class,

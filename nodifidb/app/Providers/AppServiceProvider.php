@@ -31,7 +31,6 @@ class AppServiceProvider extends ServiceProvider
 			    'locations' => 'App\Models\Application\Location',
 			    'types' => 'App\Models\Application\Type',
 			    'roles' => 'App\Models\Application\Role',
-			    'linkers' => 'App\Models\Application\Linker',
 			    'boxes' => 'App\Models\Application\Box',
 			    'assets' => 'App\Models\Application\Asset',
 			    'liabilities' => 'App\Models\Application\Liability',
