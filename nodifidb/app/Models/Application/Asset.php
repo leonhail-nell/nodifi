@@ -58,15 +58,6 @@ class Asset extends Model
     }
 
     /**
-     * Return linker attached to this ID
-     */
-
-    public function linker()
-    {
-        return $this->hasOne('\App\Models\Application\Linker', 'asset_id', 'id');
-    }
-
-    /**
      * Return businesses attached
      */
 
@@ -93,60 +84,31 @@ class Asset extends Model
         return $this->belongsTo('\App\Models\Application\Address');
     }
 
-     /**
-	 *
-     * Linked financial object custom methods
-     *
-     * Unlike the standard laravel relationship methods, these return instances of the linked objects (e.g. App\Income etc), NOT the relationship object (e.g. BelongsTo).
-     * So you can't chain them. They will return the linked object, or null.
-     *
-     * Usage example: $asset->linkedIncome(); // gets linked income from asset
-     *
+    /**
+     * Return incomes attached
      */
 
-     /**
-     * Get the liability that's attached to this records linker.
-     */
-    public function linkedLiability()
+    public function incomes()
     {
-        return $this->linker()->first() == null ? null : $this->linker()->first()->liability()->first();
+        return $this->morphedByMany('\App\Models\Application\Income', 'assetable');
     }
 
-     /**
-     * Get the expense that's attached to this records linker.
+    /**
+     * Return liabilities attached
      */
-    public function linkedExpense()
+
+    public function liabilities()
     {
-        return $this->linker()->first() == null ? null : $this->linker()->first()->expense()->first();
+        return $this->morphedByMany('\App\Models\Application\Liability', 'assetable');
     }
 
-     /**
-     * Get the income that's attached to this records linker.
+    /**
+     * Return expenses attached
      */
-    public function linkedIncome()
+
+    public function expenses()
     {
-        return $this->linker()->first() == null ? null : $this->linker()->first()->income()->first();
-    }
-
-     /**
-     * Get the other financial objects that're linked to this record via the linker.
-     */
-    public function linked() : Collection
-    {
-        $linker = $this->linker()->first();
-
-        if ($linker == null) {
-	        return collect([]);
-	    } else {
-		    return collect(
-			    [
-			    "expenses" => $linker->expense()->first(),
-			    "liabilities" => $linker->liability()->first(),
-			    "incomes" => $linker->income()->first()
-			    ]
-		    );
-	    }
-
+        return $this->morphedByMany('\App\Models\Application\Expense', 'assetable');
     }
 
     public static function getRelated()
