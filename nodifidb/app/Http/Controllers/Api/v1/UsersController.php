@@ -33,6 +33,8 @@ class UsersController extends ApiController
 
     public function create(Request $request)
     {
+        $this->authorize('create', User::class);
+
         $user = new Create(User::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response(true);
@@ -52,7 +54,7 @@ class UsersController extends ApiController
     {
         $user = new Update(User::class, $request->user()->id, $request->all(), $id);
 
-        return $this->jsonApi->init(Fetch::make(new Role, $user->make()->id))->response();
+        return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response();
     }
 
     public function login(Request $request)

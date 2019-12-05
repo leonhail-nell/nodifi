@@ -131,6 +131,10 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         * ------------------------------
         */
 
+        // Users : UPDATE
+
+        Route::put('users/{id}', 'Api\v1\UsersController@update')->name('users-update');
+
         // Reference Data : UPDATE
 
         Route::put('types/{id}', 'Api\v1\TypesController@update')->name('types-update');
@@ -173,7 +177,7 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
 
         // Users : DELETE
 
-        Route::delete('users/{id}', 'Api\v1\UsersController@delete')->name('user-delete');
+        Route::delete('users/{id}', 'Api\v1\UsersController@delete')->name('users-delete');
 
         // Reference Data : DELETE
 

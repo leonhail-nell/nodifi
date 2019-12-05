@@ -30,6 +30,4 @@ class UserPolicy
 
         return $this->ruleReader->init($ruleBag, $user)->allow();
     }
-
-
 }
