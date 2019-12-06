@@ -32,12 +32,16 @@ class GroupTenantHelpers
     public function guestUser()
     {
         $g = $this->group;
-        $users = User::where('role_id', Role::where('name', 'guest')->first()->id)
+        $user = User::where('role_id', Role::where('name', 'guest')->first()->id)
             ->with(['groups' => function ($q) use ($g) {
                 $q->where('id', $g->id);
             }])
-            ->get();
+            ->first();
 
-        return $users->groups()->where('id', $this->group->id)->first();
+        if($user) {
+            return $user;
+        }
+
+        return false;
     }
 }
