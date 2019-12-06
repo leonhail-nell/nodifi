@@ -3,7 +3,7 @@
 namespace App\Policies\Application;
 
 use App\Http\Helpers\Business\RuleReader\ModelActions;
-use App\Models\Application\User;
+use App\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Support\Facades\Config;
 

@@ -16,9 +16,9 @@ return [
         'people'       => \App\Models\Application\Person::class,
         'purchases'    => \App\Models\Application\Purchase::class,
         'references'   => \App\Models\Application\Reference::class,
-        'roles'        => \App\Models\Application\Role::class,
+        'roles'        => \App\Role::class,
         'types'        => \App\Models\Application\Type::class,
-        'users'        => \App\Models\Application\User::class,
+        'users'        => \App\User::class,
         'visas'        => \App\Models\Application\Visa::class
     ]
 ];

@@ -3,8 +3,8 @@
 namespace App\Http\Helpers;
 
 use App\Models\Application\Group;
-use App\Models\Application\Role;
-use App\Models\Application\User;
+use App\Role;
+use App\User;
 use http\Env\Request;
 
 class GroupTenantHelpers

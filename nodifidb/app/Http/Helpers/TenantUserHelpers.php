@@ -2,7 +2,7 @@
 
 namespace App\Http\Helpers;
 
-use App\Models\Application\User;
+use App\User;
 use GuzzleHttp\Client;
 use App\Http\Helpers\PassportHelpers;
 use Illuminate\Support\Facades\Hash;

@@ -46,7 +46,7 @@ return [
                 'logout'       => [],
                 'users-create' => [
                     'auth:api',
-                    'can:create,App\Models\Application\User'
+                    'can:create,App\User'
                 ]
             ],
             env('TPA_1') => [

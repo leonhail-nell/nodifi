@@ -30,7 +30,7 @@ class AppServiceProvider extends ServiceProvider
 			    'visas' => 'App\Models\Application\Visa',
 			    'locations' => 'App\Models\Application\Location',
 			    'types' => 'App\Models\Application\Type',
-			    'roles' => 'App\Models\Application\Role',
+			    'roles' => 'App\Role',
 			    'boxes' => 'App\Models\Application\Box',
 			    'assets' => 'App\Models\Application\Asset',
 			    'liabilities' => 'App\Models\Application\Liability',

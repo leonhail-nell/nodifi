@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Application\Type;
-use App\Models\Application\User;
+use App\User;
 use App\Models\Passport\RefreshToken;
 use App\Policies\Application\TypePolicy;
 use App\Policies\Application\UserPolicy;

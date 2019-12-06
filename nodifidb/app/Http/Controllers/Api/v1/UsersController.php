@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api\v1;
 use App\Http\Controllers\ApiController;
 use App\Http\Helpers\TenantUserHelpers;
 use Illuminate\Http\Request;
-use App\Models\Application\User;
+use App\User;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Helpers\JsonApi\Create;
 use App\Http\Helpers\JsonApi\Fetch;

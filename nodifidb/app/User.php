@@ -64,7 +64,7 @@ class User extends Authenticatable
 
     public function role()
     {
-        return $this->belongsTo('\App\Models\Application\Role');
+        return $this->belongsTo('\App\Role');
     }
 
     public function groups()

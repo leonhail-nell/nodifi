@@ -44,7 +44,7 @@ class Application extends Model
     public $type = 'applications';
     // base `route`
     public $baseRoute = 'applications';
-    
+
     // foreign key name
     const FOREIGN_KEY_NAME = 'application_id';
 
@@ -54,7 +54,7 @@ class Application extends Model
 
     public function user()
     {
-        return $this->belongsTo('\App\Models\Application\User');
+        return $this->belongsTo('\App\User');
     }
 
     /**

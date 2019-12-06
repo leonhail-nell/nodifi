@@ -4,7 +4,7 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Controllers\ApiController;
 use App\Models\Application\Application;
-use App\Models\Application\User;
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Fetch extends ApiController

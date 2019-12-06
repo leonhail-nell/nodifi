@@ -36,7 +36,7 @@ class Group extends Model
 
     public function users()
     {
-        return $this->belongsToMany('\App\Models\Application\User');
+        return $this->belongsToMany('\App\User');
     }
 
     public static function getRelated()
