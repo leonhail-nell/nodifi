@@ -28,7 +28,7 @@ class Errors
 
         foreach($props as $p) {
             if($this->{$p->name}) {
-                $response['error'][$p->name] = $this->{$p->name};
+                $response['errors'][$p->name] = $this->{$p->name};
             }
         }
 
