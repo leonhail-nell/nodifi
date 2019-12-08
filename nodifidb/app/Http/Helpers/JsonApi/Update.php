@@ -38,7 +38,7 @@ class Update extends ApiController
         return $model;
     }
 
-    private function createRelationships($parentModel, $fkColumn)
+    private function updateRelationships($parentModel, $fkColumn)
     {
         foreach ($this->relationships as $k => $vals) {
             if (array_key_exists($k, $this->modelBag)) {
@@ -79,7 +79,7 @@ class Update extends ApiController
         $model              = $this->update();
 
         if (count($this->relationships) > 0) {
-            $model = $this->createRelationships($model, $foreign_key_column);
+            $model = $this->updateRelationships($model, $foreign_key_column);
         }
 
         return $model;
