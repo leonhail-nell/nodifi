@@ -53,6 +53,7 @@ return [
                 'noauth' => [
                     'get'  => [
                         'types',
+                        'applications'
                     ],
                     'post' => [
                         'login',
