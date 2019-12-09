@@ -10,7 +10,7 @@ use http\Env\Request;
 class GroupTenantHelpers
 {
 
-    private $group;
+    private $group = null;
 
     public function __construct()
     {

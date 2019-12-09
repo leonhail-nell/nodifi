@@ -57,20 +57,21 @@ return [
                     ],
                     'post' => [
                         'login',
-                        'applications',
-                        'loans',
-                        'people',
-                        'businesses',
-                        'references',
-                        'addresses',
-                        'occupancies',
-                        'purchases',
-                        'boxes',
-                        'assets',
-                        'liabilities',
-                        'incomes',
-                        'expenses',
-                        'linkers'
+                        'applications-create',
+                        'loans-create',
+                        'people-create',
+                        'businesses-create',
+                        'references-create',
+                        'addresses-create',
+                        'occupancies-create',
+                        'purchases-create',
+                        'boxes-create',
+                        'assets-create',
+                        'liabilities-create',
+                        'incomes-create',
+                        'expenses-create',
+                        'linkers-create',
+                        'users-create-guest-application'
                     ]
                 ]
             ]

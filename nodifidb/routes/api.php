@@ -85,7 +85,6 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         Route::get('expenses', 'Api\v1\ExpensesController@list')->name('expenses');
         Route::get('expenses/{id}', 'Api\v1\ExpensesController@item')->name('expenses-item');
 
-
 		/*
 		* ------------------------------
 		*	CREATE
@@ -95,6 +94,7 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         // Users : CREATE
 
         Route::post('users', 'Api\v1\UsersController@create')->name('users-create');
+        Route::post('users/{guid}', 'Api\v1\UsersController@createUserForGuestApplication')->name('users-create-guest-application');
 
         // Reference Data : CREATE
 
@@ -161,7 +161,6 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         Route::put('liabilities/{id}', 'Api\v1\LiabilitiesController@update')->name('liabilities-update');
         Route::put('incomes/{id}', 'Api\v1\IncomesController@update')->name('incomes-update');
         Route::put('expenses/{id}', 'Api\v1\ExpensesController@update')->name('expenses-update');
-
 
         /*
         * ------------------------------
