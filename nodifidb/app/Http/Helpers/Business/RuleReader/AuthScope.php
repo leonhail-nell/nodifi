@@ -54,11 +54,12 @@ class AuthScope
         $originScope = Config::get('business.authscope.api.' . $this->origin);
         if (isset($originScope['noauth'])) {
             $noauthRoutes = $originScope['noauth'][strtolower(request()->method())];
-            $route        = Route::currentRouteName();
-            $routeBase    = explode('-', $route)[0];
-            if (in_array($routeBase, $noauthRoutes)) {
+            $route        = explode('*', Route::currentRouteName())[0];
+
+            if (in_array($route, $noauthRoutes)) {
                 return [];
             }
+
             return 'auth:api';
         }
 
