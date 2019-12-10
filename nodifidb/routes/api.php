@@ -24,6 +24,8 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
 
     // Auth : Login
     Route::post('auths', 'Api\v1\UsersController@login')->name('login');
+    // Auth : Logout
+    Route::delete('auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
     // Api base url
     Route::get('urls', 'Api\v1\UsersController@getUrls')->middleware('auth:api');
@@ -167,10 +169,6 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         *	DELETE
         * ------------------------------
         */
-
-        // Auth : DELETE (logout)
-
-        Route::delete('auths', 'Api\v1\UsersController@logout')->name('logout');
 
         // Users : DELETE
 
