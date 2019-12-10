@@ -5,8 +5,10 @@ use Carbon\Carbon;
 
 class TypesTableSeeder extends Seeder
 {
-    CONST DATA_PATH = 'Database\Seeds\Data\Types';
-
+	
+	CONST DATA_PATH_WINDOWS = 'Database\Seeds\Data\Types';
+	CONST DATA_PATH_LINUX 	= 'database/seeds/data/types';
+	
     /**
      * Run the database seeds.
      *
@@ -18,14 +20,17 @@ class TypesTableSeeder extends Seeder
 
         // gets all Types Data from path
         $this->populate($types);
-
+        
         foreach ($types as $type) {
             $this->insert_type($type);
         }
     }
 
     private function populate(&$container) {
-        foreach (glob(SELF::DATA_PATH."/*") as $filename) {
+	    
+		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+	    
+        foreach (glob($path."/*") as $filename) {
           $container[] = require $filename;
         }
     }
