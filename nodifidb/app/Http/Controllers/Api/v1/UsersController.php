@@ -43,48 +43,6 @@ class UsersController extends ApiController
         return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response(true);
     }
 
-    public function createUserForGuestApplication(Request $request, $guid, GroupTenantHelpers $gt, Response $response)
-    {
-        $application = Application::where('guid', $guid);
-
-        if($gt->getGroup() instanceof Group) {
-            $application->where('group_id', $gt->getGroup()->id);
-        } else {
-            $application->whereNull('group_id');
-        }
-
-        $application = $application->first();
-
-        if($application) {
-            if($application->user_id === null) {
-                $user = new Create(User::class, $request->user(), $request->all());
-                $user = $user->make();
-                // Set User role to applicant
-                $user->role_id = Role::where('name', 'applicant')->first()->id;
-                $user->save();
-                // set the application to the new created applicant user
-                $user = $user->applications()->save($application);
-                $user->save();
-                // return the authentication tokens of the newly created user so the Third Party Apps can treat the new user as logged in to their end.
-                $credentials                = new \stdClass();
-                $credentials->client_id     = env('ADMIN_PASSPORT_ID');
-                $credentials->client_secret = env('ADMIN_PASSPORT_TOKEN');
-                $credentials->username      = $request->data['attributes']['username'];
-                $credentials->password      = $request->data['attributes']['password'];
-
-                return $this->auth($credentials, $request->fullUrl());
-            } else {
-                $response->setErrorFields('title', 'Create Applicant User');
-                $response->setErrorFields('details', 'Application record belongs to a user');
-            }
-        } else {
-            $response->setErrorFields('title', 'Create User - Guest Application');
-            $response->setErrorFields('details', 'Application record does not exist');
-        }
-
-        return \Illuminate\Support\Facades\Response::make($response->response(), 404);
-    }
-
     public function item(Request $request, $id)
     {
         return $this->jsonApi->init(Fetch::make(new User, $id))->response();

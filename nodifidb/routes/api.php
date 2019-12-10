@@ -96,7 +96,6 @@ Route::group(['prefix' => 'v1', 'middleware' => InitializeTenancy::class], funct
         // Users : CREATE
 
         Route::post('users', 'Api\v1\UsersController@create')->name('users-create');
-        Route::post('users/{guid}', 'Api\v1\UsersController@createUserForGuestApplication')->name('users-create-guest-application');
 
         // Reference Data : CREATE
 
