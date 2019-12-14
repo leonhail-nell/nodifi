@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
 
@@ -43,6 +44,8 @@ class AppServiceProvider extends ServiceProvider
 			    'loans' => 'App\Models\Application\Loan',
 			    'applications' => 'App\Models\Application\Application',
 	    ]);
+        // Json-Api
+        LaravelJsonApi::defaultApi('v1');
     }
 }
 

@@ -5,17 +5,20 @@ namespace App\Exceptions;
 use App\Http\Helpers\Response\Format\JsonApi\Response;
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Illuminate\Routing\Route;
+// Json-Api
+use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
+use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 class Handler extends ExceptionHandler
 {
+    use HandlesErrors;
     /**
      * A list of the exception types that are not reported.
      *
      * @var array
      */
     protected $dontReport = [
-        //
+        JsonApiException::class
     ];
 
     /**
@@ -48,42 +51,19 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        $headers = $request->headers->all();
-        if($headers['content-type'][0] === 'application/vnd.api+json' && $headers['accept'][0] == 'application/vnd.api+json') {
-            $response = new Response();
-
-            $response->setErrorFields('title', 'Application Error : Code ' . $exception->getCode());
-            $response->setErrorFields('details', $exception->getMessage());
-            $response->setErrorFields('code', '500');
-
-            if($exception->getCode() != '23000') {
-                $response->setErrorFields('file', $this->removeServerPathFromErrorFilePath($exception->getFile()));
-                $response->setErrorFields('line', $exception->getLine());
-            } else {
-                $response->setErrorFields('file', $exception->getTrace());
-            }
-
-            return \Illuminate\Support\Facades\Response::make($response->response(), 500);
+        if ($this->isJsonApi($request, $exception)) {
+            return $this->renderJsonApi($request, $exception);
         }
 
         return parent::render($request, $exception);
     }
 
-    private function removeServerPathFromErrorFilePath($file)
+    protected function prepareException(Exception $e)
     {
-        $path_arr = explode("\\", $file);
-
-        if(in_array('app', $path_arr) || in_array('vendor', $path_arr)) {
-            foreach($path_arr as $k => $v) {
-                if($v == 'app' || $v == 'vendor') {
-                    break;
-                } else {
-                    unset($path_arr[$k]);
-                }
-            }
+        if ($e instanceof JsonApiException) {
+            return $this->prepareJsonApiException($e);
         }
 
-        return implode("\\", $path_arr);
+        return parent::prepareException($e);
     }
-
 }
