@@ -15,10 +15,6 @@ class ApiController extends Controller
 
     public function __construct()
     {
-        $this->jsonApi = new JsonApiResponse();
-        // Filter EP's authentication scope | set middleware(s) to use
-        $authScope = new AuthScope();
-        $this->middleware($authScope->middlewares());
     }
 
     protected function mapInputToModelFields(Model $model, $input)
