@@ -67,10 +67,12 @@ class GroupTenants
             }
         }
 
-        $response = new Response();
-        $response->setErrorFields('title', 'Unauthorized request');
-        $response->setErrorFields('details', 'User is not belonged to this group');
+        $errors = [];
+        $errors['status'] = '403';
+        $errors['title'] = 'Unauthorized request';
+        $errors['message'] = 'User does not belong to the group.';
+        $response['errors'][] = $errors;
 
-        return \Illuminate\Support\Facades\Response::make($response->response(), 403);
+        return \Illuminate\Support\Facades\Response::make($response, 403);
     }
 }

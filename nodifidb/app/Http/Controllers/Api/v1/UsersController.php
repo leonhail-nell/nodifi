@@ -86,7 +86,7 @@ class UsersController extends ApiController
 
     public function getUrls(Request $request)
     {
-        $groups = $request->user()->groups->toArray();
+        $groups = isset($request->user()->groups) ? $request->user()->groups->toArray() : [];
 
         $urls = [];
 

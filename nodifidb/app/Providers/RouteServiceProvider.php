@@ -59,59 +59,20 @@ class RouteServiceProvider extends ServiceProvider
              *  Map tenant group routes
              *
              * */
-            $this->mapTenantGroupsApiRoutes();
+            $this->mapTenantGroupsRoutes();
         }
     }
 
-    protected function mapTenantGroupsApiRoutes()
+    protected function mapTenantGroupsRoutes()
     {
-        $router    = app()->make('router');
-        $apiRoutes = $this->getApiRoutesOnly(Route::getRoutes()->get());
-        $groups    = DB::connection('mysql')->table('groups')->get();
+        $groups = DB::connection('mysql')->table('groups')->get();
+        $fullUrl = request()->fullUrl();
 
         foreach ($groups as $g) {
-            foreach ($apiRoutes as $a) {
-                $baseUri = strtolower($g->slug) . str_replace('api/v1', '', $a->uri);
-                // TODO: make helper to make this responsive to api version
-                $uri = 'api/v1/' . $baseUri;
-                switch ($a->methods[0]) {
-                    case 'GET':
-                        $this->setRoute($router, 'get', $a, $g, $uri);
-                        break;
-                    case 'POST':
-                        $this->setRoute($router, 'post', $a, $g, $uri);
-                        break;
-                    case 'PUT':
-                        $this->setRoute($router, 'put', $a, $g, $uri);
-                        break;
-                    case 'DELETE':
-                        $this->setRoute($router, 'delete', $a, $g, $uri);
-                        break;
-                }
-            }
+            $slug = strtolower($g->slug);
+            if (strpos($fullUrl, '/' . $slug . '/') !== false)
+                $this->mapApiWithGroupRoutes($slug);
         }
-    }
-
-    private function setRoute($router, $action, $refRoute, $group, $uri)
-    {
-        if(isset($refRoute->action['as'])) {
-            $router->$action($uri, $refRoute->action['controller'])->middleware($refRoute->action['middleware'])->name($refRoute->action['as'] . '*' . strtolower($group->slug));
-        } else {
-            $router->$action($uri, $refRoute->action['controller'])->middleware($refRoute->action['middleware']);
-        }
-    }
-
-    private function getApiRoutesOnly($routes)
-    {
-        $apiRoutes = [];
-
-        foreach ($routes as $r) {
-            if (strpos($r->uri, 'api/v') !== false) {
-                $apiRoutes[] = $r;
-            }
-        }
-
-        return $apiRoutes;
     }
 
     /**
@@ -137,6 +98,17 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes()
     {
+        Config::set('json-api-v1.url.namespace', 'api/v1/');
+
+        Route::middleware('api')
+            ->namespace($this->namespace)
+            ->group(base_path('routes/api.php'));
+    }
+
+    protected function mapApiWithGroupRoutes($prefix)
+    {
+        Config::set('json-api-v1.url.namespace', 'api/v1/' . $prefix);
+
         Route::middleware('api')
             ->namespace($this->namespace)
             ->group(base_path('routes/api.php'));

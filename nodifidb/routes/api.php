@@ -23,14 +23,17 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
 
     // Auth : Login
     Route::post('/api/v1/auths', 'Api\v1\UsersController@login')->name('login');
+
     // Auth : Logout
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
+
     // Api base url
-    Route::get('urls', 'Api\v1\UsersController@getUrls')->middleware('auth:api');
+    Route::get('/api/v1/urls', 'Api\v1\UsersController@getUrls')->middleware('auth:api');
+
     // Proxies
     // Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
 
-    JsonApi::register('v1', ['namespace' => 'Api\V1'], function ($api, $router) {
+    JsonApi::register('v1', ['namespace' => 'Api\v1', 'middleware' => ['auth:api','group.tenants']], function ($api, $router) {
         $api->resource('users');
     });
 });
