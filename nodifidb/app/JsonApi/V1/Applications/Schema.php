@@ -35,4 +35,42 @@ class Schema extends SchemaProvider
             'updated_at' => $resource->updated_at ? Carbon::parse($resource->updated_at)->format('Y-m-d H:i:s') : null
         ];
     }
+
+    public function getRelationships($resource, $isPrimary, array $includeRelationships)
+    {
+        return [
+            'addresses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'boxes' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'businesses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'loans' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'occupancies' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'people' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'purchases' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'references' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+        ];
+    }
 }

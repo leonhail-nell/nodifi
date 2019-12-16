@@ -53,6 +53,15 @@ return [
     | `'posts' => App\Post::class`
     */
     'resources' => [
+        'addresses' => \App\Models\Application\Address::class,
+        'applications' => \App\Models\Application\Application::class,
+        'assets' => \App\Models\Application\Asset::class,
+        'expenses' => \App\Models\Application\Expense::class,
+        'groups' => \App\Models\Application\Group::class,
+        'incomes' => \App\Models\Application\Income::class,
+        'occupancies' => \App\Models\Application\Occupancy::class,
+        'references' => \App\Models\Application\Reference::class,
+        'roles' => \App\Role::class,
         'users' => \App\User::class,
     ],
 

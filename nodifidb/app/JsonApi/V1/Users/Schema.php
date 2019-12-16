@@ -36,4 +36,14 @@ class Schema extends SchemaProvider
             'updated_at' => $resource->updated_at ? Carbon::parse($resource->updated_at)->format('Y-m-d H:i:s') : null
         ];
     }
+
+    public function getRelationships($resource, $isPrimary, array $includeRelationships)
+    {
+        return [
+            'applications' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+        ];
+    }
 }

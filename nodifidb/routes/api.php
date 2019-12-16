@@ -34,7 +34,22 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
     // Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
 
     JsonApi::register('v1', ['namespace' => 'Api\v1', 'middleware' => ['auth:api','group.tenants']], function ($api, $router) {
-        $api->resource('users');
+
+        $api->resource('addresses')->relationships(function ($relation) {
+            $relation->hasMany('assets');
+            $relation->hasMany('expenses');
+            $relation->hasMany('incomes');
+            $relation->hasMany('occupancies');
+            $relation->hasMany('references');
+        });
+
+        $api->resource('applications')->relationships(function ($relation) {
+            $relation->hasOne('users');
+        });
+
+        $api->resource('users')->relationships(function ($relation) {
+            $relation->hasMany('applications');
+        });
     });
 });
 

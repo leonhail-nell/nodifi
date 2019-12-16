@@ -31,7 +31,7 @@ class Adapter extends AbstractAdapter
      */
     public function __construct(StandardStrategy $paging)
     {
-        parent::__construct(new \App\Application(), $paging);
+        parent::__construct(new \App\Models\Application\Application(), $paging);
     }
 
     /**
@@ -44,4 +44,43 @@ class Adapter extends AbstractAdapter
         $this->filterWithScopes($query, $filters);
     }
 
+    protected function loans()
+    {
+        return $this->hasOne();
+    }
+
+    protected function boxes()
+    {
+        return $this->hasOne();
+    }
+
+    protected function purchases()
+    {
+        return $this->hasMany();
+    }
+
+    protected function addresses()
+    {
+        return $this->hasMany();
+    }
+
+    protected function occupancies()
+    {
+        return $this->hasMany();
+    }
+
+    protected function people()
+    {
+        return $this->hasMany();
+    }
+
+    protected function businesses()
+    {
+        return $this->hasMany();
+    }
+
+    protected function references()
+    {
+        return $this->hasMany();
+    }
 }
