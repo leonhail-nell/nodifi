@@ -44,4 +44,18 @@ class Adapter extends AbstractAdapter
         $this->filterWithScopes($query, $filters);
     }
 
+    protected function applications()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function addresses()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function people()
+    {
+        return $this->belongsTo();
+    }
 }

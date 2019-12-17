@@ -44,7 +44,7 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
         });
 
         $api->resource('applications')->relationships(function ($relation) {
-            $relation->hasOne('users');
+            $relation->hasMany('assets');
         });
 
         $api->resource('users')->relationships(function ($relation) {
