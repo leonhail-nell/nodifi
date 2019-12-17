@@ -48,4 +48,14 @@ class Adapter extends AbstractAdapter
     {
         return $this->hasMany();
     }
+
+    protected function roles()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function groups()
+    {
+        return $this->hasMany();
+    }
 }

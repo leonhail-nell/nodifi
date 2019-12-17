@@ -35,6 +35,28 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
 
     JsonApi::register('v1', ['namespace' => 'Api\v1', 'middleware' => ['auth:api','group.tenants']], function ($api, $router) {
 
+        $api->resource('users')->relationships(function ($relation) {
+            $relation->hasMany('applications');
+        });
+
+        // Reference Objects
+
+        $api->resource('types');
+        $api->resource('roles');
+        $api->resource('groups');
+
+        // Primary Objects
+
+        $api->resource('applications')->relationships(function ($relation) {
+            $relation->hasMany('assets');
+        });
+        $api->resource('loans');
+        $api->resource('people');
+        $api->resource('businesses');
+        $api->resource('references');
+
+        // Secondary Objects
+
         $api->resource('addresses')->relationships(function ($relation) {
             $relation->hasMany('assets');
             $relation->hasMany('expenses');
@@ -42,14 +64,17 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
             $relation->hasMany('occupancies');
             $relation->hasMany('references');
         });
+        $api->resource('occupancies');
+        $api->resource('purchases');
+        $api->resource('boxes');
 
-        $api->resource('applications')->relationships(function ($relation) {
-            $relation->hasMany('assets');
-        });
+        // Financial Object
 
-        $api->resource('users')->relationships(function ($relation) {
-            $relation->hasMany('applications');
-        });
+        $api->resource('assets');
+        $api->resource('liabilities');
+        $api->resource('incomes');
+        $api->resource('expenses');
+
     });
 });
 
