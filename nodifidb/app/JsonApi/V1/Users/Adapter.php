@@ -2,10 +2,12 @@
 
 namespace App\JsonApi\V1\Users;
 
+use App\User;
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use App\Http\Helpers\JsonApi\Resources;
 
 class Adapter extends AbstractAdapter
 {
@@ -41,6 +43,8 @@ class Adapter extends AbstractAdapter
      */
     protected function filter($query, Collection $filters)
     {
+        $resources = new Resources();
+        $query = $resources->groupedResult($query, new User());
         $this->filterWithScopes($query, $filters);
     }
 
