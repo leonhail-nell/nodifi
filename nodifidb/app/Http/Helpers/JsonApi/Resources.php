@@ -9,29 +9,32 @@ use App\User;
 
 class Resources
 {
-    protected $group;
+    protected $groupIds = [];
 
     public function __construct()
     {
-        $gt = new GroupTenantHelpers();
-        $this->group = $gt->getGroup();
+        if(request()->user() && isset(request()->user()->groups)) {
+            $this->groupIds = request()->user()->groups()->get()->map(function($item, $key) {
+                return $item->id;
+            })->toArray();
+        }
     }
 
     public function groupedResult($query, $model)
     {
-        if($this->group instanceof Group) {
-            $query = $this->query($query, $model, $this->group);
+        if(count($this->groupIds) > 0) {
+            $query = $this->query($query, $model, $this->groupIds);
         }
 
         return $query;
     }
 
-    private function query($query, $model, $group)
+    private function query($query, $model, $groupIds)
     {
         if($model instanceof Application)
-            $query = $query->where('group_id', $group->id);
+            $query = $query->whereIn('group_id', $groupIds);
         elseif($model instanceof User)
-            $query = $query->whereHas('groups', function($q) use ($group) { $q->where('group_id', $group->id); });
+            $query = $query->whereHas('groups', function($q) use ($groupIds) { $q->whereIn('group_id', $groupIds); });
 
         return $query;
     }
