@@ -27,9 +27,6 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
     // Auth : Logout
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
-    // Api base url
-    Route::get('/api/v1/urls', 'Api\v1\UsersController@getUrls')->middleware('auth:api');
-
     // Proxies
     // Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
 
