@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Helpers\JsonApi;
+
+use Carbon\Carbon;
+
+class Schema
+{
+    public function configFields($config, $resource)
+    {
+        $fields = [];
+
+        foreach ($config as $k => $v) {
+            $fields[$k] = $this->getCustomFieldFormat($resource->$k, $v['type']);
+        }
+
+        return $fields;
+    }
+
+    private function getCustomFieldFormat($value, $type) {
+
+        switch ($type) {
+            case 'date':
+                $value = $this->dateFieldFormat($value);
+                break;
+        }
+
+        return $value;
+    }
+
+    private function dateFieldFormat($value)
+    {
+        return Carbon::parse($value)->format('Y-m-d H:i:s');
+    }
+}
