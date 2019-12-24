@@ -33,10 +33,10 @@ class Type extends Model
     public $type = 'types';
     // base `route`
     public $baseRoute = 'types';
-    
+
     // foreign key name
     const FOREIGN_KEY_NAME = 'type_id';
-    
+
 
     /*
         // dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
@@ -75,9 +75,19 @@ class Type extends Model
         }
     */
 
+    public function children() {
+        return $this->hasMany(Type::class, 'parent_type_id');
+    }
+
+    public function parent() {
+        return $this->belongsTo(Type::class, 'parent_type_id');
+    }
+
     public static function getRelated()
     {
         return [
+            'type|parent',
+            'type|children'
         ];
     }
 }
