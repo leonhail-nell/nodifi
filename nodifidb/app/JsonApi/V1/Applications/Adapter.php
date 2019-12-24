@@ -49,9 +49,9 @@ class Adapter extends AbstractAdapter
         $this->filterWithScopes($query, $filters);
     }
 
-    protected function users()
+    protected function user()
     {
-        return $this->belongsTo();
+        return $this->belongsTo('user');
     }
 
     protected function groups()
