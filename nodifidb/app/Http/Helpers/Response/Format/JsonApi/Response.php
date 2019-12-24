@@ -2,6 +2,8 @@
 
 namespace App\Http\Helpers\Response\Format\JsonApi;
 
+use App\Http\Helpers\JsonApi\Response\Included;
+
 class Response
 {
 
@@ -18,6 +20,7 @@ class Response
     {
         $this->errors = new Errors();
         $this->data   = new Data($model);
+        $this->included = new Included();
     }
 
     public function init($model)
@@ -47,13 +50,21 @@ class Response
         if ($this->errors->hasErrors()) {
             $this->response = $this->errors->response();
         } else {
-            $this->response = $this->data->response();
-        }
-
-        if ($new) {
-            $this->new();
+            $this->build($new);
         }
 
         return $this->response;
+    }
+
+    private function build($new)
+    {
+        $this->response['data'] = $this->data->response($new);
+
+        /* NOTE: Added condition to only have "included response" if a single resource is requested
+            otherwise we'll be returning a possibly massive response payload */
+        if ($this->data->isSingleResource() && array_key_exists('relationships', $this->response['data'])) {
+            $dataRelationships = $this->response['data']['relationships'];
+            $this->response['included'] = $this->included->buildResources($dataRelationships)->response();
+        }
     }
 }
