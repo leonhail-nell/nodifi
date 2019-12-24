@@ -39,9 +39,10 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
 
         // Reference Objects
 
-        $api->resource('types');
+        $api->resource('approles');
         $api->resource('roles');
         $api->resource('groups');
+        $api->resource('types');
 
         // Primary Objects
 
