@@ -21,7 +21,9 @@ class Schema
 
         switch ($type) {
             case 'date':
-                $value = $this->dateFieldFormat($value);
+            case 'datetime':
+            case 'timestamp':
+                $value = $value ? $this->dateFieldFormat($value) : null;
                 break;
         }
 

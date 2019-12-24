@@ -3,6 +3,8 @@
 namespace App\JsonApi\V1\Loans;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Config;
+use Neomerx\JsonApi\Contracts\Schema\SchemaFactoryInterface;
 use Neomerx\JsonApi\Schema\SchemaProvider;
 
 class Schema extends SchemaProvider
@@ -12,7 +14,14 @@ class Schema extends SchemaProvider
      * @var string
      */
     protected $resourceType = 'loans';
+    protected $schemaHelper;
 
+    public function __construct(SchemaFactoryInterface $factory)
+    {
+        parent::__construct($factory);
+
+        $this->schemaHelper = new \App\Http\Helpers\JsonApi\Schema();
+    }
     /**
      * @param $resource
      *      the domain record being serialized.
@@ -30,9 +39,8 @@ class Schema extends SchemaProvider
      */
     public function getAttributes($resource)
     {
-        return [
-            'created_at' => $resource->created_at ? Carbon::parse($resource->created_at)->format('Y-m-d H:i:s') : null,
-            'updated_at' => $resource->updated_at ? Carbon::parse($resource->updated_at)->format('Y-m-d H:i:s') : null
-        ];
+        $fields = Config::get('jsonapi-v1-schema.loans');
+
+        return $this->schemaHelper->configFields($fields, $resource);
     }
 }

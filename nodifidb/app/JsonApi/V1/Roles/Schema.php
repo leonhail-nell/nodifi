@@ -2,6 +2,8 @@
 
 namespace App\JsonApi\V1\Roles;
 
+use Illuminate\Support\Facades\Config;
+use Neomerx\JsonApi\Contracts\Schema\SchemaFactoryInterface;
 use Neomerx\JsonApi\Schema\SchemaProvider;
 
 class Schema extends SchemaProvider
@@ -11,6 +13,14 @@ class Schema extends SchemaProvider
      * @var string
      */
     protected $resourceType = 'roles';
+    protected $schemaHelper;
+
+    public function __construct(SchemaFactoryInterface $factory)
+    {
+        parent::__construct($factory);
+
+        $this->schemaHelper = new \App\Http\Helpers\JsonApi\Schema();
+    }
 
     /**
      * @param $resource
@@ -29,9 +39,8 @@ class Schema extends SchemaProvider
      */
     public function getAttributes($resource)
     {
-        return [
-            'created-at' => $resource->created_at->toAtomString(),
-            'updated-at' => $resource->updated_at->toAtomString(),
-        ];
+        $fields = Config::get('jsonapi-v1-schema.roles');
+
+        return $this->schemaHelper->configFields($fields, $resource);
     }
 }
