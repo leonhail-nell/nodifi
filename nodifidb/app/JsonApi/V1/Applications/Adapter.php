@@ -54,7 +54,7 @@ class Adapter extends AbstractAdapter
         return $this->belongsTo('user');
     }
 
-    protected function groups()
+    protected function group()
     {
         return $this->belongsTo();
     }
@@ -64,12 +64,12 @@ class Adapter extends AbstractAdapter
         return $this->hasMany();
     }
 
-    protected function loans()
+    protected function loan()
     {
         return $this->hasOne();
     }
 
-    protected function boxes()
+    protected function box()
     {
         return $this->hasOne();
     }

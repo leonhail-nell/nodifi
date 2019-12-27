@@ -57,6 +57,7 @@ return [
         'applications' => \App\Models\Application\Application::class,
         'approles' => \App\Models\Application\Role::class,
         'assets' => \App\Models\Application\Asset::class,
+        'businesses' => \App\Models\Application\Business::class,
         'expenses' => \App\Models\Application\Expense::class,
         'groups' => \App\Models\Application\Group::class,
         'incomes' => \App\Models\Application\Income::class,

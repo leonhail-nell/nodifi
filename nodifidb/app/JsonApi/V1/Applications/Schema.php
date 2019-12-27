@@ -56,7 +56,7 @@ class Schema extends SchemaProvider
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],
-            'boxes' => [
+            'box' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],
@@ -64,7 +64,7 @@ class Schema extends SchemaProvider
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],
-            'loans' => [
+            'loan' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],

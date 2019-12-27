@@ -30,11 +30,11 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
     // Proxies
     // Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
 
-
     JsonApi::register('v1')->authorizer('origin')->routes(function ($api, $router){
 
         $api->resource('users')->relationships(function ($relation) {
             $relation->hasMany('applications');
+            $relation->hasMany('groups');
         });
 
         // Reference Objects
@@ -48,10 +48,25 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
 
         $api->resource('applications')->relationships(function ($relation) {
             $relation->hasMany('assets');
+            $relation->hasOne('loan');
+            $relation->hasOne('box');
+            $relation->hasMany('purchases');
+            $relation->hasMany('addresses');
+            $relation->hasMany('occupancies');
+            $relation->hasMany('people');
+            $relation->hasMany('businesses');
+            $relation->hasMany('references');
         });
         $api->resource('loans');
         $api->resource('people');
-        $api->resource('businesses');
+        $api->resource('businesses')->relationships(function ($relation) {
+            $relation->hasMany('addresses');
+            $relation->hasMany('incomes');
+            $relation->hasMany('assets');
+            $relation->hasMany('liabilities');
+            $relation->hasMany('expenses');
+            $relation->hasMany('people');
+        });
         $api->resource('references');
 
         // Secondary Objects
@@ -69,7 +84,10 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
 
         // Financial Object
 
-        $api->resource('assets');
+        $api->resource('assets')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('businesses');
+        });
         $api->resource('liabilities');
         $api->resource('incomes');
         $api->resource('expenses');

@@ -982,6 +982,10 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
+        'role_id' => [
+            'type' => 'integer',
+            'validation' => '',
+        ],
         'email' => [
             'type' => 'string',
             'validation' => '',
