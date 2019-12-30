@@ -64,6 +64,21 @@ class Adapter extends AbstractAdapter
         return $this->hasMany();
     }
 
+    protected function expenses()
+    {
+        return $this->hasMany();
+    }
+
+    protected function incomes()
+    {
+        return $this->hasMany();
+    }
+
+    protected function liabilities()
+    {
+        return $this->hasMany();
+    }
+
     protected function loan()
     {
         return $this->hasOne();

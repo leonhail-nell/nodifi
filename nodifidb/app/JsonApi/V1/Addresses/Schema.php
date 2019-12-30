@@ -47,7 +47,15 @@ class Schema extends SchemaProvider
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
+            'application' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
             'assets' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'businesses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],

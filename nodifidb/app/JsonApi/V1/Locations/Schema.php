@@ -44,4 +44,5 @@ class Schema extends SchemaProvider
 
         return $this->schemaHelper->configFields($fields, $resource);
     }
+
 }

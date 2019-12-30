@@ -52,10 +52,14 @@ class Schema extends SchemaProvider
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],
-            'groups' => [
+            'role' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],
+            'groups' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ]
         ];
     }
 }

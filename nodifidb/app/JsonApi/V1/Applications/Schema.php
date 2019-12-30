@@ -64,6 +64,22 @@ class Schema extends SchemaProvider
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],
+            'expenses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'group' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'incomes' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'liabilities' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
             'loan' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -81,6 +97,10 @@ class Schema extends SchemaProvider
                 self::SHOW_RELATED => true,
             ],
             'references' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
+            'user' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
             ],
