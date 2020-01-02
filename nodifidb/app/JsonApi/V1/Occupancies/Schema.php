@@ -45,20 +45,38 @@ class Schema extends SchemaProvider
         return $this->schemaHelper->configFields($fields, $resource);
     }
 
+    public function getIncludePaths()
+    {
+        return [
+            'application',
+            'address',
+            'person',
+        ];
+    }
+
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
             'application' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->application;
+                },
             ],
             'address' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->address;
+                },
             ],
             'person' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->person;
+                },
             ]
         ];
     }
