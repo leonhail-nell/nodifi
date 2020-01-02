@@ -81,8 +81,8 @@ class Person extends Model
      */
     public function addresses()
     {
-        return $this->morphToMany('\App\Models\Application\Address', 'addressable')
-            ->withPivot('start_date', 'end_date', 'residential_situation_pvid');
+        return $this->morphToMany('\App\Models\Application\Address', 'addressable');
+//            ->withPivot('start_date', 'end_date', 'residential_situation_pvid'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
     }
 
     /**
@@ -91,7 +91,8 @@ class Person extends Model
     public function incomes()
     {
         return $this->morphToMany('\App\Models\Application\Income', 'incomeable')
-            ->withPivot('start_date', 'end_date', 'situation_pvid');
+            ->withPivot('start_date', 'end_date');
+//            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
     }
 
     /**
