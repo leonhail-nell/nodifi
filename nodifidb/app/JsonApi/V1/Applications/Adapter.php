@@ -13,7 +13,22 @@ use Illuminate\Support\Collection;
 class Adapter extends AbstractAdapter
 {
     protected $defaultPagination = ['limit' => 10];
-
+    protected $includePaths = [
+        'addresses',
+        'assets',
+        'box',
+        'businesses',
+        'expenses',
+        'group',
+        'incomes',
+        'liabilities',
+        'loan',
+        'occupancies',
+        'people',
+        'purchases',
+        'references',
+        'user',
+    ];
     /**
      * Mapping of JSON API attribute field names to model keys.
      *

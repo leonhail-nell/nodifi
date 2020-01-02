@@ -12,6 +12,11 @@ use App\Http\Helpers\JsonApi\Resources;
 class Adapter extends AbstractAdapter
 {
     protected $defaultPagination = ['limit' => 10];
+    protected $includePaths = [
+        'application',
+        'role',
+        'groups',
+    ];
 
     /**
      * Mapping of JSON API attribute field names to model keys.

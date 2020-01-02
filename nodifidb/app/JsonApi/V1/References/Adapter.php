@@ -10,7 +10,11 @@ use Illuminate\Support\Collection;
 class Adapter extends AbstractAdapter
 {
     protected $defaultPagination = ['limit' => 10];
-
+    protected $includePaths = [
+        'application',
+        'address',
+        'person',
+    ];
     /**
      * Mapping of JSON API attribute field names to model keys.
      *
