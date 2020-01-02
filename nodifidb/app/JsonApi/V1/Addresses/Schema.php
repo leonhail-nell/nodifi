@@ -44,36 +44,70 @@ class Schema extends SchemaProvider
         return $this->schemaHelper->configFields($fields, $resource);
     }
 
+    public function getIncludePaths()
+    {
+        return [
+            'application',
+            'assets',
+            'businesses',
+            'expenses',
+            'incomes',
+            'occupancies',
+            'references'
+        ];
+    }
+
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
             'application' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->application;
+                },
             ],
             'assets' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->assets;
+                },
             ],
             'businesses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->businesses;
+                },
             ],
             'expenses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->expenses;
+                },
             ],
             'incomes' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->incomes;
+                },
             ],
             'occupancies' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->occupancies;
+                },
             ],
             'references' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->references;
+                },
             ],
 
         ];
