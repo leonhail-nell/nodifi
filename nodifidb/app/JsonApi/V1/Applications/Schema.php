@@ -30,7 +30,7 @@ class Schema extends SchemaProvider
      */
     public function getId($resource)
     {
-        return (string) $resource->getRouteKey();
+        return (string)$resource->getRouteKey();
     }
 
     /**
@@ -45,40 +45,84 @@ class Schema extends SchemaProvider
         return $this->schemaHelper->configFields($fields, $resource);
     }
 
+    public function getIncludePaths()
+    {
+        return [
+            'addresses',
+            'assets',
+            'box',
+            'businesses',
+            'expenses',
+            'group',
+            'incomes',
+            'liabilities',
+            'loan',
+            'occupancies',
+            'people',
+            'purchases',
+            'references',
+            'user',
+        ];
+    }
+
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
             'addresses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->addresses;
+                },
             ],
             'assets' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->assets;
+                },
             ],
             'box' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->box;
+                },
             ],
             'businesses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->businesses;
+                },
             ],
             'expenses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->expenses;
+                },
             ],
             'group' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->group;
+                },
             ],
             'incomes' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->incomes;
+                },
             ],
             'liabilities' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->liabilities;
+                },
             ],
             'loan' => [
                 self::SHOW_SELF => true,
@@ -87,22 +131,37 @@ class Schema extends SchemaProvider
             'occupancies' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->occupancies;
+                },
             ],
             'people' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->people;
+                },
             ],
             'purchases' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->purchases;
+                },
             ],
             'references' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->references;
+                },
             ],
             'user' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->user;
+                },
             ],
         ];
     }
