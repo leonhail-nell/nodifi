@@ -174,7 +174,7 @@ return [
     |
     */
     'encoding' => [
-        'application/vnd.api+json',
+        'application/json',
     ],
 
     /*
@@ -196,7 +196,7 @@ return [
     |
     */
     'decoding' => [
-        'application/vnd.api+json',
+        'application/json',
     ],
 
     /*
