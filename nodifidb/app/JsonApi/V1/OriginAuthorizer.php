@@ -14,20 +14,20 @@ class OriginAuthorizer extends AbstractAuthorizer
 
     public function __construct()
     {
-        $origin = request()->headers->get('origin');
-        $method = request()->method();
-        //
-        $routeName = request()->route()->getName();
-        $noauths = Config::get('business.authscope.api.noauth');
-
-        if(isset($noauths[$origin])) {
-            $accessibleRoutes = $noauths[$origin][$method];
-            if(!in_array($routeName, $accessibleRoutes)) {
-                $this->authenticate();
-            }
-        } else {
-            $this->authenticate();
-        }
+//        $origin = request()->headers->get('origin');
+//        $method = request()->method();
+//        //
+//        $routeName = request()->route()->getName();
+//        $noauths = Config::get('business.authscope.api.noauth');
+//
+//        if(isset($noauths[$origin])) {
+//            $accessibleRoutes = $noauths[$origin][$method];
+//            if(!in_array($routeName, $accessibleRoutes)) {
+//                $this->authenticate();
+//            }
+//        } else {
+//            $this->authenticate();
+//        }
     }
 
     /**

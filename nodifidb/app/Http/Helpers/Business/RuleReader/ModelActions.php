@@ -43,19 +43,30 @@ class ModelActions
                 $kBag              = explode('_r_', $k);
                 $relationship      = Inflector::pluralize($kBag[0]);
                 $relationshipField = $kBag[1];
-
                 // TODO: make helper to determine if the user is a tenant level or central level
                 $configModel = Config::get('models.tenants.' . $relationship);
 
-                if(isset($this->relationships[$relationship])) {
-                    if(isset($configModel::find($this->relationships[$relationship][0]['id'])->$relationshipField)) {
-                        $fieldValue = $configModel::find($this->relationships[$relationship][0]['id'])->$relationshipField;
+                if(isset($this->relationships[$relationship]) || isset($this->relationships[Inflector::singularize($relationship)])) {
+                    if(isset($this->relationships[Inflector::pluralize($relationship)]))
+                        $rel = Inflector::pluralize($relationship);
+                    else
+                        $rel = Inflector::singularize($relationship);
+
+                    if($this->isAssoc($this->relationships[$rel]['data'])) {
+                        $toFind = $this->relationships[$rel]['data']['id'];
+                    } else {
+                        $toFind = $this->relationships[$rel]['data'][0]['id'];
+                    }
+
+                    if(isset($configModel::find($toFind)->$relationshipField)) {
+                        $fieldValue = $configModel::find($toFind)->$relationshipField;
                         if(!in_array($fieldValue, $v)) {
                             return false;
                         }
                     } else {
                         return false;
                     }
+
                 } else {
                     return false;
                 }
@@ -71,6 +82,14 @@ class ModelActions
         }
 
         return true;
+    }
+
+    private function isAssoc(array $arr)
+    {
+        if (array() === $arr)
+            return false;
+
+        return array_keys($arr) !== range(0, count($arr) - 1);
     }
 
     private function mergeApplicableRules($applicableRules)

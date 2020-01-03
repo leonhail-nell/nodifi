@@ -42,9 +42,7 @@ return [
     'authscope' => [
         'api' => [
             'default'    => [
-                'login'        => [],
-                'logout'       => [],
-                'users-create' => [
+                'api:v1:users.create' => [
                     'auth:api',
                     'can:create,App\User'
                 ]
