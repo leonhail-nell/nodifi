@@ -30,7 +30,7 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
     // Proxies
     // Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
 
-    JsonApi::register('v1')->authorizer('origin')->routes(function ($api, $router){
+    JsonApi::register('v1')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
 
         $api->resource('users')->relationships(function ($relation) {
             $relation->hasMany('applications');
