@@ -44,6 +44,17 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapApiRoutes();
 
         $this->mapWebRoutes();
+
+        // Tenants Domain Config
+
+        $request = app(\Illuminate\Http\Request::class);
+
+        $domain = explode('/', explode('//', $request->url())[1])[0];
+        if (count($domain = Domain::where('domain', $domain)->get()) > 0) {
+            $database = env('TENANT_DATABASE_PREFIX') . '_' . $domain[0]->tenant_id;
+            Config::set('database.connections.mysql.database', $database);
+            Config::set('auth.guards.api.provider', 'tenant_users');
+        }
     }
 
     /**
