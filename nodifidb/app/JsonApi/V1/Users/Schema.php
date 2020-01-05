@@ -61,7 +61,7 @@ class Schema extends SchemaProvider
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->application;
+                    return $resource->applications;
                 },
             ],
             'role' => [
@@ -75,7 +75,7 @@ class Schema extends SchemaProvider
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->group;
+                    return $resource->groups;
                 },
             ]
         ];
