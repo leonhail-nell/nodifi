@@ -59,7 +59,7 @@ Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], functi
         // Reference Data : LIST
 
         Route::get('types', 'Api\v1\TypesController@list')->name('types');
-        Route::get('types/{id}', 'Api\v1\TypesController@list');
+        Route::get('types/{id}', 'Api\v1\TypesController@item')->name('types-item');
         Route::get('roles', 'Api\v1\RolesController@list')->name('roles');
         Route::get('roles/{id}', 'Api\v1\RolesController@list');
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Helpers\Response\Format\JsonApi;
 
+use App\Http\Helpers\JsonApi\Functions as Helpers;
 use Doctrine\Common\Inflector\Inflector;
 use Illuminate\Support\Facades\Config;
 
@@ -21,15 +22,33 @@ Class Data
         $this->relationshipBag = $rel;
     }
 
-    public function response()
+    public function response($new = false)
     {
-        if (is_countable($this->initial_data)) {
-            $response['data'] = $this->multiResource($this->initial_data);
+        if ($this->isSingleResource()) {
+            $response = $this->singleResource($this->initial_data);
         } else {
-            $response['data'] = $this->singleResource($this->initial_data);
+            $response = $this->multiResource($this->initial_data);
+        }
+
+        if ($new) {
+            $this->new($response);
         }
 
         return $response;
+    }
+
+    public function isSingleResource() {
+        return !is_countable($this->initial_data);
+    }
+
+    private function new(&$response)
+    {
+        if (isset($response['attributes'])) {
+            unset($response['attributes']);
+        }
+        if (isset($response['links'])) {
+            unset($response['links']);
+        }
     }
 
     private function singleResource($data)
@@ -89,31 +108,33 @@ Class Data
         $relationships = [];
 
         foreach($this->relationships as $k => $vals) {
-            $model = Config::get('jsonapi.models.' . $k);
-            $model = new $model;
 
+            list($model, $relationship) = Helpers::parseRelated($k);
+
+            $model = Config::get('models.tenants.' . Inflector::pluralize($model));
+            $model = new $model;
             $items = [];
 
+            // TODO: clean this code
             if(is_countable($vals)) {
-                foreach($vals as $v) {
-                    if($v) {
-                        $item = new \stdClass();
-                        $item->id = $v['id'];
+                foreach($vals as $key => $val) {
+                    $item = new \stdClass();
+
+                    if(is_numeric($key)) {
+                        $item->id = $val['id'];
                         $item->type = $model->type;
                         $items[] = $item;
+                    } else {
+                        $item->id = $vals['id'];
+                        $item->type = $model->type;
+                        $items[] = $item;
+                        break;
                     }
-                }
-            } else {
-                if ($vals) {
-                    $item = new \stdClass();
-                    $item->id = $vals->id;
-                    $item->type = $model->type;
-                    $items[] = $item;
                 }
             }
 
             if($items) {
-                $relationships[$k] = $items;
+                $relationships[$relationship] = $items;
             }
         }
 
@@ -125,9 +146,12 @@ Class Data
         $relationships = [];
 
         foreach($this->relationshipBag as $rb) {
-            if(array_key_exists($rb, $data)) {
-                $relationships[Inflector::pluralize($rb)] = $data[$rb];
-                unset($data[$rb]);
+
+            list($model, $relationship) = Helpers::parseRelated($rb);
+
+            if(array_key_exists($relationship, $data)) {
+                $relationships[$rb] = $data[$relationship];
+                unset($data[$relationship]);
             }
         }
 
