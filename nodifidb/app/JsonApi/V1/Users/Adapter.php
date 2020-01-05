@@ -3,11 +3,14 @@
 namespace App\JsonApi\V1\Users;
 
 use App\User;
+use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Support\Facades\Hash;
+use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 
 class Adapter extends AbstractAdapter
 {
@@ -67,5 +70,12 @@ class Adapter extends AbstractAdapter
     protected function groups()
     {
         return $this->hasMany();
+    }
+
+    // process
+
+    protected function creating(User $user, $resource)
+    {
+        $user->password = Hash::make($resource['password']);
     }
 }
