@@ -2,9 +2,11 @@
 
 namespace App\JsonApi\V1\Groups;
 
+use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 class Adapter extends AbstractAdapter
@@ -53,4 +55,8 @@ class Adapter extends AbstractAdapter
         return $this->hasMany();
     }
 
+    public function creating(Group $group, $resource)
+    {
+        $group->created_by_user_id = \request()->user()->id;
+    }
 }
