@@ -6,6 +6,35 @@ use Illuminate\Database\Eloquent\Model;
 
 class Person extends Model
 {
+    protected $fillable = [
+        'type_id',
+        'first_name',
+        'last_name',
+        'date_of_birth',
+        'marital_status_pvid',
+        'number_of_dependants',
+        'age_of_dependants',
+        'mobile_phone',
+        'other_phone',
+        'email',
+        'primary_country_of_citizenship_pvid',
+        'secondary_country_of_citizenship_pvid',
+        'visa_sub_class_id',
+        'visa_expiry_date',
+        'previous_bankrupt_pvid',
+        'bankruptcy_status_pvid',
+        'bankruptcy_declared_date',
+        'bankruptcy_discharge_date',
+        'medicare_number',
+        'drivers_licence_number',
+        'drivers_licence_state_pvid',
+        'drivers_licence_card_number',
+        'drivers_licence_expiry',
+        'passport_number',
+        'passport_expiry',
+        'gender',
+        'credit_status_pvid',
+    ];
 
     /**
      * Primary key type.

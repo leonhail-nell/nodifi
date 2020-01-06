@@ -6,6 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Location extends Model
 {
+    protected $fillable = [
+        'name',
+        'postcode',
+        'locality',
+        'state_abr',
+        'country',
+    ];
 
     /**
      * Primary key type.

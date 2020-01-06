@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Box extends Model
 {
+    protected $fillable = [
+        'folder_id',
+        'loan_id',
+    ];
     /**
      * Primary key type.
      *

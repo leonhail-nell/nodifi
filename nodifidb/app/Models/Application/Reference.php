@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Reference extends Model
 {
+    protected $fillable = [
+        'type_id',
+    ];
 
     /**
      * Primary key type.

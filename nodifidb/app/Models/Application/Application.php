@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 
 class Application extends Model
 {
+
     /**
      * Primary key type.
      *

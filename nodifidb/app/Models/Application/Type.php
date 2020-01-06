@@ -6,6 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Type extends Model
 {
+    protected $fillable = [
+        'name'           => 'string',
+        'parent_type_id' => 'integer',
+        'app_object_id'  => 'integer',
+        'deactivated_at' => 'datetime',
+    ];
 
     /**
      * Primary key type.
@@ -33,10 +39,10 @@ class Type extends Model
     public $type = 'types';
     // base `route`
     public $baseRoute = 'types';
-    
+
     // foreign key name
     const FOREIGN_KEY_NAME = 'type_id';
-    
+
 
     /*
         // dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.

@@ -6,6 +6,27 @@ use Illuminate\Database\Eloquent\Model;
 
 class Loan extends Model
 {
+    protected $fillable = [
+        'lead_purpose_pvid',
+        'lead_loan_amount',
+        'client_ideal_repayment',
+        'requested_payment_frequency_pvid',
+        'quoted_lender_selection',
+        'quoted_term_months_pvid',
+        'quoted_monthly_payments',
+        'quoted_payment_terms',
+        'quoted_naf',
+        'quoted_balloon',
+        'quoted_base_rate',
+        'quoted_customer_rate',
+        'quoted_broker_commission_inc_gst',
+        'quoted_bank_fees',
+        'quoted_broker_fee',
+        'quoted_account_fee',
+        'submission_comments',
+        'sale_type_pvid',
+        'sum_purchase_price',
+    ];
 
     /**
      * Primary key type.

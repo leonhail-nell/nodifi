@@ -6,6 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Business extends Model
 {
+    protected $fillable = [
+        'type_id',
+        'business_legal_name',
+        'abn_number',
+        'acn_number',
+        'business_phone_number',
+        'registered_business_name',
+        'nature_of_business',
+        'date_registered_abn',
+        'date_registered_gst',
+        'gst_registered_pvid',
+        'deposit_available_pvid',
+        'last_tax_return_available_pvid',
+        'cash_flow_forecast_available_pvid',
+    ];
 
     /**
      * Primary key type.

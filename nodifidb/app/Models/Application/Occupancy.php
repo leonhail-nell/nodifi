@@ -6,6 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Occupancy extends Model
 {
+    protected $fillable = [
+        'start_date',
+        'end_date',
+        'residential_situation_pvid',
+        'situation_pvid',
+    ];
 
     /**
      * Primary key type.
