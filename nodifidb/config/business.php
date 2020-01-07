@@ -14,7 +14,7 @@ return [
                 'view'   => [],
                 'create' => [
                     'user' => [
-                        '*' => 'role_r_name=guest',
+                        'role_r_name=guest' => 'role_r_name=',
                         'role_r_name=applicant' => 'role_r_name=guest',
                         'role_r_name=broker' => 'role_r_name=broker,guest,applicant',
                         'role_r_name=group_manager' => 'role_r_name=broker,group_manager,guest,applicant',
