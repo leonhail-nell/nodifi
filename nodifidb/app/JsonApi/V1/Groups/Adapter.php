@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\Groups;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
@@ -47,6 +48,9 @@ class Adapter extends AbstractAdapter
      */
     protected function filter($query, Collection $filters)
     {
+        $resources = new Resources();
+        $query = $resources->groupedResult($query, new Group());
+
         $this->filterWithScopes($query, $filters);
     }
 

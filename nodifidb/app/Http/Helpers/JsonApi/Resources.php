@@ -35,6 +35,8 @@ class Resources
             $query = $query->whereIn('group_id', $groupIds);
         elseif($model instanceof User)
             $query = $query->whereHas('groups', function($q) use ($groupIds) { $q->whereIn('group_id', $groupIds); });
+        elseif($model instanceof Group)
+            $query = $query->whereIn('id', $groupIds);
 
         return $query;
     }
