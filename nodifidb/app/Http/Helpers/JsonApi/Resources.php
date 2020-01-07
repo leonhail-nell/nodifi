@@ -54,15 +54,17 @@ class Resources
             return (integer) $group['id'];
         });
 
-        foreach($relGroups as $rg) {
-            if(!in_array($rg, $this->groupIds)) {
-                $error = Error::create([
-                    'title' => 'Unprocessable Entity',
-                    'detail' => 'Invalid group resource relationship(s).',
-                    'status' => 422
-                ]);
+        if(request()->user()->role->name !== 'tenant_manager') {
+            foreach($relGroups as $rg) {
+                if(!in_array($rg, $this->groupIds)) {
+                    $error = Error::create([
+                        'title' => 'Unprocessable Entity',
+                        'detail' => 'Invalid group resource relationship(s).',
+                        'status' => 422
+                    ]);
 
-                throw new JsonApiException($error, 422);
+                    throw new JsonApiException($error, 422);
+                }
             }
         }
     }
