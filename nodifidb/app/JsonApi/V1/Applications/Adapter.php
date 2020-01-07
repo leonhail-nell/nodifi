@@ -68,8 +68,8 @@ class Adapter extends AbstractAdapter
 
     protected function createRecord(ResourceObject $resource)
     {
-        $resourceHelper = new Resources();
-        $resourceHelper->validateGroup($resource);
+//        $resourceHelper = new Resources();
+//        $resourceHelper->validateGroup($resource);
 
         return parent::createRecord($resource);
 
