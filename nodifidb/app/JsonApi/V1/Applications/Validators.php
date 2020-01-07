@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\Applications;
 
+use CloudCreativity\LaravelJsonApi\Rules\HasMany;
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 
 class Validators extends AbstractValidators
@@ -31,6 +32,15 @@ class Validators extends AbstractValidators
      */
     protected $allowedFilteringParameters = [];
 
+    /*
+     *  Custom messages
+     *
+     * */
+
+    protected $messages = [
+        'groups.required' => 'Group resource relationship is required.'
+    ];
+
     /**
      * Get resource validation rules.
      *
@@ -38,10 +48,14 @@ class Validators extends AbstractValidators
      *      the record being updated, or null if creating a resource.
      * @return mixed
      */
+
     protected function rules($record = null): array
     {
         return [
-            //
+            'groups' => [
+                'required',
+                new HasMany('groups')
+            ]
         ];
     }
 

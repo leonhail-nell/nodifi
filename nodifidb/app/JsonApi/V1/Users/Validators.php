@@ -2,7 +2,10 @@
 
 namespace App\JsonApi\V1\Users;
 
+use CloudCreativity\LaravelJsonApi\Contracts\Validation\ValidatorInterface;
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
+use CloudCreativity\LaravelJsonApi\Rules\HasOne;
+use CloudCreativity\LaravelJsonApi\Rules\HasMany;
 
 class Validators extends AbstractValidators
 {
@@ -31,6 +34,15 @@ class Validators extends AbstractValidators
      */
     protected $allowedFilteringParameters = [];
 
+    /*
+     *  Custom messages
+     *
+     * */
+
+    protected $messages = [
+        'groups.required' => 'Group resource relationship is required.'
+    ];
+
     /**
      * Get resource validation rules.
      *
@@ -41,9 +53,14 @@ class Validators extends AbstractValidators
     protected function rules($record = null): array
     {
         return [
-            'username' => 'required|unique:users'
+            'username' => 'required|unique:users',
+            'groups' => [
+                'required',
+                new HasMany('groups'),
+            ],
         ];
     }
+
 
     /**
      * Get query parameter validation rules.
@@ -53,8 +70,7 @@ class Validators extends AbstractValidators
     protected function queryRules(): array
     {
         return [
-            //
+
         ];
     }
-
 }

@@ -11,6 +11,8 @@ use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Facades\Hash;
 use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
+use CloudCreativity\LaravelJsonApi\Document\Error;
+use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 class Adapter extends AbstractAdapter
 {
@@ -73,6 +75,15 @@ class Adapter extends AbstractAdapter
     }
 
     // process
+
+    protected function createRecord(ResourceObject $resource)
+    {
+        $resourceHelper = new Resources();
+        $resourceHelper->validateGroup($resource);
+
+        return parent::createRecord($resource);
+
+    }
 
     protected function creating(User $user, $resource)
     {

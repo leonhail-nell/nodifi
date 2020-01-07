@@ -5,6 +5,7 @@ namespace App\JsonApi\V1\Applications;
 use App\Http\Helpers\GroupTenantHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
@@ -63,6 +64,15 @@ class Adapter extends AbstractAdapter
         $resources = new Resources();
         $query = $resources->groupedResult($query, new Application());
         $this->filterWithScopes($query, $filters);
+    }
+
+    protected function createRecord(ResourceObject $resource)
+    {
+        $resourceHelper = new Resources();
+        $resourceHelper->validateGroup($resource);
+
+        return parent::createRecord($resource);
+
     }
 
     protected function user()
