@@ -81,9 +81,19 @@ class Type extends Model
         }
     */
 
+    public function children() {
+        return $this->hasMany(Type::class, 'parent_type_id');
+    }
+
+    public function parent() {
+        return $this->belongsTo(Type::class, 'parent_type_id');
+    }
+
     public static function getRelated()
     {
         return [
+            'type|parent',
+            'type|children'
         ];
     }
 }
