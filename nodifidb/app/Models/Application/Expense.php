@@ -7,6 +7,27 @@ use Illuminate\Support\Collection;
 
 class Expense extends Model
 {
+    protected $fillable = [
+        'type_id',
+        'lead_expense_type_pvid',
+        'expense_group_pvid',
+        'payment_amount',
+        'payment_frequency_pvid',
+        'financial_institution_pvid',
+        'other_institution',
+        'to_be_paid_out_pvid',
+        'address_id',
+        'living_food_and_clothing',
+        'living_transport',
+        'living_utilities_and_rates',
+        'living_lifestyle',
+        'living_tv_and_communications',
+        'living_child_care_fees',
+        'living_family_maintenance',
+        'living_insurance',
+        'living_education',
+        'living_other_living_expenses',
+    ];
 
     /**
      * Primary key type.

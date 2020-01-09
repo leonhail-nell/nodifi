@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Http\Helpers\JsonApi;
+
+use App\Http\Helpers\GroupTenantHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\User;
+use CloudCreativity\LaravelJsonApi\Document\Error;
+use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
+use Neomerx\JsonApi\Exceptions\JsonApiException;
+
+class Resources
+{
+    protected $groupIds = [];
+
+    public function __construct()
+    {
+        if(request()->user() && isset(request()->user()->groups)) {
+            $this->groupIds = request()->user()->groups()->get()->map(function($item, $key) {
+                return $item->id;
+            })->toArray();
+        }
+    }
+
+    public function groupedResult($query, $model)
+    {
+        if(count($this->groupIds) > 0) {
+            $query = $this->query($query, $model, $this->groupIds);
+        }
+
+        return $query;
+    }
+
+    private function query($query, $model, $groupIds)
+    {
+        if($model instanceof Application)
+            $query = $query->whereIn('group_id', $groupIds);
+        elseif($model instanceof User)
+            $query = $query->whereHas('groups', function($q) use ($groupIds) { $q->whereIn('group_id', $groupIds); });
+        elseif($model instanceof Group)
+            $query = $query->whereIn('id', $groupIds);
+
+        return $query;
+    }
+
+    /*
+     *  For Validations of POST, PATCH and DELETE
+     * */
+
+    public function validateGroup(ResourceObject $resource)
+    {
+        $relGroups = collect($resource->getRelationships()['groups']['data'])->map(function ($group) {
+            return (integer) $group['id'];
+        });
+
+        if(request()->user()->role->name !== 'tenant_manager') {
+            foreach($relGroups as $rg) {
+                if(!in_array($rg, $this->groupIds)) {
+                    $error = Error::create([
+                        'title' => 'Unprocessable Entity',
+                        'detail' => 'Invalid group resource relationship(s).',
+                        'status' => 422
+                    ]);
+
+                    throw new JsonApiException($error, 422);
+                }
+            }
+        }
+    }
+}

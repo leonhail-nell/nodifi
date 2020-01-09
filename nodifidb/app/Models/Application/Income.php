@@ -7,6 +7,48 @@ use Illuminate\Support\Collection;
 
 class Income extends Model
 {
+    protected $fillable = [
+        'type_id',
+        'lead_employment_type_pvid',
+        'lead_income_type_pvid',
+        'abn',
+        'additional_notes',
+        'benefit_amount',
+        'bonus_monthly_net',
+        'business_address_id',
+        'business_name',
+        'commission_monthly_net',
+        'contact_person_direct_mobile',
+        'depreciation',
+        'employer_address_id',
+        'employer_name',
+        'employment_contact_person',
+        'employment_job_status_pvid',
+        'employment_on_probation_pvid',
+        'gross_annual_income',
+        'income_additional_comments',
+        'income_period_pvid',
+        'investment_income',
+        'investment_property_address_id',
+        'job_title',
+        'lead_employment_situation_pvid',
+        'nature_of_business',
+        'net_income',
+        'net_monthly_amount',
+        'net_standard_pay',
+        'no_income_reason_pvid',
+        'other_benefit_description',
+        'overtime_pay_monthly_net',
+        'profit_before_tax_annual',
+        'reporting_period_pvid',
+        'revenue',
+        'same_industry_pvid',
+        'self_employed_date_registered_abn',
+        'self_employed_date_registered_gst',
+        'self_employed_gst_registered_pvid',
+        'work_allowance_net_monthly',
+    ];
+
 
     /**
      * Primary key type.

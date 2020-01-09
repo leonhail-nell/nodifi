@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Http\Request;
-
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -18,206 +16,153 @@ use Illuminate\Http\Request;
 //});
 
 use Stancl\Tenancy\Middleware\InitializeTenancy;
-
-Route::group(['prefix'=> 'v1', 'middleware' => InitializeTenancy::class], function () {
-
-	/*
-	* ------------------------------
-	* ------------------------------
-	*	UNAUTHENTICATED ROUTES
-	* ------------------------------
-	* ------------------------------
-	*/
-
-    // Auth : CREATE (login)
-
-    Route::post('auths', 'Api\v1\UsersController@login');
-
-    Route::group(['middleware' => ['headers' , 'auth:api', 'json.api', 'json.api.validation']], function () {
-
-	//Route::group(['middleware' => ['auth:api']], function () {
-
-		/*
-		* ------------------------------
-		* ------------------------------
-		*	AUTHENTICATED ROUTES
-		* ------------------------------
-		* ------------------------------
-		*/
-
-		/*
-		* ------------------------------
-		*	LIST
-		* ------------------------------
-		*/
-
-        // Users : LIST
-
-        Route::get('users', 'Api\v1\UsersController@list')->name('users');
-        Route::get('users/{id}', 'Api\v1\UsersController@item');
-
-        // Reference Data : LIST
-
-        Route::get('types', 'Api\v1\TypesController@list')->name('types');
-        Route::get('types/{id}', 'Api\v1\TypesController@item')->name('types-item');
-        Route::get('roles', 'Api\v1\RolesController@list')->name('roles');
-        Route::get('roles/{id}', 'Api\v1\RolesController@list');
-
-        // Primary Objects : LIST
-
-        Route::get('applications', 'Api\v1\ApplicationsController@list')->name('applications');
-        Route::get('applications/{id}', 'Api\v1\ApplicationsController@item');
-        Route::get('loans', 'Api\v1\LoansController@list')->name('loans');
-        Route::get('loans/{id}', 'Api\v1\LoansController@item');
-        Route::get('people', 'Api\v1\PeopleController@list')->name('people');
-        Route::get('people/{id}', 'Api\v1\PeopleController@item');
-        Route::get('businesses', 'Api\v1\BusinessesController@list')->name('businesses');
-        Route::get('businesses/{id}', 'Api\v1\BusinessesController@item');
-        Route::get('references', 'Api\v1\ReferencesController@list')->name('references');
-        Route::get('references/{id}', 'Api\v1\ReferencesController@item');
-
-        // Secondary Objects : LIST
-
-        Route::get('addresses', 'Api\v1\AddressesController@list')->name('addresses');
-        Route::get('addresses/{id}', 'Api\v1\AddressesController@item');
-        Route::get('occupancies', 'Api\v1\OccupanciesController@list')->name('occupancies');
-        Route::get('occupancies/{id}', 'Api\v1\OccupanciesController@item');
-        Route::get('purchases', 'Api\v1\PurchasesController@list')->name('purchases');
-        Route::get('purchases/{id}', 'Api\v1\PurchasesController@item');
-        Route::get('boxes', 'Api\v1\BoxesController@list')->name('boxes');
-        Route::get('boxes/{id}', 'Api\v1\BoxesController@item');
-
-        // Final Objects : LIST
-
-        Route::get('assets', 'Api\v1\AssetsController@list')->name('assets');
-        Route::get('assets/{id}', 'Api\v1\AssetsController@item');
-        Route::get('liabilities', 'Api\v1\LiabilitiesController@list')->name('liabilities');
-        Route::get('liabilities/{id}', 'Api\v1\LiabilitiesController@item');
-        Route::get('incomes', 'Api\v1\IncomesController@list')->name('incomes');
-        Route::get('incomes/{id}', 'Api\v1\IncomesController@item');
-        Route::get('expenses', 'Api\v1\ExpensesController@list')->name('expenses');
-        Route::get('expenses/{id}', 'Api\v1\ExpensesController@item');
-
-		/*
-		* ------------------------------
-		*	CREATE
-		* ------------------------------
-		*/
-
-        // Users : CREATE
-
-        Route::post('users', 'Api\v1\UsersController@create');
-
-        // Reference Data : CREATE
-
-        Route::post('types', 'Api\v1\TypesController@create')->middleware('can:create-types');
-        Route::post('roles', 'Api\v1\RolesController@create');
-
-        // Primary Objects : CREATE
-
-        Route::post('applications', 'Api\v1\ApplicationsController@create');
-        Route::post('loans', 'Api\v1\LoansController@create');
-        Route::post('people', 'Api\v1\PeopleController@create');
-        Route::post('businesses', 'Api\v1\BusinessesController@create');
-        Route::post('references', 'Api\v1\ReferencesController@create');
-
-        // Secondary Objects : CREATE
-
-        Route::post('addresses', 'Api\v1\AddressesController@create');
-        Route::post('occupancies', 'Api\v1\OccupanciesController@create');
-        Route::post('purchases', 'Api\v1\PurchasesController@create');
-        Route::post('boxes', 'Api\v1\BoxesController@create');
-
-        // Final Objects : CREATE
-
-        Route::post('assets', 'Api\v1\AssetsController@create');
-        Route::post('liabilities', 'Api\v1\LiabilitiesController@create');
-        Route::post('incomes', 'Api\v1\IncomesController@create');
-        Route::post('expenses', 'Api\v1\ExpensesController@create');
-
-		/*
-		* ------------------------------
-		*	UPDATE
-		* ------------------------------
-		*/
-
-        // Reference Data : UPDATE
-
-        Route::put('types/{id}', 'Api\v1\TypesController@update');
-        Route::put('roles/{id}', 'Api\v1\RolesController@update');
-
-        // Primary Objects : UPDATE
-
-        Route::put('applications/{id}', 'Api\v1\ApplicationsController@update');
-        Route::put('loans/{id}', 'Api\v1\LoansController@update');
-        Route::put('people/{id}', 'Api\v1\PeopleController@update');
-        Route::put('businesses/{id}', 'Api\v1\BusinessesController@update');
-        Route::put('references/{id}', 'Api\v1\ReferencesController@update');
-
-        // Secondary Objects : UPDATE
-
-        Route::put('addresses/{id}', 'Api\v1\AddressesController@update');
-        Route::put('occupancies/{id}', 'Api\v1\OccupanciesController@update');
-        Route::put('purchases/{id}', 'Api\v1\PurchasesController@update');
-        Route::put('boxes/{id}', 'Api\v1\BoxesController@update');
-
-        // Final Objects : UPDATE
-
-        Route::put('assets/{id}', 'Api\v1\AssetsController@update');
-        Route::put('liabilities/{id}', 'Api\v1\LiabilitiesController@update');
-        Route::put('incomes/{id}', 'Api\v1\IncomesController@update');
-        Route::put('expenses/{id}', 'Api\v1\ExpensesController@update');
+use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 
 
-		/*
-		* ------------------------------
-		*	DELETE
-		* ------------------------------
-		*/
+Route::group(['middleware' => InitializeTenancy::class], function () {
 
-        // Auth : DELETE (logout)
+    // Auth : Login
+    Route::post('/api/v1/auths', 'Api\v1\UsersController@login')->name('login');
 
-        Route::delete('auths', 'Api\v1\UsersController@logout');
+    // Auth : Logout
+    Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
-        // Users : DELETE
+    // Proxies
+     Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
 
-        Route::delete('users/{id}', 'Api\v1\UsersController@delete');
+    JsonApi::register('v1')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
 
-        // Reference Data : DELETE
+        $api->resource('users')->relationships(function ($relation) {
+            $relation->hasMany('applications');
+            $relation->hasMany('groups');
+            $relation->hasOne('role');
+        });
 
-        Route::delete('types/{id}', 'Api\v1\TypesController@delete');
-        Route::delete('roles/{id}', 'Api\v1\RolesController@delete');
+        // Reference Objects
 
-        // Primary Objects : DELETE
+        $api->resource('approles');
+        $api->resource('roles');
 
-        Route::delete('applications/{id}', 'Api\v1\ApplicationsController@delete');
-        Route::delete('loans/{id}', 'Api\v1\LoansController@delete');
-        Route::delete('people/{id}', 'Api\v1\PeopleController@delete');
-        Route::delete('businesses/{id}', 'Api\v1\BusinessesController@delete');
-        Route::delete('references/{id}', 'Api\v1\ReferencesController@delete');
+        $api->resource('groups')->relationships(function ($relation) {
+            $relation->hasMany('users');
+        });
 
-        // Secondary Objects : DELETE
+        $api->resource('types');
 
-        Route::delete('addresses/{id}', 'Api\v1\AddressesController@delete');
-        Route::delete('occupancies/{id}', 'Api\v1\OccupanciesController@delete');
-        Route::delete('purchases/{id}', 'Api\v1\PurchasesController@delete');
-        Route::delete('boxes/{id}', 'Api\v1\BoxesController@delete');
+        // Primary Objects
 
-        // Final Objects : DELETE
+        $api->resource('applications')->relationships(function ($relation) {
+            $relation->hasMany('assets');
+            $relation->hasOne('loan');
+            $relation->hasOne('box');
+            $relation->hasMany('purchases');
+            $relation->hasMany('addresses');
+            $relation->hasMany('occupancies');
+            $relation->hasMany('people');
+            $relation->hasMany('businesses');
+            $relation->hasMany('references');
+        });
 
-        Route::delete('assets/{id}', 'Api\v1\AssetsController@delete');
-        Route::delete('liabilities/{id}', 'Api\v1\LiabilitiesController@delete');
-        Route::delete('incomes/{id}', 'Api\v1\IncomesController@delete');
-        Route::delete('expenses/{id}', 'Api\v1\ExpensesController@delete');
+        $api->resource('loans')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('businesses');
+            $relation->hasMany('people');
+            $relation->hasMany('references');
+        });
 
+        $api->resource('people')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('addresses');
+            $relation->hasMany('incomes');
+            $relation->hasMany('assets');
+            $relation->hasMany('liabilities');
+            $relation->hasMany('expenses');
+            $relation->hasMany('liabilities');
+            $relation->hasMany('expenses');
+            $relation->hasMany('occupancies');
+            $relation->hasMany('references');
+        });
 
-        /*
-         *  NODIFI BASED API
-         *
-         * */
+        $api->resource('businesses')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('addresses');
+            $relation->hasMany('incomes');
+            $relation->hasMany('assets');
+            $relation->hasMany('liabilities');
+            $relation->hasMany('expenses');
+            $relation->hasMany('people');
+            $relation->hasMany('businesses');
+        });
 
-        Route::get('proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
+        $api->resource('references')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('address');
+            $relation->hasOne('person');
+        });
+
+        // Secondary Objects
+
+        $api->resource('addresses')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('assets');
+            $relation->hasMany('businesses');
+            $relation->hasMany('expenses');
+            $relation->hasMany('incomes');
+            $relation->hasMany('occupancies');
+            $relation->hasMany('references');
+        });
+
+        $api->resource('occupancies')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('address');
+            $relation->hasOne('person');
+        });
+
+        $api->resource('purchases')->relationships(function ($relation) {
+            $relation->hasOne('application');
+        });
+
+        $api->resource('boxes');
+
+        // Financial Object
+
+        $api->resource('assets')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('businesses');
+            $relation->hasMany('people');
+            $relation->hasOne('address');
+            $relation->hasMany('incomes');
+            $relation->hasMany('liabilities');
+            $relation->hasMany('expenses');
+        });
+
+        $api->resource('liabilities')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('businesses');
+            $relation->hasMany('people');
+            $relation->hasMany('assets');
+            $relation->hasMany('expenses');
+        });
+
+        $api->resource('incomes')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('businesses');
+            $relation->hasMany('people');
+            $relation->hasOne('address');
+            $relation->hasMany('assets');
+        });
+
+        $api->resource('expenses')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasMany('businesses');
+            $relation->hasMany('people');
+            $relation->hasOne('address');
+            $relation->hasMany('assets');
+            $relation->hasMany('liabilities');
+        });
 
     });
 });
+
+
 

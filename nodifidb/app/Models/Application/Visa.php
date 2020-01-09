@@ -6,6 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Visa extends Model
 {
+    protected $fillable = [
+        'subclass'         => 'string',
+        'name'             => 'string',
+        'home_affairs_url' => 'string',
+    ];
 
     /**
      * Primary key type.

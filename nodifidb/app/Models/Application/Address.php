@@ -6,6 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Address extends Model
 {
+    protected $fillable = [
+        'street_number',
+        'street_name',
+        'street_type',
+        'suburb',
+        'state_pvid',
+        'postcode',
+        'country_pvid',
+        'location_id',
+    ];
 
     /**
      * Primary key type.

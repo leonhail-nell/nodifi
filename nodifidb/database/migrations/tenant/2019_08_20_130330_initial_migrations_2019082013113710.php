@@ -391,7 +391,7 @@ class InitialMigrations2019082013113710 extends Migration
             $table->morphs('referenceable');
             $table->bigInteger('role_id')->nullable();
         });
-		
+
 		Schema::create('application_permissions', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedInteger('application_id');

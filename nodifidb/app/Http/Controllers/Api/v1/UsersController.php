@@ -2,17 +2,22 @@
 
 namespace App\Http\Controllers\Api\v1;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\ApiController;
+use App\Http\Helpers\GroupTenantHelpers;
+use App\Http\Helpers\Response\Format\JsonApi\Response;
 use App\Http\Helpers\TenantUserHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\Role;
 use Illuminate\Http\Request;
-use App\Models\Application\User;
+use App\User;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Helpers\JsonApi\Create;
 use App\Http\Helpers\JsonApi\Fetch;
 use App\Http\Helpers\JsonApi\Delete;
 use App\Http\Helpers\JsonApi\Update;
 
-class UsersController extends Controller
+class UsersController extends ApiController
 {
 
     public $create_validations = [
@@ -21,21 +26,19 @@ class UsersController extends Controller
         'password' => 'required'
     ];
 
-    public function list()
+    public function __construct()
     {
-	    
-        return $this->jsonApi->init(User::all())->response();
+        parent::__construct();
+    }
 
-/*
-        $users = User::all()->toArray();
-
-        return $users;
-*/
+    public function list(Request $request)
+    {
+        return $this->jsonApi->init(Fetch::make(new User))->response();
     }
 
     public function create(Request $request)
     {
-        $user = new Create(User::class, $request->user()->id, $request->all());
+        $user = new Create(User::class, $request->user(), $request->all());
 
         return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response(true);
     }
@@ -50,18 +53,31 @@ class UsersController extends Controller
         return $this->jsonApi->init(Delete::make(new User, $id))->response(true);
     }
 
+    public function update(Request $request, $id)
+    {
+        $user = new Update(User::class, $request->user()->id, $request->all(), $id);
+
+        return $this->jsonApi->init(Fetch::make(new User, $user->make()->id))->response();
+    }
+
     public function login(Request $request)
     {
-        $tenantUser = new TenantUserHelpers();
-
         $credentials                = new \stdClass();
         $credentials->client_id     = $request->client_id;
         $credentials->client_secret = $request->client_secret;
         $credentials->username      = $request->username;
         $credentials->password      = $request->password;
 
-        $response['oauth_authorization'] = json_decode($tenantUser->getApiAuthorizationFields($request->fullUrl(), $credentials));
-        $response['tenant_domain']       = $tenantUser->domain;
+        return $this->auth($credentials, $request->fullUrl());
+    }
+
+    private function auth($creds, $fullUrl)
+    {
+        $tenantUser = new TenantUserHelpers();
+
+        $response['data']['type']                              = 'auths';
+        $response['data']['id']                                = '';
+        $response['data']['attributes']['oauth_authorization'] = json_decode($tenantUser->getApiAuthorizationFields($fullUrl, $creds));
 
         return $response;
     }
@@ -70,7 +86,7 @@ class UsersController extends Controller
     {
         $request->user()->token()->revoke();
 
-        $response = [];
+        $response                 = [];
         $response['data']['type'] = 'auths';
 
         return $response;

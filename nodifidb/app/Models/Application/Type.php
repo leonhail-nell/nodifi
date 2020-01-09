@@ -6,6 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Type extends Model
 {
+    protected $fillable = [
+        'name'           => 'string',
+        'parent_type_id' => 'integer',
+        'app_object_id'  => 'integer',
+        'deactivated_at' => 'datetime',
+    ];
 
     /**
      * Primary key type.

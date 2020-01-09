@@ -6,6 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Business extends Model
 {
+    protected $fillable = [
+        'type_id',
+        'business_legal_name',
+        'abn_number',
+        'acn_number',
+        'business_phone_number',
+        'registered_business_name',
+        'nature_of_business',
+        'date_registered_abn',
+        'date_registered_gst',
+        'gst_registered_pvid',
+        'deposit_available_pvid',
+        'last_tax_return_available_pvid',
+        'cash_flow_forecast_available_pvid',
+    ];
 
     /**
      * Primary key type.
@@ -67,8 +82,8 @@ class Business extends Model
      */
     public function addresses()
     {
-        return $this->morphToMany('\App\Models\Application\Address', 'addressable')
-            ->withPivot('start_date', 'end_date', 'residential_situation_pvid');
+        return $this->morphToMany('\App\Models\Application\Address', 'addressable');
+//            ->withPivot('start_date', 'end_date', 'residential_situation_pvid'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
     }
 
     /**
@@ -77,7 +92,8 @@ class Business extends Model
     public function incomes()
     {
         return $this->morphToMany('\App\Models\Application\Income', 'incomeable')
-            ->withPivot('start_date', 'end_date', 'situation_pvid');
+//            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
+            ->withPivot('start_date', 'end_date');
     }
 
     /**

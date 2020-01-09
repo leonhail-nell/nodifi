@@ -2,7 +2,7 @@
 
 namespace App\Http\Helpers;
 
-use App\Models\Application\User;
+use App\User;
 use GuzzleHttp\Client;
 use App\Http\Helpers\PassportHelpers;
 use Illuminate\Support\Facades\Hash;
@@ -60,8 +60,8 @@ class TenantUserHelpers
     {
         $client = new Client();
         $res    = $client->request('POST', $domain . '/oauth/token', [
-            'headers'       => [
-                'Accept' => 'application/json',
+            'headers'     => [
+                'Accept'       => 'application/json',
                 'Contant-Type' => 'application/x-www-form-urlencoded'
             ],
             'form_params' => [
@@ -70,6 +70,24 @@ class TenantUserHelpers
                 'grant_type'    => 'password',
                 'username'      => $credentials->username,
                 'password'      => $credentials->password
+            ]
+        ]);
+
+        return $res->getBody()->getContents();
+    }
+
+    public function getApiUrls($token, $url)
+    {
+        $client = new Client();
+
+        $res = $client->request('GET', $url . '/api/v1/urls', [
+            'headers' => [
+                'Accept'        => 'application/json',
+                'Contant-Type'  => 'application/json',
+                'Authorization' => 'Bearer ' . $token
+            ],
+            'query'   => [
+                'domain' => $url
             ]
         ]);
 

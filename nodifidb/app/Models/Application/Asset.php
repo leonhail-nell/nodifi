@@ -7,6 +7,25 @@ use Illuminate\Support\Collection;
 
 class Asset extends Model
 {
+    protected $fillable = [
+        'type_id',
+        'address_id',
+        'asset_description',
+        'asset_value',
+        'bank_account_name',
+        'bank_account_number',
+        'bsb_number',
+        'being_refinanced_pvid',
+        'being_sold_traded_pvid',
+        'covered_by_insurance_pvid',
+        'description_other',
+        'financial_institution_pvid',
+        'make',
+        'model',
+        'other_institution',
+        'year_of_manufacture',
+    ];
+
     /**
      * Primary key type.
      *

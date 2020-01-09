@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Application\Group;
 use App\Models\Main\Domain;
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 
@@ -42,7 +45,8 @@ class RouteServiceProvider extends ServiceProvider
 
         $this->mapWebRoutes();
 
-        //
+        // Tenants Domain Config
+
         $request = app(\Illuminate\Http\Request::class);
 
         $domain = explode('/', explode('//', $request->url())[1])[0];
@@ -76,8 +80,9 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes()
     {
-        Route::prefix('api')
-            ->middleware('api')
+        Config::set('json-api-v1.url.namespace', 'api/v1/');
+
+        Route::middleware('api')
             ->namespace($this->namespace)
             ->group(base_path('routes/api.php'));
     }

@@ -7,6 +7,21 @@ use Illuminate\Support\Collection;
 
 class Liability extends Model
 {
+    protected $fillable = [
+        'type_id',
+        'amount_financed',
+        'amount_owing',
+        'credit_limit',
+        'description_other',
+        'end_date',
+        'financial_institution_pvid',
+        'interest_rate',
+        'liability_description',
+        'loan_account_number',
+        'mortgage_structure_pvid',
+        'other_institution',
+        'to_be_paid_out_pvid',
+    ];
 
     /**
      * Primary key type.

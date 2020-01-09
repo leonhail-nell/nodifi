@@ -72,7 +72,7 @@ return [
         ],
         'tenant_users' => [
             'driver' => 'eloquent',
-            'model' => App\Models\Application\User::class,
+            'model' => App\User::class,
         ],
 
 
