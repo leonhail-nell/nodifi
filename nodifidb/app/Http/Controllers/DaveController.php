@@ -463,11 +463,10 @@ class DaveController extends Controller
 
         // relationship: business->people - WORKS
 
-        /*
-                $aBiz->people()->save($carl, ['role_id' => 3]); // director role is id 3
-                $brad->parentBusinesses()->save($aBiz, ['role_id' => 3]);
-                $doug->parentBusinesses()->save($cBiz, ['role_id' => 3]);
-        */
+        //$aBiz->people()->save($carl, ['role_id' => 3]); // director role is id 3
+        //$brad->parentBusinesses()->save($aBiz, ['role_id' => 3]);
+        //$doug->parentBusinesses()->save($cBiz, ['role_id' => 3]);
+       
         //dd($aBiz->people()->get());
         //dd($aBiz->people()->get()->first()->pivot->role_id);
         //dd($brad->parentBusinesses()->get());
@@ -599,8 +598,13 @@ class DaveController extends Controller
                 eables.expenseable_id = l.id
             where expenseable_type = 'liabilities';
         */
-
-
+		
+        //$address1 = Address::find(1);
+        //dd($address1->occupancies()->get());
+        
+        //$person1 = Person::find(1);
+        //dd($person1->occupancies()->get());
+        
         // dd($aIncome->assets()->where('asset_id', $aAsset->id)->get());
 
         // etc
