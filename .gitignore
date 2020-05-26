@@ -3,3 +3,6 @@
 !.gitignore
 !/nodifidb/
 !/public_html/
+*.code-workspace
+.idea/
+.DS_Store
