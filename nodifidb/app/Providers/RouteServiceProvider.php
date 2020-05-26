@@ -52,7 +52,7 @@ class RouteServiceProvider extends ServiceProvider
             $request = app(\Illuminate\Http\Request::class);
             $domain = explode('/', explode('//', $request->url())[1])[0];
             if (count($domain = Domain::where('domain', $domain)->get()) > 0) {
-                $database = env('TENANT_DATABASE_PREFIX') . '_' . $domain[0]->tenant_id;
+                $database = Config::get('dat.tenant_database_prefix') . '_' . $domain[0]->tenant_id;
                 Config::set('database.connections.mysql.database', $database);
                 Config::set('auth.guards.api.provider', 'tenant_users');
             }
