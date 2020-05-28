@@ -204,7 +204,7 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'cash_flow_forecast_available_pvid' => [
+        'cash_flow_forecast_available' => [
             'type' => 'string',
             'validation' => ''
         ],
