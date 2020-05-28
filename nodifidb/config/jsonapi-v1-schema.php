@@ -250,10 +250,6 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'living_food_and_clothing' => [
             'type' => 'double',
             'validation' => ''
