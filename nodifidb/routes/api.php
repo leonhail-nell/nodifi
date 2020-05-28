@@ -122,7 +122,9 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
             $relation->hasOne('application');
         });
 
-        $api->resource('boxes');
+        $api->resource('boxes')->relationships(function ($relation) {
+            $relation->hasOne('application');
+        });
 
         // Financial Object
 

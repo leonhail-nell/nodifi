@@ -146,10 +146,6 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'loan_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
