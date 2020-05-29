@@ -68,14 +68,6 @@ return [
         ]
     ],
     'assets' => [
-        'type_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'asset_description' => [
             'type' => 'string',
             'validation' => ''
