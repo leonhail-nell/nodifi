@@ -524,7 +524,7 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'to_be_paid_out_pvid' => [
+        'to_be_paid_out' => [
             'type' => 'string',
             'validation' => ''
         ],
