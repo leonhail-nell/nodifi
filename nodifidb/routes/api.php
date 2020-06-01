@@ -49,6 +49,8 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
 
         $api->resource('types');
 
+        $api->resource('locations');
+
         // Primary Objects
 
         $api->resource('applications')->relationships(function ($relation) {
