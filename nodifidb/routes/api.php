@@ -79,10 +79,10 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
             $relation->hasMany('assets');
             $relation->hasMany('liabilities');
             $relation->hasMany('expenses');
-            $relation->hasMany('liabilities');
-            $relation->hasMany('expenses');
             $relation->hasMany('occupancies');
             $relation->hasMany('references');
+            $relation->hasMany('businesses');
+            $relation->hasMany('loans');
         });
 
         $api->resource('businesses')->relationships(function ($relation) {
