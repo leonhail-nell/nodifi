@@ -920,10 +920,39 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
+        'business_name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'email' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'is_business' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'business_name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'phone' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'date' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'relationship' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
+
         'updated_at' => [
             'type' => 'datetime',
             'validation' => ''
