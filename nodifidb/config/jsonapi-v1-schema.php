@@ -1015,5 +1015,19 @@ return [
             'type' => 'datetime',
             'validation' => ''
         ]
-    ]
+    ],
+    'visas' => [
+        'name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'subclass' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'home_affairs_url' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+    ],
 ];

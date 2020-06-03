@@ -165,6 +165,7 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
             $relation->hasMany('liabilities');
         });
 
+        $api->resource('visas');
     });
 });
 

@@ -72,6 +72,7 @@ return [
         'roles' => \App\Role::class,
         'types' => \App\Models\Application\Type::class,
         'users' => \App\User::class,
+        'visas' => \App\Models\Application\Visa::class,
     ],
 
     /*
