@@ -1002,5 +1002,13 @@ return [
             'type' => 'datetime',
             'validation' => ''
         ]
-    ]
+    ],
+
+    // flex
+    'flx1_flows' => [
+        'config' => [
+            'type' => 'string', // or json?
+            'validation' => ''
+        ],
+    ],
 ];

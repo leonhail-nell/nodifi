@@ -71,6 +71,9 @@ return [
         'references' => \App\Models\Application\Reference::class,
         'roles' => \App\Role::class,
         'users' => \App\User::class,
+
+        // flex
+        'flows' => \App\Models\Flex\Flow::class,
     ],
 
     /*

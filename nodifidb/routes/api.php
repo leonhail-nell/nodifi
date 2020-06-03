@@ -161,6 +161,11 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
             $relation->hasMany('liabilities');
         });
 
+        // flex
+        $api->resource('flows')->relationships(function ($relation) {
+            $relation->hasMany('steps');
+        });
+
     });
 });
 
