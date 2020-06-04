@@ -16,6 +16,9 @@ nano .env
 
 # Create central database.
 php artisan migrate --database=central
+
+# Set your tenant table prefix in your .env (optional) e.g.
+TENANT_DATABASE_PREFIX=my_prefix_
 ```
 
 ### 2. Create a tenant to work with.
