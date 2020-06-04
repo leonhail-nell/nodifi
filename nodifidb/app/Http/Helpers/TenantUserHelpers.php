@@ -6,6 +6,7 @@ use App\User;
 use GuzzleHttp\Client;
 use App\Http\Helpers\PassportHelpers;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Config;
 
 class TenantUserHelpers
 {
@@ -18,7 +19,7 @@ class TenantUserHelpers
         $client = new Client();
         $res    = $client->request('POST', $url . '/user', [
             'headers'  => [
-                'Authorization' => 'Bearer ' . env('ADMIN_PASSPORT_TOKEN')
+                'Authorization' => 'Bearer ' . Config::get('dat.admin_passport_token')
             ],
             'name'     => $params->username,
             'password' => $params->password,

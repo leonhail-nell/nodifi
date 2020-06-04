@@ -93,4 +93,18 @@ class Adapter extends AbstractAdapter
     {
         return $this->hasMany();
     }
+
+    protected function businesses()
+    {
+        return $this->morphMany(
+            $this->hasMany('parentBusinesses')
+        );
+    }
+
+    protected function loans()
+    {
+        return $this->morphMany(
+            $this->hasMany('parentLoans')
+        );
+    }
 }

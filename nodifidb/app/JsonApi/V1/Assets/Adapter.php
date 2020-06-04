@@ -61,31 +61,41 @@ class Adapter extends AbstractAdapter
 
     protected function businesses()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('businesses')
+        );
     }
 
     protected function people()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('people')
+        );
     }
 
-    protected function addresses()
+    protected function address()
     {
         return $this->belongsTo();
     }
 
     protected function incomes()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('incomes')
+        );
     }
 
     protected function liabilities()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('liabilities')
+        );
     }
 
     protected function expenses()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('expenses')
+        );
     }
 }
