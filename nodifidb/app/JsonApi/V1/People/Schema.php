@@ -95,6 +95,13 @@ class Schema extends SchemaProvider
                     return $resource->liabilities;
                 },
             ],
+            'expenses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->expenses;
+                },
+            ],
             'occupancies' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -107,6 +114,20 @@ class Schema extends SchemaProvider
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->references;
+                },
+            ],
+            'loans' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->parentLoans;
+                },
+            ],
+            'businesses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->parentBusinesses;
                 },
             ]
         ];

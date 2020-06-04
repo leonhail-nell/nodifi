@@ -7,12 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class Loan extends Model
 {
     protected $fillable = [
-        'lead_purpose_pvid',
+        'lead_purpose',
         'lead_loan_amount',
         'client_ideal_repayment',
-        'requested_payment_frequency_pvid',
+        'requested_payment_frequency',
         'quoted_lender_selection',
-        'quoted_term_months_pvid',
+        'quoted_term_months',
         'quoted_monthly_payments',
         'quoted_payment_terms',
         'quoted_naf',
@@ -24,7 +24,7 @@ class Loan extends Model
         'quoted_broker_fee',
         'quoted_account_fee',
         'submission_comments',
-        'sale_type_pvid',
+        'sale_type',
         'sum_purchase_price',
     ];
 
@@ -42,12 +42,12 @@ class Loan extends Model
      */
     protected $casts = [
         'id'                               => 'integer',
-        'lead_purpose_pvid'                => 'integer',
+        'lead_purpose'                     => 'string',
         'lead_loan_amount'                 => 'double',
         'client_ideal_repayment'           => 'double',
-        'requested_payment_frequency_pvid' => 'integer',
+        'requested_payment_frequency'      => 'string',
         'quoted_lender_selection'          => 'string',
-        'quoted_term_months_pvid'          => 'integer',
+        'quoted_term_months'               => 'string',
         'quoted_monthly_payments'          => 'double',
         'quoted_payment_terms'             => 'string',
         'quoted_naf'                       => 'double',
@@ -59,7 +59,7 @@ class Loan extends Model
         'quoted_broker_fee'                => 'double',
         'quoted_account_fee'               => 'double',
         'submission_comments'              => 'string',
-        'sale_type_pvid'                   => 'integer',
+        'sale_type'                        => 'string',
         'sum_purchase_price'               => 'double',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',

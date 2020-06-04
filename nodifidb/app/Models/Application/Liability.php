@@ -14,13 +14,13 @@ class Liability extends Model
         'credit_limit',
         'description_other',
         'end_date',
-        'financial_institution_pvid',
+        'financial_institution',
         'interest_rate',
         'liability_description',
         'loan_account_number',
-        'mortgage_structure_pvid',
+        'mortgage_structure',
         'other_institution',
-        'to_be_paid_out_pvid',
+        'to_be_paid_out',
     ];
 
     /**
@@ -43,13 +43,13 @@ class Liability extends Model
         'credit_limit'               => 'double',
         'description_other'          => 'string',
         'end_date'                   => 'datetime:Y-m-d',
-        'financial_institution_pvid' => 'integer',
+        'financial_institution'      => 'string',
         'interest_rate'              => 'double',
         'liability_description'      => 'string',
         'loan_account_number'        => 'string',
-        'mortgage_structure_pvid'    => 'integer',
+        'mortgage_structure'         => 'string',
         'other_institution'          => 'string',
-        'to_be_paid_out_pvid'        => 'integer',
+        'to_be_paid_out'             => 'string',
         'created_at'                 => 'datetime',
         'updated_at'                 => 'datetime',
     ];
