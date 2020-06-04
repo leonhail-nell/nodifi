@@ -15,7 +15,7 @@ php artisan key:generate
 nano .env
 
 # Create central database.
-php artisan migrate
+php artisan migrate --database=central
 ```
 
 ### 2. Create a tenant to work with.
