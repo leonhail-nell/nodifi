@@ -75,7 +75,7 @@ return [
      * Central domains (hostnames), e.g. domains which host landing pages, sign up pages, etc.
      */
     'exempt_domains' => [
-        // 'localhost',
+        env('CENTRAL_DOMAIN', 'dat.test'),
     ],
 
     /**
@@ -235,7 +235,7 @@ return [
     /**
      * The URL to which users will be redirected when they try to acceess a central route on a tenant domain.
      */
-    'home_url' => '/app',
+    'home_url' => '/api',
 
     /**
      * Automatically create a database when creating a tenant.
