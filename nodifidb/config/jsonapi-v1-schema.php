@@ -68,14 +68,6 @@ return [
         ]
     ],
     'assets' => [
-        'type_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'asset_description' => [
             'type' => 'string',
             'validation' => ''
@@ -146,10 +138,6 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'loan_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -208,7 +196,7 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'cash_flow_forecast_available_pvid' => [
+        'cash_flow_forecast_available' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -252,10 +240,6 @@ return [
         ],
         'to_be_paid_out' => [
             'type' => 'string',
-            'validation' => ''
-        ],
-        'address_id' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'living_food_and_clothing' => [
@@ -540,7 +524,7 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'to_be_paid_out_pvid' => [
+        'to_be_paid_out' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -936,10 +920,39 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
+        'business_name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'email' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'is_business' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'business_name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'phone' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'date' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'relationship' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
+
         'updated_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -1002,6 +1015,21 @@ return [
             'type' => 'datetime',
             'validation' => ''
         ]
+    ],
+    'visas' => [
+        'name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'subclass' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'home_affairs_url' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+    ],
     ],
 
     // flex

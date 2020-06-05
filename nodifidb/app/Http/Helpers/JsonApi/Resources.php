@@ -54,7 +54,17 @@ class Resources
             return (integer) $group['id'];
         });
 
-        if(request()->user()->role->name !== 'tenant_manager') {
+        // Make sure a role exists before we retrieve it. This may not be
+        // needed once the API validation component is complete.
+        $role = '';
+        if (request() &&
+            request()->user() &&
+            request()->user()->role &&
+            request()->user()->role->name) {
+                $role = request()->user()->role->name;
+        }
+
+        if($role !== 'tenant_manager') {
             foreach($relGroups as $rg) {
                 if(!in_array($rg, $this->groupIds)) {
                     $error = Error::create([

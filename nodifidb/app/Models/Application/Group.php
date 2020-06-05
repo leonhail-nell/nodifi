@@ -43,6 +43,11 @@ class Group extends Model
         return $this->belongsToMany('\App\User');
     }
 
+    public function applications()
+    {
+        return $this->hasMany('\App\Models\Application\Application');
+    }
+
     public static function getRelated()
     {
         return [];

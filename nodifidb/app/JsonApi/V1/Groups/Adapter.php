@@ -59,6 +59,11 @@ class Adapter extends AbstractAdapter
         return $this->hasMany();
     }
 
+    protected function applications()
+    {
+        return $this->hasMany();
+    }
+
     public function creating(Group $group, $resource)
     {
         $group->created_by_user_id = \request()->user()->id;
