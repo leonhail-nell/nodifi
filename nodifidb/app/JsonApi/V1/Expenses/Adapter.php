@@ -53,22 +53,26 @@ class Adapter extends AbstractAdapter
         $this->filterWithScopes($query, $filters);
     }
 
-    protected function applications()
+    protected function application()
     {
         return $this->belongsTo();
     }
 
     protected function businesses()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('businesses')
+        );
     }
 
     protected function people()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('people')
+        );
     }
 
-    protected function addresses()
+    protected function address()
     {
         return $this->belongsTo();
     }
@@ -80,6 +84,8 @@ class Adapter extends AbstractAdapter
 
     protected function liabilities()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('liabilities')
+        );
     }
 }

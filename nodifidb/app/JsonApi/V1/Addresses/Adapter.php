@@ -51,7 +51,9 @@ class Adapter extends AbstractAdapter
 
     protected function businesses()
     {
-        return $this->morphMany();
+        return $this->morphMany(
+            $this->hasMany('businesses')
+        );
     }
 
     protected function assets()

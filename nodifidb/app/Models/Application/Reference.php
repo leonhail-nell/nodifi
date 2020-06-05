@@ -8,6 +8,12 @@ class Reference extends Model
 {
     protected $fillable = [
         'type_id',
+        'business_name',
+        'email',
+        'is_business',
+        'phone',
+        'date',
+        'relationship'
     ];
 
     /**
