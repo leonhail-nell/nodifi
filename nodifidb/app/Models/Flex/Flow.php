@@ -9,7 +9,7 @@ class Flow extends FlexModel
      *
      * @var string
      */
-    protected $table = "{$this->prefix}_flows";
+    protected $table = "{prefix}flows";
 
     public function steps() {
         return $this->hasMany("$this->modelPath\Step");

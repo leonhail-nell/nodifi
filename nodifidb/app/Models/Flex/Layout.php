@@ -9,13 +9,14 @@ class Layout extends FlexModel
      *
      * @var string
      */
-    protected $table = "{$this->prefix}_layouts";
+    protected $table = "{prefix}layouts";
 
     public function steps() {
         return $this->hasMany("$this->modelPath\Step");
     }
 
     public function spaces() {
-        return $this->belongsToMany("$this->modelPath\Space");
+        $customTable = $this->prefix() . "layout_space";
+        return $this->belongsToMany("$this->modelPath\Space", $customTable);
     }
 }

@@ -9,9 +9,11 @@ class Subscription extends FlexModel
      *
      * @var string
      */
-    protected $table = "{$this->prefix}_subscriptions";
+    protected $table = "{prefix}subscriptions";
 
     public function blocks() {
-        return $this->belongsToMany("$this->modelPath\Block");
+        $customTable = $this->prefix() . "block_subscription";
+
+        return $this->belongsToMany("$this->modelPath\Block", $customTable);
     }
 }

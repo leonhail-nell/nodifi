@@ -9,7 +9,7 @@ class Component extends FlexModel
      *
      * @var string
      */
-    protected $table = "{$this->prefix}_components";
+    protected $table = "{prefix}components";
 
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");

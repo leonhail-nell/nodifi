@@ -9,7 +9,7 @@ class Block extends FlexModel
      *
      * @var string
      */
-    protected $table = "{$this->prefix}_blocks";
+    protected $table = "{prefix}blocks";
 
     public function step() {
         return $this->belongsTo("$this->modelPath\Step");
@@ -24,6 +24,8 @@ class Block extends FlexModel
     }
 
     public function subscriptions() {
-        return $this->belongsToMany("$this->modelPath\Subscription");
+        $customTable = $this->prefix() . "block_subscription";
+
+        return $this->belongsToMany("$this->modelPath\Subscription", $customTable);
     }
 }

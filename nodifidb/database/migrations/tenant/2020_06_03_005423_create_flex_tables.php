@@ -55,8 +55,8 @@ class CreateFlexTables extends Migration
             $table->string('name', 255)->nullable();
             $table->timestamps();
 
-            $table->foreign('flow_id')->references('id')->on('flows')->onDelete('cascade');;
-            $table->foreign('layout_id')->references('id')->on('layouts');
+            $table->foreign('flow_id')->references('id')->on("{$this->prefix}flows")->onDelete('cascade');;
+            $table->foreign('layout_id')->references('id')->on("{$this->prefix}layouts");
         });
 
         Schema::create("{$this->prefix}blocks", function(Blueprint $table) {
@@ -67,25 +67,25 @@ class CreateFlexTables extends Migration
             $table->integer('order')->nullable();
             $table->timestamps();
 
-            $table->foreign('step_id')->references('id')->on('steps')->onDelete('cascade');
-            $table->foreign('component_id')->references('id')->on('components');
-            $table->foreign('space_id')->references('id')->on('spaces');
+            $table->foreign('step_id')->references('id')->on("{$this->prefix}steps")->onDelete('cascade');
+            $table->foreign('component_id')->references('id')->on("{$this->prefix}components");
+            $table->foreign('space_id')->references('id')->on("{$this->prefix}spaces");
         });
 
         Schema::create("{$this->prefix}layout_space", function(Blueprint $table) {
             $table->unsignedBigInteger('layout_id')->nullable();
             $table->unsignedBigInteger('space_id')->nullable();
 
-            $table->foreign('layout_id')->references('id')->on('layouts');
-            $table->foreign('space_id')->references('id')->on('spaces');
+            $table->foreign('layout_id')->references('id')->on("{$this->prefix}layouts");
+            $table->foreign('space_id')->references('id')->on("{$this->prefix}spaces");
         });
 
         Schema::create("{$this->prefix}block_subscription", function(Blueprint $table) {
             $table->unsignedBigInteger('block_id')->nullable();
             $table->unsignedBigInteger('subscription_id')->nullable();
 
-            $table->foreign('block_id')->references('id')->on('blocks')->onDelete('cascade');
-            $table->foreign('subscription_id')->references('id')->on('subscriptions');
+            $table->foreign('block_id')->references('id')->on("{$this->prefix}blocks")->onDelete('cascade');
+            $table->foreign('subscription_id')->references('id')->on("{$this->prefix}subscriptions");
         });
     }
 

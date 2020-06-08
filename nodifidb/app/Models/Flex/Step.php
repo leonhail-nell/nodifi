@@ -9,7 +9,7 @@ class Step extends FlexModel
      *
      * @var string
      */
-    protected $table = "{$this->prefix}_steps";
+    protected $table = "{prefix}steps";
 
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");

@@ -9,13 +9,15 @@ class Space extends FlexModel
      *
      * @var string
      */
-    protected $table = "{$this->prefix}_spaces";
+    protected $table = "{prefix}spaces";
 
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");
     }
 
     public function layouts() {
-        return $this->belongsToMany("$this->modelPath\Layout");
+        $customTable = $this->prefix() . "layout_space";
+
+        return $this->belongsToMany("$this->modelPath\Layout", $customTable);
     }
 }

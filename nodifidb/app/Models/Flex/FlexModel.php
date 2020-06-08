@@ -7,11 +7,19 @@ use Illuminate\Support\Facades\DB;
 
 class FlexModel extends Model
 {
-    protected $modelPath = 'App\Models\Flex';
-    protected $prefix;
+    const PREFIX = 'flx';
 
-    public function __construct() {
-        $this->prefix = "flx{$this->getVersion()}_";
+    protected $modelPath = 'App\Models\Flex';
+    protected $table;
+
+    public function __construct(array $attributes = []) {
+        parent::__construct($attributes);
+        
+        $this->table = str_replace('{prefix}', $this->prefix(), $this->table);
+    }
+
+    protected function prefix() {
+        return self::PREFIX . $this->getVersion() . '_';
     }
 
     private function getVersion() {
