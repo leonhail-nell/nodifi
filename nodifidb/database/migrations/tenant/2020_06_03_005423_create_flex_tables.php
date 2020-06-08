@@ -1,0 +1,127 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateFlexTables extends Migration
+{
+    private $prefix = 'flx1_'; // {sub_model_code}{sub_model_version}_{standard_laravel_convention}
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create("{$this->prefix}flows", function(Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('slug')->unique();
+            $table->text('description')->nullable();
+            $table->string('controller')->nullable();
+            $table->timestamps();
+        });
+
+        Schema::create("{$this->prefix}layouts", function(Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name')->unique();
+            $table->timestamps();
+        });
+
+        Schema::create("{$this->prefix}components", function(Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name')->unique();
+            $table->timestamps();
+        });
+
+        Schema::create("{$this->prefix}spaces", function(Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name')->unique();
+            $table->timestamps();
+        });
+
+        Schema::create("{$this->prefix}subscriptions", function(Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name')->unique();
+            $table->timestamps();
+        });
+
+        // existing steps table
+        Schema::create("{$this->prefix}steps", function(Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('flow_id')->nullable();
+            $table->unsignedBigInteger('layout_id')->nullable();
+            $table->integer('index')->nullable();
+            $table->string('name', 255)->nullable();
+            $table->timestamps();
+
+            $table->foreign('flow_id')->references('id')->on("{$this->prefix}flows")->onDelete('cascade');;
+            $table->foreign('layout_id')->references('id')->on("{$this->prefix}layouts");
+        });
+
+        Schema::create("{$this->prefix}blocks", function(Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('step_id')->nullable();
+            $table->unsignedBigInteger('component_id')->nullable();
+            $table->unsignedBigInteger('space_id')->nullable();
+            $table->integer('order')->nullable();
+            $table->timestamps();
+
+            $table->foreign('step_id')->references('id')->on("{$this->prefix}steps")->onDelete('cascade');
+            $table->foreign('component_id')->references('id')->on("{$this->prefix}components");
+            $table->foreign('space_id')->references('id')->on("{$this->prefix}spaces");
+        });
+
+        Schema::create("{$this->prefix}layout_space", function(Blueprint $table) {
+            $table->unsignedBigInteger('layout_id')->nullable();
+            $table->unsignedBigInteger('space_id')->nullable();
+
+            $table->foreign('layout_id')->references('id')->on("{$this->prefix}layouts");
+            $table->foreign('space_id')->references('id')->on("{$this->prefix}spaces");
+        });
+
+        Schema::create("{$this->prefix}block_subscription", function(Blueprint $table) {
+            $table->unsignedBigInteger('block_id')->nullable();
+            $table->unsignedBigInteger('subscription_id')->nullable();
+
+            $table->foreign('block_id')->references('id')->on("{$this->prefix}blocks")->onDelete('cascade');
+            $table->foreign('subscription_id')->references('id')->on("{$this->prefix}subscriptions");
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::table("{$this->prefix}block_subscription", function (Blueprint $table) {
+            $table->dropForeign(['block_id']);
+            $table->dropForeign(['subscription_id']);
+        });
+        Schema::table("{$this->prefix}layout_space", function (Blueprint $table) {
+            $table->dropForeign(['layout_id']);
+            $table->dropForeign(['space_id']);
+        });
+        Schema::table("{$this->prefix}blocks", function (Blueprint $table) {
+            $table->dropForeign(['component_id']);
+            $table->dropForeign(['space_id']);
+            $table->dropForeign(['step_id']);
+        });
+        Schema::table("{$this->prefix}steps", function (Blueprint $table) {
+            $table->dropForeign(['flow_id']);
+            $table->dropForeign(['layout_id']);
+        });
+
+        Schema::drop("{$this->prefix}flows");
+        Schema::drop("{$this->prefix}layouts");
+        Schema::drop("{$this->prefix}components");
+        Schema::drop("{$this->prefix}spaces");
+        Schema::drop("{$this->prefix}subscriptions");
+        Schema::drop("{$this->prefix}steps");
+        Schema::drop("{$this->prefix}blocks");
+        Schema::drop("{$this->prefix}layout_space");
+        Schema::drop("{$this->prefix}block_subscription");
+    }
+}
