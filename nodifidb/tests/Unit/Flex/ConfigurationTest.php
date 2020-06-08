@@ -13,8 +13,10 @@ class ConfigurationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function setUp() {
+    public function setUp(): void {
         parent::setUp();
+
+        $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
 
         $this->seed('FlexSeeder');
     }

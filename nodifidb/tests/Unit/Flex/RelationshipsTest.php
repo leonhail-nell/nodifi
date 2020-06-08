@@ -3,10 +3,11 @@
 namespace Tests\Unit\Flex;
 
 use Tests\TestCase;
-use Illuminate\Foundation\Testing\WithFaker;
+
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Database\SQLiteConnection;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Foundation\Testing\WithoutMiddleware;
+use Illuminate\Database\Eloquent\Factory as EloquentFactory;
+use Faker\Generator as FakerGenerator;
 
 use App\Models\Flex\Flow;
 use App\Models\Flex\Step;
@@ -20,38 +21,41 @@ class RelationshipsTest extends TestCase
 {
     use RefreshDatabase;
 
-    private $flows;
-    private $steps;
-    private $layouts;
-    private $blocks;
-    private $spaces;
-    private $components;
-    private $subscriptions;
+    private static $flows;
+    private static $steps;
+    private static $layouts;
+    private static $blocks;
+    private static $spaces;
+    private static $components;
+    private static $subscriptions;
 
-    public function setUp() {
-        parent::setup();
+    public function setUp(): void 
+    {
+        parent::setUp();
+        
+        $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
 
-        // https://tinyurl.com/y99bcvss
-        // https://laracasts.com/discuss/channels/laravel/l51-how-to-change-factories-path-when-using-model-factories
-        $this->app->singleton(Factory::class, function () {
-            return Factory::construct('../database/factories/flex');
+        // // https://tinyurl.com/y99bcvss
+        // // https://laracasts.com/discuss/channels/laravel/l51-how-to-change-factories-path-when-using-model-factories
+        $this->app->singleton(EloquentFactory::class, function ($app) {
+            return EloquentFactory::construct($app->make(FakerGenerator::class), 'database/factories/flex');
         });
 
-        $this->flows         = factory(Flow::class, 2)->create();
-        $this->steps         = factory(Step::class, 6)->create();
-        $this->layouts       = factory(Layout::class, 2)->create();
-        $this->blocks        = factory(Block::class, 7)->create();
-        $this->spaces        = factory(Space::class, 2)->create();
-        $this->components    = factory(Component::class, 2)->create();
-        $this->subscriptions = factory(Subscription::class, 2)->create();
+        self::$flows         = factory(Flow::class, 2)->create();
+        self::$steps         = factory(Step::class, 6)->create();
+        self::$layouts       = factory(Layout::class, 2)->create();
+        self::$blocks        = factory(Block::class, 7)->create();
+        self::$spaces        = factory(Space::class, 2)->create();
+        self::$components    = factory(Component::class, 2)->create();
+        self::$subscriptions = factory(Subscription::class, 2)->create();
     }
 
     public function testFlowSteps() {
-        $this->flows[0]->steps()->save($this->steps[0]);
-        $this->steps[1]->flow()->associate($this->flows[1]);
+        self::$flows[0]->steps()->save(self::$steps[0]);
+        self::$steps[1]->flow()->associate(self::$flows[1]);
 
-        $step = $this->flows[0]->steps()->get()->where('name', $this->steps[0]->name);
-        $flow = $this->steps[1]->flow()->get()->where('slug', $this->flows[1]->slug);
+        $step = self::$flows[0]->steps()->get()->where('name', self::$steps[0]->name);
+        $flow = self::$steps[1]->flow()->get()->where('slug', self::$flows[1]->slug);
 
         $assertion = $flow->isNotEmpty() && $step->isNotEmpty();
 
@@ -60,11 +64,11 @@ class RelationshipsTest extends TestCase
     }
 
     public function testLayoutSteps() {
-        $this->layouts[0]->steps()->save($this->steps[2]);
-        $this->steps[3]->layout()->associate($this->layouts[1]);
+        self::$layouts[0]->steps()->save(self::$steps[2]);
+        self::$steps[3]->layout()->associate(self::$layouts[1]);
 
-        $step = $this->layouts[0]->steps()->get()->where('name', $this->steps[2]->name);
-        $layout = $this->steps[3]->layout()->get()->where('name', $this->layouts[1]->name);
+        $step = self::$layouts[0]->steps()->get()->where('name', self::$steps[2]->name);
+        $layout = self::$steps[3]->layout()->get()->where('name', self::$layouts[1]->name);
 
         $assertion = $layout->isNotEmpty() && $step->isNotEmpty();
 
@@ -73,11 +77,11 @@ class RelationshipsTest extends TestCase
     }
 
     public function testStepBlocks() {
-        $this->steps[4]->blocks()->save($this->blocks[0]);
-        $this->blocks[1]->step()->associate($this->steps[5]);
+        self::$steps[4]->blocks()->save(self::$blocks[0]);
+        self::$blocks[1]->step()->associate(self::$steps[5]);
 
-        $block = $this->steps[4]->blocks()->get()->where('id', $this->blocks[0]->id);
-        $step = $this->blocks[1]->step()->get()->where('name', $this->steps[5]->name);
+        $block = self::$steps[4]->blocks()->get()->where('id', self::$blocks[0]->id);
+        $step = self::$blocks[1]->step()->get()->where('name', self::$steps[5]->name);
 
         $assertion = $step->isNotEmpty() && $block->isNotEmpty();
 
@@ -86,11 +90,11 @@ class RelationshipsTest extends TestCase
     }
 
     public function testSpaceBlocks() {
-        $this->spaces[0]->blocks()->save($this->blocks[2]);
-        $this->blocks[3]->space()->associate($this->spaces[1]);
+        self::$spaces[0]->blocks()->save(self::$blocks[2]);
+        self::$blocks[3]->space()->associate(self::$spaces[1]);
 
-        $block = $this->spaces[0]->blocks()->get()->where('id', $this->blocks[2]->id);
-        $space = $this->blocks[3]->space()->get()->where('name', $this->spaces[1]->name);
+        $block = self::$spaces[0]->blocks()->get()->where('id', self::$blocks[2]->id);
+        $space = self::$blocks[3]->space()->get()->where('name', self::$spaces[1]->name);
 
         $assertion = $space->isNotEmpty() && $block->isNotEmpty();
 
@@ -99,11 +103,11 @@ class RelationshipsTest extends TestCase
     }
 
     public function testComponentBlocks() {
-        $this->components[0]->blocks()->save($this->blocks[4]);
-        $this->blocks[5]->component()->associate($this->components[1]);
+        self::$components[0]->blocks()->save(self::$blocks[4]);
+        self::$blocks[5]->component()->associate(self::$components[1]);
 
-        $block = $this->components[0]->blocks()->get()->where('id', $this->blocks[4]->id);
-        $component = $this->blocks[5]->component()->get()->where('name', $this->components[1]->name);
+        $block = self::$components[0]->blocks()->get()->where('id', self::$blocks[4]->id);
+        $component = self::$blocks[5]->component()->get()->where('name', self::$components[1]->name);
 
         $assertion = $component->isNotEmpty() && $block->isNotEmpty();
 
@@ -112,11 +116,11 @@ class RelationshipsTest extends TestCase
     }
 
     public function testLayoutSpace() {
-        $this->spaces[0]->layouts()->save($this->layouts[0]);
-        $this->layouts[1]->spaces()->save($this->spaces[1]);
+        self::$spaces[0]->layouts()->save(self::$layouts[0]);
+        self::$layouts[1]->spaces()->save(self::$spaces[1]);
 
-        $layout = $this->spaces[0]->layouts()->get()->where('name', $this->layouts[0]->name);
-        $space = $this->layouts[1]->spaces()->get()->where('name', $this->spaces[1]->name);
+        $layout = self::$spaces[0]->layouts()->get()->where('name', self::$layouts[0]->name);
+        $space = self::$layouts[1]->spaces()->get()->where('name', self::$spaces[1]->name);
 
         $assertion = $space->isNotEmpty() && $layout->isNotEmpty();
 
@@ -125,11 +129,11 @@ class RelationshipsTest extends TestCase
     }
 
     public function testBlockSubscription() {
-        $this->blocks[0]->subscriptions()->save($this->subscriptions[0]);
-        $this->subscriptions[1]->blocks()->save($this->blocks[1]);
+        self::$blocks[0]->subscriptions()->save(self::$subscriptions[0]);
+        self::$subscriptions[1]->blocks()->save(self::$blocks[1]);
 
-        $subscription = $this->blocks[0]->subscriptions()->get()->where('name', $this->subscriptions[0]->name);
-        $block = $this->subscriptions[1]->blocks()->get()->where('id', $this->blocks[1]->id);
+        $subscription = self::$blocks[0]->subscriptions()->get()->where('name', self::$subscriptions[0]->name);
+        $block = self::$subscriptions[1]->blocks()->get()->where('id', self::$blocks[1]->id);
 
         $assertion = $block->isNotEmpty() && $subscription->isNotEmpty();
 
