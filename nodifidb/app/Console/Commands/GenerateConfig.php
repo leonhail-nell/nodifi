@@ -13,7 +13,7 @@ class GenerateConfig extends Command
      *
      * @var string
      */
-    protected $signature = 'flow:config {--id=}'; // or use an arg instead of an opt
+    protected $signature = 'flow:config {--tenant=} {--id=}'; // or use an arg instead of an opt
 
     /**
      * The console command description.
@@ -39,16 +39,19 @@ class GenerateConfig extends Command
      */
     public function handle()
     {
+        $tenantDomain = $this->option('tenant');
         $flowId = $this->option('id');
 
-        // return json_encode() in config function
-        $config = Flow::config($flowId);
+        $tenant = tenancy()->findByDomain($tenantDomain);
+        tenancy()->initialize($tenant);
 
+        $config = Flow::config($flowId);
+        
         $flow = Flow::find($flowId);
         $flow->config = $config;
 
         if ($flow->save()) {
-            Console::success("Success: Config generated and saved in flows.config for record with id: {$flowId}.");
+            Console::success("Success: Config generated for tenant: {$tenantDomain} and saved in flows.config record with id: {$flowId}.");
         } else {
             Console::alert("Config was not saved.");
         }

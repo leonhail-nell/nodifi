@@ -19,6 +19,7 @@ class CreateFlexTables extends Migration
             $table->string('slug')->unique();
             $table->text('description')->nullable();
             $table->string('controller')->nullable();
+            $table->text('config')->nullable();
             $table->timestamps();
         });
 
