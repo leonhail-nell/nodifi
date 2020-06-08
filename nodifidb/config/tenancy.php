@@ -25,8 +25,8 @@ return [
         // 'localhost',
     ],
     'database' => [
-        'based_on' => 'mysql', // The connection that will be used as a base for the dynamically created tenant connection.
-        'prefix' => 'devpgada_tenant_',
+        'based_on' => 'central', // The connection that will be used as a base for the dynamically created tenant connection.
+        'prefix' => env('TENANT_DATABASE_PREFIX', 'devpgada_tenant_'),
         'suffix' => '',
     ],
     'redis' => [

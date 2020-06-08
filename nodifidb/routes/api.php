@@ -49,6 +49,8 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
 
         $api->resource('types');
 
+        $api->resource('locations');
+
         // Primary Objects
 
         $api->resource('applications')->relationships(function ($relation) {
@@ -77,10 +79,10 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
             $relation->hasMany('assets');
             $relation->hasMany('liabilities');
             $relation->hasMany('expenses');
-            $relation->hasMany('liabilities');
-            $relation->hasMany('expenses');
             $relation->hasMany('occupancies');
             $relation->hasMany('references');
+            $relation->hasMany('businesses');
+            $relation->hasMany('loans');
         });
 
         $api->resource('businesses')->relationships(function ($relation) {
@@ -122,7 +124,9 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
             $relation->hasOne('application');
         });
 
-        $api->resource('boxes');
+        $api->resource('boxes')->relationships(function ($relation) {
+            $relation->hasOne('application');
+        });
 
         // Financial Object
 
@@ -161,6 +165,7 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
             $relation->hasMany('liabilities');
         });
 
+        $api->resource('visas');
     });
 });
 

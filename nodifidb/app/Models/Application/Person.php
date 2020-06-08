@@ -11,29 +11,29 @@ class Person extends Model
         'first_name',
         'last_name',
         'date_of_birth',
-        'marital_status_pvid',
+        'marital_status',
         'number_of_dependants',
         'age_of_dependants',
         'mobile_phone',
         'other_phone',
         'email',
-        'primary_country_of_citizenship_pvid',
-        'secondary_country_of_citizenship_pvid',
+        'primary_country_of_citizenship',
+        'secondary_country_of_citizenship',
         'visa_sub_class_id',
         'visa_expiry_date',
-        'previous_bankrupt_pvid',
-        'bankruptcy_status_pvid',
+        'previous_bankrupt',
+        'bankruptcy_status',
         'bankruptcy_declared_date',
         'bankruptcy_discharge_date',
         'medicare_number',
         'drivers_licence_number',
-        'drivers_licence_state_pvid',
+        'drivers_licence_state',
         'drivers_licence_card_number',
         'drivers_licence_expiry',
         'passport_number',
         'passport_expiry',
         'gender',
-        'credit_status_pvid',
+        'credit_status',
     ];
 
     /**
@@ -54,29 +54,29 @@ class Person extends Model
         'first_name'                            => 'string',
         'last_name'                             => 'string',
         'date_of_birth'                         => 'datetime:Y-m-d',
-        'marital_status_pvid'                   => 'integer',
+        'marital_status'                        => 'string',
         'number_of_dependants'                  => 'integer',
         'age_of_dependants'                     => 'string',
         'mobile_phone'                          => 'string',
         'other_phone'                           => 'string',
         'email'                                 => 'string',
-        'primary_country_of_citizenship_pvid'   => 'integer',
-        'secondary_country_of_citizenship_pvid' => 'integer',
+        'primary_country_of_citizenship'        => 'string',
+        'secondary_country_of_citizenship'      => 'string',
         'visa_sub_class_id'                     => 'integer',
         'visa_expiry_date'                      => 'datetime:Y-m-d',
-        'previous_bankrupt_pvid'                => 'integer',
-        'bankruptcy_status_pvid'                => 'integer',
+        'previous_bankrupt'                     => 'string',
+        'bankruptcy_status'                     => 'string',
         'bankruptcy_declared_date'              => 'datetime:Y-m-d',
         'bankruptcy_discharge_date'             => 'datetime:Y-m-d',
         'medicare_number'                       => 'string',
         'drivers_licence_number'                => 'string',
-        'drivers_licence_state_pvid'            => 'integer',
+        'drivers_licence_state'                 => 'string',
         'drivers_licence_card_number'           => 'string',
         'drivers_licence_expiry'                => 'datetime:Y-m-d',
         'passport_number'                       => 'string',
         'passport_expiry'                       => 'datetime:Y-m-d',
         'gender'                                => 'integer',
-        'credit_status_pvid'                    => 'integer',
+        'credit_status'                         => 'string',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
     ];
@@ -111,7 +111,7 @@ class Person extends Model
     public function addresses()
     {
         return $this->morphToMany('\App\Models\Application\Address', 'addressable');
-//            ->withPivot('start_date', 'end_date', 'residential_situation_pvid'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
+//            ->withPivot('start_date', 'end_date', 'residential_situation'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
     }
 
     /**
@@ -121,7 +121,7 @@ class Person extends Model
     {
         return $this->morphToMany('\App\Models\Application\Income', 'incomeable')
             ->withPivot('start_date', 'end_date');
-//            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
+//            ->withPivot('start_date', 'end_date', 'situation'); TODO: Notifi Dave that `situation` field does not exist in `incomeables` table
     }
 
     /**
