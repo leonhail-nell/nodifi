@@ -84,7 +84,7 @@ return [
     ],
     'home_url' => '/app',
     'migrate_after_creation' => false, // run migrations after creating a tenant
-    'delete_database_after_tenant_deletion' => false, // delete the tenant's database after deleting the tenant
+    'delete_database_after_tenant_deletion' => true, // delete the tenant's database after deleting the tenant
     'queue_database_creation' => false,
     'queue_database_deletion' => false,
     'unique_id_generator' => 'Stancl\Tenancy\UUIDGenerator',
