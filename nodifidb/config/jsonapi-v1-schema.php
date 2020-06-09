@@ -1030,7 +1030,6 @@ return [
             'validation' => ''
         ],
     ],
-    ],
 
     // flex
     'flx1_flows' => [
