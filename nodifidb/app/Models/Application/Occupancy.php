@@ -9,8 +9,8 @@ class Occupancy extends Model
     protected $fillable = [
         'start_date',
         'end_date',
-        'residential_situation_pvid',
-        'situation_pvid',
+        'residential_situation',
+        'situation',
     ];
 
     /**
@@ -29,8 +29,8 @@ class Occupancy extends Model
         'id'                         => 'integer',
         'start_date'                 => 'datetime:Y-m-d',
         'end_date'                   => 'datetime:Y-m-d',
-        'residential_situation_pvid' => 'integer',
-        'situation_pvid'             => 'integer',
+        'residential_situation'      => 'string',
+        'situation'                  => 'string',
         'created_at'                 => 'datetime',
         'updated_at'                 => 'datetime',
     ];

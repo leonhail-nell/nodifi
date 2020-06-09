@@ -6,6 +6,7 @@ use CloudCreativity\LaravelJsonApi\Contracts\Validation\ValidatorInterface;
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 use CloudCreativity\LaravelJsonApi\Rules\HasOne;
 use CloudCreativity\LaravelJsonApi\Rules\HasMany;
+use Illuminate\Validation\Rule;
 
 class Validators extends AbstractValidators
 {
@@ -52,8 +53,13 @@ class Validators extends AbstractValidators
      */
     protected function rules($record = null): array
     {
+        $id = ($record) ? $record->id : null;
+
         return [
-            'username' => 'required|unique:users',
+            'username' => [
+                'required',
+                Rule::unique('users')->ignore($id),
+            ],
             'groups' => [
                 'required',
                 new HasMany('groups'),

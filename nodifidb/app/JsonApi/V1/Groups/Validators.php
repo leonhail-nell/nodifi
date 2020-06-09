@@ -3,6 +3,7 @@
 namespace App\JsonApi\V1\Groups;
 
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
+use Illuminate\Validation\Rule;
 
 class Validators extends AbstractValidators
 {
@@ -40,9 +41,17 @@ class Validators extends AbstractValidators
      */
     protected function rules($record = null): array
     {
+        $id = ($record) ? $record->id : null;
+
         return [
-            'slug' => 'required|unique:groups',
-            'name' => 'required|unique:groups'
+            'slug' => [
+                'required',
+                Rule::unique('groups')->ignore($id),
+            ],
+            'name' => [
+                'required',
+                Rule::unique('groups')->ignore($id),
+            ]
         ];
     }
 

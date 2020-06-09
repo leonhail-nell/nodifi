@@ -44,4 +44,24 @@ class Schema extends SchemaProvider
 
         return $this->schemaHelper->configFields($fields, $resource);
     }
+
+    public function getRelationships($resource, $isPrimary, array $includeRelationships)
+    {
+        return [
+            'children' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->children;
+                },
+            ],
+            'parent' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->parent;
+                },
+            ],
+        ];
+    }
 }

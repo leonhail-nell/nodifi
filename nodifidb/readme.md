@@ -1,72 +1,58 @@
-<p align="center"><img src="https://laravel.com/assets/img/components/logo-laravel.svg"></p>
+# Dat
+## Local/Development Installation
+### 1. Setup the Laravel framework.
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+```
+# Clone.
+git clone <url>
 
-## About Laravel
+# Install dependencies.
+composer install
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+# Generate environment configuration.
+cp .env.example .env
+php artisan key:generate
+nano .env
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+# Create central database.
+php artisan migrate --database=central
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# Set your tenant table prefix in your .env (optional) e.g.
+TENANT_DATABASE_PREFIX=my_prefix_
+```
 
-## Learning Laravel
+You will also need to specify the central domain of the api in the `.env` file. This is the part of the app that does not belong to any tenant. For example, your central domain may be `your-development-url.test`, which means tenants will be subdomains of this (i.e. `my-tenant.your-development-url.test`). More info on this can be found [here](https://tenancyforlaravel.com/docs/v2/central-app/#central-domains).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Update the `CENTRAL_DOMAIN` variable in the `.env` file:
+```
+CENTRAL_DOMAIN=your-development-url.test
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1400 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Create a tenant to work with.
 
-## Laravel Sponsors
+You'll need to go to `your-development-url.test/tenant-admin` and create a tenant. To do this, enter the tenant's URL (e.g. `my-tenant.your-development-url.test`) and click 'Add'.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+After this, you can create the tenant's database:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- [UserInsights](https://userinsights.com)
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
-- [CodeBrisk](https://codebrisk.com)
-- [1Forge](https://1forge.com)
-- [TECPRESSO](https://tecpresso.co.jp/)
-- [Runtime Converter](http://runtimeconverter.com/)
-- [WebL'Agence](https://weblagence.com/)
-- [Invoice Ninja](https://www.invoiceninja.com)
-- [iMi digital](https://www.imi-digital.de/)
-- [Earthlink](https://www.earthlink.ro/)
-- [Steadfast Collective](https://steadfastcollective.com/)
-- [We Are The Robots Inc.](https://watr.mx/)
-- [Understand.io](https://www.understand.io/)
-- [Abdel Elrafa](https://abdelelrafa.com)
-- [Hyper Host](https://hyper.host)
+```
+php artisan tenants:migrate --tenants=[uuid]
+php artisan tenants:seed --tenants=[uuid] --class=DatabaseSeeder
+php artisan tenants:seed --tenants=[uuid] --class=LocalUserSeeder
+```
 
-## Contributing
+### 3. Create a method to access the API.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+This uses Laravel Passport. First you'll need to generate the keys and secrets:
 
-## Security Vulnerabilities
+```
+php artisan passport:keys
+php artisan passport:client --password
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 4. Access the API.
 
-## License
+Once you have the `client_id` and `client_secret`, you can use them to access the API as demonstrated in the Postman example collection.
 
-The Laravel framework is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Generate sample data.
+
+You can use `DaveController.php` and `ExampleController.php` to generate sample data by accessing the `/dave` and `/example` routes respectively.

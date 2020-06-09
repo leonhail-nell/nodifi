@@ -16,10 +16,10 @@ class Business extends Model
         'nature_of_business',
         'date_registered_abn',
         'date_registered_gst',
-        'gst_registered_pvid',
-        'deposit_available_pvid',
-        'last_tax_return_available_pvid',
-        'cash_flow_forecast_available_pvid',
+        'gst_registered',
+        'deposit_available',
+        'last_tax_return_available',
+        'cash_flow_forecast_available',
     ];
 
     /**
@@ -45,10 +45,10 @@ class Business extends Model
         'nature_of_business'                => 'string',
         'date_registered_abn'               => 'datetime:Y-m-d',
         'date_registered_gst'               => 'datetime:Y-m-d',
-        'gst_registered_pvid'               => 'integer',
-        'deposit_available_pvid'            => 'integer',
-        'last_tax_return_available_pvid'    => 'integer',
-        'cash_flow_forecast_available_pvid' => 'integer',
+        'gst_registered'                    => 'string',
+        'deposit_available'                 => 'string',
+        'last_tax_return_available'         => 'string',
+        'cash_flow_forecast_available'      => 'string',
         'created_at'                        => 'datetime',
         'updated_at'                        => 'datetime',
     ];
