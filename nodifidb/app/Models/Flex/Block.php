@@ -11,6 +11,10 @@ class Block extends FlexModel
      */
     protected $table = "{prefix}blocks";
 
+    public function settings() {
+        return $this->hasMany("$this->modelPath\Setting");
+    }
+
     public function step() {
         return $this->belongsTo("$this->modelPath\Step");
     }
