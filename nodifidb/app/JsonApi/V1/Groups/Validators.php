@@ -41,14 +41,16 @@ class Validators extends AbstractValidators
      */
     protected function rules($record = null): array
     {
+        $id = ($record) ? $record->id : null;
+
         return [
             'slug' => [
                 'required',
-                Rule::unique('groups')->ignore($record->id),
+                Rule::unique('groups')->ignore($id),
             ],
             'name' => [
                 'required',
-                Rule::unique('groups')->ignore($record->id),
+                Rule::unique('groups')->ignore($id),
             ]
         ];
     }
