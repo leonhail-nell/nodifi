@@ -12,16 +12,9 @@
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/tenant-admin');
 });
 
 Route::get('/tenant-admin', 'TenantAdminController@index');
 Route::post('/tenant-admin/add', 'TenantAdminController@add');
 Route::post('/tenant-admin/migrate', 'TenantAdminController@migrate');
-
-use Stancl\Tenancy\Middleware\InitializeTenancy;
-
-Route::middleware(InitializeTenancy::class)->group(function () {
-    Route::get('/examples', 'ExamplesController@index');
-    Route::get('/dave', 'DaveController@index');
-});

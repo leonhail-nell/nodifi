@@ -87,6 +87,15 @@ class Adapter extends AbstractAdapter
 
     protected function creating(User $user, $resource)
     {
-        $user->password = Hash::make($resource['password']);
+        if (isset($resource['password'])) {
+            $user->password = Hash::make($resource['password']);
+        }
+    }
+
+    protected function updating(User $user, $resource)
+    {
+        if (isset($resource['password'])) {
+            $user->password = Hash::make($resource['password']);
+        }
     }
 }
