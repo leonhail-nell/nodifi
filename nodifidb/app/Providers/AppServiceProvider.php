@@ -5,6 +5,7 @@ namespace App\Providers;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -46,6 +47,14 @@ class AppServiceProvider extends ServiceProvider
 	    ]);
         // Json-Api
         LaravelJsonApi::defaultApi('v1');
+
+        // Shows an HTML 404 page, rather than the tenancy package's textual
+        // 404 error.
+        $this->app->bind(PreventAccessFromTenantDomains::class, function ($app) {
+            return new PreventAccessFromTenantDomains(function ($request, $next) {
+                return abort(404);
+            });
+        });
     }
 }
 

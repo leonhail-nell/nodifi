@@ -21,6 +21,13 @@ php artisan migrate --database=central
 TENANT_DATABASE_PREFIX=my_prefix_
 ```
 
+You will also need to specify the central domain of the api in the `.env` file. This is the part of the app that does not belong to any tenant. For example, your central domain may be `your-development-url.test`, which means tenants will be subdomains of this (i.e. `my-tenant.your-development-url.test`). More info on this can be found [here](https://tenancyforlaravel.com/docs/v2/central-app/#central-domains).
+
+Update the `CENTRAL_DOMAIN` variable in the `.env` file:
+```
+CENTRAL_DOMAIN=your-development-url.test
+```
+
 ### 2. Create a tenant to work with.
 
 You'll need to go to `your-development-url.test/tenant-admin` and create a tenant. To do this, enter the tenant's URL (e.g. `my-tenant.your-development-url.test`) and click 'Add'.
