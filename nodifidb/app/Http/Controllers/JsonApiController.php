@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 
 use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Route;
 
 class JsonApiController extends JAC
 {
@@ -13,7 +14,7 @@ class JsonApiController extends JAC
         $origin = request()->headers->get('origin');
         $method = request()->method();
         //
-        $routeName = request()->route()->getName();
+        $routeName = Route::currentRouteName();
         $noauths = Config::get('business.authscope.api.noauth');
 
         if(isset($noauths[$origin])) {
