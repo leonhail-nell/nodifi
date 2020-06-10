@@ -168,9 +168,7 @@ Route::group(['middleware' => InitializeTenancy::class], function () {
         $api->resource('visas');
         
         // flex
-        $api->resource('flows')->relationships(function ($relation) {
-            $relation->hasMany('steps');
-        });
+        $api->resource('flows');
 
     });
 });

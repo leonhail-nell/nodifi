@@ -13,7 +13,7 @@ class Schema extends SchemaProvider
     /**
      * @var string
      */
-    protected $resourceType = 'flx1_flows';
+    protected $resourceType = 'flows';
     protected $schemaHelper;
 
     public function __construct(SchemaFactoryInterface $factory)
@@ -40,7 +40,7 @@ class Schema extends SchemaProvider
      */
     public function getAttributes($resource)
     {
-        $fields = Config::get("jsonapi-v1-schema.{$this->resourceType}");
+        $fields = Config::get("jsonapi-v1-schema.flx1_{$this->resourceType}");
 
         return $this->schemaHelper->configFields($fields, $resource);
     }
@@ -48,20 +48,20 @@ class Schema extends SchemaProvider
     public function getIncludePaths()
     {
         return [
-            'steps',
+            // 'steps',
         ];
     }
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
-            'steps' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->steps;
-                },
-            ],
+            // 'steps' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->steps;
+            //     },
+            // ],
         ];
     }
 }

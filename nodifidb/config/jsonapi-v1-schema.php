@@ -1034,7 +1034,7 @@ return [
     // flex
     'flx1_flows' => [
         'config' => [
-            'type' => 'string', // or json?
+            'type' => 'json',
             'validation' => ''
         ],
     ],

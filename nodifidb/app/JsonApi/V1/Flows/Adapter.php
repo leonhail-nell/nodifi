@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 class Adapter extends AbstractAdapter
 {
     protected $defaultPagination = ['limit' => 10];
-    protected $includePaths = ['steps'];
+    protected $includePaths = [];
 
     /**
      * Mapping of JSON API attribute field names to model keys.
@@ -44,10 +44,5 @@ class Adapter extends AbstractAdapter
     protected function filter($query, Collection $filters)
     {
         $this->filterWithScopes($query, $filters);
-    }
-
-    protected function steps()
-    {
-        return $this->hasMany();
     }
 }
