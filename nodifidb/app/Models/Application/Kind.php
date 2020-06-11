@@ -4,11 +4,11 @@ namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Type extends Model
+class Kind extends Model
 {
     protected $fillable = [
         'name',
-        'parent_type_id',
+        'parent_kind_id',
         'app_object_id',
         'deactivated_at',
     ];
@@ -28,7 +28,7 @@ class Type extends Model
     protected $casts = [
         'id'             => 'integer',
         'name'           => 'string',
-        'parent_type_id' => 'integer',
+        'parent_kind_id' => 'integer',
         'app_object_id'  => 'integer',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',
@@ -36,16 +36,16 @@ class Type extends Model
     ];
 
     // default `type`
-    public $type = 'types';
+    public $type = 'kinds';
     // base `route`
-    public $baseRoute = 'types';
+    public $baseRoute = 'kinds';
 
     // foreign key name
-    const FOREIGN_KEY_NAME = 'type_id';
+    const FOREIGN_KEY_NAME = 'kind_id';
 
 
     /*
-        // dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
+        // dave note : disabling this for now. Thinking we will just store kinds as strings. Will be subject to testing.
 
         public function loans()
         {
@@ -82,18 +82,18 @@ class Type extends Model
     */
 
     public function children() {
-        return $this->hasMany(Type::class, 'parent_type_id');
+        return $this->hasMany(Kind::class, 'parent_kind_id');
     }
 
     public function parent() {
-        return $this->belongsTo(Type::class, 'parent_type_id');
+        return $this->belongsTo(Kind::class, 'parent_kind_id');
     }
 
     public static function getRelated()
     {
         return [
-            'type|parent',
-            'type|children'
+            'kind|parent',
+            'kind|children'
         ];
     }
 }

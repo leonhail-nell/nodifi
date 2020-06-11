@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Person extends Model
 {
     protected $fillable = [
-        'type_id',
+        'kind_id',
         'first_name',
         'last_name',
         'date_of_birth',
@@ -50,7 +50,7 @@ class Person extends Model
      */
     protected $casts = [
         'id'                                    => 'integer',
-        'type_id'                               => 'integer',
+        'kind_id'                               => 'integer',
         'first_name'                            => 'string',
         'last_name'                             => 'string',
         'date_of_birth'                         => 'datetime:Y-m-d',

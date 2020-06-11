@@ -11,7 +11,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Address;
 use App\Models\Application\Occupancy;
 use App\Role;
-use App\Models\Application\Type;
+use App\Models\Application\Kinds;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
@@ -38,7 +38,7 @@ class DaveController extends Controller
         // reference data
 
         $this->createRoles();
-        $this->createTypes();
+        $this->createKinds();
 
         // primary objects
 
@@ -68,11 +68,11 @@ class DaveController extends Controller
 
         // fetch records
 
-        $typeCompany     = Type::where('name', 'Company')->first();
-        $typePartnerShip = Type::where('name', 'Partnership')->first();
-        $typeTrust       = Type::where('name', 'Trust')->first();
-        $typeSoleTrader  = Type::where('name', 'Sole Trader')->first();
-        $typeIndividual  = Type::where('name', 'Individual')->first();
+        $kindCompany     = Kind::where('name', 'Company')->first();
+        $kindPartnerShip = Kind::where('name', 'Partnership')->first();
+        $kindTrust       = Kind::where('name', 'Trust')->first();
+        $kindSoleTrader  = Kind::where('name', 'Sole Trader')->first();
+        $kindIndividual  = Kind::where('name', 'Individual')->first();
 
         $application  = Application::find(1);
         $application2 = Application::find(2);
@@ -431,29 +431,29 @@ class DaveController extends Controller
         // $brad->expenses()->detach($bAsset);
 
         /////////////////////////////////////////////////////////////////////////////////
-        // type relationships - I've disabled these (commented out the relationships in the model classes
+        // kind relationships - I've disabled these (commented out the relationships in the model classes
         /////////////////////////////////////////////////////////////////////////////////
 
-        // relationship: loan->type - WORKS - BUT I'VE DISABLED THIS
+        // relationship: loan->kind - WORKS - BUT I'VE DISABLED THIS
 
-        // $aLoan->type()->associate($typeCompany);  $aLoan->save();
-        // $typeSoleTrader->loans()->save($bLoan);
-        // dd($aLoan->type()->get());
-        // dd($typeSoleTrader->loans()->get());
+        // $aLoan->kind()->associate($kindCompany);  $aLoan->save();
+        // $kindSoleTrader->loans()->save($bLoan);
+        // dd($aLoan->kind()->get());
+        // dd($kindSoleTrader->loans()->get());
 
-        // relationship: person->type - WORKS - BUT I'VE DISABLED THIS
+        // relationship: person->kind - WORKS - BUT I'VE DISABLED THIS
 
-        // $alf->type()->associate($typeIndividual);  $alf->save();
-        // $typeIndividual->people()->save($brad);
-        // dd($alf->type()->get());
-        // dd($typeIndividual->people()->get());
+        // $alf->kind()->associate($kindIndividual);  $alf->save();
+        // $kindIndividual->people()->save($brad);
+        // dd($alf->kind()->get());
+        // dd($kindIndividual->people()->get());
 
-        // relationship: business->type - WORKS - BUT I'VE DISABLED THIS
+        // relationship: business->kind - WORKS - BUT I'VE DISABLED THIS
 
-        // $aBiz->type()->associate($typeTrust);  $aBiz->save();
-        // $typeTrust->businesses()->save($bBiz);
-        // dd($aBiz->type()->get());
-        // dd($typeTrust->businesses()->get());
+        // $aBiz->kind()->associate($kindTrust);  $aBiz->save();
+        // $kindTrust->businesses()->save($bBiz);
+        // dd($aBiz->kind()->get());
+        // dd($kindTrust->businesses()->get());
 
         /////////////////////////////////////////////////////////////////////////////////
         // business structures (loans, businesses, people, references and roles
@@ -563,7 +563,7 @@ class DaveController extends Controller
                 ables.asset_id = a.id
             inner join incomes i on
                 ables.assetable_id = i.id
-            where assetable_type = 'incomes';
+            where assetable_kind = 'incomes';
 
             -- asset -> liabilities
             select
@@ -574,7 +574,7 @@ class DaveController extends Controller
                 ables.asset_id = a.id
             inner join liabilities l on
                 ables.assetable_id = l.id
-            where assetable_type = 'liabilities';
+            where assetable_kind = 'liabilities';
 
             -- asset -> expenses
             select
@@ -585,7 +585,7 @@ class DaveController extends Controller
                 ables.asset_id = a.id
             inner join expenses e on
                 ables.assetable_id = e.id
-            where assetable_type = 'expenses';
+            where assetable_kind = 'expenses';
 
             -- liability -> expenses
             select
@@ -596,7 +596,7 @@ class DaveController extends Controller
                 eables.expense_id = e.id
             inner join liabilities l on
                 eables.expenseable_id = l.id
-            where expenseable_type = 'liabilities';
+            where expenseable_kind = 'liabilities';
         */
 		
         //$address1 = Address::find(1);
@@ -655,30 +655,30 @@ class DaveController extends Controller
         }
     }
 
-    private function createTypes()
+    private function createKinds()
     {
 
-        if ( ! Type::find(1)) {
+        if ( ! Kind::find(1)) {
 
-            $type       = new Type();
-            $type->name = "Company";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Company";
+            $kind->save();
 
-            $type       = new Type();
-            $type->name = "Partnership";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Partnership";
+            $kind->save();
 
-            $type       = new Type();
-            $type->name = "Trust";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Trust";
+            $kind->save();
 
-            $type       = new Type();
-            $type->name = "Sole Trader";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Sole Trader";
+            $kind->save();
 
-            $type       = new Type();
-            $type->name = "Individual";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Individual";
+            $kind->save();
 
         }
     }

@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 class Asset extends Model
 {
     protected $fillable = [
-        'type_id',
+        'kind_id',
         'address_id',
         'asset_description',
         'asset_value',
@@ -40,7 +40,7 @@ class Asset extends Model
      */
     protected $casts = [
         'id'=>'integer',
-        'type_id'=>'integer',
+        'kind_id'=>'integer',
         'address_id'=>'integer',
         'asset_description'=>'string',
         'asset_value'=>'double',
