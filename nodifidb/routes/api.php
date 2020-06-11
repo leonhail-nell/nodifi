@@ -17,6 +17,7 @@
 
 use Stancl\Tenancy\Middleware\InitializeTenancy;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
+use App\Http\Helpers\RouteHelpers as Helpers;
 
 Route::middleware('tenancy')->group(function () {
 
@@ -27,7 +28,9 @@ Route::middleware('tenancy')->group(function () {
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
     // Proxies
-    Route::get('/proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
+    if (Helpers::isCLI()) {
+        Route::get('/proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
+    }
 
     JsonApi::register('v1')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
 
