@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
+use App\Http\Helpers\RouteHelpers;
 
 class JsonApiController extends JAC
 {
@@ -27,7 +28,9 @@ class JsonApiController extends JAC
             if(array_key_exists($routeName, $middleware)) {
                 $this->middleware($middleware[$routeName]);
             } else {
-                $this->authenticate();
+                if (!RouteHelpers::isCLI()) {
+                    $this->authenticate();
+                }
             }
         }
     }
