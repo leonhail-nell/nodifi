@@ -332,7 +332,7 @@ class DaveController extends Controller
 
         // relationship: business->assets - WORKS
 
-        // $aBiz->assets()->save($aAsset);
+        $aBiz->assets()->save($aAsset);
         // $aBiz->assets()->save($cAsset);
         // $bAsset->businesses()->save($bBiz);
         // dd($aBiz->assets()->get());
@@ -563,7 +563,7 @@ class DaveController extends Controller
                 ables.asset_id = a.id
             inner join incomes i on
                 ables.assetable_id = i.id
-            where assetable_kind = 'incomes';
+            where assetable_type = 'incomes';
 
             -- asset -> liabilities
             select
@@ -574,7 +574,7 @@ class DaveController extends Controller
                 ables.asset_id = a.id
             inner join liabilities l on
                 ables.assetable_id = l.id
-            where assetable_kind = 'liabilities';
+            where assetable_type = 'liabilities';
 
             -- asset -> expenses
             select
@@ -585,7 +585,7 @@ class DaveController extends Controller
                 ables.asset_id = a.id
             inner join expenses e on
                 ables.assetable_id = e.id
-            where assetable_kind = 'expenses';
+            where assetable_type = 'expenses';
 
             -- liability -> expenses
             select
@@ -596,7 +596,7 @@ class DaveController extends Controller
                 eables.expense_id = e.id
             inner join liabilities l on
                 eables.expenseable_id = l.id
-            where expenseable_kind = 'liabilities';
+            where expenseable_type = 'liabilities';
         */
 		
         //$address1 = Address::find(1);
