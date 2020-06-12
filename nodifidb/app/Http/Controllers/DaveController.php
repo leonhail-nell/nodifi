@@ -11,7 +11,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Address;
 use App\Models\Application\Occupancy;
 use App\Role;
-use App\Models\Application\Kinds;
+use App\Models\Application\Kind;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
