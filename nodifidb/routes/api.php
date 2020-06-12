@@ -28,7 +28,7 @@ Route::middleware('tenancy')->group(function () {
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
     // Proxies
-    if (Helpers::isCLI()) {
+    if (!Helpers::isCLI()) {
         Route::get('/proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
     }
 

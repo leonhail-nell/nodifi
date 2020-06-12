@@ -28,7 +28,7 @@ class JsonApiController extends JAC
             if(array_key_exists($routeName, $middleware)) {
                 $this->middleware($middleware[$routeName]);
             } else {
-                if (RouteHelpers::isCLI()) {
+                if (!RouteHelpers::isCLI()) {
                     $this->authenticate();
                 }
             }
