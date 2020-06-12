@@ -22,10 +22,8 @@ class FlexModel extends Model
         return self::PREFIX . $this->getVersion() . '_';
     }
 
+    // * Default to 1. As per agreement, new table versions will use new models
     private function getVersion() {
-        // have a new table that stores all the current configs of the tenant. e.g. flx table version
-        // return DB::table('config')->where()->first()->flx_version;
-        // temp
         return 1;
     }
 
