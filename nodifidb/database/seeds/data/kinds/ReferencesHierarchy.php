@@ -1,7 +1,10 @@
 <?php
 
+$modelClass = config('models.tenants.references');
+
 return array([
-    'name' => 'references',
+    'record_type' => (new $modelClass)->getTable(),
+    'name' => class_basename($modelClass),
     'children' => array(
         ['name' => 'Accountant'],
         ['name' => 'Business'],
