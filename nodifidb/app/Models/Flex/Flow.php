@@ -68,6 +68,6 @@ class Flow extends FlexModel
             }
         }
 
-        return $config;
+        return json_encode($config);
     }
 }
