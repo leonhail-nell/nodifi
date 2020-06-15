@@ -25,6 +25,9 @@ class Schema
             case 'timestamp':
                 $value = $value ? $this->dateFieldFormat($value) : null;
                 break;
+            case 'json':
+                $value = $value ? json_decode($value) : null;
+            break;
         }
 
         return $value;

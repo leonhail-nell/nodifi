@@ -168,6 +168,10 @@ Route::middleware('tenancy')->group(function () {
         });
 
         $api->resource('visas');
+        
+        // flex
+        $api->resource('flows');
+
     });
 });
 
