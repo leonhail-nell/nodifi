@@ -30,7 +30,7 @@ class ConfigurationTest extends TestCase
         // currently the only flow in the config example that the database has
         $flow = Flow::where('slug', 'flex-1-test-1')->first();
 
-        Storage::disk('local')->put('flex/tests/config.json', json_encode(Flow::config($flow->id)));
+        Storage::disk('local')->put('flex/tests/config.json', Flow::config($flow->id));
         $this->assertTrue(true);
     }
 }
