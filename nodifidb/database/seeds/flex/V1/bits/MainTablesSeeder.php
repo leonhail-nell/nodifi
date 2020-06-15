@@ -16,6 +16,7 @@ class MainTablesSeeder extends BaseSeeder
         $this->seedSteps();
         $this->seedBlocks();
         $this->mapBlockSubscription();
+        $this->seedSettings();
     }
 
     private function seedFlows() {
@@ -59,7 +60,9 @@ class MainTablesSeeder extends BaseSeeder
 
     private function mapBlockSubscription() {
       $mapping = [
-        ['block' => $this->blocks[2], 'subscription' => $this->subscriptions[1]]
+        ['block' => $this->blocks[2], 'subscription' => $this->subscriptions[1]],
+        ['block' => $this->blocks[3], 'subscription' => $this->subscriptions[2]],
+        ['block' => $this->blocks[5], 'subscription' => $this->subscriptions[2]],
       ];
 
       $data = [];
@@ -84,5 +87,22 @@ class MainTablesSeeder extends BaseSeeder
       }
 
       $this->insert('block_subscription', $data);
+    }
+
+    private function seedSettings() {
+        $block = $this->blocks[1];
+        $block_id = $this->get('blocks', [
+            'component_id' => $this->get('components',  ['name' => $block['component']['name']])->id,
+            'space_id'     => $this->get('spaces',      ['name' => $block['space']['name']])->id,
+            'step_id'      => $this->get('steps',       ['name' => $block['step']['name']])->id,
+            'order'        => $block['order']
+        ])->id;
+        
+        $settings = array_map(function($setting) use ($block_id) {
+            $setting['block_id'] = $block_id;
+            return $setting;
+        }, $this->settings);
+
+        $this->insert('settings', $settings);
     }
 }

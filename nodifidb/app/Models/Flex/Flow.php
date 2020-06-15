@@ -48,7 +48,8 @@ class Flow extends FlexModel
                             'component' => [
                                 'name' => $block->component()->first()->name,
                             ],
-                            'subscriptions' => []
+                            'subscriptions' => [],
+                            'settings' => [],
                         ];
 
 
@@ -56,6 +57,18 @@ class Flow extends FlexModel
 
                         foreach ($subscriptions as $subscription) {
                             $block_config['subscriptions'][] = $subscription->name;
+                        }
+
+                        $settings = $block->settings()->get();
+
+                        foreach ($settings as $setting) {
+                            $setting = [
+                                'name' => $setting->name,
+                                'value' => $setting->value,
+                                'context' => $setting->context
+                            ];
+
+                            $block_config['settings'][] = $setting;
                         }
 
                         $space_config['blocks'][] = $block_config;

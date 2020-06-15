@@ -17,6 +17,7 @@ class BaseSeeder extends Seeder
     protected $flows;
     protected $steps;
     protected $blocks;
+    protected $settings;
 
     public function __construct() {
         $this->populate();
@@ -56,7 +57,7 @@ class BaseSeeder extends Seeder
 
     private function populate() {
         $this->flows = [
-           1 => [
+            1 => [
                 'slug'        => 'flex-1-test-1',
                 'description' => 'Tests',
                 'controller'  => 'Flex1Test1FlowController',
@@ -120,6 +121,7 @@ class BaseSeeder extends Seeder
 
         $this->subscriptions = [
             1 => ['name' => 'Stepable'],
+            2 => ['name' => 'Navable'],
         ];
 
         $this->blocks = [
@@ -131,6 +133,12 @@ class BaseSeeder extends Seeder
             6 => ['component' => $this->components[2], 'space'  => $this->spaces[5], 'order' => 1, 'step' => $this->steps[1]],
             7 => ['component' => $this->components[3], 'space'  => $this->spaces[5], 'order' => 2, 'step' => $this->steps[1]],
             8 => ['component' => $this->components[10], 'space' => $this->spaces[2], 'order' => 1, 'step' => $this->steps[1]],
+        ];
+
+
+        $this->settings = [
+            1 => ['name' => 'showLeftSideBarToggleButton', 'value' => 1, 'context' => 'component'],
+            2 => ['name' => 'showLeftSideBarMinimiseButton', 'value' => 1, 'context' => 'component']
         ];
     }
 }

@@ -73,6 +73,16 @@ class CreateFlexTables extends Migration
             $table->foreign('space_id')->references('id')->on("{$this->prefix}spaces");
         });
 
+        Schema::create("{$this->prefix}settings", function(Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('block_id')->nullable();
+            $table->string('name')->nullable();
+            $table->integer('value')->nullable();
+            $table->string('context')->nullable();
+
+            $table->foreign('block_id')->references('id')->on("{$this->prefix}blocks")->onDelete('cascade');
+        });
+
         Schema::create("{$this->prefix}layout_space", function(Blueprint $table) {
             $table->unsignedBigInteger('layout_id')->nullable();
             $table->unsignedBigInteger('space_id')->nullable();
