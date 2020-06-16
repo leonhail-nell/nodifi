@@ -1014,7 +1014,29 @@ return [
         'updated_at' => [
             'type' => 'datetime',
             'validation' => ''
-        ]
+        ],
+    ],
+    'validations' => [
+        'validatable_type' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'validatable_id' => [
+            'type' => 'integer',
+            'validation' => '',
+        ],
+        'rule' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'passed' => [
+            'type' => 'boolean',
+            'validation' => '',
+        ],
+        'message' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
     ],
     'visas' => [
         'name' => [
