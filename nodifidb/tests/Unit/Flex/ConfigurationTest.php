@@ -21,6 +21,7 @@ class ConfigurationTest extends TestCase
         $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
 
         $this->seed('FlexSeeder');
+        $this->seed('FlowSeeder');
     }
     /**
      * A basic test example.
