@@ -48,9 +48,6 @@ abstract class ValidationEngine
     {
         Log::debug('in ValidationEngine::validateApplication(' . $application->id . ')');
 
-        // Delete all current validations.
-        Validation::where('application_id', $application->id)->delete();
-
         // Foreach member of an application.
         foreach (self::$validatableResources as $resource) {
             // Validate the resource.
@@ -77,6 +74,9 @@ abstract class ValidationEngine
     public static function validateResource(Application $application, string $resource, int $resourceId = 0)
     {
         Log::debug('in ValidationEngine::validateResource(' . $application->id . ', ' . $resource . ', ' . $resourceId . ')');
+
+        // Delete existing validations for this resource/record.
+        self::deleteValidations($application, $resource, $resourceId);
 
         // Results array.
         $validations = [];
@@ -108,8 +108,18 @@ abstract class ValidationEngine
             foreach($records as $record) {
                 // Run validation logic, then generate a message based on
                 // it's result.
-                $passed = $validator->validate($record, $validationRule->data);
-                $message = $validator->message();
+                try {
+                    $passed = $validator->validate($record, $validationRule->data);
+                    $message = $validator->message();
+                } catch (\Throwable $ex) {
+                    // If the validator throws an error, it means that something is broken
+                    // or out of place. In this case, we fail the validation to raise its
+                    // awareness, and provide an error message.
+                    Log::error($ex);
+                    $passed = false;
+                    $path = explode('/', $ex->getFile());
+                    $message = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+                }
 
                 // Create a validation record in the database.
                 $validation = new Validation();
@@ -142,6 +152,29 @@ abstract class ValidationEngine
         } else {
             Log::debug('Class not found: ' . $class);
             return new NotImplementedValidator();
+        }
+    }
+
+    /**
+     * Deletes all validations related to an application, resource, or record.
+     */
+    private static function deleteValidations(Application $application, string $resource = '', int $resourceId = 0)
+    {
+        if ($resource && $resourceId) {
+            $model = self::getEloquentClass($resource);
+            $obj = new $model();
+            Validation::where('application_id', $application->id)
+                ->where('validatable_type', $obj->type)
+                ->where('validatable_id', $resourceId)
+                ->delete();
+        } else if ($resource) {
+            $model = self::getEloquentClass($resource);
+            $obj = new $model();
+            Validation::where('application_id', $application->id)
+                ->where('validatable_type', $obj->type)
+                ->delete();
+        } else {
+            Validation::where('application_id', $application->id)->delete();
         }
     }
 
