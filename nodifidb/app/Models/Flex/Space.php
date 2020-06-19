@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models\Flex;
+
+class Space extends FlexModel
+{
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = "{prefix}spaces";
+
+    public function blocks() {
+        return $this->hasMany("$this->modelPath\Block");
+    }
+
+    public function layouts() {
+        $customTable = $this->prefix() . "layout_space";
+
+        return $this->belongsToMany("$this->modelPath\Layout", $customTable);
+    }
+}
