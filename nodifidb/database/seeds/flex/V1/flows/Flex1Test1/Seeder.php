@@ -78,12 +78,8 @@ class Seeder extends BaseSeeder {
     private function seedSettings() {
         $settings = BaseData::SETTINGS;
         foreach ($settings as $setting) {
-            $_setting = new Setting([
-                'name' => $setting['name'],
-                'value' => $setting['value'],
-                'context' => $setting['context'],
-            ]);
-
+            $_setting = Setting::firstOrNew($setting);
+            
             $_setting->block()->associate(Block::find($setting['block_id']));
             $_setting->save();
         }

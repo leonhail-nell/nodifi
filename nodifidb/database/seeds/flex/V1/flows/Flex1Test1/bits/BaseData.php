@@ -4,11 +4,7 @@ namespace Database\Seeds\Flex\V1\Flows\Flex1Test1\Bits;
 
 class BaseData {
     const FLOWS = [
-        ['slug' => 'flex-1-test-1', 'description' => 'Tests', 'controller'  => 'Flex1Test1FlowController',],
-        ['slug' => 'flex-1-flow-1', 'description' => 'Tests', 'controller'  => 'Flex1Flow1FlowController',],
-        ['slug' => 'flex-1-flow-2', 'description' => 'Tests', 'controller'  => 'Flex1Flow2FlowController',],
-        ['slug' => 'flex-2-flow-1', 'description' => 'Tests', 'controller'  => 'Flex2Flow1FlowController',],
-        ['slug' => 'flex-2-flow-2', 'description' => 'Tests', 'controller'  => 'Flex2Flow2FlowController',],
+        ['slug' => 'flex-1-test-1', 'description' => 'Tests', 'controller'  => 'Flex1Test1FlowController',]
     ];
 
     const STEPS = [
