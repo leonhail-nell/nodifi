@@ -2,7 +2,11 @@
 
 namespace Database\Seeds\Flex\V1\Bits;
 
-class ComponentsSeeder extends BaseSeeder
+use Illuminate\Database\Seeder;
+use Database\Seeds\Flex\V1\Bits\BaseData;
+use App\Models\Flex\Component;
+
+class ComponentsSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -11,6 +15,10 @@ class ComponentsSeeder extends BaseSeeder
      */
     public function run()
     {
-        $this->insert('components', $this->components);
+        $components = BaseData::COMPONENTS;
+
+        foreach ($components as $component) {
+            (Component::firstOrNew($component))->save();
+        }
     }
 }

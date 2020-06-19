@@ -79,6 +79,7 @@ class CreateFlexTables extends Migration
             $table->string('name')->nullable();
             $table->integer('value')->nullable();
             $table->string('context')->nullable();
+            $table->timestamps();
 
             $table->foreign('block_id')->references('id')->on("{$this->prefix}blocks")->onDelete('cascade');
         });

@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use App\Helpers\Console;
+use App\Http\Helpers\Console;
 use App\Models\Flex\Flow;
 
 class GenerateConfig extends Command

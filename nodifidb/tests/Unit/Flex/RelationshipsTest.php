@@ -17,7 +17,7 @@ use App\Models\Flex\Space;
 use App\Models\Flex\Component;
 use App\Models\Flex\Subscription;
 
-use App\Helpers\Console;
+use App\Http\Helpers\Console;
 
 class RelationshipsTest extends TestCase
 {
@@ -31,10 +31,10 @@ class RelationshipsTest extends TestCase
     private static $components;
     private static $subscriptions;
 
-    public function setUp(): void 
+    public function setUp(): void
     {
         parent::setUp();
-        
+
         $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
 
         // // https://tinyurl.com/y99bcvss
@@ -62,7 +62,7 @@ class RelationshipsTest extends TestCase
         $assertion = $flow->isNotEmpty() && $step->isNotEmpty();
 
         Console::assertion("Flow-Steps", $assertion);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -76,7 +76,7 @@ class RelationshipsTest extends TestCase
         $assertion = $layout->isNotEmpty() && $step->isNotEmpty();
 
         Console::assertion("Layout-Steps", $assertion);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -90,7 +90,7 @@ class RelationshipsTest extends TestCase
         $assertion = $step->isNotEmpty() && $block->isNotEmpty();
 
         Console::assertion("Step-Blocks", $assertion);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -104,7 +104,7 @@ class RelationshipsTest extends TestCase
         $assertion = $space->isNotEmpty() && $block->isNotEmpty();
 
         Console::assertion("Space-Blocks", $assertion);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -118,7 +118,7 @@ class RelationshipsTest extends TestCase
         $assertion = $component->isNotEmpty() && $block->isNotEmpty();
 
         Console::assertion("Component-Blocks", $assertion);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -132,7 +132,7 @@ class RelationshipsTest extends TestCase
         $assertion = $space->isNotEmpty() && $layout->isNotEmpty();
 
         Console::assertion("Layout-Spaces", $assertion);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -146,7 +146,7 @@ class RelationshipsTest extends TestCase
         $assertion = $block->isNotEmpty() && $subscription->isNotEmpty();
 
         Console::assertion("Block-Subscription", $assertion);
-        
+
         $this->assertTrue($assertion);
     }
 }
