@@ -64,7 +64,7 @@ class RequiredByKindsValidator implements ValidatorInterface
 
             foreach ($fields as $field) {
                 // Check field exists.
-                if (!isset($resource->$field)) {
+                if (!isset($resource->$field) || $resource->$field === '') {
                     $missingFields[] = $field;
                 }
             }
