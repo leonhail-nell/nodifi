@@ -23,6 +23,13 @@ class BaseData {
         ['name' => 'RightSideBar'],
     ];
 
+    const LAYOUT_SPACE_MAPPING = [
+        ['layout_idx' => 0, 'spaces' => [0, 1, 2]],
+        ['layout_idx' => 1, 'spaces' => [0, 1, 2, 3]],
+        ['layout_idx' => 2, 'spaces' => [0, 1, 2, 4]],
+        ['layout_idx' => 3, 'spaces' => [0, 1, 2, 3, 4]],
+    ];
+
     const COMPONENTS = [
         ['name' => 'HelloWorld1'],
         ['name' => 'HelloWorld2'],
@@ -78,7 +85,7 @@ class BaseData {
         $mapping = SELF::LAYOUT_SPACE_MAPPING;
 
         foreach ($mapping as $map) {
-            $layout = SELF::layout($map['layoutIdx']);
+            $layout = SELF::layout($map['layout_idx']);
 
             foreach ($map['spaces'] as $spaceIdx) {
 
