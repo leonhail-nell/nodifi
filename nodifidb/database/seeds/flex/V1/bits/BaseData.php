@@ -41,19 +41,55 @@ class BaseData {
         ['name' => 'Navable'],
     ];
 
-    static function getLayout($id) {
-        return Layout::find($id);
+    static function layout($idx)
+    {
+        if (is_null($idx)) return null;
+
+        $name = SELF::LAYOUTS[$idx]['name'];
+        return Layout::where('name', $name)->first();
     }
 
-    static function getSpace($id) {
-        return Space::find($id);
+    static function space($idx)
+    {
+        if (is_null($idx)) return null;
+
+        $name = SELF::SPACES[$idx]['name'];
+        return Space::where('name', $name)->first();
     }
 
-    static function getComponent($id) {
-        return Component::find($id);
+    static function component($idx)
+    {
+        if (is_null($idx)) return null;
+
+        $name = SELF::COMPONENTS[$idx]['name'];
+        return Component::where('name', $name)->first();
     }
 
-    static function getSubscription($id) {
-        return Subscription::find($id);
+    static function subscription($idx)
+    {
+        if (is_null($idx)) return null;
+
+        $name = SELF::SUBSCRIPTIONS[$idx]['name'];
+        return Subscription::where('name', $name)->first();
+    }
+
+    static function setLayoutSpace()
+    {
+        $mapping = SELF::LAYOUT_SPACE_MAPPING;
+
+        foreach ($mapping as $map) {
+            $layout = SELF::layout($map['layoutIdx']);
+
+            foreach ($map['spaces'] as $spaceIdx) {
+
+                $space = SELF::space($spaceIdx);
+                // prevent duplicates
+                if ($layout->spaces()->where('space_id', $space->id)->count() == 0) {
+                    $layout->spaces()->save($space);
+                }
+            }
+        }
+
+        return;
     }
 }
