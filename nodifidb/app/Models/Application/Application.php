@@ -175,6 +175,11 @@ class Application extends Model
         return $this->belongsTo('\App\Models\Application\Group');
     }
 
+    public function statuses()
+    {
+        return $this->hasMany('App\Models\Flex\Status');
+    }
+
     /**
      * Return all members as a Collection (or just those specified in filter)
      *

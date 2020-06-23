@@ -22,4 +22,9 @@ class Step extends FlexModel
     public function layout() {
         return $this->belongsTo("$this->modelPath\Layout");
     }
+
+    public function status()
+    {
+        return $this->hasOne("$this->modelPath\Status");
+    }
 }
