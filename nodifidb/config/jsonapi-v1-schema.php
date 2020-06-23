@@ -1038,4 +1038,15 @@ return [
             'validation' => ''
         ],
     ],
+
+    'flx1_statuses' => [
+        'value' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'is_current' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+    ],
 ];
