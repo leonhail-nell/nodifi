@@ -59,15 +59,25 @@ class CreateFlexTables extends Migration
             $table->foreign('layout_id')->references('id')->on("{$this->prefix}layouts");
         });
 
-        Schema::create("{$this->prefix}statuses", function (Blueprint $table) {
+        Schema::create("{$this->prefix}flow_statuses", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedInteger('application_id')->nullable();
-            $table->unsignedBigInteger('step_id')->nullable();
-            $table->string('value', 120)->nullable();
-            $table->integer('is_current')->nullable();
+            $table->unsignedBigInteger('flow_id')->nullable();
+            $table->integer('current_step')->nullable();
             $table->timestamps();
 
             $table->foreign('application_id')->references('id')->on("applications")->onDelete('cascade');
+            $table->foreign('flow_id')->references('id')->on("{$this->prefix}flows")->onDelete('cascade');
+        });
+
+        Schema::create("{$this->prefix}step_statuses", function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('flow_status_id')->nullable();
+            $table->unsignedBigInteger('step_id')->nullable();
+            $table->string('value', 120)->nullable();
+            $table->timestamps();
+
+            $table->foreign('flow_status_id')->references('id')->on("{$this->prefix}flow_statuses")->onDelete('cascade');
             $table->foreign('step_id')->references('id')->on("{$this->prefix}steps")->onDelete('cascade');
         });
 

@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models\Flex;
+
+class FlowStatus extends FlexModel
+{
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = "{prefix}flow_statuses";
+
+    public function application()
+    {
+        return $this->belongsTo("App\Models\Application\Application");
+    }
+
+    public function flow()
+    {
+        return $this->belongsTo("$this->modelPath\Flow");
+    }
+}
