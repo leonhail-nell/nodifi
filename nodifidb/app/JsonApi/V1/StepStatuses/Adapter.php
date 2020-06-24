@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Statuses;
+namespace App\JsonApi\V1\StepStatuses;
 
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
@@ -33,7 +33,7 @@ class Adapter extends AbstractAdapter
      */
     public function __construct(StandardStrategy $paging)
     {
-        parent::__construct(new \App\Models\Flex\Status(), $paging);
+        parent::__construct(new \App\Models\Flex\StepStatus(), $paging);
     }
 
     /**

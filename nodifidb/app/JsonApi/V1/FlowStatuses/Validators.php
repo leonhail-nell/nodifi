@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Statuses;
+namespace App\JsonApi\V1\FlowStatuses;
 
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 

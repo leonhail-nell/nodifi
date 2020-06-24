@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Statuses;
+namespace App\JsonApi\V1\StepStatuses;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Config;
@@ -13,7 +13,7 @@ class Schema extends SchemaProvider
     /**
      * @var string
      */
-    protected $resourceType = 'statuses';
+    protected $resourceType = 'step_statuses';
     protected $schemaHelper;
 
     public function __construct(SchemaFactoryInterface $factory)
