@@ -1052,4 +1052,12 @@ return [
             'validation' => ''
         ],
     ],
+
+    // flex
+    'flx1_flows' => [
+        'config' => [
+            'type' => 'json',
+            'validation' => ''
+        ],
+    ],
 ];
