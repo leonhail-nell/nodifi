@@ -11,9 +11,9 @@ class Address extends Model
         'street_name',
         'street_type',
         'suburb',
-        'state_pvid',
+        'state',
         'postcode',
-        'country_pvid',
+        'country',
         'location_id',
     ];
 
@@ -35,9 +35,9 @@ class Address extends Model
         'street_name'   => 'string',
         'street_type'   => 'string',
         'suburb'        => 'string',
-        'state_pvid'    => 'integer',
+        'state'         => 'string',
         'postcode'      => 'string',
-        'country_pvid'  => 'integer',
+        'country'       => 'string',
         'location_id'   => 'integer',
         'created_at'    => 'datetime',
         'updated_at'    => 'datetime',

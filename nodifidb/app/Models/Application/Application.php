@@ -166,6 +166,15 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\Expense');
     }
 
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->hasMany('\App\Models\Application\Validation');
+    }
+
     /*
      *  groups
      * */
