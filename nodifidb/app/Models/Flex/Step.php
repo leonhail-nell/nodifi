@@ -25,6 +25,6 @@ class Step extends FlexModel
 
     public function status()
     {
-        return $this->hasOne("$this->modelPath\Status");
+        return $this->hasMany("$this->modelPath\StepStatus");
     }
 }

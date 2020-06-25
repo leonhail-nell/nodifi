@@ -16,7 +16,11 @@ class Flow extends FlexModel
     }
 
     public function statuses() {
-        return $this->hasManyThrough("$this->modelPath\Status", "$this->modelPath\Step");
+        return $this->hasMany("$this->modelPath\FlowStatus");
+    }
+
+    public function stepStatuses() {
+        return $this->hasManyThrough("$this->modelPath\StepStatus", "$this->modelPath\Step");
     }
 
     public static function config($id = null) {
