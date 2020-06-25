@@ -65,6 +65,9 @@ Route::middleware('tenancy')->group(function () {
             $relation->hasMany('people');
             $relation->hasMany('businesses');
             $relation->hasMany('references');
+            $relation->hasMany('validations')->readOnly();
+        })->routes(function ($applications) {
+            $applications->get('{record}/validate', 'ValidationController@validateApplication');
         });
 
         $api->resource('loans')->relationships(function ($relation) {

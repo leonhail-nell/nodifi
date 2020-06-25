@@ -163,6 +163,10 @@ class Schema extends SchemaProvider
                     return $resource->user;
                 },
             ],
+            'validations' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+            ],
         ];
     }
 }
