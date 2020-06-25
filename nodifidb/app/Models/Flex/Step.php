@@ -23,7 +23,7 @@ class Step extends FlexModel
         return $this->belongsTo("$this->modelPath\Layout");
     }
 
-    public function status()
+    public function statuses()
     {
         return $this->hasMany("$this->modelPath\StepStatus");
     }
