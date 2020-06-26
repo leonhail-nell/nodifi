@@ -72,7 +72,11 @@ return [
         'roles' => \App\Role::class,
         'kinds' => \App\Models\Application\Kind::class,
         'users' => \App\User::class,
+        'validations' => \App\Models\Application\Validation::class,
         'visas' => \App\Models\Application\Visa::class,
+
+        // flex
+        'flows' => \App\Models\Flex\Flow::class,
     ],
 
     /*

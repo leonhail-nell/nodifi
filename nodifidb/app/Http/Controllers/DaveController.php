@@ -206,7 +206,7 @@ class DaveController extends Controller
 
         // relationship: application->assets
 
-        // $application->assets()->save($aAsset);
+         $application->assets()->save($aAsset);
         // $application->assets()->save($bAsset);
         // $cAsset->application()->associate($application); $cAsset->save();
         // dd($application->assets()->get());

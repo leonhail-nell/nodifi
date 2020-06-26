@@ -1344,7 +1344,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"data\": {\n        \"type\": \"addresses\",\n        \"attributes\": {\n            \"street_number\": \"123\",\n            \"street_name\": \"Fake Street\",\n            \"street_type\": \"Street\",\n            \"suburb\": \"Springfield\",\n            \"state\": \"South Australia\",\n            \"postcode\": \"1234\",\n            \"country\": \"Australia\"\n        }\n    }\n}"
+							"raw": "{\n    \"data\": {\n        \"type\": \"addresses\",\n        \"attributes\": {\n            \"street_number\": \"123\",\n            \"street_name\": \"Fake Street\",\n            \"street_type\": \"Street\",\n            \"suburb\": \"Springfield\",\n            \"state\": \"South Australia\",\n            \"postcode\": \"1234\",\n            \"country\": \"Australia\"\n        },\n        \"relationships\": {\n            \"application\": {\n                \"data\": {\n                    \"type\": \"applications\",\n                    \"id\": \"1\"\n                }\n            }\n        }\n    }\n}"
 						},
 						"url": {
 							"raw": "{{dat_protocol}}://{{dat_domain}}/{{dat_path}}/addresses",
@@ -2102,6 +2102,132 @@
 					]
 				},
 				{
+					"name": "Get Application Validations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"description": "The bearer token as supplied using the authentication endpoint.",
+								"key": "Authorization",
+								"type": "text",
+								"value": "Bearer {{dat_access_token}}"
+							},
+							{
+								"description": "Must use the json:api content type. ",
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/vnd.api+json"
+							},
+							{
+								"description": "Only accepts the json:api content type. ",
+								"key": "Accept",
+								"type": "text",
+								"value": "application/vnd.api+json"
+							}
+						],
+						"url": {
+							"raw": "{{dat_protocol}}://{{dat_domain}}/{{dat_path}}/applications/1/validations",
+							"protocol": "{{dat_protocol}}",
+							"host": [
+								"{{dat_domain}}"
+							],
+							"path": [
+								"{{dat_path}}",
+								"applications",
+								"1",
+								"validations"
+							]
+						},
+						"description": "Get an application by `id`."
+					},
+					"response": [
+						{
+							"name": "Get Applications Example 1",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{dat_access_token}}",
+										"description": "The bearer token as supplied using the authentication endpoint.",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/vnd.api+json",
+										"description": "Must use the json:api content type. ",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/vnd.api+json",
+										"description": "Only accepts the json:api content type. ",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "https://tenant1.dat.test/api/v1/applications/1",
+									"protocol": "https",
+									"host": [
+										"tenant1",
+										"dat",
+										"test"
+									],
+									"path": [
+										"api",
+										"v1",
+										"applications",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.17.10"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/vnd.api+json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/7.2.30"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 27 May 2020 04:39:13 GMT"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "60"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "59"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"type\": \"applications\",\n        \"id\": \"1\",\n        \"attributes\": {\n            \"guid\": \"005b2766-8ace-4b63-9aa1-c3c85e73aaec\",\n            \"user_id\": null,\n            \"created_at\": \"2020-05-27 01:44:33\",\n            \"updated_at\": \"2020-05-27 01:44:33\"\n        },\n        \"relationships\": {\n            \"addresses\": {\n                \"data\": [\n                    {\n                        \"type\": \"addresses\",\n                        \"id\": \"1\"\n                    }\n                ],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/addresses\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/addresses\"\n                }\n            },\n            \"assets\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/assets\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/assets\"\n                }\n            },\n            \"box\": {\n                \"data\": null,\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/box\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/box\"\n                }\n            },\n            \"businesses\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/businesses\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/businesses\"\n                }\n            },\n            \"expenses\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/expenses\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/expenses\"\n                }\n            },\n            \"group\": {\n                \"data\": null,\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/group\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/group\"\n                }\n            },\n            \"incomes\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/incomes\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/incomes\"\n                }\n            },\n            \"liabilities\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/liabilities\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/liabilities\"\n                }\n            },\n            \"loan\": {\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/loan\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/loan\"\n                }\n            },\n            \"occupancies\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/occupancies\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/occupancies\"\n                }\n            },\n            \"people\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/people\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/people\"\n                }\n            },\n            \"purchases\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/purchases\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/purchases\"\n                }\n            },\n            \"references\": {\n                \"data\": [],\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/references\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/references\"\n                }\n            },\n            \"user\": {\n                \"data\": null,\n                \"links\": {\n                    \"self\": \"https://tenant1.dat.test/api/v1/applications/1/relationships/user\",\n                    \"related\": \"https://tenant1.dat.test/api/v1/applications/1/user\"\n                }\n            }\n        },\n        \"links\": {\n            \"self\": \"https://tenant1.dat.test/api/v1/applications/1\"\n        }\n    },\n    \"included\": [\n        {\n            \"type\": \"addresses\",\n            \"id\": \"1\",\n            \"attributes\": {\n                \"street_number\": \"1\",\n                \"street_name\": \"Apple\",\n                \"street_type\": \"Street\",\n                \"suburb\": \"Adelaide\",\n                \"state\": null,\n                \"postcode\": null,\n                \"country\": null,\n                \"location_id\": null,\n                \"created_at\": \"2020-05-27 01:44:33\",\n                \"updated_at\": \"2020-05-27 04:10:06\"\n            },\n            \"relationships\": {\n                \"application\": {\n                    \"data\": {\n                        \"type\": \"applications\",\n                        \"id\": \"1\"\n                    },\n                    \"links\": {\n                        \"self\": \"https://tenant1.dat.test/api/v1/addresses/1/relationships/application\",\n                        \"related\": \"https://tenant1.dat.test/api/v1/addresses/1/application\"\n                    }\n                },\n                \"assets\": {\n                    \"data\": [],\n                    \"links\": {\n                        \"self\": \"https://tenant1.dat.test/api/v1/addresses/1/relationships/assets\",\n                        \"related\": \"https://tenant1.dat.test/api/v1/addresses/1/assets\"\n                    }\n                },\n                \"businesses\": {\n                    \"data\": [],\n                    \"links\": {\n                        \"self\": \"https://tenant1.dat.test/api/v1/addresses/1/relationships/businesses\",\n                        \"related\": \"https://tenant1.dat.test/api/v1/addresses/1/businesses\"\n                    }\n                },\n                \"expenses\": {\n                    \"data\": [],\n                    \"links\": {\n                        \"self\": \"https://tenant1.dat.test/api/v1/addresses/1/relationships/expenses\",\n                        \"related\": \"https://tenant1.dat.test/api/v1/addresses/1/expenses\"\n                    }\n                },\n                \"incomes\": {\n                    \"data\": [],\n                    \"links\": {\n                        \"self\": \"https://tenant1.dat.test/api/v1/addresses/1/relationships/incomes\",\n                        \"related\": \"https://tenant1.dat.test/api/v1/addresses/1/incomes\"\n                    }\n                },\n                \"occupancies\": {\n                    \"data\": [],\n                    \"links\": {\n                        \"self\": \"https://tenant1.dat.test/api/v1/addresses/1/relationships/occupancies\",\n                        \"related\": \"https://tenant1.dat.test/api/v1/addresses/1/occupancies\"\n                    }\n                },\n                \"references\": {\n                    \"data\": [],\n                    \"links\": {\n                        \"self\": \"https://tenant1.dat.test/api/v1/addresses/1/relationships/references\",\n                        \"related\": \"https://tenant1.dat.test/api/v1/addresses/1/references\"\n                    }\n                }\n            }\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
 					"name": "Get Applications",
 					"protocolProfileBehavior": {
 						"disabledSystemHeaders": {}
@@ -2620,6 +2746,47 @@
 							"body": null
 						}
 					]
+				},
+				{
+					"name": "Validate Application",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{dat_access_token}}",
+								"description": "The bearer token as supplied using the authentication endpoint.",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/vnd.api+json",
+								"description": "Must use the json:api content type.",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/vnd.api+json",
+								"description": "Must use the json:api content type.",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{dat_protocol}}://{{dat_domain}}/{{dat_path}}/applications/1/validate",
+							"protocol": "{{dat_protocol}}",
+							"host": [
+								"{{dat_domain}}"
+							],
+							"path": [
+								"{{dat_path}}",
+								"applications",
+								"1",
+								"validate"
+							]
+						},
+						"description": "Runs all validations for all resources attached to this application."
+					},
+					"response": []
 				}
 			],
 			"description": "CRUD operations for the `application` resource.",
@@ -3192,7 +3359,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"data\": {\n        \"type\": \"assets\",\n        \"attributes\": {\n        \t\"asset_description\": \"My Asset\"\n        }\n    }\n}"
+							"raw": "{\n    \"data\": {\n        \"type\": \"assets\",\n        \"attributes\": {\n        \t\"asset_description\": \"My Asset\",\n        \t\"asset_value\": \"12\"\n        }\n    }\n}"
 						},
 						"url": {
 							"raw": "{{dat_protocol}}://{{dat_domain}}/{{dat_path}}/assets",
@@ -5214,7 +5381,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"data\": {\n        \"type\": \"expenses\",\n        \"attributes\": {\n            \"lead_expense_type\": null,\n            \"expense_group\": null,\n            \"payment_amount\": 1000,\n            \"payment_frequency\": null,\n            \"financial_institution\": null,\n            \"other_institution\": null,\n            \"to_be_paid_out\": null,\n            \"address_id\": null,\n            \"living_food_and_clothing\": null,\n            \"living_transport\": null,\n            \"living_utilities_and_rates\": null,\n            \"living_lifestyle\": null,\n            \"living_tv_and_communications\": null,\n            \"living_child_care_fees\": null,\n            \"living_family_maintenance\": null,\n            \"living_insurance\": null,\n            \"living_education\": null,\n            \"living_other_living_expenses\": null\n        },\n        \"relationships\": {\n            \"application\": {\n                \"data\": {\n                    \"type\": \"applications\",\n                    \"id\": \"1\"\n                }\n            },\n            \"businesses\": {\n                \"data\": [\n                    {\n                        \"type\": \"businesses\",\n                        \"id\": \"3\"\n                    }\n                ]\n            },\n            \"people\": {\n                \"data\": [\n                    {\n                        \"type\": \"people\",\n                        \"id\": \"1\"\n                    }\n                ]\n            },\n            \"addresses\": {\n                \"data\": [\n                    {\n                        \"type\": \"addresses\",\n                        \"id\": \"1\"\n                    },\n                    {\n                        \"type\": \"addresses\",\n                        \"id\": \"2\"\n                    }\n                ]\n            }\n        }\n    }\n}"
+							"raw": "{\n    \"data\": {\n        \"type\": \"expenses\",\n        \"attributes\": {\n            \"lead_expense_type\": \"Something\",\n            \"expense_group\": \"A group\",\n            \"payment_amount\": 1000,\n            \"payment_frequency\": null,\n            \"financial_institution\": null,\n            \"other_institution\": null,\n            \"to_be_paid_out\": null,\n            \"address_id\": null,\n            \"living_food_and_clothing\": null,\n            \"living_transport\": null,\n            \"living_utilities_and_rates\": null,\n            \"living_lifestyle\": null,\n            \"living_tv_and_communications\": \"12.23\",\n            \"living_child_care_fees\": null,\n            \"living_family_maintenance\": null,\n            \"living_insurance\": null,\n            \"living_education\": null,\n            \"living_other_living_expenses\": null\n        },\n        \"relationships\": {\n            \"application\": {\n                \"data\": {\n                    \"type\": \"applications\",\n                    \"id\": \"1\"\n                }\n            },\n            \"businesses\": {\n                \"data\": [\n                    {\n                        \"type\": \"businesses\",\n                        \"id\": \"3\"\n                    }\n                ]\n            },\n            \"people\": {\n                \"data\": [\n                    {\n                        \"type\": \"people\",\n                        \"id\": \"1\"\n                    }\n                ]\n            },\n            \"addresses\": {\n                \"data\": [\n                    {\n                        \"type\": \"addresses\",\n                        \"id\": \"1\"\n                    },\n                    {\n                        \"type\": \"addresses\",\n                        \"id\": \"2\"\n                    }\n                ]\n            }\n        }\n    }\n}"
 						},
 						"url": {
 							"raw": "{{dat_protocol}}://{{dat_domain}}/{{dat_path}}/expenses",
@@ -5352,10 +5519,10 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"data\": {\n        \"type\": \"expenses\",\n        \"id\": \"3\",\n        \"attributes\": {\n            \"lead_expense_type\": null,\n            \"expense_group\": null,\n            \"payment_amount\": 1111,\n            \"payment_frequency\": null,\n            \"financial_institution\": null,\n            \"other_institution\": null,\n            \"to_be_paid_out\": null,\n            \"living_food_and_clothing\": null,\n            \"living_transport\": null,\n            \"living_utilities_and_rates\": null,\n            \"living_lifestyle\": null,\n            \"living_tv_and_communications\": null,\n            \"living_child_care_fees\": null,\n            \"living_family_maintenance\": null,\n            \"living_insurance\": null,\n            \"living_education\": null,\n            \"living_other_living_expenses\": null\n        },\n        \"relationships\": {\n            \"application\": {\n                \"data\": {\n                    \"type\": \"applications\",\n                    \"id\": \"1\"\n                }\n            },\n            \"businesses\": {\n                \"data\": [\n                    {\n                        \"type\": \"businesses\",\n                        \"id\": \"3\"\n                    }\n                ]\n            },\n            \"people\": {\n                \"data\": [\n                    {\n                        \"type\": \"people\",\n                        \"id\": \"1\"\n                    }\n                ]\n            },\n            \"liabilities\": {\n                \"data\": [\n                    {\n                        \"type\": \"liabilities\",\n                        \"id\": \"2\"\n                    }\n                ]\n            },\n            \"address\": {\n            \t\"data\": {\n            \t\t\"type\": \"addresses\",\n            \t\t\"id\": \"1\"\n            \t}\n            },\n            \"assets\": {\n            \t\"data\": [\n        \t\t\t{\n        \t\t\t\t\"type\": \"assets\",\n        \t\t\t\t\"id\": \"1\"\n        \t\t\t},\n        \t\t\t{\n        \t\t\t\t\"type\": \"assets\",\n        \t\t\t\t\"id\": \"3\"\n        \t\t\t}\n        \t\t]\n            }\n        }\n    }\n}"
+							"raw": "{\n    \"data\": {\n        \"type\": \"expenses\",\n        \"id\": \"15\",\n        \"attributes\": {\n            \"payment_amount\": 1111,\n            \"payment_frequency\": null,\n            \"financial_institution\": null,\n            \"other_institution\": null,\n            \"to_be_paid_out\": null,\n            \"living_food_and_clothing\": null,\n            \"living_transport\": null,\n            \"living_utilities_and_rates\": null,\n            \"living_lifestyle\": null,\n            \"living_tv_and_communications\": null,\n            \"living_child_care_fees\": null,\n            \"living_family_maintenance\": null,\n            \"living_insurance\": null,\n            \"living_education\": null,\n            \"living_other_living_expenses\": null\n        },\n        \"relationships\": {\n            \"application\": {\n                \"data\": {\n                    \"type\": \"applications\",\n                    \"id\": \"1\"\n                }\n            },\n            \"businesses\": {\n                \"data\": [\n                    {\n                        \"type\": \"businesses\",\n                        \"id\": \"3\"\n                    }\n                ]\n            },\n            \"people\": {\n                \"data\": [\n                    {\n                        \"type\": \"people\",\n                        \"id\": \"1\"\n                    }\n                ]\n            },\n            \"liabilities\": {\n                \"data\": [\n                    {\n                        \"type\": \"liabilities\",\n                        \"id\": \"3\"\n                    }\n                ]\n            },\n            \"address\": {\n            \t\"data\": {\n            \t\t\"type\": \"addresses\",\n            \t\t\"id\": \"1\"\n            \t}\n            },\n            \"assets\": {\n            \t\"data\": [\n        \t\t\t{\n        \t\t\t\t\"type\": \"assets\",\n        \t\t\t\t\"id\": \"1\"\n        \t\t\t},\n        \t\t\t{\n        \t\t\t\t\"type\": \"assets\",\n        \t\t\t\t\"id\": \"3\"\n        \t\t\t}\n        \t\t]\n            }\n        }\n    }\n}"
 						},
 						"url": {
-							"raw": "{{dat_protocol}}://{{dat_domain}}/{{dat_path}}/expenses/3",
+							"raw": "{{dat_protocol}}://{{dat_domain}}/{{dat_path}}/expenses/15",
 							"protocol": "{{dat_protocol}}",
 							"host": [
 								"{{dat_domain}}"
@@ -5363,7 +5530,7 @@
 							"path": [
 								"{{dat_path}}",
 								"expenses",
-								"3"
+								"15"
 							]
 						},
 						"description": "Updates an expense resource."
@@ -11001,7 +11168,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"data\": {\n        \"type\": \"references\",\n        \"attributes\": {\n            \"business_name\": \"Haydn's Business\",\n            \"email\": \"haydn@business.com\",\n            \"is_business\": \"Yes\",\n            \"phone\": \"1412 345 678\",\n            \"date\": \"2020-01-20\",\n            \"relationship\": \"Employer\"\n        },\n        \"relationships\": {\n\t\t\t\"application\": {\n\t\t\t\t\"data\": {\n\t\t\t\t\t\"type\": \"applications\",\n\t\t\t\t\t\"id\": \"1\"\n\t\t\t\t}\n\t\t\t}\n        }\n    }\n}"
+							"raw": "{\n    \"data\": {\n        \"type\": \"references\",\n        \"attributes\": {\n            \"business_name\": \"Haydn's Business\",\n            \"email\": \"haydn@business.com\",\n            \"is_business\": \"Yes\",\n            \"phone\": \"1412 345 678\",\n            \"date\": \"2020-01-20\",\n            \"relationship\": \"Employer\"\n        },\n        \"relationships\": {\n\t\t\t\"application\": {\n\t\t\t\t\"data\": {\n\t\t\t\t\t\"type\": \"applications\",\n\t\t\t\t\t\"id\": \"1\"\n\t\t\t\t}\n\t\t\t},\n\t\t\t\"person\": {\n\t\t\t\t\"data\": {\n\t\t\t\t\t\"type\": \"people\",\n\t\t\t\t\t\"id\": \"2\"\n\t\t\t\t}\n\t\t\t},\n\t\t\t\"address\": {\n\t\t\t\t\"data\": {\n\t\t\t\t\t\"type\": \"addresses\",\n\t\t\t\t\t\"id\": \"2\"\n\t\t\t\t}\n\t\t\t}\n        }\n    }\n}"
 						},
 						"url": {
 							"raw": "{{dat_protocol}}://{{dat_domain}}/{{dat_path}}/references",

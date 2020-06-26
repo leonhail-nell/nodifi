@@ -1014,7 +1014,29 @@ return [
         'updated_at' => [
             'type' => 'datetime',
             'validation' => ''
-        ]
+        ],
+    ],
+    'validations' => [
+        'validatable_type' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'validatable_id' => [
+            'type' => 'integer',
+            'validation' => '',
+        ],
+        'rule' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'passed' => [
+            'type' => 'boolean',
+            'validation' => '',
+        ],
+        'message' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
     ],
     'visas' => [
         'name' => [
@@ -1027,6 +1049,14 @@ return [
         ],
         'home_affairs_url' => [
             'type' => 'string',
+            'validation' => ''
+        ],
+    ],
+
+    // flex
+    'flx1_flows' => [
+        'config' => [
+            'type' => 'json',
             'validation' => ''
         ],
     ],
