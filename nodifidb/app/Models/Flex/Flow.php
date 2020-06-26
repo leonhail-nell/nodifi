@@ -15,6 +15,14 @@ class Flow extends FlexModel
         return $this->hasMany("$this->modelPath\Step");
     }
 
+    public function statuses() {
+        return $this->hasMany("$this->modelPath\FlowStatus");
+    }
+
+    public function stepStatuses() {
+        return $this->hasManyThrough("$this->modelPath\StepStatus", "$this->modelPath\Step");
+    }
+
     public static function config($id = null) {
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
@@ -25,6 +33,7 @@ class Flow extends FlexModel
             foreach ($steps as $step) {
                 $layout = $step->layout()->first();
                 $step_config = [
+                    'id' => $step->id,
                     'name' => $step->name,
                     'layout' => [
                         'name' => $layout->name,

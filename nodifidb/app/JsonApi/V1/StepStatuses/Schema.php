@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Types;
+namespace App\JsonApi\V1\StepStatuses;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Config;
@@ -13,7 +13,7 @@ class Schema extends SchemaProvider
     /**
      * @var string
      */
-    protected $resourceType = 'types';
+    protected $resourceType = 'step_statuses';
     protected $schemaHelper;
 
     public function __construct(SchemaFactoryInterface $factory)
@@ -40,28 +40,28 @@ class Schema extends SchemaProvider
      */
     public function getAttributes($resource)
     {
-        $fields = Config::get('jsonapi-v1-schema.types');
+        $fields = Config::get("jsonapi-v1-schema.flx1_{$this->resourceType}");
 
         return $this->schemaHelper->configFields($fields, $resource);
+    }
+
+    public function getIncludePaths()
+    {
+        return [
+            // 'steps',
+        ];
     }
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
-            'children' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->children;
-                },
-            ],
-            'parent' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->parent;
-                },
-            ],
+            // 'steps' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->steps;
+            //     },
+            // ],
         ];
     }
 }

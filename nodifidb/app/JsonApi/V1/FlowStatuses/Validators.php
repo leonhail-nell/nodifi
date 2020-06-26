@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Types;
+namespace App\JsonApi\V1\FlowStatuses;
 
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 
@@ -41,7 +41,7 @@ class Validators extends AbstractValidators
     protected function rules($record = null): array
     {
         return [
-            'name' => 'required|string|max:255',
+            //
         ];
     }
 

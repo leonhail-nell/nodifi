@@ -11,7 +11,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Address;
 use App\Models\Application\Occupancy;
 use App\Role;
-use App\Models\Application\Type;
+use App\Models\Application\Kind;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
@@ -19,6 +19,9 @@ use App\Models\Application\Expense;
 use App\Models\Application\Purchase;
 use App\Models\Application\Box;
 use App\Models\Application\Reference;
+use App\Models\Flex\Flow;
+use App\Models\Flex\FlowStatus;
+use App\Models\Flex\StepStatus;
 
 class DaveController extends Controller
 {
@@ -38,7 +41,7 @@ class DaveController extends Controller
         // reference data
 
         $this->createRoles();
-        $this->createTypes();
+        $this->createKinds();
 
         // primary objects
 
@@ -68,11 +71,11 @@ class DaveController extends Controller
 
         // fetch records
 
-        $typeCompany     = Type::where('name', 'Company')->first();
-        $typePartnerShip = Type::where('name', 'Partnership')->first();
-        $typeTrust       = Type::where('name', 'Trust')->first();
-        $typeSoleTrader  = Type::where('name', 'Sole Trader')->first();
-        $typeIndividual  = Type::where('name', 'Individual')->first();
+        $kindCompany     = Kind::where('name', 'Company')->first();
+        $kindPartnerShip = Kind::where('name', 'Partnership')->first();
+        $kindTrust       = Kind::where('name', 'Trust')->first();
+        $kindSoleTrader  = Kind::where('name', 'Sole Trader')->first();
+        $kindIndividual  = Kind::where('name', 'Individual')->first();
 
         $application  = Application::find(1);
         $application2 = Application::find(2);
@@ -133,7 +136,8 @@ class DaveController extends Controller
         $occ1 = Occupancy::find(1);
         $occ2 = Occupancy::find(2);
         $occ3 = Occupancy::find(3);
-
+		
+		
         // relate
 
         /////////////////////////////////////////////////////////////////////////////////
@@ -332,7 +336,7 @@ class DaveController extends Controller
 
         // relationship: business->assets - WORKS
 
-        // $aBiz->assets()->save($aAsset);
+        //$aBiz->assets()->save($aAsset);
         // $aBiz->assets()->save($cAsset);
         // $bAsset->businesses()->save($bBiz);
         // dd($aBiz->assets()->get());
@@ -431,29 +435,29 @@ class DaveController extends Controller
         // $brad->expenses()->detach($bAsset);
 
         /////////////////////////////////////////////////////////////////////////////////
-        // type relationships - I've disabled these (commented out the relationships in the model classes
+        // kind relationships - I've disabled these (commented out the relationships in the model classes
         /////////////////////////////////////////////////////////////////////////////////
 
-        // relationship: loan->type - WORKS - BUT I'VE DISABLED THIS
+        // relationship: loan->kind - WORKS - BUT I'VE DISABLED THIS
 
-        // $aLoan->type()->associate($typeCompany);  $aLoan->save();
-        // $typeSoleTrader->loans()->save($bLoan);
-        // dd($aLoan->type()->get());
-        // dd($typeSoleTrader->loans()->get());
+        // $aLoan->kind()->associate($kindCompany);  $aLoan->save();
+        // $kindSoleTrader->loans()->save($bLoan);
+        // dd($aLoan->kind()->get());
+        // dd($kindSoleTrader->loans()->get());
 
-        // relationship: person->type - WORKS - BUT I'VE DISABLED THIS
+        // relationship: person->kind - WORKS - BUT I'VE DISABLED THIS
 
-        // $alf->type()->associate($typeIndividual);  $alf->save();
-        // $typeIndividual->people()->save($brad);
-        // dd($alf->type()->get());
-        // dd($typeIndividual->people()->get());
+        // $alf->kind()->associate($kindIndividual);  $alf->save();
+        // $kindIndividual->people()->save($brad);
+        // dd($alf->kind()->get());
+        // dd($kindIndividual->people()->get());
 
-        // relationship: business->type - WORKS - BUT I'VE DISABLED THIS
+        // relationship: business->kind - WORKS - BUT I'VE DISABLED THIS
 
-        // $aBiz->type()->associate($typeTrust);  $aBiz->save();
-        // $typeTrust->businesses()->save($bBiz);
-        // dd($aBiz->type()->get());
-        // dd($typeTrust->businesses()->get());
+        // $aBiz->kind()->associate($kindTrust);  $aBiz->save();
+        // $kindTrust->businesses()->save($bBiz);
+        // dd($aBiz->kind()->get());
+        // dd($kindTrust->businesses()->get());
 
         /////////////////////////////////////////////////////////////////////////////////
         // business structures (loans, businesses, people, references and roles
@@ -608,6 +612,19 @@ class DaveController extends Controller
         // dd($aIncome->assets()->where('asset_id', $aAsset->id)->get());
 
         // etc
+        
+        /////////////////////////////////////////////////////////////////////////////////
+        // Flex Status (flow_statuse, step_statuses)
+        /////////////////////////////////////////////////////////////////////////////////
+
+        //$ssa = StepStatus::find(1)->first()->application()->first()->guid;
+		//dd($ssa);
+		
+        //$ssf = StepStatus::find(1)->first()->flow()->first()->slug;
+		//dd($ssf);
+		
+		//$fs1 = Flow::find(1)->first()->stepStatuses()->first();
+		//dd($fs1);
 
         /////////////////////////////////////////////////////////////////////////////////
         /////////////////////////////////////////////////////////////////////////////////
@@ -655,30 +672,30 @@ class DaveController extends Controller
         }
     }
 
-    private function createTypes()
+    private function createKinds()
     {
 
-        if ( ! Type::find(1)) {
+        if ( ! Kind::find(1)) {
 
-            $type       = new Type();
-            $type->name = "Company";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Company";
+            $kind->save();
 
-            $type       = new Type();
-            $type->name = "Partnership";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Partnership";
+            $kind->save();
 
-            $type       = new Type();
-            $type->name = "Trust";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Trust";
+            $kind->save();
 
-            $type       = new Type();
-            $type->name = "Sole Trader";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Sole Trader";
+            $kind->save();
 
-            $type       = new Type();
-            $type->name = "Individual";
-            $type->save();
+            $kind       = new Kind();
+            $kind->name = "Individual";
+            $kind->save();
 
         }
     }
