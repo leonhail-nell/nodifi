@@ -25,6 +25,7 @@ class Flow extends FlexModel
             foreach ($steps as $step) {
                 $layout = $step->layout()->first();
                 $step_config = [
+                    'id' => $step->id,
                     'name' => $step->name,
                     'layout' => [
                         'name' => $layout->name,
