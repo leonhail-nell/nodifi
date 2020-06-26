@@ -19,6 +19,9 @@ use App\Models\Application\Expense;
 use App\Models\Application\Purchase;
 use App\Models\Application\Box;
 use App\Models\Application\Reference;
+use App\Models\Flex\Flow;
+use App\Models\Flex\FlowStatus;
+use App\Models\Flex\StepStatus;
 
 class DaveController extends Controller
 {
@@ -133,7 +136,8 @@ class DaveController extends Controller
         $occ1 = Occupancy::find(1);
         $occ2 = Occupancy::find(2);
         $occ3 = Occupancy::find(3);
-
+		
+		
         // relate
 
         /////////////////////////////////////////////////////////////////////////////////
@@ -332,7 +336,7 @@ class DaveController extends Controller
 
         // relationship: business->assets - WORKS
 
-        $aBiz->assets()->save($aAsset);
+        //$aBiz->assets()->save($aAsset);
         // $aBiz->assets()->save($cAsset);
         // $bAsset->businesses()->save($bBiz);
         // dd($aBiz->assets()->get());
@@ -608,6 +612,19 @@ class DaveController extends Controller
         // dd($aIncome->assets()->where('asset_id', $aAsset->id)->get());
 
         // etc
+        
+        /////////////////////////////////////////////////////////////////////////////////
+        // Flex Status (flow_statuse, step_statuses)
+        /////////////////////////////////////////////////////////////////////////////////
+
+        //$ssa = StepStatus::find(1)->first()->application()->first()->guid;
+		//dd($ssa);
+		
+        //$ssf = StepStatus::find(1)->first()->flow()->first()->slug;
+		//dd($ssf);
+		
+		//$fs1 = Flow::find(1)->first()->stepStatuses()->first();
+		//dd($fs1);
 
         /////////////////////////////////////////////////////////////////////////////////
         /////////////////////////////////////////////////////////////////////////////////

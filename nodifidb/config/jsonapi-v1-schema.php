@@ -1060,4 +1060,34 @@ return [
             'validation' => ''
         ],
     ],
+
+    'flx1_flow_statuses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'flow_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'current_step' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+    ],
+
+    'flx1_step_statuses' => [
+        'flow_status_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'step_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'value' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+    ],
 ];
