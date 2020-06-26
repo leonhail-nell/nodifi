@@ -49,7 +49,7 @@ Route::middleware('tenancy')->group(function () {
             $relation->hasMany('users');
         });
 
-        $api->resource('types');
+        $api->resource('kinds');
 
         $api->resource('locations');
 

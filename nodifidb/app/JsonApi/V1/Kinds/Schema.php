@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Types;
+namespace App\JsonApi\V1\Kinds;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Config;
@@ -13,7 +13,7 @@ class Schema extends SchemaProvider
     /**
      * @var string
      */
-    protected $resourceType = 'types';
+    protected $resourceType = 'kinds';
     protected $schemaHelper;
 
     public function __construct(SchemaFactoryInterface $factory)
@@ -40,7 +40,7 @@ class Schema extends SchemaProvider
      */
     public function getAttributes($resource)
     {
-        $fields = Config::get('jsonapi-v1-schema.types');
+        $fields = Config::get('jsonapi-v1-schema.kinds');
 
         return $this->schemaHelper->configFields($fields, $resource);
     }

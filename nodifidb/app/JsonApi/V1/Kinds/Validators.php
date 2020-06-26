@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Types;
+namespace App\JsonApi\V1\Kinds;
 
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 
