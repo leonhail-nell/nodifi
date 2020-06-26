@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 class Liability extends Model
 {
     protected $fillable = [
-        'type_id',
+        'kind_id',
         'amount_financed',
         'amount_owing',
         'credit_limit',
@@ -37,7 +37,7 @@ class Liability extends Model
      */
     protected $casts = [
         'id'                         => 'integer',
-        'type_id'                    => 'integer',
+        'kind_id'                    => 'integer',
         'amount_financed'            => 'double',
         'amount_owing'               => 'double',
         'credit_limit'               => 'double',

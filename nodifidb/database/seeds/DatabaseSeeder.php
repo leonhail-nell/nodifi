@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(PersonTableSeeder::class);
         $this->call(RolesTableSeeder::class);
-        $this->call(TypesTableSeeder::class);
+        $this->call(KindsTableSeeder::class);
+        $this->call(ValidationRulesTableSeeder::class);
     }
 }

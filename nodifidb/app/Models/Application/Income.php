@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 class Income extends Model
 {
     protected $fillable = [
-        'type_id',
+        'kind_id',
         'lead_employment_type',
         'lead_income_type',
         'abn',
@@ -64,7 +64,7 @@ class Income extends Model
      */
     protected $casts = [
         'id'                                => 'integer',
-        'type_id'                           => 'integer',
+        'kind_id'                           => 'integer',
         'lead_employment_type'              => 'string',
         'lead_income_type'                  => 'string',
         'abn'                               => 'string',
