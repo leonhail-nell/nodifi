@@ -18,7 +18,7 @@ class LayoutsAndSpacesSeeder extends Seeder
     {
         $this->seedSpaces();
         $this->seedLayouts();
-        $this->mapLayoutAndSpaces();
+        $this->seedLayoutSpace();
     }
 
     private function seedSpaces() {
@@ -38,25 +38,7 @@ class LayoutsAndSpacesSeeder extends Seeder
         }
     }
 
-    private function mapLayoutAndSpaces() {
-        $mapping = [
-            1 => [1,2,3],
-            2 => [1,2,3,4],
-            3 => [1,2,3,5],
-            4 => [1,2,3,4,5]
-        ];
-
-        foreach ($mapping as $layout_id => $space_ids) {
-
-            $layout = Layout::find($layout_id);
-
-            foreach ($space_ids as $space_id) {
-                $exists = $layout->spaces()->where('space_id', $space_id)->get()->count() > 0;
-
-                if ($exists) continue;
-
-                $layout->spaces()->save(Space::find($space_id));
-            }
-        }
+    private function seedLayoutSpace() {
+        BaseData::setLayoutSpace();
     }
 }
