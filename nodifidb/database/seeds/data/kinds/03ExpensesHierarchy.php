@@ -1,7 +1,10 @@
 <?php
 
+$modelClass = config('models.tenants.expenses');
+
 return array([
-    'name' => 'expenses',
+    'record_type' => (new $modelClass)->getTable(),
+    'name' => class_basename($modelClass),
     'children' => array(
         [
             'name' => 'Accommodation Expense',

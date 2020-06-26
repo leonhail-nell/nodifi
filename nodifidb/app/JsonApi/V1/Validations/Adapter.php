@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Types;
+namespace App\JsonApi\V1\Validations;
 
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
@@ -9,8 +9,6 @@ use Illuminate\Support\Collection;
 
 class Adapter extends AbstractAdapter
 {
-    protected $defaultPagination = ['limit' => 10];
-    protected $includePaths = [];
 
     /**
      * Mapping of JSON API attribute field names to model keys.
@@ -33,7 +31,7 @@ class Adapter extends AbstractAdapter
      */
     public function __construct(StandardStrategy $paging)
     {
-        parent::__construct(new \App\Models\Application\Type(), $paging);
+        parent::__construct(new \App\Models\Application\Validation(), $paging);
     }
 
     /**
@@ -44,16 +42,6 @@ class Adapter extends AbstractAdapter
     protected function filter($query, Collection $filters)
     {
         $this->filterWithScopes($query, $filters);
-    }
-
-    protected function children()
-    {
-        return $this->hasMany();
-    }
-
-    protected function parent()
-    {
-        return $this->belongsTo();
     }
 
 }

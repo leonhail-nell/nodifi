@@ -144,4 +144,9 @@ class Adapter extends AbstractAdapter
     {
         return $this->hasMany();
     }
+
+    protected function validations()
+    {
+        return $this->hasMany();
+    }
 }
