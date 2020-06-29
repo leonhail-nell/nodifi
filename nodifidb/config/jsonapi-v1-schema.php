@@ -1055,8 +1055,28 @@ return [
 
     // flex
     'flx1_flows' => [
+        'slug' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'description' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'controller' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
         'config' => [
             'type' => 'json',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'string',
             'validation' => ''
         ],
     ],
