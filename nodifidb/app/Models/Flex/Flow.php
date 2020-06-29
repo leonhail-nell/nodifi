@@ -11,6 +11,13 @@ class Flow extends FlexModel
      */
     protected $table = "{prefix}flows";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['slug', 'description', 'controller'];
+
     public function steps() {
         return $this->hasMany("$this->modelPath\Step");
     }
@@ -23,7 +30,7 @@ class Flow extends FlexModel
         return $this->hasManyThrough("$this->modelPath\StepStatus", "$this->modelPath\Step");
     }
 
-    public static function config($id = null) {
+    public static function configuration($id = null) {
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
 
