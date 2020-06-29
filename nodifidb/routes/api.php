@@ -49,7 +49,7 @@ Route::middleware('tenancy')->group(function () {
             $relation->hasMany('users');
         });
 
-        $api->resource('types');
+        $api->resource('kinds');
 
         $api->resource('locations');
 
@@ -171,12 +171,14 @@ Route::middleware('tenancy')->group(function () {
         });
 
         $api->resource('visas');
-        
+
         // flex
         $api->resource('flows');
+        $api->resource('statuses')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('step');
+            $relation->hasOne('flow');
+        });
 
     });
 });
-
-
-

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e415ca4a508c4c30d142b91df68c699",
+    "content-hash": "33782cfe40c1fe5da996920e7fff955d",
     "packages": [
         {
             "name": "cloudcreativity/laravel-json-api",

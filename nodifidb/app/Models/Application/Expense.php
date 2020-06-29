@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 class Expense extends Model
 {
     protected $fillable = [
-        'type_id',
+        'kind_id',
         'lead_expense_type',
         'expense_group',
         'payment_amount',
@@ -42,7 +42,7 @@ class Expense extends Model
      */
     protected $casts = [
         'id'                           => 'integer',
-        'type_id'                      => 'integer',
+        'kind_id'                      => 'integer',
         'lead_expense_type'            => 'string',
         'expense_group'                => 'string',
         'payment_amount'               => 'double',

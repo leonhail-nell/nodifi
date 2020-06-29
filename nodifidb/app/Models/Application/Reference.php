@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Reference extends Model
 {
     protected $fillable = [
-        'type_id',
+        'kind_id',
         'business_name',
         'email',
         'is_business',
@@ -30,7 +30,7 @@ class Reference extends Model
      */
     protected $casts = [
         'id'         => 'integer',
-        'type_id'    => 'integer',
+        'kind_id'    => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

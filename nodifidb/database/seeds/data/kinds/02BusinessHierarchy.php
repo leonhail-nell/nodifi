@@ -1,7 +1,10 @@
 <?php
 
+$modelClass = config('models.tenants.businesses');
+
 return array([
-    'name' => 'businesses',
+    'record_type' => (new $modelClass)->getTable(),
+    'name' => class_basename($modelClass),
     'children' => array(
         ['name' => 'Company'],
         ['name' => 'Partnership'],

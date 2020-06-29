@@ -148,7 +148,7 @@ return [
         ],
     ],
     'businesses' => [
-        'type_id' => [
+        'kind_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -210,7 +210,7 @@ return [
         ]
     ],
     'expenses' => [
-        'type_id' => [
+        'kind_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -310,7 +310,7 @@ return [
         ],
     ],
     'incomes' => [
-        'type_id' => [
+        'kind_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -476,7 +476,7 @@ return [
         ],
     ],
     'liabilities' => [
-        'type_id' => [
+        'kind_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -680,7 +680,7 @@ return [
         ],
     ],
     'people' => [
-        'type_id' => [
+        'kind_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -798,7 +798,7 @@ return [
         ],
     ],
     'purchases' => [
-        'type_id' => [
+        'kind_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -916,7 +916,7 @@ return [
         ]
     ],
     'references' => [
-        'type_id' => [
+        'kind_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -964,12 +964,12 @@ return [
             'validation' => '',
         ]
     ],
-    'types' => [
+    'kinds' => [
         'name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'parent_type_id' => [
+        'parent_kind_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -1055,8 +1055,58 @@ return [
 
     // flex
     'flx1_flows' => [
+        'slug' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'description' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'controller' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
         'config' => [
             'type' => 'json',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+    ],
+
+    'flx1_flow_statuses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'flow_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'current_step' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+    ],
+
+    'flx1_step_statuses' => [
+        'flow_status_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'step_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'value' => [
+            'type' => 'string',
             'validation' => ''
         ],
     ],

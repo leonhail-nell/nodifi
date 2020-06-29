@@ -45,7 +45,7 @@ class GenerateConfig extends Command
         $tenant = tenancy()->find($tenantId);
         tenancy()->initialize($tenant);
 
-        $config = Flow::config($flowId);
+        $config = Flow::configuration($flowId);
 
         $flow = Flow::find($flowId);
         $flow->config = $config;

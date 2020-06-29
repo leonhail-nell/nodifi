@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Purchase extends Model
 {
     protected $fillable = [
-        'type_id',
+        'kind_id',
         'purchase_price',
         'cash_deposit',
         'trade_in_amount',
@@ -50,7 +50,7 @@ class Purchase extends Model
      */
     protected $casts = [
         'id'                      => 'integer',
-        'type_id'                 => 'integer',
+        'kind_id'                 => 'integer',
         'purchase_price'          => 'double',
         'cash_deposit'            => 'double',
         'trade_in_amount'         => 'double',
