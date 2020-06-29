@@ -1053,11 +1053,19 @@ return [
         ],
     ],
 
-    // flex
-    'flx1_flows' => [
-        'config' => [
-            'type' => 'json',
-            'validation' => ''
+    'flex' => [
+        'blocks' => [],
+        'components' => [],
+        'flows' => [
+            'config' => [
+                'type' => 'json',
+                'validation' => ''
+            ],
         ],
+        'layouts' => [],
+        'settings' => [],
+        'spaces' => [],
+        'steps' => [],
+        'subscriptions' => [],
     ],
 ];

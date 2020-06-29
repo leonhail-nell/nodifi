@@ -171,12 +171,53 @@ Route::middleware('tenancy')->group(function () {
         });
 
         $api->resource('visas');
-        
-        // flex
-        $api->resource('flows');
 
+        // flex
+        $api->resource('blocks')->relationships(function ($relation) {
+            $relation()->hasOne('step');
+            $relation()->hasOne('component');
+            $relation()->hasOne('space');
+            $relation()->hasMany('settings');
+            $relation()->hasMany('subscriptions');
+        });
+
+
+        $api->resource('components')->relationships(function ($relation) {
+            $relation()->hasMany('blocks');
+        });
+
+
+        $api->resource('flows')->relationships(function ($relation) {
+            $relation()->hasMany('steps');
+        });
+
+
+        $api->resource('layouts')->relationships(function ($relation) {
+            $relation()->hasMany('steps');
+            $relation()->hasMany('spaces');
+        });
+
+
+        $api->resource('settings')->relationships(function ($relation) {
+            $relation()->hasOne('block');
+        });
+
+
+        $api->resource('spaces')->relationships(function ($relation) {
+            $relation()->hasMany('blocks');
+            $relation()->hasMany('layouts');
+        });
+
+
+        $api->resource('steps')->relationships(function ($relation) {
+            $relation()->hasOne('flow');
+            $relation()->hasOne('layout');
+            $relation()->hasMany('blocks');
+        });
+
+
+        $api->resource('subscriptions')->relationships(function ($relation) {
+            $relation()->hasMany('blocks');
+        });
     });
 });
-
-
-
