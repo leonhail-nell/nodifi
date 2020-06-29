@@ -51,8 +51,10 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if ($this->isJsonApi($request, $exception)) {
-            return $this->renderJsonApi($request, $exception);
+        if (config('app.env') === 'production') {
+            if ($this->isJsonApi($request, $exception)) {
+                return $this->renderJsonApi($request, $exception);
+            }
         }
 
         return parent::render($request, $exception);

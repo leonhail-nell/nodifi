@@ -171,12 +171,14 @@ Route::middleware('tenancy')->group(function () {
         });
 
         $api->resource('visas');
-        
+
         // flex
         $api->resource('flows');
+        $api->resource('statuses')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('step');
+            $relation->hasOne('flow');
+        });
 
     });
 });
-
-
-
