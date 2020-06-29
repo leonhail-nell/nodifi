@@ -2,7 +2,12 @@
 
 namespace Database\Seeds\Flex\V1\Bits;
 
-class LayoutsAndSpacesSeeder extends BaseSeeder
+use Illuminate\Database\Seeder;
+use Database\Seeds\Flex\V1\Bits\BaseData;
+use App\Models\Flex\Layout;
+use App\Models\Flex\Space;
+
+class LayoutsAndSpacesSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -11,39 +16,29 @@ class LayoutsAndSpacesSeeder extends BaseSeeder
      */
     public function run()
     {
-        $this->seedLayouts();
         $this->seedSpaces();
-        $this->mapLayoutAndSpaces();
-    }
-
-    private function seedLayouts() {
-        $this->insert('layouts', $this->layouts);
+        $this->seedLayouts();
+        $this->seedLayoutSpace();
     }
 
     private function seedSpaces() {
-        $this->insert('spaces', $this->spaces);
+        $spaces = BaseData::SPACES;
+
+        foreach ($spaces as $space) {
+            (Space::firstOrNew($space))->save();
+        }
     }
 
-    private function mapLayoutAndSpaces() {
-        $mapping = [
-            'FullWidth1'    => ['Header', 'Footer', 'Page'],
-            'LeftSideBar1'  => ['Header', 'Footer', 'Page', 'LeftSideBar',],
-            'RightSideBar1' => ['Header', 'Footer', 'Page', 'RightSideBar'],
-            'DualSideBar1'  => ['Header', 'Footer', 'Page', 'LeftSideBar', 'RightSideBar'],
-        ];
+    private function seedLayouts()
+    {
+        $layouts = BaseData::LAYOUTS;
 
-        $layout_spaces = [];
-        foreach ($mapping as $layout => $spaces)
-        {
-            $layout_id = $this->get('layouts', ['name' => $layout])->id;
-
-            foreach ($spaces as $space)
-            {
-                $space_id = $this->get('spaces', ['name' => $space])->id;
-                $layout_spaces[] = ['layout_id' => $layout_id, 'space_id' => $space_id];
-            }
+        foreach ($layouts as $layout) {
+            (Layout::firstOrNew($layout))->save();
         }
+    }
 
-        $this->insert('layout_space', $layout_spaces);
+    private function seedLayoutSpace() {
+        BaseData::setLayoutSpace();
     }
 }

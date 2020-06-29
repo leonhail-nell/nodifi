@@ -41,7 +41,9 @@ class Validators extends AbstractValidators
     protected function rules($record = null): array
     {
         return [
-            //
+            'subclass' => 'nullable|string|max:80',
+            'name' => 'nullable|string|max:255',
+            'home_affairs_url' => 'nullable|string|max:255',
         ];
     }
 

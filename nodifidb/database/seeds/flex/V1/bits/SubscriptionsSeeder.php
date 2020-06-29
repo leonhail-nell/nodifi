@@ -2,7 +2,10 @@
 
 namespace Database\Seeds\Flex\V1\Bits;
 
-class SubscriptionsSeeder extends BaseSeeder
+use Illuminate\Database\Seeder;
+use Database\Seeds\Flex\V1\Bits\BaseData;
+use App\Models\Flex\Subscription;
+class SubscriptionsSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -11,6 +14,10 @@ class SubscriptionsSeeder extends BaseSeeder
      */
     public function run()
     {
-        $this->insert('subscriptions', $this->subscriptions);
+        $subscriptions = BaseData::SUBSCRIPTIONS;
+
+        foreach ($subscriptions as $subscription) {
+            (Subscription::firstOrNew($subscription))->save();
+        }
     }
 }

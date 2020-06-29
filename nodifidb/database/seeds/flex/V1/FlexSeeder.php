@@ -3,7 +3,6 @@
 use Illuminate\Database\Seeder;
 use Database\Seeds\Flex\V1\Bits\ComponentsSeeder;
 use Database\Seeds\Flex\V1\Bits\LayoutsAndSpacesSeeder;
-use Database\Seeds\Flex\V1\Bits\MainTablesSeeder;
 use Database\Seeds\Flex\V1\Bits\SubscriptionsSeeder;
 
 class FlexSeeder extends Seeder {
@@ -13,7 +12,6 @@ class FlexSeeder extends Seeder {
             ComponentsSeeder::class,
             LayoutsAndSpacesSeeder::class,
             SubscriptionsSeeder::class,
-            MainTablesSeeder::class,
         ]);
     }
 }

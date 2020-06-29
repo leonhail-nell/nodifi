@@ -12,6 +12,6 @@ class Setting extends FlexModel
     protected $table = "{prefix}settings";
 
     public function block() {
-        return $this->belongsTo("$this->modelPath/Block");
+        return $this->belongsTo("$this->modelPath\Block");
     }
 }

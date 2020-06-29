@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use App\Helpers\Console;
+use App\Http\Helpers\Console;
 use App\Models\Flex\Flow;
 
 class GenerateConfig extends Command
@@ -13,7 +13,7 @@ class GenerateConfig extends Command
      *
      * @var string
      */
-    protected $signature = 'flow:config {--tenant=} {--id=}'; // or use an arg instead of an opt
+    protected $signature = 'flow:config {--tenants=} {--id=}'; // or use an arg instead of an opt
 
     /**
      * The console command description.
@@ -39,19 +39,19 @@ class GenerateConfig extends Command
      */
     public function handle()
     {
-        $tenantDomain = $this->option('tenant');
+        $tenantId = $this->option('tenants');
         $flowId = $this->option('id');
 
-        $tenant = tenancy()->findByDomain($tenantDomain);
+        $tenant = tenancy()->find($tenantId);
         tenancy()->initialize($tenant);
 
         $config = Flow::config($flowId);
-        
+
         $flow = Flow::find($flowId);
         $flow->config = $config;
 
         if ($flow->save()) {
-            Console::success("Success: Config generated for tenant: {$tenantDomain} and saved in flows.config record with id: {$flowId}.");
+            Console::success("Success: Config generated for tenant: {$tenantId} and saved in flows.config record with id: {$flowId}.");
         } else {
             Console::alert("Config was not saved.");
         }

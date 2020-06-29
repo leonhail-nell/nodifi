@@ -166,6 +166,15 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\Expense');
     }
 
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->hasMany('\App\Models\Application\Validation');
+    }
+
     /*
      *  groups
      * */
@@ -173,6 +182,16 @@ class Application extends Model
     public function group()
     {
         return $this->belongsTo('\App\Models\Application\Group');
+    }
+
+    public function flowStatuses()
+    {
+        return $this->hasMany('App\Models\Flex\FlowStatus');
+    }
+
+    public function stepStatuses()
+    {
+        return $this->hasManyThrough('App\Models\Flex\StepStatus', 'App\Models\Flex\FlowStatus');
     }
 
     /**
