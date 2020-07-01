@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\Types;
+namespace App\JsonApi\V1\StepStatuses;
 
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
@@ -33,7 +33,7 @@ class Adapter extends AbstractAdapter
      */
     public function __construct(StandardStrategy $paging)
     {
-        parent::__construct(new \App\Models\Application\Type(), $paging);
+        parent::__construct(new \App\Models\Flex\StepStatus(), $paging);
     }
 
     /**
@@ -45,15 +45,4 @@ class Adapter extends AbstractAdapter
     {
         $this->filterWithScopes($query, $filters);
     }
-
-    protected function children()
-    {
-        return $this->hasMany();
-    }
-
-    protected function parent()
-    {
-        return $this->belongsTo();
-    }
-
 }

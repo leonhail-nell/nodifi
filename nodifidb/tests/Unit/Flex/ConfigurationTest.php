@@ -36,7 +36,7 @@ class ConfigurationTest extends TestCase
 
         $flow = Flow::where('slug', 'flex-1-test-1')->first();
 
-        Storage::disk('local')->put($fileOutputPath, Flow::config($flow->id));
+        Storage::disk('local')->put($fileOutputPath, Flow::configuration($flow->id));
 
         Console::info("File output: ".Storage::url("app/$fileOutputPath"));
 

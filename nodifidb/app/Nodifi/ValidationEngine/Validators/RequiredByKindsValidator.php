@@ -44,7 +44,7 @@ class RequiredByKindsValidator implements ValidatorInterface
             $data['kinds'] = [ $data['kinds'] ];
         }
         if (!is_array($data['fields'])) {
-            $data['kinds'] = [ $data['kinds'] ];
+            $data['fields'] = [ $data['fields'] ];
         }
 
         // Get all types for this rule, then check if the resource has one of those types.
@@ -56,7 +56,9 @@ class RequiredByKindsValidator implements ValidatorInterface
                 break;
             }
         }
-
+        
+		Log::debug($data['fields']);
+		
         // If the resource has the type, check to see if the field is set.
         if ($resourceKind) {
             $fields = $data['fields'];

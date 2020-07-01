@@ -1,7 +1,10 @@
 <?php
 
+$modelClass = config('models.tenants.liabilities');
+
 return array([
-    'name' => 'liabilities',
+    'record_type' => (new $modelClass)->getTable(),
+    'name' => class_basename($modelClass),
     'children' => array(
         [
             'name' => 'Cards & Credit',

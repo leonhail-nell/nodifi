@@ -1,7 +1,10 @@
 <?php
 
+$modelClass = config('models.tenants.incomes');
+
 return array([
-    'name' => 'incomes',
+    'record_type' => (new $modelClass)->getTable(),
+    'name' => class_basename($modelClass),
     'children' => array(
         [
             'name' => 'Centrelink',

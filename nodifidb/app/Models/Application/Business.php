@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Business extends Model
 {
     protected $fillable = [
-        'type_id',
+        'kind_id',
         'business_legal_name',
         'abn_number',
         'acn_number',
@@ -36,7 +36,7 @@ class Business extends Model
      */
     protected $casts = [
         'id'                                => 'integer',
-        'type_id'                           => 'integer',
+        'kind_id'                           => 'integer',
         'business_legal_name'               => 'string',
         'abn_number'                        => 'string',
         'acn_number'                        => 'string',
