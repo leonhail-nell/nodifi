@@ -40,7 +40,7 @@ class Schema extends SchemaProvider
      */
     public function getAttributes($resource)
     {
-        $fields = Config::get("jsonapi-v1-schema.flx1_{$this->resourceType}");
+        $fields = Config::get("jsonapi-v1-schema.flex.{$this->resourceType}");
 
         return $this->schemaHelper->configFields($fields, $resource);
     }
@@ -55,13 +55,13 @@ class Schema extends SchemaProvider
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
-            // 'steps' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->steps;
-            //     },
-            // ],
+            'steps' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->steps;
+                },
+            ],
         ];
     }
 }
