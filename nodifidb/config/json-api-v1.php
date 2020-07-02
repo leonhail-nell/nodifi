@@ -76,7 +76,14 @@ return [
         'visas' => \App\Models\Application\Visa::class,
 
         // flex
+        'blocks' => \App\Models\Flex\Block::class,
+        'components' => \App\Models\Flex\Component::class,
         'flows' => \App\Models\Flex\Flow::class,
+        'layouts' => \App\Models\Flex\Layout::class,
+        'settings' => \App\Models\Flex\Setting::class,
+        'spaces' => \App\Models\Flex\Space::class,
+        'steps' => \App\Models\Flex\Step::class,
+        'subscriptions' => \App\Models\Flex\Subscription::class,
     ],
 
     /*
