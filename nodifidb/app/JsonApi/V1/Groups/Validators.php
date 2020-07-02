@@ -14,7 +14,9 @@ class Validators extends AbstractValidators
      * @var string[]|null
      *      the allowed paths, an empty array for none allowed, or null to allow all paths.
      */
-    protected $allowedIncludePaths = [];
+    protected $allowedIncludePaths = [
+        'users',
+    ];
 
     /**
      * The sort field names a client is allowed send.
