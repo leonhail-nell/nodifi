@@ -11,6 +11,13 @@ class Block extends FlexModel
      */
     protected $table = "{prefix}blocks";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */'order'];
+
     public function settings() {
         return $this->hasMany("$this->modelPath\Setting");
     }

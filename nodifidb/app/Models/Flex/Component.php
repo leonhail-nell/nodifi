@@ -11,6 +11,13 @@ class Component extends FlexModel
      */
     protected $table = "{prefix}components";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['name'];
+
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");
     }
