@@ -48,13 +48,13 @@ class Schema extends SchemaProvider
     public function getIncludePaths()
     {
         return [
-            'address',
-            'application',
-            'businesses',
-            'expenses',
-            'incomes',
-            'liabilities',
-            'people'
+            // 'address',
+            // 'application',
+            // 'businesses',
+            // 'expenses',
+            // 'incomes',
+            // 'liabilities',
+            // 'people'
         ];
     }
 
