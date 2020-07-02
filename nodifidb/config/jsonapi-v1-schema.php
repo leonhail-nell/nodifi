@@ -1053,61 +1053,19 @@ return [
         ],
     ],
 
-    // flex
-    'flx1_flows' => [
-        'slug' => [
-            'type' => 'string',
-            'validation' => '',
+    'flex' => [
+        'blocks' => [],
+        'components' => [],
+        'flows' => [
+            'config' => [
+                'type' => 'json',
+                'validation' => ''
+            ],
         ],
-        'description' => [
-            'type' => 'string',
-            'validation' => '',
-        ],
-        'controller' => [
-            'type' => 'string',
-            'validation' => '',
-        ],
-        'config' => [
-            'type' => 'json',
-            'validation' => '',
-        ],
-        'created_at' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'updated_at' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-    ],
-
-    'flx1_flow_statuses' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'flow_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'current_step' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-    ],
-
-    'flx1_step_statuses' => [
-        'flow_status_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'step_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'value' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
+        'layouts' => [],
+        'settings' => [],
+        'spaces' => [],
+        'steps' => [],
+        'subscriptions' => [],
     ],
 ];
