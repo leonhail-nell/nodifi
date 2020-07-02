@@ -10,9 +10,12 @@ use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use App\Http\Helpers\JsonApi\Adapter as Helper;
 
 class Adapter extends AbstractAdapter
 {
+    private $resource = 'applications';
+
     protected $defaultPagination = ['limit' => 10];
     protected $includePaths = [
         'addresses',
@@ -63,7 +66,9 @@ class Adapter extends AbstractAdapter
     {
         $resources = new Resources();
         $query = $resources->groupedResult($query, new Application());
-        $this->filterWithScopes($query, $filters);
+
+        Helper::filterFields($this->resource, $query, $filters);
+        // $this->filterWithScopes($query, $filters);
     }
 
     protected function createRecord(ResourceObject $resource)

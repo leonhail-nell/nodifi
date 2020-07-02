@@ -1053,6 +1053,7 @@ return [
         ],
     ],
 
+    // flex
     'flex' => [
         'blocks' => [
             'step_id' => [

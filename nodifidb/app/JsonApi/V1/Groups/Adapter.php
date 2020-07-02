@@ -9,9 +9,12 @@ use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use App\Http\Helpers\JsonApi\Adapter as Helper;
 
 class Adapter extends AbstractAdapter
 {
+    private $resource = 'groups';
+
     protected $defaultPagination = ['limit' => 10];
     protected $includePaths = [
         'users',
@@ -51,7 +54,8 @@ class Adapter extends AbstractAdapter
         $resources = new Resources();
         $query = $resources->groupedResult($query, new Group());
 
-        $this->filterWithScopes($query, $filters);
+        Helper::filterFields($this->resource, $query, $filters);
+        // $this->filterWithScopes($query, $filters);
     }
 
     protected function users()

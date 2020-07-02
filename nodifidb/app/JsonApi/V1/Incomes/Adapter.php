@@ -6,9 +6,12 @@ use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use App\Http\Helpers\JsonApi\Adapter as Helper;
 
 class Adapter extends AbstractAdapter
 {
+    private $resource = 'incomes';
+
     protected $defaultPagination = ['limit' => 10];
     protected $includePaths = [
         'application',
@@ -48,7 +51,8 @@ class Adapter extends AbstractAdapter
      */
     protected function filter($query, Collection $filters)
     {
-        $this->filterWithScopes($query, $filters);
+        Helper::filterFields($this->resource, $query, $filters);
+        // $this->filterWithScopes($query, $filters);
     }
 
     protected function application()

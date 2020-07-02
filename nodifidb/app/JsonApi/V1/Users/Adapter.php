@@ -13,9 +13,12 @@ use Illuminate\Support\Facades\Hash;
 use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use Neomerx\JsonApi\Exceptions\JsonApiException;
+use App\Http\Helpers\JsonApi\Adapter as Helper;
 
 class Adapter extends AbstractAdapter
 {
+    private $resource = 'users';
+
     protected $defaultPagination = ['limit' => 10];
     protected $includePaths = [
         'application',
@@ -56,7 +59,8 @@ class Adapter extends AbstractAdapter
     {
         $resources = new Resources();
         $query = $resources->groupedResult($query, new User());
-        $this->filterWithScopes($query, $filters);
+        Helper::filterFields($this->resource, $query, $filters);
+        // $this->filterWithScopes($query, $filters);
     }
 
     protected function applications()
