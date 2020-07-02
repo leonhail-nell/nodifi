@@ -1053,61 +1053,166 @@ return [
         ],
     ],
 
-    // flex
-    'flx1_flows' => [
-        'slug' => [
-            'type' => 'string',
-            'validation' => '',
+    'flex' => [
+        'blocks' => [
+            'step_id' => [
+                'type' => 'integer',
+                'validation' => '',
+            ],
+            'component_id' => [
+                'type' => 'integer',
+                'validation' => '',
+            ],
+            'space_id' => [
+                'type' => 'integer',
+                'validation' => '',
+            ],
+            'order' => [
+                'type' => 'integer',
+                'validation' => '',
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
         ],
-        'description' => [
-            'type' => 'string',
-            'validation' => '',
+        'components' => [
+            'name' => [
+                'type' => 'sring',
+                'validation' => '',
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
         ],
-        'controller' => [
-            'type' => 'string',
-            'validation' => '',
+        'flows' => [
+            'slug' => [
+                'type' => 'string',
+                'validation' => '',
+            ],
+            'description' => [
+                'type' => 'string',
+                'validation' => '',
+            ],
+            'controller' => [
+                'type' => 'string',
+                'validation' => '',
+            ],
+            'config' => [
+                'type' => 'json',
+                'validation' => '',
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
         ],
-        'config' => [
-            'type' => 'json',
-            'validation' => '',
+        'layouts' => [
+            'name' => [
+                'type' => 'sring',
+                'validation' => '',
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
         ],
-        'created_at' => [
-            'type' => 'string',
-            'validation' => ''
+        'settings' => [
+            'block_id' => [
+                'type' => 'integer',
+                'validation' => '',
+            ],
+            'name' => [
+                'type' => 'string',
+                'validation' => '',
+            ],
+            'value' => [
+                'type' => 'string',
+                'validation' => '',
+            ],
+            'context' => [
+                'type' => 'string',
+                'validation' => '',
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
         ],
-        'updated_at' => [
-            'type' => 'string',
-            'validation' => ''
+        'spaces' => [
+            'name' => [
+                'type' => 'sring',
+                'validation' => '',
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
         ],
-    ],
-
-    'flx1_flow_statuses' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
+        'steps' => [
+            'flow_id' => [
+                'type' => 'integer',
+                'validation' => ''
+            ],
+            'layout_id' => [
+                'type' => 'integer',
+                'validation' => ''
+            ],
+            'index' => [
+                'type' => 'integer',
+                'validation' => ''
+            ],
+            'name' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
         ],
-        'flow_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'current_step' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-    ],
-
-    'flx1_step_statuses' => [
-        'flow_status_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'step_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'value' => [
-            'type' => 'string',
-            'validation' => ''
+        'subscriptions' => [
+            'name' => [
+                'type' => 'sring',
+                'validation' => '',
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
         ],
     ],
 ];
