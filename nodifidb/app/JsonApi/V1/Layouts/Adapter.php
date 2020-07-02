@@ -45,4 +45,13 @@ class Adapter extends AbstractAdapter
     {
         $this->filterWithScopes($query, $filters);
     }
+
+    protected function steps()
+    {
+        return $this->hasMany();
+    }
+    protected function spaces()
+    {
+        return $this->hasMany();
+    }
 }

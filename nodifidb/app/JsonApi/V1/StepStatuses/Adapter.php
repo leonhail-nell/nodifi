@@ -45,4 +45,25 @@ class Adapter extends AbstractAdapter
     {
         $this->filterWithScopes($query, $filters);
     }
+
+    protected function flowStatus()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function step()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function flow()
+    {
+        return $this->hasOne();
+    }
+
+    protected function application()
+    {
+        return $this->hasOne();
+    }
+
 }
