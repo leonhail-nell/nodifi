@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 
 class Adapter extends AbstractAdapter
 {
-    protected $defaultPagination = ['limit' => 10];
+    protected $defaultPagination = ['limit' => 15];
     protected $includePaths = [
         'users',
     ];

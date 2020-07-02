@@ -16,7 +16,7 @@ use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 class Adapter extends AbstractAdapter
 {
-    protected $defaultPagination = ['limit' => 10];
+    protected $defaultPagination = ['limit' => 15];
     protected $includePaths = [
         'application',
         'role',
