@@ -62,6 +62,20 @@ class Schema extends SchemaProvider
                     return $resource->steps;
                 },
             ],
+            'flow-statuses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->statuses;
+                },
+            ],
+            'step-statuses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->stepStatuses;
+                },
+            ],
         ];
     }
 }

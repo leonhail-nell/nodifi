@@ -66,6 +66,8 @@ Route::middleware('tenancy')->group(function () {
             $relation->hasMany('businesses');
             $relation->hasMany('references');
             $relation->hasMany('validations')->readOnly();
+            $relation->hasMany('flow-statuses');
+            $relation->hasMany('step-statuses');
         })->routes(function ($applications) {
             $applications->get('{record}/validate', 'ValidationController@validateApplication');
         });
@@ -171,6 +173,7 @@ Route::middleware('tenancy')->group(function () {
         });
 
         $api->resource('visas');
+
         // flex
         $api->resource('blocks')->relationships(function ($relation) {
             $relation->hasOne('step');
@@ -180,7 +183,6 @@ Route::middleware('tenancy')->group(function () {
             $relation->hasMany('subscriptions');
         });
 
-
         $api->resource('components')->relationships(function ($relation) {
             $relation->hasMany('blocks');
         });
@@ -188,32 +190,43 @@ Route::middleware('tenancy')->group(function () {
 
         $api->resource('flows')->relationships(function ($relation) {
             $relation->hasMany('steps');
+            $relation->hasMany('flow-statuses');
+            $relation->hasMany('step-statuses');
         });
 
+        $api->resource('flow-statuses')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('flow');
+            $relation->hasMany('step-statuses');
+        });
 
         $api->resource('layouts')->relationships(function ($relation) {
             $relation->hasMany('steps');
             $relation->hasMany('spaces');
         });
 
-
         $api->resource('settings')->relationships(function ($relation) {
             $relation->hasOne('block');
         });
-
 
         $api->resource('spaces')->relationships(function ($relation) {
             $relation->hasMany('blocks');
             $relation->hasMany('layouts');
         });
 
-
         $api->resource('steps')->relationships(function ($relation) {
             $relation->hasOne('flow');
             $relation->hasOne('layout');
             $relation->hasMany('blocks');
+            $relation->hasMany('step-statuses');
         });
 
+        $api->resource('step-statuses')->relationships(function ($relation) {
+            $relation->hasOne('flow-status');
+            $relation->hasOne('step');
+            $relation->hasOne('flow');
+            $relation->hasOne('application');
+        });
 
         $api->resource('subscriptions')->relationships(function ($relation) {
             $relation->hasMany('blocks');
