@@ -55,13 +55,27 @@ class Schema extends SchemaProvider
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
-            // 'steps' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->steps;
-            //     },
-            // ],
+            'steps' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->steps;
+                },
+            ],
+            'flow-statuses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->statuses;
+                },
+            ],
+            'step-statuses' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->stepStatuses;
+                },
+            ],
         ];
     }
 }
