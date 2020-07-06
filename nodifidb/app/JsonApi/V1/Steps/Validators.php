@@ -17,6 +17,7 @@ class Validators extends AbstractValidators
         'blocks',
         'flow',
         'layout',
+        'step-statuses',
     ];
 
     /**

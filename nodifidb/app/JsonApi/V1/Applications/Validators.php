@@ -29,6 +29,8 @@ class Validators extends AbstractValidators
         'purchases',
         'references',
         'user',
+        'flow-statuses',
+        'step-statuses',
     ];
 
     /**
