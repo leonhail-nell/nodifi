@@ -1120,6 +1120,28 @@ return [
                 'validation' => ''
             ],
         ],
+        'flow-statuses' => [
+            'application_id' => [
+                'type' => 'integer',
+                'validation' => ''
+            ],
+            'flow_id' => [
+                'type' => 'integer',
+                'validation' => ''
+            ],
+            'current_step' => [
+                'type' => 'integer',
+                'validation' => ''
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+        ],
         'layouts' => [
             'name' => [
                 'type' => 'sring',
@@ -1188,6 +1210,28 @@ return [
                 'validation' => ''
             ],
             'name' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'created_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+            'updated_at' => [
+                'type' => 'string',
+                'validation' => ''
+            ],
+        ],
+        'step-statuses' => [
+            'flow_status_id' => [
+                'type' => 'integer',
+                'validation' => ''
+            ],
+            'step_id' => [
+                'type' => 'integer',
+                'validation' => ''
+            ],
+            'value' => [
                 'type' => 'string',
                 'validation' => ''
             ],
