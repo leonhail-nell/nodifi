@@ -13,7 +13,7 @@ class Schema extends SchemaProvider
     /**
      * @var string
      */
-    protected $resourceType = 'step_statuses';
+    protected $resourceType = 'step-statuses';
     protected $schemaHelper;
 
     public function __construct(SchemaFactoryInterface $factory)
@@ -40,7 +40,7 @@ class Schema extends SchemaProvider
      */
     public function getAttributes($resource)
     {
-        $fields = Config::get("jsonapi-v1-schema.flx1_{$this->resourceType}");
+        $fields = Config::get("jsonapi-v1-schema.flex.{$this->resourceType}");
 
         return $this->schemaHelper->configFields($fields, $resource);
     }
