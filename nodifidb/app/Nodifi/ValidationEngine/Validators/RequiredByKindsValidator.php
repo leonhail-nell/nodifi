@@ -4,7 +4,7 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use Illuminate\Support\Facades\Log;
-use App\Models\Application\Type;
+use App\Models\Application\Kind;
 use Illuminate\Support\Facades\Config;
 
 /**
@@ -48,17 +48,17 @@ class RequiredByKindsValidator implements ValidatorInterface
         }
 
         // Get all types for this rule, then check if the resource has one of those types.
-        $kinds = Type::whereIn('id', $data['kinds'])->get();
+        $kinds = Kind::whereIn('id', $data['kinds'])->get();
         $resourceKind = false;
         foreach ($kinds as $kind) {
-            if ($kind->id === $resource->type_id) {
+            if ($kind->id === $resource->kind_id) {
                 $resourceKind = $kind;
                 break;
             }
         }
-        
+
 		Log::debug($data['fields']);
-		
+
         // If the resource has the type, check to see if the field is set.
         if ($resourceKind) {
             $fields = $data['fields'];

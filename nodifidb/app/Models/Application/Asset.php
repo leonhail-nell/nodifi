@@ -142,6 +142,6 @@ class Asset extends Model
 
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Type', 'type_id');
+        return $this->belongsTo('\App\Models\Application\Kind', 'kind_id');
     }
 }
