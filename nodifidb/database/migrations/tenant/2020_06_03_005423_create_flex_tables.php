@@ -129,6 +129,17 @@ class CreateFlexTables extends Migration
      */
     public function down()
     {
+        Schema::table("{$this->prefix}flow_statuses", function (Blueprint $table) {
+            $table->dropForeign(['application_id']);
+            $table->dropForeign(['flow_id']);
+        });
+        Schema::table("{$this->prefix}step_statuses", function (Blueprint $table) {
+            $table->dropForeign(['flow_status_id']);
+            $table->dropForeign(['step_id']);
+        });
+        Schema::table("{$this->prefix}settings", function (Blueprint $table) {
+            $table->dropForeign(['block_id']);
+        });
         Schema::table("{$this->prefix}block_subscription", function (Blueprint $table) {
             $table->dropForeign(['block_id']);
             $table->dropForeign(['subscription_id']);
