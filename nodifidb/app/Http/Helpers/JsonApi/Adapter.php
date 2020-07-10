@@ -17,18 +17,37 @@ class Adapter
             $fields = Schema::getColumnListing((new $resource)->getTable());
         }
 
-        foreach ($fields as $field) {
-            if ($filter = $filters->get($field)) {
-                $values = explode(',', $filter);
+        foreach ($fields as $field)
+        {
+            $filter = $filters->get($field);
 
-                foreach ($values as $value) {
-                    if (count($values) > 1) {
-                        $query->orWhere($field, '=', $value);
+            if (isset($filter))
+            {
+                $values = array_unique(explode(',', $filter));
+
+                if (count($values) > 1) {
+                    $query->whereIn($field, $values);
+                }
+                else
+                {
+                    // NOTE: not yet able to support multiple operator
+                    // e.g. field1 >= val1 and field1 < val2
+                    $operators = ['>', '>=', '<', '<='];
+                    $operator = array_filter($operators, function($op) use ($values) {
+                        return strpos($values[0], $op) !== false;
+                    });
+
+                    if (empty($operator)) {
+                        $query->where($field, $values);
                     } else {
-                        $query->where($field, $value);
+                        $operator = array_pop($operator);
+                        $values = str_replace($operator, "", array_pop($values));
+                        $query->where($field, $operator, $values);
                     }
                 }
             }
         }
+
+        // dd($query->toSql());
     }
 }

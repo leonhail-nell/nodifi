@@ -33,7 +33,16 @@ class Validators extends AbstractValidators
      * @var string[]|null
      *      the allowed filters, an empty array for none allowed, or null to allow all.
      */
-    protected $allowedFilteringParameters = null;
+    protected $allowedFilteringParameters = [
+        'id',
+        'role_id',
+        'username',
+        'email',
+        'email_verified_at',
+        'remember_token',
+        'created_at',
+        'updated_at',
+    ];
 
     /*
      *  Custom messages

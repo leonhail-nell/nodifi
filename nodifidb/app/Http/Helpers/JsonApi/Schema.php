@@ -23,7 +23,7 @@ class Schema
             case 'date':
             case 'datetime':
             case 'timestamp':
-                $value = $value ? $this->dateFieldFormat($value) : null;
+                $value = $value ? $this->dateFieldFormat($type, $value) : null;
                 break;
             case 'json':
                 $value = $value ? json_decode($value) : null;
@@ -33,8 +33,9 @@ class Schema
         return $value;
     }
 
-    private function dateFieldFormat($value)
+    private function dateFieldFormat($type, $value)
     {
-        return Carbon::parse($value)->format('Y-m-d H:i:s');
+        $time = ($type == 'date') ? '' : ' H:i:s';
+        return Carbon::parse($value)->format('Y-m-d' . $time);
     }
 }

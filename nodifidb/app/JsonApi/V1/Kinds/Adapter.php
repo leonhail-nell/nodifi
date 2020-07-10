@@ -10,7 +10,7 @@ use App\Http\Helpers\JsonApi\Adapter as Helper;
 
 class Adapter extends AbstractAdapter
 {
-    private $resource = 'types';
+    private $resource = 'kinds';
 
     protected $defaultPagination = ['limit' => 10];
     protected $includePaths = [];
