@@ -2,6 +2,10 @@
 
 return [
     'addresses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'street_number' => [
             'type' => 'string',
             'validation' => ''
@@ -48,6 +52,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'group_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'user_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -65,9 +73,29 @@ return [
         'name' => [
             'type' => 'string',
             'validation' => ''
-        ]
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
     ],
     'assets' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'kind_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'address_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'asset_description' => [
             'type' => 'string',
             'validation' => ''
@@ -134,6 +162,10 @@ return [
         ]
     ],
     'boxes' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'folder_id' => [
             'type' => 'string',
             'validation' => ''
@@ -148,6 +180,10 @@ return [
         ],
     ],
     'businesses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -210,6 +246,14 @@ return [
         ]
     ],
     'expenses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'address_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -300,6 +344,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'created_by_user_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -310,6 +358,10 @@ return [
         ],
     ],
     'incomes' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -476,6 +528,10 @@ return [
         ],
     ],
     'liabilities' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -538,6 +594,14 @@ return [
         ],
     ],
     'loans' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'kind_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'lead_purpose' => [
             'type' => 'string',
             'validation' => ''
@@ -654,6 +718,18 @@ return [
         ],
     ],
     'occupancies' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'address_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'person_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'start_date' => [
             'type' => 'datetime',
             'validation' => ''
@@ -680,6 +756,10 @@ return [
         ],
     ],
     'people' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -798,6 +878,10 @@ return [
         ],
     ],
     'purchases' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -916,7 +1000,19 @@ return [
         ]
     ],
     'references' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'person_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'address_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -941,7 +1037,7 @@ return [
             'validation' => ''
         ],
         'date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'relationship' => [
@@ -973,8 +1069,8 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
-        'app_object_id' => [
-            'type' => 'integer',
+        'record_type' => [
+            'type' => 'string',
             'validation' => ''
         ],
         'deactivated_at' => [
@@ -1007,6 +1103,10 @@ return [
             'type' => 'datetime',
             'validation' => '',
         ],
+        'remember_token' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -1017,6 +1117,14 @@ return [
         ],
     ],
     'validations' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'validation_rule_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'validatable_type' => [
             'type' => 'string',
             'validation' => '',
@@ -1035,6 +1143,14 @@ return [
         ],
         'message' => [
             'type' => 'string',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => '',
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
             'validation' => '',
         ],
     ],
@@ -1073,11 +1189,11 @@ return [
                 'validation' => '',
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1087,11 +1203,11 @@ return [
                 'validation' => '',
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1109,15 +1225,15 @@ return [
                 'validation' => '',
             ],
             'config' => [
-                'type' => 'json',
+                'type' => 'string',
                 'validation' => '',
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1135,11 +1251,11 @@ return [
                 'validation' => ''
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1149,11 +1265,11 @@ return [
                 'validation' => '',
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1175,11 +1291,11 @@ return [
                 'validation' => '',
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1189,11 +1305,11 @@ return [
                 'validation' => '',
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1215,11 +1331,11 @@ return [
                 'validation' => ''
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1237,11 +1353,11 @@ return [
                 'validation' => ''
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
@@ -1251,11 +1367,11 @@ return [
                 'validation' => '',
             ],
             'created_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
             'updated_at' => [
-                'type' => 'string',
+                'type' => 'datetime',
                 'validation' => ''
             ],
         ],
