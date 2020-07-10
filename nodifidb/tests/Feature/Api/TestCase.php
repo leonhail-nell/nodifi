@@ -71,4 +71,34 @@ abstract class TestCase extends BaseTestCase
 
         Console::info("\n\n$tenantDomain deleted.");
     }
+
+    /**
+     * @param resource String e.g. 'flows'
+     * @param args Array e.g. ['field1' => array('val1', 'val2'), 'field2' => array('val1', 'val2'), ...]
+     * @param namespace String (opt) e.g. 'api/v1'
+     *
+     * returns response
+     */
+    protected function filter($resource, $params, $namespace = null)
+    {
+        $namespace = is_null($namespace) ? $this->namespace : $namespace;
+
+        $parameters = [];
+        foreach ($params as $field => $values)
+        {
+            $values = array_map(function($value) {
+                return urlencode($value);
+            }, $values);
+
+            $values = implode(',', $values);
+            $parameters[] = "filter[$field]=$values";
+        }
+        $parameters = implode('&', $parameters);
+        $api = "$namespace/$resource?$parameters";
+
+        Console::info("Resource: $resource");
+        Console::info("URL: " . url()->current() . '/' . $api);
+
+        return $this->getJson($api, $this->headers);
+    }
 }
