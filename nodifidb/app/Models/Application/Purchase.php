@@ -93,6 +93,15 @@ class Purchase extends Model
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
     public static function getRelated()
     {
         return [
