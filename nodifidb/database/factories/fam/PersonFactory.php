@@ -1,0 +1,57 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+use App\Models\Application\Person;
+use App\Models\Application\Application;
+use App\Models\Application\Kind;
+use Illuminate\Support\Str;
+use Faker\Generator as Faker;
+
+/*
+|--------------------------------------------------------------------------
+| Model Factories
+|--------------------------------------------------------------------------
+|
+| This directory should contain each of the model factory definitions for
+| your application. Factories provide a convenient way to generate new
+| model instances for testing / seeding your application's database.
+|
+*/
+
+$factory->define(Person::class, function (Faker $faker) {
+    return [
+        'first_name' => $faker->firstName,
+        'last_name' => $faker->lastName,
+        'date_of_birth' => $faker->date(),
+        'marital_status' => $faker->randomElement(['single', 'married', 'divorced']),
+        'number_of_dependants' => 0,
+        'age_of_dependants' => $faker->randomDigit,
+        'mobile_phone' => $faker->phoneNumber,
+        'other_phone' => $faker->phoneNumber,
+        'email' => $faker->unique()->safeEmail,
+        'primary_country_of_citizenship' => $faker->country,
+        'secondary_country_of_citizenship' => $faker->country,
+        'visa_sub_class_id' => $faker->ean8,
+        'visa_expiry_date' => $faker->date(),
+        'previous_bankrupt' => $faker->randomElement(['yes', 'no']),
+        'bankruptcy_status' => $faker->randomElement(['n/a', 'in progress']),
+        'bankruptcy_declared_date' => $faker->date(),
+        'bankruptcy_discharge_date' => $faker->date(),
+        'medicare_number' => $faker->ean13,
+        'drivers_licence_state' => $faker->state,
+        'drivers_licence_number' => $faker->ean8,
+        'drivers_licence_card_number' => $faker->isbn13,
+        'drivers_licence_expiry' => $faker->date(),
+        'passport_number' => $faker->isbn13,
+        'passport_expiry' => $faker->date(),
+        'gender' => $faker->randomDigit, // why is diz integer lol
+        'credit_status' => $faker->word,
+    ];
+});
+
+$factory->afterCreating(Person::class, function ($resource) {
+    $resource->application()->associate(factory(Application::class)->create());
+    $resource->kind()->associate(factory(Kind::class)->create());
+
+    $resource->save();
+});
