@@ -70,6 +70,15 @@ class Reference extends Model
         return $this->belongsTo('\App\Models\Application\Person');
     }
 
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
     public static function getRelated()
     {
         return [
