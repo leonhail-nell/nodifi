@@ -1,27 +1,23 @@
 <?php
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
-use App\User;
-use Illuminate\Support\Str;
-use Faker\Generator as Faker;
 
-/*
-|--------------------------------------------------------------------------
-| Model Factories
-|--------------------------------------------------------------------------
-|
-| This directory should contain each of the model factory definitions for
-| your application. Factories provide a convenient way to generate new
-| model instances for testing / seeding your application's database.
-|
-*/
+use App\User;
+use App\Role;
+use App\Models\Application\Application;
+use Faker\Generator as Faker;
 
 $factory->define(User::class, function (Faker $faker) {
     return [
-        'name' => $faker->name,
-        'email' => $faker->unique()->safeEmail,
-        'email_verified_at' => now(),
-        'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
-        'remember_token' => Str::random(10),
+        'username' => $faker->userName,
+        'email' => $faker->email,
+        'email_verified_at' => $faker->dateTime(),
+        'password' => $faker->password,
+        'remember_token' => 'yes',
     ];
+});
+
+$factory->afterCreating(User::class, function ($resource) {
+    $resource->role()->associate(factory(Role::class)->create());
+    $resource->save();
 });

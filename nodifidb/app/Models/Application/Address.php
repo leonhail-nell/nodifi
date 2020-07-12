@@ -55,6 +55,11 @@ class Address extends Model
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
+    public function location()
+    {
+        return $this->belongsTo('\App\Models\Application\Location');
+    }
+
     public function businesses()
     {
         return $this->morphedByMany('App\Models\Application\Business', 'addressable'); // dave note: businesses dont need the pivot data
@@ -92,7 +97,8 @@ class Address extends Model
             'assets',
             'expenses',
             'incomes',
-            'occupancies'
+            'occupancies',
+            'locations',
         ];
     }
 }

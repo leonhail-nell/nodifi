@@ -53,6 +53,8 @@ Route::middleware('tenancy')->group(function () {
 
         $api->resource('locations');
 
+        $api->resource('validations');
+
         // Primary Objects
 
         $api->resource('applications')->relationships(function ($relation) {

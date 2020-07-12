@@ -159,6 +159,15 @@ class Income extends Model
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
 
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
     public static function getRelated()
     {
         return [

@@ -125,6 +125,15 @@ class Expense extends Model
         return $this->morphedByMany('\App\Models\Application\Liability', 'expenseable');
     }
 
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
     public static function getRelated()
     {
         return [

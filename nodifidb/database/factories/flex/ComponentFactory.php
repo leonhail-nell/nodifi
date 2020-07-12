@@ -1,8 +1,9 @@
 <?php
 
+use App\Models\Flex\Component;
 use Faker\Generator as Faker;
 
-$factory->define(App\Models\Flex\Component::class, function (Faker $faker) {
+$factory->define(Component::class, function (Faker $faker) {
     return [
         'name' => $faker->name
     ];
