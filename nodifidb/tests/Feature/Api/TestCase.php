@@ -52,13 +52,48 @@ abstract class TestCase extends BaseTestCase
         // });
     }
 
-    /*
-        !! MUST
-        ! Be declared as last test function
-        ! run cleanUp function
+     /**
+        * ! test to be run by resources
+        * ! Developer must define this and write its test process
+        * @param res resource class found in config('models.tenants')
     */
-    abstract function testFinished();
-    protected function cleanUp(): void
+    abstract function _test($res);
+
+     // FAM
+    public function testAddresses()   { $this->_test('addresses');   }
+    public function testApproles()    { $this->_test('approles');    }
+    public function testAssets()      { $this->_test('assets');      }
+    public function testBoxes()       { $this->_test('boxes');       }
+    public function testBusinesses()  { $this->_test('businesses');  }
+    public function testExpenses()    { $this->_test('expenses');    }
+    public function testGroups()      { $this->_test('groups');      }
+    public function testIncomes()     { $this->_test('incomes');     }
+    public function testLiabilities() { $this->_test('liabilities'); }
+    public function testLoans()       { $this->_test('loans');       }
+    public function testLocations()   { $this->_test('locations');   }
+    public function testOccupancies() { $this->_test('occupancies'); }
+    public function testPeople()      { $this->_test('people');      }
+    public function testPurchases()   { $this->_test('purchases');   }
+    public function testReferences()  { $this->_test('references');  }
+    public function testRoles()       { $this->_test('roles');       }
+    public function testKinds()       { $this->_test('kinds');       }
+    public function testUsers()       { $this->_test('users');       }
+    public function testValidations() { $this->_test('validations'); }
+    public function testVisas()       { $this->_test('visas');       }
+
+    // FLEX
+    public function testFlows()         { $this->_test('flex.flows');         }
+    public function testLayouts()       { $this->_test('flex.layouts');       }
+    public function testComponents()    { $this->_test('flex.components');    }
+    public function testSpaces()        { $this->_test('flex.spaces');        }
+    public function testSubscriptions() { $this->_test('flex.subscriptions'); }
+    public function testSteps()         { $this->_test('flex.steps');         }
+    public function testFlowStatuses()  { $this->_test('flex.flow-statuses'); }
+    public function testStepStatuses()  { $this->_test('flex.step-statuses'); }
+    public function testBlocks()        { $this->_test('flex.blocks');        }
+    public function testSettings()      { $this->_test('flex.settings');      }
+
+    public function testFinished()
     {
         if ($this->keepTestData) return;
 
@@ -70,6 +105,8 @@ abstract class TestCase extends BaseTestCase
         tenancy()->findByDomain($tenantDomain)->delete();
 
         Console::info("\n\n$tenantDomain deleted.");
+
+        $this->assertTrue(true);
     }
 
     /**

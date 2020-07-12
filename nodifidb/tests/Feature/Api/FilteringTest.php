@@ -12,46 +12,7 @@ class FilteringTest extends TestCase
 {
     protected $keepTestData = false;
 
-    // FAM
-    public function testAddresses()   { $this->runFilterTest('addresses');   }
-    public function testApproles()    { $this->runFilterTest('approles');    }
-    public function testAssets()      { $this->runFilterTest('assets');      }
-    public function testBoxes()       { $this->runFilterTest('boxes');       }
-    public function testBusinesses()  { $this->runFilterTest('businesses');  }
-    public function testExpenses()    { $this->runFilterTest('expenses');    }
-    public function testGroups()      { $this->runFilterTest('groups');      }
-    public function testIncomes()     { $this->runFilterTest('incomes');     }
-    public function testLiabilities() { $this->runFilterTest('liabilities'); }
-    public function testLoans()       { $this->runFilterTest('loans');       }
-    public function testLocations()   { $this->runFilterTest('locations');   }
-    public function testOccupancies() { $this->runFilterTest('occupancies'); }
-    public function testPeople()      { $this->runFilterTest('people');      }
-    public function testPurchases()   { $this->runFilterTest('purchases');   }
-    public function testReferences()  { $this->runFilterTest('references');  }
-    public function testRoles()       { $this->runFilterTest('roles');       }
-    public function testKinds()       { $this->runFilterTest('kinds');       }
-    public function testUsers()       { $this->runFilterTest('users');       }
-    public function testValidations() { $this->runFilterTest('validations'); }
-    public function testVisas()       { $this->runFilterTest('visas');       }
-
-    // FLEX
-    public function testFlows()         { $this->runFilterTest('flex.flows');         }
-    public function testLayouts()       { $this->runFilterTest('flex.layouts');       }
-    public function testComponents()    { $this->runFilterTest('flex.components');    }
-    public function testSpaces()        { $this->runFilterTest('flex.spaces');        }
-    public function testSubscriptions() { $this->runFilterTest('flex.subscriptions'); }
-    public function testSteps()         { $this->runFilterTest('flex.steps');         }
-    public function testFlowStatuses()  { $this->runFilterTest('flex.flow-statuses'); }
-    public function testStepStatuses()  { $this->runFilterTest('flex.step-statuses'); }
-    public function testBlocks()        { $this->runFilterTest('flex.blocks');        }
-    public function testSettings()      { $this->runFilterTest('flex.settings');      }
-
-    public function testFinished() {
-        $this->cleanUp();
-        $this->assertTrue(true);
-    }
-
-    private function runFilterTest($resource) {
+    public function _test($resource) {
         $filterBy = $this->buildFilters($resource);
 
         $resource = explode('.', $resource);
