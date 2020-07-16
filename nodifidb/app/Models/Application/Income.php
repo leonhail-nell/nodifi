@@ -114,6 +114,18 @@ class Income extends Model
     // foreign key name
     const FOREIGN_KEY_NAME = 'income_id';
 
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+            'businesses'  => null,
+            'people'      => null,
+            'address'     => null,
+            'assets'      => null,
+            'kind'        => null,
+        ];
+    }
+
     /**
      * Return Application attached
      */
@@ -166,11 +178,5 @@ class Income extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
-    }
-
-    public static function getRelated()
-    {
-        return [
-        ];
     }
 }
