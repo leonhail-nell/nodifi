@@ -78,4 +78,16 @@ class Resources
             }
         }
     }
+
+    static function getModel($resource) {
+        $model = config("models.tenants.$resource");
+
+        return new $model;
+    }
+
+    static function getRelated($resource) {
+        $model = self::getModel($resource);
+
+        return $model->getRelated();
+    }
 }
