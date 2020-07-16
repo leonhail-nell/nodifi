@@ -3,10 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Reference;
-use App\Models\Application\Application;
-use App\Models\Application\Kind;
-use App\Models\Application\Person;
-use App\Models\Application\Address;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Reference::class, function (Faker $faker) {
@@ -21,10 +18,15 @@ $factory->define(Reference::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Reference::class, function ($resource) {
-    $resource->application()->associate(factory(Application::class)->create());
-    $resource->kind()->associate(factory(Kind::class)->create());
-    $resource->person()->associate(factory(Person::class)->create());
-    $resource->address()->associate(factory(Address::class)->create());
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->address()->associate(Helper::makeResource('addresses'));
+    $resource->person()->associate(Helper::makeResource('people'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
+
+    // morphedByMany
+    $resource->parentLoans()->save(Helper::makeResource('loans'));
 
     $resource->save();
 });

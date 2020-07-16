@@ -3,9 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Occupancy;
-use App\Models\Application\Application;
-use App\Models\Application\Address;
-use App\Models\Application\Person;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Occupancy::class, function (Faker $faker) {
@@ -18,9 +16,11 @@ $factory->define(Occupancy::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Occupancy::class, function ($resource) {
-    $resource->application()->associate(factory(Application::class)->create());
-    $resource->address()->associate(factory(Address::class)->create());
-    $resource->person()->associate(factory(Person::class)->create());
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->address()->associate(Helper::makeResource('addresses'));
+    $resource->person()->associate(Helper::makeResource('people'));
 
     $resource->save();
 });

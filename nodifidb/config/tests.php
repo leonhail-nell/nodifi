@@ -7,7 +7,7 @@ return [
                 'general' => [],
                 'blacklist' => [
                     'users' => ['password']
-                ]
+                ],
             ],
         ],
     ],
