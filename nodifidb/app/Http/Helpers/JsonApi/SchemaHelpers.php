@@ -4,26 +4,26 @@ namespace App\Http\Helpers\JsonApi;
 
 use Carbon\Carbon;
 
-class Schema
+class SchemaHelpers
 {
-    public function configFields($config, $resource)
+    public static function configFields($config, $resource)
     {
         $fields = [];
 
         foreach ($config as $k => $v) {
-            $fields[$k] = $this->getCustomFieldFormat($resource->$k, $v['type']);
+            $fields[$k] = self::getCustomFieldFormat($resource->$k, $v['type']);
         }
 
         return $fields;
     }
 
-    private function getCustomFieldFormat($value, $type) {
+    private static function getCustomFieldFormat($value, $type) {
 
         switch ($type) {
             case 'date':
             case 'datetime':
             case 'timestamp':
-                $value = $value ? $this->dateFieldFormat($type, $value) : null;
+                $value = $value ? self::dateFieldFormat($value) : null;
                 break;
             case 'json':
                 $value = $value ? json_decode($value) : null;
@@ -33,9 +33,8 @@ class Schema
         return $value;
     }
 
-    private function dateFieldFormat($type, $value)
+    private static function dateFieldFormat($value)
     {
-        $time = ($type == 'date') ? '' : ' H:i:s';
-        return Carbon::parse($value)->format('Y-m-d' . $time);
+        return Carbon::parse($value)->format('Y-m-d H:i:s');
     }
 }

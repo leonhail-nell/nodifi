@@ -3,8 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Purchase;
-use App\Models\Application\Application;
-use App\Models\Application\Kind;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Purchase::class, function (Faker $faker) {
@@ -38,9 +37,11 @@ $factory->define(Purchase::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterCreating(Liability::class, function ($resource) {
-    $resource->application()->associate(factory(Application::class)->create());
-    $resource->kind()->associate(factory(Kind::class)->create());
+$factory->afterCreating(Purchase::class, function ($resource) {
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
 
     $resource->save();
 });

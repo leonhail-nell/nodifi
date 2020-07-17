@@ -2,60 +2,27 @@
 
 namespace App\JsonApi\V1\Groups;
 
+use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
-use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
-use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use App\Http\Helpers\JsonApi\Adapter as Helper;
 
-class Adapter extends AbstractAdapter
+class Adapter extends BaseAdapter
 {
-    private $resource = 'groups';
+    protected $resourceType = 'groups';
 
-    protected $defaultPagination = ['limit' => 10];
-    protected $includePaths = [
-        'users',
-    ];
-
-    /**
-     * Mapping of JSON API attribute field names to model keys.
-     *
-     * @var array
-     */
-    protected $attributes = [];
-
-    /**
-     * Mapping of JSON API filter names to model scopes.
-     *
-     * @var array
-     */
-    protected $filterScopes = [];
-
-    /**
-     * Adapter constructor.
-     *
-     * @param StandardStrategy $paging
-     */
-    public function __construct(StandardStrategy $paging)
-    {
-        parent::__construct(new \App\Models\Application\Group(), $paging);
-    }
-
-    /**
-     * @param Builder $query
-     * @param Collection $filters
-     * @return void
-     */
+    // overwrote this because of custom process
     protected function filter($query, Collection $filters)
     {
         $resources = new Resources();
         $query = $resources->groupedResult($query, new Group());
 
-        Helper::filterFields($this->resource, $query, $filters);
-        // $this->filterWithScopes($query, $filters);
+        $this->filterWithScopes($query, $filters);
+    }
+
+    public function creating(Group $group, $resource)
+    {
+        $group->created_by_user_id = \request()->user()->id;
     }
 
     protected function users()
@@ -66,10 +33,5 @@ class Adapter extends AbstractAdapter
     protected function applications()
     {
         return $this->hasMany();
-    }
-
-    public function creating(Group $group, $resource)
-    {
-        $group->created_by_user_id = \request()->user()->id;
     }
 }

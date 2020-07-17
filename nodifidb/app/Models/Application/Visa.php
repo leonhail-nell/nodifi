@@ -45,8 +45,7 @@ class Visa extends Model
     // foreign key name
     const FOREIGN_KEY_NAME = 'visa_id';
 
-
-    public static function getRelated()
+    public function getRelated()
     {
         return [
         ];

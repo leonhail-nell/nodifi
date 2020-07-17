@@ -2,59 +2,13 @@
 
 namespace App\JsonApi\V1\Loans;
 
-use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
-use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
-use App\Http\Helpers\JsonApi\Adapter as Helper;
+use App\JsonApi\V1\BaseAdapter;
 
-class Adapter extends AbstractAdapter
+class Adapter extends BaseAdapter
 {
-    private $resource = 'loans';
+    protected $resourceType = 'loans';
 
-    protected $defaultPagination = ['limit' => 10];
-    protected $includePaths = [
-        'application',
-        'businesses',
-        'people',
-        'references',
-    ];
-
-    /**
-     * Mapping of JSON API attribute field names to model keys.
-     *
-     * @var array
-     */
-    protected $attributes = [];
-
-    /**
-     * Mapping of JSON API filter names to model scopes.
-     *
-     * @var array
-     */
-    protected $filterScopes = [];
-
-    /**
-     * Adapter constructor.
-     *
-     * @param StandardStrategy $paging
-     */
-    public function __construct(StandardStrategy $paging)
-    {
-        parent::__construct(new \App\Models\Application\Loan(), $paging);
-    }
-
-    /**
-     * @param Builder $query
-     * @param Collection $filters
-     * @return void
-     */
-    protected function filter($query, Collection $filters)
-    {
-        Helper::filterFields($this->resource, $query, $filters);
-        // $this->filterWithScopes($query, $filters);
-    }
-
+    // Relationships
     protected function application()
     {
         return $this->belongsTo();
