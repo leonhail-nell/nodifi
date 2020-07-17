@@ -37,9 +37,6 @@ abstract class TenancyTestCase extends BaseTestCase
         }
 
         tenancy()->initialize($tenant);
-
-        // required to set tenant domain else will set it to app url
-        URL::forceRootUrl("http://{$this->tenantDomain}");
     }
 
     /**
