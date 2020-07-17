@@ -10,13 +10,18 @@ use Exception;
 
 class FilteringTest extends TestCase
 {
-    protected $keepTestData = false;
+    /**
+     * Can be set to refresh / delete
+     * null - recreates database. basically cleans it up
+     * retain - retains data
+     * delete - deletes tenant and database
+     */
+    protected $databaseSetting = 'retain';
 
-    public function _test($resource) {
-        $filterBy = $this->buildFilters($resource);
+    public function _tests($resource) {
+        $assertion = $this->filterTest($resource, $this->buildFilters($resource));
 
-        $resource = explode('.', $resource);
-        $this->assertTrue($this->filterTest($resource[count($resource) - 1], $filterBy));
+        $this->assertTrue($assertion);
     }
 
     private function buildFilters($resourceName)
@@ -28,14 +33,26 @@ class FilteringTest extends TestCase
         $data = $resourceClass::all();
 
         $filters = [];
-        foreach($fields as $field) {
+        foreach($fields as $field)
+        {
             $randRow = rand(1, 3);
-            while($randRow > 0) {
-                $filters[$field][] = $data[$randRow--]->$field;
+
+            $filter = [];
+            while($randRow > 0)
+            {
+                $value = $data[$randRow--]->$field;
+
+                $filters[$field][] = $value;
+                $filter[] = urlencode($value);
             }
+
+            $filters['str'][] = "filter[$field]=" . implode(',', $filter);
         }
 
-        return $filters;
+        $strFilter = implode('&', $filters['str']);
+        unset($filters['str']);
+
+        return [$filters, $strFilter];
     }
 
     private function getRandFields($resourceName, $resourceClass)
@@ -56,9 +73,11 @@ class FilteringTest extends TestCase
         return $randomFields;
     }
 
-    private function filterTest($resourceName, $filterBy)
+    private function filterTest($resourceName, $filterData)
     {
-        $response = $this->filter($resourceName, $filterBy);
+        list($testData, $requestParam) = $filterData;
+
+        $response = $this->getRequest($resourceName, $requestParam);
         try {
             $data = json_decode($response->content())->data;
         } catch(\Exception $ex) {
@@ -73,7 +92,7 @@ class FilteringTest extends TestCase
             $debugValues['id'] = $row->id;
             $attributes = $row->attributes;
 
-            foreach ($filterBy as $field => $values)
+            foreach ($testData as $field => $values)
             {
                 if ($field !== 'id' && !isset($attributes->$field)) {
                     dump('Field not Found / Null: ' . $field, 'In Attributes:', $attributes);

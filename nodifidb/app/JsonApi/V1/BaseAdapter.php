@@ -51,6 +51,6 @@ class BaseAdapter extends AbstractAdapter
      */
     protected function filter($query, Collection $filters)
     {
-        $this->filterWithScopes($query, $filters);
+        Helper::filterFields($this->resourceType, $query, $filters);
     }
 }
