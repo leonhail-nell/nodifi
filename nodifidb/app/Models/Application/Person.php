@@ -181,6 +181,14 @@ class Person extends Model
         return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
             ->withPivot('role_id');
     }
+    
+    /**
+     * Return kinds attached
+     */
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
 
     public static function getRelated()
     {
