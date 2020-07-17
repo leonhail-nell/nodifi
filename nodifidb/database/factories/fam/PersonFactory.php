@@ -2,9 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 use App\Models\Application\Person;
-use App\Models\Application\Application;
-use App\Models\Application\Kind;
-use Illuminate\Support\Str;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
 use Faker\Generator as Faker;
 
 /*
@@ -50,8 +48,25 @@ $factory->define(Person::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Person::class, function ($resource) {
-    $resource->application()->associate(factory(Application::class)->create());
-    $resource->kind()->associate(factory(Kind::class)->create());
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
+
+    // morphToMany
+    $resource->addresses()->save(Helper::makeResource('addresses'));
+    $resource->incomes()->save(Helper::makeResource('incomes'));
+    $resource->assets()->save(Helper::makeResource('assets'));
+    $resource->liabilities()->save(Helper::makeResource('liabilities'));
+    $resource->expenses()->save(Helper::makeResource('expenses'));
+
+    // hasMany
+    $resource->occupancies()->save(Helper::makeResource('occupancies'));
+    $resource->references()->save(Helper::makeResource('references'));
+
+    // morphedByMany
+    $resource->parentBusinesses()->save(Helper::makeResource('businesses'));
+    $resource->parentLoans()->save(Helper::makeResource('loans'));
 
     $resource->save();
 });

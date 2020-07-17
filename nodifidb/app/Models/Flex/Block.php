@@ -18,6 +18,16 @@ class Block extends FlexModel
      */
     protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */'order'];
 
+    public function getRelated() {
+        return [
+            'settings'      => null,
+            'step'          => null,
+            'component'     => null,
+            'space'         => null,
+            'subscriptions' => null,
+        ];
+    }
+
     public function settings() {
         return $this->hasMany("$this->modelPath\Setting");
     }

@@ -3,9 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Expense;
-use App\Models\Application\Application;
-use App\Models\Application\Kind;
-use App\Models\Application\Address;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Expense::class, function (Faker $faker) {
@@ -31,9 +29,19 @@ $factory->define(Expense::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Expense::class, function ($resource) {
-    $resource->application()->associate(factory(Application::class)->create());
-    $resource->kind()->associate(factory(Kind::class)->create());
-    $resource->address()->associate(factory(Address::class)->create());
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->address()->associate(Helper::makeResource('addresses'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
+
+    // morphedByMany
+    $resource->businesses()->save(Helper::makeResource('businesses'));
+    $resource->people()->save(Helper::makeResource('people'));
+    $resource->liabilities()->save(Helper::makeResource('liabilities'));
+
+    // morphToMany
+    $resource->assets()->save(Helper::makeResource('assets'));
 
     $resource->save();
 });

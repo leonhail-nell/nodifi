@@ -2,53 +2,13 @@
 
 namespace App\JsonApi\V1\Occupancies;
 
-use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
-use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
+use App\JsonApi\V1\BaseAdapter;
 
-class Adapter extends AbstractAdapter
+class Adapter extends BaseAdapter
 {
-    protected $defaultPagination = ['limit' => 10];
-    protected $includePaths = [
-        'application',
-        'address',
-        'person',
-    ];
-    /**
-     * Mapping of JSON API attribute field names to model keys.
-     *
-     * @var array
-     */
-    protected $attributes = [];
+    protected $resourceType = 'occupancies';
 
-    /**
-     * Mapping of JSON API filter names to model scopes.
-     *
-     * @var array
-     */
-    protected $filterScopes = [];
-
-    /**
-     * Adapter constructor.
-     *
-     * @param StandardStrategy $paging
-     */
-    public function __construct(StandardStrategy $paging)
-    {
-        parent::__construct(new \App\Models\Application\Occupancy(), $paging);
-    }
-
-    /**
-     * @param Builder $query
-     * @param Collection $filters
-     * @return void
-     */
-    protected function filter($query, Collection $filters)
-    {
-        $this->filterWithScopes($query, $filters);
-    }
-
+    // Relationships
     protected function application()
     {
         return $this->belongsTo();

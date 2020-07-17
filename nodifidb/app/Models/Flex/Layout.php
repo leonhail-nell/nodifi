@@ -18,6 +18,13 @@ class Layout extends FlexModel
      */
     protected $fillable = ['name'];
 
+    public function getRelated() {
+        return [
+            'steps'  => null,
+            'spaces' => null,
+        ];
+    }
+
     public function steps() {
         return $this->hasMany("$this->modelPath\Step");
     }

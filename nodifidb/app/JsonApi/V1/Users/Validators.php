@@ -2,42 +2,13 @@
 
 namespace App\JsonApi\V1\Users;
 
-use CloudCreativity\LaravelJsonApi\Contracts\Validation\ValidatorInterface;
-use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
-use CloudCreativity\LaravelJsonApi\Rules\HasOne;
+use App\JsonApi\V1\BaseValidators;
 use CloudCreativity\LaravelJsonApi\Rules\HasMany;
 use Illuminate\Validation\Rule;
 
-class Validators extends AbstractValidators
+class Validators extends BaseValidators
 {
-
-    /**
-     * The include paths a client is allowed to request.
-     *
-     * @var string[]|null
-     *      the allowed paths, an empty array for none allowed, or null to allow all paths.
-     */
-    protected $allowedIncludePaths = [
-        'application',
-        'role',
-        'groups',
-    ];
-
-    /**
-     * The sort field names a client is allowed send.
-     *
-     * @var string[]|null
-     *      the allowed fields, an empty array for none allowed, or null to allow all fields.
-     */
-    protected $allowedSortParameters = [];
-
-    /**
-     * The filters a client is allowed send.
-     *
-     * @var string[]|null
-     *      the allowed filters, an empty array for none allowed, or null to allow all.
-     */
-    protected $allowedFilteringParameters = [];
+    protected $resourceType = 'users';
 
     /*
      *  Custom messages
@@ -48,13 +19,7 @@ class Validators extends AbstractValidators
         'groups.required' => 'Group resource relationship is required.'
     ];
 
-    /**
-     * Get resource validation rules.
-     *
-     * @param mixed|null $record
-     *      the record being updated, or null if creating a resource.
-     * @return mixed
-     */
+    // Overwrote rules becuase of Custom rules
     protected function rules($record = null): array
     {
         $id = ($record) ? $record->id : null;
@@ -68,19 +33,6 @@ class Validators extends AbstractValidators
                 'required',
                 new HasMany('groups'),
             ],
-        ];
-    }
-
-
-    /**
-     * Get query parameter validation rules.
-     *
-     * @return array
-     */
-    protected function queryRules(): array
-    {
-        return [
-
         ];
     }
 }

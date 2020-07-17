@@ -18,6 +18,12 @@ class Component extends FlexModel
      */
     protected $fillable = ['name'];
 
+    public function getRelated() {
+        return [
+            'blocks' => null,
+        ];
+    }
+
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");
     }

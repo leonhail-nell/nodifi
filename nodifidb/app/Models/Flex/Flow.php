@@ -18,6 +18,14 @@ class Flow extends FlexModel
      */
     protected $fillable = ['slug', 'description', 'controller'];
 
+    public function getRelated() {
+        return [
+            'steps'        => null,
+            'statuses'     => null,
+            'stepStatuses' => 'step-statuses',
+        ];
+    }
+
     public function steps() {
         return $this->hasMany("$this->modelPath\Step");
     }

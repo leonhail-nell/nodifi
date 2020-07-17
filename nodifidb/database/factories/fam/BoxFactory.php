@@ -3,7 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Box;
-use App\Models\Application\Application;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Box::class, function (Faker $faker) {
@@ -13,7 +13,8 @@ $factory->define(Box::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Box::class, function ($resource, $faker) {
-    $resource->application()->associate(factory(Application::class)->create());
+
+    $resource->application()->associate(Helper::makeResource('applications'));
 
     $resource->save();
 });

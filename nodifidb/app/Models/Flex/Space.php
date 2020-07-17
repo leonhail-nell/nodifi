@@ -18,6 +18,13 @@ class Space extends FlexModel
      */
     protected $fillable = ['name'];
 
+    public function getRelated() {
+        return [
+            'blocks'  => null,
+            'layouts' => null,
+        ];
+    }
+
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");
     }

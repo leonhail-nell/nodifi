@@ -18,6 +18,12 @@ class Setting extends FlexModel
      */
     protected $fillable = [ /* 'block_id', */ 'name','value','context' ];
 
+    public function getRelated() {
+        return [
+            'block' => null,
+        ];
+    }
+
     public function block() {
         return $this->belongsTo("$this->modelPath\Block");
     }
