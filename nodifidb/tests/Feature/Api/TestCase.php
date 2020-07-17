@@ -134,10 +134,11 @@ abstract class TestCase extends BaseTestCase
     {
         $namespace = is_null($namespace) ? $this->namespace : $namespace;
         $api = "$namespace/$resource?$parameters";
-        $response = $this->getJson($api, $this->headers);
 
         Console::info("Resource: $resource");
         Console::info("URL: " . url()->current() . '/' . $api);
+
+        $response = $this->getJson($api, $this->headers);
 
         // required to reset tenant domain else it will just append $api to previous url
         $this->refreshApplication();
