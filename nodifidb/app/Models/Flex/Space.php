@@ -11,6 +11,20 @@ class Space extends FlexModel
      */
     protected $table = "{prefix}spaces";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['name'];
+
+    public function getRelated() {
+        return [
+            'blocks'  => null,
+            'layouts' => null,
+        ];
+    }
+
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");
     }

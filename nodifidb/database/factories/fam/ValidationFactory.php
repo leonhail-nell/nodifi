@@ -1,0 +1,21 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
+use App\Models\Application\Validation;
+use App\Models\Application\Application;
+use App\Models\Application\ValidationRule;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use Faker\Generator as Faker;
+
+$factory->define(Validation::class, function (Faker $faker) {
+    return [
+        'application_id' => Helper::makeResource('applications')->id, // cannot be null
+        'validation_rule_id' => Helper::makeResource('validation-rules')->id, // cannot be null
+        'validatable_type' => $faker->word,
+        'validatable_id' => $faker->randomDigit,
+        'rule' => $faker->sentence(),
+        'passed' => $faker->randomElement([0, 1]),
+        'message' => $faker->sentence(),
+    ];
+});

@@ -11,6 +11,14 @@ class Validation extends Model
 
     protected $casts = [];
 
+    public function getRelated()
+    {
+        return [
+            'application'    => null,
+            'validationRule' => 'validation-rule',
+        ];
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

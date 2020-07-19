@@ -1,0 +1,26 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
+use App\Models\Application\Occupancy;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use Faker\Generator as Faker;
+
+$factory->define(Occupancy::class, function (Faker $faker) {
+    return [
+        'start_date' => $faker->date(),
+        'end_date' => $faker->date(),
+        'residential_situation' => $faker->sentence(),
+        'situation' => $faker->sentence(),
+    ];
+});
+
+$factory->afterCreating(Occupancy::class, function ($resource) {
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->address()->associate(Helper::makeResource('addresses'));
+    $resource->person()->associate(Helper::makeResource('people'));
+
+    $resource->save();
+});

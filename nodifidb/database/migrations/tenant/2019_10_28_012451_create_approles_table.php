@@ -16,6 +16,7 @@ class CreateApprolesTable extends Migration
         Schema::create('approles', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name')->nullable();
+            $table->timestamps();
         });
     }
 

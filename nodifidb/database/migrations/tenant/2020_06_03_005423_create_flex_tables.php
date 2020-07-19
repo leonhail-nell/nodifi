@@ -14,7 +14,7 @@ class CreateFlexTables extends Migration
      */
     public function up()
     {
-        Schema::create("{$this->prefix}flows", function(Blueprint $table) {
+        Schema::create("{$this->prefix}flows", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('slug')->unique();
             $table->text('description')->nullable();
@@ -23,31 +23,31 @@ class CreateFlexTables extends Migration
             $table->timestamps();
         });
 
-        Schema::create("{$this->prefix}layouts", function(Blueprint $table) {
+        Schema::create("{$this->prefix}layouts", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name')->unique();
             $table->timestamps();
         });
 
-        Schema::create("{$this->prefix}components", function(Blueprint $table) {
+        Schema::create("{$this->prefix}components", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name')->unique();
             $table->timestamps();
         });
 
-        Schema::create("{$this->prefix}spaces", function(Blueprint $table) {
+        Schema::create("{$this->prefix}spaces", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name')->unique();
             $table->timestamps();
         });
 
-        Schema::create("{$this->prefix}subscriptions", function(Blueprint $table) {
+        Schema::create("{$this->prefix}subscriptions", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name')->unique();
             $table->timestamps();
         });
 
-        Schema::create("{$this->prefix}steps", function(Blueprint $table) {
+        Schema::create("{$this->prefix}steps", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('flow_id')->nullable();
             $table->unsignedBigInteger('layout_id')->nullable();
@@ -81,7 +81,7 @@ class CreateFlexTables extends Migration
             $table->foreign('step_id')->references('id')->on("{$this->prefix}steps")->onDelete('cascade');
         });
 
-        Schema::create("{$this->prefix}blocks", function(Blueprint $table) {
+        Schema::create("{$this->prefix}blocks", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('step_id')->nullable();
             $table->unsignedBigInteger('component_id')->nullable();
@@ -94,7 +94,7 @@ class CreateFlexTables extends Migration
             $table->foreign('space_id')->references('id')->on("{$this->prefix}spaces");
         });
 
-        Schema::create("{$this->prefix}settings", function(Blueprint $table) {
+        Schema::create("{$this->prefix}settings", function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('block_id')->nullable();
             $table->string('name')->nullable();
@@ -105,7 +105,7 @@ class CreateFlexTables extends Migration
             $table->foreign('block_id')->references('id')->on("{$this->prefix}blocks")->onDelete('cascade');
         });
 
-        Schema::create("{$this->prefix}layout_space", function(Blueprint $table) {
+        Schema::create("{$this->prefix}layout_space", function (Blueprint $table) {
             $table->unsignedBigInteger('layout_id')->nullable();
             $table->unsignedBigInteger('space_id')->nullable();
 
@@ -113,7 +113,7 @@ class CreateFlexTables extends Migration
             $table->foreign('space_id')->references('id')->on("{$this->prefix}spaces");
         });
 
-        Schema::create("{$this->prefix}block_subscription", function(Blueprint $table) {
+        Schema::create("{$this->prefix}block_subscription", function (Blueprint $table) {
             $table->unsignedBigInteger('block_id')->nullable();
             $table->unsignedBigInteger('subscription_id')->nullable();
 
@@ -129,6 +129,17 @@ class CreateFlexTables extends Migration
      */
     public function down()
     {
+        Schema::table("{$this->prefix}flow_statuses", function (Blueprint $table) {
+            $table->dropForeign(['application_id']);
+            $table->dropForeign(['flow_id']);
+        });
+        Schema::table("{$this->prefix}step_statuses", function (Blueprint $table) {
+            $table->dropForeign(['flow_status_id']);
+            $table->dropForeign(['step_id']);
+        });
+        Schema::table("{$this->prefix}settings", function (Blueprint $table) {
+            $table->dropForeign(['block_id']);
+        });
         Schema::table("{$this->prefix}block_subscription", function (Blueprint $table) {
             $table->dropForeign(['block_id']);
             $table->dropForeign(['subscription_id']);
