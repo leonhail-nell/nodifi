@@ -412,7 +412,7 @@ class InitialMigrations2019082013113710 extends Migration
             $table->string('name');
             $table->string('label');
             $table->timestamps();
-        }
+        });
     }
 
     /**
