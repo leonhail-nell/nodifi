@@ -9,6 +9,7 @@ use App\User;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Neomerx\JsonApi\Exceptions\JsonApiException;
+use Illuminate\Support\Facades\Schema;
 
 class Resources
 {
@@ -89,5 +90,9 @@ class Resources
         $model = self::getModel($resource);
 
         return $model->getRelated();
+    }
+
+    static function getTableColumns($resource) {
+        return Schema::getColumnListing(self::getModel($resource)->getTable());
     }
 }
