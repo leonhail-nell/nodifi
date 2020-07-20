@@ -2,6 +2,8 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class StepStatus extends FlexModel
 {
     /**
@@ -32,17 +34,29 @@ class StepStatus extends FlexModel
 
     public function flow()
     {
-        // Laravel currently has no way for the child relationship to use a middle table
-        // to get a record from parent table. i.e. hasManyThrough
-        // This is an alternative approach
-        return $this->flowStatus()->first()->flow();
+        $flowStatus = $this->flowStatus()->first();
+        if (isset($flowStatus)) {
+            // Laravel currently has no way for the child relationship to use a middle table
+            // to get a record from parent table. i.e. hasManyThrough
+            // This is an alternative approach
+            return $flowStatus->flow();
+        }
+
+        // return an empty relationship
+        return new BelongsTo($this->newQuery(), $this, '', '', '');
     }
 
     public function application()
     {
-        // Laravel currently has no way for the child relationship to use a middle table
-        // to get a record from parent table. i.e. hasManyThrough
-        // This is an alternative approach
-        return $this->flowStatus()->first()->application();
+        $flowStatus = $this->flowStatus()->first();
+        if (isset($flowStatus)) {
+            // Laravel currently has no way for the child relationship to use a middle table
+            // to get a record from parent table. i.e. hasManyThrough
+            // This is an alternative approach
+            return $flowStatus->application();
+        }
+
+        // return an empty relationship
+        return new BelongsTo($this->newQuery(), $this, '', '', '');
     }
 }
