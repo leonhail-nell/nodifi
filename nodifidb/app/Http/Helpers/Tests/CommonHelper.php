@@ -4,24 +4,26 @@ namespace App\Http\Helpers\Tests;
 
 class CommonHelper
 {
-    static function randomize($data)
+    static function randomize($data, $limit = null, $customFormatFn = null)
     {
         if (empty($data)) return [];
 
-        $randomCount = rand(1, count($data));
+        $limit = is_null($limit) ? count($data) : $limit;
+        $count = mt_rand(1, $limit);
 
         $randomData = [];
-        while($randomCount > 0)
+        while($count > 0)
         {
-            $randIdx = rand(0, count($data) - 1);
+            $randIdx = mt_rand(0, count($data) - 1);
 
             if (isset($randomData[$randIdx])) { continue; }
 
             $randomData[$randIdx] = $data[$randIdx];
-            $randomCount--;
+            $count--;
         }
 
-        return array_values($randomData);
+
+        return is_null($customFormatFn) ? array_values($randomData) : $customFormatFn($randomData);
     }
 
     /*
