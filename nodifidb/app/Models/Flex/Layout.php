@@ -11,6 +11,20 @@ class Layout extends FlexModel
      */
     protected $table = "{prefix}layouts";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['name'];
+
+    public function getRelated() {
+        return [
+            'steps'  => null,
+            'spaces' => null,
+        ];
+    }
+
     public function steps() {
         return $this->hasMany("$this->modelPath\Step");
     }

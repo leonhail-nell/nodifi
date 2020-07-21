@@ -88,6 +88,23 @@ class Person extends Model
     // foreign key name
     const FOREIGN_KEY_NAME = 'people_id';
 
+    public function getRelated()
+    {
+        return [
+            'application'      => null,
+            'addresses'        => null,
+            'incomes'          => null,
+            'assets'           => null,
+            'liabilities'      => null,
+            'expenses'         => null,
+            'occupancies'      => null,
+            'references'       => null,
+            'parentBusinesses' => 'parent-businesses',
+            'parentLoans'      => 'parent-loans',
+            'kind'             => null,
+        ];
+    }
+
     /**
      * Return application this person belongs to
      */
@@ -182,11 +199,12 @@ class Person extends Model
             ->withPivot('role_id');
     }
 
-    public static function getRelated()
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
     {
-        return [
-            'occupancies',
-            'references',
-        ];
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
 }

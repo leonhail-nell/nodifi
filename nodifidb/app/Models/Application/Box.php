@@ -37,14 +37,15 @@ class Box extends Model
     // foreign key name
     const FOREIGN_KEY_NAME = 'box_id';
 
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+        ];
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
-    }
-
-    public static function getRelated()
-    {
-        return [
-        ];
     }
 }

@@ -1,0 +1,47 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
+use App\Models\Application\Purchase;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use Faker\Generator as Faker;
+
+$factory->define(Purchase::class, function (Faker $faker) {
+    return [
+        'purchase_price' => $faker->randomFloat(),
+        'cash_deposit' => $faker->randomFloat(),
+        'trade_in_amount' => $faker->randomFloat(),
+        'trade_in_description' => $faker->sentence(),
+        'payout_amount' => $faker->randomFloat(),
+        'payout_to' => 'some',
+        'required_loan_amount' => $faker->randomFloat(),
+        'description' => $faker->sentence(),
+        'condition' => $faker->sentence(),
+        'year_of_manufacture' => $faker->year(),
+        'make' => $faker->word,
+        'model' => $faker->word,
+        'variant' => $faker->word,
+        'vin' => $faker->word,
+        'hin' => $faker->word,
+        'serial_number' => $faker->ean13,
+        'engine_number' => $faker->ean8,
+        'registration_number' => $faker->ean13,
+        'registration_state' => $faker->state,
+        'nvic' => $faker->ean8,
+        'transmission' => $faker->word,
+        'fuel_type' => $faker->word,
+        'body_type' => $faker->word,
+        'colour' => $faker->randomElement(['green', 'red']),
+        'odometer' => $faker->randomDigit,
+        'hours' => $faker->randomDigit,
+    ];
+});
+
+$factory->afterCreating(Purchase::class, function ($resource) {
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
+
+    $resource->save();
+});
