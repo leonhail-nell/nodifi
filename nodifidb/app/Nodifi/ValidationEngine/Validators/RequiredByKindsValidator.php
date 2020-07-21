@@ -54,9 +54,9 @@ class RequiredByKindsValidator implements ValidatorInterface
                 break;
             }
         }
-        
+
 		Log::debug($validation_rule->field()->first()->name);
-        // If the resource has the type, check to see if the field is set.
+        // If the resource has the kind, check to see if the field is set.
         if ($resourceKind) {
             $field = $validation_rule->field()->first()->name;
             $missingField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
