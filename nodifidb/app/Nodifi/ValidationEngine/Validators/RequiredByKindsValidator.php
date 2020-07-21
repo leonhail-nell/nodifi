@@ -31,10 +31,11 @@ class RequiredByKindsValidator implements ValidatorInterface
 {
     private $message = '';
 
-    public function validate($resource, array $data): bool
+    public function validate($resource, $validation_rule): bool
     {
+        $data = $validation_rule->data;
         // If there are no types or a field to check, then the validation passes.
-        if (!isset($data['kinds']) || !isset($data['fields'])) {
+        if (!isset($data['kinds']) || $validation_rule->field_id === '') {
             $this->message = 'Validation passed.';
             return true;
         }
@@ -43,36 +44,24 @@ class RequiredByKindsValidator implements ValidatorInterface
         if (!is_array($data['kinds'])) {
             $data['kinds'] = [ $data['kinds'] ];
         }
-        if (!is_array($data['fields'])) {
-            $data['fields'] = [ $data['fields'] ];
-        }
 
         // Get all types for this rule, then check if the resource has one of those types.
         $kinds = Kind::whereIn('id', $data['kinds'])->get();
         $resourceKind = false;
         foreach ($kinds as $kind) {
-            if ($kind->id === $resource->type_id) {
+            if ($kind->id === $resource->kind_id) {
                 $resourceKind = $kind;
                 break;
             }
         }
         
-		Log::debug($data['fields']);
-		
+		Log::debug($validation_rule->field()->first()->name);
         // If the resource has the type, check to see if the field is set.
         if ($resourceKind) {
-            $fields = $data['fields'];
-            $missingFields = [];
-
-            foreach ($fields as $field) {
-                // Check field exists.
-                if (!isset($resource->$field) || $resource->$field === '') {
-                    $missingFields[] = $field;
-                }
-            }
-
-            if (count($missingFields)) {
-                $this->message = 'The following fields are missing from this resource: "' . implode($missingFields, ', ') . '". They are required for this resource because it\'s kind is "' . $resourceKind->name . '".';
+            $field = $validation_rule->field()->first()->name;
+            $missingField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
+            if ($missingField) {
+                $this->message = 'The following fields are missing from this resource: "' . $field . '". They are required for this resource because it\'s kind is "' . $resourceKind->name . '".';
                 return false;
             }
 

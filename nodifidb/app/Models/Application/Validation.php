@@ -20,6 +20,11 @@ class Validation extends Model
     {
         return $this->belongsTo('\App\Models\Application\ValidationRule');
     }
+    
+    public function field()
+    {
+        return $this->belongsTo('\App\Models\Application\Field');
+    }
 
     public function validatable()
     {

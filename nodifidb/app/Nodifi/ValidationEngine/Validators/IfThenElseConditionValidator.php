@@ -149,8 +149,9 @@ class IfThenElseConditionValidator implements ValidatorInterface
         'required' => 'required',
     ];
 
-    public function validate($resource, array $data): bool
+    public function validate($resource, $validation_rule): bool
     {
+        $data = $validation_rule->data;
         // Make this a field variable so we can use it anywhere we like.
         $this->resource = $resource;
 

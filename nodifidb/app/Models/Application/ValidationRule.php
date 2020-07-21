@@ -18,4 +18,9 @@ class ValidationRule extends Model
     {
         return $this->hasMany('\App\Models\Application\Validation');
     }
+    
+    public function field()
+    {
+        return $this->belongsTo('\App\Models\Application\Field');
+    }
 }

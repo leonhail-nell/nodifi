@@ -109,7 +109,7 @@ abstract class ValidationEngine
                 // Run validation logic, then generate a message based on
                 // it's result.
                 try {
-                    $passed = $validator->validate($record, $validationRule->data);
+                    $passed = $validator->validate($record, $validationRule);
                     $message = $validator->message();
                 } catch (\Throwable $ex) {
                     // If the validator throws an error, it means that something is broken

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Config;
  */
 class NotImplementedValidator implements ValidatorInterface
 {
-    public function validate($resource, array $data): bool
+    public function validate($resource, $validation_rule): bool
     {
         return false;
     }
