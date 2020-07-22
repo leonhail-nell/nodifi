@@ -61,6 +61,18 @@ class Liability extends Model
     // foreign key name
     const FOREIGN_KEY_NAME = 'liability_id';
 
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+            'businesses'  => null,
+            'people'      => null,
+            'assets'      => null,
+            'expenses'    => null,
+            'kind'        => null,
+        ];
+    }
+
     /**
      * Return Application attached
      */
@@ -106,9 +118,12 @@ class Liability extends Model
         return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
     }
 
-    public static function getRelated()
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
     {
-        return [
-        ];
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
 }

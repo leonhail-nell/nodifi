@@ -2,6 +2,10 @@
 
 return [
     'addresses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'street_number' => [
             'type' => 'string',
             'validation' => ''
@@ -48,6 +52,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'group_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'user_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -65,9 +73,29 @@ return [
         'name' => [
             'type' => 'string',
             'validation' => ''
-        ]
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
     ],
     'assets' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'kind_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'address_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'asset_description' => [
             'type' => 'string',
             'validation' => ''
@@ -134,6 +162,10 @@ return [
         ]
     ],
     'boxes' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'folder_id' => [
             'type' => 'string',
             'validation' => ''
@@ -148,6 +180,10 @@ return [
         ],
     ],
     'businesses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -210,6 +246,14 @@ return [
         ]
     ],
     'expenses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'address_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -300,6 +344,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'created_by_user_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -310,6 +358,10 @@ return [
         ],
     ],
     'incomes' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -476,6 +528,10 @@ return [
         ],
     ],
     'liabilities' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -538,6 +594,14 @@ return [
         ],
     ],
     'loans' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'kind_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'lead_purpose' => [
             'type' => 'string',
             'validation' => ''
@@ -654,6 +718,18 @@ return [
         ],
     ],
     'occupancies' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'address_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'person_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'start_date' => [
             'type' => 'datetime',
             'validation' => ''
@@ -680,6 +756,10 @@ return [
         ],
     ],
     'people' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -798,6 +878,10 @@ return [
         ],
     ],
     'purchases' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
             'type' => 'integer',
             'validation' => ''
@@ -916,7 +1000,19 @@ return [
         ]
     ],
     'references' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'kind_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'person_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'address_id' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -941,7 +1037,7 @@ return [
             'validation' => ''
         ],
         'date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'relationship' => [
@@ -973,8 +1069,8 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
-        'app_object_id' => [
-            'type' => 'integer',
+        'record_type' => [
+            'type' => 'string',
             'validation' => ''
         ],
         'deactivated_at' => [
@@ -1007,6 +1103,10 @@ return [
             'type' => 'datetime',
             'validation' => '',
         ],
+        'remember_token' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -1017,6 +1117,14 @@ return [
         ],
     ],
     'validations' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'validation_rule_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'validatable_type' => [
             'type' => 'string',
             'validation' => '',
@@ -1037,6 +1145,14 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => '',
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => '',
+        ],
     ],
     'visas' => [
         'name' => [
@@ -1053,210 +1169,209 @@ return [
         ],
     ],
 
-    'flex' => [
-        'blocks' => [
-            'step_id' => [
-                'type' => 'integer',
-                'validation' => '',
-            ],
-            'component_id' => [
-                'type' => 'integer',
-                'validation' => '',
-            ],
-            'space_id' => [
-                'type' => 'integer',
-                'validation' => '',
-            ],
-            'order' => [
-                'type' => 'integer',
-                'validation' => '',
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+    // FLEX ----------------------------------------------------------------------------------------------------------------------
+    'blocks' => [
+        'step_id' => [
+            'type' => 'integer',
+            'validation' => '',
         ],
-        'components' => [
-            'name' => [
-                'type' => 'sring',
-                'validation' => '',
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+        'component_id' => [
+            'type' => 'integer',
+            'validation' => '',
         ],
-        'flows' => [
-            'slug' => [
-                'type' => 'string',
-                'validation' => '',
-            ],
-            'description' => [
-                'type' => 'string',
-                'validation' => '',
-            ],
-            'controller' => [
-                'type' => 'string',
-                'validation' => '',
-            ],
-            'config' => [
-                'type' => 'json',
-                'validation' => '',
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+        'space_id' => [
+            'type' => 'integer',
+            'validation' => '',
         ],
-        'flow-statuses' => [
-            'application_id' => [
-                'type' => 'integer',
-                'validation' => ''
-            ],
-            'flow_id' => [
-                'type' => 'integer',
-                'validation' => ''
-            ],
-            'current_step' => [
-                'type' => 'integer',
-                'validation' => ''
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+        'order' => [
+            'type' => 'integer',
+            'validation' => '',
         ],
-        'layouts' => [
-            'name' => [
-                'type' => 'sring',
-                'validation' => '',
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
         ],
-        'settings' => [
-            'block_id' => [
-                'type' => 'integer',
-                'validation' => '',
-            ],
-            'name' => [
-                'type' => 'string',
-                'validation' => '',
-            ],
-            'value' => [
-                'type' => 'string',
-                'validation' => '',
-            ],
-            'context' => [
-                'type' => 'string',
-                'validation' => '',
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
         ],
-        'spaces' => [
-            'name' => [
-                'type' => 'sring',
-                'validation' => '',
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+    ],
+    'components' => [
+        'name' => [
+            'type' => 'sring',
+            'validation' => '',
         ],
-        'steps' => [
-            'flow_id' => [
-                'type' => 'integer',
-                'validation' => ''
-            ],
-            'layout_id' => [
-                'type' => 'integer',
-                'validation' => ''
-            ],
-            'index' => [
-                'type' => 'integer',
-                'validation' => ''
-            ],
-            'name' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
         ],
-        'step-statuses' => [
-            'flow_status_id' => [
-                'type' => 'integer',
-                'validation' => ''
-            ],
-            'step_id' => [
-                'type' => 'integer',
-                'validation' => ''
-            ],
-            'value' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
         ],
-        'subscriptions' => [
-            'name' => [
-                'type' => 'sring',
-                'validation' => '',
-            ],
-            'created_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
-            'updated_at' => [
-                'type' => 'string',
-                'validation' => ''
-            ],
+    ],
+    'flows' => [
+        'slug' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'description' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'controller' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'config' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'flow-statuses' => [
+        'application_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'flow_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'current_step' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'layouts' => [
+        'name' => [
+            'type' => 'sring',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'settings' => [
+        'block_id' => [
+            'type' => 'integer',
+            'validation' => '',
+        ],
+        'name' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'value' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'context' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'spaces' => [
+        'name' => [
+            'type' => 'sring',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'steps' => [
+        'flow_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'layout_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'index' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'step-statuses' => [
+        'flow_status_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'step_id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'value' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'subscriptions' => [
+        'name' => [
+            'type' => 'sring',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
         ],
     ],
 ];

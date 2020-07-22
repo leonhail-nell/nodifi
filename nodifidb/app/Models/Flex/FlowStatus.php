@@ -11,6 +11,14 @@ class FlowStatus extends FlexModel
      */
     protected $table = "{prefix}flow_statuses";
 
+    public function getRelated() {
+        return [
+            'application'  => null,
+            'flow'         => null,
+            'stepStatuses' => 'step-statuses',
+        ];
+    }
+
     public function application()
     {
         return $this->belongsTo("App\Models\Application\Application");

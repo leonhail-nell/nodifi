@@ -72,6 +72,17 @@ class Loan extends Model
     // foreign key name
     const FOREIGN_KEY_NAME = 'loan_id';
 
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+            'businesses'  => null,
+            'people'      => null,
+            'references'  => null,
+            'kind'        => null,
+        ];
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
@@ -114,9 +125,12 @@ class Loan extends Model
             ->withPivot('role_id');
     }
 
-    public static function getRelated()
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
     {
-        return [
-        ];
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
 }

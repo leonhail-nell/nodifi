@@ -14,6 +14,13 @@ class ValidationRule extends Model
         'data' => 'array',
     ];
 
+    public function getRelated()
+    {
+        return [
+            'validations' => null,
+        ];
+    }
+
     public function validations()
     {
         return $this->hasMany('\App\Models\Application\Validation');

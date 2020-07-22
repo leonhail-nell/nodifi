@@ -49,6 +49,29 @@ class Application extends Model
     // foreign key name
     const FOREIGN_KEY_NAME = 'application_id';
 
+    public function getRelated()
+    {
+        return [
+            'user'         => null,
+            'loan'         => null,
+            'box'          => null,
+            'purchases'    => null,
+            'addresses'    => null,
+            'occupancies'  => null,
+            'people'       => null,
+            'businesses'   => null,
+            'references'   => null,
+            'assets'       => null,
+            'liabilities'  => null,
+            'incomes'      => null,
+            'expenses'     => null,
+            'validations'  => null,
+            'group'        => null,
+            'flowStatuses' => 'flow-statuses',
+            'stepStatuses' => 'step-statuses',
+        ];
+    }
+
     /**
      * Return user attached
      */
@@ -365,24 +388,6 @@ class Application extends Model
 
 	    return $members;
 
-    }
-
-    public static function getRelated()
-    {
-        return [
-            "loan",
-            "box",
-            "purchases",
-            "addresses",
-            "occupancies",
-            "people",
-            "businesses",
-            "references",
-            "assets",
-            "liabilities",
-            "incomes",
-            "expenses",
-        ];
     }
 
 	private function formatMember($type, $attributes) {

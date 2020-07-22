@@ -1,0 +1,45 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
+use App\Models\Application\Loan;
+use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use Faker\Generator as Faker;
+
+$factory->define(Loan::class, function (Faker $faker) {
+    return [
+        'lead_purpose' => $faker->word,
+        'lead_loan_amount' => $faker->randomFloat(),
+        'client_ideal_repayment' => $faker->randomFloat(),
+        'requested_payment_frequency' => $faker->word,
+        'quoted_lender_selection' => $faker->word,
+        'quoted_term_months' => $faker->randomDigit,
+        'quoted_monthly_payments' => $faker->randomFloat(),
+        'quoted_payment_terms' => $faker->word,
+        'quoted_naf' => $faker->randomFloat(),
+        'quoted_balloon' => $faker->randomFloat(),
+        'quoted_base_rate' => $faker->randomDigit,
+        'quoted_customer_rate' => $faker->randomDigit,
+        'quoted_broker_commission_inc_gst' => $faker->randomFloat(),
+        'quoted_bank_fees' => $faker->randomFloat(),
+        'quoted_broker_fee' => $faker->randomFloat(),
+        'quoted_account_fee' => $faker->randomFloat(),
+        'submission_comments' => $faker->sentence(),
+        'sale_type' => $faker->name,
+        'sum_purchase_price' => $faker->randomFloat(),
+    ];
+});
+
+$factory->afterCreating(Loan::class, function ($resource) {
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
+
+    // morphedToMany
+    $resource->businesses()->save(Helper::makeResource('businesses'));
+    $resource->people()->save(Helper::makeResource('people'));
+    $resource->references()->save(Helper::makeResource('references'));
+
+    $resource->save();
+});
