@@ -26,9 +26,10 @@ abstract class TestCase extends TenancyTestCase
      * Maybe create a Request Class for these
      */
 
-    protected function getRequest(String $resource, String $parameters, String $namespace = '')
+    protected function getRequest(String $resource, String $parameters = null, String $namespace = '')
     {
-        $api = $this->generateApiUrl($namespace, $resource, "?$parameters");
+        $parameters = is_null($parameters) ? '' : "?$parameters";
+        $api = $this->generateApiUrl($namespace, $resource, $parameters);
 
         $this->logs([$resource, 'get', $api]);
 
