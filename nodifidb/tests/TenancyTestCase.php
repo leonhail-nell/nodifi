@@ -3,8 +3,8 @@
 namespace Tests;
 
 use Tests\TestCase as BaseTestCase;
-use Illuminate\Support\Facades\URL;
 use App\Http\Helpers\Console;
+use Illuminate\Support\Facades\DB;
 
 abstract class TenancyTestCase extends BaseTestCase
 {
@@ -22,6 +22,13 @@ abstract class TenancyTestCase extends BaseTestCase
     /* *************************** */
 
     protected $tenantDomain;
+
+    // Sometimes there's an issue where there are too many db connections,
+    // Set to true if you encouter it.
+    protected $persistentConnection = false;
+    // MYSQL's default max connections is 151
+    const DEFAULT_MAX_CONNECTIONS = 151;
+    const MAX_CONNECTIONS = 1000;
 
     public function setUp(): void
     {
@@ -45,6 +52,15 @@ abstract class TenancyTestCase extends BaseTestCase
         * @param res resource class found in config('models.tenants')
     */
     abstract function _tests($res);
+
+    public function testSetup()
+    {
+        $this->setMaxConnections(self::MAX_CONNECTIONS);
+
+        Console::info("************ Tenant ({$this->tenantDomain}) Started ************************");
+
+        $this->assertTrue(true);
+    }
 
      // FAM
     public function testAddresses()   { $this->_tests('addresses');   }
@@ -85,7 +101,7 @@ abstract class TenancyTestCase extends BaseTestCase
         switch($this->databaseSetting)
         {
             case 'retain':
-                $message = "\n\n{$this->tenantDomain} data retained.";
+                $message = "{$this->tenantDomain} data retained.";
             break;
 
             case 'delete':
@@ -96,23 +112,32 @@ abstract class TenancyTestCase extends BaseTestCase
 
                 tenancy()->findByDomain($this->tenantDomain)->delete();
 
-                $message = "\n\n{$this->tenantDomain} deleted.";
+                $message = "{$this->tenantDomain} deleted.";
             break;
 
             default:
                 $tenant = tenancy()->findByDomain($this->tenantDomain);
                 $this->refresh($tenant);
 
-                $message = "\n\n{$this->tenantDomain} data refreshed.";
+                $message = "{$this->tenantDomain} data refreshed.";
             break;
         }
 
-        Console::info($message);
+        $this->setMaxConnections(self::DEFAULT_MAX_CONNECTIONS);
+
+        Console::info("\n\n************ TESTS DONE: $message ************************");
         $this->assertTrue(true);
     }
 
     private function refresh($tenant) {
         $this->artisan('tenants:migrate-fresh', ['--tenants' => $tenant['id']]);
         $this->artisan('tenants:seed', ['--class' => 'LocalUserSeeder', '--tenants' => $tenant['id']]);
+    }
+
+    private function setMaxConnections($max_connections)
+    {
+        if (!$this->persistentConnection) return;
+
+        DB::statement(DB::raw("set global max_connections = $max_connections"));
     }
 }
