@@ -80,19 +80,25 @@ class Resources
         }
     }
 
-    static function getModel($resource) {
-        $model = config("models.tenants.$resource");
+    static function getClass($name) {
+        $class = config("models.tenants.$name");
+
+        return $class;
+    }
+
+    static function getModel($name) {
+        $model = self::getClass($name);
 
         return new $model;
     }
 
-    static function getRelated($resource) {
-        $model = self::getModel($resource);
+    static function getRelated($name) {
+        $model = self::getModel($name);
 
         return $model->getRelated();
     }
 
-    static function getTableColumns($resource) {
-        return Schema::getColumnListing(self::getModel($resource)->getTable());
+    static function getTableColumns($name) {
+        return Schema::getColumnListing(self::getModel($name)->getTable());
     }
 }
