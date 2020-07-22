@@ -35,6 +35,15 @@ abstract class TenancyTestCase extends BaseTestCase
         parent::setUp();
 
         $this->tenantDomain = "{$this->tenant}.nodifidb.test";
+
+        try {
+            $tenant = tenancy()->findByDomain($this->tenantDomain);
+        } catch(\Exception $ex) {
+            $tenant = tenancy()->create($this->tenantDomain);
+            $this->refresh($tenant);
+        }
+
+        tenancy()->initialize($tenant);
     }
 
     /**
@@ -46,18 +55,9 @@ abstract class TenancyTestCase extends BaseTestCase
 
     public function testSetup()
     {
-        try {
-            $tenant = tenancy()->findByDomain($this->tenantDomain);
-        } catch(\Exception $ex) {
-            $tenant = tenancy()->create($this->tenantDomain);
-            $this->refresh($tenant);
-        }
-
-        tenancy()->initialize($tenant);
-
-        Console::info("************ Tenant ({$this->tenantDomain}) Initialized ************************");
-
         $this->setMaxConnections(self::MAX_CONNECTIONS);
+
+        Console::info("************ Tenant ({$this->tenantDomain}) Started ************************");
 
         $this->assertTrue(true);
     }
