@@ -36,6 +36,8 @@ class BaseValidators extends AbstractValidators
 
     protected $rules = [];
 
+    protected $queryRules = [];
+
     /**
      * Get resource validation rules.
      *
@@ -55,9 +57,12 @@ class BaseValidators extends AbstractValidators
      */
     protected function queryRules(): array
     {
-        return [
-            //
+        $default = [
+            'page.number' => 'filled|numeric|min:1',
+            'page.size' => 'filled|numeric|between:1,100',
         ];
+
+        return array_merge($default, $this->queryRules);
     }
 
     /**

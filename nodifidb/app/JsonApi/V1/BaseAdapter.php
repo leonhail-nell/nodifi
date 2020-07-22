@@ -12,7 +12,9 @@ class BaseAdapter extends AbstractAdapter
 {
     protected $resourceType = '';
 
-    protected $defaultPagination = ['limit' => 10];
+    protected $defaultPagination = [
+        'size' => 15,
+    ];
     /**
      * Mapping of JSON API attribute field names to model keys.
      *
