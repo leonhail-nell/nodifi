@@ -5,7 +5,7 @@ namespace Tests\Feature\Api;
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
 use Illuminate\Support\Facades\Schema;
-use App\Http\Helpers\Tests\CommonHelper;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class FilteringTest extends TestCase
 {
@@ -69,7 +69,7 @@ class FilteringTest extends TestCase
             return isset($blacklist) && in_array($field, $blacklist) ? false : true;
         }));
 
-        return CommonHelper::randomize($fields);
+        return CommonHelpers::randomize($fields);
     }
 
     private function filterTest($resourceName, $filterData)
