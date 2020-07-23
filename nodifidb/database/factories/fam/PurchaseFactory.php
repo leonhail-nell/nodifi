@@ -3,7 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Purchase;
-use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Purchase::class, function (Faker $faker) {
