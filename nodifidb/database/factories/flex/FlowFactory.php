@@ -22,6 +22,7 @@ $factory->afterCreating(Flow::class, function($resource) {
 
     // hasManyThrough
     $step->statuses()->save(Helper::makeResource('step-statuses'));
+    $step->save();
 
     $resource->save();
 });
