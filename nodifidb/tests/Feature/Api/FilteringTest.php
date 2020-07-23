@@ -5,60 +5,78 @@ namespace Tests\Feature\Api;
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\URL;
-use Exception;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class FilteringTest extends TestCase
 {
-    protected $keepTestData = false;
+    /**
+     * Can be set to refresh / delete
+     * null - recreates database. basically cleans it up
+     * retain - retains data
+     * delete - deletes tenant and database
+     */
+    protected $databaseSetting = '';
 
-    public function _test($resource) {
-        $filterBy = $this->buildFilters($resource);
-
-        $resource = explode('.', $resource);
-        $this->assertTrue($this->filterTest($resource[count($resource) - 1], $filterBy));
-    }
-
-    private function buildFilters($resourceName)
-    {
-        $resourceClass = config("models.tenants.$resourceName");
-        $fields = $this->getRandFields($resourceName, $resourceClass);
-
+    public function _tests($resource) {
+        $resourceClass = config("models.tenants.$resource");
         factory($resourceClass, 5)->create();
         $data = $resourceClass::all();
 
-        $filters = [];
-        foreach($fields as $field) {
-            $randRow = rand(1, 3);
-            while($randRow > 0) {
-                $filters[$field][] = $data[$randRow--]->$field;
-            }
-        }
+        $assertion = $this->filterTest($resource, $this->buildFilters($resource, $data));
 
-        return $filters;
+        $this->assertTrue($assertion);
     }
 
-    private function getRandFields($resourceName, $resourceClass)
+    private function buildFilters($resourceName, $data)
     {
-        $blacklist = config("tests.feature.api.filtering.blacklist.$resourceName");
+        $fields = $this->getRandFields($resourceName);
 
-        $fields = Schema::getColumnListing((new $resourceClass)->getTable());
+        $filters = [];
+        foreach($fields as $field)
+        {
+            $randRow = rand(1, 3);
+
+            $strFilter = [];
+            while($randRow > 0)
+            {
+                $value = $data[$randRow--]->$field;
+
+                if (is_null($value)) {
+                    continue;
+                }
+
+                $filters[$field][] = $value;
+                $strFilter[] = urlencode($value);
+            }
+
+            $filters['str'][] = "filter[$field]=" . implode(',', $strFilter);
+        }
+
+        $strFilter = implode('&', $filters['str']);
+        unset($filters['str']);
+
+        return [$filters, $strFilter];
+    }
+
+    private function getRandFields($resourceName)
+    {
+        $model = config("models.tenants.$resourceName");
+        $fields = Schema::getColumnListing((new $model)->getTable());
+
+        // remove blacklisted fields
+        $blacklist = config("tests.feature.api.filtering.blacklist.$resourceName");
         $fields = array_values(array_filter($fields, function($field) use ($blacklist) {
             return isset($blacklist) && in_array($field, $blacklist) ? false : true;
         }));
 
-        $fieldCount = 2;/* rand(1, 3); */
-        $randomFields = [];
-        for ($count = 1; $count <= $fieldCount; $count++) {
-            $randomFields[] = $fields[rand(0, count($fields) - 1)];
-        }
-
-        return $randomFields;
+        return CommonHelpers::randomize($fields);
     }
 
-    private function filterTest($resourceName, $filterBy)
+    private function filterTest($resourceName, $filterData)
     {
-        $response = $this->filter($resourceName, $filterBy);
+        list($testData, $requestParam) = $filterData;
+
+        $response = $this->getRequest($resourceName, $requestParam);
         try {
             $data = json_decode($response->content())->data;
         } catch(\Exception $ex) {
@@ -73,10 +91,10 @@ class FilteringTest extends TestCase
             $debugValues['id'] = $row->id;
             $attributes = $row->attributes;
 
-            foreach ($filterBy as $field => $values)
+            foreach ($testData as $field => $values)
             {
-                if ($field !== 'id' && !isset($attributes->$field)) {
-                    dump('Field not Found / Null: ' . $field, 'In Attributes:', $attributes);
+                if ($field !== 'id' && !property_exists($attributes, $field)) {
+                    dump('Field not Found: ' . $field, 'In Attributes:', $attributes);
                     return false;
                 }
 
