@@ -3,7 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\User;
-use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(User::class, function (Faker $faker) {
