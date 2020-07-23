@@ -4,7 +4,7 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use Illuminate\Support\Facades\Log;
-use App\Models\Application\Type;
+use App\Models\Application\Kind;
 use Illuminate\Support\Facades\Config;
 
 /**
