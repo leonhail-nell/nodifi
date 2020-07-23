@@ -5,7 +5,7 @@ namespace Tests\Feature\Api;
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Console;
-use App\Http\Helpers\Tests\CommonHelper;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class PaginationTest extends TestCase
 {
@@ -75,7 +75,7 @@ class PaginationTest extends TestCase
             $paramData['page[number]'] = $randomPageNumber;
         }
 
-        $response = $this->getRequest($this->resource, CommonHelper::buildParams($paramData));
+        $response = $this->getRequest($this->resource, CommonHelpers::buildParams($paramData));
         $content = json_decode($response->content());
         $page = $content->meta->page;
 
