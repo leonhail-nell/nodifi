@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\Flex\Layout;
-use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Layout::class, function (Faker $faker) {
