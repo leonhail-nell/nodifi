@@ -20,6 +20,7 @@ $factory->afterCreating(StepStatus::class, function($resource) {
     $flowStatus->application()->associate($application);
     $flow = Helper::makeResource('flows');
     $flowStatus->flow()->associate($flow);
+    $flowStatus->save();
 
     // belongsTo
     $resource->flowStatus()->associate($flowStatus);
