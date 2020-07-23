@@ -3,8 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Loan;
-use App\Models\Application\Application;
-use App\Models\Application\Kind;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Loan::class, function (Faker $faker) {
@@ -32,8 +31,15 @@ $factory->define(Loan::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Loan::class, function ($resource) {
-    $resource->application()->associate(factory(Application::class)->create());
-    $resource->kind()->associate(factory(Kind::class)->create());
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
+
+    // morphedToMany
+    $resource->businesses()->save(Helper::makeResource('businesses'));
+    $resource->people()->save(Helper::makeResource('people'));
+    $resource->references()->save(Helper::makeResource('references'));
 
     $resource->save();
 });

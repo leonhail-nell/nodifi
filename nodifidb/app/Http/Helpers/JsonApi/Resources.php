@@ -9,6 +9,7 @@ use App\User;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Neomerx\JsonApi\Exceptions\JsonApiException;
+use Illuminate\Support\Facades\Schema;
 
 class Resources
 {
@@ -77,5 +78,27 @@ class Resources
                 }
             }
         }
+    }
+
+    static function getClass($name) {
+        $class = config("models.tenants.$name");
+
+        return $class;
+    }
+
+    static function getModel($name) {
+        $model = self::getClass($name);
+
+        return new $model;
+    }
+
+    static function getRelated($name) {
+        $model = self::getModel($name);
+
+        return $model->getRelated();
+    }
+
+    static function getTableColumns($name) {
+        return Schema::getColumnListing(self::getModel($name)->getTable());
     }
 }

@@ -1,8 +1,7 @@
 <?php
 
 use App\Models\Flex\Step;
-use App\Models\Flex\Flow;
-use App\Models\Flex\Layout;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Step::class, function (Faker $faker) {
@@ -12,9 +11,15 @@ $factory->define(Step::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterCreating(Step::class, function($resource){
-    $resource->flow()->associate(factory(Flow::class)->create());
-    $resource->layout()->associate(factory(Layout::class)->create());
+$factory->afterCreating(Step::class, function($resource) {
+
+    // hasMany
+    $resource->blocks()->save(Helper::makeResource('blocks'));
+    $resource->statuses()->save(Helper::makeResource('step-statuses'));
+
+    // belongsTo
+    $resource->flow()->associate(Helper::makeResource('flows'));
+    $resource->layout()->associate(Helper::makeResource('layouts'));
 
     $resource->save();
 });

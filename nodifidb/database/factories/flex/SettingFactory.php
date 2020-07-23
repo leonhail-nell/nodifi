@@ -3,7 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Flex\Setting;
-use App\Models\Flex\Block;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Setting::class, function (Faker $faker) {
@@ -15,7 +15,9 @@ $factory->define(Setting::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Setting::class, function($resource) {
-    $resource->block()->associate(factory(Block::class)->create());
+
+    // belongsTo
+    $resource->block()->associate(Helper::makeResource('blocks'));
 
     $resource->save();
 });

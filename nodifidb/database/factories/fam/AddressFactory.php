@@ -1,8 +1,7 @@
 <?php
 
 use App\Models\Application\Address;
-use App\Models\Application\Application;
-use App\Models\Application\Location;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Address::class, function (Faker $faker) {
@@ -18,7 +17,20 @@ $factory->define(Address::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Address::class, function ($resource, $faker) {
-    $resource->application()->associate(factory(Application::class)->create());
-    $resource->location()->associate(factory(Location::class)->create());
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->location()->associate(Helper::makeResource('locations'));
+
+    // hasMany
+    $resource->references()->save(Helper::makeResource('references'));
+    $resource->assets()->save(Helper::makeResource('assets'));
+    $resource->expenses()->save(Helper::makeResource('expenses'));
+    $resource->incomes()->save(Helper::makeResource('incomes'));
+    $resource->occupancies()->save(Helper::makeResource('occupancies'));
+
+    // morphedByMany
+    $resource->businesses()->save(Helper::makeResource('businesses'));
+
     $resource->save();
 });

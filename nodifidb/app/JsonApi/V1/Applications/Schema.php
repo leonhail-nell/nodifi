@@ -2,68 +2,11 @@
 
 namespace App\JsonApi\V1\Applications;
 
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Config;
-use Neomerx\JsonApi\Contracts\Schema\SchemaFactoryInterface;
-use Neomerx\JsonApi\Schema\SchemaProvider;
+use App\JsonApi\V1\BaseSchema;
 
-class Schema extends SchemaProvider
+class Schema extends BaseSchema
 {
-
-    /**
-     * @var string
-     */
     protected $resourceType = 'applications';
-    protected $schemaHelper;
-
-    public function __construct(SchemaFactoryInterface $factory)
-    {
-        parent::__construct($factory);
-
-        $this->schemaHelper = new \App\Http\Helpers\JsonApi\Schema();
-    }
-
-    /**
-     * @param $resource
-     *      the domain record being serialized.
-     * @return string
-     */
-    public function getId($resource)
-    {
-        return (string)$resource->getRouteKey();
-    }
-
-    /**
-     * @param $resource
-     *      the domain record being serialized.
-     * @return array
-     */
-    public function getAttributes($resource)
-    {
-        $fields = Config::get('jsonapi-v1-schema.applications');
-
-        return $this->schemaHelper->configFields($fields, $resource);
-    }
-
-    public function getIncludePaths()
-    {
-        return [
-            'addresses',
-            'assets',
-            'box',
-            'businesses',
-            'expenses',
-            'group',
-            'incomes',
-            'liabilities',
-            'loan',
-            'occupancies',
-            'people',
-            'purchases',
-            'references',
-            'user',
-        ];
-    }
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {

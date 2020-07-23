@@ -88,6 +88,23 @@ class Person extends Model
     // foreign key name
     const FOREIGN_KEY_NAME = 'people_id';
 
+    public function getRelated()
+    {
+        return [
+            'application'      => null,
+            'addresses'        => null,
+            'incomes'          => null,
+            'assets'           => null,
+            'liabilities'      => null,
+            'expenses'         => null,
+            'occupancies'      => null,
+            'references'       => null,
+            'parentBusinesses' => 'parent-businesses',
+            'parentLoans'      => 'parent-loans',
+            'kind'             => null,
+        ];
+    }
+
     /**
      * Return application this person belongs to
      */
@@ -189,13 +206,5 @@ class Person extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
-    }
-
-    public static function getRelated()
-    {
-        return [
-            'occupancies',
-            'references',
-        ];
     }
 }

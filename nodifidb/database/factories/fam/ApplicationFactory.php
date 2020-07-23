@@ -1,22 +1,7 @@
 <?php
 
 use App\Models\Application\Application;
-use App\Models\Application\Loan;
-use App\Models\Application\Box;
-use App\Models\Application\Purchase;
-use App\Models\Application\Address;
-use App\Models\Application\Occupancy;
-use App\Models\Application\Person;
-use App\Models\Application\Business;
-use App\Models\Application\Reference;
-use App\Models\Application\Asset;
-use App\Models\Application\Liability;
-use App\Models\Application\Income;
-use App\Models\Application\Expense;
-use App\Models\Application\Validation;
-
-use App\Models\Application\Group;
-use App\User;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 
 use Faker\Generator as Faker;
 
@@ -27,18 +12,28 @@ $factory->define(Application::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(Application::class, function($resource) {
-    $resource->user()->associate(factory(User::class)->create());
-    // $resource->loan()->save(factory(Loan::class)->create());
+
+    // belongsTo
+    $resource->user()->associate(Helper::makeResource('users'));
+    $resource->group()->associate(Helper::makeResource('groups'));
+
+    // hasOne
+    $resource->loan()->save(Helper::makeResource('loans'));
+    $resource->box()->save(Helper::makeResource('boxes'));
+
+    // hasMany
+    $resource->purchases()->save(Helper::makeResource('purchases'));
+    $resource->addresses()->save(Helper::makeResource('addresses'));
+    $resource->occupancies()->save(Helper::makeResource('occupancies'));
+    $resource->people()->save(Helper::makeResource('people'));
+    $resource->businesses()->save(Helper::makeResource('businesses'));
+    $resource->references()->save(Helper::makeResource('references'));
+    $resource->assets()->save(Helper::makeResource('assets'));
+    $resource->liabilities()->save(Helper::makeResource('liabilities'));
+    $resource->incomes()->save(Helper::makeResource('incomes'));
+    $resource->expenses()->save(Helper::makeResource('expenses'));
+    $resource->validations()->save(Helper::makeResource('validations'));
+    $resource->flowStatuses()->save(Helper::makeResource('flow-statuses'));
 
     $resource->save();
 });
-
-// $factory->afterMaking(Application::class, function ($resource, $faker) {
-//     $group = factory(Group::class)->make()->save();
-//     $user = factory(User::class)->make()->save();
-
-//     $resource->group()->associate($group);
-//     $resource->user()->associate($user);
-
-//     $resource->save();
-// });

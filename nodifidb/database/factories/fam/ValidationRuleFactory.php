@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\ValidationRule;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(ValidationRule::class, function (Faker $faker) {
@@ -14,4 +15,12 @@ $factory->define(ValidationRule::class, function (Faker $faker) {
             'name' => 'rule'
         ])
     ];
+});
+
+$factory->afterCreating(ValidationRule::class, function ($resource) {
+
+    // hasMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
+    $resource->save();
 });

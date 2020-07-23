@@ -4,18 +4,21 @@
 
 use App\Models\Application\Group;
 use App\User;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Group::class, function (Faker $faker) {
     return [
         'name' => $faker->name,
         'slug' => $faker->slug,
-        'created_by_user_id' => factory(User::class)->create()->id,
+        'created_by_user_id' => Helper::makeResource('users')->id, // cannot be null
     ];
 });
 
-// $factory->afterCreating(Group::class, function ($resource) {
-//     $resource->users()->save(factory(User::class)->create());
+$factory->afterCreating(Group::class, function ($resource) {
 
-//     $resource->save();
-// });
+    // hasMany
+    $resource->applications()->save(Helper::makeResource('applications'));
+
+    $resource->save();
+});

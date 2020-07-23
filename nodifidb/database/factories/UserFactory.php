@@ -3,8 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\User;
-use App\Role;
-use App\Models\Application\Application;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(User::class, function (Faker $faker) {
@@ -18,6 +17,8 @@ $factory->define(User::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(User::class, function ($resource) {
-    $resource->role()->associate(factory(Role::class)->create());
+
+    $resource->role()->associate(Helper::makeResource('roles'));
+
     $resource->save();
 });
