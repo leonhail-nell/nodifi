@@ -6,7 +6,7 @@ use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelper;
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Http\Resources\Json\Resource;
 
 class SortingTest extends TestCase
@@ -44,7 +44,7 @@ class SortingTest extends TestCase
 
     private function buildSortFields()
     {
-        $sortFields = CommonHelper::randomize(Resources::getTableColumns($this->resource), 2, function($data) {
+        $sortFields = CommonHelpers::randomize(Resources::getTableColumns($this->resource), 2, function($data) {
             $sorting = ['asc', 'desc'];
 
             $ouput = [];
@@ -134,7 +134,7 @@ class SortingTest extends TestCase
         }
         $args = implode(',', $args);
 
-        return CommonHelper::buildParams([
+        return CommonHelpers::buildParams([
             'sort' => $args,
         ]);
     }
