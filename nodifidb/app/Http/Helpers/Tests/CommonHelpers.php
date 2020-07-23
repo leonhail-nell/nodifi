@@ -2,7 +2,7 @@
 
 namespace App\Http\Helpers\Tests;
 
-class CommonHelper
+class CommonHelpers
 {
     static function randomize($data, $limit = null, $customFormatFn = null)
     {

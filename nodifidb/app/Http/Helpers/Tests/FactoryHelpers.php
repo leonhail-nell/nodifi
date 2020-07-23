@@ -2,7 +2,7 @@
 
 namespace App\Http\Helpers\Tests;
 
-class FactoryHelper
+class FactoryHelpers
 {
     static function makeResource($name) {
         $resource = factory(config("models.tenants.$name"))->make();

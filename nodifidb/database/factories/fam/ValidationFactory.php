@@ -5,7 +5,7 @@
 use App\Models\Application\Validation;
 use App\Models\Application\Application;
 use App\Models\Application\ValidationRule;
-use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Validation::class, function (Faker $faker) {
