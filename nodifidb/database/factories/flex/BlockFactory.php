@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\Flex\Block;
-use App\Http\Helpers\Tests\FactoryHelper as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Block::class, function (Faker $faker) {
