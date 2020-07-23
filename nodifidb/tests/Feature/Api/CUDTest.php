@@ -3,9 +3,7 @@
 namespace Tests\Feature\Api;
 
 use Tests\Feature\Api\TestCase;
-use App\Http\Helpers\Tests\CommonHelper;
 use App\Http\Helpers\Console;
-use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 
 class CUDTest extends TestCase
 {
@@ -52,7 +50,7 @@ class CUDTest extends TestCase
     private function updateResource($id)
     {
         /**
-         * TODO: Process
+         * ! Process
          * * PATCH REQUEST
          * * Make request body
          * * Assert record is updated with body details
@@ -68,7 +66,7 @@ class CUDTest extends TestCase
     private function deleteResource($id)
     {
         /**
-         * TODO: Process
+         * ! Process
          * * DELETE REQUEST
          * * Assert record is deleted
          */

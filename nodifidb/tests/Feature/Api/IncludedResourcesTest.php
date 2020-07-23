@@ -5,7 +5,7 @@ namespace Tests\Feature\Api;
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers;
-use App\Http\Helpers\Tests\CommonHelper;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class IncludedResourcesTest extends TestCase
 {
@@ -73,14 +73,14 @@ class IncludedResourcesTest extends TestCase
 
     private function makeRequest($resource, $data, $paramData)
     {
-        $params = CommonHelper::buildParams($paramData);
+        $params = CommonHelpers::buildParams($paramData);
 
         return $this->getRequest($resource, $params);
     }
 
     private function getAllowedIncludePaths($resource)
     {
-        $allowedIncludePaths = CommonHelper::randomize(ValidatorsHelpers::getAllowedIncludePaths($resource));
+        $allowedIncludePaths = CommonHelpers::randomize(ValidatorsHelpers::getAllowedIncludePaths($resource));
 
         return implode(',', $allowedIncludePaths);
     }
