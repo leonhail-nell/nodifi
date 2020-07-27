@@ -20,4 +20,9 @@ class Field extends Model
     {
         return $this->hasMany('\App\Models\Application\ValidationRule');
     }
+    
+    public function flows()
+    {
+        return $this->belongsToMany('\App\Models\Flex\Flow','field_flx1_flow');
+    }
 }

@@ -23,4 +23,9 @@ class ValidationRule extends Model
     {
         return $this->belongsTo('\App\Models\Application\Field');
     }
+    
+    public function flows()
+    {
+        return $this->belongsToMany('\App\Models\Flex\Flow','flx1_flow_validation_rule');
+    }
 }

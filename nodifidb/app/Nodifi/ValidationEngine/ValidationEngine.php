@@ -123,7 +123,9 @@ abstract class ValidationEngine
 
                 // Create a validation record in the database.
                 $validation = new Validation();
-                $validation->rule = $validationRule->name;
+                $validation->rule_resource = $validationRule->resource;
+                $validation->rule_name = $validationRule->name;
+                $validation->rule_level = $validationRule->level;
                 $validation->passed = $passed;
                 $validation->message = $message;
                 $validation->application()->associate($application);

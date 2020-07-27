@@ -19,7 +19,9 @@ class CreateValidationsTable extends Migration
             $table->integer('validatable_id');
             $table->integer('application_id')->unsigned();
             $table->integer('validation_rule_id')->unsigned();
-            $table->string('rule');
+            $table->string('rule_resource');
+            $table->string('rule_name');
+            $table->string('rule_level');
             $table->boolean('passed');
             $table->string('message');
             $table->timestamps();

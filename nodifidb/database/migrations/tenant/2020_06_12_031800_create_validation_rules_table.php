@@ -17,6 +17,7 @@ class CreateValidationRulesTable extends Migration
             $table->increments('id');
             $table->integer('field_id');
             $table->string('resource');
+            $table->tinyInteger('strict');
             $table->string('level');
             $table->string('name');
             $table->string('value');
