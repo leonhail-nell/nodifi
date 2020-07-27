@@ -25,4 +25,9 @@ class Field extends Model
     {
         return $this->belongsToMany('\App\Models\Flex\Flow','field_flx1_flow');
     }
+    protected $fillable = [
+        'record_type',
+        'name',
+        'label'
+    ];
 }
