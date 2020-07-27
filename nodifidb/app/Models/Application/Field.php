@@ -7,7 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Field extends Model
 {
     //No mass assignment.
-    protected $fillable = [];
+    protected $fillable = [
+        'record_type',
+        'name',
+        'label'
+    ];
     
     protected $casts = [];
     
@@ -25,9 +29,5 @@ class Field extends Model
     {
         return $this->belongsToMany('\App\Models\Flex\Flow','field_flx1_flow');
     }
-    protected $fillable = [
-        'record_type',
-        'name',
-        'label'
-    ];
+    
 }

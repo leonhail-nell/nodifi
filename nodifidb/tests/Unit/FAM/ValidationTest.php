@@ -36,9 +36,9 @@ class ValidationTest extends TestCase
 
         $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
         $this->seed('DatabaseSeeder');
-        $this->seed('FieldsTableSeeder');
         $this->seed('FlexSeeder');
         $this->seed('FlowSeeder');
+        $this->seed('TestFieldsTableSeeder');
         $this->seed('TestLocalFieldFlowSeeder');
         
         self::$applications = new Application();
