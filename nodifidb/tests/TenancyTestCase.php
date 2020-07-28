@@ -34,7 +34,7 @@ abstract class TenancyTestCase extends BaseTestCase
     {
         parent::setUp();
 
-        $this->tenantDomain = "{$this->tenant}.nodifidb.test";
+        $this->tenantDomain = $this->tenant .".". config('tenancy.central_domain');
 
         try {
             $tenant = tenancy()->findByDomain($this->tenantDomain);
