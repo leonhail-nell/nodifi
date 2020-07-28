@@ -89,8 +89,8 @@ class ValidationTest extends TestCase
             $asset->save();
         }
         
-        ValidationEngine::validateApplication(Application::find(1));
-        $validation = Validation::find(1);
+        ValidationEngine::validateApplication($application);
+        $validation = Validation::first();
          
         $relation = $validation->validationRule()->first()->field()->associate(self::$fields->find(1));
         $inverse_relation = self::$fields->first()->validationRules()->first()->with('validations')->find(1);
