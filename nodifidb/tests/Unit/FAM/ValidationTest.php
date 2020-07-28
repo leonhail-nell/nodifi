@@ -33,26 +33,17 @@ class ValidationTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
-
-        $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
-        $this->seed('DatabaseSeeder');
-        $this->seed('FlexSeeder');
-        $this->seed('FlowSeeder');
-        $this->seed('TestFieldsTableSeeder');
-        $this->seed('TestLocalFieldFlowSeeder');
         
-        self::$applications = new Application();
-        self::$applications->save();
+        $tenantId = '6918d905-e985-42b5-87a0-4bdc83fe43c6';
         
-        self::$assets = new Asset();
-        self::$assets->application_id = self::$applications->id; 
-        self::$assets->save();
+        $tenant = tenancy()->find($tenantId);
+        tenancy()->initialize($tenant);
         
+        self::$applications = Application::get();
+        self::$assets = Asset::get();
         self::$fields = Field::get();
         self::$validationRules = ValidationRule::get();
         self::$flows = Flow::get();
-        self::$validations = new Validation();
-        
         
     }
     
@@ -72,16 +63,36 @@ class ValidationTest extends TestCase
     }
     
     public function testFieldValidationRelationship()
-    {   
-        $application = self::$applications->find(1);
-        $asset = self::$assets->where('application_id',$application->id)->first();
-        $asset->kind_id = 14;
-        $asset->save();
+    {  
+        $application = null;
+        $asset = null;
+         
+        if(empty(self::$applications->toArray()) || empty(self::$assets->toArray())){
+            $application = new Application();
+            $application->save();
+            
+            $application2 = new Application();
+            $application2->save();
+            
+            $asset = new Asset();
+            $asset->application_id = 1;
+            $asset->kind_id = 14;
+            $asset->save();
+            
+            $asset2 = new Asset();
+            $asset2->application_id = 2;
+            $asset2->save();
+        } else {
+            $application = self::$applications->find(1);
+            $asset = self::$assets->where('application_id',$application->id)->first();
+            $asset->kind_id = 14;
+            $asset->save();
+        }
         
-        ValidationEngine::validateApplication($application);
-        
-        
-        $relation = self::$validations->first()->validationRule()->first()->field()->associate(self::$fields->find(1));
+        ValidationEngine::validateApplication(Application::find(1));
+        $validation = Validation::find(1);
+         
+        $relation = $validation->validationRule()->first()->field()->associate(self::$fields->find(1));
         $inverse_relation = self::$fields->first()->validationRules()->first()->with('validations')->find(1);
         
         $assertion = isset($relation->field) && isset($inverse_relation->validations);
@@ -116,7 +127,9 @@ class ValidationTest extends TestCase
                 array_push($required_fields,$field_name);
         }
         
-        $failedValidations = self::$validations->where('passed',0)->get();
+        $failedValidations = Validation::where('passed',0)
+                                               ->where('application_id',1)
+                                               ->get();
         
         foreach ($failedValidations as $fail) {
             $field_name = $fail->validationRule()->first()->field()->first()->name;
@@ -156,7 +169,9 @@ class ValidationTest extends TestCase
                 array_push($required_fields,$field_name);
         }
         
-        $failedValidations = self::$validations->where('passed',0)->get();
+        $failedValidations = Validation::where('passed',0)
+                                               ->where('application_id',2)
+                                               ->get();
         
         foreach ($failedValidations as $fail) {
             $field_name = $fail->validationRule()->first()->field()->first()->name;

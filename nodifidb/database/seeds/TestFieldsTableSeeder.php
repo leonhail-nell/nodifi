@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Seeder;
 
+use Database\Seeds\Flex\V1\Flows\Flex1Test1\Seeder as Flex1Test1Seeder;
 use Database\Seeds\Flex\V1\Flows\Flex1Test2\Seeder as Flex1Test2Seeder;
 
 class TestFieldsTableSeeder extends Seeder
@@ -30,6 +31,7 @@ class TestFieldsTableSeeder extends Seeder
         ]);
         
         $this->call([
+            Flex1Test1Seeder::class,
             Flex1Test2Seeder::class,
         ]);
     }
