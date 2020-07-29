@@ -390,10 +390,6 @@ return [
             'type' => 'double',
             'validation' => ''
         ],
-        'business_address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'business_name' => [
             'type' => 'string',
             'validation' => ''
@@ -408,10 +404,6 @@ return [
         ],
         'depreciation' => [
             'type' => 'double',
-            'validation' => ''
-        ],
-        'employer_address_id' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'employer_name' => [
@@ -444,10 +436,6 @@ return [
         ],
         'investment_income' => [
             'type' => 'double',
-            'validation' => ''
-        ],
-        'investment_property_address_id' => [
-            'type' => 'string',
             'validation' => ''
         ],
         'job_title' => [

@@ -80,7 +80,7 @@ abstract class TenancyTestCase extends BaseTestCase
     public function testReferences()  { $this->_tests('references');  }
     public function testRoles()       { $this->_tests('roles');       }
     public function testKinds()       { $this->_tests('kinds');       }
-    public function testUsers()       { $this->_tests('users');       }
+    // public function testUsers()       { $this->_tests('users');       }
     public function testValidations() { $this->_tests('validations'); }
     public function testVisas()       { $this->_tests('visas');       }
 

@@ -53,7 +53,7 @@ Route::middleware('tenancy')->group(function () {
 
         $api->resource('locations');
 
-        $api->resource('validations');
+        $api->resource('validations')->readOnly();
 
         // Primary Objects
 

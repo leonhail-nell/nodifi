@@ -56,4 +56,14 @@ class CommonHelpers
 
         return implode(',', $formattedArgs);
     }
+
+    static function convertObjectToArray($obj)
+    {
+        $output = [];
+        foreach($obj as $key => $val) {
+            $output[$key] = $val;
+        }
+
+        return $output;
+    }
 }

@@ -4,6 +4,8 @@ namespace Tests\Feature\Api;
 
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class CUDTest extends TestCase
 {
@@ -14,7 +16,9 @@ class CUDTest extends TestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = null;
+    protected $databaseSetting = '';
+    protected $persistentConnection = true;
+    protected $useActingAs = true;
     private $resource;
 
     public function _tests($resource)
@@ -38,13 +42,27 @@ class CUDTest extends TestCase
 
         list($response, $attributes) = $this->postRequest($this->resource);
 
-        $record = $this->getRecord($attributes);
-        $assertion = $record->isNotEmpty();
+        list($isSupported, $message) = $this->isMethodSupported('POST', $response);
 
-        Console::assertion('Created', $assertion);
+        if ($isSupported)
+        {
+            $attributes = $this->getAttributesFromResponse($response);
+            $record = $this->getRecord($attributes);
+
+            $assertion = $record->isNotEmpty();
+            $id = $record->first()->id;
+        }
+        else {
+            // if the POST is not supported, automatically pass the test.
+            $assertion = true;
+            $id = (factory(Resources::getClass($this->resource))->create())->id;
+        }
+
+        Console::assertion($message, $assertion);
         $this->assertTrue($assertion);
 
-        return $record->first()->id;
+        return $id;
+
     }
 
     private function updateResource($id)
@@ -57,9 +75,19 @@ class CUDTest extends TestCase
          */
         list($response, $attributes) = $this->patchRequest($this->resource, $id);
 
-        $assertion = $this->getRecord($attributes)->isNotEmpty();
+        list($isSupported, $message) = $this->isMethodSupported('PATCH', $response);
 
-        Console::assertion('Updated', $assertion);
+        if ($isSupported)
+        {
+            $attributes = $this->getAttributesFromResponse($response);
+            $assertion = $this->getRecord($attributes)->isNotEmpty();
+        }
+        else {
+            // if the PATCH is not supported, automatically pass the test.
+            $assertion = true;
+        }
+
+        Console::assertion($message, $assertion);
         $this->assertTrue($assertion);
     }
 
@@ -72,15 +100,48 @@ class CUDTest extends TestCase
          */
         $response = $this->deleteRequest($this->resource, $id);
 
-        $assertion = $this->getRecord(['id' => $id])->isEmpty();
+        list($isSupported, $message) = $this->isMethodSupported('DELETE', $response);
 
-        Console::assertion('Deleted', $assertion);
+        // if the Delete is not supported, automatically pass the test.
+        $assertion = ($isSupported) ? $this->getRecord(['id' => $id])->isEmpty() : true;
+
+        Console::assertion($message, $assertion);
         $this->assertTrue($assertion);
+    }
+
+    private function isMethodSupported($method, $response)
+    {
+        $content = json_decode($response->content());
+
+        if ($content && property_exists($content, 'message'))
+        {
+            // if the POST is not supported, automatically pass the test.
+            if (strpos($content->message, "method is not supported for this route") !== FALSE)
+            {
+                $isSupported = false;
+                $message = "$method method: Not supported. Automatically Passing Test.";
+            }
+        }
+        else
+        {
+            $isSupported = true;
+            $message = "$method";
+        }
+
+        return [$isSupported, $message];
     }
 
     private function getRecord($filter) {
         $model = config("models.tenants.{$this->resource}");
 
         return $model::where($filter)->get();
+    }
+
+    private function getAttributesFromResponse($response) {
+        $content = json_decode($response->content());
+
+        $attributes = $content->data->attributes;
+
+        return CommonHelpers::convertObjectToArray($attributes);
     }
 }
