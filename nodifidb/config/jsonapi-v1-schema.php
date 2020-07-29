@@ -1025,7 +1025,7 @@ return [
             'type' => 'integer',
             'validation' => '',
         ],
-        'rule' => [
+        'rule_name' => [
             'type' => 'string',
             'validation' => '',
         ],

@@ -5,9 +5,11 @@ namespace Tests\Unit\Fam;
 use Tests\TestCase;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\URL;
 
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Kind;
 use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
 use App\Models\Application\Validation;
@@ -30,6 +32,14 @@ class ValidationTest extends TestCase
     private static $validationRules;
     private static $validations;
     
+    const kindId_RequiredByKinds = 14;
+    const kindId_IfThenElseCondition = 3;
+    
+    private $headers = [
+        'Accept' => 'application/vnd.api+json',
+        'Content-Type' => 'application/vnd.api+json'
+    ];
+    
     public function setUp(): void
     {
         parent::setUp();
@@ -45,6 +55,7 @@ class ValidationTest extends TestCase
         self::$validationRules = ValidationRule::get();
         self::$flows = Flow::get();
         
+        URL::forceRootUrl("http://validationtest.nodifidb.test");
     }
     
     public function testFieldValidationRuleRelationship()
@@ -64,30 +75,14 @@ class ValidationTest extends TestCase
     
     public function testFieldValidationRelationship()
     {  
-        $application = null;
-        $asset = null;
-         
-        if(empty(self::$applications->toArray()) || empty(self::$assets->toArray())){
-            $application = new Application();
-            $application->save();
-            
-            $application2 = new Application();
-            $application2->save();
-            
-            $asset = new Asset();
-            $asset->application_id = 1;
-            $asset->kind_id = 14;
-            $asset->save();
-            
-            $asset2 = new Asset();
-            $asset2->application_id = 2;
-            $asset2->save();
-        } else {
-            $application = self::$applications->find(1);
-            $asset = self::$assets->where('application_id',$application->id)->first();
-            $asset->kind_id = 14;
-            $asset->save();
-        }
+        
+        $application = new Application();
+        $application->save();
+        
+        $asset = new Asset();
+        $asset->application_id = $application->id;
+        $asset->kind_id = self::kindId_RequiredByKinds;
+        $asset->save();
         
         ValidationEngine::validateApplication($application);
         $validation = Validation::first();
@@ -107,10 +102,16 @@ class ValidationTest extends TestCase
     
     public function testValidatorRequiredByKinds()
     {
-        $application = self::$applications->find(1);
-        $asset = self::$assets->where('application_id',$application->id)->first();
-        $asset->kind_id = 14;
+        $application = new Application();
+        $application->save();
+        
+        $asset = new Asset();
+        $asset->application_id = $application->id;
+        $asset->asset_description = "Test Assets RequiredByKinds Validator";
+        $asset->kind_id = self::kindId_RequiredByKinds;
         $asset->save();
+        
+        $kind = Kind::find(self::kindId_RequiredByKinds);
         
         $required_fields = array();
         $returned_fields_error = array();
@@ -138,8 +139,20 @@ class ValidationTest extends TestCase
         
         $assertion = count($required_fields) === count($returned_fields_error);
         
-        // echo "\n".json_encode(self::$selectedValidationRules->toArray(), JSON_PRETTY_PRINT)."\n";
-        // echo "\n".json_encode(self::$failedValidations->toArray(), JSON_PRETTY_PRINT)."\n";
+        Console::info("\nResource: Assets - ".$kind->name);
+        Console::info('[GET] URL: /api/v1/applications/'.$application->id.'/validate');
+        Console::info('[GET] URL: /api/v1/applications/'.$application->id.'/validations');
+        
+        Console::log("Asset:");
+        dump($asset->application()->associate($application)->toArray());
+        
+        Console::log("Validation Rule:");
+        dump($selectedValidationRules->toArray());
+        
+        $response = $this->getJson('/api/v1/applications/'.$application->id.'/validations', $this->headers);
+        
+        Console::log("Response:");
+        dump(json_decode($response->content()));
         
         Console::assertion("Validator RequiredByKinds", $assertion);
         
@@ -148,11 +161,17 @@ class ValidationTest extends TestCase
     
     public function testValidatorIfThenElseCondition()
     {
-        $application = self::$applications->find(2);
-        $asset = self::$assets->where('application_id',$application->id)->first();
-        $asset->kind_id = 3;
+        $application = new Application();
+        $application->save();
+        
+        $asset = new Asset();
+        $asset->application_id = $application->id;
+        $asset->kind_id = self::kindId_IfThenElseCondition;
+        $asset->asset_description = "Test Assets IfThenElseCondition Validator";
         $asset->financial_institution = 'Other Institution';
         $asset->save();
+        
+        $kind = Kind::find(self::kindId_IfThenElseCondition);
         
         $required_fields = array();
         $returned_fields_error = array();
@@ -180,8 +199,20 @@ class ValidationTest extends TestCase
         
         $assertion = count($required_fields) === count($returned_fields_error);
         
-        // echo "\n".json_encode(self::$selectedValidationRules->toArray(), JSON_PRETTY_PRINT)."\n";
-        // echo "\n".json_encode(self::$failedValidations->toArray(), JSON_PRETTY_PRINT)."\n";
+        Console::info("\nResource: Assets - ".$kind->name);
+        Console::info('[GET] URL: /api/v1/applications/'.$application->id.'/validate');
+        Console::info('[GET] URL: /api/v1/applications/'.$application->id.'/validations');
+        
+        Console::log("Asset:");
+        dump($asset->application()->associate($application)->toArray());
+        
+        Console::log("Validation Rule:");
+        dump($selectedValidationRules->toArray());
+        
+        $response = $this->getJson('/api/v1/applications/'.$application->id.'/validations', $this->headers);
+        
+        Console::log("Response:");
+        dump(json_decode($response->content()));
         
         Console::assertion("Validator IfThenElseCondition", $assertion);
         
