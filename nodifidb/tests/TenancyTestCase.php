@@ -6,6 +6,10 @@ use Tests\TestCase as BaseTestCase;
 use App\Http\Helpers\Console;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * NOTE: If any changes are made to this class. PLEASE MAKE SURE it won't conflict with its child classes.
+ * ALSO MAKE SURE that the make-tenancy-test.stub is updated if necessary.
+ */
 abstract class TenancyTestCase extends BaseTestCase
 {
     protected $tenant;
@@ -15,8 +19,8 @@ abstract class TenancyTestCase extends BaseTestCase
     protected $seeders = [];
 
     /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
+     * @param String $databaseSetting This runs AFTER all the TESTS
+     * null - removes all data
      * retain - retains data
      * delete - deletes tenant and database
      */
@@ -57,8 +61,8 @@ abstract class TenancyTestCase extends BaseTestCase
      */
     protected function start()
     {
-        $this->refresh($this->tenant);
-
+        // Re-migrates database and re-runs all seeders
+        $this->refreshTenant();
         $this->setMaxConnections(self::MAX_CONNECTIONS);
         $this->init();
 
@@ -76,7 +80,7 @@ abstract class TenancyTestCase extends BaseTestCase
     abstract function testEnd();
 
     /**
-     * ! MUST BE RUN BY ABSTRACT FUNCTION testFinished()
+     * ! MUST BE RUN BY ABSTRACT FUNCTION testEnd()
      */
     protected function end()
     {
@@ -114,7 +118,7 @@ abstract class TenancyTestCase extends BaseTestCase
         $this->artisan('tenants:migrate-fresh', ['--tenants' => $this->tenant['id']]);
     }
 
-    private function refresh() {
+    private function refreshTenant() {
         $this->clearData();
         $this->artisan('tenants:seed', ['--class' => 'LocalUserSeeder', '--tenants' => $this->tenant['id']]);
 
