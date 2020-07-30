@@ -6,102 +6,88 @@ use Tests\TestCase as BaseTestCase;
 use App\Http\Helpers\Console;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * NOTE: If any changes are made to this class. PLEASE MAKE SURE it won't conflict with its child classes.
+ * ALSO MAKE SURE that the make-tenancy-test.stub is updated if necessary.
+ */
 abstract class TenancyTestCase extends BaseTestCase
 {
-    /* THESE ARE USER CONFIGURABLE */
+    protected $tenant;
+    protected $domain;
+    protected $subDomain = 'phpunit';
+    // May Add other seeder classes here for tenant
+    protected $seeders = [];
 
-    protected $tenant = 'phpunit';
     /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
+     * @param String $databaseSetting This runs AFTER all the TESTS
+     * null - removes all data
      * retain - retains data
      * delete - deletes tenant and database
      */
     protected $databaseSetting;
-
-    /* *************************** */
-
-    protected $tenantDomain;
-
     // Sometimes there's an issue where there are too many db connections,
     // Set to true if you encouter it.
     protected $persistentConnection = false;
+
     // MYSQL's default max connections is 151
     const DEFAULT_MAX_CONNECTIONS = 151;
     const MAX_CONNECTIONS = 1000;
 
+    // This runs every for testFunction
     public function setUp(): void
     {
         parent::setUp();
 
-        $this->tenantDomain = $this->tenant .".". config('tenancy.central_domain');
+        $this->domain = "{$this->subDomain}." . config('tenancy.central_domain');
 
         try {
-            $tenant = tenancy()->findByDomain($this->tenantDomain);
+            $tenant = tenancy()->findByDomain($this->domain);
         } catch(\Exception $ex) {
-            $tenant = tenancy()->create($this->tenantDomain);
-            $this->refresh($tenant);
+            $tenant = tenancy()->create($this->domain);
         }
 
         tenancy()->initialize($tenant);
+
+        $this->tenant = $tenant;
     }
 
     /**
-        * ! test to be run by resources
-        * ! Developer must define this and write its test process
-        * @param res resource class found in config('models.tenants')
-    */
-    abstract function _tests($res);
+     * ! MUST BE DECLARED ***BEFORE*** All tests
+     */
+    abstract function testStart();
 
-    public function testSetup()
+    /**
+     * ! MUST BE RUN BY ABSTRACT FUNCTION testStart()
+     */
+    protected function start()
     {
+        // Re-migrates database and re-runs all seeders
+        $this->refreshTenant();
         $this->setMaxConnections(self::MAX_CONNECTIONS);
+        $this->init();
 
-        Console::info("************ Tenant ({$this->tenantDomain}) Started ************************");
+        Console::info("************ Tenant ({$this->domain}) Started ************************");
 
         $this->assertTrue(true);
     }
 
-     // FAM
-    public function testAddresses()   { $this->_tests('addresses');   }
-    public function testApproles()    { $this->_tests('approles');    }
-    public function testAssets()      { $this->_tests('assets');      }
-    public function testBoxes()       { $this->_tests('boxes');       }
-    public function testBusinesses()  { $this->_tests('businesses');  }
-    public function testExpenses()    { $this->_tests('expenses');    }
-    public function testGroups()      { $this->_tests('groups');      }
-    public function testIncomes()     { $this->_tests('incomes');     }
-    public function testLiabilities() { $this->_tests('liabilities'); }
-    public function testLoans()       { $this->_tests('loans');       }
-    public function testLocations()   { $this->_tests('locations');   }
-    public function testOccupancies() { $this->_tests('occupancies'); }
-    public function testPeople()      { $this->_tests('people');      }
-    public function testPurchases()   { $this->_tests('purchases');   }
-    public function testReferences()  { $this->_tests('references');  }
-    public function testRoles()       { $this->_tests('roles');       }
-    public function testKinds()       { $this->_tests('kinds');       }
-    public function testUsers()       { $this->_tests('users');       }
-    public function testValidations() { $this->_tests('validations'); }
-    public function testVisas()       { $this->_tests('visas');       }
+    // Run any one time initializations here
+    protected function init() {}
 
-    // FLEX
-    public function testFlows()         { $this->_tests('flows');         }
-    public function testLayouts()       { $this->_tests('layouts');       }
-    public function testComponents()    { $this->_tests('components');    }
-    public function testSpaces()        { $this->_tests('spaces');        }
-    public function testSubscriptions() { $this->_tests('subscriptions'); }
-    public function testSteps()         { $this->_tests('steps');         }
-    public function testFlowStatuses()  { $this->_tests('flow-statuses'); }
-    public function testStepStatuses()  { $this->_tests('step-statuses'); }
-    public function testBlocks()        { $this->_tests('blocks');        }
-    public function testSettings()      { $this->_tests('settings');      }
+    /**
+     * ! MUST BE DECLARED ***AFTER*** All tests
+     */
+    abstract function testEnd();
 
-    public function testFinished()
+    /**
+     * ! MUST BE RUN BY ABSTRACT FUNCTION testEnd()
+     */
+    protected function end()
     {
         switch($this->databaseSetting)
         {
             case 'retain':
-                $message = "{$this->tenantDomain} data retained.";
+                $message = "{$this->domain} data retained.";
             break;
 
             case 'delete':
@@ -110,16 +96,15 @@ abstract class TenancyTestCase extends BaseTestCase
                     'tenancy.delete_database_after_tenant_deletion' => true,
                 ]);
 
-                tenancy()->findByDomain($this->tenantDomain)->delete();
+                tenancy()->findByDomain($this->domain)->delete();
 
-                $message = "{$this->tenantDomain} deleted.";
+                $message = "{$this->domain} deleted.";
             break;
 
             default:
-                $tenant = tenancy()->findByDomain($this->tenantDomain);
-                $this->refresh($tenant);
+                $this->clearData();
 
-                $message = "{$this->tenantDomain} data refreshed.";
+                $message = "{$this->domain} data removed.";
             break;
         }
 
@@ -129,9 +114,17 @@ abstract class TenancyTestCase extends BaseTestCase
         $this->assertTrue(true);
     }
 
-    private function refresh($tenant) {
-        $this->artisan('tenants:migrate-fresh', ['--tenants' => $tenant['id']]);
-        $this->artisan('tenants:seed', ['--class' => 'LocalUserSeeder', '--tenants' => $tenant['id']]);
+    private function clearData() {
+        $this->artisan('tenants:migrate-fresh', ['--tenants' => $this->tenant['id']]);
+    }
+
+    private function refreshTenant() {
+        $this->clearData();
+        $this->artisan('tenants:seed', ['--class' => 'LocalUserSeeder', '--tenants' => $this->tenant['id']]);
+
+        foreach($this->seeders as $seeder) {
+            $this->artisan('tenants:seed', ['--class' => $seeder, '--tenants' => $this->tenant['id']]);
+        }
     }
 
     private function setMaxConnections($max_connections)
