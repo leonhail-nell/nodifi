@@ -4,7 +4,7 @@ namespace App\Http\Helpers\JsonApi;
 
 class ValidatorsHelpers
 {
-    static function getAllowedIncludePaths($resource)
+    static function getAllowedIncludePaths(String $resource)
     {
         $related = Resources::getRelated($resource);
 
@@ -14,5 +14,15 @@ class ValidatorsHelpers
         }
 
         return $allowedIncludePaths;
+    }
+
+    static function getAllowedFilteringParameters(String $resource)
+    {
+        $fields = Resources::getTableColumns($resource, function($field) {
+            $lastThreeChars = substr($field, -3);
+            return $lastThreeChars !== '_id';
+        });
+
+        return $fields;
     }
 }
