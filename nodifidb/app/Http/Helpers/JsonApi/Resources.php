@@ -98,7 +98,24 @@ class Resources
         return $model->getRelated();
     }
 
-    static function getTableColumns($name) {
-        return Schema::getColumnListing(self::getModel($name)->getTable());
+    static function getTableColumns(String $name, $blacklist = null) {
+        $columns = Schema::getColumnListing(self::getModel($name)->getTable());
+
+        if (isset($blacklist))
+        {
+            if (is_callable($blacklist)) {
+                $filterFn = $blacklist;
+            }
+            else {
+                $filterFn = function($column) use ($blacklist) {
+                    // return columns that are NOT in blacklist2
+                    return !in_array($column, $blacklist);
+                };
+            }
+
+            $columns = array_filter($columns, $filterFn);
+        }
+
+        return array_values($columns);
     }
 }

@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Api;
 
-use Tests\TenancyTestCase;
+use Tests\ResourcesTestCase;
 use Illuminate\Support\Facades\URL;
 use App\Http\Helpers\Console;
 
-abstract class TestCase extends TenancyTestCase
+abstract class TestCase extends ResourcesTestCase
 {
     protected $namespace = 'api/v1';
     private $headers = [

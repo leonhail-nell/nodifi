@@ -2,10 +2,6 @@
 
 return [
     'addresses' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'street_number' => [
             'type' => 'string',
             'validation' => ''
@@ -34,10 +30,6 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
-        'location_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -50,14 +42,6 @@ return [
     'applications' => [
         'guid' => [
             'type' => 'string',
-            'validation' => ''
-        ],
-        'group_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'user_id' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'created_at' => [
@@ -84,18 +68,6 @@ return [
         ],
     ],
     'assets' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'asset_description' => [
             'type' => 'string',
             'validation' => ''
@@ -162,14 +134,6 @@ return [
         ]
     ],
     'boxes' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'folder_id' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -180,14 +144,6 @@ return [
         ],
     ],
     'businesses' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'business_legal_name' => [
             'type' => 'string',
             'validation' => ''
@@ -246,18 +202,6 @@ return [
         ]
     ],
     'expenses' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'lead_expense_type' => [
             'type' => 'string',
             'validation' => ''
@@ -344,10 +288,6 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_by_user_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -358,14 +298,6 @@ return [
         ],
     ],
     'incomes' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'lead_employment_type' => [
             'type' => 'string',
             'validation' => ''
@@ -390,10 +322,6 @@ return [
             'type' => 'double',
             'validation' => ''
         ],
-        'business_address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'business_name' => [
             'type' => 'string',
             'validation' => ''
@@ -408,10 +336,6 @@ return [
         ],
         'depreciation' => [
             'type' => 'double',
-            'validation' => ''
-        ],
-        'employer_address_id' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'employer_name' => [
@@ -444,10 +368,6 @@ return [
         ],
         'investment_income' => [
             'type' => 'double',
-            'validation' => ''
-        ],
-        'investment_property_address_id' => [
-            'type' => 'string',
             'validation' => ''
         ],
         'job_title' => [
@@ -528,14 +448,6 @@ return [
         ],
     ],
     'liabilities' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'amount_financed' => [
             'type' => 'double',
             'validation' => ''
@@ -594,14 +506,6 @@ return [
         ],
     ],
     'loans' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'lead_purpose' => [
             'type' => 'string',
             'validation' => ''
@@ -718,18 +622,6 @@ return [
         ],
     ],
     'occupancies' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'person_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'start_date' => [
             'type' => 'datetime',
             'validation' => ''
@@ -756,14 +648,6 @@ return [
         ],
     ],
     'people' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'first_name' => [
             'type' => 'string',
             'validation' => ''
@@ -806,10 +690,6 @@ return [
         ],
         'secondary_country_of_citizenship' => [
             'type' => 'string',
-            'validation' => ''
-        ],
-        'visa_sub_class_id' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'visa_expiry_date' => [
@@ -878,14 +758,6 @@ return [
         ],
     ],
     'purchases' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'purchase_price' => [
             'type' => 'double',
             'validation' => ''
@@ -1000,22 +872,6 @@ return [
         ]
     ],
     'references' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'person_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'business_name' => [
             'type' => 'string',
             'validation' => ''
@@ -1065,10 +921,6 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'parent_kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'record_type' => [
             'type' => 'string',
             'validation' => ''
@@ -1089,10 +941,6 @@ return [
     'users' => [
         'username' => [
             'type' => 'string',
-            'validation' => '',
-        ],
-        'role_id' => [
-            'type' => 'integer',
             'validation' => '',
         ],
         'email' => [
@@ -1117,20 +965,8 @@ return [
         ],
     ],
     'validations' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'validation_rule_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'validatable_type' => [
             'type' => 'string',
-            'validation' => '',
-        ],
-        'validatable_id' => [
-            'type' => 'integer',
             'validation' => '',
         ],
         'rule' => [
@@ -1171,18 +1007,6 @@ return [
 
     // FLEX ----------------------------------------------------------------------------------------------------------------------
     'blocks' => [
-        'step_id' => [
-            'type' => 'integer',
-            'validation' => '',
-        ],
-        'component_id' => [
-            'type' => 'integer',
-            'validation' => '',
-        ],
-        'space_id' => [
-            'type' => 'integer',
-            'validation' => '',
-        ],
         'order' => [
             'type' => 'integer',
             'validation' => '',
@@ -1237,14 +1061,6 @@ return [
         ],
     ],
     'flow-statuses' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'flow_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'current_step' => [
             'type' => 'integer',
             'validation' => ''
@@ -1273,10 +1089,6 @@ return [
         ],
     ],
     'settings' => [
-        'block_id' => [
-            'type' => 'integer',
-            'validation' => '',
-        ],
         'name' => [
             'type' => 'string',
             'validation' => '',
@@ -1313,14 +1125,6 @@ return [
         ],
     ],
     'steps' => [
-        'flow_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'layout_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'index' => [
             'type' => 'integer',
             'validation' => ''
@@ -1339,14 +1143,6 @@ return [
         ],
     ],
     'step-statuses' => [
-        'flow_status_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'step_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'value' => [
             'type' => 'string',
             'validation' => ''
