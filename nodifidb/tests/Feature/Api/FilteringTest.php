@@ -4,7 +4,7 @@ namespace Tests\Feature\Api;
 
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
-use Illuminate\Support\Facades\Schema;
+use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 
 class FilteringTest extends TestCase
@@ -60,14 +60,7 @@ class FilteringTest extends TestCase
 
     private function getRandFields($resourceName)
     {
-        $model = config("models.tenants.$resourceName");
-        $fields = Schema::getColumnListing((new $model)->getTable());
-
-        // remove blacklisted fields
-        $blacklist = config("tests.feature.api.filtering.blacklist.$resourceName");
-        $fields = array_values(array_filter($fields, function($field) use ($blacklist) {
-            return isset($blacklist) && in_array($field, $blacklist) ? false : true;
-        }));
+        $fields = ValidatorsHelpers::getAllowedFilteringParameters($resourceName);
 
         return CommonHelpers::randomize($fields);
     }
