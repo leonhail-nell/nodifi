@@ -25,4 +25,14 @@ class ValidatorsHelpers
 
         return $fields;
     }
+
+    static function getAllowedSortParameters(String $resource, $blacklist = [])
+    {
+        $fields = Resources::getTableColumns($resource, function($field) use ($blacklist) {
+            $lastThreeChars = substr($field, -3);
+            return $lastThreeChars !== '_id' && !in_array($field, $blacklist);
+        });
+
+        return $fields;
+    }
 }

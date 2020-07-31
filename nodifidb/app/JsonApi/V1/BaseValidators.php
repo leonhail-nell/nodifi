@@ -5,6 +5,7 @@ namespace App\JsonApi\V1;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers as Helper;
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedIncludePaths;
+use CloudCreativity\LaravelJsonApi\Rules\AllowedSortParameters;
 
 class BaseValidators extends AbstractValidators
 {
@@ -33,6 +34,8 @@ class BaseValidators extends AbstractValidators
      *      the allowed filters, an empty array for none allowed, or null to allow all.
      */
     protected $allowedFilteringParameters = null;
+
+    protected $blacklistedFilteringParameters = [];
 
     protected $rules = [];
 
@@ -73,5 +76,15 @@ class BaseValidators extends AbstractValidators
     protected function allowedIncludePaths(): AllowedIncludePaths
     {
         return new AllowedIncludePaths(Helper::getAllowedIncludePaths($this->resourceType));
+    }
+
+    /**
+     * Get a rule for the allowed sort parameters.
+     *
+     * @return AllowedSortParameters
+     */
+    protected function allowedSortParameters(): AllowedSortParameters
+    {
+        return new AllowedSortParameters(Helper::getAllowedSortParameters($this->resourceType, $this->blacklistedFilteringParameters));
     }
 }

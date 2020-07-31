@@ -6,7 +6,12 @@ return [
             'filtering' => [
                 'general' => [],
                 'blacklist' => [
-                    'users' => ['password']
+                    'users' => ['password'],
+                ],
+            ],
+            'sorting' => [
+                'blacklist' => [
+                    'users' => ['password'],
                 ],
             ],
         ],
