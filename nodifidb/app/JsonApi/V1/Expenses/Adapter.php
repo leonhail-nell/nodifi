@@ -45,4 +45,9 @@ class Adapter extends BaseAdapter
             $this->hasMany('liabilities')
         );
     }
+
+    protected function kind()
+    {
+        return $this->belongsTo();
+    }
 }

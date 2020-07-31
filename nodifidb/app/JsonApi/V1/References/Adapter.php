@@ -23,4 +23,16 @@ class Adapter extends BaseAdapter
     {
         return $this->belongsTo();
     }
+
+    protected function parentLoans()
+    {
+        return $this->morphMany(
+            $this->hasMany('parentLoans')
+        );
+    }
+
+    protected function kind()
+    {
+        return $this->belongsTo();
+    }
 }

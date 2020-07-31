@@ -32,7 +32,7 @@ class Schema extends BaseSchema
                     return $resource->layout;
                 },
             ],
-            'step-statuses' => [
+            'statuses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
