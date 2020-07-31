@@ -181,7 +181,7 @@ class ValidationTest extends TestCase
         dump($asset->application()->associate($application)->toArray());
         
         Console::log("Validation Rule:");
-        dump($selectedValidationRules->toArray());
+        dump($selectedValidationRules->pluck('name')->toArray());
         
         $response = $this->getJson('/api/v1/applications/'.$application->id.'/validations', $this->headers);
         
@@ -241,7 +241,7 @@ class ValidationTest extends TestCase
         dump($asset->application()->associate($application)->toArray());
         
         Console::log("Validation Rule:");
-        dump($selectedValidationRules->toArray());
+        dump($selectedValidationRules->pluck('name')->toArray());
         
         $response = $this->getJson('/api/v1/applications/'.$application->id.'/validations', $this->headers);
         
