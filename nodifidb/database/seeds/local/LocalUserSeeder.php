@@ -21,7 +21,7 @@ class LocalUserSeeder extends Seeder
         $email 		= "a@a.com";
         $password 	= "secret";
 
-	    if (config('app.env') == "production") {
+	    if (config('app.env') != "local") {
 
 		    echo "\nError. AdminUserSeeder only runs on local env (is for testing only)\n\n";
 
