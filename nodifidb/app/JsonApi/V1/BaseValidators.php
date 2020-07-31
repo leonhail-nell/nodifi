@@ -3,6 +3,7 @@
 namespace App\JsonApi\V1;
 
 use App\Http\Helpers\JsonApi\ValidatorsHelpers as Helper;
+use CloudCreativity\LaravelJsonApi\Rules\AllowedFilterParameters;
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedIncludePaths;
 
@@ -24,7 +25,7 @@ class BaseValidators extends AbstractValidators
      * @var string[]|null
      *      the allowed fields, an empty array for none allowed, or null to allow all fields.
      */
-    protected $allowedSortParameters = [];
+    protected $allowedSortParameters = null;
 
     /**
      * The filters a client is allowed send.
@@ -32,9 +33,11 @@ class BaseValidators extends AbstractValidators
      * @var string[]|null
      *      the allowed filters, an empty array for none allowed, or null to allow all.
      */
-    protected $allowedFilteringParameters = [];
+    protected $allowedFilteringParameters = null;
 
     protected $rules = [];
+
+    protected $queryRules = [];
 
     /**
      * Get resource validation rules.
@@ -55,9 +58,12 @@ class BaseValidators extends AbstractValidators
      */
     protected function queryRules(): array
     {
-        return [
-            //
+        $default = [
+            'page.number' => 'filled|numeric|min:1',
+            'page.size' => 'filled|numeric|between:1,100',
         ];
+
+        return array_merge($default, $this->queryRules);
     }
 
     /**
@@ -68,5 +74,15 @@ class BaseValidators extends AbstractValidators
     protected function allowedIncludePaths(): AllowedIncludePaths
     {
         return new AllowedIncludePaths(Helper::getAllowedIncludePaths($this->resourceType));
+    }
+
+    /**
+     * Get a rule for the allowed filtering parameters.
+     *
+     * @return AllowedFilterParameters
+     */
+    protected function allowedFilteringParameters(): AllowedFilterParameters
+    {
+        return new AllowedFilterParameters(Helper::getAllowedFilteringParameters($this->resourceType));
     }
 }
