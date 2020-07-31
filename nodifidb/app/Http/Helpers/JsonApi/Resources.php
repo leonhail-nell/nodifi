@@ -118,4 +118,18 @@ class Resources
 
         return array_values($columns);
     }
+
+    static function getRelatedAliases($resource) {
+
+        $related = self::getRelated($resource);
+
+        $aliases = [];
+        foreach($related as $resource => $alias) {
+            $path = is_null($alias) ? $resource : $alias;
+
+            $aliases[$path] = $resource;
+        }
+
+        return $aliases;
+    }
 }

@@ -3,25 +3,20 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Support\Facades\Schema;
 
 class AdapterHelpers
 {
-    static function getIncludePaths($resource) {
-        $related = Resources::getRelated($resource);
+    static function getIncludePaths($resource)
+    {
+        $relatedAliases = Resources::getRelatedAliases($resource);
 
-        $includePaths = [];
-        foreach($related as $resource => $alias) {
-            $path = is_null($alias) ? $resource : $alias;
-
-            $includePaths[$path] = $resource;
-        }
-
-        return $includePaths;
+        return $relatedAliases;
     }
 
     static function filterFields($resource, $query, $filters)
-   {
+    {
         // specific whitelisted fields
         $fields = config("jsonapi-v1-adapters.$resource.filter-fields");
 
