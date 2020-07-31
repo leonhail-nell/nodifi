@@ -8,6 +8,10 @@ class Role extends Model
 {
     protected $table = 'approles';
 
+    protected $fillable = [
+        'name'
+    ];
+
     public function getRelated()
     {
         return [

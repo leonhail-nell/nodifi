@@ -80,25 +80,29 @@ class Resources
         }
     }
 
-    static function getClass($name) {
+    static function getClass($name)
+    {
         $class = config("models.tenants.$name");
 
         return $class;
     }
 
-    static function getModel($name) {
+    static function getModel($name)
+    {
         $model = self::getClass($name);
 
         return new $model;
     }
 
-    static function getRelated($name) {
+    static function getRelated($name)
+    {
         $model = self::getModel($name);
 
         return $model->getRelated();
     }
 
-    static function getTableColumns(String $name, $blacklist = null) {
+    static function getTableColumns(String $name, $blacklist = null)
+    {
         $columns = Schema::getColumnListing(self::getModel($name)->getTable());
 
         if (isset($blacklist))
@@ -119,8 +123,8 @@ class Resources
         return array_values($columns);
     }
 
-    static function getRelatedAliases($resource) {
-
+    static function getRelatedAliases($resource)
+    {
         $related = self::getRelated($resource);
 
         $aliases = [];
@@ -131,5 +135,13 @@ class Resources
         }
 
         return $aliases;
+    }
+
+    static function getFkFields($resource)
+    {
+        return self::getTableColumns($resource, function($field) {
+            $lastThreeChars = substr($field, -3);
+            return $lastThreeChars === '_id';
+        });
     }
 }

@@ -55,4 +55,9 @@ class Group extends Model
     {
         return $this->hasMany('\App\Models\Application\Application');
     }
+
+    public function createdBy()
+    {
+        return $this->belongsTo('\App\User', 'created_by_user_id');
+    }
 }
