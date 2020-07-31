@@ -25,12 +25,27 @@ class ValidationTest extends TestCase
 {
     use RefreshDatabase;
     
-    private static $flows;
-    private static $applications;
-    private static $assets;
-    private static $fields;
-    private static $validationRules;
-    private static $validations;
+    
+    protected $tenant;
+    protected $domain;
+    protected $subDomain = 'phpunit';
+    // May Add other seeder classes here for tenant
+    protected $seeders = ['LocalUserSeeder', 'FlexSeeder','FieldsTableSeeder','TestLocalFieldFlowSeeder'];
+    
+    /**
+     * @param String $databaseSetting This runs AFTER all the TESTS
+     * null - removes all data
+     * retain - retains data
+     * delete - deletes tenant and database
+     */
+    protected $databaseSetting = null;
+    // Sometimes there's an issue where there are too many db connections,
+    // Set to true if you encouter it.
+    protected $persistentConnection = false;
+
+    // MYSQL's default max connections is 151
+    // const DEFAULT_MAX_CONNECTIONS = 151;
+    // const MAX_CONNECTIONS = 1000;
     
     const kindId_RequiredByKinds = 14;
     const kindId_IfThenElseCondition = 3;
@@ -44,27 +59,45 @@ class ValidationTest extends TestCase
     {
         parent::setUp();
         
-        $tenantId = '6918d905-e985-42b5-87a0-4bdc83fe43c6';
-        
-        $tenant = tenancy()->find($tenantId);
+        $this->domain = "{$this->subDomain}.nodifidb.test";
+
+        try {
+            $tenant = tenancy()->findByDomain($this->domain);
+            
+        } catch(\Exception $ex) {
+            $tenant = tenancy()->create($this->domain);
+        }
+
         tenancy()->initialize($tenant);
+
+        $this->tenant = $tenant;
         
-        self::$applications = Application::get();
-        self::$assets = Asset::get();
-        self::$fields = Field::get();
-        self::$validationRules = ValidationRule::get();
-        self::$flows = Flow::get();
+        URL::forceRootUrl("http://".$this->domain);
+    }
+    
+    public function testStart(){
+        $this->artisan('tenants:migrate-fresh', ['--tenants' => $this->tenant['id']]);
+        $this->artisan('tenants:seed', ['--tenants' => $this->tenant['id']]);
         
-        URL::forceRootUrl("http://validationtest.nodifidb.test");
+        foreach($this->seeders as $seeder) {
+            $this->artisan('tenants:seed', ['--class' => $seeder, '--tenants' => $this->tenant['id']]);
+        }
+        
+        Console::info("************ Tenant ({$this->domain}) Started ************************");
+
+        $this->assertTrue(true);
     }
     
     public function testFieldValidationRuleRelationship()
     {   
-        self::$fields[0]->validationRules()->save(self::$validationRules[0]);
-        self::$validationRules[1]->field()->associate(self::$fields[1]);
+        $fields = Field::get();
+        $validationRules = ValidationRule::get();
         
-        $validationRule = self::$fields[0]->validationRules()->get()->where('field_id',self::$validationRules[0]->field_id);
-        $field = self::$validationRules[1]->field()->get()->where('id',self::$fields[1]->id);
+        $fields[0]->validationRules()->save($validationRules[0]);
+        $validationRules[1]->field()->associate($fields[1]);
+        
+        $validationRule = $fields[0]->validationRules()->get()->where('field_id',$validationRules[0]->field_id);
+        $field = $validationRules[1]->field()->get()->where('id',$fields[1]->id);
         
         $assertion = $validationRule->isNotEmpty() && $field->isNotEmpty();
 
@@ -75,6 +108,7 @@ class ValidationTest extends TestCase
     
     public function testFieldValidationRelationship()
     {  
+        $fields = Field::get();
         
         $application = new Application();
         $application->save();
@@ -87,8 +121,8 @@ class ValidationTest extends TestCase
         ValidationEngine::validateApplication($application);
         $validation = Validation::first();
          
-        $relation = $validation->validationRule()->first()->field()->associate(self::$fields->find(1));
-        $inverse_relation = self::$fields->first()->validationRules()->first()->with('validations')->find(1);
+        $relation = $validation->validationRule()->first()->field()->associate($fields->find(1));
+        $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find(1);
         
         $assertion = isset($relation->field) && isset($inverse_relation->validations);
        
@@ -129,7 +163,7 @@ class ValidationTest extends TestCase
         }
         
         $failedValidations = Validation::where('passed',0)
-                                               ->where('application_id',1)
+                                               ->where('application_id',$application->id)
                                                ->get();
         
         foreach ($failedValidations as $fail) {
@@ -189,7 +223,7 @@ class ValidationTest extends TestCase
         }
         
         $failedValidations = Validation::where('passed',0)
-                                               ->where('application_id',2)
+                                               ->where('application_id',$application->id)
                                                ->get();
         
         foreach ($failedValidations as $fail) {
@@ -221,11 +255,14 @@ class ValidationTest extends TestCase
     
     public function testFieldFlowRelationship(){
         
-        self::$flows[0]->fields()->save(self::$fields[0]);
-        self::$fields[1]->flows()->save(self::$flows[1]);
+        $fields = Field::get();
+        $flows = Flow::get();
+        
+        $flows[0]->fields()->save($fields[0]);
+        $fields[1]->flows()->save($flows[1]);
 
-        $flow = self::$fields[0]->flows()->get()->where('slug', self::$flows[0]->slug);
-        $field = self::$flows[1]->fields()->get()->where('name', self::$fields[1]->name);
+        $flow = $fields[0]->flows()->get()->where('slug', $flows[0]->slug);
+        $field = $flows[1]->fields()->get()->where('name', $fields[1]->name);
 
         $assertion = $field->isNotEmpty() && $flow->isNotEmpty();
 
@@ -237,11 +274,14 @@ class ValidationTest extends TestCase
     
     public function testValidationRuleFlowRelationship(){
         
-        self::$flows[0]->validationRules()->save(self::$validationRules[0]);
-        self::$validationRules[1]->flows()->save(self::$flows[1]);
+        $flows = Flow::get();
+        $validationRules = ValidationRule::get();
+        
+        $flows[0]->validationRules()->save($validationRules[0]);
+        $validationRules[1]->flows()->save($flows[1]);
 
-        $flow = self::$validationRules[0]->flows()->get()->where('slug', self::$flows[0]->slug);
-        $validationRule = self::$flows[1]->validationRules()->get()->where('name', self::$validationRules[1]->name);
+        $flow = $validationRules[0]->flows()->get()->where('slug', $flows[0]->slug);
+        $validationRule = $flows[1]->validationRules()->get()->where('name', $validationRules[1]->name);
 
         $assertion = $validationRule->isNotEmpty() && $flow->isNotEmpty();
 
@@ -249,6 +289,35 @@ class ValidationTest extends TestCase
 
         $this->assertTrue($assertion);
         
+    }
+    
+    public function testEnd(){
+        switch($this->databaseSetting)
+        {
+            case 'retain':
+                $message = "{$this->domain} data retained.";
+            break;
+
+            case 'delete':
+                config([
+                    'tenancy.queue_database_deletion' => false,
+                    'tenancy.delete_database_after_tenant_deletion' => true,
+                ]);
+
+                tenancy()->findByDomain($this->domain)->delete();
+
+                $message = "{$this->domain} deleted.";
+            break;
+
+            default:
+                $this->artisan('tenants:migrate-fresh', ['--tenants' => $this->tenant['id']]);
+
+                $message = "{$this->domain} data removed.";
+            break;
+        }
+
+        Console::info("\n\n************ TESTS DONE: $message ************************");
+        $this->assertTrue(true);
     }
     
 }
