@@ -17,6 +17,9 @@ return [
                 'person' => 'people',
                 'address' => 'addresses',
             ],
+            'users' => [
+                'groups' => 'groups',
+            ],
         ],
     ],
 ];
