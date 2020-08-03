@@ -31,9 +31,9 @@ abstract class TestCase extends ResourcesTestCase
         $parameters = is_null($parameters) ? '' : "?$parameters";
         $api = $this->generateApiUrl($namespace, $resource, $parameters);
 
-        $this->logs([$resource, 'get', $api]);
-
         $response = $this->getJson($api, $this->headers);
+
+        $this->logs([$resource, 'get', $response]);
 
         $this->refreshURL();
 
