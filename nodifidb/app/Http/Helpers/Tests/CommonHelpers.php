@@ -55,4 +55,8 @@ class CommonHelpers
 
         return implode(',', $formattedArgs);
     }
+
+    static function jsonToArray($obj) {
+        return json_decode(json_encode($obj), true);
+    }
 }
