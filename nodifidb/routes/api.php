@@ -19,7 +19,9 @@ use Stancl\Tenancy\Middleware\InitializeTenancy;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use App\Http\Helpers\RouteHelpers as Helpers;
 
-Route::middleware('tenancy')->group(function () {
+$requestsPerMinute = env('REQUESTS_PER_MINUTE', 60); // default
+
+Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
     // Auth : Login
     Route::post('/api/v1/auths', 'Api\v1\UsersController@login')->name('login');

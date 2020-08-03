@@ -42,7 +42,7 @@ abstract class TestCase extends ResourcesTestCase
             $response = $this->getJson($api, $this->headers);
         }
 
-        $this->logs([$resource, 'get']);
+        $this->logs([$resource, 'get', $response]);
 
         $this->refreshURL();
 
