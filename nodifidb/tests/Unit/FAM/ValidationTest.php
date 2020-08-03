@@ -59,7 +59,7 @@ class ValidationTest extends TestCase
     {
         parent::setUp();
         
-        $this->domain = "{$this->subDomain}.nodifidb.test";
+		$this->domain = $this->subDomain .".". config('tenancy.central_domain');
 
         try {
             $tenant = tenancy()->findByDomain($this->domain);
