@@ -38,7 +38,7 @@ class ValidationTest extends TestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = null;
+    protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
     // Set to true if you encouter it.
     protected $persistentConnection = false;

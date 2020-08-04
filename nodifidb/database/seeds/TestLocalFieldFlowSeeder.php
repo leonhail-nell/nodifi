@@ -13,7 +13,6 @@ class TestLocalFieldFlowSeeder extends Seeder
 {
     const FIELDS = [
         ['name' => 'being_sold_traded'],
-        ['name' => 'address_id'],
         ['name' => 'covered_by_insurance'],
         ['name' => 'description_other'],
         ['name' => 'financial_institution'],
@@ -25,7 +24,6 @@ class TestLocalFieldFlowSeeder extends Seeder
     
     const VALIDATION_RULES = [
         ['name' => 'being_sold_traded_required'],
-        ['name' => 'address_id_required'],
         ['name' => 'covered_by_insurance_required'],
         ['name' => 'description_other_required'],
         ['name' => 'financial_institution_required'],
@@ -41,13 +39,13 @@ class TestLocalFieldFlowSeeder extends Seeder
     ];
     
     const FIELD_FLOW_MAPPING = [
-        ['flx1_flow_idx' => 0, 'fields' => [0, 1, 2, 3, 4, 8]],
-        ['flx1_flow_idx' => 1, 'fields' => [4, 5, 6, 7, 8]],
+        ['flx1_flow_idx' => 0, 'fields' => [0, 1, 2, 3, 7]],
+        ['flx1_flow_idx' => 1, 'fields' => [3, 4, 5, 6, 7]],
     ];
     
     const VALIDATION_RULE_FLOW_MAPPING = [
-        ['flx1_flow_idx' => 0, 'validation_rules' => [0, 1, 2, 3, 4, 8]],
-        ['flx1_flow_idx' => 1, 'validation_rules' => [4, 5, 6, 7, 8]],
+        ['flx1_flow_idx' => 0, 'validation_rules' => [0, 1, 2, 3, 7]],
+        ['flx1_flow_idx' => 1, 'validation_rules' => [3, 4, 5, 6, 7]],
     ];
     
     /**
