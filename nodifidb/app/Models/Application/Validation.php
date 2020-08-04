@@ -10,6 +10,9 @@ class Validation extends Model
     protected $fillable = [];
 
     protected $casts = [];
+    
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'validation_id';
 
     public function application()
     {
@@ -29,5 +32,10 @@ class Validation extends Model
     public function validatable()
     {
         return $this->morphTo();
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Validation::FOREIGN_KEY_NAME;
     }
 }

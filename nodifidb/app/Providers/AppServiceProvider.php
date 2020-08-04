@@ -6,6 +6,7 @@ use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
+use Illuminate\Support\Facades\Config;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,23 +28,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Relation::morphMap([
-	            'addresses' => 'App\Models\Application\Address',
-	            'occupancies' => 'App\Models\Application\Occupancy',
-			    'visas' => 'App\Models\Application\Visa',
-			    'locations' => 'App\Models\Application\Location',
-			    'types' => 'App\Models\Application\Type',
-			    'roles' => 'App\Role',
-			    'boxes' => 'App\Models\Application\Box',
-			    'assets' => 'App\Models\Application\Asset',
-			    'liabilities' => 'App\Models\Application\Liability',
-			    'expenses' => 'App\Models\Application\Expense',
-			    'incomes' => 'App\Models\Application\Income',
-			    'purchases' => 'App\Models\Application\Purchase',
-			    'references' => 'App\Models\Application\Reference',
-			    'businesses' => 'App\Models\Application\Business',
-			    'people' => 'App\Models\Application\Person',
-			    'loans' => 'App\Models\Application\Loan',
-			    'applications' => 'App\Models\Application\Application',
+	            'addresses' => config('model.tenants.addresses.class'),
+			    'assets' => config('model.tenants.assets.class'),
+			    'liabilities' => config('model.tenants.liabilities.class'),
+			    'expenses' => config('model.tenants.expenses.class'),
+			    'incomes' => config('model.tenants.incomes.class'),
+			    'references' => config('model.tenants.references.class'),
+			    'businesses' => config('model.tenants.businesses.class'),
+			    'people' => config('model.tenants.people.class'),
+			    'loans' => config('model.tenants.loans.class'),
+			    'applications' => config('model.tenants.applications.class'),
+			    'validations' => config('model.tenants.validations.class'),
 	    ]);
         // Json-Api
         LaravelJsonApi::defaultApi('v1');

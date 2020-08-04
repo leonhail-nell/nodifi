@@ -1,6 +1,6 @@
 <?php
 
-$modelClass = config('models.tenants.liabilities');
+$modelClass = config('models.tenants.liabilities.class');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),

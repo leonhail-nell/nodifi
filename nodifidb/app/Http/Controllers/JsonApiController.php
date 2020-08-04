@@ -4,7 +4,7 @@
 namespace App\Http\Controllers;
 
 use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
-use Illuminate\Support\Facades\Config;
+use Illuminate\Support\g;
 use Illuminate\Support\Facades\Route;
 use App\Http\Helpers\RouteHelpers;
 

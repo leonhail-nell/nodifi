@@ -58,7 +58,7 @@ class Business extends Model
     // base `route`
     public $baseRoute = 'businesses';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'business_id';
+    protected const FOREIGN_KEY_NAME = 'business_id';
 
     /**
      * Return application this business belongs to
@@ -160,5 +160,10 @@ class Business extends Model
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Business::FOREIGN_KEY_NAME;
     }
 }

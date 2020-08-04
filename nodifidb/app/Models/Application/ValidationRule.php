@@ -13,6 +13,9 @@ class ValidationRule extends Model
     protected $casts = [
         'data' => 'array',
     ];
+    
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'validation_rule_id';
 
     public function validations()
     {
@@ -27,5 +30,10 @@ class ValidationRule extends Model
     public function flows()
     {
         return $this->belongsToMany('\App\Models\Flex\Flow','flx1_flow_validation_rule');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return ValidationRule::FOREIGN_KEY_NAME;
     }
 }

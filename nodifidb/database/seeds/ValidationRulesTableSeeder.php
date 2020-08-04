@@ -19,7 +19,6 @@ class ValidationRulesTableSeeder extends Seeder
 
         // Set the validator rules.
         DB::table('validation_rules')->insert([
-            [ 'field_id' => 165, 'resource' => 'assets', 'strict' => '0', 'level' => 'field', 'name' => 'address_id_required', 'value' => 'required', 'validator' => 'RequiredByKinds', 'data' => '{"kinds": ["14", "16"]}'],
             [ 'field_id' => 172, 'resource' => 'assets', 'strict' => '0', 'level' => 'field', 'name' => 'being_sold_traded_required', 'value' => 'required', 'validator' => 'RequiredByKinds', 'data' => '{"kinds": ["14", "16", "18", "19", "20", "21", "22", "26", "27", "28", "29", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49"]}'],
             [ 'field_id' => 173, 'resource' => 'assets', 'strict' => '0', 'level' => 'field', 'name' => 'covered_by_insurance_required', 'value' => 'required', 'validator' => 'RequiredByKinds', 'data' => '{"kinds": ["14", "16", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49"]}' ],
             [ 'field_id' => 174, 'resource' => 'assets', 'strict' => '0', 'level' => 'field', 'name' => 'description_other_required', 'value' => 'required', 'validator' => 'RequiredByKinds', 'data' => '{"kinds": ["8", "9", "10", "11", "12", "26", "45"]}' ],
