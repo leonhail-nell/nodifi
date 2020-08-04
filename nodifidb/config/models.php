@@ -118,5 +118,5 @@ return [
                 'foreign_key' => \App\Models\Application\ValidationRule::foreignKeyName()
             ],
             
-    ];
+    ]
 ];
