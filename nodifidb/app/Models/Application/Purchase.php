@@ -86,7 +86,7 @@ class Purchase extends Model
     // base `route`
     public $baseRoute = 'purchases';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'purchase_id';
+    protected const FOREIGN_KEY_NAME = 'purchase_id';
 
     public function application()
     {
@@ -97,5 +97,10 @@ class Purchase extends Model
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Purchase::FOREIGN_KEY_NAME;
     }
 }

@@ -50,7 +50,7 @@ class User extends Authenticatable
     // base `route`
     public $baseRoute = 'users';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'user_id';
+    protected const FOREIGN_KEY_NAME = 'user_id';
 
     public function findForPassport($username)
     {
@@ -77,5 +77,10 @@ class User extends Authenticatable
         return [
             'applications'
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return User::FOREIGN_KEY_NAME;
     }
 }

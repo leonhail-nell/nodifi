@@ -65,7 +65,7 @@ class Asset extends Model
     // base `route`
     public $baseRoute = 'assets';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'asset_id';
+    protected const FOREIGN_KEY_NAME = 'asset_id';
 
     /**
      * Return Application attached
@@ -134,6 +134,11 @@ class Asset extends Model
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Asset::FOREIGN_KEY_NAME;
     }
 
     /**

@@ -35,7 +35,7 @@ class Box extends Model
     // base `route`
     public $baseRoute = 'boxes';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'box_id';
+    protected const FOREIGN_KEY_NAME = 'box_id';
 
     public function application()
     {
@@ -46,5 +46,10 @@ class Box extends Model
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Box::FOREIGN_KEY_NAME;
     }
 }

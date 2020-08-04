@@ -48,7 +48,7 @@ class Address extends Model
     // base `route`
     public $baseRoute = 'addresses';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'address_id';
+    protected const FOREIGN_KEY_NAME = 'address_id';
 
     public function application()
     {
@@ -94,5 +94,10 @@ class Address extends Model
             'incomes',
             'occupancies'
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Address::FOREIGN_KEY_NAME;
     }
 }
