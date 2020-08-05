@@ -13,4 +13,19 @@ class ClassHelpers
         });
         return $props;
     }
+    
+    public function getModelClass($name)
+    {
+        $models = config('models.tenants');
+        $modelClass = null;
+
+        foreach ($models as $model) {
+            if(($name == $model['name'])){
+                $modelClass = $model['class'];
+                break;
+            }
+        }
+        
+        return $modelClass;
+    }
 }

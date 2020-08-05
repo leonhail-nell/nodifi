@@ -1,15 +1,6 @@
 <?php
 
-$models = config('models.tenants');
-$name = 'incomes';
-$modelClass = null;
-
-foreach ($models as $model) {
-    if(($name == $model['name'])){
-        $modelClass = $model['class'];
-        break;
-    }
-}
+$modelClass = ClassHelpers::getModelClass('incomes');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),
