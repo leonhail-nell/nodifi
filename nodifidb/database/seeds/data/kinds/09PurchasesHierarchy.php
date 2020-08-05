@@ -1,6 +1,8 @@
 <?php
 
-$modelClass = App\Http\Helpers\ClassHelpers::getModelClass('purchases');
+use App\Http\Helpers\ClassHelpers as ClassHelpers;
+
+$modelClass = ClassHelpers::getModelName('purchases');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),

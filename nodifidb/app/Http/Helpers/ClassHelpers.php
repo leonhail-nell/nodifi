@@ -14,7 +14,7 @@ class ClassHelpers
         return $props;
     }
     
-    public function getModelClass($name)
+    public static function getModelName($name)
     {
         $models = config('models.tenants');
         $modelClass = null;
