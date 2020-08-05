@@ -27,19 +27,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        $models = config('models.tenants');
+        
+        $morphMap = [];
+        foreach($models as $model) {
+            $morphMap[$model['name']] = $model['class'];
+        }
+        
         Relation::morphMap([
-	            'addresses' => config('model.tenants.addresses.class'),
-			    'assets' => config('model.tenants.assets.class'),
-			    'liabilities' => config('model.tenants.liabilities.class'),
-			    'expenses' => config('model.tenants.expenses.class'),
-			    'incomes' => config('model.tenants.incomes.class'),
-			    'references' => config('model.tenants.references.class'),
-			    'businesses' => config('model.tenants.businesses.class'),
-			    'people' => config('model.tenants.people.class'),
-			    'loans' => config('model.tenants.loans.class'),
-			    'applications' => config('model.tenants.applications.class'),
-			    'validations' => config('model.tenants.validations.class'),
-	    ]);
+            $morphMap[$model['name']] = $model['class'];
+        ]);
+        
         // Json-Api
         LaravelJsonApi::defaultApi('v1');
 
