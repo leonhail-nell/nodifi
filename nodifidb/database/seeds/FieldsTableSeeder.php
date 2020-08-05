@@ -14,43 +14,19 @@ class FieldsTableSeeder extends Seeder
      */
     public function run()
     {   
+        $models = config('models.tenants');
+        $exclude_col_arr = [ 'id', 'created_at', 'updated_at'];
+        
+        foreach ($models as $model) {
+            array_push($exclude_col_arr,$model['foreign_key']);
+        }
+        
         $table_arr = ['loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies', 'incomes',
                             'expenses', 'assets', 'liabilities'];
                             
-        $exclude_col_arr = [
-            // id
-			'id',
-			
-			// FK / reference fields 
-			
-			config('models.tenants.applications.foreign_key'), 
-			config('models.tenants.assets.foreign_key'), 
-			config('models.tenants.boxes.foreign_key'),
-			config('models.tenants.businesses.foreign_key'),
-			config('models.tenants.expenses.foreign_key'),
-			config('models.tenants.incomes.foreign_key'),
-			config('models.tenants.kinds.foreign_key'), 
-			config('models.tenants.liabilities.foreign_key'), 
-			config('models.tenants.applications.foreign_key'), 
-			config('models.tenants.locations.foreign_key'), 
-			config('models.tenants.occupancies.foreign_key'),
-			config('models.tenants.approles.foreign_key'),
-			config('models.tenants.references.foreign_key'),
-			config('models.tenants.people.foreign_key'), 
-			config('models.tenants.purchases.foreign_key'), 	
-			config('models.tenants.addresses.foreign_key'), 
-			config('models.tenants.visas.foreign_key'),
-			
-			// timestamps
-			
-			'created_at', 
-			'updated_at'
-        ];
-        
-        
                             
         foreach ($table_arr as $table) {
-            $col_arr = $this->getColumns($table, $exclude_col_arr);
+            $col_arr = $this->getColumns($table, );
             foreach ($col_arr as $col) {
                 $this->insertField($table, $col);
             }
