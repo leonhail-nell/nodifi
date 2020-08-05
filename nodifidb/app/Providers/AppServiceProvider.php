@@ -34,9 +34,7 @@ class AppServiceProvider extends ServiceProvider
             $morphMap[$model['name']] = $model['class'];
         }
         
-        Relation::morphMap([
-            $morphMap[$model['name']] = $model['class'];
-        ]);
+        Relation::morphMap($morphMap);
         
         // Json-Api
         LaravelJsonApi::defaultApi('v1');
