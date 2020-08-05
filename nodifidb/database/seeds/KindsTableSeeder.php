@@ -3,6 +3,7 @@
 use Illuminate\Database\Seeder;
 use Carbon\Carbon;
 use App\Models\Application\Kind;
+use App\Http\Helpers\ClassHelpers;
 
 class KindsTableSeeder extends Seeder
 {
