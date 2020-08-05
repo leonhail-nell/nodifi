@@ -26,7 +26,7 @@ class FieldsTableSeeder extends Seeder
                             
                             
         foreach ($table_arr as $table) {
-            $col_arr = $this->getColumns($table, );
+            $col_arr = $this->getColumns($table, $exclude_col_arr);
             foreach ($col_arr as $col) {
                 $this->insertField($table, $col);
             }
