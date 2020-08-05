@@ -1,6 +1,8 @@
 <?php
 
-$modelClass = App\Http\Helpers\ClassHelpers::getModelClass('assets');
+use App\Http\Helpers\ClassHelpers as ClassHelpers;
+
+$modelClass = ClassHelpers::getModelName('assets');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),
