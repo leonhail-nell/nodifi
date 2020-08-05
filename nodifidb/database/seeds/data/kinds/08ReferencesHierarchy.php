@@ -1,6 +1,6 @@
 <?php
 
-$modelClass = ClassHelpers::getModelClass('references');
+$modelClass = App\Http\Helpers\ClassHelpers::getModelClass('references');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),

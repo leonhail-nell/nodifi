@@ -1,6 +1,6 @@
 <?php
 
-$modelClass = ClassHelpers::getModelClass('incomes');
+$modelClass = App\Http\Helpers\ClassHelpers::getModelClass('incomes');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),
