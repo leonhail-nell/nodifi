@@ -55,11 +55,6 @@ class Group extends Model
     {
         return $this->hasMany('\App\Models\Application\Application');
     }
-
-    public static function getRelated()
-    {
-        return [];
-    }
     
     public static function foreignKeyName()
     {
