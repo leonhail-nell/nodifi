@@ -26,7 +26,7 @@ class SortingTest extends TestCase
 
     public function _tests($resource)
     {
-        $model = config("models.tenants.$resource");
+        $model = Resources::getClass($resource);
         factory($model, 5)->create();
 
         $this->resource = $resource;
@@ -44,7 +44,9 @@ class SortingTest extends TestCase
 
     private function buildSortFields()
     {
-        $sortFields = CommonHelpers::randomize(Resources::getTableColumns($this->resource), 2, function($data) {
+        $columns = ValidatorsHelpers::getAllowedSortingParameters($this->resource);
+
+        $sortFields = CommonHelpers::randomize($columns, 2, function($data) {
             $sorting = ['asc', 'desc'];
 
             $ouput = [];
@@ -61,7 +63,7 @@ class SortingTest extends TestCase
 
     private function getSortedApiResponse()
     {
-        $response = $this->getRequest($this->resource, $this->buildQueryParam());
+        $response = $this->getRequest($this->resource, null, $this->buildQueryParam());
         $content = json_decode($response->content());
         $data = $content->data;
 
