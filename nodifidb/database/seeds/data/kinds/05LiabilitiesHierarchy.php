@@ -1,6 +1,8 @@
 <?php
 
-$modelClass = config('models.tenants.liabilities');
+use App\Http\Helpers\ClassHelpers as ClassHelpers;
+
+$modelClass = ClassHelpers::getModelName('liabilities');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),

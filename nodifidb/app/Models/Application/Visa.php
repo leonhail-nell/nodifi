@@ -43,12 +43,17 @@ class Visa extends Model
     // base `route`
     public $baseRoute = 'visas';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'visa_id';
+    protected const FOREIGN_KEY_NAME = 'visa_id';
 
 
     public static function getRelated()
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Visa::FOREIGN_KEY_NAME;
     }
 }

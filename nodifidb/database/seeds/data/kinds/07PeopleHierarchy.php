@@ -1,6 +1,8 @@
 <?php
 
-$modelClass = config('models.tenants.people');
+use App\Http\Helpers\ClassHelpers as ClassHelpers;
+
+$modelClass = ClassHelpers::getModelName('people');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),

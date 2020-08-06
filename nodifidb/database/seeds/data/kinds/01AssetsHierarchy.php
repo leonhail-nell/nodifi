@@ -1,6 +1,8 @@
 <?php
 
-$modelClass = config('models.tenants.assets');
+use App\Http\Helpers\ClassHelpers as ClassHelpers;
+
+$modelClass = ClassHelpers::getModelName('assets');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),
