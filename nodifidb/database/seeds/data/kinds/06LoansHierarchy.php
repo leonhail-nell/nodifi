@@ -1,12 +1,12 @@
 <?php
 
-use App\Http\Helpers\ClassHelpers as ClassHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 
-$modelClass = ClassHelpers::getModelName('loans');
+$resourceType = 'loans';
 
 return array([
-    'record_type' => (new $modelClass)->getTable(),
-    'name' => class_basename($modelClass),
+    'record_type' => Resources::getTable($resourceType),
+    'name' => class_basename(Resources::getClass($resourceType)),
     'children' => array(
         ['name' => 'Company'],
         ['name' => 'Partnership'],

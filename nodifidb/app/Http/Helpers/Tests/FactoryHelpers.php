@@ -2,10 +2,12 @@
 
 namespace App\Http\Helpers\Tests;
 
+use App\Http\Helpers\JsonApi\Resources;
+
 class FactoryHelpers
 {
     static function makeResource($name) {
-        $resource = factory(config("models.tenants.$name"))->make();
+        $resource = factory(Resources::getClass($name))->make();
         $resource->save();
 
         return $resource;

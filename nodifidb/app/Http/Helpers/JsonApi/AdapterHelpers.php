@@ -22,8 +22,7 @@ class AdapterHelpers
 
         // allow all fields
         if (is_null($fields) || empty($fields)) {
-            $resource = config("models.tenants.$resource");
-            $fields = Schema::getColumnListing((new $resource)->getTable());
+            $fields = Resources::getTableColumns($resource);
         }
 
         foreach ($fields as $field)
