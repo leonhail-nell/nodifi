@@ -8,7 +8,7 @@ class CommonHelpers
     {
         if (empty($data)) return [];
 
-        $limit = is_null($limit) ? count($data) : $limit;
+        $limit = is_null($limit) ? count($data) : min(count($data), $limit);
         $count = mt_rand(1, $limit);
 
         $randomData = [];
@@ -16,12 +16,11 @@ class CommonHelpers
         {
             $randIdx = mt_rand(0, count($data) - 1);
 
-            if (isset($randomData[$randIdx])) { continue; }
-
-            $randomData[$randIdx] = $data[$randIdx];
-            $count--;
+            if (!isset($randomData[$randIdx])) {
+                $randomData[$randIdx] = $data[$randIdx];
+                $count--;
+            }
         }
-
 
         return is_null($customFormatFn) ? array_values($randomData) : $customFormatFn($randomData);
     }
@@ -55,5 +54,9 @@ class CommonHelpers
         }
 
         return implode(',', $formattedArgs);
+    }
+
+    static function jsonToArray($obj) {
+        return json_decode(json_encode($obj), true);
     }
 }

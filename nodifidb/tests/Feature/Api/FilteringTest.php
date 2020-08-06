@@ -4,79 +4,47 @@ namespace Tests\Feature\Api;
 
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
-use Illuminate\Support\Facades\Schema;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 
 class FilteringTest extends TestCase
 {
     /**
-     * Can be set to refresh / delete
-     * null - recreates database. basically cleans it up
+     * @param String $databaseSetting This runs AFTER all the TESTS
+     * null - removes all data
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = '';
+    protected $databaseSetting;
+    // Sometimes there's an issue where there are too many db connections,
+    // Set to true if you encouter it.
+    protected $persistentConnection = true;
 
-    public function _tests($resource) {
-        $resourceClass = config("models.tenants.$resource");
+    private $resource;
+    private $filters;
+    private $data;
+
+    public function _tests($resource)
+    {
+        $this->resource = $resource;
+
+        $resourceClass = Resources::getClass($resource);
         factory($resourceClass, 5)->create();
-        $data = $resourceClass::all();
 
-        $assertion = $this->filterTest($resource, $this->buildFilters($resource, $data));
+        $this->data = $resourceClass::all();
+        $this->filters = $this->buildFilters($this->getRandFields());
+
+        $assertion = $this->filterTest() && $this->foreignKeyIsNotAllowed();
 
         $this->assertTrue($assertion);
     }
 
-    private function buildFilters($resourceName, $data)
+    private function filterTest()
     {
-        $fields = $this->getRandFields($resourceName);
+        list($testData, $requestParam) = $this->filters;
 
-        $filters = [];
-        foreach($fields as $field)
-        {
-            $randRow = rand(1, 3);
-
-            $strFilter = [];
-            while($randRow > 0)
-            {
-                $value = $data[$randRow--]->$field;
-
-                if (is_null($value)) {
-                    continue;
-                }
-
-                $filters[$field][] = $value;
-                $strFilter[] = urlencode($value);
-            }
-
-            $filters['str'][] = "filter[$field]=" . implode(',', $strFilter);
-        }
-
-        $strFilter = implode('&', $filters['str']);
-        unset($filters['str']);
-
-        return [$filters, $strFilter];
-    }
-
-    private function getRandFields($resourceName)
-    {
-        $model = config("models.tenants.$resourceName");
-        $fields = Schema::getColumnListing((new $model)->getTable());
-
-        // remove blacklisted fields
-        $blacklist = config("tests.feature.api.filtering.blacklist.$resourceName");
-        $fields = array_values(array_filter($fields, function($field) use ($blacklist) {
-            return isset($blacklist) && in_array($field, $blacklist) ? false : true;
-        }));
-
-        return CommonHelpers::randomize($fields);
-    }
-
-    private function filterTest($resourceName, $filterData)
-    {
-        list($testData, $requestParam) = $filterData;
-
-        $response = $this->getRequest($resourceName, $requestParam);
+        $response = $this->getRequest($this->resource, $requestParam);
         try {
             $data = json_decode($response->content())->data;
         } catch(\Exception $ex) {
@@ -116,5 +84,74 @@ class FilteringTest extends TestCase
         Console::info("");
 
         return $assertion;
+    }
+
+    private function foreignKeyIsNotAllowed()
+    {
+        $fkFields = Resources::getTableColumns($this->resource, function($field) {
+            $lastThreeChars = substr($field, -3);
+            return $lastThreeChars === '_id';
+        });
+
+        // no foreign keys for table
+        if (empty($fkFields)) {
+            Console::info("Passing Automatically. No Foreign keys Found.");
+            return true;
+        }
+
+        $fields = CommonHelpers::randomize($fkFields, 2);
+        $response = $this->getRequest($this->resource, $this->buildFilters($fields)[1]);
+        $content = json_decode($response->content());
+
+        Console::info("\nForeign Keys: "); dump($fkFields);
+
+        if (property_exists($content, 'message')) {
+            $message = $content->message;
+
+            if (strpos($message, "Filter parameter") !== FALSE && strpos($message, "not allowed")) {
+                Console::assertion("Foreign key use is disabled", true);
+                return true;
+            }
+        }
+
+        dump($content);
+
+        return false;
+    }
+
+    private function buildFilters($fields)
+    {
+        $filters = [];
+        foreach($fields as $field)
+        {
+            $randRow = rand(1, 3);
+
+            $strFilter = [];
+            while($randRow > 0)
+            {
+                $value = $this->data[$randRow--]->$field;
+
+                if (is_null($value)) {
+                    continue;
+                }
+
+                $filters[$field][] = $value;
+                $strFilter[] = urlencode($value);
+            }
+
+            $filters['str'][] = "filter[$field]=" . implode(',', $strFilter);
+        }
+
+        $strFilter = implode('&', $filters['str']);
+        unset($filters['str']);
+
+        return [$filters, $strFilter];
+    }
+
+    private function getRandFields()
+    {
+        $fields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
+
+        return CommonHelpers::randomize($fields);
     }
 }

@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Api;
 
-use Tests\TenancyTestCase;
+use Tests\ResourcesTestCase;
 use Illuminate\Support\Facades\URL;
 use App\Http\Helpers\Console;
 
-abstract class TestCase extends TenancyTestCase
+abstract class TestCase extends ResourcesTestCase
 {
     protected $namespace = 'api/v1';
     private $headers = [
@@ -31,9 +31,9 @@ abstract class TestCase extends TenancyTestCase
         $parameters = is_null($parameters) ? '' : "?$parameters";
         $api = $this->generateApiUrl($namespace, $resource, $parameters);
 
-        $this->logs([$resource, 'get', $api]);
-
         $response = $this->getJson($api, $this->headers);
+
+        $this->logs([$resource, 'get', $response]);
 
         $this->refreshURL();
 
