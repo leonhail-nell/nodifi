@@ -141,13 +141,7 @@ class Asset extends Model
     {
         return $this->morphedByMany('\App\Models\Application\Expense', 'assetable');
     }
-
-    public static function getRelated()
-    {
-        return [
-        ];
-    }
-    
+  
     public static function foreignKeyName()
     {
         return Asset::FOREIGN_KEY_NAME;

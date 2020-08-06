@@ -66,11 +66,6 @@ class Occupancy extends Model
         return $this->belongsTo('\App\Models\Application\Person');
     }
 
-    public static function getRelated()
-    {
-        return [
-        ];
-    }
     
     public static function foreignKeyName()
     {

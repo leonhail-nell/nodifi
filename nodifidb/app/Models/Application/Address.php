@@ -103,17 +103,6 @@ class Address extends Model
     {
         return $this->hasMany('\App\Models\Application\Occupancy');
     }
-
-    public static function getRelated()
-    {
-        return [
-            'references',
-            'assets',
-            'expenses',
-            'incomes',
-            'occupancies'
-        ];
-    }
     
     public static function foreignKeyName()
     {

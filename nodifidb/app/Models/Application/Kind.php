@@ -96,13 +96,6 @@ class Kind extends Model
         return $this->belongsTo(Kind::class, 'parent_kind_id');
     }
 
-    public static function getRelated()
-    {
-        return [
-            'kind|parent',
-            'kind|children'
-        ];
-    }
     
     public static function foreignKeyName()
     {

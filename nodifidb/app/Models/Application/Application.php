@@ -389,24 +389,6 @@ class Application extends Model
 	    return $members;
 
     }
-
-    public static function getRelated()
-    {
-        return [
-            "loan",
-            "box",
-            "purchases",
-            "addresses",
-            "occupancies",
-            "people",
-            "businesses",
-            "references",
-            "assets",
-            "liabilities",
-            "incomes",
-            "expenses",
-        ];
-    }
     
     public static function foreignKeyName()
     {
