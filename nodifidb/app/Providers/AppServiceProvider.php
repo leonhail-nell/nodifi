@@ -52,11 +52,11 @@ class AppServiceProvider extends ServiceProvider
     }
 	/*
 	*
-	* modelsConfig
+	* setModelsConfig
 	*
-	* private function only (do not change)
+	* Private function only (do not change)
 	* 
-	* after the AppServiceProvider boots you can access these values like any other Laravel config e.g. config('models');
+	* After the AppServiceProvider boots you can access these values like any other Laravel config e.g. config('models');
 	*
 	*/
     
