@@ -42,12 +42,17 @@ class Role extends Model
     public $baseRoute = 'roles';
 
     // foreign key name
-    const FOREIGN_KEY_NAME = 'role_id';
+    protected const FOREIGN_KEY_NAME = 'role_id';
 
     public function getRelated()
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Role::FOREIGN_KEY_NAME;
     }
 
 }

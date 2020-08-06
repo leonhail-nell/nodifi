@@ -41,7 +41,7 @@ class Kind extends Model
     public $baseRoute = 'kinds';
 
     // foreign key name
-    const FOREIGN_KEY_NAME = 'kind_id';
+    protected const FOREIGN_KEY_NAME = 'kind_id';
 
     public function getRelated()
     {
@@ -94,5 +94,18 @@ class Kind extends Model
 
     public function parent() {
         return $this->belongsTo(Kind::class, 'parent_kind_id');
+    }
+
+    public static function getRelated()
+    {
+        return [
+            'kind|parent',
+            'kind|children'
+        ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Kind::FOREIGN_KEY_NAME;
     }
 }

@@ -65,7 +65,7 @@ class Asset extends Model
     // base `route`
     public $baseRoute = 'assets';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'asset_id';
+    protected const FOREIGN_KEY_NAME = 'asset_id';
 
     public function getRelated()
     {
@@ -140,6 +140,17 @@ class Asset extends Model
     public function expenses()
     {
         return $this->morphedByMany('\App\Models\Application\Expense', 'assetable');
+    }
+
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Asset::FOREIGN_KEY_NAME;
     }
 
     /**

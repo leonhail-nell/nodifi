@@ -40,7 +40,7 @@ class Occupancy extends Model
     // base `route`
     public $baseRoute = 'occupancies';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'occupancy_id';
+    protected const FOREIGN_KEY_NAME = 'occupancy_id';
 
     public function getRelated()
     {
@@ -64,5 +64,16 @@ class Occupancy extends Model
     public function person()
     {
         return $this->belongsTo('\App\Models\Application\Person');
+    }
+
+    public static function getRelated()
+    {
+        return [
+        ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Occupancy::FOREIGN_KEY_NAME;
     }
 }

@@ -44,7 +44,7 @@ class ModelActions
                 $relationship      = Inflector::pluralize($kBag[0]);
                 $relationshipField = $kBag[1];
                 // TODO: make helper to determine if the user is a tenant level or central level
-                $configModel = Config::get('models.tenants.' . $relationship);
+                $configModel = Config::get('models.tenants.' . $relationship . '.class');
 
                 if(isset($this->relationships[$relationship]) || isset($this->relationships[Inflector::singularize($relationship)])) {
                     if(isset($this->relationships[Inflector::pluralize($relationship)]))

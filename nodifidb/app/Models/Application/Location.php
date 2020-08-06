@@ -42,11 +42,16 @@ class Location extends Model
     // base `route`
     public $baseRoute = 'locations';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'location_id';
+    protected const FOREIGN_KEY_NAME = 'location_id';
 
     public function getRelated()
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Location::FOREIGN_KEY_NAME;
     }
 }

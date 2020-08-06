@@ -70,7 +70,7 @@ class Loan extends Model
     // base `route`
     public $baseRoute = 'loans';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'loan_id';
+    protected const FOREIGN_KEY_NAME = 'loan_id';
 
     public function getRelated()
     {
@@ -132,5 +132,10 @@ class Loan extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Loan::FOREIGN_KEY_NAME;
     }
 }

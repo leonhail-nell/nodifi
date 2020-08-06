@@ -13,6 +13,9 @@ class ValidationRule extends Model
     protected $casts = [
         'data' => 'array',
     ];
+    
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'validation_rule_id';
 
     public function getRelated()
     {
@@ -24,5 +27,10 @@ class ValidationRule extends Model
     public function validations()
     {
         return $this->hasMany('\App\Models\Application\Validation');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return ValidationRule::FOREIGN_KEY_NAME;
     }
 }
