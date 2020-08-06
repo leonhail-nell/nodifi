@@ -17,6 +17,14 @@ class Setting extends FlexModel
      * @var array
      */
     protected $fillable = [ /* 'block_id', */ 'name','value','context' ];
+    
+    protected const FOREIGN_KEY_NAME = 'setting_id';
+    
+    public static function foreignKeyName()
+    {
+        return Setting::FOREIGN_KEY_NAME;
+    }
+    
 
     public function getRelated() {
         return [
