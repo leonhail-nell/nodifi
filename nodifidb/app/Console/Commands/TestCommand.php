@@ -94,8 +94,8 @@ class TestCommand extends Command
 		    } else {
 	        	if (!array_key_exists($nameArg, $allCommands)) {
 	        		Console::alert("Error: test '$nameArg' not found");
-	        		Console::log("Hint 1: check config/test.php");
-	        		Console::log("Hint 2: run 'php artisan config:cache' to refresh the config cache");
+	        		Console::log("Hint 1: run 'php artisan config:cache' to refresh the config cache");
+	        		Console::log("Hint 2: run 'php artisan test list' to see all tests");
 		        	die();
 	        	}
 			    $commands[$nameArg] = $allCommands[$nameArg];
