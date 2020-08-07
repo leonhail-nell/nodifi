@@ -1,7 +1,11 @@
 <?php
 
 return [
-	
+	'settings' => [
+		'paths' => [
+			'phpunit' => env('TEST_SETTINGS_PATHS_PHPUNIT', 'phpunit'),
+		]
+	],
 	/*
 	*
 	*	Run these tests via artisan
@@ -11,8 +15,11 @@ return [
 	*	run specific test - 'php artisan test {test}' e.g. 'php artisan test config'
 	*
 	*/
-	
-    'flex-config' 		=> 'phpunit tests\Unit\Flex\ConfigurationTest.php',
-    'flex-rel' 			=> 'phpunit tests\Unit\Flex\RelationshipsTest.php',
-    'flex-rel-status' 	=> 'phpunit tests\Unit\Flex\StatusRelationshipTest.php'
+	'commands' => [
+	    'flex-config' 		=> 'phpunit tests\Unit\Flex\ConfigurationTest.php',
+	    'flex-rel' 			=> 'phpunit tests\Unit\Flex\RelationshipsTest.php',
+	    'flex-rel-status' 	=> 'phpunit tests\Unit\Flex\StatusRelationshipTest.php'
+    ]
 ];
+
+
