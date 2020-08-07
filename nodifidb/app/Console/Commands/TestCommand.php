@@ -62,9 +62,65 @@ class TestCommand extends Command
 		
 		// config
 		
-        $allCommands = config('test.commands');
+        $commands = $this->getCommands($nameArg, $debugOpt); 
         
-        foreach($allCommands as $name => $command) {
+        $passed = true;
+        
+        foreach($commands as $name => $command) {
+        	
+        	$debug = $debugOpt ? ' --debug' : '';
+        	
+        	Console::log('');
+        	Console::info("Test '".$name."' : ".$command.$debug);
+        	Console::log('');
+        	Console::log('Running...');
+        	Console::log('');
+        	
+	        $process = new Process(explode(' ', $command.$debug));
+	        $process->start();
+
+			foreach ($process as $type => $data) {
+			    if ($process::OUT === $type) {
+			        echo $data;
+			    } else { // $process::ERR === $type
+			        echo $data;
+			    }
+			}
+			
+			if (!$process->isSuccessful()) {
+				$passed = false;
+        		Console::log('');
+        		Console::alert('Result: fail');
+        		Console::log('');
+				Console::log('--------------------------------------------------');
+				break;
+			} else {
+        		Console::log('');
+        		Console::success('Result: pass');
+        		Console::log('');
+				Console::log('--------------------------------------------------');
+			}
+
+		}
+		
+		if (!$passed) {
+        	Console::log('');
+		    Console::alert('Tests FAILED. Please fix before git push. See test details in the output above.');
+        	Console::log('');
+		} else {
+			if (!$this->argument('name')) { // all tests have run
+	        	Console::log('');
+			    Console::success('All tests PASSED. Great Job! You may push your changes if you wish.');
+	        	Console::log('');
+			}
+		}
+		
+    }
+    private function getCommands($nameArg, $debugOpt) {
+	    
+	    $allCommands = config('test.commands');
+	    
+	    foreach($allCommands as $name => $command) {
 	        
 	        $allProcessedCommands[$name] = str_replace("phpunit", config('test.settings.paths.phpunit'), $command);
         }
@@ -112,56 +168,8 @@ class TestCommand extends Command
 		    
 		    $commands = $allCommands;
 	    }
-        
-        $passed = true;
-        
-        foreach($commands as $name => $command) {
-        	
-        	$debug = $debugOpt ? ' --debug' : '';
-        	
-        	Console::log('');
-        	Console::info("Test '".$name."' : ".$command.$debug);
-        	Console::log('');
-        	Console::log('Running...');
-        	Console::log('');
-        	
-	        $process = new Process(explode(' ', $command.$debug));
-	        $process->start();
-
-			foreach ($process as $type => $data) {
-			    if ($process::OUT === $type) {
-			        echo $data;
-			    } else { // $process::ERR === $type
-			        echo $data;
-			    }
-			}
-			
-			if (!$process->isSuccessful()) {
-				$passed = false;
-        		Console::log('');
-        		Console::alert('Result: fail');
-        		Console::log('');
-				Console::log('--------------------------------------------------');
-				break;
-			} else {
-        		Console::log('');
-        		Console::success('Result: pass');
-        		Console::log('');
-				Console::log('--------------------------------------------------');
-			}
-
-		}
-		
-			if (!$passed) {
-	        	Console::log('');
-			    Console::alert('Tests FAILED. Please fix before git push. See test details in the output above.');
-	        	Console::log('');
-			} else {
-				if (!$this->argument('name')) { // all tests have run
-		        	Console::log('');
-				    Console::success('All tests PASSED. Great Job! You may push your changes if you wish.');
-		        	Console::log('');
-				}
-			}
+	    
+	    return $commands;
+	    
     }
 }
