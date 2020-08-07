@@ -43,8 +43,8 @@ php artisan test {id}
 For any of the above commands, you can append the `--debug` flag or `-d` shortcut. This will give you a more verbose output, depending on how the test files have been implemented:
 ```
 php artisan test --debug // runs all tests in debug mode
-php artisan 2 --debug // runs test 2 in debug mode
-php artisan 3 -d // runs test 3 in debug mode
+php artisan test 2 --debug // runs test 2 in debug mode
+php artisan test 3 -d // runs test 3 in debug mode
 ```
 ## Adding New Tests
 When you create a new unit test, add it to the `config/test.php`
