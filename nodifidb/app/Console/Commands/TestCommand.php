@@ -26,7 +26,7 @@ class TestCommand extends Command
      *  - when included, additional logs will be output
      *
      */
-    protected $signature = 'test {name?} {--debug}';
+    protected $signature = 'test {name?} {--d|--debug}';
 
     /**
      * The console command description.
