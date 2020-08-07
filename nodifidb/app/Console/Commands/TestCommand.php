@@ -70,15 +70,11 @@ class TestCommand extends Command
         	
         	$debug = $debugOpt ? ' --debug' : '';
         	
-        	Console::log('');
-        	Console::info("Test '".$name."' : ".$command.$debug);
-        	Console::log('');
-        	Console::log('Running...');
-        	Console::log('');
+        	$this->logStart("Test '".$name."' : ".$command.$debug);
         	
 	        $process = new Process(explode(' ', $command.$debug));
 	        $process->start();
-
+			
 			foreach ($process as $type => $data) {
 			    if ($process::OUT === $type) {
 			        echo $data;
@@ -89,55 +85,30 @@ class TestCommand extends Command
 			
 			if (!$process->isSuccessful()) {
 				$passed = false;
-        		Console::log('');
-        		Console::alert('Result: fail');
-        		Console::log('');
-				Console::log('--------------------------------------------------');
+				$this->logTestResultFail();
 				break;
 			} else {
-        		Console::log('');
-        		Console::success('Result: pass');
-        		Console::log('');
-				Console::log('--------------------------------------------------');
+				$this->logTestResultPass();
 			}
 
 		}
 		
 		if (!$passed) {
-        	Console::log('');
-		    Console::alert('Tests FAILED. Please fix before git push. See test details in the output above.');
-        	Console::log('');
+			$this->logFinalFail();
 		} else {
-			if (!$this->argument('name')) { // all tests have run
-	        	Console::log('');
-			    Console::success('All tests PASSED. Great Job! You may push your changes if you wish.');
-	        	Console::log('');
+			if (!$nameArg) { // all tests have run
+				$this->logFinalPass();
 			}
 		}
 		
     }
+
     private function getCommands($nameArg, $debugOpt) {
 	    
-	    $allCommands = config('test.commands');
-	    
-	    foreach($allCommands as $name => $command) {
-	        
-	        $allProcessedCommands[$name] = str_replace("phpunit", config('test.settings.paths.phpunit'), $command);
-        }
-        
-        $allCommands = $allProcessedCommands;
-
+	    $allCommands = $this->getParsedConfigCommands();
+		
         if ($nameArg == "list") {
-	        
-        	Console::log("id\tname\t\tcommand");
-        	Console::log("----------------------------------------");
-        	
-        	$i = 1;
-        	foreach($allCommands as $name => $command) {
-	        	
-        		Console::log("$i\t$name\t$command");
-        		$i++;
-        	}
+			$this->logList($allCommands);
 	        die();
         }
         
@@ -155,10 +126,9 @@ class TestCommand extends Command
 					}
 			    }
 		    } else {
+			    
 	        	if (!array_key_exists($nameArg, $allCommands)) {
-	        		Console::alert("Error: test '$nameArg' not found");
-	        		Console::log("Hint 1: run 'php artisan config:cache' to refresh the config cache");
-	        		Console::log("Hint 2: run 'php artisan test list' to see all tests");
+		        	$this->logTestNotFound($nameArg);
 		        	die();
 	        	}
 			    $commands[$nameArg] = $allCommands[$nameArg];
@@ -172,4 +142,76 @@ class TestCommand extends Command
 	    return $commands;
 	    
     }
+    
+    private function getParsedConfigCommands() {
+
+	    $allCommands = config('test.commands');
+	    
+	    foreach($allCommands as $name => $command) {
+	        
+	        $allParsedCommands[$name] = str_replace("phpunit", config('test.settings.paths.phpunit'), $command);
+        }
+        
+        return $allParsedCommands;
+    }
+    
+    private function logStart($message) {
+	    
+        Console::log('');
+    	Console::info($message);
+    	Console::log('');
+    	Console::log('Running...');
+    	Console::log('');
+    }
+    
+    private function logTestResultFail() {
+	    
+    	Console::log('');
+		Console::alert('Result: fail');
+		Console::log('');
+		Console::log('--------------------------------------------------');
+	}
+	
+    private function logTestResultPass() {
+	    
+		Console::log('');
+		Console::success('Result: pass');
+		Console::log('');
+		Console::log('--------------------------------------------------');
+	}
+	
+	private function logFinalFail() {
+		
+    	Console::log('');
+	    Console::alert('Tests FAILED. Please fix before git push. See test details in the output above.');
+    	Console::log('');
+	}
+	
+	private function logFinalPass() {
+		
+		Console::log('');
+	    Console::success('All tests PASSED. Great Job! You may push your changes if you wish.');
+		Console::log('');
+	}
+	
+	private function logList($commands) {
+		
+        Console::log("id\tname\t\tcommand");
+    	Console::log("----------------------------------------");
+    	
+    	$i = 1;
+    	foreach($commands as $name => $command) {
+        	
+    		Console::log("$i\t$name\t$command");
+    		$i++;
+    	}
+	}
+	
+	private function logTestNotFound($testName) {
+	
+		Console::alert("Error: test '$testName' not found");
+		Console::log("Hint 1: run 'php artisan config:cache' to refresh the config cache");
+		Console::log("Hint 2: run 'php artisan test list' to see all tests");
+	}
+	
 }
