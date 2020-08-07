@@ -62,8 +62,15 @@ class TestCommand extends Command
 		
 		// config
 		
-        $allCommands = config('test');
+        $allCommands = config('test.commands');
         
+        foreach($allCommands as $name => $command) {
+	        
+	        $allProcessedCommands[$name] = str_replace("phpunit", config('test.settings.paths.phpunit'), $command);
+        }
+        
+        $allCommands = $allProcessedCommands;
+
         if ($nameArg == "list") {
 	        
         	Console::log("id\tname\t\tcommand");
