@@ -66,8 +66,8 @@ class AppServiceProvider extends ServiceProvider
 
 	private function setModelsConfig()
 	{
-		$path = CommonHelpers::isWindows() ? self::MODEL_PATH_WINDOWS : self::MODEL_PATH_LINUX;
-		$modelData = require $path;
+        $path = CommonHelpers::isWindows() ? self::MODEL_PATH_WINDOWS : self::MODEL_PATH_LINUX;
+        $modelData = require base_path($path);
 
         Config::set($modelData);
     }
