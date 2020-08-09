@@ -4,7 +4,6 @@ namespace App\Http\Helpers;
 
 class ClassHelpers
 {
-
     public function getProperties($class)
     {
         $reference = new \ReflectionClass($class);

@@ -71,7 +71,7 @@ class SortingTest extends TestCase
         }
 
         $sortFields = $this->applyRandomSorting($fkFields);
-        $response = $this->getRequest($this->resource, $this->buildQueryParam($sortFields));
+        $response = $this->getRequest($this->resource, null, $this->buildQueryParam($sortFields));
         $content = json_decode($response->content());
 
         Console::info("\nForeign Keys: "); dump($fkFields);
@@ -91,7 +91,7 @@ class SortingTest extends TestCase
 
     private function getSortedApiResponse()
     {
-        $response = $this->getRequest($this->resource, $this->buildQueryParam($this->sortFields));
+        $response = $this->getRequest($this->resource, null, $this->buildQueryParam($this->sortFields));
         $content = json_decode($response->content());
         $data = $content->data;
 
@@ -136,7 +136,7 @@ class SortingTest extends TestCase
 
     private function buildSortFields()
     {
-        $blacklist = config('tests.feature.sorting.blacklist.users') ?: [];
+        $blacklist = config("tests.feature.api.sorting.blacklist.{$this->resource}") ?: [];
         $fields = ValidatorsHelpers::getAllowedSortParameters($this->resource, $blacklist);
 
         $sortFields = $this->applyRandomSorting($fields);

@@ -47,7 +47,7 @@ class Application extends Model
     public $baseRoute = 'applications';
 
     // foreign key name
-    const FOREIGN_KEY_NAME = 'application_id';
+    protected const FOREIGN_KEY_NAME = 'application_id';
 
     public function getRelated()
     {
@@ -388,6 +388,11 @@ class Application extends Model
 
 	    return $members;
 
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Application::FOREIGN_KEY_NAME;
     }
 
 	private function formatMember($type, $attributes) {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Helpers\JsonApi;
 
+use App\Http\Helpers\Console;
 use App\Http\Helpers\GroupTenantHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -80,10 +81,38 @@ class Resources
         }
     }
 
-    static function getClass($name) {
-        $class = config("models.tenants.$name");
+    static function getConfig($name)
+    {
+        $configPath = "models.tenants.$name";
+        $config = config($configPath);
+
+        if (!isset($config)) {
+            Console::alert("Resource [$name] not found in config. Please check model.php file.");
+        }
+
+        return $configPath;
+    }
+
+    static function getClass($name)
+    {
+        $class = config(self::getConfig($name) . ".class");
+
+        if (!isset($class)) {
+            Console::alert("Model Class for [$name] not found in config. Please check model.php file.");
+        }
 
         return $class;
+    }
+
+    static function getForeignKey($name)
+    {
+        $foreignKey = config(self::getConfig($name) . ".foreign_key");
+
+        if (!isset($foreignKey)) {
+            Console::alert("Model Foreign Key for [$name] not found in config. Please check model.php file.");
+        }
+
+        return $foreignKey;
     }
 
     static function getModel($name) {
@@ -98,8 +127,13 @@ class Resources
         return $model->getRelated();
     }
 
-    static function getTableColumns(String $name, $blacklist = null) {
-        $columns = Schema::getColumnListing(self::getModel($name)->getTable());
+    static function getTable($name) {
+        return self::getModel($name)->getTable();
+    }
+
+    static function getTableColumns(String $name, $blacklist = null)
+    {
+        $columns = Schema::getColumnListing(self::getTable($name));
 
         if (isset($blacklist))
         {
@@ -119,8 +153,8 @@ class Resources
         return array_values($columns);
     }
 
-    static function getRelatedAliases($resource) {
-
+    static function getRelatedAliases($resource)
+    {
         $related = self::getRelated($resource);
 
         $aliases = [];

@@ -5,6 +5,7 @@ namespace Tests\Feature\Api;
 use Tests\ResourcesTestCase;
 use Illuminate\Support\Facades\URL;
 use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
 
 abstract class TestCase extends ResourcesTestCase
 {
@@ -26,24 +27,23 @@ abstract class TestCase extends ResourcesTestCase
      * Maybe create a Request Class for these
      */
 
-    protected function getRequest(String $resource, String $parameters = null, String $namespace = '')
+    protected function getRequest(String $resource, $id = null, String $parameters = null, String $namespace = '')
     {
-        $parameters = is_null($parameters) ? '' : "?$parameters";
-        $api = $this->generateApiUrl($namespace, $resource, $parameters);
+        $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
+
+        $this->logs([$resource, 'get', $api]);
 
         $response = $this->getJson($api, $this->headers);
-
-        $this->logs([$resource, 'get', $response]);
 
         $this->refreshURL();
 
         return $response;
     }
 
-    protected function postRequest(String $resource, String $namespace = '')
+    protected function postRequest(String $resource, String $parameters = null, String $namespace = '')
     {
-        $api = $this->generateApiUrl($namespace, $resource);
-        list($body, $attributes) = $this->generateRequestBody('post', $resource);
+        $api = $this->generateApiUrl($namespace, $resource, null, $parameters);
+        $body = $this->generateRequestBody('post', $resource);
 
         $this->logs([$resource, 'post', $api], $body);
 
@@ -51,13 +51,13 @@ abstract class TestCase extends ResourcesTestCase
 
         $this->refreshURL();
 
-        return [$response, $attributes];
+        return $response;
     }
 
-    protected function patchRequest(String $resource, Int $id, String $namespace = '')
+    protected function patchRequest(String $resource, Int $id, String $parameters = null, String $namespace = '')
     {
-        $api = $this->generateApiUrl($namespace, $resource, "/$id");
-        list($body, $attributes) = $this->generateRequestBody('patch', $resource, $id);
+        $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
+        $body = $this->generateRequestBody('patch', $resource, $id);
 
         $this->logs([$resource, 'patch', $api], $body);
 
@@ -65,12 +65,12 @@ abstract class TestCase extends ResourcesTestCase
 
         $this->refreshURL();
 
-        return [$response, $attributes];
+        return $response;
     }
 
     protected function deleteRequest(String $resource, Int $id, String $namespace = '')
     {
-        $api = $this->generateApiUrl($namespace, $resource, "/$id");
+        $api = $this->generateApiUrl($namespace, $resource, $id);
 
         $this->logs([$resource, 'delete', $api]);
 
@@ -81,10 +81,13 @@ abstract class TestCase extends ResourcesTestCase
         return $response;
     }
 
-    private function generateApiUrl(String $namespace, String $resource, String $others = null) {
+    private function generateApiUrl(String $namespace, String $resource, String $id = null, String $parameters = null)
+    {
         $namespace = ($namespace == '') ? $this->namespace : $namespace;
+        $id = is_null($id) ? '' : "/$id";
+        $parameters = is_null($parameters) ? '' : "?$parameters";
 
-        return "$namespace/$resource" . $others;
+        return "$namespace/$resource" . $id . $parameters;
     }
 
     private function logs(Array $data, $body = null)
@@ -107,12 +110,10 @@ abstract class TestCase extends ResourcesTestCase
      */
     private function generateRequestBody(String $type, String $resource, Int $id = null)
     {
-        $attributes = $this->generateAttributes($resource);
-
         $body = array(
             'data' => [
                 'type' => $resource,
-                'attributes' => $attributes,
+                'attributes' => $this->generateAttributes($resource),
             ],
         );
 
@@ -120,7 +121,7 @@ abstract class TestCase extends ResourcesTestCase
             $body['data']['id'] = (string) $id;
         }
 
-        return array($body, $attributes);
+        return $body;
     }
 
     /**
@@ -128,7 +129,7 @@ abstract class TestCase extends ResourcesTestCase
      */
     private function generateAttributes(String $resource) {
         //  Make a eloquent record from factory. This doesn't save it to database.
-        $dummyRecord = factory(config("models.tenants.$resource"))->make();
+        $dummyRecord = factory(Resources::getClass($resource))->make();
         // Get attributes and values (array)
         $attributes = json_decode($dummyRecord, true);
 

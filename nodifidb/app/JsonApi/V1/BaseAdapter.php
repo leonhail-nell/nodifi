@@ -7,6 +7,7 @@ use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\AdapterHelpers as Helper;
+use App\Http\Helpers\JsonApi\Resources;
 
 class BaseAdapter extends AbstractAdapter
 {
@@ -40,7 +41,7 @@ class BaseAdapter extends AbstractAdapter
 
     public function __construct(StandardStrategy $paging)
     {
-        $model = config("models.tenants.{$this->resourceType}");
+        $model = Resources::getClass($this->resourceType);
         parent::__construct(new $model(), $paging);
 
         $this->includePaths = Helper::getIncludePaths($this->resourceType);

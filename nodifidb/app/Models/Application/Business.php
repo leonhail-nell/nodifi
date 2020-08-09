@@ -58,7 +58,7 @@ class Business extends Model
     // base `route`
     public $baseRoute = 'businesses';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'business_id';
+    protected const FOREIGN_KEY_NAME = 'business_id';
 
     public function getRelated()
     {
@@ -171,5 +171,10 @@ class Business extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Business::FOREIGN_KEY_NAME;
     }
 }

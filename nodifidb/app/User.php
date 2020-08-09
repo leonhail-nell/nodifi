@@ -50,7 +50,16 @@ class User extends Authenticatable
     // base `route`
     public $baseRoute = 'users';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'user_id';
+    protected const FOREIGN_KEY_NAME = 'user_id';
+
+    public static function getRelated()
+    {
+        return [
+            'applications' => null,
+            'role' => null,
+            'groups' => null,
+        ];
+    }
 
     public function findForPassport($username)
     {
@@ -72,10 +81,8 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Models\Application\Group');
     }
 
-    public static function getRelated()
+    public static function foreignKeyName()
     {
-        return [
-            'applications'
-        ];
+        return User::FOREIGN_KEY_NAME;
     }
 }

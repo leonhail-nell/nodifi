@@ -18,6 +18,15 @@ class ValidatorsHelpers
 
     static function getAllowedFilteringParameters(String $resource)
     {
+        return self::getAllowedParamWithoutFK($resource);
+    }
+
+    static function getAllowedSortingParameters(String $resource)
+    {
+        return self::getAllowedParamWithoutFK($resource);
+    }
+
+    static function getAllowedParamWithoutFK($resource) {
         $fields = Resources::getTableColumns($resource, function($field) {
             $lastThreeChars = substr($field, -3);
             return $lastThreeChars !== '_id';
