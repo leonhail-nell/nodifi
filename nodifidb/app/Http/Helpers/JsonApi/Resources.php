@@ -121,7 +121,8 @@ class Resources
         return new $model;
     }
 
-    static function getRelated($name) {
+    static function getRelated($name)
+    {
         $model = self::getModel($name);
 
         return $model->getRelated();
@@ -165,5 +166,13 @@ class Resources
         }
 
         return $aliases;
+    }
+
+    static function getFkFields($resource)
+    {
+        return self::getTableColumns($resource, function($field) {
+            $lastThreeChars = substr($field, -3);
+            return $lastThreeChars === '_id';
+        });
     }
 }

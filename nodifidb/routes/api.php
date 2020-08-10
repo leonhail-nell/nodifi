@@ -55,7 +55,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('locations');
 
-        $api->resource('validations');
+        $api->resource('validations')->readOnly();
 
         // Primary Objects
 

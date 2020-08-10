@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class StepStatus extends FlexModel
 {
+    protected $fillable = [
+        'value',
+    ];
+
     /**
      * The table associated with the model.
      *

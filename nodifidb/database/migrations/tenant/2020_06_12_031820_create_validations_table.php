@@ -17,8 +17,8 @@ class CreateValidationsTable extends Migration
             $table->bigIncrements('id');
             $table->string('validatable_type');
             $table->integer('validatable_id');
-            $table->integer('application_id')->unsigned();
-            $table->integer('validation_rule_id')->unsigned();
+            $table->integer('application_id')->unsigned()->nullable();
+            $table->integer('validation_rule_id')->unsigned()->nullable();
             $table->string('rule');
             $table->boolean('passed');
             $table->string('message');
