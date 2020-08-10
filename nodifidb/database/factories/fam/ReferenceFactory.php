@@ -12,7 +12,7 @@ $factory->define(Reference::class, function (Faker $faker) {
         'email' => $faker->email,
         'is_business' => $faker->randomElement(['yes', 'no']),
         'phone' => $faker->phoneNumber,
-        'date' => $faker->dateTime(),
+        'date' => $faker->date(),
         'relationship' => $faker->word,
     ];
 });

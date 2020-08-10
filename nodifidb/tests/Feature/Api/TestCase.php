@@ -6,6 +6,7 @@ use Tests\ResourcesTestCase;
 use Illuminate\Support\Facades\URL;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 abstract class TestCase extends ResourcesTestCase
 {
@@ -14,11 +15,14 @@ abstract class TestCase extends ResourcesTestCase
         'Accept' => 'application/vnd.api+json',
         'Content-Type' => 'application/vnd.api+json'
     ];
-
+    protected $useActingAs = false;
+    private $actingAs;
 
     public function setUp(): void
     {
         parent::setUp();
+
+        $this->actingAs = \App\User::first();
 
         URL::forceRootUrl("http://{$this->tenantDomain}");
     }
@@ -31,9 +35,15 @@ abstract class TestCase extends ResourcesTestCase
     {
         $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
 
-        $this->logs([$resource, 'get', $api]);
+        if ($this->useActingAs) {
+            $response = $this->actingAs($this->actingAs)->getJson($api, $this->headers);
+        } else {
+            $response = $this->getJson($api, $this->headers);
+        }
 
         $response = $this->getJson($api, $this->headers);
+
+        $this->logs([$resource, 'get', $response]);
 
         $this->refreshURL();
 
@@ -45,9 +55,13 @@ abstract class TestCase extends ResourcesTestCase
         $api = $this->generateApiUrl($namespace, $resource, null, $parameters);
         $body = $this->generateRequestBody('post', $resource);
 
-        $this->logs([$resource, 'post', $api], $body);
+        if ($this->useActingAs) {
+            $response = $this->actingAs($this->actingAs)->postJson($api, $body, $this->headers);
+        } else {
+            $response = $this->postJson($api, $body, $this->headers);
+        }
 
-        $response = $this->postJson($api, $body, $this->headers);
+        $this->logs([$resource, 'post', $response], $body);
 
         $this->refreshURL();
 
@@ -59,9 +73,13 @@ abstract class TestCase extends ResourcesTestCase
         $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
         $body = $this->generateRequestBody('patch', $resource, $id);
 
-        $this->logs([$resource, 'patch', $api], $body);
+        if ($this->useActingAs) {
+            $response = $this->actingAs($this->actingAs)->patchJson($api, $body, $this->headers);
+        } else {
+            $response = $this->patchJson($api, $body, $this->headers);
+        }
 
-        $response = $this->patchJson($api, $body, $this->headers);
+        $this->logs([$resource, 'patch', $response], $body);
 
         $this->refreshURL();
 
@@ -72,9 +90,13 @@ abstract class TestCase extends ResourcesTestCase
     {
         $api = $this->generateApiUrl($namespace, $resource, $id);
 
-        $this->logs([$resource, 'delete', $api]);
+        if ($this->useActingAs) {
+            $response = $this->actingAs($this->actingAs)->deleteJson($api, [], $this->headers);
+        } else {
+            $response = $this->deleteJson($api, [], $this->headers);
+        }
 
-        $response = $this->deleteJson($api, [], $this->headers);
+        $this->logs([$resource, 'delete', $response]);
 
         $this->refreshURL();
 
@@ -92,14 +114,20 @@ abstract class TestCase extends ResourcesTestCase
 
     private function logs(Array $data, $body = null)
     {
-        list($resource, $type, $api) = $data;
+        list($resource, $type, $response) = $data;
 
         Console::info("\nResource: $resource");
-        Console::info('['.strtoupper($type).'] URL: ' . url()->current() . '/' . $api);
+        Console::info('['.strtoupper($type).'] URL: ' . url()->current());
 
         if (in_array($type, ['post', 'patch'])) {
             Console::log("Body:");
-            dump($body);
+            dump(json_encode($body, JSON_PRETTY_PRINT));
+        }
+
+        $content = json_decode($response->content());
+
+        if ($content && property_exists($content, 'message')) {
+            Console::alert($content->message);
         }
     }
 
@@ -117,6 +145,10 @@ abstract class TestCase extends ResourcesTestCase
             ],
         );
 
+        if ($relationships = $this->generateRelationships($resource)) {
+            $body['data']['relationships'] = $relationships;
+        }
+
         if ($type == 'patch') {
             $body['data']['id'] = (string) $id;
         }
@@ -127,13 +159,37 @@ abstract class TestCase extends ResourcesTestCase
     /**
      * @param resource resource name in config('models.tenants)
      */
-    private function generateAttributes(String $resource) {
+    private function generateAttributes(String $resource)
+    {
         //  Make a eloquent record from factory. This doesn't save it to database.
         $dummyRecord = factory(Resources::getClass($resource))->make();
         // Get attributes and values (array)
         $attributes = json_decode($dummyRecord, true);
 
         return $attributes;
+    }
+
+    /**
+     * @param resource resource name in config('models.tenants)
+     */
+    private function generateRelationships(String $resource)
+    {
+        $relationships = config("tests.required.relationships.$resource");
+
+        if (is_null($relationships)) return null;
+
+        $output = [];
+        foreach($relationships as $relationship => $resourceType)
+        {
+            $resource = factory(Resources::getClass($resourceType))->create();
+
+            $output[$relationship]['data'] = [
+              'type' => $resourceType,
+              'id' =>  (string) $resource->id,
+            ];
+        }
+
+        return $output;
     }
 
 

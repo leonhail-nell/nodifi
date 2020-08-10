@@ -11,4 +11,15 @@ return [
             ],
         ],
     ],
+    'required' => [
+        'relationships' => [
+            'references' => [
+                'person' => 'people',
+                'address' => 'addresses',
+            ],
+            'users' => [
+                'groups' => 'groups',
+            ],
+        ],
+    ],
 ];
