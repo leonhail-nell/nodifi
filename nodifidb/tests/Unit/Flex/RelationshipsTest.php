@@ -61,7 +61,7 @@ class RelationshipsTest extends TestCase
 
         $assertion = $flow->isNotEmpty() && $step->isNotEmpty();
 
-        Console::assertion("Flow-Steps", $assertion);
+        Console::assertion("Flow-Steps", $assertion, false);
 
         $this->assertTrue($assertion);
     }
@@ -75,7 +75,7 @@ class RelationshipsTest extends TestCase
 
         $assertion = $layout->isNotEmpty() && $step->isNotEmpty();
 
-        Console::assertion("Layout-Steps", $assertion);
+        Console::assertion("Layout-Steps", $assertion, false);
 
         $this->assertTrue($assertion);
     }
@@ -89,7 +89,7 @@ class RelationshipsTest extends TestCase
 
         $assertion = $step->isNotEmpty() && $block->isNotEmpty();
 
-        Console::assertion("Step-Blocks", $assertion);
+        Console::assertion("Step-Blocks", $assertion, false);
 
         $this->assertTrue($assertion);
     }
@@ -103,7 +103,7 @@ class RelationshipsTest extends TestCase
 
         $assertion = $space->isNotEmpty() && $block->isNotEmpty();
 
-        Console::assertion("Space-Blocks", $assertion);
+        Console::assertion("Space-Blocks", $assertion, false);
 
         $this->assertTrue($assertion);
     }
@@ -117,7 +117,7 @@ class RelationshipsTest extends TestCase
 
         $assertion = $component->isNotEmpty() && $block->isNotEmpty();
 
-        Console::assertion("Component-Blocks", $assertion);
+        Console::assertion("Component-Blocks", $assertion, false);
 
         $this->assertTrue($assertion);
     }
@@ -131,7 +131,7 @@ class RelationshipsTest extends TestCase
 
         $assertion = $space->isNotEmpty() && $layout->isNotEmpty();
 
-        Console::assertion("Layout-Spaces", $assertion);
+        Console::assertion("Layout-Spaces", $assertion, false);
 
         $this->assertTrue($assertion);
     }
@@ -145,7 +145,7 @@ class RelationshipsTest extends TestCase
 
         $assertion = $block->isNotEmpty() && $subscription->isNotEmpty();
 
-        Console::assertion("Block-Subscription", $assertion);
+        Console::assertion("Block-Subscription", $assertion, false);
 
         $this->assertTrue($assertion);
     }

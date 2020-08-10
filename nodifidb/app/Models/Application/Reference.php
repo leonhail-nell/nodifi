@@ -80,6 +80,11 @@ class Reference extends Model
     {
         return $this->belongsTo('\App\Models\Application\Person');
     }
+    
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
 
     /**
      * Return kind attached

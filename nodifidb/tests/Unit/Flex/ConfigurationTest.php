@@ -38,7 +38,7 @@ class ConfigurationTest extends TestCase
 
         Storage::disk('local')->put($fileOutputPath, Flow::configuration($flow->id));
 
-        Console::info("File output: ".Storage::url("app/$fileOutputPath"));
+        Console::info("File output: ".Storage::url("app/$fileOutputPath"), false);
 
         $this->assertTrue(true);
     }

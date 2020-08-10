@@ -100,6 +100,15 @@ class Purchase extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
+    
+    /**
+     * Return kinds attached
+     */
+
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
 
     /**
      * Return kind attached

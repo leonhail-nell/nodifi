@@ -222,6 +222,9 @@ class InitialMigrations2019082013113710 extends Migration
             $table->date('self_employed_date_registered_abn')->nullable();
             $table->date('self_employed_date_registered_gst')->nullable();
             $table->string('self_employed_gst_registered', 255)->nullable();
+            $table->integer('estimated_term_in_months')->nullable();
+            $table->integer('estimated_gap_before_in_weeks')->nullable();
+            $table->tinyInteger('is_current')->nullable();
             $table->double('work_allowance_net_monthly', 7)->nullable();
             $table->timestamps();
         });
@@ -343,6 +346,8 @@ class InitialMigrations2019082013113710 extends Migration
             $table->date('end_date')->nullable();
             $table->string('residential_situation', 255)->nullable();
             $table->string('situation', 255)->nullable();
+            $table->tinyInteger('is_current')->nullable();
+            $table->integer('estimated_term_in_months')->nullable();
             $table->timestamps();
         });
 

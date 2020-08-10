@@ -148,11 +148,11 @@ class Asset extends Model
     }
 
     /**
-     * Return kind attached
+     * Return kinds attached
      */
 
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind', 'kind_id');
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
 }

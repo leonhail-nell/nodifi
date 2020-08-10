@@ -51,14 +51,14 @@ class RequiredByKindsValidator implements ValidatorInterface
         $kinds = Kind::whereIn('id', $data['kinds'])->get();
         $resourceKind = false;
         foreach ($kinds as $kind) {
-            if ($kind->id === $resource->type_id) {
+            if ($kind->id === $resource->kind_id) {
                 $resourceKind = $kind;
                 break;
             }
         }
-        
+
 		Log::debug($data['fields']);
-		
+
         // If the resource has the type, check to see if the field is set.
         if ($resourceKind) {
             $fields = $data['fields'];
