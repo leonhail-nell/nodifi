@@ -44,7 +44,7 @@ class FilteringTest extends TestCase
     {
         list($testData, $requestParam) = $this->filters;
 
-        $response = $this->getRequest($this->resource, $requestParam);
+        $response = $this->getRequest($this->resource, null, $requestParam);
         try {
             $data = json_decode($response->content())->data;
         } catch(\Exception $ex) {
@@ -88,10 +88,7 @@ class FilteringTest extends TestCase
 
     private function foreignKeyIsNotAllowed()
     {
-        $fkFields = Resources::getTableColumns($this->resource, function($field) {
-            $lastThreeChars = substr($field, -3);
-            return $lastThreeChars === '_id';
-        });
+        $fkFields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
 
         // no foreign keys for table
         if (empty($fkFields)) {
@@ -100,7 +97,7 @@ class FilteringTest extends TestCase
         }
 
         $fields = CommonHelpers::randomize($fkFields, 2);
-        $response = $this->getRequest($this->resource, $this->buildFilters($fields)[1]);
+        $response = $this->getRequest($this->resource, null, $this->buildFilters($fields)[1]);
         $content = json_decode($response->content());
 
         Console::info("\nForeign Keys: "); dump($fkFields);

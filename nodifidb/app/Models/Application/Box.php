@@ -35,7 +35,7 @@ class Box extends Model
     // base `route`
     public $baseRoute = 'boxes';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'box_id';
+    protected const FOREIGN_KEY_NAME = 'box_id';
 
     public function getRelated()
     {
@@ -47,5 +47,10 @@ class Box extends Model
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Box::FOREIGN_KEY_NAME;
     }
 }

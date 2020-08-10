@@ -75,7 +75,7 @@ class PaginationTest extends TestCase
             $paramData['page[number]'] = $randomPageNumber;
         }
 
-        $response = $this->getRequest($this->resource, CommonHelpers::buildParams($paramData));
+        $response = $this->getRequest($this->resource, null, CommonHelpers::buildParams($paramData));
         $content = json_decode($response->content());
         $page = $content->meta->page;
 

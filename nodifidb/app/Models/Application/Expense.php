@@ -69,7 +69,7 @@ class Expense extends Model
     // base `route`
     public $baseRoute = 'expenses';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'expense_id';
+    protected const FOREIGN_KEY_NAME = 'expense_id';
 
     public function getRelated()
     {
@@ -145,5 +145,10 @@ class Expense extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Expense::FOREIGN_KEY_NAME;
     }
 }
