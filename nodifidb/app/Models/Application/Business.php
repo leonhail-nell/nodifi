@@ -173,14 +173,6 @@ class Business extends Model
             ->withPivot('role_id');
     }
     
-    /**
-     * Return kinds attached
-     */
-    public function kind()
-    {
-        return $this->belongsTo('\App\Models\Application\Kind');
-    }
-
     
     public static function foreignKeyName()
     {

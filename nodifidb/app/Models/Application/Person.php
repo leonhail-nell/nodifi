@@ -200,14 +200,6 @@ class Person extends Model
     }
     
     /**
-     * Return kinds attached
-     */
-    public function kind()
-    {
-        return $this->belongsTo('\App\Models\Application\Kind');
-    }
-
-    /**
      * Return kind attached
      */
 

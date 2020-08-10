@@ -124,14 +124,6 @@ class Loan extends Model
         return $this->morphToMany('\App\Models\Application\Reference', 'referenceable')
             ->withPivot('role_id');
     }
-    
-    /**
-     * Return kinds attached
-     */
-    public function kind()
-    {
-        return $this->belongsTo('\App\Models\Application\Kind');
-    }
 
     /**
      * Return kind attached
