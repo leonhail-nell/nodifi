@@ -31,7 +31,6 @@ class CUDTest extends TestCase
             return;
         }
 
-        // $resourceClass = config("models.tenants.$resource");
         $this->resource = $resource;
 
         $id = $this->createResource();
@@ -50,7 +49,7 @@ class CUDTest extends TestCase
          * * Assert new record is created with body details
          */
 
-        list($response, $attributes) = $this->postRequest($this->resource);
+        $response = $this->postRequest($this->resource);
 
         list($assertion, $message) = $this->checkResponse('POST', $response);
 
@@ -110,7 +109,7 @@ class CUDTest extends TestCase
          * * Make request body
          * * Assert record is updated with body details
          */
-        list($response, $attributes) = $this->patchRequest($this->resource, $id);
+        $response = $this->patchRequest($this->resource, $id);
 
         list($assertion, $message) = $this->checkResponse('PATCH', $response);
 
@@ -195,7 +194,7 @@ class CUDTest extends TestCase
 
     private function getRecord($filter)
     {
-        $model = config("models.tenants.{$this->resource}");
+        $model = Resources::getClass($this->resource);
 
         return $model::where($filter)->get();
     }

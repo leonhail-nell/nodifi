@@ -4,6 +4,7 @@ namespace Tests\Feature\Api;
 
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 
@@ -20,7 +21,7 @@ class IncludedResourcesTest extends TestCase
 
     public function _tests($resource)
     {
-        $resourceClass = config("models.tenants.$resource");
+        $resourceClass = Resources::getClass($resource);
         $resourceData = factory($resourceClass)->create();
 
         $resource = explode('.', $resource);
