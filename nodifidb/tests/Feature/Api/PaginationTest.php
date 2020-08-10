@@ -83,6 +83,7 @@ class PaginationTest extends TestCase
                         $page->{'current-page'} == $assertPageNumber;
 
         Console::assertion('Pagination with Args', $assertion);
+        Console::info('Page Property:'); dump(CommonHelpers::jsonToArray($page));
 
         $this->content = $content;
 
@@ -93,8 +94,11 @@ class PaginationTest extends TestCase
     {
         $assertion = true;
 
-        if (!property_exists($this->content, 'links')) {
+        if (!property_exists($this->content, 'links'))
+        {
             $assertion = false;
+
+            Console::warning('No Page Links');
         }
         else
         {
@@ -104,11 +108,12 @@ class PaginationTest extends TestCase
                 !property_exists($links, 'next') && !property_exists($links, 'prev')) {
                 $assertion = false;
             }
+
+            Console::info('Page Links:'); dump(CommonHelpers::jsonToArray($links));
         }
 
         Console::assertion('Pagination Links', $assertion);
 
         return $assertion;
     }
-
 }
