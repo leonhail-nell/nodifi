@@ -65,7 +65,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->assets);
         
-        Console::assertion("Asset-Kind", $assertion);
+        Console::assertion("Asset-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
@@ -84,7 +84,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->businesses);
         
-        Console::assertion("Business-Kind", $assertion);
+        Console::assertion("Business-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
@@ -103,7 +103,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->expenses);
         
-        Console::assertion("Expense-Kind", $assertion);
+        Console::assertion("Expense-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
@@ -122,7 +122,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->incomes);
         
-        Console::assertion("Income-Kind", $assertion);
+        Console::assertion("Income-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
@@ -141,7 +141,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->liabilities);
         
-        Console::assertion("Liability-Kind", $assertion);
+        Console::assertion("Liability-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
@@ -160,7 +160,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->loans);
         
-        Console::assertion("Loan-Kind", $assertion);
+        Console::assertion("Loan-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
@@ -179,7 +179,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->people);
         
-        Console::assertion("Person-Kind", $assertion);
+        Console::assertion("Person-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
@@ -198,7 +198,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->purchases);
         
-        Console::assertion("Purchase-Kind", $assertion);
+        Console::assertion("Purchase-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
@@ -217,7 +217,7 @@ class RelationshipsTest extends TestCase
         
         $assertion = isset($relation->kind) && isset($inverse_relation->references);
         
-        Console::assertion("Reference-Kind", $assertion);
+        Console::assertion("Reference-Kind", $assertion, false);
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
