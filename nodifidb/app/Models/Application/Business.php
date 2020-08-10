@@ -86,6 +86,15 @@ class Business extends Model
     }
 
     /**
+     * Return kind this business belongs to
+     */
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
+
+    /**
      * Return addresses attached
      */
     public function addresses()
@@ -164,14 +173,6 @@ class Business extends Model
             ->withPivot('role_id');
     }
 
-    /**
-     * Return kind attached
-     */
-
-    public function kind()
-    {
-        return $this->belongsTo('\App\Models\Application\Kind');
-    }
     
     public static function foreignKeyName()
     {

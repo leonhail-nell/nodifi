@@ -18,7 +18,7 @@ class Schema extends BaseSchema
                     return $resource->steps;
                 },
             ],
-            'flow-statuses' => [
+            'statuses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {

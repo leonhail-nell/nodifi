@@ -87,13 +87,12 @@ class Kind extends Model
             return $this->hasMany('\App\Expense');
         }
     */
+    public function parent() {
+        return $this->belongsTo(Kind::class, 'parent_kind_id');
+    }
 
     public function children() {
         return $this->hasMany(Kind::class, 'parent_kind_id');
-    }
-
-    public function parent() {
-        return $this->belongsTo(Kind::class, 'parent_kind_id');
     }
 
     public static function foreignKeyName()

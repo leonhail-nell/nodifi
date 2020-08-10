@@ -81,6 +81,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('businesses');
             $relation->hasMany('people');
             $relation->hasMany('references');
+            $relation->hasOne('kind');
         });
 
         $api->resource('people')->relationships(function ($relation) {
@@ -92,8 +93,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('expenses');
             $relation->hasMany('occupancies');
             $relation->hasMany('references');
-            $relation->hasMany('businesses');
-            $relation->hasMany('loans');
+            $relation->hasMany('parent-businesses', 'businesses');
+            $relation->hasMany('parent-loans', 'loans');
+            $relation->hasOne('kind');
         });
 
         $api->resource('businesses')->relationships(function ($relation) {
@@ -105,12 +107,16 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('expenses');
             $relation->hasMany('people');
             $relation->hasMany('businesses');
+            $relation->hasMany('parent-businesses', 'businesses');
+            $relation->hasMany('parent-loans', 'loans');
+            $relation->hasOne('kind');
         });
 
         $api->resource('references')->relationships(function ($relation) {
             $relation->hasOne('application');
             $relation->hasOne('address');
             $relation->hasOne('person');
+            $relation->hasOne('kind');
         });
 
         // Secondary Objects
@@ -121,6 +127,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('businesses');
             $relation->hasMany('expenses');
             $relation->hasMany('incomes');
+            $relation->hasOne('location');
             $relation->hasMany('occupancies');
             $relation->hasMany('references');
         });
@@ -133,6 +140,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('purchases')->relationships(function ($relation) {
             $relation->hasOne('application');
+            $relation->hasOne('kind');
         });
 
         $api->resource('boxes')->relationships(function ($relation) {
@@ -157,6 +165,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('people');
             $relation->hasMany('assets');
             $relation->hasMany('expenses');
+            $relation->hasOne('kind');
         });
 
         $api->resource('incomes')->relationships(function ($relation) {
@@ -165,6 +174,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('people');
             $relation->hasOne('address');
             $relation->hasMany('assets');
+            $relation->hasOne('kind');
         });
 
         $api->resource('expenses')->relationships(function ($relation) {
@@ -174,6 +184,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasOne('address');
             $relation->hasMany('assets');
             $relation->hasMany('liabilities');
+            $relation->hasOne('kind');
         });
 
         $api->resource('visas');
@@ -194,7 +205,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('flows')->relationships(function ($relation) {
             $relation->hasMany('steps');
-            $relation->hasMany('flow-statuses');
+            $relation->hasMany('statuses', 'flow-statuses');
             $relation->hasMany('step-statuses');
         });
 
@@ -222,7 +233,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasOne('flow');
             $relation->hasOne('layout');
             $relation->hasMany('blocks');
-            $relation->hasMany('step-statuses');
+            $relation->hasMany('statuses', 'step-statuses');
         });
 
         $api->resource('step-statuses')->relationships(function ($relation) {
