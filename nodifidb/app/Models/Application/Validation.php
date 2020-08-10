@@ -14,6 +14,14 @@ class Validation extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_id';
 
+    public function getRelated()
+    {
+        return [
+            'application'    => null,
+            'validationRule' => 'validation-rule',
+        ];
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

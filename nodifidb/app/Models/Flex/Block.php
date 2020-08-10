@@ -11,6 +11,30 @@ class Block extends FlexModel
      */
     protected $table = "{prefix}blocks";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */'order'];
+    
+    protected const FOREIGN_KEY_NAME = 'block_id';
+    
+    public static function foreignKeyName()
+    {
+        return Block::FOREIGN_KEY_NAME;
+    }
+
+    public function getRelated() {
+        return [
+            'settings'      => null,
+            'step'          => null,
+            'component'     => null,
+            'space'         => null,
+            'subscriptions' => null,
+        ];
+    }
+
     public function settings() {
         return $this->hasMany("$this->modelPath\Setting");
     }

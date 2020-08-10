@@ -11,6 +11,26 @@ class Component extends FlexModel
      */
     protected $table = "{prefix}components";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['name'];
+    
+    protected const FOREIGN_KEY_NAME = 'component_id';
+    
+    public static function foreignKeyName()
+    {
+        return Component::FOREIGN_KEY_NAME;
+    }
+    
+    public function getRelated() {
+        return [
+            'blocks' => null,
+        ];
+    }
+
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");
     }

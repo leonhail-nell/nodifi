@@ -1,10 +1,12 @@
 <?php
 
-$modelClass = config('models.tenants.purchases.class');
+use App\Http\Helpers\JsonApi\Resources;
+
+$resourceType = 'purchases';
 
 return array([
-    'record_type' => (new $modelClass)->getTable(),
-    'name' => class_basename($modelClass),
+    'record_type' => Resources::getTable($resourceType),
+    'name' => class_basename(Resources::getClass($resourceType)),
     'children' => array(
         [ 'name' => 'Motor Vehicle' ],
         [

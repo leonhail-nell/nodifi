@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Helpers\Tests\CommonHelpers;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -10,6 +11,9 @@ use Illuminate\Support\Facades\Config;
 
 class AppServiceProvider extends ServiceProvider
 {
+	CONST MODEL_PATH_WINDOWS = 'App\Models\Models.php';
+	CONST MODEL_PATH_LINUX 	= 'app/models\models.php';
+
     /**
      * Register any application services.
      *
@@ -27,19 +31,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Relation::morphMap([
-	            'addresses' => config('model.tenants.addresses.class'),
-			    'assets' => config('model.tenants.assets.class'),
-			    'liabilities' => config('model.tenants.liabilities.class'),
-			    'expenses' => config('model.tenants.expenses.class'),
-			    'incomes' => config('model.tenants.incomes.class'),
-			    'references' => config('model.tenants.references.class'),
-			    'businesses' => config('model.tenants.businesses.class'),
-			    'people' => config('model.tenants.people.class'),
-			    'loans' => config('model.tenants.loans.class'),
-			    'applications' => config('model.tenants.applications.class'),
-			    'validations' => config('model.tenants.validations.class'),
-	    ]);
+        // Set models config - to avoid a dependency loop, config vars used in the AppServiceProvider must be set in the AppServiceProvider (otherwise the app can break when running "php artisan config:.." commands after an update to the config has been made. Setting the config here means the AppServiceProvider will always use the updated config (and not use artisans cached version on boot)
+        $this->setModelsConfig();
+
+		$models = config('models.tenants');
+
+        $morphMap = [];
+        foreach($models as $model) {
+            $morphMap[$model['name']] = $model['class'];
+        }
+
+        Relation::morphMap($morphMap);
+
         // Json-Api
         LaravelJsonApi::defaultApi('v1');
 
@@ -51,5 +54,21 @@ class AppServiceProvider extends ServiceProvider
             });
         });
     }
-}
+	/*
+	*
+	* setModelsConfig
+	*
+	* Private function only (do not change)
+	*
+	* After the AppServiceProvider boots you can access these values like any other Laravel config e.g. config('models');
+	*
+	*/
 
+	private function setModelsConfig()
+	{
+        $path = CommonHelpers::isWindows() ? self::MODEL_PATH_WINDOWS : self::MODEL_PATH_LINUX;
+        $modelData = require base_path($path);
+
+        Config::set($modelData);
+    }
+}

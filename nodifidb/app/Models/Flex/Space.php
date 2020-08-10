@@ -11,6 +11,28 @@ class Space extends FlexModel
      */
     protected $table = "{prefix}spaces";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['name'];
+    
+    protected const FOREIGN_KEY_NAME = 'space_id';
+    
+    public static function foreignKeyName()
+    {
+        return Space::FOREIGN_KEY_NAME;
+    }
+    
+
+    public function getRelated() {
+        return [
+            'blocks'  => null,
+            'layouts' => null,
+        ];
+    }
+
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");
     }

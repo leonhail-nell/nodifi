@@ -42,6 +42,17 @@ class Reference extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'reference_id';
 
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+            'parentLoans' => 'parent-loans',
+            'address'     => null,
+            'person'      => null,
+            'kind'        => null,
+        ];
+    }
+
     /**
      * Return Application attached
      */
@@ -70,10 +81,13 @@ class Reference extends Model
         return $this->belongsTo('\App\Models\Application\Person');
     }
 
-    public static function getRelated()
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
     {
-        return [
-        ];
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
     
     public static function foreignKeyName()

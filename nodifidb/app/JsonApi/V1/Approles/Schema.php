@@ -2,46 +2,9 @@
 
 namespace App\JsonApi\V1\Approles;
 
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Config;
-use Neomerx\JsonApi\Contracts\Schema\SchemaFactoryInterface;
-use Neomerx\JsonApi\Schema\SchemaProvider;
+use App\JsonApi\V1\BaseSchema;
 
-class Schema extends SchemaProvider
+class Schema extends BaseSchema
 {
-
-    /**
-     * @var string
-     */
     protected $resourceType = 'approles';
-    protected $schemaHelper;
-
-    public function __construct(SchemaFactoryInterface $factory)
-    {
-        parent::__construct($factory);
-
-        $this->schemaHelper = new \App\Http\Helpers\JsonApi\Schema();
-    }
-
-    /**
-     * @param $resource
-     *      the domain record being serialized.
-     * @return string
-     */
-    public function getId($resource)
-    {
-        return (string) $resource->getRouteKey();
-    }
-
-    /**
-     * @param $resource
-     *      the domain record being serialized.
-     * @return array
-     */
-    public function getAttributes($resource)
-    {
-        $fields = Config::get('jsonapi-v1-schema.approles');
-
-        return $this->schemaHelper->configFields($fields, $resource);
-    }
 }

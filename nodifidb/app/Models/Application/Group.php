@@ -38,6 +38,14 @@ class Group extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'group_id';
 
+    public function getRelated()
+    {
+        return [
+            'users'        => null,
+            'applications' => null,
+        ];
+    }
+
     public function users()
     {
         return $this->belongsToMany('\App\User');
@@ -46,11 +54,6 @@ class Group extends Model
     public function applications()
     {
         return $this->hasMany('\App\Models\Application\Application');
-    }
-
-    public static function getRelated()
-    {
-        return [];
     }
     
     public static function foreignKeyName()

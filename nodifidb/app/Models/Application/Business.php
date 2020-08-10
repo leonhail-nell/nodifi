@@ -60,6 +60,23 @@ class Business extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'business_id';
 
+    public function getRelated()
+    {
+        return [
+            'application'      => null,
+            'addresses'        => null,
+            'incomes'          => null,
+            'assets'           => null,
+            'liabilities'      => null,
+            'expenses'         => null,
+            'people'           => null,
+            'businesses'       => null,
+            'parentBusinesses' => 'parent-businesses',
+            'parentLoans'      => 'parent-loans',
+            'kind'             => null,
+        ];
+    }
+
     /**
      * Return application this business belongs to
      */
@@ -67,15 +84,6 @@ class Business extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-
-    /*
-        // dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
-
-        public function type()
-        {
-            return $this->belongsTo('\App\Type');
-        }
-    */
 
     /**
      * Return addresses attached
@@ -156,10 +164,13 @@ class Business extends Model
             ->withPivot('role_id');
     }
 
-    public static function getRelated()
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
     {
-        return [
-        ];
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
     
     public static function foreignKeyName()

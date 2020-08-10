@@ -11,6 +11,29 @@ class Step extends FlexModel
      */
     protected $table = "{prefix}steps";
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [/* 'flow_id', 'layout_id',  */'index', 'name'];
+    
+    protected const FOREIGN_KEY_NAME = 'step_id';
+    
+    public static function foreignKeyName()
+    {
+        return Step::FOREIGN_KEY_NAME;
+    }
+    
+    public function getRelated() {
+        return [
+            'blocks'   => null,
+            'flow'     => null,
+            'layout'   => null,
+            'statuses' => null,
+        ];
+    }
+
     public function blocks() {
         return $this->hasMany("$this->modelPath\Block");
     }

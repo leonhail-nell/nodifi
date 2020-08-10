@@ -50,9 +50,28 @@ class Address extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'address_id';
 
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+            'location'    => null,
+            'businesses'  => null,
+            'references'  => null,
+            'assets'      => null,
+            'expenses'    => null,
+            'incomes'     => null,
+            'occupancies' => null,
+        ];
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
+    }
+
+    public function location()
+    {
+        return $this->belongsTo('\App\Models\Application\Location');
     }
 
     public function businesses()
@@ -83,17 +102,6 @@ class Address extends Model
     public function occupancies()
     {
         return $this->hasMany('\App\Models\Application\Occupancy');
-    }
-
-    public static function getRelated()
-    {
-        return [
-            'references',
-            'assets',
-            'expenses',
-            'incomes',
-            'occupancies'
-        ];
     }
     
     public static function foreignKeyName()

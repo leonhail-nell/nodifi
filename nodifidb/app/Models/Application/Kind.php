@@ -43,6 +43,13 @@ class Kind extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'kind_id';
 
+    public function getRelated()
+    {
+        return [
+            'parent' => null,
+            'children' => null,
+        ];
+    }
 
     /*
         // dave note : disabling this for now. Thinking we will just store kinds as strings. Will be subject to testing.
@@ -89,14 +96,6 @@ class Kind extends Model
         return $this->belongsTo(Kind::class, 'parent_kind_id');
     }
 
-    public static function getRelated()
-    {
-        return [
-            'kind|parent',
-            'kind|children'
-        ];
-    }
-    
     public static function foreignKeyName()
     {
         return Kind::FOREIGN_KEY_NAME;

@@ -1,10 +1,12 @@
 <?php
 
-$modelClass = config('models.tenants.expenses.class');
+use App\Http\Helpers\JsonApi\Resources;
+
+$resourceType = 'expenses';
 
 return array([
-    'record_type' => (new $modelClass)->getTable(),
-    'name' => class_basename($modelClass),
+    'record_type' => Resources::getTable($resourceType),
+    'name' => class_basename(Resources::getClass($resourceType)),
     'children' => array(
         [
             'name' => 'Accommodation Expense',

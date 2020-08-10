@@ -44,7 +44,7 @@ class Location extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'location_id';
 
-    public static function getRelated()
+    public function getRelated()
     {
         return [
         ];

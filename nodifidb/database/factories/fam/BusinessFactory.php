@@ -1,0 +1,44 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
+use App\Models\Application\Business;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use Faker\Generator as Faker;
+
+$factory->define(Business::class, function (Faker $faker) {
+    return [
+        'business_legal_name' => $faker->name,
+        'abn_number' => $faker->ean8,
+        'acn_number' => $faker->ean8,
+        'business_phone_number' => $faker->phoneNumber,
+        'registered_business_name' => $faker->name,
+        'nature_of_business' => $faker->name,
+        'date_registered_abn' => $faker->date(),
+        'date_registered_gst' => $faker->date(),
+        'gst_registered' => $faker->randomElement(['yes', 'no']),
+        'deposit_available' => $faker->randomElement(['yes', 'no']),
+        'last_tax_return_available' => $faker->randomElement(['yes', 'no']),
+        'cash_flow_forecast_available' => $faker->randomElement(['yes', 'no']),
+    ];
+});
+
+$factory->afterCreating(Business::class, function ($resource) {
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
+
+    // morphedByMany
+    $resource->businesses()->save(Helper::makeResource('businesses'));
+    $resource->addresses()->save(Helper::makeResource('addresses'));
+    $resource->incomes()->save(Helper::makeResource('incomes'));
+    $resource->assets()->save(Helper::makeResource('assets'));
+    $resource->liabilities()->save(Helper::makeResource('liabilities'));
+    $resource->expenses()->save(Helper::makeResource('expenses'));
+    $resource->people()->save(Helper::makeResource('people'));
+    $resource->parentLoans()->save(Helper::makeResource('loans'));
+    $resource->assets()->save(Helper::makeResource('assets'));
+
+    $resource->save();
+});

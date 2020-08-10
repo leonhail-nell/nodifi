@@ -17,6 +17,22 @@ class Flow extends FlexModel
      * @var array
      */
     protected $fillable = ['slug', 'description', 'controller'];
+    
+    protected const FOREIGN_KEY_NAME = 'flow_id';
+    
+    public static function foreignKeyName()
+    {
+        return Flow::FOREIGN_KEY_NAME;
+    }
+    
+
+    public function getRelated() {
+        return [
+            'steps'        => null,
+            'statuses'     => null,
+            'stepStatuses' => 'step-statuses',
+        ];
+    }
 
     public function steps() {
         return $this->hasMany("$this->modelPath\Step");

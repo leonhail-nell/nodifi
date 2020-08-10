@@ -19,7 +19,9 @@ use Stancl\Tenancy\Middleware\InitializeTenancy;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use App\Http\Helpers\RouteHelpers as Helpers;
 
-Route::middleware('tenancy')->group(function () {
+$requestsPerMinute = env('REQUESTS_PER_MINUTE', 60); // default
+
+Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
     // Auth : Login
     Route::post('/api/v1/auths', 'Api\v1\UsersController@login')->name('login');
@@ -53,6 +55,8 @@ Route::middleware('tenancy')->group(function () {
 
         $api->resource('locations');
 
+        $api->resource('validations');
+
         // Primary Objects
 
         $api->resource('applications')->relationships(function ($relation) {
@@ -66,6 +70,8 @@ Route::middleware('tenancy')->group(function () {
             $relation->hasMany('businesses');
             $relation->hasMany('references');
             $relation->hasMany('validations')->readOnly();
+            $relation->hasMany('flow-statuses');
+            $relation->hasMany('step-statuses');
         })->routes(function ($applications) {
             $applications->get('{record}/validate', 'ValidationController@validateApplication');
         });
@@ -173,12 +179,61 @@ Route::middleware('tenancy')->group(function () {
         $api->resource('visas');
 
         // flex
-        $api->resource('flows');
-        $api->resource('statuses')->relationships(function ($relation) {
-            $relation->hasOne('application');
+        $api->resource('blocks')->relationships(function ($relation) {
             $relation->hasOne('step');
-            $relation->hasOne('flow');
+            $relation->hasOne('component');
+            $relation->hasOne('space');
+            $relation->hasMany('settings');
+            $relation->hasMany('subscriptions');
         });
 
+        $api->resource('components')->relationships(function ($relation) {
+            $relation->hasMany('blocks');
+        });
+
+
+        $api->resource('flows')->relationships(function ($relation) {
+            $relation->hasMany('steps');
+            $relation->hasMany('flow-statuses');
+            $relation->hasMany('step-statuses');
+        });
+
+        $api->resource('flow-statuses')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('flow');
+            $relation->hasMany('step-statuses');
+        });
+
+        $api->resource('layouts')->relationships(function ($relation) {
+            $relation->hasMany('steps');
+            $relation->hasMany('spaces');
+        });
+
+        $api->resource('settings')->relationships(function ($relation) {
+            $relation->hasOne('block');
+        });
+
+        $api->resource('spaces')->relationships(function ($relation) {
+            $relation->hasMany('blocks');
+            $relation->hasMany('layouts');
+        });
+
+        $api->resource('steps')->relationships(function ($relation) {
+            $relation->hasOne('flow');
+            $relation->hasOne('layout');
+            $relation->hasMany('blocks');
+            $relation->hasMany('step-statuses');
+        });
+
+        $api->resource('step-statuses')->relationships(function ($relation) {
+            $relation->hasOne('flow-status');
+            $relation->hasOne('step');
+            $relation->hasOne('flow');
+            $relation->hasOne('application');
+        });
+
+        $api->resource('subscriptions')->relationships(function ($relation) {
+            $relation->hasMany('blocks');
+        });
     });
 });

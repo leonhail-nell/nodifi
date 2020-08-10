@@ -44,7 +44,7 @@ class Role extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'role_id';
 
-    public static function getRelated()
+    public function getRelated()
     {
         return [
         ];

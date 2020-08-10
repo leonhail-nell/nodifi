@@ -1,10 +1,12 @@
 <?php
 
-$modelClass = config('models.tenants.loans.class');
+use App\Http\Helpers\JsonApi\Resources;
+
+$resourceType = 'loans';
 
 return array([
-    'record_type' => (new $modelClass)->getTable(),
-    'name' => class_basename($modelClass),
+    'record_type' => Resources::getTable($resourceType),
+    'name' => class_basename(Resources::getClass($resourceType)),
     'children' => array(
         ['name' => 'Company'],
         ['name' => 'Partnership'],
