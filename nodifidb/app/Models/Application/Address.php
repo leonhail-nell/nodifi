@@ -48,7 +48,7 @@ class Address extends Model
     // base `route`
     public $baseRoute = 'addresses';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'address_id';
+    protected const FOREIGN_KEY_NAME = 'address_id';
 
     public function getRelated()
     {
@@ -102,5 +102,10 @@ class Address extends Model
     public function occupancies()
     {
         return $this->hasMany('\App\Models\Application\Occupancy');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Address::FOREIGN_KEY_NAME;
     }
 }

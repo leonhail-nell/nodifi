@@ -40,7 +40,7 @@ class Reference extends Model
     // base `route`
     public $baseRoute = 'references';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'reference_id';
+    protected const FOREIGN_KEY_NAME = 'reference_id';
 
     public function getRelated()
     {
@@ -89,4 +89,10 @@ class Reference extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
+    
+    public static function foreignKeyName()
+    {
+        return Reference::FOREIGN_KEY_NAME;
+    }
+    
 }

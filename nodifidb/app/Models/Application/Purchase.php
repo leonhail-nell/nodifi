@@ -86,7 +86,7 @@ class Purchase extends Model
     // base `route`
     public $baseRoute = 'purchases';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'purchase_id';
+    protected const FOREIGN_KEY_NAME = 'purchase_id';
 
     public function getRelated()
     {
@@ -108,5 +108,10 @@ class Purchase extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Purchase::FOREIGN_KEY_NAME;
     }
 }

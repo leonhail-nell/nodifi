@@ -112,7 +112,7 @@ class Income extends Model
     // base `route`
     public $baseRoute = 'incomes';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'income_id';
+    protected const FOREIGN_KEY_NAME = 'income_id';
 
     public function getRelated()
     {
@@ -178,5 +178,10 @@ class Income extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Income::FOREIGN_KEY_NAME;
     }
 }

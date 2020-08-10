@@ -86,7 +86,7 @@ class Person extends Model
     // base `route`
     public $baseRoute = 'people';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'people_id';
+    protected const FOREIGN_KEY_NAME = 'people_id';
 
     public function getRelated()
     {
@@ -206,5 +206,10 @@ class Person extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Person::FOREIGN_KEY_NAME;
     }
 }
