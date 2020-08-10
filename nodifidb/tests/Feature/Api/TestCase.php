@@ -117,7 +117,7 @@ abstract class TestCase extends ResourcesTestCase
 
         if (in_array($type, ['post', 'patch'])) {
             Console::log("Body:");
-            dump($body);
+            dump(json_encode($body, JSON_PRETTY_PRINT));
         }
 
         $content = json_decode($response->content());
