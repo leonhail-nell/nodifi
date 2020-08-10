@@ -86,7 +86,7 @@ class Person extends Model
     // base `route`
     public $baseRoute = 'people';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'people_id';
+    protected const FOREIGN_KEY_NAME = 'people_id';
 
     /**
      * Return application this person belongs to
@@ -196,5 +196,10 @@ class Person extends Model
             'occupancies',
             'references',
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Person::FOREIGN_KEY_NAME;
     }
 }

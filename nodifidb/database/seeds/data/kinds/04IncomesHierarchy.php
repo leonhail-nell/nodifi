@@ -1,6 +1,8 @@
 <?php
 
-$modelClass = config('models.tenants.incomes');
+use App\Http\Helpers\ClassHelpers as ClassHelpers;
+
+$modelClass = ClassHelpers::getModelName('incomes');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),

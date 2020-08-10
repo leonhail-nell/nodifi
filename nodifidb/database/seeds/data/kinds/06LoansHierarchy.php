@@ -1,6 +1,8 @@
 <?php
 
-$modelClass = config('models.tenants.loans');
+use App\Http\Helpers\ClassHelpers as ClassHelpers;
+
+$modelClass = ClassHelpers::getModelName('loans');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),

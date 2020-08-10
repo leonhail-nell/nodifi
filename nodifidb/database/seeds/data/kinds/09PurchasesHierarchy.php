@@ -1,6 +1,8 @@
 <?php
 
-$modelClass = config('models.tenants.purchases');
+use App\Http\Helpers\ClassHelpers as ClassHelpers;
+
+$modelClass = ClassHelpers::getModelName('purchases');
 
 return array([
     'record_type' => (new $modelClass)->getTable(),

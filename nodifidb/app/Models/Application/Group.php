@@ -36,7 +36,7 @@ class Group extends Model
     // base `route`
     public $baseRoute = 'groups';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'group_id';
+    protected const FOREIGN_KEY_NAME = 'group_id';
 
     public function users()
     {
@@ -51,5 +51,10 @@ class Group extends Model
     public static function getRelated()
     {
         return [];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Group::FOREIGN_KEY_NAME;
     }
 }

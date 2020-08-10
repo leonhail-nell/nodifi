@@ -59,7 +59,7 @@ class Liability extends Model
     // base `route`
     public $baseRoute = 'liabilities';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'liability_id';
+    protected const FOREIGN_KEY_NAME = 'liability_id';
 
     /**
      * Return Application attached
@@ -119,5 +119,10 @@ class Liability extends Model
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Liability::FOREIGN_KEY_NAME;
     }
 }

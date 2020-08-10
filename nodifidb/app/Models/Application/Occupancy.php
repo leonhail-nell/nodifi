@@ -40,7 +40,7 @@ class Occupancy extends Model
     // base `route`
     public $baseRoute = 'occupancies';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'occupancy_id';
+    protected const FOREIGN_KEY_NAME = 'occupancy_id';
 
     public function application()
     {
@@ -61,5 +61,10 @@ class Occupancy extends Model
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Occupancy::FOREIGN_KEY_NAME;
     }
 }

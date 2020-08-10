@@ -41,7 +41,7 @@ class Kind extends Model
     public $baseRoute = 'kinds';
 
     // foreign key name
-    const FOREIGN_KEY_NAME = 'kind_id';
+    protected const FOREIGN_KEY_NAME = 'kind_id';
 
 
      // dave note : disabling this for now. Thinking we will just store kinds as strings. Will be subject to testing.
@@ -105,5 +105,10 @@ class Kind extends Model
             'kind|parent',
             'kind|children'
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Kind::FOREIGN_KEY_NAME;
     }
 }

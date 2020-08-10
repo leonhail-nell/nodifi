@@ -69,7 +69,7 @@ class Expense extends Model
     // base `route`
     public $baseRoute = 'expenses';
     // foreign key name
-    const FOREIGN_KEY_NAME = 'expense_id';
+    protected const FOREIGN_KEY_NAME = 'expense_id';
 
     /**
      * Return Application attached
@@ -138,5 +138,10 @@ class Expense extends Model
     {
         return [
         ];
+    }
+    
+    public static function foreignKeyName()
+    {
+        return Expense::FOREIGN_KEY_NAME;
     }
 }
