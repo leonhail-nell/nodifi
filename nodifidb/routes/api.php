@@ -19,7 +19,7 @@ use Stancl\Tenancy\Middleware\InitializeTenancy;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use App\Http\Helpers\RouteHelpers as Helpers;
 
-$requestsPerMinute = env('REQUESTS_PER_MINUTE', 60); // default
+$requestsPerMinute = config('app.requests_per_minute'); // default
 
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 

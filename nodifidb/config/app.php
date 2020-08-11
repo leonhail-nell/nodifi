@@ -28,6 +28,8 @@ return [
 
     'env' => env('APP_ENV', 'production'),
 
+    'requests_per_minute' => env('APP_REQUESTS_PER_MINUTE', 60),
+
     /*
     |--------------------------------------------------------------------------
     | Application Debug Mode
