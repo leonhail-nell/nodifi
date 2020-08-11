@@ -2,6 +2,7 @@
 
 return [
 	'settings' => [
+		'timeout' => env('TEST_SETTINGS_TIMEOUT', 3600), // default to 1 hour
 		'paths' => [
 			'phpunit' => env('TEST_SETTINGS_PATHS_PHPUNIT', 'phpunit'),
 		]
