@@ -45,7 +45,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         // Reference Objects
 
         $api->resource('approles');
-        $api->resource('roles');
+        $api->resource('roles')->relationships(function ($relation) {
+            $relation->hasOne('user');
+        });
 
         $api->resource('groups')->relationships(function ($relation) {
             $relation->hasMany('users');
@@ -55,7 +57,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('locations');
 
-        $api->resource('validations')->readOnly();
+        $api->resource('validations')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('validation-rule');
+        })->readOnly();
+
+        $api->resource('validation-rules')->relationships(function ($relation) {
+            $relation->hasMany('validations');
+        })->readOnly();
 
         // Primary Objects
 
