@@ -66,7 +66,7 @@ class CUDTest extends TestCase
             $id = (factory(Resources::getClass($this->resource))->create())->id;
         }
 
-        Console::assertion($message, $assertion);
+        Console::assertion($message, $assertion, false);
         $this->assertTrue($assertion);
 
         return $id;
@@ -94,10 +94,10 @@ class CUDTest extends TestCase
             $data = $content->data;
             $assertion = $id == $data->id;
 
-            Console::info("Record ID: $id | Response Resource ID: {$data->id}");
+            Console::info("Record ID: $id | Response Resource ID: {$data->id}", false);
         }
 
-        Console::assertion($message, $assertion);
+        Console::assertion($message, $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -121,7 +121,7 @@ class CUDTest extends TestCase
             $assertion = $this->getRecord($attributes)->isNotEmpty();
         }
 
-        Console::assertion($message, $assertion);
+        Console::assertion($message, $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -139,7 +139,7 @@ class CUDTest extends TestCase
         // if the Delete is not supported, automatically pass the test.
         $assertion = ($this->hasMethodSupport($message)) ? $this->getRecord(['id' => $id])->isEmpty() : true;
 
-        Console::assertion($message, $assertion);
+        Console::assertion($message, $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -163,10 +163,11 @@ class CUDTest extends TestCase
             }
         }
 
-        Console::assertion("\nNo FK in attributes", $assertion);
+        Console::assertion("\nNo FK in attributes", $assertion, false);
 
         if (!$assertion) {
-            Console::info('Found Foreign Keys:'); dump($output);
+            Console::info('Found Foreign Keys:', false);
+            Console::dump($output, false);
         }
 
         $this->assertTrue($assertion);
@@ -185,7 +186,7 @@ class CUDTest extends TestCase
     private function hasMethodSupport($message)
     {
         if (strpos($message, "method is not supported for this route") !== FALSE) {
-            Console::info("Method supported. Automatically Passing Test.");
+            Console::assertion("Method supported. Automatically Passing Test.", true, false);
             return false;
         }
 

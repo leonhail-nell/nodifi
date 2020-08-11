@@ -117,18 +117,19 @@ abstract class TestCase extends ResourcesTestCase
         list($resource, $response, $parameters) = $data;
         $parameters = is_null($parameters) ? '' : "?$parameters";
 
-        Console::info("\nResource: $resource");
-        Console::info('['.strtoupper($method).'] URL: ' . url()->current() . $parameters);
+        Console::info("\nResource: $resource", false);
+        Console::info('['.strtoupper($method).'] URL: ' . url()->current() . $parameters, false);
 
         if (in_array($method, ['post', 'patch'])) {
-            Console::log("Body:");
-            dump(json_encode($body, JSON_PRETTY_PRINT));
+            Console::log("Body:", false);
+            Console::dump(json_encode($body, JSON_PRETTY_PRINT), false);
         }
 
         $content = json_decode($response->content());
 
         if ($content && property_exists($content, 'message')) {
-            Console::alert($content->message);
+            Console::warning("Error in Request", false);
+            Console::alert($content->message, false);
         }
     }
 

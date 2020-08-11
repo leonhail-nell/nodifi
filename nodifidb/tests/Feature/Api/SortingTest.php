@@ -35,11 +35,8 @@ class SortingTest extends TestCase
         $this->resource = $resource;
         $this->sortFields = $this->buildSortFields();
 
-        $assertion = $this->sortTest($model) && $this->foreignKeyIsNotAllowed();
-
-        Console::assertion('Sorting Test', $assertion);
-
-        $this->assertTrue($assertion);
+        $this->sortTest($model);
+        $this->foreignKeyIsNotAllowed();
     }
 
     private function sortTest($model)
@@ -47,14 +44,22 @@ class SortingTest extends TestCase
         $responseData = array_values($this->getSortedAPIResponse());
         $recordsData = array_values($this->getSortedRecords($model, count($responseData)));
 
-        Console::info("IDs from Response:"); dump(implode(',', $responseData));
+        Console::info("IDs from Response:", false);
+        Console::dump(implode(',', $responseData), false);
 
-        if (($responseData != $recordsData)) {
-            dump($responseData, $recordsData);
-            dump($this->records);
+        $assertion = $responseData == $recordsData;
+
+        if (!$assertion) {
+            Console::info("Response Data:", false);
+            Console::dump($responseData, false);
+            Console::info("Records Data:", false);
+            Console::dump($recordsData, false);
+            Console::info("Sorted Records Data:", false);
+            Console::dump($this->records, false);
         }
 
-        return ($responseData == $recordsData);
+        Console::assertion('Sorting Test', $assertion, false);
+        $this->assertTrue($assertion);
     }
 
     private function foreignKeyIsNotAllowed()
@@ -64,29 +69,36 @@ class SortingTest extends TestCase
             return $lastThreeChars === '_id';
         });
 
+        $assertion = false;
+
         // no foreign keys for table
         if (empty($fkFields)) {
-            Console::info("Passing Automatically. No Foreign keys Found.");
-            return true;
-        }
+            $assertion = true;
+            Console::assertion("Passing Automatically. No Foreign keys Found.", true, false);
+        } else {
+            $sortFields = $this->applyRandomSorting($fkFields);
+            $response = $this->getRequest($this->resource, null, $this->buildQueryParam($sortFields));
+            $content = json_decode($response->content());
 
-        $sortFields = $this->applyRandomSorting($fkFields);
-        $response = $this->getRequest($this->resource, null, $this->buildQueryParam($sortFields));
-        $content = json_decode($response->content());
+            Console::info("\nForeign Keys: ", false);
+            Console::dump($fkFields, false);
 
-        Console::info("\nForeign Keys: "); dump($fkFields);
+            if (property_exists($content, 'message')) {
+                $message = $content->message;
 
-        if (property_exists($content, 'message')) {
-            $message = $content->message;
-
-            if (strpos($message, "Sort parameter") !== FALSE && strpos($message, "not allowed")) {
-                return true;
+                if (strpos($message, "Sort parameter") !== FALSE && strpos($message, "not allowed")) {
+                    $assertion = true;
+                }
             }
         }
 
-        dump($content);
+        if (!$assertion) {
+            Console::info("Failing. Response Payload.Content Info:", false);
+            Console::dump($content, false);
+        }
 
-        return false;
+        Console::assertion('Foreign Key Test', $assertion, false);
+        $this->assertTrue($assertion);
     }
 
     private function getSortedApiResponse()

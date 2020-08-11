@@ -48,7 +48,7 @@ class FilteringTest extends TestCase
         try {
             $data = json_decode($response->content())->data;
         } catch(\Exception $ex) {
-            Console::warning($response->content());
+            Console::warning($response->content(), false);
         }
 
         $status = 'passing';
@@ -78,10 +78,10 @@ class FilteringTest extends TestCase
 
         $assertion = ($status == 'passing') ? true : false;
 
-        Console::assertion("Filtering Call", $assertion);
-        Console::info("Queried Data:");
-        dump($debugData);
-        Console::info("");
+        Console::assertion("Filtering Call", $assertion, false);
+        Console::info("Queried Data:", false);
+        Console::dump($debugData, false);
+        Console::info("", false);
 
         return $assertion;
     }
@@ -95,7 +95,7 @@ class FilteringTest extends TestCase
 
         // no foreign keys for table
         if (empty($fkFields)) {
-            Console::info("Passing Automatically. No Foreign keys Found.");
+            Console::assertion("Passing Automatically. No Foreign keys Found.", true, false);
             return true;
         }
 
@@ -103,19 +103,19 @@ class FilteringTest extends TestCase
         $response = $this->getRequest($this->resource, null, $this->buildFilters($fields)[1]);
         $content = json_decode($response->content());
 
-        Console::info("\nForeign Keys: "); dump($fkFields);
+        Console::info("\nForeign Keys: ", false);
+        Console::dump($fkFields, false);
 
         $assertion = false;
         if (property_exists($content, 'message')) {
             $message = $content->message;
 
             if (strpos($message, "Filter parameter") !== FALSE && strpos($message, "not allowed")) {
-                Console::assertion("Foreign key use is disabled", true);
                 $assertion = true;
             }
         }
 
-        Console::assertion("No FK:", $assertion);
+        Console::assertion("No FK:", $assertion, false);
 
         return $assertion;
     }

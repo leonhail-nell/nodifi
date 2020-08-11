@@ -44,7 +44,9 @@ class IncludedResourcesTest extends TestCase
 
         $assertion = !isset($content->included);
 
-        Console::assertion('Does not have include by default', $assertion);
+        Console::info('Content Payload:', false);
+        Console::dump($content, false);
+        Console::assertion('Does not have include by default', $assertion, false);
 
         $this->assertTrue($assertion);
     }
@@ -56,7 +58,7 @@ class IncludedResourcesTest extends TestCase
 
         if (empty($allowedIncludePaths)) {
             $this->getRequest($this->resource, null);
-            Console::warning("Does not have relationships. Passing Automatically.");
+            Console::warning("Does not have relationships. Passing Automatically.", false);
             $assertion = true;
         }
         else
@@ -67,11 +69,9 @@ class IncludedResourcesTest extends TestCase
             $content = json_decode($response->content());
             $assertion = isset($content->included) && $this->hasRelationship($content->included);
 
-            if (!$assertion) {
-                dump($content);
-            }
-
-            Console::assertion('Has Included Param and Relationship', $assertion);
+            Console::info('Content Payload:', false);
+            Console::dump($content, false);
+            Console::assertion('Has Included Param and Relationship', $assertion, false);
         }
 
         $this->assertTrue($assertion);
