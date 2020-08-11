@@ -78,7 +78,7 @@ class User extends Authenticatable
 
     public function groups()
     {
-        return $this->belongsToMany('\App\Models\Application\Group');
+        return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
     }
 
     public static function foreignKeyName()
