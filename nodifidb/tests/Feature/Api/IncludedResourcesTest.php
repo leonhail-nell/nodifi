@@ -18,29 +18,28 @@ class IncludedResourcesTest extends TestCase
      * delete - deletes tenant and database
      */
     protected $databaseSetting = '';
+    // Sometimes there's an issue where there are too many db connections,
+    // Set to true if you encouter it.
+    protected $persistentConnection = true;
+    private $resource;
+    private $resourceClass;
+    private $resourceRecord;
 
     public function _tests($resource)
     {
-        $resourceClass = Resources::getClass($resource);
-        $resourceData = factory($resourceClass)->create();
+        $this->resource = $resource;
+        $this->resourceClass = Resources::getClass($resource);
+        $this->resourceRecord = factory($this->resourceClass)->create();
 
-        $resource = explode('.', $resource);
-        $resource = $resource[count($resource) - 1];
-
-        // $this->mustNotHaveIncludedByDefault($this->makeRequest($resource, $resourceData, [])); // all records
-        $this->mustNotHaveIncludedByDefault($this->makeRequest("$resource/1", $resourceData, [])); // 1 record
-
-        // $this->includedParam($this->makeRequest($resource, $resourceData, [ // all records
-        //     'include' => $this->getAllowedIncludePaths($resource)
-        // ]));
-        $this->includedParam($this->makeRequest("$resource/1", $resourceData, [ // 1 record
-            'include' => $this->getAllowedIncludePaths($resource)
-        ]));
+        $this->mustNotHaveIncludedByDefault();
+        $this->includedParam();
     }
 
     // checks GET request w/o Include Query if it has an "included" property
-    private function mustNotHaveIncludedByDefault($response)
+    private function mustNotHaveIncludedByDefault()
     {
+        $response = $this->getRequest($this->resource, $this->resourceRecord->id);
+
         $content = json_decode($response->content());
 
         $assertion = !isset($content->included);
@@ -51,15 +50,29 @@ class IncludedResourcesTest extends TestCase
     }
 
     // checks if the response has an "included" property and checks for relationship
-    private function includedParam($response)
+    private function includedParam()
     {
-        $content = json_decode($response->content());
+        $allowedIncludePaths = $this->getAllowedIncludePaths();
 
-        $assertion = isset($content->included) && $this->hasRelationship($content->included);
+        if (empty($allowedIncludePaths)) {
+            $this->getRequest($this->resource, null);
+            Console::warning("Does not have relationships. Passing Automatically.");
+            $assertion = true;
+        }
+        else
+        {
+            $params = 'include=' . $allowedIncludePaths;
+            $response = $this->getRequest($this->resource, $this->resourceRecord->id, $params);
 
-        // dump($content->included);
+            $content = json_decode($response->content());
+            $assertion = isset($content->included) && $this->hasRelationship($content->included);
 
-        Console::assertion('Has Included Param and Relationship', $assertion);
+            if (!$assertion) {
+                dump($content);
+            }
+
+            Console::assertion('Has Included Param and Relationship', $assertion);
+        }
 
         $this->assertTrue($assertion);
     }
@@ -72,16 +85,9 @@ class IncludedResourcesTest extends TestCase
         return isset($record->relationships);
     }
 
-    private function makeRequest($resource, $data, $paramData)
+    private function getAllowedIncludePaths()
     {
-        $params = CommonHelpers::buildParams($paramData);
-
-        return $this->getRequest($resource, $params);
-    }
-
-    private function getAllowedIncludePaths($resource)
-    {
-        $allowedIncludePaths = CommonHelpers::randomize(ValidatorsHelpers::getAllowedIncludePaths($resource));
+        $allowedIncludePaths = CommonHelpers::randomize(ValidatorsHelpers::getAllowedIncludePaths($this->resource));
 
         return implode(',', $allowedIncludePaths);
     }

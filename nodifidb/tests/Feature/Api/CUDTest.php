@@ -82,7 +82,7 @@ class CUDTest extends TestCase
          * * Assert new record is created with body details
          */
 
-        $response = $this->getRequest($this->resource . "/$id");
+        $response = $this->getRequest($this->resource, $id);
 
         list($assertion, $message) = $this->checkResponse('GET', $response);
 
@@ -192,12 +192,20 @@ class CUDTest extends TestCase
         return true;
     }
 
-    private function getRecord($filter)
+    private function getRecord($filters)
     {
+        // $formatedFilters = [];
+        // foreach($filters as $filter => $value) {
+        //     $filter = str_replace('-', '_', $filter);
+        //     $formatedFilters[$filter] = $value;
+        // }
+
         $model = Resources::getClass($this->resource);
 
-        return $model::where($filter)->get();
+        return $model::where($filters)->get();
     }
+
+
 
     private function getAttributesFromResponse($response)
     {

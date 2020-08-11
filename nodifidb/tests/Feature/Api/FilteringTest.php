@@ -88,7 +88,10 @@ class FilteringTest extends TestCase
 
     private function foreignKeyIsNotAllowed()
     {
-        $fkFields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
+        $fkFields = Resources::getTableColumns($this->resource, function($field) {
+            $lastThreeChars = substr($field, -3);
+            return $lastThreeChars == '_id';
+        });
 
         // no foreign keys for table
         if (empty($fkFields)) {
@@ -102,18 +105,19 @@ class FilteringTest extends TestCase
 
         Console::info("\nForeign Keys: "); dump($fkFields);
 
+        $assertion = false;
         if (property_exists($content, 'message')) {
             $message = $content->message;
 
             if (strpos($message, "Filter parameter") !== FALSE && strpos($message, "not allowed")) {
                 Console::assertion("Foreign key use is disabled", true);
-                return true;
+                $assertion = true;
             }
         }
 
-        dump($content);
+        Console::assertion("No FK:", $assertion);
 
-        return false;
+        return $assertion;
     }
 
     private function buildFilters($fields)
@@ -147,7 +151,7 @@ class FilteringTest extends TestCase
 
     private function getRandFields()
     {
-        $fields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
+        $fields = ValidatorsHelpers::getAllowedFilterParameters($this->resource);
 
         return CommonHelpers::randomize($fields);
     }
