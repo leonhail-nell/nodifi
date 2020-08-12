@@ -46,7 +46,7 @@ class PaginationTest extends TestCase
         $assertion  =   $page->{'per-page'} == self::DEFAULT_PAGE_SIZE &&
                         $page->{'current-page'} == self::DEFAULT_PAGE_NUMBER;
 
-        Console::assertion('Pagination Default', $assertion);
+        Console::assertion('Pagination Default', $assertion, false);
 
         return $assertion;
     }
@@ -82,8 +82,9 @@ class PaginationTest extends TestCase
         $assertion  =   $page->{'per-page'} == $assertSizeValue &&
                         $page->{'current-page'} == $assertPageNumber;
 
-        Console::assertion('Pagination with Args', $assertion);
-        Console::info('Page Property:'); dump(CommonHelpers::jsonToArray($page));
+        Console::assertion('Pagination with Args', $assertion, false);
+        Console::info('Page Property:', false);
+        Console::dump(CommonHelpers::jsonToArray($page), false);
 
         $this->content = $content;
 
@@ -109,10 +110,11 @@ class PaginationTest extends TestCase
                 $assertion = false;
             }
 
-            Console::info('Page Links:'); dump(CommonHelpers::jsonToArray($links));
+            Console::info('Page Links:', false);
+            Console::dump(CommonHelpers::jsonToArray($links), false);
         }
 
-        Console::assertion('Pagination Links', $assertion);
+        Console::assertion('Pagination Links', $assertion, false);
 
         return $assertion;
     }

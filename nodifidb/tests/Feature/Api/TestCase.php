@@ -43,7 +43,7 @@ abstract class TestCase extends ResourcesTestCase
 
         $response = $this->getJson($api, $this->headers);
 
-        $this->logs([$resource, 'get', $response]);
+        $this->logs('get', [$resource, $response, $parameters]);
 
         $this->refreshURL();
 
@@ -61,7 +61,7 @@ abstract class TestCase extends ResourcesTestCase
             $response = $this->postJson($api, $body, $this->headers);
         }
 
-        $this->logs([$resource, 'post', $response], $body);
+        $this->logs('post', [$resource, $response, $parameters], $body);
 
         $this->refreshURL();
 
@@ -79,7 +79,7 @@ abstract class TestCase extends ResourcesTestCase
             $response = $this->patchJson($api, $body, $this->headers);
         }
 
-        $this->logs([$resource, 'patch', $response], $body);
+        $this->logs('patch', [$resource, $response, $parameters], $body);
 
         $this->refreshURL();
 
@@ -96,7 +96,7 @@ abstract class TestCase extends ResourcesTestCase
             $response = $this->deleteJson($api, [], $this->headers);
         }
 
-        $this->logs([$resource, 'delete', $response]);
+        $this->logs('delete', [$resource, $response, null]);
 
         $this->refreshURL();
 
@@ -112,22 +112,24 @@ abstract class TestCase extends ResourcesTestCase
         return "$namespace/$resource" . $id . $parameters;
     }
 
-    private function logs(Array $data, $body = null)
+    private function logs($method, Array $data, $body = null)
     {
-        list($resource, $type, $response) = $data;
+        list($resource, $response, $parameters) = $data;
+        $parameters = is_null($parameters) ? '' : "?$parameters";
 
-        Console::info("\nResource: $resource");
-        Console::info('['.strtoupper($type).'] URL: ' . url()->current());
+        Console::info("\nResource: $resource", false);
+        Console::info('['.strtoupper($method).'] URL: ' . url()->current() . $parameters, false);
 
-        if (in_array($type, ['post', 'patch'])) {
-            Console::log("Body:");
-            dump(json_encode($body, JSON_PRETTY_PRINT));
+        if (in_array($method, ['post', 'patch'])) {
+            Console::log("Body:", false);
+            Console::dump(json_encode($body, JSON_PRETTY_PRINT), false);
         }
 
         $content = json_decode($response->content());
 
         if ($content && property_exists($content, 'message')) {
-            Console::alert($content->message);
+            Console::warning("Error in Request", false);
+            Console::alert($content->message, false);
         }
     }
 

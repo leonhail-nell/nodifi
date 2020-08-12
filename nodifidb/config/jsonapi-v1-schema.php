@@ -943,6 +943,10 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
+        'password' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
         'email' => [
             'type' => 'string',
             'validation' => '',
@@ -978,6 +982,32 @@ return [
             'validation' => '',
         ],
         'message' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => '',
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => '',
+        ],
+    ],
+    'validation-rules' => [
+        'resource' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'name' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'validator' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'data' => [
             'type' => 'string',
             'validation' => '',
         ],
