@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
 
 class ValidationRule extends Model
@@ -13,7 +14,7 @@ class ValidationRule extends Model
     protected $casts = [
         'data' => 'array',
     ];
-    
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_rule_id';
 
@@ -28,19 +29,29 @@ class ValidationRule extends Model
     {
         return $this->hasMany('\App\Models\Application\Validation');
     }
-    
+
     public function field()
     {
         return $this->belongsTo('\App\Models\Application\Field');
     }
-    
+
     public function flows()
     {
         return $this->belongsToMany('\App\Models\Flex\Flow','flx1_flow_validation_rule');
     }
-    
+
     public static function foreignKeyName()
     {
         return ValidationRule::FOREIGN_KEY_NAME;
+    }
+
+    public static function strictRules($resourceType)
+    {
+        $tableName = Resources::getTable($resourceType);
+
+        return self::where([
+            'resource' => $tableName,
+            'strict' => 1,
+        ])->get();
     }
 }

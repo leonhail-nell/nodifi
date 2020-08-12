@@ -2,6 +2,8 @@
 
 namespace App\Http\Helpers\JsonApi;
 
+use App\Models\Application\ValidationRule;
+
 class ValidatorsHelpers
 {
     static function getAllowedIncludePaths(String $resource)
@@ -33,5 +35,23 @@ class ValidatorsHelpers
         });
 
         return $fields;
+    }
+
+    static function getStrictRules($resourceType)
+    {
+        $rulesRecords = ValidationRule::strictRules($resourceType);
+
+        $rules = [];
+        foreach($rulesRecords as $rule) {
+            if ($rule->value == 'validator') {
+                // not supported yet
+            }
+            else {
+                $field = $rule->field()->first();
+                $rules[$field->name] = $rule->value;
+            }
+        }
+
+        return $rules;
     }
 }

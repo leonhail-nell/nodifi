@@ -12,14 +12,14 @@ class StepStatus extends FlexModel
      * @var string
      */
     protected $table = "{prefix}step_statuses";
-    
+
     protected const FOREIGN_KEY_NAME = 'step_status_id';
-    
+
     public static function foreignKeyName()
     {
         return StepStatus::FOREIGN_KEY_NAME;
     }
-    
+
     public function getRelated() {
         return [
             'flowStatus'  => 'flow-status',

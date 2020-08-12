@@ -12,7 +12,7 @@ class Validators extends BaseValidators
     // overwrote rules because of custom rules
     protected function rules($record = null): array
     {
-        return [
+        return array_merge($this->rules, [
             'person' => [
                 'required',
                 new HasOne('people'),
@@ -21,12 +21,6 @@ class Validators extends BaseValidators
                 'required',
                 new HasOne('addresses'),
             ],
-            'business_name' => 'nullable|string|max:128',
-            'email' => 'nullable|string|max:255',
-            'is_business' => 'nullable|string|max:20',
-            'phone' => 'required|string|max:255',
-            'date' => 'nullable|date',
-            'relationship' => 'nullable|string|max:255',
-        ];
+        ]);
     }
 }
