@@ -16,13 +16,10 @@ abstract class TestCase extends ResourcesTestCase
         'Content-Type' => 'application/vnd.api+json'
     ];
     protected $useActingAs = false;
-    private $actingAs;
 
     public function setUp(): void
     {
         parent::setUp();
-
-        $this->actingAs = \App\User::first();
 
         URL::forceRootUrl("http://{$this->tenantDomain}");
     }
@@ -34,12 +31,6 @@ abstract class TestCase extends ResourcesTestCase
     protected function getRequest(String $resource, $id = null, String $parameters = null, String $namespace = '')
     {
         $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
-
-        if ($this->useActingAs) {
-            $response = $this->actingAs($this->actingAs)->getJson($api, $this->headers);
-        } else {
-            $response = $this->getJson($api, $this->headers);
-        }
 
         $response = $this->getJson($api, $this->headers);
 
@@ -55,11 +46,7 @@ abstract class TestCase extends ResourcesTestCase
         $api = $this->generateApiUrl($namespace, $resource, null, $parameters);
         $body = $this->generateRequestBody('post', $resource);
 
-        if ($this->useActingAs) {
-            $response = $this->actingAs($this->actingAs)->postJson($api, $body, $this->headers);
-        } else {
-            $response = $this->postJson($api, $body, $this->headers);
-        }
+        $response = $this->postJson($api, $body, $this->headers);
 
         $this->logs('post', [$resource, $response, $parameters], $body);
 
@@ -73,11 +60,7 @@ abstract class TestCase extends ResourcesTestCase
         $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
         $body = $this->generateRequestBody('patch', $resource, $id);
 
-        if ($this->useActingAs) {
-            $response = $this->actingAs($this->actingAs)->patchJson($api, $body, $this->headers);
-        } else {
-            $response = $this->patchJson($api, $body, $this->headers);
-        }
+        $response = $this->patchJson($api, $body, $this->headers);
 
         $this->logs('patch', [$resource, $response, $parameters], $body);
 
@@ -90,11 +73,7 @@ abstract class TestCase extends ResourcesTestCase
     {
         $api = $this->generateApiUrl($namespace, $resource, $id);
 
-        if ($this->useActingAs) {
-            $response = $this->actingAs($this->actingAs)->deleteJson($api, [], $this->headers);
-        } else {
-            $response = $this->deleteJson($api, [], $this->headers);
-        }
+        $response = $this->deleteJson($api, [], $this->headers);
 
         $this->logs('delete', [$resource, $response, null]);
 
@@ -165,10 +144,17 @@ abstract class TestCase extends ResourcesTestCase
     {
         //  Make a eloquent record from factory. This doesn't save it to database.
         $dummyRecord = factory(Resources::getClass($resource))->make();
+
         // Get attributes and values (array)
         $attributes = json_decode($dummyRecord, true);
 
-        return $attributes;
+        $formattedAttr = [];
+        foreach($attributes as $field => $value) {
+            $field = str_replace('_', '-', $field);
+            $formattedAttr[$field] = $value;
+        }
+
+        return $formattedAttr;
     }
 
     /**

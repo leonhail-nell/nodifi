@@ -8,17 +8,17 @@ class Validators extends BaseValidators
 {
     protected $resourceType = 'liabilities';
     protected $rules = [
-        'amount_financed'       => 'nullable|numeric',
-        'amount_owing'          => 'required|numeric',
-        'credit_limit'          => 'nullable|numeric',
-        'description_other'     => 'nullable|string|max:255',
-        'end_date'              => 'nullable|date',
-        'financial_institution' => 'nullable|string|max:255',
-        'interest_rate'         => 'nullable|numeric',
-        'liability_description' => 'required|string|max:255',
-        'loan_account_number'   => 'nullable|string|max:30',
-        'mortgage_structure'    => 'nullable|string|max:255',
-        'other_institution'     => 'nullable|string|max:255',
-        'to_be_paid_out'        => 'required|string|max:20',
+        'amount-financed'       => 'nullable|numeric',
+        'amount-owing'          => 'required|numeric',
+        'credit-limit'          => 'nullable|numeric',
+        'description-other'     => 'nullable|string|max:255',
+        'end-date'              => 'nullable|date',
+        'financial-institution' => 'nullable|string|max:255',
+        'interest-rate'         => 'nullable|numeric',
+        'liability-description' => 'required|string|max:255',
+        'loan-account-number'   => 'nullable|string|max:30',
+        'mortgage-structure'    => 'nullable|string|max:255',
+        'other-institution'     => 'nullable|string|max:255',
+        'to-be-paid-out'        => 'required|string|max:20',
     ];
 }

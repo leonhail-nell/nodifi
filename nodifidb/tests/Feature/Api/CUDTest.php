@@ -16,7 +16,7 @@ class CUDTest extends TestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = '';
+    protected $databaseSetting = 'retain';
     protected $persistentConnection = true;
     protected $useActingAs = true;
 
@@ -34,10 +34,10 @@ class CUDTest extends TestCase
         $this->resource = $resource;
 
         $id = $this->createResource();
-        $this->getResource($id);
-        $this->updateResource($id);
-        $this->deleteResource($id);
-        $this->checkForFk();
+        // $this->getResource($id);
+        // $this->updateResource($id);
+        // $this->deleteResource($id);
+        // $this->checkForFk();
     }
 
     private function createResource()
@@ -203,10 +203,10 @@ class CUDTest extends TestCase
 
         $model = Resources::getClass($this->resource);
 
+        $filters = $this->snakerizeKeys($filters);
+
         return $model::where($filters)->get();
     }
-
-
 
     private function getAttributesFromResponse($response)
     {
@@ -215,5 +215,15 @@ class CUDTest extends TestCase
         $attributes = $content->data->attributes;
 
         return CommonHelpers::jsonToArray($attributes);
+    }
+
+    private function snakerizeKeys($arr) {
+        $formattedArr = [];
+        foreach($arr as $field => $value) {
+            $field = str_replace('-', '_', $field);
+            $formattedArr[$field] = $value;
+        }
+
+        return $formattedArr;
     }
 }

@@ -61,8 +61,13 @@ class FilteringTest extends TestCase
 
             foreach ($testData as $field => $values)
             {
+                $field = str_replace('_', '-', $field);
+
                 if ($field !== 'id' && !property_exists($attributes, $field)) {
-                    dump('Field not Found: ' . $field, 'In Attributes:', $attributes);
+
+                    Console::dump('Field not Found: ' . $field, false);
+                    Console::dump('In Attributes:', false); Console::dump($attributes, false);
+
                     return false;
                 }
 
