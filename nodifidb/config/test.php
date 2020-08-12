@@ -19,15 +19,13 @@ return [
 	'commands' => [
 
 		// flex
-		
+
 	    'flex-config' 		=> 'phpunit tests\Unit\Flex\ConfigurationTest.php',
 	    'flex-rel' 			=> 'phpunit tests\Unit\Flex\RelationshipsTest.php',
 	    'flex-rel-status' 	=> 'phpunit tests\Unit\Flex\StatusRelationshipTest.php',
-	    
+
 	    // fam
-	    
-	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\RelationshipsTest.php'
+
+	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\KindsRelationshipTest.php',
     ]
 ];
-
-
