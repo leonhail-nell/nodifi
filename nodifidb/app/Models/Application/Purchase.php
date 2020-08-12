@@ -100,7 +100,7 @@ class Purchase extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-
+    
     /**
      * Return kind attached
      */

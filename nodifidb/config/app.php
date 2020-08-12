@@ -30,6 +30,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Application Requests Per Minute
+    |--------------------------------------------------------------------------
+    |
+    | Applies to throttling limits (careful with this). Initially implemented
+    | for the purposes of unit testing where we need to call out API calls in
+    | large batches
+    |
+    */
+    
+    'requests_per_minute' => env('APP_REQUESTS_PER_MINUTE', 60),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Debug Mode
     |--------------------------------------------------------------------------
     |

@@ -19,6 +19,10 @@ class Validators extends BaseValidators
         'groups.required' => 'Group resource relationship is required.'
     ];
 
+    protected $blacklistedFilteringParameters = [
+        'password',
+    ];
+
     // Overwrote rules becuase of Custom rules
     protected function rules($record = null): array
     {

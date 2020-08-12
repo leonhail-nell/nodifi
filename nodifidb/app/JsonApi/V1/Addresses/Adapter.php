@@ -37,6 +37,11 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
+    protected function location()
+    {
+        return $this->belongsTo();
+    }
+
     protected function occupancies()
     {
         return $this->hasMany();

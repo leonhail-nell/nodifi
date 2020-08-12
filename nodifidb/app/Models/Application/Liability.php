@@ -117,7 +117,7 @@ class Liability extends Model
     {
         return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
     }
-
+    
     /**
      * Return kind attached
      */

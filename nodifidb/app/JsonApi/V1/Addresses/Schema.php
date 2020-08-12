@@ -51,6 +51,13 @@ class Schema extends BaseSchema
                     return $resource->incomes;
                 },
             ],
+            'location' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->location;
+                },
+            ],
             'occupancies' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
