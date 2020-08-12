@@ -198,4 +198,8 @@ abstract class ValidationEngine
         }
 
     }
+
+    public static function getValidatableResources() {
+        return self::$validatableResources;
+    }
 }
