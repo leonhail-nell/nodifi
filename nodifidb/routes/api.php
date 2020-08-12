@@ -18,6 +18,7 @@
 use Stancl\Tenancy\Middleware\InitializeTenancy;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use App\Http\Helpers\RouteHelpers as Helpers;
+use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = env('REQUESTS_PER_MINUTE', 60); // default
 
@@ -34,7 +35,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         Route::get('/proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
     }
 
-    JsonApi::register('v1')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
+    JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
 
         $api->resource('users')->relationships(function ($relation) {
             $relation->hasMany('applications');
@@ -59,124 +60,130 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         // Primary Objects
 
-        $api->resource('applications')->relationships(function ($relation) {
-            $relation->hasMany('assets');
-            $relation->hasOne('loan');
-            $relation->hasOne('box');
-            $relation->hasMany('purchases');
-            $relation->hasMany('addresses');
-            $relation->hasMany('occupancies');
-            $relation->hasMany('people');
-            $relation->hasMany('businesses');
-            $relation->hasMany('references');
-            $relation->hasMany('validations')->readOnly();
-            $relation->hasMany('flow-statuses');
-            $relation->hasMany('step-statuses');
-        })->routes(function ($applications) {
-            $applications->get('{record}/validate', 'ValidationController@validateApplication');
+        // Only allow validation for FAM resources
+        // NOTE: Unsure of how this will  affect the relationship routes
+        Route::middleware('resource.validate')->group(function () use ($api)
+        {
+            $api->resource('applications')->relationships(function ($relation) {
+                $relation->hasMany('assets');
+                $relation->hasOne('loan');
+                $relation->hasOne('box');
+                $relation->hasMany('purchases');
+                $relation->hasMany('addresses');
+                $relation->hasMany('occupancies');
+                $relation->hasMany('people');
+                $relation->hasMany('businesses');
+                $relation->hasMany('references');
+                $relation->hasMany('validations')->readOnly();
+                $relation->hasMany('flow-statuses');
+                $relation->hasMany('step-statuses');
+            })->routes(function ($applications) {
+                $applications->get('{record}/validate', 'ValidationController@validateApplication');
+            });
+
+            $api->resource('loans')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('businesses');
+                $relation->hasMany('people');
+                $relation->hasMany('references');
+            });
+
+            $api->resource('people')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('addresses');
+                $relation->hasMany('incomes');
+                $relation->hasMany('assets');
+                $relation->hasMany('liabilities');
+                $relation->hasMany('expenses');
+                $relation->hasMany('occupancies');
+                $relation->hasMany('references');
+                $relation->hasMany('businesses');
+                $relation->hasMany('loans');
+            });
+
+            $api->resource('businesses')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('addresses');
+                $relation->hasMany('incomes');
+                $relation->hasMany('assets');
+                $relation->hasMany('liabilities');
+                $relation->hasMany('expenses');
+                $relation->hasMany('people');
+                $relation->hasMany('businesses');
+            });
+
+            $api->resource('references')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasOne('address');
+                $relation->hasOne('person');
+            });
+
+            // Secondary Objects
+
+            $api->resource('addresses')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('assets');
+                $relation->hasMany('businesses');
+                $relation->hasMany('expenses');
+                $relation->hasMany('incomes');
+                $relation->hasMany('occupancies');
+                $relation->hasMany('references');
+            });
+
+            $api->resource('occupancies')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasOne('address');
+                $relation->hasOne('person');
+            });
+
+            $api->resource('purchases')->relationships(function ($relation) {
+                $relation->hasOne('application');
+            });
+
+            $api->resource('boxes')->relationships(function ($relation) {
+                $relation->hasOne('application');
+            });
+
+            // Financial Object
+
+            $api->resource('assets')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('businesses');
+                $relation->hasMany('people');
+                $relation->hasOne('address');
+                $relation->hasMany('incomes');
+                $relation->hasMany('liabilities');
+                $relation->hasMany('expenses');
+            });
+
+            $api->resource('liabilities')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('businesses');
+                $relation->hasMany('people');
+                $relation->hasMany('assets');
+                $relation->hasMany('expenses');
+            });
+
+            $api->resource('incomes')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('businesses');
+                $relation->hasMany('people');
+                $relation->hasOne('address');
+                $relation->hasMany('assets');
+            });
+
+            $api->resource('expenses')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('businesses');
+                $relation->hasMany('people');
+                $relation->hasOne('address');
+                $relation->hasMany('assets');
+                $relation->hasMany('liabilities');
+            });
+
+            $api->resource('visas');
+
         });
-
-        $api->resource('loans')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasMany('businesses');
-            $relation->hasMany('people');
-            $relation->hasMany('references');
-        });
-
-        $api->resource('people')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasMany('addresses');
-            $relation->hasMany('incomes');
-            $relation->hasMany('assets');
-            $relation->hasMany('liabilities');
-            $relation->hasMany('expenses');
-            $relation->hasMany('occupancies');
-            $relation->hasMany('references');
-            $relation->hasMany('businesses');
-            $relation->hasMany('loans');
-        });
-
-        $api->resource('businesses')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasMany('addresses');
-            $relation->hasMany('incomes');
-            $relation->hasMany('assets');
-            $relation->hasMany('liabilities');
-            $relation->hasMany('expenses');
-            $relation->hasMany('people');
-            $relation->hasMany('businesses');
-        });
-
-        $api->resource('references')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasOne('address');
-            $relation->hasOne('person');
-        });
-
-        // Secondary Objects
-
-        $api->resource('addresses')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasMany('assets');
-            $relation->hasMany('businesses');
-            $relation->hasMany('expenses');
-            $relation->hasMany('incomes');
-            $relation->hasMany('occupancies');
-            $relation->hasMany('references');
-        });
-
-        $api->resource('occupancies')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasOne('address');
-            $relation->hasOne('person');
-        });
-
-        $api->resource('purchases')->relationships(function ($relation) {
-            $relation->hasOne('application');
-        });
-
-        $api->resource('boxes')->relationships(function ($relation) {
-            $relation->hasOne('application');
-        });
-
-        // Financial Object
-
-        $api->resource('assets')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasMany('businesses');
-            $relation->hasMany('people');
-            $relation->hasOne('address');
-            $relation->hasMany('incomes');
-            $relation->hasMany('liabilities');
-            $relation->hasMany('expenses');
-        });
-
-        $api->resource('liabilities')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasMany('businesses');
-            $relation->hasMany('people');
-            $relation->hasMany('assets');
-            $relation->hasMany('expenses');
-        });
-
-        $api->resource('incomes')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasMany('businesses');
-            $relation->hasMany('people');
-            $relation->hasOne('address');
-            $relation->hasMany('assets');
-        });
-
-        $api->resource('expenses')->relationships(function ($relation) {
-            $relation->hasOne('application');
-            $relation->hasMany('businesses');
-            $relation->hasMany('people');
-            $relation->hasOne('address');
-            $relation->hasMany('assets');
-            $relation->hasMany('liabilities');
-        });
-
-        $api->resource('visas');
 
         // flex
         $api->resource('blocks')->relationships(function ($relation) {
