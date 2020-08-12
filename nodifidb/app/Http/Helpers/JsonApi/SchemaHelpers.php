@@ -11,7 +11,8 @@ class SchemaHelpers
         $fields = [];
 
         foreach ($config as $k => $v) {
-            $fields[$k] = self::getCustomFieldFormat($resource->$k, $v['type']);
+            $fieldName = str_replace('-', '_', $k);
+            $fields[$k] = self::getCustomFieldFormat($resource->$fieldName, $v['type']);
         }
 
         return $fields;

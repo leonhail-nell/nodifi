@@ -69,6 +69,11 @@ class IncludedResourcesTest extends TestCase
             $content = json_decode($response->content());
             $assertion = isset($content->included) && $this->hasRelationship($content->included);
 
+            if (!$assertion) {
+                Console::alert("Intermittent Bug Debug");
+                dump($this->resource, $this->resourceRecord->id, $content);
+            }
+
             Console::info('Content Payload:', false);
             Console::dump($content, false);
             Console::assertion('Has Included Param and Relationship', $assertion, false);

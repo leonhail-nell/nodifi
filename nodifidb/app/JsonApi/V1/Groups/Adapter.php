@@ -23,7 +23,9 @@ class Adapter extends BaseAdapter
 
     protected function creating(Group $group)
     {
-        $group->createdBy()->associate(Auth::user());
+        $user = (config('app.env') == 'production') ? Auth::user() : Resources::getModel('users')::first();
+
+        $group->createdBy()->associate($user);
     }
 
     protected function users()
