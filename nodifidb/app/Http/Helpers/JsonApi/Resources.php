@@ -121,7 +121,8 @@ class Resources
         return new $model;
     }
 
-    static function getRelated($name) {
+    static function getRelated($name)
+    {
         $model = self::getModel($name);
 
         return $model->getRelated();
@@ -129,6 +130,18 @@ class Resources
 
     static function getTable($name) {
         return self::getModel($name)->getTable();
+    }
+
+    static function getFieldName($name, $field)
+    {
+        $table = self::getTable($name);
+
+        // Check if Table Has the field
+        if (!in_array($field, self::getTableColumns($name))) {
+            Console::alert("Field [$field] not found in table [$table]"); die();
+        }
+
+        return $field;
     }
 
     static function getTableColumns(String $name, $blacklist = null)
