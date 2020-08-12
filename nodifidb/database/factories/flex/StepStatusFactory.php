@@ -14,13 +14,15 @@ $factory->define(StepStatus::class, function (Faker $faker) {
 
 $factory->afterCreating(StepStatus::class, function($resource) {
 
+    // ! see note on model
+
     // hasManyThroughThrough (custom)
     $flowStatus = Helper::makeResource('flow-statuses');
-    $application = Helper::makeResource('applications');
-    $flowStatus->application()->associate($application);
-    $flow = Helper::makeResource('flows');
-    $flowStatus->flow()->associate($flow);
-    $flowStatus->save();
+    // $application = Helper::makeResource('applications');
+    // $flowStatus->application()->associate($application);
+    // $flow = Helper::makeResource('flows');
+    // $flowStatus->flow()->associate($flow);
+    // $flowStatus->save();
 
     // belongsTo
     $resource->flowStatus()->associate($flowStatus);

@@ -248,8 +248,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         $api->resource('step-statuses')->relationships(function ($relation) {
             $relation->hasOne('flow-status');
             $relation->hasOne('step');
-            $relation->hasOne('flow');
-            $relation->hasOne('application');
+            // ! see note on model
+            // $relation->hasOne('flow');
+            // $relation->hasOne('application');
         });
 
         $api->resource('subscriptions')->relationships(function ($relation) {
