@@ -1,0 +1,64 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+
+use App\Models\Application\Income;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use Faker\Generator as Faker;
+
+$factory->define(Income::class, function (Faker $faker) {
+    return [
+        'lead_employment_type' => $faker->name,
+        'lead_income_type' => $faker->name,
+        'abn' => $faker->ean8,
+        'additional_notes' => $faker->sentence(),
+        'benefit_amount' => $faker->randomFloat(),
+        'bonus_monthly_net' => $faker->randomFloat(),
+        'business_name' => $faker->name,
+        'commission_monthly_net' => $faker->randomFloat(),
+        'contact_person_direct_mobile' => $faker->e164PhoneNumber,
+        'depreciation' => $faker->randomFloat(),
+        'employer_name' => $faker->name,
+        'employment_contact_person' => $faker->name,
+        'employment_job_status' => $faker->name,
+        'employment_on_probation' => $faker->randomElement(['yes', 'no']),
+        'gross_annual_income' => $faker->randomFloat(),
+        'income_additional_comments' => $faker->sentence(),
+        'income_period' => $faker->name,
+        'investment_income' => $faker->randomFloat(),
+        'job_title' => $faker->name,
+        'lead_employment_situation' => $faker->name,
+        'nature_of_business' => $faker->name,
+        'net_income' => $faker->randomFloat(),
+        'net_monthly_amount' => $faker->randomFloat(),
+        'net_standard_pay' => $faker->randomFloat(),
+        'no_income_reason' => $faker->sentence(),
+        'other_benefit_description' => $faker->sentence(),
+        'overtime_pay_monthly_net' => $faker->randomFloat(),
+        'profit_before_tax_annual' => $faker->randomFloat(),
+        'reporting_period' => $faker->name,
+        'revenue' => $faker->randomFloat(),
+        'same_industry' => $faker->randomElement(['yes', 'no']),
+        'self_employed_date_registered_abn' => $faker->date(),
+        'self_employed_date_registered_gst' => $faker->date(),
+        'self_employed_gst_registered' => $faker->randomElement(['yes', 'no']),
+        'work_allowance_net_monthly' => $faker->randomFloat(),
+    ];
+});
+
+$factory->afterCreating(Income::class, function ($resource) {
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->address()->associate(Helper::makeResource('addresses'));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
+
+    // morphedByMany
+    $resource->businesses()->save(Helper::makeResource('businesses'));
+    $resource->people()->save(Helper::makeResource('people'));
+
+    // morphToMany
+    $resource->assets()->save(Helper::makeResource('assets'));
+
+    $resource->save();
+});

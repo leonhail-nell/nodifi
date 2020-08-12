@@ -30,10 +30,6 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
-        'location_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -46,10 +42,6 @@ return [
     'applications' => [
         'guid' => [
             'type' => 'string',
-            'validation' => ''
-        ],
-        'user_id' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'created_at' => [
@@ -65,7 +57,15 @@ return [
         'name' => [
             'type' => 'string',
             'validation' => ''
-        ]
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
     ],
     'assets' => [
         'asset_description' => [
@@ -134,10 +134,6 @@ return [
         ]
     ],
     'boxes' => [
-        'folder_id' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
         'created_at' => [
             'type' => 'datetime',
             'validation' => ''
@@ -148,10 +144,6 @@ return [
         ],
     ],
     'businesses' => [
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'business_legal_name' => [
             'type' => 'string',
             'validation' => ''
@@ -210,10 +202,6 @@ return [
         ]
     ],
     'expenses' => [
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'lead_expense_type' => [
             'type' => 'string',
             'validation' => ''
@@ -310,10 +298,6 @@ return [
         ],
     ],
     'incomes' => [
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'lead_employment_type' => [
             'type' => 'string',
             'validation' => ''
@@ -338,10 +322,6 @@ return [
             'type' => 'double',
             'validation' => ''
         ],
-        'business_address_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'business_name' => [
             'type' => 'string',
             'validation' => ''
@@ -356,10 +336,6 @@ return [
         ],
         'depreciation' => [
             'type' => 'double',
-            'validation' => ''
-        ],
-        'employer_address_id' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'employer_name' => [
@@ -392,10 +368,6 @@ return [
         ],
         'investment_income' => [
             'type' => 'double',
-            'validation' => ''
-        ],
-        'investment_property_address_id' => [
-            'type' => 'string',
             'validation' => ''
         ],
         'job_title' => [
@@ -476,10 +448,6 @@ return [
         ],
     ],
     'liabilities' => [
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'amount_financed' => [
             'type' => 'double',
             'validation' => ''
@@ -680,10 +648,6 @@ return [
         ],
     ],
     'people' => [
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'first_name' => [
             'type' => 'string',
             'validation' => ''
@@ -726,10 +690,6 @@ return [
         ],
         'secondary_country_of_citizenship' => [
             'type' => 'string',
-            'validation' => ''
-        ],
-        'visa_sub_class_id' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'visa_expiry_date' => [
@@ -798,10 +758,6 @@ return [
         ],
     ],
     'purchases' => [
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'purchase_price' => [
             'type' => 'double',
             'validation' => ''
@@ -916,10 +872,6 @@ return [
         ]
     ],
     'references' => [
-        'kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
         'business_name' => [
             'type' => 'string',
             'validation' => ''
@@ -941,7 +893,7 @@ return [
             'validation' => ''
         ],
         'date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'relationship' => [
@@ -969,12 +921,8 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'parent_kind_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'app_object_id' => [
-            'type' => 'integer',
+        'record_type' => [
+            'type' => 'string',
             'validation' => ''
         ],
         'deactivated_at' => [
@@ -995,16 +943,16 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
-        'role_id' => [
-            'type' => 'integer',
-            'validation' => '',
-        ],
         'email' => [
             'type' => 'string',
             'validation' => '',
         ],
         'email_verified_at' => [
             'type' => 'datetime',
+            'validation' => '',
+        ],
+        'remember_token' => [
+            'type' => 'string',
             'validation' => '',
         ],
         'created_at' => [
@@ -1021,10 +969,6 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
-        'validatable_id' => [
-            'type' => 'integer',
-            'validation' => '',
-        ],
         'rule' => [
             'type' => 'string',
             'validation' => '',
@@ -1035,6 +979,14 @@ return [
         ],
         'message' => [
             'type' => 'string',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => '',
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
             'validation' => '',
         ],
     ],
@@ -1053,8 +1005,36 @@ return [
         ],
     ],
 
-    // flex
-    'flx1_flows' => [
+    // FLEX ----------------------------------------------------------------------------------------------------------------------
+    'blocks' => [
+        'order' => [
+            'type' => 'integer',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'components' => [
+        'name' => [
+            'type' => 'sring',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'flows' => [
         'slug' => [
             'type' => 'string',
             'validation' => '',
@@ -1068,45 +1048,125 @@ return [
             'validation' => '',
         ],
         'config' => [
-            'type' => 'json',
+            'type' => 'string',
             'validation' => '',
         ],
         'created_at' => [
-            'type' => 'string',
+            'type' => 'datetime',
             'validation' => ''
         ],
         'updated_at' => [
-            'type' => 'string',
+            'type' => 'datetime',
             'validation' => ''
         ],
     ],
-
-    'flx1_flow_statuses' => [
-        'application_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'flow_id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
+    'flow-statuses' => [
         'current_step' => [
             'type' => 'integer',
             'validation' => ''
         ],
-    ],
-
-    'flx1_step_statuses' => [
-        'flow_status_id' => [
-            'type' => 'integer',
+        'created_at' => [
+            'type' => 'datetime',
             'validation' => ''
         ],
-        'step_id' => [
-            'type' => 'integer',
+        'updated_at' => [
+            'type' => 'datetime',
             'validation' => ''
+        ],
+    ],
+    'layouts' => [
+        'name' => [
+            'type' => 'sring',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'settings' => [
+        'name' => [
+            'type' => 'string',
+            'validation' => '',
         ],
         'value' => [
             'type' => 'string',
+            'validation' => '',
+        ],
+        'context' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'spaces' => [
+        'name' => [
+            'type' => 'sring',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'steps' => [
+        'index' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'step-statuses' => [
+        'value' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
+    'subscriptions' => [
+        'name' => [
+            'type' => 'sring',
+            'validation' => '',
+        ],
+        'created_at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated_at' => [
+            'type' => 'datetime',
             'validation' => ''
         ],
     ],

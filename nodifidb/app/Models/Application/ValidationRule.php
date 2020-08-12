@@ -17,6 +17,13 @@ class ValidationRule extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_rule_id';
 
+    public function getRelated()
+    {
+        return [
+            'validations' => null,
+        ];
+    }
+
     public function validations()
     {
         return $this->hasMany('\App\Models\Application\Validation');
