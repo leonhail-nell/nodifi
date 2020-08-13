@@ -48,7 +48,7 @@ class FilteringTest extends TestCase
         try {
             $data = json_decode($response->content())->data;
         } catch(\Exception $ex) {
-            Console::warning($response->content());
+            Console::warning($response->content(), false);
         }
 
         $status = 'passing';
@@ -61,8 +61,13 @@ class FilteringTest extends TestCase
 
             foreach ($testData as $field => $values)
             {
+                $field = str_replace('_', '-', $field);
+
                 if ($field !== 'id' && !property_exists($attributes, $field)) {
-                    dump('Field not Found: ' . $field, 'In Attributes:', $attributes);
+
+                    Console::dump('Field not Found: ' . $field, false);
+                    Console::dump('In Attributes:', false); Console::dump($attributes, false);
+
                     return false;
                 }
 
@@ -78,21 +83,24 @@ class FilteringTest extends TestCase
 
         $assertion = ($status == 'passing') ? true : false;
 
-        Console::assertion("Filtering Call", $assertion);
-        Console::info("Queried Data:");
-        dump($debugData);
-        Console::info("");
+        Console::assertion("Filtering Call", $assertion, false);
+        Console::info("Queried Data:", false);
+        Console::dump($debugData, false);
+        Console::info("", false);
 
         return $assertion;
     }
 
     private function foreignKeyIsNotAllowed()
     {
-        $fkFields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
+        $fkFields = Resources::getTableColumns($this->resource, function($field) {
+            $lastThreeChars = substr($field, -3);
+            return $lastThreeChars == '_id';
+        });
 
         // no foreign keys for table
         if (empty($fkFields)) {
-            Console::info("Passing Automatically. No Foreign keys Found.");
+            Console::assertion("Passing Automatically. No Foreign keys Found.", true, false);
             return true;
         }
 
@@ -100,20 +108,21 @@ class FilteringTest extends TestCase
         $response = $this->getRequest($this->resource, null, $this->buildFilters($fields)[1]);
         $content = json_decode($response->content());
 
-        Console::info("\nForeign Keys: "); dump($fkFields);
+        Console::info("\nForeign Keys: ", false);
+        Console::dump($fkFields, false);
 
+        $assertion = false;
         if (property_exists($content, 'message')) {
             $message = $content->message;
 
             if (strpos($message, "Filter parameter") !== FALSE && strpos($message, "not allowed")) {
-                Console::assertion("Foreign key use is disabled", true);
-                return true;
+                $assertion = true;
             }
         }
 
-        dump($content);
+        Console::assertion("No FK:", $assertion, false);
 
-        return false;
+        return $assertion;
     }
 
     private function buildFilters($fields)
@@ -147,7 +156,7 @@ class FilteringTest extends TestCase
 
     private function getRandFields()
     {
-        $fields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
+        $fields = ValidatorsHelpers::getAllowedFilterParameters($this->resource);
 
         return CommonHelpers::randomize($fields);
     }

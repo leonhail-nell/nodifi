@@ -39,15 +39,20 @@ class Console
     public static function warning($string, $alwaysOutput=true) {
 
 	    Console::color($string, "\033[33m", $alwaysOutput); // yellow
-    }
-    public static function color($string, $colour, $alwaysOutput=true) {
-	    
+	}
+	public static function dump($data, $alwaysOutput=true) {
 		if ($alwaysOutput || in_array('--debug', $_SERVER['argv'], true)) {
-			
+			dump($data);
+		}
+	}
+    public static function color($string, $colour, $alwaysOutput=true) {
+
+		if ($alwaysOutput || in_array('--debug', $_SERVER['argv'], true)) {
+
 	        $whiteReset = "\033[0m";
-	
+
 	       	fwrite(STDERR, print_r($colour.$string.$whiteReset."\n", TRUE));
 		}
-		
+
     }
 }

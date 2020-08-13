@@ -16,20 +16,20 @@ class StepStatus extends FlexModel
      * @var string
      */
     protected $table = "{prefix}step_statuses";
-    
+
     protected const FOREIGN_KEY_NAME = 'step_status_id';
-    
+
     public static function foreignKeyName()
     {
         return StepStatus::FOREIGN_KEY_NAME;
     }
-    
+
     public function getRelated() {
         return [
             'flowStatus'  => 'flow-status',
             'step'        => null,
-            'flow'        => null,
-            'application' => null,
+            // 'flow'        => null,
+            // 'application' => null,
         ];
     }
 
@@ -43,31 +43,34 @@ class StepStatus extends FlexModel
         return $this->belongsTo("$this->modelPath\Step");
     }
 
-    public function flow()
-    {
-        $flowStatus = $this->flowStatus()->first();
-        if (isset($flowStatus)) {
-            // Laravel currently has no way for the child relationship to use a middle table
-            // to get a record from parent table. i.e. hasManyThrough
-            // This is an alternative approach
-            return $flowStatus->flow();
-        }
 
-        // return an empty relationship
-        return new BelongsTo($this->newQuery(), $this, '', '', '');
-    }
+    // ! NOTE: Custom relationship function doesn't work with Laravel JSON API Package.
 
-    public function application()
-    {
-        $flowStatus = $this->flowStatus()->first();
-        if (isset($flowStatus)) {
-            // Laravel currently has no way for the child relationship to use a middle table
-            // to get a record from parent table. i.e. hasManyThrough
-            // This is an alternative approach
-            return $flowStatus->application();
-        }
+    // public function flow()
+    // {
+    //     $flowStatus = $this->flowStatus()->first();
+    //     if (isset($flowStatus)) {
+    //         // Laravel currently has no way for the child relationship to use a middle table
+    //         // to get a record from parent table. i.e. hasManyThrough
+    //         // This is an alternative approach
+    //         return $flowStatus->flow();
+    //     }
 
-        // return an empty relationship
-        return new BelongsTo($this->newQuery(), $this, '', '', '');
-    }
+    //     // return an empty relationship
+    //     return new BelongsTo($this->newQuery(), $this, '', '', '');
+    // }
+
+    // public function application()
+    // {
+    //     $flowStatus = $this->flowStatus()->first();
+    //     if (isset($flowStatus)) {
+    //         // Laravel currently has no way for the child relationship to use a middle table
+    //         // to get a record from parent table. i.e. hasManyThrough
+    //         // This is an alternative approach
+    //         return $flowStatus->application();
+    //     }
+
+    //     // return an empty relationship
+    //     return new BelongsTo($this->newQuery(), $this, '', '', '');
+    // }
 }

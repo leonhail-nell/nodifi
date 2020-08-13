@@ -16,11 +16,13 @@ class Adapter extends BaseAdapter
         return $this->belongsTo();
     }
 
-    protected function flow() {
-        return $this->belongsTo();
-    }
+    // ! see note on model
 
-    protected function application() {
-        return $this->belongsTo();
-    }
+    // protected function flow() {
+    //     return $this->belongsTo();
+    // }
+
+    // protected function application() {
+    //     return $this->belongsTo();
+    // }
 }
