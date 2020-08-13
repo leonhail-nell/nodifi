@@ -26,6 +26,6 @@ return [
 
 	    // fam
 
-	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\KindsRelationshipTest.php',
+	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\RelationshipsTest.php',
     ]
 ];
