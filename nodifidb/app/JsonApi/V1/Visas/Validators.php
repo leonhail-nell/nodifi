@@ -10,6 +10,6 @@ class Validators extends BaseValidators
     protected $rules = [
         'subclass'         => 'nullable|string|max:80',
         'name'             => 'nullable|string|max:255',
-        'home_affairs_url' => 'nullable|string|max:255',
+        'home-affairs-url' => 'nullable|string|max:255',
     ];
 }

@@ -20,12 +20,19 @@ return [
 
 		// flex
 
-	    'flex-config' 		=> 'phpunit tests\Unit\Flex\ConfigurationTest.php',
-	    'flex-rel' 			=> 'phpunit tests\Unit\Flex\RelationshipsTest.php',
-	    'flex-rel-status' 	=> 'phpunit tests\Unit\Flex\StatusRelationshipTest.php',
+	    'flex-config'     => 'phpunit tests\Unit\Flex\ConfigurationTest.php',
+	    'flex-rel'        => 'phpunit tests\Unit\Flex\RelationshipsTest.php',
+		'flex-rel-status'    => 'phpunit tests\Unit\Flex\StatusRelationshipTest.php',
+		'flex-api-cud'       => 'phpunit tests\Feature\Api\CUDTest',
+		'flex-api-filtering' => 'phpunit tests\Feature\Api\FilteringTest',
+		'flex-api-included'  => 'phpunit tests\Feature\Api\IncludedResourcesTest', // fail
+		'flex-api-links'     => 'phpunit tests\Feature\Api\LinksTest',
+		'flex-api-pagination'=> 'phpunit tests\Feature\Api\PaginationTest',
+		'flex-api-sorting'   => 'phpunit tests\Feature\Api\SortingTest',
 
 	    // fam
 
-	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\RelationshipsTest.php',
+	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\RelationshipsTest.php'
+
     ]
 ];

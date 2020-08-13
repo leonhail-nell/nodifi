@@ -19,6 +19,7 @@ $factory->afterCreating(Group::class, function ($resource) {
 
     // hasMany
     $resource->applications()->save(Helper::makeResource('applications'));
+    $resource->users()->save(Helper::makeResource('users'));
 
     $resource->save();
 });

@@ -7,4 +7,15 @@ use App\JsonApi\V1\BaseAdapter;
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'validations';
+
+    // relationships
+    protected function application()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function validationRule()
+    {
+        return $this->belongsTo();
+    }
 }
