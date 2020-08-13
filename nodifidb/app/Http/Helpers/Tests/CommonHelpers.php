@@ -63,4 +63,23 @@ class CommonHelpers
     static function isWindows() {
         return strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
     }
+
+    static function dasherizeArr($array, $replace = 'keys')
+    {
+        $formattedAttr = [];
+
+        foreach ($array as $key => $value) {
+            if ($replace == 'keys') {
+                $key = str_replace('_', '-', $key);
+            } else if ($replace == 'values') {
+                $value = str_replace('_', '-', $value);
+            } else {
+                dd("Argument incorrect. Must only use [keys, values]");
+            }
+
+            $formattedAttr[$key] = $value;
+        }
+
+        return $formattedAttr;
+    }
 }

@@ -71,11 +71,16 @@ class SortingTest extends TestCase
 
         $assertion = false;
 
+        $fkFields = CommonHelpers::dasherizeArr($fkFields, 'values');
+
         // no foreign keys for table
         if (empty($fkFields)) {
+
             $assertion = true;
             Console::assertion("Passing Automatically. No Foreign keys Found.", true, false);
-        } else {
+        }
+        else {
+
             $sortFields = $this->applyRandomSorting($fkFields);
             $response = $this->getRequest($this->resource, null, $this->buildQueryParam($sortFields));
             $content = json_decode($response->content());
@@ -118,7 +123,7 @@ class SortingTest extends TestCase
     {
         $records = $model::select('id');
         foreach($this->sortFields as $field => $sorting) {
-            $records->orderBy($field, $sorting);
+            $records->orderBy(str_replace('-', '_',$field), $sorting);
         }
         // JSON API Pacakage has this behavior of sorting everything by ID in the end.
         $records = $records->orderBy('id')->get();
