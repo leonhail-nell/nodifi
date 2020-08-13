@@ -16,7 +16,7 @@ class CUDTest extends TestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = '';
+    protected $databaseSetting = 'retain';
     protected $persistentConnection = true;
     protected $useActingAs = true;
 
@@ -34,10 +34,10 @@ class CUDTest extends TestCase
         $this->resource = $resource;
 
         $id = $this->createResource();
-        $this->getResource($id);
-        $this->updateResource($id);
-        $this->deleteResource($id);
-        $this->checkForFk();
+        // $this->getResource($id);
+        // $this->updateResource($id);
+        // $this->deleteResource($id);
+        // $this->checkForFk();
     }
 
     private function createResource()
@@ -66,7 +66,7 @@ class CUDTest extends TestCase
             $id = (factory(Resources::getClass($this->resource))->create())->id;
         }
 
-        Console::assertion($message, $assertion);
+        Console::assertion($message, $assertion, false);
         $this->assertTrue($assertion);
 
         return $id;
@@ -82,7 +82,7 @@ class CUDTest extends TestCase
          * * Assert new record is created with body details
          */
 
-        $response = $this->getRequest($this->resource . "/$id");
+        $response = $this->getRequest($this->resource, $id);
 
         list($assertion, $message) = $this->checkResponse('GET', $response);
 
@@ -94,10 +94,10 @@ class CUDTest extends TestCase
             $data = $content->data;
             $assertion = $id == $data->id;
 
-            Console::info("Record ID: $id | Response Resource ID: {$data->id}");
+            Console::info("Record ID: $id | Response Resource ID: {$data->id}", false);
         }
 
-        Console::assertion($message, $assertion);
+        Console::assertion($message, $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -121,7 +121,7 @@ class CUDTest extends TestCase
             $assertion = $this->getRecord($attributes)->isNotEmpty();
         }
 
-        Console::assertion($message, $assertion);
+        Console::assertion($message, $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -139,7 +139,7 @@ class CUDTest extends TestCase
         // if the Delete is not supported, automatically pass the test.
         $assertion = ($this->hasMethodSupport($message)) ? $this->getRecord(['id' => $id])->isEmpty() : true;
 
-        Console::assertion($message, $assertion);
+        Console::assertion($message, $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -163,10 +163,11 @@ class CUDTest extends TestCase
             }
         }
 
-        Console::assertion("\nNo FK in attributes", $assertion);
+        Console::assertion("\nNo FK in attributes", $assertion, false);
 
         if (!$assertion) {
-            Console::info('Found Foreign Keys:'); dump($output);
+            Console::info('Found Foreign Keys:', false);
+            Console::dump($output, false);
         }
 
         $this->assertTrue($assertion);
@@ -185,18 +186,26 @@ class CUDTest extends TestCase
     private function hasMethodSupport($message)
     {
         if (strpos($message, "method is not supported for this route") !== FALSE) {
-            Console::info("Method supported. Automatically Passing Test.");
+            Console::assertion("Method supported. Automatically Passing Test.", true, false);
             return false;
         }
 
         return true;
     }
 
-    private function getRecord($filter)
+    private function getRecord($filters)
     {
+        // $formatedFilters = [];
+        // foreach($filters as $filter => $value) {
+        //     $filter = str_replace('-', '_', $filter);
+        //     $formatedFilters[$filter] = $value;
+        // }
+
         $model = Resources::getClass($this->resource);
 
-        return $model::where($filter)->get();
+        $filters = $this->snakerizeKeys($filters);
+
+        return $model::where($filters)->get();
     }
 
     private function getAttributesFromResponse($response)
@@ -206,5 +215,15 @@ class CUDTest extends TestCase
         $attributes = $content->data->attributes;
 
         return CommonHelpers::jsonToArray($attributes);
+    }
+
+    private function snakerizeKeys($arr) {
+        $formattedArr = [];
+        foreach($arr as $field => $value) {
+            $field = str_replace('-', '_', $field);
+            $formattedArr[$field] = $value;
+        }
+
+        return $formattedArr;
     }
 }

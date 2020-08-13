@@ -73,6 +73,7 @@ return [
         'kinds' => \App\Models\Application\Kind::class,
         'users' => \App\User::class,
         'validations' => \App\Models\Application\Validation::class,
+        'validation-rules' => \App\Models\Application\ValidationRule::class,
         'visas' => \App\Models\Application\Visa::class,
 
         // flex

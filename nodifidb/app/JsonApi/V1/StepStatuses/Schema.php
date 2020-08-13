@@ -25,20 +25,22 @@ class Schema extends BaseSchema
                     return $resource->step;
                 },
             ],
-            'flow' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->flow;
-                },
-            ],
-            'application' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->application;
-                },
-            ],
+            // ! see note on model
+
+            // 'flow' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->flow;
+            //     },
+            // ],
+            // 'application' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->application;
+            //     },
+            // ],
         ];
     }
 }
