@@ -31,7 +31,7 @@ class KindsRelationshipTest extends TenancyTestCase
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
     // Add other seeders to be run on tenant here
-    protected $seeders = [];
+    protected $seeders = ['KindsTableSeeder'];
 
     // This runs every for testFunction
     public function setUp(): void {
@@ -52,7 +52,6 @@ class KindsRelationshipTest extends TenancyTestCase
     // Add any one time initializations here
     protected function init() {
 
-        self::$kinds = new Kind();
         self::$assets = new Asset();
         self::$businesses = new Business();
         self::$expenses = new Expense();
@@ -74,12 +73,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testAssetKind()
     {
-        self::$kinds->record_type = 'assets';
-        self::$kinds->save();
+        $kinds = Kind::find(1);
 
-        $relation = self::$assets->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$assets->kind()->associate($kinds);
         self::$assets->save();
-        $inverse_relation = self::$kinds->with('assets')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('assets')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->assets);
 
@@ -93,12 +91,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testBusinessKind()
     {
-        self::$kinds->record_type = 'businesses';
-        self::$kinds->save();
+        $kinds = Kind::find(50);
 
-        $relation = self::$businesses->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$businesses->kind()->associate($kinds);
         self::$businesses->save();
-        $inverse_relation = self::$kinds->with('businesses')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('businesses')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->businesses);
 
@@ -112,12 +109,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testExpenseKind()
     {
-        self::$kinds->record_type = 'expenses';
-        self::$kinds->save();
+        $kinds = Kind::find(54);
 
-        $relation = self::$expenses->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$expenses->kind()->associate($kinds);
         self::$expenses->save();
-        $inverse_relation = self::$kinds->with('expenses')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('expenses')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->expenses);
 
@@ -131,12 +127,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testIncomeKind()
     {
-        self::$kinds->record_type = 'incomes';
-        self::$kinds->save();
+        $kinds = Kind::find(88);
 
-        $relation = self::$incomes->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$incomes->kind()->associate($kinds);
         self::$incomes->save();
-        $inverse_relation = self::$kinds->with('incomes')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('incomes')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->incomes);
 
@@ -150,12 +145,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testLiabilityKind()
     {
-        self::$kinds->record_type = 'liabilities';
-        self::$kinds->save();
+        $kinds = Kind::find(117);
 
-        $relation = self::$liabilities->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$liabilities->kind()->associate($kinds);
         self::$liabilities->save();
-        $inverse_relation = self::$kinds->with('liabilities')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('liabilities')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->liabilities);
 
@@ -169,12 +163,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testLoanKind()
     {
-        self::$kinds->record_type = 'loans';
-        self::$kinds->save();
+        $kinds = Kind::find(142);
 
-        $relation = self::$loans->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$loans->kind()->associate($kinds);
         self::$loans->save();
-        $inverse_relation = self::$kinds->with('loans')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('loans')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->loans);
 
@@ -188,12 +181,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testPersonKind()
     {
-        self::$kinds->record_type = 'people';
-        self::$kinds->save();
+        $kinds = Kind::find(148);
 
-        $relation = self::$people->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$people->kind()->associate($kinds);
         self::$people->save();
-        $inverse_relation = self::$kinds->with('people')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('people')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->people);
 
@@ -207,12 +199,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testPurchaseKind()
     {
-        self::$kinds->record_type = 'purchases';
-        self::$kinds->save();
+        $kinds = Kind::find(155);
 
-        $relation = self::$purchases->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$purchases->kind()->associate($kinds);
         self::$purchases->save();
-        $inverse_relation = self::$kinds->with('purchases')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('purchases')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->purchases);
 
@@ -226,12 +217,11 @@ class KindsRelationshipTest extends TenancyTestCase
 
     public function testReferenceKind()
     {
-        self::$kinds->record_type = 'references';
-        self::$kinds->save();
+        $kinds = Kind::find(150);
 
-        $relation = self::$references->kind()->associate(self::$kinds->find(self::$kinds->id));
+        $relation = self::$references->kind()->associate($kinds);
         self::$references->save();
-        $inverse_relation = self::$kinds->with('references')->find($relation->kind_id);
+        $inverse_relation = $kinds->with('references')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->references);
 
@@ -239,6 +229,20 @@ class KindsRelationshipTest extends TenancyTestCase
 
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
+
+        $this->assertTrue($assertion);
+    }
+    
+    public function testParentChildrenKind()
+    {
+        $kinds = Kind::find(169);
+        $relation = $kinds->with('parent','children')->find($kinds->id);
+        
+        $assertion = isset($relation->parent) && isset($relation->children);
+
+        Console::assertion("ParentChildren-Kind", $assertion, false);
+
+        // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
 
         $this->assertTrue($assertion);
     }
