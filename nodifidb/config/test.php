@@ -33,5 +33,6 @@ return [
 	    // fam
 
 	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\RelationshipsTest.php'
+
     ]
 ];
