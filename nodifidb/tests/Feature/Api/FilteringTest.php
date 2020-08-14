@@ -156,7 +156,7 @@ class FilteringTest extends TestCase
 
     private function getRandFields()
     {
-        $fields = ValidatorsHelpers::getAllowedFilterParameters($this->resource);
+        $fields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
 
         return CommonHelpers::randomize($fields);
     }

@@ -2,6 +2,8 @@
 
 namespace App\Http\Helpers\JsonApi;
 
+use App\Http\Helpers\Tests\CommonHelpers;
+
 class ValidatorsHelpers
 {
     static function getAllowedIncludePaths(String $resource)
@@ -16,7 +18,7 @@ class ValidatorsHelpers
         return $allowedIncludePaths;
     }
 
-    static function getAllowedFilterParameters(String $resource, $blacklist = [])
+    static function getAllowedFilteringParameters(String $resource, $blacklist = [])
     {
         return self::getAllowedParamWithoutFK($resource, $blacklist);
     }
@@ -26,13 +28,13 @@ class ValidatorsHelpers
         return self::getAllowedParamWithoutFK($resource, $blacklist);
     }
 
-    static function getAllowedParamWithoutFK($resource, $blacklist) {
-        $fields = Resources::getTableColumns($resource, function($field) use ($blacklist) {
+    static function getAllowedParamWithoutFK($resource, $blacklist = [])
+    {
+        $fields = Resources::getTableColumns($resource, function ($field) use ($blacklist) {
             $lastThreeChars = substr($field, -3);
-
             return $lastThreeChars !== '_id' && !in_array($field, $blacklist);
         });
 
-        return $fields;
+        return CommonHelpers::dasherizeArr($fields, 'values');
     }
 }
