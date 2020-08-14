@@ -41,17 +41,20 @@ class SortingTest extends TestCase
 
     private function sortTest($model)
     {
-        $responseData = array_values($this->getSortedAPIResponse());
-        $recordsData = array_values($this->getSortedRecords($model, count($responseData)));
+        list($responseData, $responseId) = array_values($this->getSortedAPIResponse());
+        // $responseData = array_values($this->getSortedAPIResponse());
+        $recordsData = array_values($this->getSortedRecords($model, count($responseId)));
 
-        Console::info("IDs from Response:", false);
-        Console::dump(implode(',', $responseData), false);
+        Console::info("Data from Response:", false);
+        // Console::dump($responseData, false);
+        Console::dump($responseData, false);
+        // Console::dump(implode(',', $responseData), false);
 
-        $assertion = $responseData == $recordsData;
+        $assertion = $responseId == $recordsData;
 
         if (!$assertion) {
             Console::info("Response Data:", false);
-            Console::dump($responseData, false);
+            Console::dump($responseId, false);
             Console::info("Records Data:", false);
             Console::dump($recordsData, false);
             Console::info("Sorted Records Data:", false);
@@ -108,15 +111,45 @@ class SortingTest extends TestCase
 
     private function getSortedApiResponse()
     {
+        // $this->sortFields = ["phone" => "desc", "email" => "desc"];
+
         $response = $this->getRequest($this->resource, null, $this->buildQueryParam($this->sortFields));
+
         $content = json_decode($response->content());
         $data = $content->data;
 
-        $sortedRecordIds = array_map(function($record) {
-            return intval($record->id);
-        }, $data);
+        $sortdata = array_keys($this->sortFields);
 
-        return $sortedRecordIds;
+        if (!array_key_exists('id', $sortdata)) {
+            array_push($sortdata, 'id');
+        }
+
+        $sortedRecordData = array();
+        $sortedRecordIds = array();
+
+        foreach ($data as $key => $value) {
+
+            $attributes = (array) $value->attributes;
+            $sortedRecordData[] = array_merge(array('id'=>$value->id), $attributes);
+        }
+
+        foreach ($sortedRecordData as $key => $sort) {
+
+            foreach ($sort as $k => $value) {
+
+                if ($k == 'id') {
+                    $sortedRecordIds[] = (int) $value;
+                }
+
+                if (!in_array($k, $sortdata)) {
+
+                    unset($sortedRecordData[$key][$k]);
+                }
+
+            }
+        }
+
+        return array($sortedRecordData, $sortedRecordIds);
     }
 
     private function getSortedRecords($model, $limit)
