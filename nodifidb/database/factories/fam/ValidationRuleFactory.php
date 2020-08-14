@@ -9,7 +9,10 @@ use Faker\Generator as Faker;
 $factory->define(ValidationRule::class, function (Faker $faker) {
     return [
         'resource' => $faker->randomElement(['applications', 'loans', 'addresses']),
+        'strict' => $faker->randomElement([0, 1]),
+        'level' => $faker->randomElement(['record', 'field']),
         'name' => $faker->name,
+        'value' => $faker->sentence(),
         'validator' => $faker->sentence(),
         'data' => json_encode([
             'name' => 'rule'

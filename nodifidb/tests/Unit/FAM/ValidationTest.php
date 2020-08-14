@@ -59,7 +59,7 @@ class ValidationTest extends TestCase
     {
         parent::setUp();
         
-        $this->domain = "{$this->subDomain}.nodifidb.test";
+		$this->domain = $this->subDomain .".". config('tenancy.central_domain');
 
         try {
             $tenant = tenancy()->findByDomain($this->domain);
@@ -125,6 +125,20 @@ class ValidationTest extends TestCase
         $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find(1);
         
         $assertion = isset($relation->field) && isset($inverse_relation->validations);
+			
+		// START - Dave's temporary testing code //////////////////////////////////////////////////	
+		
+		Console::alert(isset($inverse_relation->validations));
+		Console::warning($inverse_relation->validations);
+       
+       	if ($assertion) {
+			Console::info("Field:", false);
+			Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
+			Console::info("Validation:", false);
+			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
+		}
+		
+		// END - Dave's temporary testing code //////////////////////////////////////////////////	
        
         // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
         // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";

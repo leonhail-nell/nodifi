@@ -973,11 +973,15 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
-        'validatable-id' => [
-            'type' => 'integer',
+        'rule-name' => [
+            'type' => 'string',
             'validation' => '',
         ],
-        'rule-name' => [
+        'rule-resource' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'rule-level' => [
             'type' => 'string',
             'validation' => '',
         ],
@@ -1003,7 +1007,19 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
+        'strict' => [
+            'type' => 'boolean',
+            'validation' => '',
+        ],
+        'level' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
         'name' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'value' => [
             'type' => 'string',
             'validation' => '',
         ],

@@ -14,7 +14,9 @@ $factory->define(Validation::class, function (Faker $faker) {
         // 'validation_rule_id' => Helper::makeResource('validation-rules')->id, // cannot be null
         'validatable_type' => $faker->word,
         'validatable_id' => $faker->randomDigit,
-        'rule' => $faker->sentence(),
+        'rule_name' => $faker->sentence(),
+        'rule_resource' => $faker->randomElement(['applications', 'loans', 'addresses']),
+        'rule_level' => $faker->randomElement(['record', 'field']),
         'passed' => $faker->randomElement([0, 1]),
         'message' => $faker->sentence(),
     ];

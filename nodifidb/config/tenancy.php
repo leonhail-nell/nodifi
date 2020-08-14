@@ -75,7 +75,6 @@ return [
      * Central domains (hostnames), e.g. domains which host landing pages, sign up pages, etc. - dave added this (initially for use in unit tests) note that exempt_domains is an original setting used by the package (and ATM has the same value (within the array), but this may change, and if so, it wont break our unit tests as they will use the central_domain setting).
      */
     'central_domain' => env('CENTRAL_DOMAIN', 'dat.test'),
-
     /**
      * Exempt domains (hostnames), e.g. domains which host landing pages, sign up pages, etc.
      */
