@@ -44,12 +44,18 @@ class Role extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'role_id';
 
-    public static function getRelated()
+    public function getRelated()
     {
         return [
+            'user' => null,
         ];
     }
-    
+
+    public function user()
+    {
+        return $this->hasOne('\App\User');
+    }
+
     public static function foreignKeyName()
     {
         return Role::FOREIGN_KEY_NAME;

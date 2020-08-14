@@ -38,9 +38,17 @@ class Group extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'group_id';
 
+    public function getRelated()
+    {
+        return [
+            'users'        => null,
+            'applications' => null,
+        ];
+    }
+
     public function users()
     {
-        return $this->belongsToMany('\App\User');
+        return $this->belongsToMany('\App\User', 'group_user');
     }
 
     public function applications()
@@ -48,13 +56,13 @@ class Group extends Model
         return $this->hasMany('\App\Models\Application\Application');
     }
 
-    public static function getRelated()
-    {
-        return [];
-    }
-    
     public static function foreignKeyName()
     {
         return Group::FOREIGN_KEY_NAME;
+    }
+
+    public function createdBy()
+    {
+        return $this->belongsTo('\App\User', 'created_by_user_id');
     }
 }

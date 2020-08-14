@@ -88,15 +88,26 @@ class Purchase extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'purchase_id';
 
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+            'kind'        => null,
+        ];
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
+    
+    /**
+     * Return kind attached
+     */
 
-    public static function getRelated()
+    public function kind()
     {
-        return [
-        ];
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
     
     public static function foreignKeyName()

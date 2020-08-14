@@ -43,60 +43,67 @@ class Kind extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'kind_id';
 
+    public function getRelated()
+    {
+        return [
+            'parent' => null,
+            'children' => null,
+        ];
+    }
 
-    /*
-        // dave note : disabling this for now. Thinking we will just store kinds as strings. Will be subject to testing.
-
-        public function loans()
-        {
-            return $this->hasMany('\App\Loan');
-        }
-        public function people()
-        {
-            return $this->hasMany('\App\Person');
-        }
-        public function businesses()
-        {
-            return $this->hasMany('\App\Business');
-        }
-        public function purchases()
-        {
-            return $this->hasMany('\App\Purchase');
-        }
-        public function assets()
-        {
-            return $this->hasMany('\App\Asset');
-        }
-        public function liabilities()
-        {
-            return $this->hasMany('\App\Liability');
-        }
-        public function incomes()
-        {
-            return $this->hasMany('\App\Income');
-        }
-        public function expenses()
-        {
-            return $this->hasMany('\App\Expense');
-        }
-    */
+    public function loans()
+    {
+        return $this->hasMany('\App\Models\Application\Loan');
+    }
+    
+    public function people()
+    {
+        return $this->hasMany('\App\Models\Application\Person');
+    }
+    
+    public function businesses()
+    {
+        return $this->hasMany('\App\Models\Application\Business');
+    }
+    
+    public function purchases()
+    {
+        return $this->hasMany('\App\Models\Application\Purchase');
+    }
+    
+    public function assets()
+    {
+        return $this->hasMany('\App\Models\Application\Asset');
+    }
+    
+    public function liabilities()
+    {
+        return $this->hasMany('\App\Models\Application\Liability');
+    }
+    
+    public function incomes()
+    {
+        return $this->hasMany('\App\Models\Application\Income');
+    }
+    
+    public function expenses()
+    {
+        return $this->hasMany('\App\Models\Application\Expense');
+    }
+    
+    public function references()
+    {
+        return $this->hasMany('\App\Models\Application\Reference');
+    }
+    
+    public function parent() {
+        return $this->belongsTo(Kind::class, 'parent_kind_id');
+    }
 
     public function children() {
         return $this->hasMany(Kind::class, 'parent_kind_id');
     }
 
-    public function parent() {
-        return $this->belongsTo(Kind::class, 'parent_kind_id');
-    }
-
-    public static function getRelated()
-    {
-        return [
-            'kind|parent',
-            'kind|children'
-        ];
-    }
-    
     public static function foreignKeyName()
     {
         return Kind::FOREIGN_KEY_NAME;

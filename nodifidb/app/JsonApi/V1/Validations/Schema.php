@@ -2,56 +2,29 @@
 
 namespace App\JsonApi\V1\Validations;
 
-use Neomerx\JsonApi\Schema\SchemaProvider;
-use Illuminate\Support\Facades\Config;
-use Neomerx\JsonApi\Contracts\Schema\SchemaFactoryInterface;
+use App\JsonApi\V1\BaseSchema;
 
-class Schema extends SchemaProvider
+class Schema extends BaseSchema
 {
-
-    /**
-     * @var string
-     */
     protected $resourceType = 'validations';
 
-    /**
-     * @var \App\Http\Helpers\JsonApi\Schema
-     */
-    protected $schemaHelper;
-
-    public function __construct(SchemaFactoryInterface $factory)
+    public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        parent::__construct($factory);
-        $this->schemaHelper = new \App\Http\Helpers\JsonApi\Schema();
-    }
-
-    /**
-     * @param $resource
-     *      the domain record being serialized.
-     * @return string
-     */
-    public function getId($resource)
-    {
-        return (string) $resource->getRouteKey();
-    }
-
-    /**
-     * @param $resource
-     *      the domain record being serialized.
-     * @return array
-     */
-    public function getAttributes($resource)
-    {
-        $fields = Config::get('jsonapi-v1-schema.validations');
-        return $this->schemaHelper->configFields($fields, $resource);
-    }
-
-    /**
-     * This resource has no self or related links as it is not
-     * directly accessible.
-     */
-    public function getResourceLinks($resource)
-    {
-        return [];
+        return [
+            'application' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->application;
+                },
+            ],
+            'validation-rule' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->validationRule;
+                },
+            ],
+        ];
     }
 }

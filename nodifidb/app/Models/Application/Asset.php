@@ -67,6 +67,23 @@ class Asset extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'asset_id';
 
+    public static function foreignKeyName()
+    {
+        return Asset::FOREIGN_KEY_NAME;
+    }
+
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+            'businesses'  => null,
+            'people'      => null,
+            'address'     => null,
+            'incomes'     => null,
+            'liabilities' => null,
+        ];
+    }
+
     /**
      * Return Application attached
      */
@@ -130,23 +147,12 @@ class Asset extends Model
         return $this->morphedByMany('\App\Models\Application\Expense', 'assetable');
     }
 
-    public static function getRelated()
-    {
-        return [
-        ];
-    }
-    
-    public static function foreignKeyName()
-    {
-        return Asset::FOREIGN_KEY_NAME;
-    }
-
     /**
-     * Return type attached
+     * Return kinds attached
      */
 
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind', 'kind_id');
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
 }

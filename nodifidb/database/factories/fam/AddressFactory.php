@@ -1,0 +1,36 @@
+<?php
+
+use App\Models\Application\Address;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use Faker\Generator as Faker;
+
+$factory->define(Address::class, function (Faker $faker) {
+    return [
+        'street_number' => $faker->randomDigit,
+        'street_name' => $faker->streetName,
+        'street_type' => $faker->streetSuffix,
+        'suburb' => $faker->city,
+        'state' => $faker->state,
+        'postcode' => $faker->postcode,
+        'country' => $faker->country,
+    ];
+});
+
+$factory->afterCreating(Address::class, function ($resource, $faker) {
+
+    // belongsTo
+    $resource->application()->associate(Helper::makeResource('applications'));
+    $resource->location()->associate(Helper::makeResource('locations'));
+
+    // hasMany
+    $resource->references()->save(Helper::makeResource('references'));
+    $resource->assets()->save(Helper::makeResource('assets'));
+    $resource->expenses()->save(Helper::makeResource('expenses'));
+    $resource->incomes()->save(Helper::makeResource('incomes'));
+    $resource->occupancies()->save(Helper::makeResource('occupancies'));
+
+    // morphedByMany
+    $resource->businesses()->save(Helper::makeResource('businesses'));
+
+    $resource->save();
+});

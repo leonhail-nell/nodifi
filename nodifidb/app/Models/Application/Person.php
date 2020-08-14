@@ -88,6 +88,23 @@ class Person extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'people_id';
 
+    public function getRelated()
+    {
+        return [
+            'application'      => null,
+            'addresses'        => null,
+            'incomes'          => null,
+            'assets'           => null,
+            'liabilities'      => null,
+            'expenses'         => null,
+            'occupancies'      => null,
+            'references'       => null,
+            'parentBusinesses' => 'parent-businesses',
+            'parentLoans'      => 'parent-loans',
+            'kind'             => null,
+        ];
+    }
+
     /**
      * Return application this person belongs to
      */
@@ -181,13 +198,14 @@ class Person extends Model
         return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
             ->withPivot('role_id');
     }
+    
+    /**
+     * Return kind attached
+     */
 
-    public static function getRelated()
+    public function kind()
     {
-        return [
-            'occupancies',
-            'references',
-        ];
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
     
     public static function foreignKeyName()

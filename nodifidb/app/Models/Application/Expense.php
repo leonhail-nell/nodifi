@@ -71,6 +71,19 @@ class Expense extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'expense_id';
 
+    public function getRelated()
+    {
+        return [
+            'application' => null,
+            'businesses'  => null,
+            'people'      => null,
+            'address'     => null,
+            'assets'      => null,
+            'liabilities' => null,
+            'kind'        => null,
+        ];
+    }
+
     /**
      * Return Application attached
      */
@@ -125,10 +138,13 @@ class Expense extends Model
         return $this->morphedByMany('\App\Models\Application\Liability', 'expenseable');
     }
 
-    public static function getRelated()
+    /**
+     * Return kind attached
+     */
+
+    public function kind()
     {
-        return [
-        ];
+        return $this->belongsTo('\App\Models\Application\Kind');
     }
     
     public static function foreignKeyName()

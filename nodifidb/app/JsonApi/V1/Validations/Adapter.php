@@ -2,46 +2,20 @@
 
 namespace App\JsonApi\V1\Validations;
 
-use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
-use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
+use App\JsonApi\V1\BaseAdapter;
 
-class Adapter extends AbstractAdapter
+class Adapter extends BaseAdapter
 {
+    protected $resourceType = 'validations';
 
-    /**
-     * Mapping of JSON API attribute field names to model keys.
-     *
-     * @var array
-     */
-    protected $attributes = [];
-
-    /**
-     * Mapping of JSON API filter names to model scopes.
-     *
-     * @var array
-     */
-    protected $filterScopes = [];
-
-    /**
-     * Adapter constructor.
-     *
-     * @param StandardStrategy $paging
-     */
-    public function __construct(StandardStrategy $paging)
+    // relationships
+    protected function application()
     {
-        parent::__construct(new \App\Models\Application\Validation(), $paging);
+        return $this->belongsTo();
     }
 
-    /**
-     * @param Builder $query
-     * @param Collection $filters
-     * @return void
-     */
-    protected function filter($query, Collection $filters)
+    protected function validationRule()
     {
-        $this->filterWithScopes($query, $filters);
+        return $this->belongsTo();
     }
-
 }
