@@ -30,15 +30,20 @@ $factory->afterCreating(Business::class, function ($resource) {
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
     // morphedByMany
-    $resource->businesses()->save(Helper::makeResource('businesses'));
     $resource->addresses()->save(Helper::makeResource('addresses'));
     $resource->incomes()->save(Helper::makeResource('incomes'));
     $resource->assets()->save(Helper::makeResource('assets'));
     $resource->liabilities()->save(Helper::makeResource('liabilities'));
     $resource->expenses()->save(Helper::makeResource('expenses'));
-    $resource->people()->save(Helper::makeResource('people'));
-    $resource->parentLoans()->save(Helper::makeResource('loans'));
-    $resource->assets()->save(Helper::makeResource('assets'));
+
+    // ! [FLEX1-569]
+    // $resource->people()->save(Helper::makeResource('people'));
+    // $resource->businesses()->save(Helper::makeResource('businesses'));
+    // $resource->parentBusinesses()->save(Helper::makeResource('businesses'));
+    // $resource->parentLoans()->save(Helper::makeResource('loans'));
+    $resource->parentParts()->save(Helper::makeResource('parts'));
+    $resource->childParts()->save(Helper::makeResource('parts'));
+
 
     $resource->save();
 });
