@@ -647,6 +647,12 @@ return [
             'validation' => ''
         ],
     ],
+    'parts' => [
+        'kind-id' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+    ],
     'people' => [
         'first-name' => [
             'type' => 'string',
@@ -665,7 +671,7 @@ return [
             'validation' => ''
         ],
         'number-of-dependants' => [
-            'type' => 'interger',
+            'type' => 'integer',
             'validation' => ''
         ],
         'age-of-dependants' => [

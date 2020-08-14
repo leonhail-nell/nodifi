@@ -91,6 +91,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             // $relation->hasMany('businesses');
             // $relation->hasMany('people');
             // $relation->hasMany('references');
+            $relation->hasMany('childParts');
             $relation->hasOne('kind');
         });
 
@@ -106,6 +107,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             // ! [FLEX1-569]
             // $relation->hasMany('parent-businesses', 'businesses');
             // $relation->hasMany('parent-loans', 'loans');
+            $relation->hasMany('parentParts');
             $relation->hasOne('kind');
         });
 
@@ -121,6 +123,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             // $relation->hasMany('businesses');
             // $relation->hasMany('parent-businesses', 'businesses');
             // $relation->hasMany('parent-loans', 'loans');
+            $relation->hasMany('parentParts');
+            $relation->hasMany('childParts');
             $relation->hasOne('kind');
         });
 
@@ -129,6 +133,17 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasOne('address');
             $relation->hasOne('person');
             $relation->hasOne('kind');
+            $relation->hasMany('parentParts');
+        });
+
+        $api->resource('parts')->relationships(function ($relation) {
+            $relation->hasOne('parent');
+            $relation->hasOne('child');
+            $relation->hasOne('parent-loan', 'parentLoan');
+            $relation->hasOne('parent-business', 'parentBusiness');
+            $relation->hasOne('child-business', 'childBusiness');
+            $relation->hasOne('child-person', 'childPerson');
+            $relation->hasOne('child-reference', 'childReference');
         });
 
         // Secondary Objects
