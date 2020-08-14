@@ -98,6 +98,8 @@ class FilteringTest extends TestCase
             return $lastThreeChars == '_id';
         });
 
+        $fkFields = CommonHelpers::dasherizeArr($fkFields, 'values');
+
         // no foreign keys for table
         if (empty($fkFields)) {
             Console::assertion("Passing Automatically. No Foreign keys Found.", true, false);
@@ -135,7 +137,8 @@ class FilteringTest extends TestCase
             $strFilter = [];
             while($randRow > 0)
             {
-                $value = $this->data[$randRow--]->$field;
+                $tableField = str_replace('-', '_', $field);
+                $value = $this->data[$randRow--]->$tableField;
 
                 if (is_null($value)) {
                     continue;
