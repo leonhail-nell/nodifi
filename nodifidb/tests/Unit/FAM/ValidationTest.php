@@ -100,13 +100,13 @@ class ValidationTest extends TenancyTestCase
         ValidationEngine::validateApplication($application);
         $validation = Validation::first();
 
-        $relation = $validation->validationRule()->first()->field()->associate($fields->find(166));
+        $relation = $validation->validationRule()->first()->field()->associate($fields->find($fields->id));
         $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find($validation_rule->id);
 
         $validation_record = $inverse_relation->toArray();
         $relation_record = $relation->toArray();
 
-        $assertion = isset($validation_record['validations']) && isset($relation_record['field']);
+        $assertion = !empty($validation_record['validations']) && !empty($relation_record['field']);
 
        	if ($assertion) {
 
