@@ -27,7 +27,8 @@ class AdapterHelpers
 
         foreach ($fields as $field)
         {
-            $filter = $filters->get($field);
+            $filterField = str_replace('_', '-', $field);
+            $filter = $filters->get($filterField);
 
             if (isset($filter))
             {
