@@ -1,11 +1,13 @@
 <?php
 
-namespace Tests\Unit\Fam;
+namespace Tests\Unit\FAM;
 
-use Tests\TestCase;
+use Tests\TenancyTestCase;
+use App\Http\Helpers\Console;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\URL;
+use App\Http\Helpers\JsonApi\ValidatorsHelpers;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
@@ -17,321 +19,301 @@ use App\Models\Flex\Flow;
 
 use App\Nodifi\ValidationEngine\ValidationEngine;
 
-use Database\Seeds\Flex\V1\Flows\Flex1Test1\Seeder as Flex1Test1Seeder;
-
-use App\Http\Helpers\Console;
-
-class ValidationTest extends TestCase
+class ValidationTest extends TenancyTestCase
 {
-    use RefreshDatabase;
-    
-    
-    protected $tenant;
-    protected $domain;
-    protected $subDomain = 'phpunit';
-    // May Add other seeder classes here for tenant
-    protected $seeders = ['LocalUserSeeder', 'FlexSeeder','FieldsTableSeeder','TestLocalFieldFlowSeeder'];
-    
-    /**
-     * @param String $databaseSetting This runs AFTER all the TESTS
-     * null - removes all data
+    // See other Variables in Parent Class
+
+	/**
+     * Can be set to refresh / delete
+     * null - recreates database. basically cleans it up
      * retain - retains data
      * delete - deletes tenant and database
      */
     protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
-    // Set to true if you encouter it.
+    // Set this to true if you encouter it.
     protected $persistentConnection = false;
+    // Add other seeders to be run on tenant here
+    protected $seeders = ['DatabaseSeeder','FlexSeeder', 'FieldsTableSeeder', 'TestLocalFieldFlowSeeder'];
 
-    // MYSQL's default max connections is 151
-    // const DEFAULT_MAX_CONNECTIONS = 151;
-    // const MAX_CONNECTIONS = 1000;
-    
     const kindId_RequiredByKinds = 14;
     const kindId_IfThenElseCondition = 3;
-    
+    const field = 'being_sold_traded';
+    const validate = 'being_sold_traded_required';
+
     private $headers = [
         'Accept' => 'application/vnd.api+json',
         'Content-Type' => 'application/vnd.api+json'
     ];
-    
-    public function setUp(): void
+
+    protected $resource;
+    protected $sortFields;
+
+
+    public function testStart()
     {
-        parent::setUp();
-        
-		$this->domain = $this->subDomain .".". config('tenancy.central_domain');
-
-        try {
-            $tenant = tenancy()->findByDomain($this->domain);
-            
-        } catch(\Exception $ex) {
-            $tenant = tenancy()->create($this->domain);
-        }
-
-        tenancy()->initialize($tenant);
-
-        $this->tenant = $tenant;
-        
-        URL::forceRootUrl("http://".$this->domain);
+        $this->start();
     }
-    
-    public function testStart(){
-        $this->artisan('tenants:migrate-fresh', ['--tenants' => $this->tenant['id']]);
-        $this->artisan('tenants:seed', ['--tenants' => $this->tenant['id']]);
-        
-        foreach($this->seeders as $seeder) {
-            $this->artisan('tenants:seed', ['--class' => $seeder, '--tenants' => $this->tenant['id']]);
-        }
-        
-        Console::info("************ Tenant ({$this->domain}) Started ************************");
 
-        $this->assertTrue(true);
-    }
-    
+    // ****** Add your testFunctions here ******************************
+
     public function testFieldValidationRuleRelationship()
-    {   
+    {
         $fields = Field::get();
         $validationRules = ValidationRule::get();
-        
+
         $fields[0]->validationRules()->save($validationRules[0]);
         $validationRules[1]->field()->associate($fields[1]);
-        
-        $validationRule = $fields[0]->validationRules()->get()->where('field_id',$validationRules[0]->field_id);
-        $field = $validationRules[1]->field()->get()->where('id',$fields[1]->id);
-        
+
+        $validationRule = $fields[0]->validationRules()->get()->where('field_id', $validationRules[0]->field_id);
+        $field = $validationRules[1]->field()->get()->where('id', $fields[1]->id);
+
         $assertion = $validationRule->isNotEmpty() && $field->isNotEmpty();
 
-        Console::assertion("Field-ValidationRule Relationship", $assertion);
+        if ($assertion) {
+            Console::info("Validation Rule:", false);
+            Console::log(json_encode($validationRule->toArray(), JSON_PRETTY_PRINT), false);
+            Console::info("Field:", false);
+            Console::log(json_encode($field->toArray(), JSON_PRETTY_PRINT), false);
+        }
+
+        Console::assertion("Field-ValidationRule Relationship", $assertion, false);
 
         $this->assertTrue($assertion);
     }
-    
+
     public function testFieldValidationRelationship()
-    {  
-        $fields = Field::get();
-        
+    {
+        // $fields = Field::get();
+
+        $fields = Field::where('name', self::field)->first();
+        $validation_rule = ValidationRule::where('name', self::validate)->first();
+
         $application = new Application();
         $application->save();
-        
+
         $asset = new Asset();
         $asset->application_id = $application->id;
         $asset->kind_id = self::kindId_RequiredByKinds;
         $asset->save();
-        
+
         ValidationEngine::validateApplication($application);
         $validation = Validation::first();
-         
-        $relation = $validation->validationRule()->first()->field()->associate($fields->find(1));
-        $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find(1);
-        
-        $assertion = isset($relation->field) && isset($inverse_relation->validations);
-			
-		// START - Dave's temporary testing code //////////////////////////////////////////////////	
-		
-		Console::alert(isset($inverse_relation->validations));
-		Console::warning($inverse_relation->validations);
-       
-       	if ($assertion) {
-			Console::info("Field:", false);
-			Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
-			Console::info("Validation:", false);
-			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
-		}
-		
-		// END - Dave's temporary testing code //////////////////////////////////////////////////	
-       
-        // echo "\n".json_encode($relation->toArray(), JSON_PRETTY_PRINT)."\n";
-        // echo "\n".json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT)."\n";
 
-        Console::assertion("Field-Validation Relationship", $assertion);
+        $relation = $validation->validationRule()->first()->field()->associate($fields->find(166));
+        $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find($validation_rule->id);
+
+        $validation_record = $inverse_relation->toArray();
+        $relation_record = $relation->toArray();
+
+        $assertion = isset($validation_record['validations']) && isset($relation_record['field']);
+
+       	if ($assertion) {
+
+            Console::info("Field:", false);
+            Console::log(json_encode($validation_record['validations'], JSON_PRETTY_PRINT), false);
+            Console::info("Validation:", false);
+            Console::log(json_encode($relation_record['field'], JSON_PRETTY_PRINT), false);
+		}
+
+        Console::assertion("Field-Validation Relationship", $assertion, false);
 
         $this->assertTrue($assertion);
     }
-    
+
     public function testValidatorRequiredByKinds()
     {
         $application = new Application();
         $application->save();
-        
+
         $asset = new Asset();
         $asset->application_id = $application->id;
         $asset->asset_description = "Test Assets RequiredByKinds Validator";
         $asset->kind_id = self::kindId_RequiredByKinds;
         $asset->save();
-        
+
         $kind = Kind::find(self::kindId_RequiredByKinds);
-        
+
         $required_fields = array();
         $returned_fields_error = array();
-        
+
         ValidationEngine::validateApplication($application);
-        
-        $selectedValidationRules = ValidationRule::where('data','like','%14%')
-                                                         ->where('validator','RequiredByKinds')
-                                                         ->get();
-        
+
+        $selectedValidationRules = ValidationRule::where('data', 'like', '%14%')
+            ->where('validator', 'RequiredByKinds')
+            ->get();
+
         foreach ($selectedValidationRules as $rules) {
             $field_name = $rules->field()->first()->name;
-            if($asset->$field_name == null)
-                array_push($required_fields,$field_name);
+            if ($asset->$field_name == null)
+                array_push($required_fields, $field_name);
         }
-        
-        $failedValidations = Validation::where('passed',0)
-                                               ->where('application_id',$application->id)
-                                               ->get();
-        
+
+        $failedValidations = Validation::where('passed', 0)
+            ->where('application_id', $application->id)
+            ->get();
+
         foreach ($failedValidations as $fail) {
             $field_name = $fail->validationRule()->first()->field()->first()->name;
-            array_push($returned_fields_error,$field_name);
+            array_push($returned_fields_error, $field_name);
         }
-        
+
         $assertion = count($required_fields) === count($returned_fields_error);
-        
-        Console::info("\nResource: Assets - ".$kind->name);
-        Console::info('[GET] URL: /api/v1/applications/'.$application->id.'/validate');
-        Console::info('[GET] URL: /api/v1/applications/'.$application->id.'/validations');
-        
-        Console::log("Asset:");
-        dump($asset->application()->associate($application)->toArray());
-        
-        Console::log("Validation Rule:");
-        dump($selectedValidationRules->pluck('name')->toArray());
-        
-        $response = $this->getJson('/api/v1/applications/'.$application->id.'/validations', $this->headers);
-        
-        Console::log("Response:");
-        dump(json_decode($response->content()));
-        
-        Console::assertion("Validator RequiredByKinds", $assertion);
-        
+
+        $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
+        $validationRecordData = CommonHelpers::formatAPIResponse($response, ['rulename','passed','message','created-at']);
+
+        if ($assertion) {
+
+            Console::log("\nResource: Assets - " . $kind->name, false);
+            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validate', false);
+            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validations', false);
+
+            Console::log("Asset:", false);
+            Console::log(json_encode($asset->application()->associate($application)->toArray(), JSON_PRETTY_PRINT), false);
+
+            Console::log("Validation Rule:", false);
+            Console::log(json_encode($selectedValidationRules->pluck('name')->toArray(), JSON_PRETTY_PRINT), false);
+
+            Console::log("API Response:", false);
+            Console::log(json_encode($validationRecordData, JSON_PRETTY_PRINT), false);
+        }
+
+        Console::assertion("Validator RequiredByKinds", $assertion, false);
+
         $this->assertTrue($assertion);
     }
-    
+
     public function testValidatorIfThenElseCondition()
     {
         $application = new Application();
         $application->save();
-        
+
         $asset = new Asset();
         $asset->application_id = $application->id;
         $asset->kind_id = self::kindId_IfThenElseCondition;
         $asset->asset_description = "Test Assets IfThenElseCondition Validator";
         $asset->financial_institution = 'Other Institution';
         $asset->save();
-        
+
         $kind = Kind::find(self::kindId_IfThenElseCondition);
-        
+
         $required_fields = array();
         $returned_fields_error = array();
-        
+
         ValidationEngine::validateApplication($application);
-        
-        $selectedValidationRules = ValidationRule::where('data','like','%3%')
-                                                         ->where('validator','IfThenElseCondition')
-                                                         ->get();
-        
+
+        $selectedValidationRules = ValidationRule::where('data', 'like', '%3%')
+            ->where('validator', 'IfThenElseCondition')
+            ->get();
+
         foreach ($selectedValidationRules as $rules) {
             $field_name = $rules->field()->first()->name;
-            if($asset->$field_name == null)
-                array_push($required_fields,$field_name);
+            if ($asset->$field_name == null)
+                array_push($required_fields, $field_name);
         }
-        
-        $failedValidations = Validation::where('passed',0)
-                                               ->where('application_id',$application->id)
-                                               ->get();
-        
+
+        $failedValidations = Validation::where('passed', 0)
+            ->where('application_id', $application->id)
+            ->get();
+
         foreach ($failedValidations as $fail) {
             $field_name = $fail->validationRule()->first()->field()->first()->name;
-            array_push($returned_fields_error,$field_name);
+            array_push($returned_fields_error, $field_name);
         }
-        
+
         $assertion = count($required_fields) === count($returned_fields_error);
-        
-        Console::info("\nResource: Assets - ".$kind->name);
-        Console::info('[GET] URL: /api/v1/applications/'.$application->id.'/validate');
-        Console::info('[GET] URL: /api/v1/applications/'.$application->id.'/validations');
-        
-        Console::log("Asset:");
-        dump($asset->application()->associate($application)->toArray());
-        
-        Console::log("Validation Rule:");
-        dump($selectedValidationRules->pluck('name')->toArray());
-        
-        $response = $this->getJson('/api/v1/applications/'.$application->id.'/validations', $this->headers);
-        
-        Console::log("Response:");
-        dump(json_decode($response->content()));
-        
-        Console::assertion("Validator IfThenElseCondition", $assertion);
-        
+
+        $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
+        $validationRecordData  = CommonHelpers::formatAPIResponse($response, ['rulename','passed','message','created-at']);
+
+        if ($assertion) {
+
+            Console::log("\nResource: Assets - " . $kind->name, false);
+            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validate', false);
+            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validations', false);
+
+            Console::log("Asset:", false);
+            Console::log(json_encode($asset->application()->associate($application)->toArray(), JSON_PRETTY_PRINT), false);
+
+            Console::log("Validation Rule:", false);
+            Console::log(json_encode($selectedValidationRules->pluck('name')->toArray(), JSON_PRETTY_PRINT), false);
+
+            Console::log("API Response:", false);
+            Console::log(json_encode($validationRecordData, JSON_PRETTY_PRINT), false);
+
+        }
+
+        Console::assertion("Validator IfThenElseCondition", $assertion, false);
+
         $this->assertTrue($assertion);
     }
-    
-    public function testFieldFlowRelationship(){
-        
+
+    public function testFieldFlowRelationship()
+    {
+
         $fields = Field::get();
         $flows = Flow::get();
-        
+
         $flows[0]->fields()->save($fields[0]);
         $fields[1]->flows()->save($flows[1]);
 
         $flow = $fields[0]->flows()->get()->where('slug', $flows[0]->slug);
         $field = $flows[1]->fields()->get()->where('name', $fields[1]->name);
 
+        $flowRecord = $flow->map->only(['id', 'slug', 'controller']);
+        $fieldRecord = $field->map->only(['id', 'record_type', 'name']);
+
         $assertion = $field->isNotEmpty() && $flow->isNotEmpty();
 
-        Console::assertion("Flow-Field Relationship", $assertion);
+        if ($assertion) {
+
+            Console::log("Flow:", false);
+            Console::log(json_encode($flowRecord, JSON_PRETTY_PRINT), false);
+
+            Console::log("Field:", false);
+            Console::log(json_encode($fieldRecord, JSON_PRETTY_PRINT), false);
+
+        }
+
+        Console::assertion("Flow-Field Relationship", $assertion, false);
 
         $this->assertTrue($assertion);
-        
     }
-    
-    public function testValidationRuleFlowRelationship(){
-        
+
+    public function testValidationRuleFlowRelationship()
+    {
+
         $flows = Flow::get();
         $validationRules = ValidationRule::get();
-        
+
         $flows[0]->validationRules()->save($validationRules[0]);
         $validationRules[1]->flows()->save($flows[1]);
 
         $flow = $validationRules[0]->flows()->get()->where('slug', $flows[0]->slug);
         $validationRule = $flows[1]->validationRules()->get()->where('name', $validationRules[1]->name);
 
+        $flowRecord = $flow->map->only(['id', 'slug', 'controller']);
+        $validationRuleRecord = $validationRules->map->only(['id', 'field_id', 'name', 'validator']);
+
         $assertion = $validationRule->isNotEmpty() && $flow->isNotEmpty();
 
-        Console::assertion("Flow-ValidationRule Relationship", $assertion);
+        if ($assertion) {
 
-        $this->assertTrue($assertion);
-        
-    }
-    
-    public function testEnd(){
-        switch($this->databaseSetting)
-        {
-            case 'retain':
-                $message = "{$this->domain} data retained.";
-            break;
+            Console::log("Flow:", false);
+            Console::log(json_encode($flowRecord, JSON_PRETTY_PRINT), false);
 
-            case 'delete':
-                config([
-                    'tenancy.queue_database_deletion' => false,
-                    'tenancy.delete_database_after_tenant_deletion' => true,
-                ]);
-
-                tenancy()->findByDomain($this->domain)->delete();
-
-                $message = "{$this->domain} deleted.";
-            break;
-
-            default:
-                $this->artisan('tenants:migrate-fresh', ['--tenants' => $this->tenant['id']]);
-
-                $message = "{$this->domain} data removed.";
-            break;
+            Console::log("Validation Rules:", false);
+            Console::log(json_encode($validationRuleRecord, JSON_PRETTY_PRINT), false);
         }
 
-        Console::info("\n\n************ TESTS DONE: $message ************************");
-        $this->assertTrue(true);
+        Console::assertion("Flow-ValidationRule Relationship", $assertion, false);
+
+        $this->assertTrue($assertion);
     }
-    
+    //************************************************************
+
+    public function testEnd() {
+        $this->end();
+    }
 }

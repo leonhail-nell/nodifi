@@ -82,4 +82,46 @@ class CommonHelpers
 
         return $formattedAttr;
     }
+
+    /*
+        desc: If you want to format the api response data and exclude properties you dont want to print.
+        $response : API response
+        $keys : keys you want to print
+    */
+
+    static function formatAPIResponse($response, $keys=array())
+    {
+        $dataResponse = array();
+        $content = json_decode($response->content());
+        $data = $content->data;
+
+        foreach ($data as $key => $value) {
+
+            $attributes = (array) $value->attributes;
+            $dataResponse[] = array_merge(array('id' => $value->id), $attributes);
+        }
+
+        if (!empty($keys)) {
+
+            $array_keys = array_values($keys);
+
+            if (!in_array('id', $array_keys)) {
+                array_push($array_keys, 'id');
+            }
+
+            foreach ($dataResponse as $key => $val) {
+
+                foreach ($val as $k => $value) {
+
+                    if (!in_array($k, $array_keys)) {
+
+                        unset($dataResponse[$key][$k]);
+                    }
+                }
+            }
+        }
+
+        return $dataResponse;
+
+    }
 }
