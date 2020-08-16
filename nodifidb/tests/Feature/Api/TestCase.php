@@ -162,7 +162,7 @@ abstract class TestCase extends ResourcesTestCase
      */
     private function generateRelationships(String $resource)
     {
-        $relationships = config("tests.required.relationships.$resource");
+        $relationships = config("test.api.relationships.$resource");
 
         if (is_null($relationships)) return null;
 
