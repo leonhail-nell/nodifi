@@ -1,5 +1,8 @@
 <?php
 
+$parentsPart = ['loans', 'businesses'];
+$childrenPart = ['businesses', 'people', 'references'];
+
 return [
 	'settings' => [
 		'timeout' => env('TEST_SETTINGS_TIMEOUT', 3600), // default to 1 hour
@@ -34,5 +37,36 @@ return [
 
 	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\RelationshipsTest.php'
 
-    ]
+	],
+
+	// API REQUESTS
+	'api' => [
+		'relationships' => [
+			'references' => [
+				'person' => 'people',
+				'address' => 'addresses',
+			],
+			'users' => [
+				'groups' => 'groups',
+			],
+			'parts' => [
+				'application' => 'applications',
+				'kind' => 'kinds',
+				// get random part parent/child
+				'parent' => $parentsPart[mt_rand(0, count($parentsPart) - 1)],
+				'child' => $childrenPart[mt_rand(0, count($childrenPart) - 1)],
+			],
+		],
+	],
+	// TEST SPECIFIC. Property name is the file name less "Test"
+	'filtering' => [
+		'blacklist' => [
+			'users' => ['password'],
+		],
+	],
+	'sorting' => [
+		'blacklist' => [
+			'users' => ['password'],
+		],
+	],
 ];
