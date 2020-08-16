@@ -14,13 +14,13 @@ class Validators extends BaseValidators
     {
         return [
             // * NOTE: Might need to require application and kind in post/patch request
-            // 'person' => [
+            // 'application' => [
             //     'required',
-            //     new HasOne('people'),
+            //     new HasOne('applications'),
             // ],
-            // 'address' => [
+            // 'kind' => [
             //     'required',
-            //     new HasOne('addresses'),
+            //     new HasOne('kinds'),
             // ],
         ];
     }

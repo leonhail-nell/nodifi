@@ -137,13 +137,15 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
 
         $api->resource('parts')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('kind');
             $relation->hasOne('parent');
             $relation->hasOne('child');
-            $relation->hasOne('parent-loan', 'parentLoan');
-            $relation->hasOne('parent-business', 'parentBusiness');
-            $relation->hasOne('child-business', 'childBusiness');
-            $relation->hasOne('child-person', 'childPerson');
-            $relation->hasOne('child-reference', 'childReference');
+            // $relation->hasOne('parent-loan', 'parentLoan');
+            // $relation->hasOne('parent-business', 'parentBusiness');
+            // $relation->hasOne('child-business', 'childBusiness');
+            // $relation->hasOne('child-person', 'childPerson');
+            // $relation->hasOne('child-reference', 'childReference');
         });
 
         // Secondary Objects
