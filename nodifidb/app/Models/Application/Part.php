@@ -24,12 +24,7 @@ class Part extends Model
             'application'    => null,
             'kind'           => null,
             'parent'         => null,
-            // 'parentLoan'     => 'parent-loan',
-            // 'parentBusiness' => 'parent-business',
             'child'          => null,
-            // 'childBusiness'  => 'child-business',
-            // 'childPerson'    => 'child-person',
-            // 'childReference' => 'child-reference',
         ];
     }
 
@@ -41,44 +36,15 @@ class Part extends Model
         return $this->belongsTo(Kind::class);
     }
 
-    // * ---- PARENT -----------------------------------------------------------------------------------
-    // * NOTE: This function will result in an error if there isn't any record related.
     public function parent()
     {
         return $this->morphTo('parent_partable');
     }
 
-    // public function parentLoan()
-    // {
-    //     return $this->first()->where('parent_partable_type', 'loans');
-    // }
-
-    // public function parentBusiness()
-    // {
-    //     return $this->first()->where('parent_partable_type', 'businesses');
-    // }
-
-    // * ---- CHILDREN -----------------------------------------------------------------------------------
-    // * NOTE: This function will result in an error if there isn't any record related.
     public function child()
     {
         return $this->morphTo('child_partable');
     }
-
-    // public function childBusiness()
-    // {
-    //     return $this->first()->where('child_partable_type', 'businesses');
-    // }
-
-    // public function childPerson()
-    // {
-    //     return $this->first()->where('child_partable_type', 'people');
-    // }
-
-    // public function childReference()
-    // {
-    //     return $this->first()->where('child_partable_type', 'references');
-    // }
 
     public static function foreignKeyName()
     {

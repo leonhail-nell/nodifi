@@ -39,41 +39,6 @@ class Schema extends BaseSchema
                     return $resource->child;
                 },
             ],
-            // 'parent-loan' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->parentLoan;
-            //     },
-            // ],
-            // 'parent-business' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->parentBusiness;
-            //     },
-            // ],
-            // 'child-business' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->childBusiness;
-            //     },
-            // ],
-            // 'child-person' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->childPerson;
-            //     },
-            // ],
-            // 'child-reference' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->childReference;
-            //     },
-            // ],
         ];
     }
 }
