@@ -10,33 +10,68 @@ return [
 			'phpunit' => env('TEST_SETTINGS_PATHS_PHPUNIT', 'phpunit'),
 		]
 	],
-	/*
-	*
-	*	Run these tests via artisan
-	*
-	* 	run all tests 'php artisan test'
-	*
-	*	run specific test - 'php artisan test {test}' e.g. 'php artisan test config'
-	*
-	*/
-	'commands' => [
+
+	/**
+	 * * Run test commands via artisan.
+	 * * List all tests - 'php artisan test list'
+	 * * Run all tests - 'php artisan test'
+	 * * Run specific test - 'php artisan test {id|test}' e.g. 'php artisan test config' | 'php artisan test 1'
+	 *
+	 * * Test settings are configurations used in your test files.
+	 */
+	'tests' => [
 
 		// flex
+	    'flex-config' => [
+			'command' => 'phpunit tests\Unit\Flex\ConfigurationTest.php',
+			'settings' => []
+		],
+	    'flex-rel' => [
+			'command' => 'phpunit tests\Unit\Flex\RelationshipsTest.php',
+			'settings' => []
+		],
+		'flex-rel-status' => [
+			'command' => 'phpunit tests\Unit\Flex\StatusRelationshipTest.php',
+			'settings' => []
+		],
+		'flex-api-cud' => [
+			'command' => 'phpunit tests\Feature\Api\CUDTest',
+			'settings' => []
+		],
+		'flex-api-filtering' => [
+			'command' => 'phpunit tests\Feature\Api\FilteringTest',
+			'settings' => [
+				'blacklist' => [
+					'users' => ['password'],
+				],
+			]
+		],
+		'flex-api-included' => [
+			'command' => 'phpunit tests\Feature\Api\IncludedResourcesTest',
+			'settings' => []
+		],
+		'flex-api-links' => [
+			'command' => 'phpunit tests\Feature\Api\LinksTest',
+			'settings' => []
+		],
+		'flex-api-pagination' => [
+			'command' => 'phpunit tests\Feature\Api\PaginationTest',
+			'settings' => []
+		],
+		'flex-api-sorting' => [
+			'command' => 'phpunit tests\Feature\Api\SortingTest',
+			'settings' => [
+				'blacklist' => [
+					'users' => ['password'],
+				],
+			]
+		],
 
-	    'flex-config'     => 'phpunit tests\Unit\Flex\ConfigurationTest.php',
-	    'flex-rel'        => 'phpunit tests\Unit\Flex\RelationshipsTest.php',
-		'flex-rel-status'    => 'phpunit tests\Unit\Flex\StatusRelationshipTest.php',
-		'flex-api-cud'       => 'phpunit tests\Feature\Api\CUDTest',
-		'flex-api-filtering' => 'phpunit tests\Feature\Api\FilteringTest',
-		'flex-api-included'  => 'phpunit tests\Feature\Api\IncludedResourcesTest', // fail
-		'flex-api-links'     => 'phpunit tests\Feature\Api\LinksTest',
-		'flex-api-pagination'=> 'phpunit tests\Feature\Api\PaginationTest',
-		'flex-api-sorting'   => 'phpunit tests\Feature\Api\SortingTest',
-
-	    // fam
-
-	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\RelationshipsTest.php'
-
+		// fam
+	    'fam-rel' => [
+			'command' => 'phpunit tests\Unit\FAM\RelationshipsTest.php',
+			'settings' => []
+		],
 	],
 
 	// API REQUESTS
@@ -56,17 +91,6 @@ return [
 				'parent' => $parentsPart[mt_rand(0, count($parentsPart) - 1)],
 				'child' => $childrenPart[mt_rand(0, count($childrenPart) - 1)],
 			],
-		],
-	],
-	// TEST SPECIFIC. Property name is the file name less "Test"
-	'filtering' => [
-		'blacklist' => [
-			'users' => ['password'],
-		],
-	],
-	'sorting' => [
-		'blacklist' => [
-			'users' => ['password'],
 		],
 	],
 ];

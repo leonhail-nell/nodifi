@@ -186,7 +186,7 @@ class SortingTest extends TestCase
 
     private function buildSortFields()
     {
-        $blacklist = config("test.sorting.blacklist.{$this->resource}") ?: [];
+        $blacklist = config("test.tests.flex-api-sorting.blacklist.{$this->resource}") ?: [];
         $fields = ValidatorsHelpers::getAllowedSortParameters($this->resource, $blacklist);
 
         $sortFields = $this->applyRandomSorting($fields);
