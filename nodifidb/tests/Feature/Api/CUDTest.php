@@ -16,7 +16,7 @@ class CUDTest extends TestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting;
     protected $persistentConnection = true;
     protected $useActingAs = true;
 
@@ -34,10 +34,10 @@ class CUDTest extends TestCase
         $this->resource = $resource;
 
         $id = $this->createResource();
-        // $this->getResource($id);
-        // $this->updateResource($id);
-        // $this->deleteResource($id);
-        // $this->checkForFk();
+        $this->getResource($id);
+        $this->updateResource($id);
+        $this->deleteResource($id);
+        $this->checkForFk();
     }
 
     private function createResource()
@@ -57,6 +57,7 @@ class CUDTest extends TestCase
         {
             $this->responses['post'] = $response;
             $attributes = $this->getAttributesFromResponse($response);
+
             $record = $this->getRecord($attributes);
 
             $assertion = $record->isNotEmpty();
@@ -153,6 +154,9 @@ class CUDTest extends TestCase
         foreach($this->responses as $type => $response)
         {
             $content = json_decode($response->content());
+
+            if (!CommonHelpers::hasAttributes($content)) continue;
+
             $attributes = array_keys(CommonHelpers::jsonToArray($content->data->attributes));
 
             foreach($fkFields as $field) {
@@ -212,9 +216,15 @@ class CUDTest extends TestCase
     {
         $content = json_decode($response->content());
 
-        $attributes = $content->data->attributes;
+        $attributes = null;
+        if (CommonHelpers::hasAttributes($content)) {
+            $attributes = CommonHelpers::jsonToArray($content->data->attributes);
+        }
+        else {
+            $attributes = [ 'id' => $content->data->id ];
+        }
 
-        return CommonHelpers::jsonToArray($attributes);
+        return $attributes;
     }
 
     private function snakerizeKeys($arr) {

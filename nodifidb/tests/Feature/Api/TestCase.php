@@ -121,10 +121,13 @@ abstract class TestCase extends ResourcesTestCase
     {
         $body = array(
             'data' => [
-                'type' => $resource,
-                'attributes' => $this->generateAttributes($resource),
+                'type' => $resource
             ],
         );
+
+        if ($attributes = $this->generateAttributes($resource)) {
+            $body['data']['attributes'] = $attributes;
+        }
 
         if ($relationships = $this->generateRelationships($resource)) {
             $body['data']['relationships'] = $relationships;

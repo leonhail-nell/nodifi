@@ -647,12 +647,7 @@ return [
             'validation' => ''
         ],
     ],
-    'parts' => [
-        'kind-id' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-    ],
+    'parts' => [],
     'people' => [
         'first-name' => [
             'type' => 'string',

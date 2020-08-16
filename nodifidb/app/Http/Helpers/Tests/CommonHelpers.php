@@ -63,4 +63,12 @@ class CommonHelpers
     static function isWindows() {
         return strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
     }
+
+    /**
+     * * NOTE: Some resources (e.g. Parts) don't have any attributes to return. They're tables that only contains relationships
+     * * Get ID
+    */
+    static function hasAttributes($content) {
+        return isset($content->data->attributes);
+    }
 }
