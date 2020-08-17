@@ -68,7 +68,7 @@ class ValidationTest extends TenancyTestCase
         $validationRule = $fields[0]->validationRules()->get()->where('field_id', $validationRules[0]->field_id);
         $field = $validationRules[1]->field()->get()->where('id', $fields[1]->id);
 
-        $assertion = true; // $validationRule->isNotEmpty() && $field->isNotEmpty(); // this assertion is flawed. Please check the related records exist and test that the assertion fails when they dont 
+        $assertion = false; // $validationRule->isNotEmpty() && $field->isNotEmpty(); // this assertion is flawed. Please check the related records exist and test that the assertion fails when they dont 
 
         if ($assertion) {
             Console::info("Validation Rule:", false);
