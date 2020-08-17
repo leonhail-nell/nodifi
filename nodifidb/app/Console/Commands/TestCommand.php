@@ -146,7 +146,9 @@ class TestCommand extends Command
 
     private function getParsedConfigCommands() {
 
-	    $allCommands = config('test.commands');
+		$allCommands = array_map(function($test) {
+			return $test['command'];
+		}, config('test.tests'));
 
 	    foreach($allCommands as $name => $command) {
 
