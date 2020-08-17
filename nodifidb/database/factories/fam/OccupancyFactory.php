@@ -12,6 +12,8 @@ $factory->define(Occupancy::class, function (Faker $faker) {
         'end_date' => $faker->date(),
         'residential_situation' => $faker->sentence(),
         'situation' => $faker->sentence(),
+        'is_current' => mt_rand(0, 1),
+        'estimated_term_in_months' => mt_rand(1, 12),
     ];
 });
 

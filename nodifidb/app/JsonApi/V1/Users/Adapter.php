@@ -18,7 +18,8 @@ class Adapter extends BaseAdapter
     {
         $resources = new Resources();
         $query = $resources->groupedResult($query, new User());
-        $this->filterWithScopes($query, $filters);
+
+        parent::filter($query, $filters);
     }
 
     // process

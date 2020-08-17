@@ -33,7 +33,9 @@ class LocalUserSeeder extends Seeder
 
 		            $user_admin = new User();
 		            $user_admin->username   = $username;
-		            $user_admin->email      = $email;
+					$user_admin->email      = $email;
+					$user_admin->email_verified_at = date('Y-m-d H:i:s');
+					$user_admin->remember_token = 'yes';
 		            $user_admin->password   = bcrypt($password);
 		            $user_admin->save();
 

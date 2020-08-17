@@ -42,6 +42,9 @@ $factory->define(Income::class, function (Faker $faker) {
         'self_employed_date_registered_abn' => $faker->date(),
         'self_employed_date_registered_gst' => $faker->date(),
         'self_employed_gst_registered' => $faker->randomElement(['yes', 'no']),
+        'estimated_term_in_months' => mt_rand(1, 12),
+        'estimated_gap_before_in_weeks' => mt_rand(10, 40),
+        'is_current' => mt_rand(0, 1),
         'work_allowance_net_monthly' => $faker->randomFloat(),
     ];
 });
