@@ -354,6 +354,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'end-date' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
         'gross-annual-income' => [
             'type' => 'integer',
             'validation' => ''
@@ -363,6 +367,10 @@ return [
             'validation' => ''
         ],
         'income-period' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'income-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -432,6 +440,10 @@ return [
         ],
         'self-employed-gst-registered' => [
             'type' => 'string',
+            'validation' => ''
+        ],
+        'start-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
         'work-allowance-net-monthly' => [
@@ -635,6 +647,10 @@ return [
             'validation' => ''
         ],
         'situation' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'occupancy-situation' => [
             'type' => 'string',
             'validation' => ''
         ],

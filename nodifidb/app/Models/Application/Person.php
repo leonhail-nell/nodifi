@@ -113,15 +113,6 @@ class Person extends Model
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
-    /*
-        // dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
-
-        public function type()
-        {
-            return $this->belongsTo('\App\Type');
-        }
-    */
-
     /**
      * Return addresses attached
      */
@@ -136,8 +127,7 @@ class Person extends Model
      */
     public function incomes()
     {
-        return $this->morphToMany('\App\Models\Application\Income', 'incomeable')
-            ->withPivot('start_date', 'end_date');
+        return $this->morphToMany('\App\Models\Application\Income', 'incomeable');
 //            ->withPivot('start_date', 'end_date', 'situation'); TODO: Notifi Dave that `situation` field does not exist in `incomeables` table
     }
 
@@ -198,7 +188,7 @@ class Person extends Model
         return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
             ->withPivot('role_id');
     }
-    
+
     /**
      * Return kind attached
      */
@@ -207,7 +197,7 @@ class Person extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     public static function foreignKeyName()
     {
         return Person::FOREIGN_KEY_NAME;

@@ -108,9 +108,8 @@ class Business extends Model
      */
     public function incomes()
     {
-        return $this->morphToMany('\App\Models\Application\Income', 'incomeable')
+        return $this->morphToMany('\App\Models\Application\Income', 'incomeable');
 //            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
-            ->withPivot('start_date', 'end_date');
     }
 
     /**
@@ -172,8 +171,8 @@ class Business extends Model
         return $this->morphedByMany('\App\Models\Application\Loan', 'businessable')
             ->withPivot('role_id');
     }
-    
-    
+
+
     public static function foreignKeyName()
     {
         return Business::FOREIGN_KEY_NAME;
