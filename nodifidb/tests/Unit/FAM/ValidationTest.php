@@ -18,6 +18,7 @@ use App\Models\Application\Validation;
 use App\Models\Flex\Flow;
 
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use League\OAuth2\Server\ResourceServer;
 
 class ValidationTest extends TenancyTestCase
 {
@@ -29,7 +30,7 @@ class ValidationTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting = '';
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -75,9 +76,9 @@ class ValidationTest extends TenancyTestCase
 
         if ($assertion) {
             Console::info("Validation Rule:", false);
-            Console::log(json_encode($fieldsRecord->toArray(), JSON_PRETTY_PRINT), false);
-            Console::info("Field:", false);
             Console::log(json_encode($validationRulesRecord->toArray(), JSON_PRETTY_PRINT), false);
+            Console::info("Field:", false);
+            Console::log(json_encode($fieldsRecord->toArray(), JSON_PRETTY_PRINT), false);
         }
 
         Console::assertion("Field-ValidationRule Relationship", $assertion, false);
@@ -89,23 +90,12 @@ class ValidationTest extends TenancyTestCase
     {
 
         $fields = Field::where('name', self::field)->first();
-        $validation_rule = ValidationRule::where('name', self::validate)->first();
+        $validation = factory(Resources::getClass('validations'))->create();
 
-        $application = new Application();
-        $application->save();
+        $validation->field()->associate($fields->id)->save();
+        $fields->validations()->save($validation);
 
-        $asset = new Asset();
-        $asset->application_id = $application->id;
-        $asset->kind_id = self::kindId_RequiredByKinds;
-        $asset->save();
-
-        ValidationEngine::validateApplication($application);
-        $validation = Validation::get();
-
-        $validation[1]->field()->associate($fields->id)->save();
-        $fields->validations()->save($validation[1]);
-
-        $fieldRecord = $validation[1]->field()->get();
+        $fieldRecord = $validation->field()->get();
         $validationRecord = $fields->validations()->get();
 
         $assertion = $fieldRecord->isNotEmpty() && $validationRecord->isNotEmpty();
@@ -128,12 +118,13 @@ class ValidationTest extends TenancyTestCase
         $application->save();
 
         $asset = new Asset();
-        $asset->application_id = $application->id;
         $asset->asset_description = "Test Assets RequiredByKinds Validator";
-        $asset->kind_id = self::kindId_RequiredByKinds;
-        $asset->save();
 
+        $asset->application()->associate($application);
         $kind = Kind::find(self::kindId_RequiredByKinds);
+
+        $asset->kind()->associate($kind);
+        $asset->save();
 
         $required_fields = array();
         $returned_fields_error = array();
@@ -191,10 +182,13 @@ class ValidationTest extends TenancyTestCase
         $application->save();
 
         $asset = new Asset();
-        $asset->application_id = $application->id;
-        $asset->kind_id = self::kindId_IfThenElseCondition;
         $asset->asset_description = "Test Assets IfThenElseCondition Validator";
         $asset->financial_institution = 'Other Institution';
+
+        $asset->application()->associate($application);
+        $kind = Kind::find(self::kindId_IfThenElseCondition);
+
+        $asset->kind()->associate($kind);
         $asset->save();
 
         $kind = Kind::find(self::kindId_IfThenElseCondition);
