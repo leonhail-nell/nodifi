@@ -63,18 +63,21 @@ class ValidationTest extends TenancyTestCase
         $validationRules = ValidationRule::get();
 
         $fields[0]->validationRules()->save($validationRules[0]);
-        $validationRules[1]->field()->associate($fields[1]);
 
-        $validationRule = $fields[0]->validationRules()->get()->where('field_id', $validationRules[0]->field_id);
-        $field = $validationRules[1]->field()->get()->where('id', $fields[1]->id);
+        $validationRules[0]->field()->associate($fields[1])->save();
 
-        $assertion = $validationRule->isNotEmpty() && $field->isNotEmpty();
+        $fieldsRecord = $validationRules[0]->field()->get();
+
+        $validationRulesRecord = $fields[1]->validationRules()->get();
+
+        $assertion = $fieldsRecord->isNotEmpty() && $validationRulesRecord->isNotEmpty();
+
 
         if ($assertion) {
             Console::info("Validation Rule:", false);
-            Console::log(json_encode($validationRule->toArray(), JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($fieldsRecord->toArray(), JSON_PRETTY_PRINT), false);
             Console::info("Field:", false);
-            Console::log(json_encode($field->toArray(), JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($validationRulesRecord->toArray(), JSON_PRETTY_PRINT), false);
         }
 
         Console::assertion("Field-ValidationRule Relationship", $assertion, false);
@@ -84,7 +87,6 @@ class ValidationTest extends TenancyTestCase
 
     public function testFieldValidationRelationship()
     {
-        // $fields = Field::get();
 
         $fields = Field::where('name', self::field)->first();
         $validation_rule = ValidationRule::where('name', self::validate)->first();
@@ -98,22 +100,21 @@ class ValidationTest extends TenancyTestCase
         $asset->save();
 
         ValidationEngine::validateApplication($application);
-        $validation = Validation::first();
+        $validation = Validation::get();
 
-        $relation = $validation->validationRule()->first()->field()->associate($fields->find($fields->id));
-        $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find($validation_rule->id);
+        $validation[1]->field()->associate($fields->id)->save();
+        $fields->validations()->save($validation[1]);
 
-        $validation_record = $inverse_relation->toArray();
-        $relation_record = $relation->toArray();
+        $fieldRecord = $validation[1]->field()->get();
+        $validationRecord = $fields->validations()->get();
 
-        $assertion = !empty($validation_record['validations']) && !empty($relation_record['field']);
+        $assertion = $fieldRecord->isNotEmpty() && $validationRecord->isNotEmpty();
 
        	if ($assertion) {
-
             Console::info("Field:", false);
-            Console::log(json_encode($validation_record['validations'], JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($fieldRecord->toArray(), JSON_PRETTY_PRINT), false);
             Console::info("Validation:", false);
-            Console::log(json_encode($relation_record['field'], JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($validationRecord->toArray(), JSON_PRETTY_PRINT), false);
 		}
 
         Console::assertion("Field-Validation Relationship", $assertion, false);
@@ -258,21 +259,21 @@ class ValidationTest extends TenancyTestCase
         $flows[0]->fields()->save($fields[0]);
         $fields[1]->flows()->save($flows[1]);
 
-        $flow = $fields[0]->flows()->get()->where('slug', $flows[0]->slug);
-        $field = $flows[1]->fields()->get()->where('name', $fields[1]->name);
+        $flow = $fields[0]->flows()->get();
+        $field = $flows[1]->fields()->get();
 
-        $flowRecord = $flow->map->only(['id', 'slug', 'controller']);
-        $fieldRecord = $field->map->only(['id', 'record_type', 'name']);
+        // $flowRecord = $flow->map->only(['id', 'slug', 'controller']);
+        // $fieldRecord = $field->map->only(['id', 'record_type', 'name']);
 
         $assertion = $field->isNotEmpty() && $flow->isNotEmpty();
 
         if ($assertion) {
 
             Console::log("Flow:", false);
-            Console::log(json_encode($flowRecord, JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($field->toArray(), JSON_PRETTY_PRINT), false);
 
             Console::log("Field:", false);
-            Console::log(json_encode($fieldRecord, JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($flow->toArray(), JSON_PRETTY_PRINT), false);
 
         }
 
@@ -290,21 +291,21 @@ class ValidationTest extends TenancyTestCase
         $flows[0]->validationRules()->save($validationRules[0]);
         $validationRules[1]->flows()->save($flows[1]);
 
-        $flow = $validationRules[0]->flows()->get()->where('slug', $flows[0]->slug);
-        $validationRule = $flows[1]->validationRules()->get()->where('name', $validationRules[1]->name);
+        $flow = $validationRules[0]->flows()->get();
+        $validationRule = $flows[1]->validationRules()->get();
 
-        $flowRecord = $flow->map->only(['id', 'slug', 'controller']);
-        $validationRuleRecord = $validationRules->map->only(['id', 'field_id', 'name', 'validator']);
+        // $flowRecord = $flow->map->only(['id', 'slug', 'controller']);
+        // $validationRuleRecord = $validationRules->map->only(['id', 'field_id', 'name', 'validator']);
 
-        $assertion = $validationRule->isNotEmpty() && $flow->isNotEmpty();
+        $assertion = $flow->isNotEmpty() && $validationRule->isNotEmpty();
 
         if ($assertion) {
 
             Console::log("Flow:", false);
-            Console::log(json_encode($flowRecord, JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($flow->toArray(), JSON_PRETTY_PRINT), false);
 
             Console::log("Validation Rules:", false);
-            Console::log(json_encode($validationRuleRecord, JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($validationRule->toArray(), JSON_PRETTY_PRINT), false);
         }
 
         Console::assertion("Flow-ValidationRule Relationship", $assertion, false);
