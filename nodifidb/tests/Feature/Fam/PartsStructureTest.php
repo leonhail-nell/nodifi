@@ -1,0 +1,235 @@
+<?php
+
+namespace Tests\Feature\Fam;
+
+use Tests\TenancyTestCase;
+use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\FactoryHelpers;
+use Illuminate\Support\Facades\URL;
+
+class PartsStructureTest extends TenancyTestCase
+{
+    // See other Variables in Parent Class
+
+	/**
+     * Can be set to refresh / delete
+     * null - recreates database. basically cleans it up
+     * retain - retains data
+     * delete - deletes tenant and database
+     */
+    protected $databaseSetting = 'retain';
+    // Sometimes there's an issue where there are too many db connections,
+    // Set this to true if you encouter it.
+    protected $persistentConnection = false;
+    // Add other seeders to be run on tenant here
+    protected $seeders = ['KindsTableSeeder'];
+    private $debug = false;
+
+    private $headers = [
+        'Accept' => 'application/vnd.api+json',
+        'Content-Type' => 'application/vnd.api+json'
+    ];
+
+    private $application;
+
+    // This runs every for testFunction
+    public function setUp(): void {
+        parent::setUp();
+
+        URL::forceRootUrl("http://{$this->domain}");
+    }
+
+    // Add any one time initializations here
+    protected function init() {}
+
+    public function testStart() {
+        $this->start();
+    }
+
+    // ****** Add your testFunctions here ******************************
+
+    public function testStructure() {
+        $this->application = FactoryHelpers::makeResource('applications');
+
+        $loanId = $this->createRecord('loans', 'Partnership');
+
+        $businessIdPartnership = $this->createRecord('businesses', 'Partnership');
+        $this->createRecord('parts', 'Applicant', [
+            ['parent', 'loans', $loanId],
+            ['child', 'businesses', $businessIdPartnership],
+        ]);
+
+        $businessId = $this->createRecord('businesses', 'Company');
+        $this->createRecord('parts', 'Applicant', [
+            ['parent', 'busineeses', $businessIdPartnership],
+            ['child', 'businesses', $businessId],
+        ]);
+
+        $referenceId = $this->createRecord('references', 'Accountant');
+        $this->createRecord('parts', 'Reference - Accountant', [
+            ['parent', 'loans', $loanId],
+            ['child', 'references', $referenceId],
+        ]);
+
+        $referenceId = $this->createRecord('references', 'Business');
+        $this->createRecord('parts', 'Reference - Business', [
+            ['parent', 'loans', $loanId],
+            ['child', 'references', $referenceId],
+        ]);
+
+        $referenceId = $this->createRecord('references', 'Business');
+        $this->createRecord('parts', 'Reference - Business', [
+            ['parent', 'loans', $loanId],
+            ['child', 'references', $referenceId],
+        ]);
+
+
+        $this->assertTrue(true);
+    }
+
+    // ************************************************************
+
+    public function testEnd() {
+        $this->end();
+    }
+
+    // * HELPERS ---------------------------------------------------------
+
+    private function createRecord($resource, $kind, $relationshipData = [])
+    {
+        $namespace = 'api/v1';
+        $body = $this->generateRequestBody($resource);
+
+        // Application Relationship
+        $relationshipData[] = [ 'application', 'applications', $this->application->id ];
+
+        // Kind Relationship
+        $kinds = Resources::getClass('kinds');
+        $kind = $kinds::where([ 'record_type' => $resource, 'name' => $kind])->first();
+
+        if ($kind === null)
+        {
+            Console::warning("Kind: $kind for Resource: $resource does not exist. Please check kinds records.", $this->debug);
+
+            $this->assertTrue(false); die();
+        }
+
+        $relationshipData[] = [ 'kind', 'kinds', $kind->id ];
+
+        // Add relationships
+        $this->addRelationship($body, $relationshipData, $resource);
+
+        $response = $this->postJson("$namespace/$resource", $body, $this->headers);
+
+        $this->logs('post', [$resource, $response], $body);
+
+        $content = json_decode($response->content());
+
+        if (!isset($content->data)) {
+            dd($body, $content);
+        }
+
+        $this->refreshURL();
+
+        return $content->data->id;
+    }
+
+    private function generateRequestBody(String $resource)
+    {
+        $body = array(
+            'data' => [
+                'type' => $resource
+            ],
+        );
+
+        if ($attributes = $this->generateAttributes($resource)) {
+            $body['data']['attributes'] = $attributes;
+        }
+
+        return $body;
+    }
+
+    private function generateAttributes(String $resource)
+    {
+        //  Make a eloquent record from factory. This doesn't save it to database.
+        $dummyRecord = factory(Resources::getClass($resource))->make();
+
+        // Get attributes and values (array)
+        $attributes = json_decode($dummyRecord, true);
+
+        $formattedAttr = [];
+        foreach($attributes as $field => $value) {
+            $field = str_replace('_', '-', $field);
+            $formattedAttr[$field] = $value;
+        }
+
+        return $formattedAttr;
+    }
+
+    private function addRelationship(&$body, $relationships, $resource)
+    {
+        $requiredRelationships = config("test.api.relationships.$resource");
+
+        // exclude parts
+        if ($resource !== 'parts' && $requiredRelationships) {
+            foreach($requiredRelationships as $relationship => $resourceType)
+            {
+                $resource = FactoryHelpers::makeResource(($resourceType));
+
+                $body['data']['relationships'][$relationship] = [
+                    'data' => [
+                        'type' => $resourceType,
+                        'id' =>  (string) $resource->id,
+                    ]
+                ];
+            }
+        }
+
+        if (empty($relationships)) return;
+
+        foreach($relationships as $relationship)
+        {
+            list($name, $type, $id) = $relationship;
+
+            $body['data']['relationships'][$name] = [
+                'data' => [
+                    'type' => $type,
+                    'id' =>  (string) $id,
+                ],
+            ];
+        }
+    }
+
+    private function logs($method, Array $data, $body = null)
+    {
+        list($resource, $response) = $data;
+
+        Console::info("\nResource: $resource", $this->debug);
+        Console::info('['.strtoupper($method).'] URL: ' . url()->current(), $this->debug);
+
+        if (in_array($method, ['post', 'patch'])) {
+            Console::log("Body:", $this->debug);
+            Console::dump(json_encode($body, JSON_PRETTY_PRINT), $this->debug);
+        }
+
+        $content = json_decode($response->content());
+
+        if ($content && property_exists($content, 'message')) {
+            Console::warning("Error in Request", $this->debug);
+            Console::alert($content->message, $this->debug);
+        }
+    }
+
+    // Needs to be called every after Request in a single test function.
+    // Not doing this will result to each request appending to the previous request
+    private function refreshURL()
+    {
+        $this->refreshApplication();
+
+        // required after refresh because it gets unloaded after application is refreshed
+        tenancy()->initialize(tenancy()->findByDomain($this->domain));
+
+        URL::forceRootUrl("http://{$this->domain}");
+    }
+}
