@@ -54,34 +54,87 @@ class PartsStructureTest extends TenancyTestCase
 
         $loanId = $this->createRecord('loans', 'Partnership');
 
-        $businessIdPartnership = $this->createRecord('businesses', 'Partnership');
+        $businessCompany1 = $this->createRecord('businesses', 'Partnership');
+        //1
         $this->createRecord('parts', 'Applicant', [
             ['parent', 'loans', $loanId],
-            ['child', 'businesses', $businessIdPartnership],
+            ['child', 'businesses', $businessCompany1],
         ]);
 
-        $businessId = $this->createRecord('businesses', 'Company');
-        $this->createRecord('parts', 'Applicant', [
-            ['parent', 'busineeses', $businessIdPartnership],
-            ['child', 'businesses', $businessId],
+        $businessCompany2 = $this->createRecord('businesses', 'Company');
+        //2
+        $this->createRecord('parts', 'Partner', [
+            ['parent', 'businesses', $businessCompany1],
+            ['child', 'businesses', $businessCompany2],
         ]);
 
-        $referenceId = $this->createRecord('references', 'Accountant');
+        $businessCompany3 = $this->createRecord('businesses', 'Company');
+        //3
+        $this->createRecord('parts', 'Director', [
+            ['parent', 'businesses', $businessCompany1],
+            ['child', 'businesses', $businessCompany3],
+        ]);
+
+        $personIndividual = $this->createRecord('people', 'Individual');
+        //4
+        $this->createRecord('parts', 'Director', [
+            ['parent', 'businesses', $businessCompany2],
+            ['child', 'businesses', $personIndividual],
+        ]);
+
+        $businessCompany4 = $this->createRecord('businesses', 'Company');
+        //5
+        $this->createRecord('parts', 'Beneficial Owner', [
+            ['parent', 'businesses', $businessCompany2],
+            ['child', 'businesses', $businessCompany4],
+        ]);
+        //6
+        $this->createRecord('parts', 'Director', [
+            ['parent', 'businesses', $businessCompany3],
+            ['child', 'businesses', $businessCompany4],
+        ]);
+
+        $personIndividual2 = $this->createRecord('people', 'Individual');
+        //7
+        $this->createRecord('parts', 'Director', [
+            ['parent', 'businesses', $businessCompany3],
+            ['child', 'businesses', $personIndividual2],
+        ]);
+
+        $personIndividual3 = $this->createRecord('people', 'Individual');
+        //8
+        $this->createRecord('parts', 'Partner', [
+            ['parent', 'businesses', $businessCompany4],
+            ['child', 'businesses', $personIndividual3],
+        ]);
+
+        $personIndividual4 = $this->createRecord('people', 'Individual');
+        //9
+        $this->createRecord('parts', 'Partner', [
+            ['parent', 'businesses', $businessCompany4],
+            ['child', 'businesses', $personIndividual4],
+        ]);
+
+
+        $referenceId1 = $this->createRecord('references', 'Accountant');
+        //10
         $this->createRecord('parts', 'Reference - Accountant', [
             ['parent', 'loans', $loanId],
-            ['child', 'references', $referenceId],
+            ['child', 'references', $referenceId1],
         ]);
 
-        $referenceId = $this->createRecord('references', 'Business');
+        $referenceId2 = $this->createRecord('references', 'Business');
+        //11
         $this->createRecord('parts', 'Reference - Business', [
             ['parent', 'loans', $loanId],
-            ['child', 'references', $referenceId],
+            ['child', 'references', $referenceId2],
         ]);
 
-        $referenceId = $this->createRecord('references', 'Business');
+        $referenceId3 = $this->createRecord('references', 'Business');
+        //12
         $this->createRecord('parts', 'Reference - Business', [
             ['parent', 'loans', $loanId],
-            ['child', 'references', $referenceId],
+            ['child', 'references', $referenceId3],
         ]);
 
 

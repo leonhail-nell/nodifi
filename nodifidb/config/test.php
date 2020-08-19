@@ -37,6 +37,7 @@ return [
 
 	    'fam-rel' 			=> 'phpunit tests\Unit\FAM\RelationshipsTest.php',
 	    'fam-parts' 			=> 'phpunit tests\Feature\Fam\PartsTest.php',
+	    'fam-parts-structure' => 'phpunit tests\Feature\Fam\PartsStructureTest.php',
 	],
 
 	// API REQUESTS
