@@ -26,7 +26,9 @@ $factory->afterCreating(Reference::class, function ($resource) {
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
     // morphedByMany
-    $resource->parentLoans()->save(Helper::makeResource('loans'));
+    // ! [FLEX1-569]
+    // $resource->parentLoans()->save(Helper::makeResource('loans'));
+    $resource->parentParts()->save(Helper::makeResource('parts'));
 
     $resource->save();
 });

@@ -18,25 +18,33 @@ class Schema extends BaseSchema
                     return $resource->application;
                 },
             ],
-            'businesses' => [
+            // ! [FLEX1-569]
+            // 'businesses' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->businesses;
+            //     },
+            // ],
+            // 'people' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->people;
+            //     },
+            // ],
+            // 'references' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->references;
+            //     },
+            // ],
+            'child-parts' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->businesses;
-                },
-            ],
-            'people' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->people;
-                },
-            ],
-            'references' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->references;
+                    return $resource->childParts;
                 },
             ],
             'kind' => [

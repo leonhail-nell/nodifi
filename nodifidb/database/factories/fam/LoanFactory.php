@@ -37,9 +37,11 @@ $factory->afterCreating(Loan::class, function ($resource) {
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
     // morphedToMany
-    $resource->businesses()->save(Helper::makeResource('businesses'));
-    $resource->people()->save(Helper::makeResource('people'));
-    $resource->references()->save(Helper::makeResource('references'));
+    // ! [FLEX1-569]
+    // $resource->businesses()->save(Helper::makeResource('businesses'));
+    // $resource->people()->save(Helper::makeResource('people'));
+    // $resource->references()->save(Helper::makeResource('references'));
+    $resource->childParts()->save(Helper::makeResource('parts'));
 
     $resource->save();
 });

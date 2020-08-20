@@ -667,6 +667,7 @@ return [
             'validation' => ''
         ],
     ],
+    'parts' => [],
     'people' => [
         'first-name' => [
             'type' => 'string',
@@ -685,7 +686,7 @@ return [
             'validation' => ''
         ],
         'number-of-dependants' => [
-            'type' => 'interger',
+            'type' => 'integer',
             'validation' => ''
         ],
         'age-of-dependants' => [

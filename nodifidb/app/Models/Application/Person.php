@@ -99,9 +99,11 @@ class Person extends Model
             'expenses'         => null,
             'occupancies'      => null,
             'references'       => null,
-            'parentBusinesses' => 'parent-businesses',
-            'parentLoans'      => 'parent-loans',
+            // ! [FLEX1-569]
+            // 'parentBusinesses' => 'parent-businesses',
+            // 'parentLoans'      => 'parent-loans',
             'kind'             => null,
+            'parentParts'  => 'parent-parts',
         ];
     }
 
@@ -112,15 +114,6 @@ class Person extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-
-    /*
-        // dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
-
-        public function type()
-        {
-            return $this->belongsTo('\App\Type');
-        }
-    */
 
     /**
      * Return addresses attached
@@ -184,21 +177,23 @@ class Person extends Model
     /**
      * Return businesses attached as parents to this person
      */
-    public function parentBusinesses()
-    {
-        return $this->morphedByMany('\App\Models\Application\Business', 'personable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function parentBusinesses()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Business', 'personable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return loans attached as parents to this person
      */
-    public function parentLoans()
-    {
-        return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
-            ->withPivot('role_id');
-    }
-    
+    // ! [FLEX1-569]
+    // public function parentLoans()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
+    //         ->withPivot('role_id');
+    // }
+
     /**
      * Return kind attached
      */
@@ -207,7 +202,11 @@ class Person extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
+    public function parentParts() {
+        return $this->morphMany('App\Models\Application\Part', 'child_partable');
+    }
+
     public static function foreignKeyName()
     {
         return Person::FOREIGN_KEY_NAME;
