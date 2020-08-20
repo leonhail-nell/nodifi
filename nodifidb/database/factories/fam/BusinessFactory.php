@@ -4,6 +4,7 @@
 
 use App\Models\Application\Business;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use Faker\Generator as Faker;
 
 $factory->define(Business::class, function (Faker $faker) {
@@ -41,8 +42,8 @@ $factory->afterCreating(Business::class, function ($resource) {
     // $resource->businesses()->save(Helper::makeResource('businesses'));
     // $resource->parentBusinesses()->save(Helper::makeResource('businesses'));
     // $resource->parentLoans()->save(Helper::makeResource('loans'));
-    $resource->parentParts()->save(Helper::makeResource('parts'));
-    $resource->childParts()->save(Helper::makeResource('parts'));
+    $resource->parentParts()->save(FactoryHelpers::makePart('parent', 'loans'));
+    $resource->childParts()->save(FactoryHelpers::makePart('child', 'businesses'));
 
 
     $resource->save();

@@ -4,6 +4,7 @@
 
 use App\Models\Application\Reference;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use Faker\Generator as Faker;
 
 $factory->define(Reference::class, function (Faker $faker) {
@@ -28,7 +29,7 @@ $factory->afterCreating(Reference::class, function ($resource) {
     // morphedByMany
     // ! [FLEX1-569]
     // $resource->parentLoans()->save(Helper::makeResource('loans'));
-    $resource->parentParts()->save(Helper::makeResource('parts'));
+    $resource->parentParts()->save(FactoryHelpers::makePart('parent', 'loans'));
 
     $resource->save();
 });
