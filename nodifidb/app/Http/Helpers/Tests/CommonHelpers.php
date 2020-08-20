@@ -98,6 +98,8 @@ class CommonHelpers
 
         foreach ($data as $key => $value) {
 
+            if(!isset($value->attributes)) continue;
+
             $attributes = (array) $value->attributes;
             $dataResponse[] = array_merge(array('id' => $value->id), $attributes);
         }

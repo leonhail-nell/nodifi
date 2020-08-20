@@ -72,6 +72,14 @@ return [
 			'command' => 'phpunit tests\Unit\FAM\RelationshipsTest.php',
 			'settings' => []
 		],
+	    'fam-parts' => [
+			'command' => 'phpunit tests\Feature\Fam\PartsTest.php',
+			'settings' => []
+		],
+	    'fam-parts-structure' => [
+			'command' => 'phpunit tests\Feature\Fam\PartsStructureTest.php',
+			'settings' => []
+		],
 	],
 
 	// API REQUESTS

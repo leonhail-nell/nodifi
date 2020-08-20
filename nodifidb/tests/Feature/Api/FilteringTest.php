@@ -52,11 +52,7 @@ class FilteringTest extends TestCase
         $filterData = [];
         foreach($records as $record)
         {
-            $debugValues['id'] = $row->id;
-
-            if (!CommonHelpers::hasAttributes(json_decode($response->content()))) continue;
-
-            $attributes = $row->attributes;
+            $record = $record->toArray();
 
             foreach($record as $field => $value) {
                 $field = str_replace('_', '-', $field);
@@ -79,6 +75,8 @@ class FilteringTest extends TestCase
         foreach($filterData as $field => $values) {
             foreach($data as $record)
             {
+                if (!CommonHelpers::hasAttributes(json_decode($response->content()))) continue;
+
                 $value = $record->attributes->$field;
 
                 if (!in_array($value, $values)) {
