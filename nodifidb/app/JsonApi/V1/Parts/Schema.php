@@ -29,14 +29,14 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->parent;
+                    return $resource->parent()->get();
                 },
             ],
             'child' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->child;
+                    return $resource->child()->get();
                 },
             ],
         ];
