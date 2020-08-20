@@ -19,20 +19,11 @@ $factory->afterCreating(Part::class, function ($resource) {
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
-    $randomResource = CommonHelpers::randomize([
-        ['loans' => ['parent']],
-        ['businesses' => ['parent', 'child']],
-        ['people' => ['child']],
-        ['references' => ['child']],
-    ], 1);
+    $parent = CommonHelpers::randomize(['loans', 'businesses'], 1);
+    $child = CommonHelpers::randomize(['businesses', 'people', 'references'], 1);
 
-    $randomResource = array_pop($randomResource);
-
-    foreach($randomResource as $relatedResource => $relationships) {
-        foreach($relationships as $relation) {
-            $resource->$relation()->associate(Helper::makeResource($relatedResource));
-        }
-    }
+    $resource->parent()->associate(Helper::makeResource(array_pop($parent)));
+    $resource->child()->associate(Helper::makeResource(array_pop($child)));
 
     $resource->save();
 });
