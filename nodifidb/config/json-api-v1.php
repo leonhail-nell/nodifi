@@ -191,6 +191,7 @@ return [
     */
     'encoding' => [
         'application/vnd.api+json',
+        'application/json', // FLEX1-660 - Dave note: added this to get around viper20 server issue.
     ],
 
     /*
@@ -213,6 +214,7 @@ return [
     */
     'decoding' => [
         'application/vnd.api+json',
+        'application/json', // FLEX1-660 - Dave note: added this to get around viper20 server issue.
     ],
 
     /*
