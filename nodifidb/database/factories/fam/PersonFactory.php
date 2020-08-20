@@ -68,7 +68,7 @@ $factory->afterCreating(Person::class, function ($resource) {
     // ! [FLEX1-569]
     // $resource->parentBusinesses()->save(Helper::makeResource('businesses'));
     // $resource->parentLoans()->save(Helper::makeResource('loans'));
-    $resource->parentParts()->save(Helper::makeResource('parts'));
+    $resource->parentParts()->save(Helper::makePart('parent', 'businesses'));
 
     $resource->save();
 });
