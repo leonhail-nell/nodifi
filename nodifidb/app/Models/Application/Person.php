@@ -211,4 +211,12 @@ class Person extends Model
     {
         return Person::FOREIGN_KEY_NAME;
     }
+
+    public function isPrimaryApplicant()
+    {
+        $part = $this->parentParts()->first();
+        $kind = $part->kind()->first();
+
+        return $kind->name == 'Applicant' && $part->priority == 1;
+    }
 }

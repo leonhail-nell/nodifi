@@ -667,7 +667,12 @@ return [
             'validation' => ''
         ],
     ],
-    'parts' => [],
+    'parts' => [
+        'priority' => [
+            'type' => 'integer',
+            'validation' => '',
+        ],
+    ],
     'people' => [
         'first-name' => [
             'type' => 'string',

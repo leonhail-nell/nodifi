@@ -9,7 +9,7 @@ use Faker\Generator as Faker;
 
 $factory->define(Part::class, function (Faker $faker) {
     return [
-        // no fillable columns
+        'priority' => mt_rand(0, 4),
     ];
 });
 
