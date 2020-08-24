@@ -26,6 +26,7 @@ class PartsStructureTest extends TenancyTestCase
     protected $seeders = ['KindsTableSeeder'];
     private $debug = false;
 
+    private $namespace = 'api/v1';
     private $headers = [
         'Accept' => 'application/vnd.api+json',
         'Content-Type' => 'application/vnd.api+json'
@@ -49,7 +50,66 @@ class PartsStructureTest extends TenancyTestCase
 
     // ****** Add your testFunctions here ******************************
 
-    public function testStructure() {
+    public function testStructure()
+    {
+        $this->buildBusinessStructure();
+
+        $include = '?include=parts,loan,businesses,people,references';
+        $response = $this->getJson("{$this->namespace}/applications$include", $this->headers);
+
+        $content = json_decode($response->content());
+
+        $applicationData = array_pop($content->data);
+        $includedResources = $content->included;
+
+        $debugData = [
+            'application' => [
+                'id' => $applicationData->id,
+                'relationships' => []
+            ]
+        ];
+
+        foreach($includedResources as $resource)
+        {
+            $type = $resource->type;
+            $relationships = $resource->relationships;
+
+            if ($type == 'parts') continue;
+
+            $resourceData = [
+                'id' => $resource->id,
+                'kind' => $this->getRelatedRecord($relationships->kind, 'name'),
+            ];
+
+            $parentParts = array_keys(Resources::getRelated($type), 'parent-parts');
+            $childParts = array_keys(Resources::getRelated($type), 'child-parts');
+
+            if ($parentParts) {
+                $this->addParts($resourceData, $relationships, 'parent-parts');
+            }
+
+            if ($childParts) {
+                $this->addParts($resourceData, $relationships, 'child-parts');
+            }
+
+            $debugData['application']['relationships'][$type][] = $resourceData;
+        }
+
+        dump($debugData);
+
+        $this->assertTrue(true);
+    }
+
+    // ************************************************************
+
+    public function testEnd() {
+        $this->end();
+    }
+
+    // * HELPERS ---------------------------------------------------------
+
+    private function buildBusinessStructure()
+    {
         $this->application = FactoryHelpers::makeResource('applications');
 
         $loanId = $this->createRecord('loans', 'Partnership');
@@ -79,7 +139,7 @@ class PartsStructureTest extends TenancyTestCase
         //4
         $this->createRecord('parts', 'Director', [
             ['parent', 'businesses', $businessCompany2],
-            ['child', 'businesses', $personIndividual],
+            ['child', 'people', $personIndividual],
         ]);
 
         $businessCompany4 = $this->createRecord('businesses', 'Company');
@@ -98,21 +158,21 @@ class PartsStructureTest extends TenancyTestCase
         //7
         $this->createRecord('parts', 'Director', [
             ['parent', 'businesses', $businessCompany3],
-            ['child', 'businesses', $personIndividual2],
+            ['child', 'people', $personIndividual2],
         ]);
 
         $personIndividual3 = $this->createRecord('people', 'Individual');
         //8
         $this->createRecord('parts', 'Partner', [
             ['parent', 'businesses', $businessCompany4],
-            ['child', 'businesses', $personIndividual3],
+            ['child', 'people', $personIndividual3],
         ]);
 
         $personIndividual4 = $this->createRecord('people', 'Individual');
         //9
         $this->createRecord('parts', 'Partner', [
             ['parent', 'businesses', $businessCompany4],
-            ['child', 'businesses', $personIndividual4],
+            ['child', 'people', $personIndividual4],
         ]);
 
 
@@ -136,22 +196,10 @@ class PartsStructureTest extends TenancyTestCase
             ['parent', 'loans', $loanId],
             ['child', 'references', $referenceId3],
         ]);
-
-
-        $this->assertTrue(true);
     }
-
-    // ************************************************************
-
-    public function testEnd() {
-        $this->end();
-    }
-
-    // * HELPERS ---------------------------------------------------------
 
     private function createRecord($resource, $kind, $relationshipData = [])
     {
-        $namespace = 'api/v1';
         $body = $this->generateRequestBody($resource);
 
         // Application Relationship
@@ -173,7 +221,7 @@ class PartsStructureTest extends TenancyTestCase
         // Add relationships
         $this->addRelationship($body, $relationshipData, $resource);
 
-        $response = $this->postJson("$namespace/$resource", $body, $this->headers);
+        $response = $this->postJson("{$this->namespace}/$resource", $body, $this->headers);
 
         $this->logs('post', [$resource, $response], $body);
 
@@ -284,5 +332,87 @@ class PartsStructureTest extends TenancyTestCase
         tenancy()->initialize(tenancy()->findByDomain($this->domain));
 
         URL::forceRootUrl("http://{$this->domain}");
+    }
+
+    private function getRelatedRecord(Object $relationship, $fields)
+    {
+        $output = null;
+        $data = $relationship->data;
+
+        if (is_array($data))
+        {
+            $output = [];
+
+            foreach($data as $identifer)
+            {
+                $type = $identifer->type;
+                $id = $identifer->id;
+
+                $class = Resources::getClass($type);
+                $record = $class::find($id);
+
+                if (is_string($fields)) {
+                    $output[][$fields] = $record->$fields;
+                }
+                else if (is_array($fields))
+                {
+                    foreach($fields as $field) {
+                        $output[][$field] = $record->$field;
+                    }
+                }
+            }
+        }
+        else
+        {
+            $type = $data->type;
+            $id = $data->id;
+
+            $class = Resources::getClass($type);
+            $record = $class::find($id);
+
+            if (is_string($fields)) {
+                $output = $record->$fields;
+            }
+            else if (is_array($fields)) {
+                $output = [];
+
+                foreach($fields as $field) {
+                    $output[$field] = $record->$field;
+                }
+            }
+        }
+
+        return $output;
+    }
+
+    private function addParts(&$resourceData, $relationships, $role)
+    {
+        $parts = $relationships->$role;
+        $data = $parts->data;
+
+        foreach($data as $part)
+        {
+            $class = Resources::getClass($part->type);
+            $record = $class::where('id', $part->id);
+            $record = $record->with('kind')->first();
+
+            if ($role == 'parent-parts')
+            {
+                $resourceData['parentParts'][] = [
+                    'id' => $record->id,
+                    'kind' => $record->kind->name,
+                    'parent-id' => $record->parent_partable_id,
+                    'parent-type' => $record->parent_partable_type,
+                ];
+            }
+            else if ($role == 'child-parts') {
+                $resourceData['childParts'][] = [
+                    'id' => $record->id,
+                    'kind' => $record->kind->name,
+                    'child-id' => $record->child_partable_id,
+                    'child-type' => $record->child_partable_type,
+                ];
+            }
+        }
     }
 }

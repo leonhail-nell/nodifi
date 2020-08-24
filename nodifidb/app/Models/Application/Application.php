@@ -69,6 +69,7 @@ class Application extends Model
             'group'        => null,
             'flowStatuses' => 'flow-statuses',
             'stepStatuses' => 'step-statuses',
+            'parts'        => null,
         ];
     }
 
@@ -215,6 +216,11 @@ class Application extends Model
     public function stepStatuses()
     {
         return $this->hasManyThrough('App\Models\Flex\StepStatus', 'App\Models\Flex\FlowStatus');
+    }
+
+    public function parts()
+    {
+        return $this->hasMany('App\Models\Application\Part');
     }
 
     /**
