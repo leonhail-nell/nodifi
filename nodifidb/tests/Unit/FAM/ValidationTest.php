@@ -9,6 +9,8 @@ use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 
+use Illuminate\Support\Facades\URL;
+
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Kind;
@@ -30,7 +32,7 @@ class ValidationTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = '';
+    protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -65,20 +67,18 @@ class ValidationTest extends TenancyTestCase
 
         $fields[0]->validationRules()->save($validationRules[0]);
 
-        $validationRules[0]->field()->associate($fields[1])->save();
-
-        $fieldsRecord = $validationRules[0]->field()->get();
-
-        $validationRulesRecord = $fields[1]->validationRules()->get();
-
-        $assertion = $fieldsRecord->isNotEmpty() && $validationRulesRecord->isNotEmpty();
+        $relation = $validationRules[0]->field()->associate($fields[0]);
+        
+        $inverse_relation = $fields[0]->with('validationRules')->find($fields[0]->id);
+        
+        $assertion = isset($relation->field) && isset($inverse_relation->validationRules);
 
 
         if ($assertion) {
             Console::info("Validation Rule:", false);
-            Console::log(json_encode($validationRulesRecord->toArray(), JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
             Console::info("Field:", false);
-            Console::log(json_encode($fieldsRecord->toArray(), JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
         }
 
         Console::assertion("Field-ValidationRule Relationship", $assertion, false);
@@ -90,21 +90,32 @@ class ValidationTest extends TenancyTestCase
     {
 
         $fields = Field::where('name', self::field)->first();
-        $validation = factory(Resources::getClass('validations'))->create();
+        $validation_rule = ValidationRule::where('name', self::validate)->first();
+        // $validation = factory(Resources::getClass('validations'))->create();
+        
+        $application = new Application();
+        $application->save();
 
-        $validation->field()->associate($fields->id)->save();
-        $fields->validations()->save($validation);
+        $asset = new Asset();
+        $asset->application_id = $application->id;
+        $asset->kind_id = self::kindId_RequiredByKinds;
+        $asset->save();
 
-        $fieldRecord = $validation->field()->get();
-        $validationRecord = $fields->validations()->get();
-
-        $assertion = $fieldRecord->isNotEmpty() && $validationRecord->isNotEmpty();
+        ValidationEngine::validateApplication($application);
+        $validation = Validation::get();
+        
+        $relation = $validation[0]->validationRule()->first()->field()->associate($fields->find($fields->id));
+        $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find($validation_rule->id);
+        
+        // dd($relation->toArray(), $inverse_relation->toArray());
+        
+        $assertion = isset($relation->field) && isset($inverse_relation->validations);
 
        	if ($assertion) {
             Console::info("Field:", false);
-            Console::log(json_encode($fieldRecord->toArray(), JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
             Console::info("Validation:", false);
-            Console::log(json_encode($validationRecord->toArray(), JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
 
         Console::assertion("Field-Validation Relationship", $assertion, false);
@@ -114,6 +125,8 @@ class ValidationTest extends TenancyTestCase
 
     public function testValidatorRequiredByKinds()
     {
+        URL::forceRootUrl("http://".$this->domain);
+            
         $application = new Application();
         $application->save();
 
@@ -153,8 +166,8 @@ class ValidationTest extends TenancyTestCase
         $assertion = count($required_fields) === count($returned_fields_error);
 
         $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
-        $validationRecordData = CommonHelpers::formatAPIResponse($response, ['rulename','passed','message','created-at']);
-
+        $validationRecordData = CommonHelpers::formatAPIResponse($response, ['rule-name','passed','message','created-at']);
+        
         if ($assertion) {
 
             Console::log("\nResource: Assets - " . $kind->name, false);
@@ -178,6 +191,8 @@ class ValidationTest extends TenancyTestCase
 
     public function testValidatorIfThenElseCondition()
     {
+        URL::forceRootUrl("http://".$this->domain);
+            
         $application = new Application();
         $application->save();
 
@@ -220,8 +235,8 @@ class ValidationTest extends TenancyTestCase
         $assertion = count($required_fields) === count($returned_fields_error);
 
         $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
-        $validationRecordData  = CommonHelpers::formatAPIResponse($response, ['rulename','passed','message','created-at']);
-
+        $validationRecordData  = CommonHelpers::formatAPIResponse($response, ['rule-name','passed','message','created-at']);
+        
         if ($assertion) {
 
             Console::log("\nResource: Assets - " . $kind->name, false);
