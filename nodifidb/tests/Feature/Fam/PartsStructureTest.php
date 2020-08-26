@@ -95,7 +95,7 @@ class PartsStructureTest extends TenancyTestCase
             $debugData['application']['relationships'][$type][] = $resourceData;
         }
 
-        dump($debugData);
+        Console::dump(json_encode($debugData, JSON_PRETTY_PRINT), $this->debug);
 
         $this->assertTrue(true);
     }
@@ -130,7 +130,7 @@ class PartsStructureTest extends TenancyTestCase
 
         $businessCompany3 = $this->createRecord('businesses', 'Company');
         //3
-        $this->createRecord('parts', 'Director', [
+        $this->createRecord('parts', 'Partner', [
             ['parent', 'businesses', $businessCompany1],
             ['child', 'businesses', $businessCompany3],
         ]);
@@ -211,7 +211,7 @@ class PartsStructureTest extends TenancyTestCase
 
         if ($kind === null)
         {
-            Console::warning("Kind: $kind for Resource: $resource does not exist. Please check kinds records.", $this->debug);
+            Console::warning("Kind: $kind for Resource: $resource does not exist. Please check kinds records.", $this->debug, false);
 
             $this->assertTrue(false); die();
         }
@@ -223,7 +223,7 @@ class PartsStructureTest extends TenancyTestCase
 
         $response = $this->postJson("{$this->namespace}/$resource", $body, $this->headers);
 
-        $this->logs('post', [$resource, $response], $body);
+        // $this->logs('post', [$resource, $response], $body);
 
         $content = json_decode($response->content());
 
