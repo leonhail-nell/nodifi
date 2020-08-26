@@ -22,9 +22,11 @@ $factory->define(Income::class, function (Faker $faker) {
         'employment_contact_person' => $faker->name,
         'employment_job_status' => $faker->name,
         'employment_on_probation' => $faker->randomElement(['yes', 'no']),
+        'end_date' => $faker->date(),
         'gross_annual_income' => $faker->randomFloat(),
         'income_additional_comments' => $faker->sentence(),
         'income_period' => $faker->name,
+        'income_situation' => $faker->sentence(),
         'investment_income' => $faker->randomFloat(),
         'job_title' => $faker->name,
         'lead_employment_situation' => $faker->name,
@@ -42,9 +44,9 @@ $factory->define(Income::class, function (Faker $faker) {
         'self_employed_date_registered_abn' => $faker->date(),
         'self_employed_date_registered_gst' => $faker->date(),
         'self_employed_gst_registered' => $faker->randomElement(['yes', 'no']),
+        'start_date' => $faker->date(),
         'estimated_term_in_months' => mt_rand(1, 12),
         'estimated_gap_before_in_weeks' => mt_rand(10, 40),
-        'is_current' => mt_rand(0, 1),
         'work_allowance_net_monthly' => $faker->randomFloat(),
     ];
 });

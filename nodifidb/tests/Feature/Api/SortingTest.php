@@ -129,6 +129,8 @@ class SortingTest extends TestCase
 
         foreach ($data as $key => $value) {
 
+            if (!isset($value->attributes)) continue;
+
             $attributes = (array) $value->attributes;
             $sortedRecordData[] = array_merge(array('id'=>$value->id), $attributes);
         }

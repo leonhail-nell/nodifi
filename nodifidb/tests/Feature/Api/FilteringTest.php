@@ -75,6 +75,8 @@ class FilteringTest extends TestCase
         foreach($filterData as $field => $values) {
             foreach($data as $record)
             {
+                if (!CommonHelpers::hasAttributes(json_decode($response->content()))) continue;
+
                 $value = $record->attributes->$field;
 
                 if (!in_array($value, $values)) {

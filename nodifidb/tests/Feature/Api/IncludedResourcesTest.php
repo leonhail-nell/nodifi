@@ -87,7 +87,10 @@ class IncludedResourcesTest extends TestCase
     {
         $record = array_pop($included);
 
-        return isset($record->relationships);
+        $relatedResources = Resources::getRelated($record->type);
+
+        // if included resource does not have any related resources, automatically pass.
+        return !empty($relatedResources) ? isset($record->relationships) : true;
     }
 
     private function getAllowedIncludePaths()

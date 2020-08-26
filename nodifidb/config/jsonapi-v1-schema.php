@@ -354,6 +354,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'end-date' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
         'gross-annual-income' => [
             'type' => 'integer',
             'validation' => ''
@@ -363,6 +367,10 @@ return [
             'validation' => ''
         ],
         'income-period' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'income-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -442,8 +450,8 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
-        'is-current' => [
-            'type' => 'integer',
+        'start-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
         'work-allowance-net-monthly' => [
@@ -646,16 +654,8 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'situation' => [
+        'occupancy-situation' => [
             'type' => 'string',
-            'validation' => ''
-        ],
-        'is-current' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'estimated-term-in-months' => [
-            'type' => 'integer',
             'validation' => ''
         ],
         'created-at' => [
@@ -667,6 +667,7 @@ return [
             'validation' => ''
         ],
     ],
+    'parts' => [],
     'people' => [
         'first-name' => [
             'type' => 'string',
@@ -685,7 +686,7 @@ return [
             'validation' => ''
         ],
         'number-of-dependants' => [
-            'type' => 'interger',
+            'type' => 'integer',
             'validation' => ''
         ],
         'age-of-dependants' => [
@@ -1055,8 +1056,8 @@ return [
         ],
     ],
 
-    // FLEX ----------------------------------------------------------------------------------------------------------------------
-    'blocks' => [
+     // FLEX ----------------------------------------------------------------------------------------------------------------------
+     'blocks' => [
         'order' => [
             'type' => 'integer',
             'validation' => '',

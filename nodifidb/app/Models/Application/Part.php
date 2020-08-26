@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models\Application;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models\Application\Application;
+use App\Models\Application\Kind;
+use App\Models\Application\Loan;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
+use App\Models\Application\Reference;
+
+class Part extends Model
+{
+    // No mass assignment.
+    protected $fillable = [];
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'part_id';
+
+    public function getRelated()
+    {
+        return [
+            'application'    => null,
+            'kind'           => null,
+            'parent'         => null,
+            'child'          => null,
+        ];
+    }
+
+    public function application() {
+        return $this->belongsTo(Application::class);
+    }
+
+    public function kind() {
+        return $this->belongsTo(Kind::class);
+    }
+
+    public function parent()
+    {
+        return $this->morphTo('parent_partable');
+    }
+
+    public function child()
+    {
+        return $this->morphTo('child_partable');
+    }
+
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+}
