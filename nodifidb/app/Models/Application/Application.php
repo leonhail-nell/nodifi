@@ -69,6 +69,7 @@ class Application extends Model
             'group'        => null,
             'flowStatuses' => 'flow-statuses',
             'stepStatuses' => 'step-statuses',
+            'parts'        => null,
         ];
     }
 
@@ -215,6 +216,11 @@ class Application extends Model
     public function stepStatuses()
     {
         return $this->hasManyThrough('App\Models\Flex\StepStatus', 'App\Models\Flex\FlowStatus');
+    }
+
+    public function parts()
+    {
+        return $this->hasMany('App\Models\Application\Part');
     }
 
     /**
@@ -389,7 +395,7 @@ class Application extends Model
 	    return $members;
 
     }
-    
+
     public static function foreignKeyName()
     {
         return Application::FOREIGN_KEY_NAME;
@@ -402,5 +408,22 @@ class Application extends Model
 				"type" => $type,
 				"attributes" => $attributes
 				];
-	}
+    }
+
+    // gets the primary application (person) through a person's priority in part
+
+    public function primaryApplicant()
+    {
+        $people = $this->people()->get();
+
+        $primaryApplicant = null;
+        foreach($people as $person) {
+            if ($person->isPrimaryApplicant()) {
+                $primaryApplicant = $person;
+                break;
+            }
+        }
+
+        return $primaryApplicant;
+    }
 }

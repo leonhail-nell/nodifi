@@ -81,6 +81,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('validations')->readOnly();
             $relation->hasMany('flow-statuses');
             $relation->hasMany('step-statuses');
+            $relation->hasMany('parts');
         })->routes(function ($applications) {
             $applications->get('{record}/validate', 'ValidationController@validateApplication');
         });
