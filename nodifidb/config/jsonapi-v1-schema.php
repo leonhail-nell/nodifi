@@ -354,6 +354,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'end-date' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
         'gross-annual-income' => [
             'type' => 'integer',
             'validation' => ''
@@ -363,6 +367,10 @@ return [
             'validation' => ''
         ],
         'income-period' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'income-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -444,6 +452,8 @@ return [
         ],
         'is-current' => [
             'type' => 'integer',
+        'start-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
         'work-allowance-net-monthly' => [
@@ -656,6 +666,8 @@ return [
         ],
         'estimated-term-in-months' => [
             'type' => 'integer',
+        'occupancy-situation' => [
+            'type' => 'string',
             'validation' => ''
         ],
         'created-at' => [
