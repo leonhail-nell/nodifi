@@ -361,7 +361,7 @@ class InitialMigrations2019082013113710 extends Migration
             $table->date('end_date')->nullable();
             $table->string('residential_situation', 255)->nullable();
             $table->string('situation', 255)->nullable();
-            $table->tinyInteger('occupancy_situation')->nullable();
+            $table->string('occupancy_situation', 255)->nullable();
             $table->integer('estimated_term_in_months')->nullable();
             $table->timestamps();
         });

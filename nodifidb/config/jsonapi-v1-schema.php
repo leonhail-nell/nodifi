@@ -450,8 +450,6 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
-        'is-current' => [
-            'type' => 'integer',
         'start-date' => [
             'type' => 'date',
             'validation' => ''
@@ -656,16 +654,6 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'situation' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'is-current' => [
-            'type' => 'integer',
-            'validation' => ''
-        ],
-        'estimated-term-in-months' => [
-            'type' => 'integer',
         'occupancy-situation' => [
             'type' => 'string',
             'validation' => ''
@@ -1068,8 +1056,8 @@ return [
         ],
     ],
 
-    // FLEX ----------------------------------------------------------------------------------------------------------------------
-    'blocks' => [
+     // FLEX ----------------------------------------------------------------------------------------------------------------------
+     'blocks' => [
         'order' => [
             'type' => 'integer',
             'validation' => '',
