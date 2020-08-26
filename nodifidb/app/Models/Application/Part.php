@@ -13,7 +13,9 @@ use App\Models\Application\Reference;
 class Part extends Model
 {
     // No mass assignment.
-    protected $fillable = [];
+    protected $fillable = [
+        'priority'
+    ];
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'part_id';

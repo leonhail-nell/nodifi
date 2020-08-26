@@ -433,6 +433,7 @@ class InitialMigrations2019082013113710 extends Migration
 
         Schema::create('parts', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->smallInteger('priority')->nullable();
             $table->unsignedInteger('application_id')->nullable();
             $table->unsignedInteger('kind_id')->nullable();
             $table->integer('parent_partable_id')->nullable();
