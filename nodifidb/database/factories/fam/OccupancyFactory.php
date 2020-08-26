@@ -11,7 +11,7 @@ $factory->define(Occupancy::class, function (Faker $faker) {
         'start_date' => $faker->date(),
         'end_date' => $faker->date(),
         'residential_situation' => $faker->sentence(),
-        'situation' => $faker->sentence(),
+        'occupancy_situation' => $faker->randomElement(['Current', 'Previous']),
     ];
 });
 
