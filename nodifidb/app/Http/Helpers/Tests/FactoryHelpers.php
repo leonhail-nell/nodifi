@@ -12,4 +12,23 @@ class FactoryHelpers
 
         return $resource;
     }
+
+    // the reason for this function is to avoid errors with polymorphic relationships in the json api package
+    static function makePart($role, $resource = null) {
+        $part = self::makeResource('parts');
+
+        if ($role == 'parent') {
+            $parent = self::makeResource($resource);
+            $part->parent()->associate($parent);
+        }
+
+        if ($role == 'child') {
+            $child = self::makeResource($resource);
+            $part->child()->associate($child);
+        }
+
+        $part->save();
+
+        return $part;
+    }
 }

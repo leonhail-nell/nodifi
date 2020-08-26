@@ -4,6 +4,7 @@
 
 use App\Models\Application\Loan;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use Faker\Generator as Faker;
 
 $factory->define(Loan::class, function (Faker $faker) {
@@ -37,9 +38,11 @@ $factory->afterCreating(Loan::class, function ($resource) {
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
     // morphedToMany
-    $resource->businesses()->save(Helper::makeResource('businesses'));
-    $resource->people()->save(Helper::makeResource('people'));
-    $resource->references()->save(Helper::makeResource('references'));
+    // ! [FLEX1-569]
+    // $resource->businesses()->save(Helper::makeResource('businesses'));
+    // $resource->people()->save(Helper::makeResource('people'));
+    // $resource->references()->save(Helper::makeResource('references'));
+    $resource->childParts()->save(FactoryHelpers::makePart('child', 'businesses'));
 
     $resource->save();
 });

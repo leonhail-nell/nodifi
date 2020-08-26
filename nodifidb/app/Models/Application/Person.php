@@ -99,9 +99,11 @@ class Person extends Model
             'expenses'         => null,
             'occupancies'      => null,
             'references'       => null,
-            'parentBusinesses' => 'parent-businesses',
-            'parentLoans'      => 'parent-loans',
+            // ! [FLEX1-569]
+            // 'parentBusinesses' => 'parent-businesses',
+            // 'parentLoans'      => 'parent-loans',
             'kind'             => null,
+            'parentParts'  => 'parent-parts',
         ];
     }
 
@@ -174,15 +176,22 @@ class Person extends Model
     /**
      * Return businesses attached as parents to this person
      */
-    public function parentBusinesses()
-    {
-        return $this->morphedByMany('\App\Models\Application\Business', 'personable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function parentBusinesses()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Business', 'personable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return loans attached as parents to this person
      */
+    // ! [FLEX1-569]
+    // public function parentLoans()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
+    //         ->withPivot('role_id');
+    // }
     public function parentLoans()
     {
         return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
@@ -196,6 +205,10 @@ class Person extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
+    public function parentParts() {
+        return $this->morphMany('App\Models\Application\Part', 'child_partable');
     }
 
     public static function foreignKeyName()

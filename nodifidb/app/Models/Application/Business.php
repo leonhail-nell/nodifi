@@ -63,17 +63,20 @@ class Business extends Model
     public function getRelated()
     {
         return [
-            'application'      => null,
-            'addresses'        => null,
-            'incomes'          => null,
-            'assets'           => null,
-            'liabilities'      => null,
-            'expenses'         => null,
-            'people'           => null,
-            'businesses'       => null,
-            'parentBusinesses' => 'parent-businesses',
-            'parentLoans'      => 'parent-loans',
-            'kind'             => null,
+            'application'       => null,
+            'addresses'         => null,
+            'incomes'           => null,
+            'assets'            => null,
+            'liabilities'       => null,
+            'expenses'          => null,
+            // ! [FLEX1-569]
+            // 'people'            => null,
+            // 'businesses'        => null,
+            // 'parentBusinesses'  => 'parent-businesses',
+            // 'parentLoans'       => 'parent-loans',
+            'kind'              => null,
+            'parentParts'       => 'parent-parts',
+            'childParts'        => 'child-parts',
         ];
     }
 
@@ -139,39 +142,50 @@ class Business extends Model
     /**
      * Return people attached as children to this business
      */
-    public function people()
-    {
-        return $this->morphToMany('\App\Models\Application\Person', 'personable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function people()
+    // {
+    //     return $this->morphToMany('\App\Models\Application\Person', 'personable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return businesses attached as children to this business
      */
-    public function businesses()
-    {
-        return $this->morphToMany('\App\Models\Application\Business', 'businessable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function businesses()
+    // {
+    //     return $this->morphToMany('\App\Models\Application\Business', 'businessable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return businesses attached as parents to this business
      */
-    public function parentBusinesses()
-    {
-        return $this->morphedByMany('\App\Models\Application\Business', 'businessable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function parentBusinesses()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Business', 'businessable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return loans attached as parents to this person
      */
-    public function parentLoans()
-    {
-        return $this->morphedByMany('\App\Models\Application\Loan', 'businessable')
-            ->withPivot('role_id');
+    // ! [FLEX1-569]
+    // public function parentLoans()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Loan', 'businessable')
+    //         ->withPivot('role_id');
+    // }
+
+    public function parentParts() {
+        return $this->morphMany('App\Models\Application\Part', 'child_partable');
     }
 
+    public function childParts() {
+        return $this->morphMany('App\Models\Application\Part', 'parent_partable');
+    }
 
     public static function foreignKeyName()
     {
