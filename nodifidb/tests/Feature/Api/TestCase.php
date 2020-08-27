@@ -121,10 +121,13 @@ abstract class TestCase extends ResourcesTestCase
     {
         $body = array(
             'data' => [
-                'type' => $resource,
-                'attributes' => $this->generateAttributes($resource),
+                'type' => $resource
             ],
         );
+
+        if ($attributes = $this->generateAttributes($resource)) {
+            $body['data']['attributes'] = $attributes;
+        }
 
         if ($relationships = $this->generateRelationships($resource)) {
             $body['data']['relationships'] = $relationships;
@@ -162,7 +165,7 @@ abstract class TestCase extends ResourcesTestCase
      */
     private function generateRelationships(String $resource)
     {
-        $relationships = config("tests.required.relationships.$resource");
+        $relationships = config("test.api.relationships.$resource");
 
         if (is_null($relationships)) return null;
 

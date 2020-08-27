@@ -34,7 +34,6 @@ abstract class ResourcesTestCase extends TenancyTestCase
 
     // FAM
     public function testAddresses()       { $this->_tests('addresses');        }
-    public function testApproles()        { $this->_tests('approles');         }
     public function testAssets()          { $this->_tests('assets');           }
     public function testBoxes()           { $this->_tests('boxes');            }
     public function testBusinesses()      { $this->_tests('businesses');       }
@@ -45,6 +44,7 @@ abstract class ResourcesTestCase extends TenancyTestCase
     public function testLoans()           { $this->_tests('loans');            }
     public function testLocations()       { $this->_tests('locations');        }
     public function testOccupancies()     { $this->_tests('occupancies');      }
+    public function testParts()           { $this->_tests('parts');           }
     public function testPeople()          { $this->_tests('people');           }
     public function testPurchases()       { $this->_tests('purchases');        }
     public function testReferences()      { $this->_tests('references');       }

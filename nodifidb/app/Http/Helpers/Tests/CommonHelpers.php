@@ -64,16 +64,23 @@ class CommonHelpers
         return strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
     }
 
-    static function dasherizeArr($array, $replace = 'keys')
+    static function dasherizeArr($array, $replace = 'keys') {
+        return self::arr_str_replace('_', '-', $array, $replace);
+    }
+
+    static function arr_str_replace($str, $withStr, $inArr, $replace = 'keys')
     {
         $formattedAttr = [];
 
-        foreach ($array as $key => $value) {
+        foreach ($inArr as $key => $value)
+        {
             if ($replace == 'keys') {
-                $key = str_replace('_', '-', $key);
-            } else if ($replace == 'values') {
-                $value = str_replace('_', '-', $value);
-            } else {
+                $key = str_replace($str, $withStr, $key);
+            }
+            else if ($replace == 'values') {
+                $value = str_replace($str, $withStr, $value);
+            }
+            else {
                 dd("Argument incorrect. Must only use [keys, values]");
             }
 
@@ -96,6 +103,8 @@ class CommonHelpers
         $data = $content->data;
 
         foreach ($data as $key => $value) {
+
+            if(!isset($value->attributes)) continue;
 
             $attributes = (array) $value->attributes;
             $dataResponse[] = array_merge(array('id' => $value->id), $attributes);
@@ -123,5 +132,16 @@ class CommonHelpers
 
         return $dataResponse;
 
+    }
+
+    static function printableArr($arr) {
+        return json_encode($arr, JSON_PRETTY_PRINT);
+    }
+    /**
+     * * NOTE: Some resources (e.g. Parts) don't have any attributes to return. They're tables that only contains relationships
+     * * Get ID
+    */
+    static function hasAttributes($content) {
+        return isset($content->data->attributes);
     }
 }

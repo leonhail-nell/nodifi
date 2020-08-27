@@ -44,7 +44,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         // Reference Objects
 
-        $api->resource('approles');
+        // $api->resource('approles');
         $api->resource('roles')->relationships(function ($relation) {
             $relation->hasOne('user');
         });
@@ -81,15 +81,18 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('validations')->readOnly();
             $relation->hasMany('flow-statuses');
             $relation->hasMany('step-statuses');
+            $relation->hasMany('parts');
         })->routes(function ($applications) {
             $applications->get('{record}/validate', 'ValidationController@validateApplication');
         });
 
         $api->resource('loans')->relationships(function ($relation) {
             $relation->hasOne('application');
-            $relation->hasMany('businesses');
-            $relation->hasMany('people');
-            $relation->hasMany('references');
+            // ! [FLEX1-569]
+            // $relation->hasMany('businesses');
+            // $relation->hasMany('people');
+            // $relation->hasMany('references');
+            $relation->hasMany('childParts');
             $relation->hasOne('kind');
         });
 
@@ -102,8 +105,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('expenses');
             $relation->hasMany('occupancies');
             $relation->hasMany('references');
-            $relation->hasMany('parent-businesses', 'businesses');
-            $relation->hasMany('parent-loans', 'loans');
+            // ! [FLEX1-569]
+            // $relation->hasMany('parent-businesses', 'businesses');
+            // $relation->hasMany('parent-loans', 'loans');
+            $relation->hasMany('parentParts');
             $relation->hasOne('kind');
         });
 
@@ -114,10 +119,13 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('assets');
             $relation->hasMany('liabilities');
             $relation->hasMany('expenses');
-            $relation->hasMany('people');
-            $relation->hasMany('businesses');
-            $relation->hasMany('parent-businesses', 'businesses');
-            $relation->hasMany('parent-loans', 'loans');
+            // ! [FLEX1-569]
+            // $relation->hasMany('people');
+            // $relation->hasMany('businesses');
+            // $relation->hasMany('parent-businesses', 'businesses');
+            // $relation->hasMany('parent-loans', 'loans');
+            $relation->hasMany('parentParts');
+            $relation->hasMany('childParts');
             $relation->hasOne('kind');
         });
 
@@ -126,6 +134,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasOne('address');
             $relation->hasOne('person');
             $relation->hasOne('kind');
+            $relation->hasMany('parentParts');
+        });
+
+        $api->resource('parts')->relationships(function ($relation) {
+            $relation->hasOne('application');
+            $relation->hasOne('kind');
+            $relation->hasOne('parent');
+            $relation->hasOne('child');
         });
 
         // Secondary Objects

@@ -129,6 +129,8 @@ class SortingTest extends TestCase
 
         foreach ($data as $key => $value) {
 
+            if (!isset($value->attributes)) continue;
+
             $attributes = (array) $value->attributes;
             $sortedRecordData[] = array_merge(array('id'=>$value->id), $attributes);
         }
@@ -186,7 +188,7 @@ class SortingTest extends TestCase
 
     private function buildSortFields()
     {
-        $blacklist = config("tests.feature.api.sorting.blacklist.{$this->resource}") ?: [];
+        $blacklist = config("test.tests.flex-api-sorting.blacklist.{$this->resource}") ?: [];
         $fields = ValidatorsHelpers::getAllowedSortParameters($this->resource, $blacklist);
 
         $sortFields = $this->applyRandomSorting($fields);

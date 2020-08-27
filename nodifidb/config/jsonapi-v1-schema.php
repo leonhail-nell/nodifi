@@ -45,7 +45,7 @@ return [
             'validation' => ''
         ],
         'created-at' => [
-            'type' => 'date',
+            'type' => 'datetime',
             'validation' => ''
         ],
         'updated-at' => [
@@ -169,11 +169,11 @@ return [
             'validation' => ''
         ],
         'date-registered-abn' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'date-registered-gst' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'gst-registered' => [
@@ -354,6 +354,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'end-date' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
         'gross-annual-income' => [
             'type' => 'integer',
             'validation' => ''
@@ -363,6 +367,10 @@ return [
             'validation' => ''
         ],
         'income-period' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'income-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -423,15 +431,27 @@ return [
             'validation' => ''
         ],
         'self-employed-date-registered-abn' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'self-employed-date-registered-gst' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'self-employed-gst-registered' => [
             'type' => 'string',
+            'validation' => ''
+        ],
+        'estimated-term-in-months' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'estimated-gap-before-in-weeks' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'start-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
         'work-allowance-net-monthly' => [
@@ -465,7 +485,7 @@ return [
             'validation' => ''
         ],
         'end-date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'financial-institution' => [
@@ -623,18 +643,18 @@ return [
     ],
     'occupancies' => [
         'start-date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'end-date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'residential-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'situation' => [
+        'occupancy-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -647,6 +667,12 @@ return [
             'validation' => ''
         ],
     ],
+    'parts' => [
+        'priority' => [
+            'type' => 'integer',
+            'validation' => '',
+        ],
+    ],
     'people' => [
         'first-name' => [
             'type' => 'string',
@@ -657,7 +683,7 @@ return [
             'validation' => ''
         ],
         'date-of-birth' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'marital-status' => [
@@ -665,7 +691,7 @@ return [
             'validation' => ''
         ],
         'number-of-dependants' => [
-            'type' => 'interger',
+            'type' => 'integer',
             'validation' => ''
         ],
         'age-of-dependants' => [
@@ -693,7 +719,7 @@ return [
             'validation' => ''
         ],
         'visa-expiry-date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'previous-bankrupt' => [
@@ -705,11 +731,11 @@ return [
             'validation' => ''
         ],
         'bankruptcy-declared-date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'bankruptcy-discharge-date' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'medicare-number' => [
@@ -729,7 +755,7 @@ return [
             'validation' => ''
         ],
         'drivers-licence-expiry' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'passport-number' => [
@@ -737,7 +763,7 @@ return [
             'validation' => ''
         ],
         'passport-expiry' => [
-            'type' => 'datetime',
+            'type' => 'date',
             'validation' => ''
         ],
         'gender' => [
@@ -1055,8 +1081,8 @@ return [
         ],
     ],
 
-    // FLEX ----------------------------------------------------------------------------------------------------------------------
-    'blocks' => [
+     // FLEX ----------------------------------------------------------------------------------------------------------------------
+     'blocks' => [
         'order' => [
             'type' => 'integer',
             'validation' => '',

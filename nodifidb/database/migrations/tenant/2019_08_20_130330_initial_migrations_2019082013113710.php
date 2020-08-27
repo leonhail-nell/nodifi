@@ -23,6 +23,7 @@ class InitialMigrations2019082013113710 extends Migration
 
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('role_id')->unsigned()->nullable();
             $table->string('username', 255)->unique();
             $table->string('email');
             $table->timestamp('email_verified_at')->nullable();
@@ -31,10 +32,28 @@ class InitialMigrations2019082013113710 extends Migration
             $table->timestamps();
         });
 
+        Schema::create('groups', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name', 255);
+            $table->string('slug', 255)->unique();
+            $table->integer('created_by_user_id')->unsigned();
+            $table->timestamps();
+            // foreign keys
+            $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
+        });
+
+        Schema::create('group_user', function (Blueprint $table) {
+            $table->bigInteger('group_id')->unsigned();
+            $table->integer('user_id')->unsigned();
+            // foreign keys
+            $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+        });
+
         Schema::create('liabilities', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->double('amount_financed', 10)->nullable();
             $table->double('amount_owing', 10)->nullable();
             $table->double('credit_limit', 10)->nullable();
@@ -53,14 +72,17 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('applications', function (Blueprint $table) {
             $table->increments('id');
             $table->string('guid', 64)->nullable();
+            $table->bigInteger('group_id')->unsigned()->nullable();
             $table->bigInteger('user_id')->nullable();
             $table->timestamps();
+
+            $table->foreign('group_id')->references('id')->on('groups');
         });
 
         Schema::create('loans', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->string('lead_purpose', 255)->nullable();
             $table->double('lead_loan_amount', 10)->nullable();
             $table->double('client_ideal_repayment', 10)->nullable();
@@ -86,7 +108,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('people', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->string('first_name', 40)->nullable();
             $table->string('last_name', 40)->nullable();
             $table->date('date_of_birth')->nullable();
@@ -119,7 +141,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('businesses', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->string('business_legal_name')->nullable();
             $table->string('abn_number', 30)->nullable();
             $table->string('acn_number', 30)->nullable();
@@ -138,7 +160,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('references', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->integer('person_id')->nullable();
             $table->integer('address_id')->nullable();
             $table->string('business_name', 128)->nullable();
@@ -153,7 +175,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('purchases', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->double('purchase_price', 7)->nullable();
             $table->double('cash_deposit', 7)->nullable();
             $table->double('trade_in_amount', 16)->nullable();
@@ -186,7 +208,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('incomes', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->integer('address_id')->nullable();
             $table->string('lead_employment_type', 255)->nullable();
             $table->string('lead_income_type', 255)->nullable();
@@ -202,9 +224,11 @@ class InitialMigrations2019082013113710 extends Migration
             $table->string('employment_contact_person', 128)->nullable();
             $table->string('employment_job_status', 255)->nullable();
             $table->string('employment_on_probation', 20)->nullable();
+            $table->date('end_date')->nullable();
             $table->double('gross_annual_income', 10)->nullable();
             $table->string('income_additional_comments')->nullable();
             $table->string('income_period', 255)->nullable();
+            $table->string('income_situation', 255)->nullable();
             $table->double('investment_income', 10)->nullable();
             $table->string('job_title', 120)->nullable();
             $table->string('lead_employment_situation', 255)->nullable();
@@ -222,9 +246,9 @@ class InitialMigrations2019082013113710 extends Migration
             $table->date('self_employed_date_registered_abn')->nullable();
             $table->date('self_employed_date_registered_gst')->nullable();
             $table->string('self_employed_gst_registered', 255)->nullable();
+            $table->date('start_date')->nullable();
             $table->integer('estimated_term_in_months')->nullable();
             $table->integer('estimated_gap_before_in_weeks')->nullable();
-            $table->tinyInteger('is_current')->nullable();
             $table->double('work_allowance_net_monthly', 7)->nullable();
             $table->timestamps();
         });
@@ -232,7 +256,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('expenses', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->string('lead_expense_type', 255)->nullable();
             $table->string('expense_group', 255)->nullable();
             $table->double('payment_amount', 10)->nullable();
@@ -257,7 +281,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('assets', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('type_id')->nullable();
+            $table->integer('kind_id')->nullable();
             $table->integer('address_id')->nullable();
             $table->string('asset_description')->nullable();
             $table->double('asset_value', 10)->nullable();
@@ -283,27 +307,18 @@ class InitialMigrations2019082013113710 extends Migration
             $table->timestamps();
         });
 
-        Schema::create('linkers', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('asset_id')->nullable()->unsigned();
-            $table->integer('liability_id')->nullable()->unsigned();
-            $table->integer('income_id')->nullable()->unsigned();
-            $table->integer('expense_id')->nullable()->unsigned();
-            $table->timestamps();
-        });
-
         Schema::create('roles', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name')->nullable();
         });
 
-        Schema::create('types', function (Blueprint $table) {
+        Schema::create('kinds', function (Blueprint $table) {
             $table->increments('id');
+            $table->string('record_type', 30)->nullable();
             $table->string('name')->nullable();
-            $table->integer('parent_type_id')->nullable();
-            $table->integer('app_object_id')->nullable();
-            $table->timestamps();
+            $table->integer('parent_kind_id')->nullable();
             $table->timestamp('deactivated_at')->nullable();
+            $table->timestamps();
         });
 
         Schema::create('locations', function (Blueprint $table) {
@@ -346,7 +361,7 @@ class InitialMigrations2019082013113710 extends Migration
             $table->date('end_date')->nullable();
             $table->string('residential_situation', 255)->nullable();
             $table->string('situation', 255)->nullable();
-            $table->tinyInteger('is_current')->nullable();
+            $table->string('occupancy_situation', 255)->nullable();
             $table->integer('estimated_term_in_months')->nullable();
             $table->timestamps();
         });
@@ -359,9 +374,6 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('incomeables', function (Blueprint $table) {
             $table->bigInteger('income_id')->nullable();
             $table->morphs('incomeable');
-            $table->date('start_date')->nullable();
-            $table->date('end_date')->nullable();
-            $table->string('situation', 255)->nullable();
         });
 
         Schema::create('assetables', function (Blueprint $table) {
@@ -379,23 +391,24 @@ class InitialMigrations2019082013113710 extends Migration
             $table->morphs('expenseable');
         });
 
-        Schema::create('businessables', function (Blueprint $table) {
-            $table->bigInteger('business_id')->nullable()->unsigned();
-            $table->morphs('businessable');
-            $table->bigInteger('role_id')->nullable();
-        });
+        // ! [FLEX1-569]
+        // Schema::create('businessables', function (Blueprint $table) {
+        //     $table->bigInteger('business_id')->nullable()->unsigned();
+        //     $table->morphs('businessable');
+        //     $table->bigInteger('role_id')->nullable();
+        // });
 
-        Schema::create('personables', function (Blueprint $table) {
-            $table->bigInteger('person_id')->nullable()->unsigned();
-            $table->morphs('personable');
-            $table->bigInteger('role_id')->nullable();
-        });
+        // Schema::create('personables', function (Blueprint $table) {
+        //     $table->bigInteger('person_id')->nullable()->unsigned();
+        //     $table->morphs('personable');
+        //     $table->bigInteger('role_id')->nullable();
+        // });
 
-        Schema::create('referenceables', function (Blueprint $table) {
-            $table->bigInteger('reference_id')->nullable()->unsigned();
-            $table->morphs('referenceable');
-            $table->bigInteger('role_id')->nullable();
-        });
+        // Schema::create('referenceables', function (Blueprint $table) {
+        //     $table->bigInteger('reference_id')->nullable()->unsigned();
+        //     $table->morphs('referenceable');
+        //     $table->bigInteger('role_id')->nullable();
+        // });
 
 		Schema::create('application_permissions', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -410,13 +423,36 @@ class InitialMigrations2019082013113710 extends Migration
             $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
-        
+
         Schema::create('fields', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('record_type');
             $table->string('name');
             $table->string('label');
             $table->timestamps();
+
+        });
+
+        // ! [FLEX1-569]
+        // Schema::create('approles', function (Blueprint $table) {
+        //     $table->increments('id');
+        //     $table->string('name')->nullable();
+        //     $table->timestamps();
+        // });
+
+        Schema::create('parts', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->smallInteger('priority')->nullable();
+            $table->unsignedInteger('application_id')->nullable();
+            $table->unsignedInteger('kind_id')->nullable();
+            $table->integer('parent_partable_id')->nullable();
+            $table->string('parent_partable_type', 255)->nullable();
+            $table->integer('child_partable_id')->nullable();
+            $table->string('child_partable_type', 255)->nullable();
+            $table->timestamps();
+
+            // $table->foreign('application_id')->references('id')->on('applications'); // ->onDelete('cascade')?
+            // $table->foreign('kind_id')->references('id')->on('kinds');
         });
     }
 
@@ -427,14 +463,31 @@ class InitialMigrations2019082013113710 extends Migration
      */
     public function down()
     {
+        Schema::table('group_user', function (Blueprint $table) {
+            $table->dropForeign(['group_id']);
+            $table->dropForeign(['user_id']);
+        });
+
+        Schema::table('groups', function (Blueprint $table) {
+            $table->dropForeign(['created_by_user_id']);
+        });
+
+        Schema::table('applications', function (Blueprint $table) {
+            $table->dropForeign(['group_id']);
+        });
+
+        Schema::table('parts', function (Blueprint $table) {
+            $table->dropForeign(['application_id']);
+            $table->dropForeign(['kind_id']);
+        });
+
         Schema::dropIfExists('addressables');
         Schema::dropIfExists('addresses');
         Schema::dropIfExists('occupancies');
         Schema::dropIfExists('visas');
         Schema::dropIfExists('locations');
-        Schema::dropIfExists('types');
+        Schema::dropIfExists('kinds');
         Schema::dropIfExists('roles');
-        Schema::dropIfExists('linkers');
         Schema::dropIfExists('boxes');
         Schema::dropIfExists('assetables');
         Schema::dropIfExists('assets');
@@ -447,14 +500,18 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::dropIfExists('purchases');
         Schema::dropIfExists('referenceables');
         Schema::dropIfExists('references');
-        Schema::dropIfExists('businessables');
-        Schema::dropIfExists('businesses');
-        Schema::dropIfExists('personables');
+        // ! [FLEX1-569]
+        // Schema::dropIfExists('businessables');
+        // Schema::dropIfExists('businesses');
+        // Schema::dropIfExists('personables');
         Schema::dropIfExists('people');
         Schema::dropIfExists('loans');
         Schema::dropIfExists('application_permissions');
         Schema::dropIfExists('applications');
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_resets');
+        // Schema::dropIfExists('approles'); // ! [FLEX1-569]
+        Schema::dropIfExists('group_user');
+        Schema::dropIfExists('groups');
     }
 }
