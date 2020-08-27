@@ -106,9 +106,9 @@ class ValidationTest extends TenancyTestCase
         $validation[0]->field_id = $fields->id;
         $validation[0]->save();
         
-        $relation = $validation[0]->validationRule()->first()->field()->associate($fields->find($fields->id));
+        $relation = $validation[0]->field()->associate($fields->find($fields->id));
         
-        $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find($validation_rule->id);
+        $inverse_relation = $fields->first()->with('validations')->find($fields->id);
         
         // dd($relation->toArray(), $inverse_relation->toArray());
         
@@ -126,141 +126,141 @@ class ValidationTest extends TenancyTestCase
         $this->assertTrue($assertion);
     }
 
-    public function testValidatorRequiredByKinds()
-    {
-        URL::forceRootUrl("http://".$this->domain);
+    // public function testValidatorRequiredByKinds()
+    // {
+    //     URL::forceRootUrl("http://".$this->domain);
             
-        $application = new Application();
-        $application->save();
+    //     $application = new Application();
+    //     $application->save();
 
-        $asset = new Asset();
-        $asset->asset_description = "Test Assets RequiredByKinds Validator";
+    //     $asset = new Asset();
+    //     $asset->asset_description = "Test Assets RequiredByKinds Validator";
 
-        $asset->application()->associate($application);
-        $kind = Kind::find(self::kindId_RequiredByKinds);
+    //     $asset->application()->associate($application);
+    //     $kind = Kind::find(self::kindId_RequiredByKinds);
 
-        $asset->kind()->associate($kind);
-        $asset->save();
+    //     $asset->kind()->associate($kind);
+    //     $asset->save();
 
-        $required_fields = array();
-        $returned_fields_error = array();
+    //     $required_fields = array();
+    //     $returned_fields_error = array();
 
-        ValidationEngine::validateApplication($application);
+    //     ValidationEngine::validateApplication($application);
 
-        $selectedValidationRules = ValidationRule::where('data', 'like', '%14%')
-            ->where('validator', 'RequiredByKinds')
-            ->get();
+    //     $selectedValidationRules = ValidationRule::where('data', 'like', '%14%')
+    //         ->where('validator', 'RequiredByKinds')
+    //         ->get();
 
-        foreach ($selectedValidationRules as $rules) {
-            $field_name = $rules->field()->first()->name;
-            if ($asset->$field_name == null)
-                array_push($required_fields, $field_name);
-        }
+    //     foreach ($selectedValidationRules as $rules) {
+    //         $field_name = $rules->field()->first()->name;
+    //         if ($asset->$field_name == null)
+    //             array_push($required_fields, $field_name);
+    //     }
 
-        $failedValidations = Validation::where('passed', 0)
-            ->where('application_id', $application->id)
-            ->get();
+    //     $failedValidations = Validation::where('passed', 0)
+    //         ->where('application_id', $application->id)
+    //         ->get();
 
-        foreach ($failedValidations as $fail) {
-            $field_name = $fail->validationRule()->first()->field()->first()->name;
-            array_push($returned_fields_error, $field_name);
-        }
+    //     foreach ($failedValidations as $fail) {
+    //         $field_name = $fail->validationRule()->first()->field()->first()->name;
+    //         array_push($returned_fields_error, $field_name);
+    //     }
 
-        $assertion = count($required_fields) === count($returned_fields_error);
+    //     $assertion = count($required_fields) === count($returned_fields_error);
 
-        $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
-        $validationRecordData = CommonHelpers::formatAPIResponse($response, ['rule-name','passed','message','created-at']);
+    //     $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
+    //     $validationRecordData = CommonHelpers::formatAPIResponse($response, ['rule-name','passed','message','created-at']);
         
-        if ($assertion) {
+    //     if ($assertion) {
 
-            Console::log("\nResource: Assets - " . $kind->name, false);
-            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validate', false);
-            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validations', false);
+    //         Console::log("\nResource: Assets - " . $kind->name, false);
+    //         Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validate', false);
+    //         Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validations', false);
 
-            Console::log("Asset:", false);
-            Console::log(json_encode($asset->application()->associate($application)->toArray(), JSON_PRETTY_PRINT), false);
+    //         Console::log("Asset:", false);
+    //         Console::log(json_encode($asset->application()->associate($application)->toArray(), JSON_PRETTY_PRINT), false);
 
-            Console::log("Validation Rule:", false);
-            Console::log(json_encode($selectedValidationRules->pluck('name')->toArray(), JSON_PRETTY_PRINT), false);
+    //         Console::log("Validation Rule:", false);
+    //         Console::log(json_encode($selectedValidationRules->pluck('name')->toArray(), JSON_PRETTY_PRINT), false);
 
-            Console::log("API Response:", false);
-            Console::log(json_encode($validationRecordData, JSON_PRETTY_PRINT), false);
-        }
+    //         Console::log("API Response:", false);
+    //         Console::log(json_encode($validationRecordData, JSON_PRETTY_PRINT), false);
+    //     }
 
-        Console::assertion("Validator RequiredByKinds", $assertion, false);
+    //     Console::assertion("Validator RequiredByKinds", $assertion, false);
 
-        $this->assertTrue($assertion);
-    }
+    //     $this->assertTrue($assertion);
+    // }
 
-    public function testValidatorIfThenElseCondition()
-    {
-        URL::forceRootUrl("http://".$this->domain);
+    // public function testValidatorIfThenElseCondition()
+    // {
+    //     URL::forceRootUrl("http://".$this->domain);
             
-        $application = new Application();
-        $application->save();
+    //     $application = new Application();
+    //     $application->save();
 
-        $asset = new Asset();
-        $asset->asset_description = "Test Assets IfThenElseCondition Validator";
-        $asset->financial_institution = 'Other Institution';
+    //     $asset = new Asset();
+    //     $asset->asset_description = "Test Assets IfThenElseCondition Validator";
+    //     $asset->financial_institution = 'Other Institution';
 
-        $asset->application()->associate($application);
-        $kind = Kind::find(self::kindId_IfThenElseCondition);
+    //     $asset->application()->associate($application);
+    //     $kind = Kind::find(self::kindId_IfThenElseCondition);
 
-        $asset->kind()->associate($kind);
-        $asset->save();
+    //     $asset->kind()->associate($kind);
+    //     $asset->save();
 
-        $kind = Kind::find(self::kindId_IfThenElseCondition);
+    //     $kind = Kind::find(self::kindId_IfThenElseCondition);
 
-        $required_fields = array();
-        $returned_fields_error = array();
+    //     $required_fields = array();
+    //     $returned_fields_error = array();
 
-        ValidationEngine::validateApplication($application);
+    //     ValidationEngine::validateApplication($application);
 
-        $selectedValidationRules = ValidationRule::where('data', 'like', '%3%')
-            ->where('validator', 'IfThenElseCondition')
-            ->get();
+    //     $selectedValidationRules = ValidationRule::where('data', 'like', '%3%')
+    //         ->where('validator', 'IfThenElseCondition')
+    //         ->get();
 
-        foreach ($selectedValidationRules as $rules) {
-            $field_name = $rules->field()->first()->name;
-            if ($asset->$field_name == null)
-                array_push($required_fields, $field_name);
-        }
+    //     foreach ($selectedValidationRules as $rules) {
+    //         $field_name = $rules->field()->first()->name;
+    //         if ($asset->$field_name == null)
+    //             array_push($required_fields, $field_name);
+    //     }
 
-        $failedValidations = Validation::where('passed', 0)
-            ->where('application_id', $application->id)
-            ->get();
+    //     $failedValidations = Validation::where('passed', 0)
+    //         ->where('application_id', $application->id)
+    //         ->get();
 
-        foreach ($failedValidations as $fail) {
-            $field_name = $fail->validationRule()->first()->field()->first()->name;
-            array_push($returned_fields_error, $field_name);
-        }
+    //     foreach ($failedValidations as $fail) {
+    //         $field_name = $fail->validationRule()->first()->field()->first()->name;
+    //         array_push($returned_fields_error, $field_name);
+    //     }
 
-        $assertion = count($required_fields) === count($returned_fields_error);
+    //     $assertion = count($required_fields) === count($returned_fields_error);
 
-        $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
-        $validationRecordData  = CommonHelpers::formatAPIResponse($response, ['rule-name','passed','message','created-at']);
+    //     $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
+    //     $validationRecordData  = CommonHelpers::formatAPIResponse($response, ['rule-name','passed','message','created-at']);
         
-        if ($assertion) {
+    //     if ($assertion) {
 
-            Console::log("\nResource: Assets - " . $kind->name, false);
-            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validate', false);
-            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validations', false);
+    //         Console::log("\nResource: Assets - " . $kind->name, false);
+    //         Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validate', false);
+    //         Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validations', false);
 
-            Console::log("Asset:", false);
-            Console::log(json_encode($asset->application()->associate($application)->toArray(), JSON_PRETTY_PRINT), false);
+    //         Console::log("Asset:", false);
+    //         Console::log(json_encode($asset->application()->associate($application)->toArray(), JSON_PRETTY_PRINT), false);
 
-            Console::log("Validation Rule:", false);
-            Console::log(json_encode($selectedValidationRules->pluck('name')->toArray(), JSON_PRETTY_PRINT), false);
+    //         Console::log("Validation Rule:", false);
+    //         Console::log(json_encode($selectedValidationRules->pluck('name')->toArray(), JSON_PRETTY_PRINT), false);
 
-            Console::log("API Response:", false);
-            Console::log(json_encode($validationRecordData, JSON_PRETTY_PRINT), false);
+    //         Console::log("API Response:", false);
+    //         Console::log(json_encode($validationRecordData, JSON_PRETTY_PRINT), false);
 
-        }
+    //     }
 
-        Console::assertion("Validator IfThenElseCondition", $assertion, false);
+    //     Console::assertion("Validator IfThenElseCondition", $assertion, false);
 
-        $this->assertTrue($assertion);
-    }
+    //     $this->assertTrue($assertion);
+    // }
 
     public function testFieldFlowRelationship()
     {
