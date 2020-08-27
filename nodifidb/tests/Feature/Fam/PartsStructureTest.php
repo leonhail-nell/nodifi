@@ -223,14 +223,14 @@ class PartsStructureTest extends TenancyTestCase
 
         $response = $this->postJson("{$this->namespace}/$resource", $body, $this->headers);
 
-        // $this->logs('post', [$resource, $response], $body);
-
         $content = json_decode($response->content());
 
         if (!isset($content->data)) {
             dd($body, $content);
         }
-
+		
+        Console::log("POST {$this->namespace}/$resource \tRecord created with id: ".$content->data->id, false);
+		
         $this->refreshURL();
 
         return $content->data->id;
