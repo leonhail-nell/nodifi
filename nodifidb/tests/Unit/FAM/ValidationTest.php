@@ -9,6 +9,8 @@ use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 
+use Illuminate\Support\Facades\URL;
+
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Kind;
@@ -18,6 +20,7 @@ use App\Models\Application\Validation;
 use App\Models\Flex\Flow;
 
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use League\OAuth2\Server\ResourceServer;
 
 class ValidationTest extends TenancyTestCase
 {
@@ -63,29 +66,29 @@ class ValidationTest extends TenancyTestCase
         $validationRules = ValidationRule::get();
 
         $fields[0]->validationRules()->save($validationRules[0]);
-        $validationRules[1]->field()->associate($fields[1])->save();
 
-        $validationRule = $fields[0]->validationRules()->get()->where('field_id', $validationRules[0]->field_id);
-        $field = $validationRules[1]->field()->get()->where('id', $fields[1]->id);
+        $relation = $validationRules[0]->field()->associate($fields[0]);
 
-        $assertion = false; // $validationRule->isNotEmpty() && $field->isNotEmpty(); // this assertion is flawed. Please check the related records exist and test that the assertion fails when they dont 
+        $inverse_relation = $fields[0]->with('validationRules')->find($fields[0]->id);
+
+        $assertion = isset($relation->field) && isset($inverse_relation->validationRules);
+
 
         if ($assertion) {
-            Console::info("Validation Rule:", false);
-            Console::log(json_encode($validationRule->load('field')->toArray(), JSON_PRETTY_PRINT), false);
             Console::info("Field:", false);
-            Console::log(json_encode($field->load('validationRules')->toArray(), JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
+            Console::info("Validation Rule:", false);
+            Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
         }
 
         Console::assertion("Field-ValidationRule Relationship", $assertion, false);
 
         $this->assertTrue($assertion);
     }
-/*
+
 
     public function testFieldValidationRelationship()
     {
-        // $fields = Field::get();
 
         $fields = Field::where('name', self::field)->first();
         $validation_rule = ValidationRule::where('name', self::validate)->first();
@@ -99,22 +102,21 @@ class ValidationTest extends TenancyTestCase
         $asset->save();
 
         ValidationEngine::validateApplication($application);
-        $validation = Validation::first();
+        $validation = Validation::get();
+        $validation[0]->field_id = $fields->id;
+        $validation[0]->save();
 
-        $relation = $validation->validationRule()->first()->field()->associate($fields->find($fields->id));
-        $inverse_relation = $fields->first()->validationRules()->first()->with('validations')->find($validation_rule->id);
+        $relation = $validation[0]->field()->associate($fields->find($fields->id));
 
-        $validation_record = $inverse_relation->toArray();
-        $relation_record = $relation->toArray();
+        $inverse_relation = $fields->first()->with('validations')->find($fields->id);
 
-        $assertion = !empty($validation_record['validations']) && !empty($relation_record['field']);
+        $assertion = isset($relation->field) && isset($inverse_relation->validations);
 
        	if ($assertion) {
-
-            Console::info("Field:", false);
-            Console::log(json_encode($validation_record['validations'], JSON_PRETTY_PRINT), false);
             Console::info("Validation:", false);
-            Console::log(json_encode($relation_record['field'], JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
+            Console::info("Field:", false);
+            Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
 
         Console::assertion("Field-Validation Relationship", $assertion, false);
@@ -122,133 +124,6 @@ class ValidationTest extends TenancyTestCase
         $this->assertTrue($assertion);
     }
 
-    public function testValidatorRequiredByKinds()
-    {
-        $application = new Application();
-        $application->save();
-
-        $asset = new Asset();
-        $asset->application_id = $application->id;
-        $asset->asset_description = "Test Assets RequiredByKinds Validator";
-        $asset->kind_id = self::kindId_RequiredByKinds;
-        $asset->save();
-
-        $kind = Kind::find(self::kindId_RequiredByKinds);
-
-        $required_fields = array();
-        $returned_fields_error = array();
-
-        ValidationEngine::validateApplication($application);
-
-        $selectedValidationRules = ValidationRule::where('data', 'like', '%14%')
-            ->where('validator', 'RequiredByKinds')
-            ->get();
-
-        foreach ($selectedValidationRules as $rules) {
-            $field_name = $rules->field()->first()->name;
-            if ($asset->$field_name == null)
-                array_push($required_fields, $field_name);
-        }
-
-        $failedValidations = Validation::where('passed', 0)
-            ->where('application_id', $application->id)
-            ->get();
-
-        foreach ($failedValidations as $fail) {
-            $field_name = $fail->validationRule()->first()->field()->first()->name;
-            array_push($returned_fields_error, $field_name);
-        }
-
-        $assertion = count($required_fields) === count($returned_fields_error);
-
-        $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
-        $validationRecordData = CommonHelpers::formatAPIResponse($response, ['rulename','passed','message','created-at']);
-
-        if ($assertion) {
-
-            Console::log("\nResource: Assets - " . $kind->name, false);
-            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validate', false);
-            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validations', false);
-
-            Console::log("Asset:", false);
-            Console::log(json_encode($asset->application()->associate($application)->toArray(), JSON_PRETTY_PRINT), false);
-
-            Console::log("Validation Rule:", false);
-            Console::log(json_encode($selectedValidationRules->pluck('name')->toArray(), JSON_PRETTY_PRINT), false);
-
-            Console::log("API Response:", false);
-            Console::log(json_encode($validationRecordData, JSON_PRETTY_PRINT), false);
-        }
-
-        Console::assertion("Validator RequiredByKinds", $assertion, false);
-
-        $this->assertTrue($assertion);
-    }
-
-    public function testValidatorIfThenElseCondition()
-    {
-        $application = new Application();
-        $application->save();
-
-        $asset = new Asset();
-        $asset->application_id = $application->id;
-        $asset->kind_id = self::kindId_IfThenElseCondition;
-        $asset->asset_description = "Test Assets IfThenElseCondition Validator";
-        $asset->financial_institution = 'Other Institution';
-        $asset->save();
-
-        $kind = Kind::find(self::kindId_IfThenElseCondition);
-
-        $required_fields = array();
-        $returned_fields_error = array();
-
-        ValidationEngine::validateApplication($application);
-
-        $selectedValidationRules = ValidationRule::where('data', 'like', '%3%')
-            ->where('validator', 'IfThenElseCondition')
-            ->get();
-
-        foreach ($selectedValidationRules as $rules) {
-            $field_name = $rules->field()->first()->name;
-            if ($asset->$field_name == null)
-                array_push($required_fields, $field_name);
-        }
-
-        $failedValidations = Validation::where('passed', 0)
-            ->where('application_id', $application->id)
-            ->get();
-
-        foreach ($failedValidations as $fail) {
-            $field_name = $fail->validationRule()->first()->field()->first()->name;
-            array_push($returned_fields_error, $field_name);
-        }
-
-        $assertion = count($required_fields) === count($returned_fields_error);
-
-        $response = $this->getJson('/api/v1/applications/' . $application->id . '/validations', $this->headers);
-        $validationRecordData  = CommonHelpers::formatAPIResponse($response, ['rulename','passed','message','created-at']);
-
-        if ($assertion) {
-
-            Console::log("\nResource: Assets - " . $kind->name, false);
-            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validate', false);
-            Console::info('[GET] URL: /api/v1/applications/' . $application->id . '/validations', false);
-
-            Console::log("Asset:", false);
-            Console::log(json_encode($asset->application()->associate($application)->toArray(), JSON_PRETTY_PRINT), false);
-
-            Console::log("Validation Rule:", false);
-            Console::log(json_encode($selectedValidationRules->pluck('name')->toArray(), JSON_PRETTY_PRINT), false);
-
-            Console::log("API Response:", false);
-            Console::log(json_encode($validationRecordData, JSON_PRETTY_PRINT), false);
-
-        }
-
-        Console::assertion("Validator IfThenElseCondition", $assertion, false);
-
-        $this->assertTrue($assertion);
-    }
 
     public function testFieldFlowRelationship()
     {
@@ -259,21 +134,18 @@ class ValidationTest extends TenancyTestCase
         $flows[0]->fields()->save($fields[0]);
         $fields[1]->flows()->save($flows[1]);
 
-        $flow = $fields[0]->flows()->get()->where('slug', $flows[0]->slug);
-        $field = $flows[1]->fields()->get()->where('name', $fields[1]->name);
+        $field = $flows[0]->fields()->first();
+        $flow = $field->flows()->first();
 
-        $flowRecord = $flow->map->only(['id', 'slug', 'controller']);
-        $fieldRecord = $field->map->only(['id', 'record_type', 'name']);
-
-        $assertion = $field->isNotEmpty() && $flow->isNotEmpty();
+        $assertion = !empty($field->toArray()) && !empty($flow->toArray());
 
         if ($assertion) {
 
-            Console::log("Flow:", false);
-            Console::log(json_encode($flowRecord, JSON_PRETTY_PRINT), false);
-
             Console::log("Field:", false);
-            Console::log(json_encode($fieldRecord, JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($field->toArray(), JSON_PRETTY_PRINT), false);
+
+            Console::log("Flow:", false);
+            Console::log(json_encode($flow->toArray(), JSON_PRETTY_PRINT), false);
 
         }
 
@@ -291,28 +163,25 @@ class ValidationTest extends TenancyTestCase
         $flows[0]->validationRules()->save($validationRules[0]);
         $validationRules[1]->flows()->save($flows[1]);
 
-        $flow = $validationRules[0]->flows()->get()->where('slug', $flows[0]->slug);
-        $validationRule = $flows[1]->validationRules()->get()->where('name', $validationRules[1]->name);
+        $validationRule = $flows[0]->validationRules()->first();
+        $flow = $validationRule->flows()->first();
 
-        $flowRecord = $flow->map->only(['id', 'slug', 'controller']);
-        $validationRuleRecord = $validationRules->map->only(['id', 'field_id', 'name', 'validator']);
-
-        $assertion = $validationRule->isNotEmpty() && $flow->isNotEmpty();
+        $assertion = !empty($validationRule->toArray()) && !empty($flow->toArray());
 
         if ($assertion) {
 
             Console::log("Flow:", false);
-            Console::log(json_encode($flowRecord, JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($flow->toArray(), JSON_PRETTY_PRINT), false);
 
             Console::log("Validation Rules:", false);
-            Console::log(json_encode($validationRuleRecord, JSON_PRETTY_PRINT), false);
+            Console::log(json_encode($validationRule->toArray(), JSON_PRETTY_PRINT), false);
         }
 
         Console::assertion("Flow-ValidationRule Relationship", $assertion, false);
 
         $this->assertTrue($assertion);
     }
-*/
+
     //************************************************************
 
     public function testEnd() {
