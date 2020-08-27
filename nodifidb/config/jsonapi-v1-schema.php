@@ -658,6 +658,10 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
+        'estimated-term-in-months' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
         'created-at' => [
             'type' => 'datetime',
             'validation' => ''
