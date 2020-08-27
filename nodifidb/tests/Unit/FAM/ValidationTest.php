@@ -141,10 +141,10 @@ class ValidationTest extends TenancyTestCase
 
         if ($assertion) {
 
-            Console::log("Field:", false);
+            Console::info("Field:", false);
             Console::log(json_encode($field->toArray(), JSON_PRETTY_PRINT), false);
 
-            Console::log("Flow:", false);
+            Console::info("Flow:", false);
             Console::log(json_encode($flow->toArray(), JSON_PRETTY_PRINT), false);
 
         }
@@ -170,10 +170,10 @@ class ValidationTest extends TenancyTestCase
 
         if ($assertion) {
 
-            Console::log("Flow:", false);
+            Console::info("Flow:", false);
             Console::log(json_encode($flow->toArray(), JSON_PRETTY_PRINT), false);
 
-            Console::log("Validation Rules:", false);
+            Console::info("Validation Rules:", false);
             Console::log(json_encode($validationRule->toArray(), JSON_PRETTY_PRINT), false);
         }
 
