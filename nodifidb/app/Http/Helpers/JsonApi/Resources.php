@@ -87,7 +87,7 @@ class Resources
         $config = config($configPath);
 
         if (!isset($config)) {
-            Console::alert("Resource [$name] not found in config. Please check model.php file.");
+            dd("Resource [$name] not found in config. Please check model.php file.");
         }
 
         return $configPath;
@@ -98,7 +98,7 @@ class Resources
         $class = config(self::getConfig($name) . ".class");
 
         if (!isset($class)) {
-            Console::alert("Model Class for [$name] not found in config. Please check model.php file.");
+            dd("Model Class for [$name] not found in config. Please check model.php file.");
         }
 
         if ($shorthand) {
@@ -114,7 +114,7 @@ class Resources
         $foreignKey = config(self::getConfig($name) . ".foreign_key");
 
         if (!isset($foreignKey)) {
-            Console::alert("Model Foreign Key for [$name] not found in config. Please check model.php file.");
+            dd("Model Foreign Key for [$name] not found in config. Please check model.php file.");
         }
 
         return $foreignKey;
