@@ -25,5 +25,11 @@ $factory->afterCreating(ValidationRule::class, function ($resource) {
     // hasMany
     $resource->validations()->save(Helper::makeResource('validations'));
 
+    // belongsTo
+    $resource->field()->associate(Helper::makeResource('fields'));
+
+    // belongsToMany
+    $resource->flows()->save(Helper::makeResource('flows'));
+
     $resource->save();
 });
