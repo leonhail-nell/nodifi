@@ -4,23 +4,7 @@ namespace Tests\Unit\FAM;
 
 use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
-
-use App\Http\Helpers\JsonApi\ValidatorsHelpers;
-use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
-
-use Illuminate\Support\Facades\URL;
-
-use App\Models\Application\Application;
-use App\Models\Application\Asset;
-use App\Models\Application\Kind;
-use App\Models\Application\Field;
-use App\Models\Application\ValidationRule;
-use App\Models\Application\Validation;
-use App\Models\Flex\Flow;
-
-use App\Nodifi\ValidationEngine\ValidationEngine;
-use League\OAuth2\Server\ResourceServer;
+use App\Http\Helpers\Tests\FactoryHelpers;
 
 class ValidationTest extends TenancyTestCase
 {
@@ -37,21 +21,17 @@ class ValidationTest extends TenancyTestCase
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
     // Add other seeders to be run on tenant here
-    protected $seeders = ['DatabaseSeeder','FlexSeeder', 'FieldsTableSeeder', 'TestLocalFieldFlowSeeder'];
+    protected $seeders = ['FlexSeeder', 'TestLocalFieldFlowSeeder'];
+
+    private $debug = false;
 
     const kindId_RequiredByKinds = 14;
     const kindId_IfThenElseCondition = 3;
     const field = 'being_sold_traded';
     const validate = 'being_sold_traded_required';
 
-    private $headers = [
-        'Accept' => 'application/vnd.api+json',
-        'Content-Type' => 'application/vnd.api+json'
-    ];
-
     protected $resource;
     protected $sortFields;
-
 
     public function testStart()
     {
@@ -62,129 +42,132 @@ class ValidationTest extends TenancyTestCase
 
     public function testFieldValidationRuleRelationship()
     {
-        $fields = Field::get();
-        $validationRules = ValidationRule::get();
+        $parentData = [
+            'fields',
+            ['validationRules', 'save'],
+            'name'
+        ];
 
-        $fields[0]->validationRules()->save($validationRules[0]);
+        $childData = [
+            'validation-rules',
+            ['field', 'associate'],
+            'name'
+        ];
 
-        $relation = $validationRules[0]->field()->associate($fields[0]);
-
-        $inverse_relation = $fields[0]->with('validationRules')->find($fields[0]->id);
-
-        $assertion = isset($relation->field) && isset($inverse_relation->validationRules);
-
-
-        if ($assertion) {
-            Console::info("Field:", false);
-            Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
-            Console::info("Validation Rule:", false);
-            Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
-        }
-
-        Console::assertion("Field-ValidationRule Relationship", $assertion, false);
-
-        $this->assertTrue($assertion);
+        $this->relationshipChecker($parentData, $childData);
     }
 
 
     public function testFieldValidationRelationship()
     {
+        $parentData = [
+            'fields',
+            ['validations', 'save'],
+            'name'
+        ];
 
-        $fields = Field::where('name', self::field)->first();
-        $validation_rule = ValidationRule::where('name', self::validate)->first();
+        $childData = [
+            'validations',
+            ['field', 'associate'],
+            'message'
+        ];
 
-        $application = new Application();
-        $application->save();
-
-        $asset = new Asset();
-        $asset->application_id = $application->id;
-        $asset->kind_id = self::kindId_RequiredByKinds;
-        $asset->save();
-
-        ValidationEngine::validateApplication($application);
-        $validation = Validation::get();
-        $validation[0]->field_id = $fields->id;
-        $validation[0]->save();
-
-        $relation = $validation[0]->field()->associate($fields->find($fields->id));
-
-        $inverse_relation = $fields->first()->with('validations')->find($fields->id);
-
-        $assertion = isset($relation->field) && isset($inverse_relation->validations);
-
-       	if ($assertion) {
-            Console::info("Validation:", false);
-            Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
-            Console::info("Field:", false);
-            Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
-		}
-
-        Console::assertion("Field-Validation Relationship", $assertion, false);
-
-        $this->assertTrue($assertion);
+        $this->relationshipChecker($parentData, $childData);
     }
-
 
     public function testFieldFlowRelationship()
     {
+        $parentData = [
+            'fields',
+            ['flows', 'save'],
+            'name'
+        ];
 
-        $fields = Field::get();
-        $flows = Flow::get();
+        $childData = [
+            'flows',
+            ['fields', 'save'],
+            'slug'
+        ];
 
-        $flows[0]->fields()->save($fields[0]);
-        $fields[1]->flows()->save($flows[1]);
-
-        $field = $flows[0]->fields()->first();
-        $flow = $field->flows()->first();
-
-        $assertion = !empty($field->toArray()) && !empty($flow->toArray());
-
-        if ($assertion) {
-
-            Console::info("Field:", false);
-            Console::log(json_encode($field->toArray(), JSON_PRETTY_PRINT), false);
-
-            Console::info("Flow:", false);
-            Console::log(json_encode($flow->toArray(), JSON_PRETTY_PRINT), false);
-
-        }
-
-        Console::assertion("Flow-Field Relationship", $assertion, false);
-
-        $this->assertTrue($assertion);
+        $this->relationshipChecker($parentData, $childData);
     }
 
     public function testValidationRuleFlowRelationship()
     {
+        $parentData = [
+            'validation-rules',
+            ['flows', 'save'],
+            'name'
+        ];
 
-        $flows = Flow::get();
-        $validationRules = ValidationRule::get();
+        $childData = [
+            'flows',
+            ['validationRules', 'save'],
+            'slug'
+        ];
 
-        $flows[0]->validationRules()->save($validationRules[0]);
-        $validationRules[1]->flows()->save($flows[1]);
-
-        $validationRule = $flows[0]->validationRules()->first();
-        $flow = $validationRule->flows()->first();
-
-        $assertion = !empty($validationRule->toArray()) && !empty($flow->toArray());
-
-        if ($assertion) {
-
-            Console::info("Flow:", false);
-            Console::log(json_encode($flow->toArray(), JSON_PRETTY_PRINT), false);
-
-            Console::info("Validation Rules:", false);
-            Console::log(json_encode($validationRule->toArray(), JSON_PRETTY_PRINT), false);
-        }
-
-        Console::assertion("Flow-ValidationRule Relationship", $assertion, false);
-
-        $this->assertTrue($assertion);
+        $this->relationshipChecker($parentData, $childData);
     }
 
     //************************************************************
 
     public function testEnd() {
         $this->end();
+    }
+
+    private function relationshipChecker($parentData, $childData)
+    {
+        list($parent, $childRelationship, $parentField) = $parentData;
+        list($child, $parentRelationship, $childField) = $childData;
+
+        list($childRelationshipName, $chilFn) = $childRelationship;
+        list($parentRelationshipName, $parentFn) = $parentRelationship;
+
+        $parents = FactoryHelpers::makeResource($parent, 2);
+        $children = FactoryHelpers::makeResource($child, 2);
+
+        // relationship
+        $parents[0]->$childRelationshipName()->$chilFn($children[0]);
+        $parentsChild = $parents[0]->$childRelationshipName()->first();
+        $relationshipTest = $parentsChild->id == $children[0]->id;
+
+        // inverse-relationship
+        $children[1]->$parentRelationshipName()->$parentFn($parents[1]);
+        if ($parentFn == 'associate') {
+            $children[1]->save();
+        }
+
+        $childsParent = $children[1]->$parentRelationshipName()->first();
+        $inverseRelationshipTest = $childsParent->id == $parents[1]->id;
+
+        $assertion = $relationshipTest && $inverseRelationshipTest;
+
+        $output = [
+            'relationship' => [
+                $parent => [
+                    'id' => $parents[0]->id,
+                    $parentField => $parents[0]->$parentField,
+                    $child => [
+                        'id' => $parentsChild->id,
+                        $childField => $parentsChild->$childField,
+                    ]
+                ]
+            ],
+            'inverse-relationship' => [
+                $child => [
+                    'id' => $children[1]->id,
+                    $childField => $children[1]->$childField,
+                    $parent => [
+                        'id' => $childsParent->id,
+                        $parentField => $childsParent->$parentField,
+                    ]
+                ]
+            ]
+        ];
+
+        Console::assertion("$parent - $child relationship", $assertion, $this->debug);
+        Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
+
+        $this->assertTrue($assertion);
     }
 }
