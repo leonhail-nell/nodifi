@@ -21,7 +21,7 @@ use App\Http\Helpers\RouteHelpers as Helpers;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
-Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
+Route::middleware(['headers', 'tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
     // Auth : Login
     Route::post('/api/v1/auths', 'Api\v1\UsersController@login')->name('login');
