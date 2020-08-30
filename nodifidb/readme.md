@@ -56,3 +56,16 @@ Once you have the `client_id` and `client_secret`, you can use them to access th
 ### 5. Generate sample data.
 
 You can use `DaveController.php` and `ExampleController.php` to generate sample data by accessing the `/dave` and `/example` routes respectively.
+
+### 6. Initiate Flex and create a Flow.
+
+```
+// seed flex system
+php artisan tenants:seed --class=FlexSeeder --tenants=[uuid]
+
+// create flow
+php artisan tenants:seed --class=FlowSeeder --tenants=[uuid]
+
+// generate config for flow
+php artisan flow:config --id=[flow_id] --tenants=[uuid]
+```
