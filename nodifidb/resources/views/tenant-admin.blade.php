@@ -88,7 +88,9 @@
                   <thead>
                     <th>Site</th>
                     <th>UUID</th>
-                    <th>Actions</th>
+                    <th colspan="3">Actions</th>
+                    <th> <!-- spacer --> </th>
+                    <th>Multi-Actions</th>
                   </thead>
                   <tbody>
 
@@ -101,6 +103,29 @@
                           @csrf
                           <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
                           <button type="submit">Migrate</button>
+                        </form>
+                      </td>
+                      <td>
+                        <form action="{{ url('tenant-admin/seed') }}" method="POST">
+                          @csrf
+                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                          <button type="submit">Seed</button>
+                        </form>
+                      </td>
+                      <td>
+                        <form action="{{ url('tenant-admin/setup-flex') }}" method="POST">
+                          @csrf
+                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                          <button type="submit">Flex</button>
+                        </form>
+                      </td>
+                      <td style="width:60px;">
+                      </td>
+                      <td>
+                        <form action="{{ url('tenant-admin/refresh') }}" method="POST">
+                          @csrf
+                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                          <button type="submit">Refresh</button>
                         </form>
                       </td>
                     </tr>
@@ -116,6 +141,33 @@
                   <input type="text" name="tenant_name" />
                   <button type="submit">Add</button>
                 </form>
+                
+                <hr />
+                
+                <h3>Help</h3>
+                <table>
+	                <tr>
+		                <th>Action</th>
+		                <th>Description</th>
+	                </tr>
+	                <tr>
+		                <td>Migrate</td>
+		                <td>Runs migrate on tenant (won't delete any existing data).</td>
+		            </td>
+	                <tr>
+		                <td>Seed</td>
+		                <td>Runs default database seeder on tenant (including the local user seeder).</td>
+		            </td>
+	                <tr>
+		                <td>Flex</td>
+		                <td>Seeds the base tables for Flex. Seeds the first flow and generates the config for this flow.</td>
+		            </td>
+	                <tr>
+		                <td>Refresh</td>
+		                <td>Drops all tables for tenant then runs all of the above commands. <span style="color:red; font-weight: bold;">WARNING:</span> this will delete all of your tenants data.</td>
+		            </td>
+                </table>
+                
                 
             </div>
         </div>

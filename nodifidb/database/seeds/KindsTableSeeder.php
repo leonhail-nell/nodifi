@@ -21,7 +21,9 @@ class KindsTableSeeder extends Seeder
 
         // gets all Kinds Data from path
         $this->populate($kinds);
-
+		
+		//dd($kinds);
+		
         foreach ($kinds as $kind) {
             $this->insert_kind($kind, $kind[0]['record_type']);
         }
@@ -31,7 +33,10 @@ class KindsTableSeeder extends Seeder
 
 		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-        foreach (glob($path."/*") as $filename) {
+        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser 
+	        
+        foreach (glob($fullPath."/*") as $filename) {
+	        
             $container[] = require $filename;
         }
     }
