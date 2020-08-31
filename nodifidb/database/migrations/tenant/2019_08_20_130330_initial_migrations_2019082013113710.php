@@ -476,10 +476,10 @@ class InitialMigrations2019082013113710 extends Migration
             $table->dropForeign(['group_id']);
         });
 
-        Schema::table('parts', function (Blueprint $table) {
-            $table->dropForeign(['application_id']);
-            $table->dropForeign(['kind_id']);
-        });
+        // Schema::table('parts', function (Blueprint $table) {
+        //     $table->dropForeign(['application_id']);
+        //     $table->dropForeign(['kind_id']);
+        // });
 
         Schema::dropIfExists('addressables');
         Schema::dropIfExists('addresses');
