@@ -150,4 +150,23 @@ class TenantAdminController extends Controller
 
         return \Redirect::action('TenantAdminController@index');
     }
+
+    /**
+     * deletes tenant
+     *
+     * @return Response
+     */
+    public function delete(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+        
+        \Artisan::call('tenants:delete', [
+            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+            '--database' => true,
+            '--no-interaction' => true,
+            '--force' => true,
+        ]);
+        
+        return \Redirect::action('TenantAdminController@index');
+    }
 }

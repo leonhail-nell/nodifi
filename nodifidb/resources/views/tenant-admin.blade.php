@@ -19,6 +19,7 @@
                 height: 100vh;
                 margin: 0;
                 margin-top: 50px;
+                margin-bottom: 50px;
             }
 
             .full-height {
@@ -100,9 +101,9 @@
                   <thead>
                     <th>Site</th>
                     <th>UUID</th>
-                    <th colspan="3">Actions</th>
+                    <th colspan="3">Safe Actions</th>
                     <th> <!-- spacer --> </th>
-                    <th>Multi-Actions</th>
+                    <th colspan="2">Irreversable Actions</th>
                   </thead>
                   <tbody>
 
@@ -138,6 +139,13 @@
                           @csrf
                           <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
                           <button type="submit">Refresh</button>
+                        </form>
+                      </td>
+                      <td>
+                        <form action="{{ url('tenant-admin/delete') }}" method="POST">
+                          @csrf
+                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                          <button type="submit">Delete</button>
                         </form>
                       </td>
                     </tr>
@@ -177,6 +185,10 @@
 	                <tr>
 		                <td>Refresh</td>
 		                <td>Drops all tables for tenant then runs all of the above commands. <span style="color:red; font-weight: bold;">WARNING:</span> this will delete all of your tenants data.</td>
+		            </td>
+	                <tr>
+		                <td>Delete</td>
+		                <td>Deletes tenant and tenant database. <span style="color:red; font-weight: bold;">WARNING:</span> this is irreversable.</td>
 		            </td>
                 </table>
                 
