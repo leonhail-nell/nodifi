@@ -65,7 +65,7 @@ class ColumnRename extends Command
         }
 
         // // 1) Creates and runs a migration file to update the column(s) and the fields table
-        // $this->createRunRenameMigration($resource, $tableName, $oldCols, $newCols, $tenant);
+        $this->createRunRenameMigration($resource, $tableName, $oldCols, $newCols, $tenant);
 
         // 2) Edits name in resource validator rules data file
         $this->updateValidatorRulesFile($resource, $oldColsArr, $newColsArr);
