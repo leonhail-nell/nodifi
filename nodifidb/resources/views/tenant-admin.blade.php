@@ -113,6 +113,15 @@
 		        color:#ff394a;
 		        font-weight: bold;
 	        }
+	        a {
+				text-decoration: none;
+				color: #3564ff;
+				font-weight: bold;
+	        }
+	        a:hover {
+				text-decoration: none;
+		        color: #4772ff;
+	        }
 	        input {
 	            border: solid 2px #cdd0da;
 	            border-radius: 5px;
@@ -144,7 +153,7 @@
 
                     @foreach($tenants as $tenant)
                     <tr>
-                      <td>{{ $tenant->domains[0] }}</td>
+                      <td><a href="//{{ $tenant->domains[0] }}" target="_blank"><?php echo str_replace('.'.$_SERVER['SERVER_NAME'], '', $tenant->domains[0]) ?></a></td>
                       <td>{{ $tenant->data['id'] }}</td>
                       <td>
                         <form action="{{ url('tenant-admin/migrate') }}" method="POST">
