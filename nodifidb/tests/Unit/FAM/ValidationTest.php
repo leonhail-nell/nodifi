@@ -25,14 +25,6 @@ class ValidationTest extends TenancyTestCase
 
     private $debug = false;
 
-    const kindId_RequiredByKinds = 14;
-    const kindId_IfThenElseCondition = 3;
-    const field = 'being_sold_traded';
-    const validate = 'being_sold_traded_required';
-
-    protected $resource;
-    protected $sortFields;
-
     public function testStart()
     {
         $this->start();
