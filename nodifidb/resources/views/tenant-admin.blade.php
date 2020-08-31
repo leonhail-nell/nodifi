@@ -19,6 +19,7 @@
                 height: 100vh;
                 margin: 0;
                 margin-top: 50px;
+                margin-bottom: 50px;
             }
 
             .full-height {
@@ -83,8 +84,43 @@
 				height: 2px;
 	            background-color: #cdd0da;
 	            border: none;
-	            margin: 10px 0;
+	            margin: 10px 0 20px;
 	        }
+	        button {
+		        cursor: pointer;
+		        height: 36px;
+	            padding-left: 12px; 
+	            padding-right: 12px; 
+	            border: none;
+	            border-radius: 5px;
+	            font-weight: bold;
+	        }
+	        button.blue {
+		        color: white;
+		        background: #3564ff;
+	        }
+	        button.blue:hover {
+		        background: #4772ff;
+	        }
+	        button.red {
+		        color: white;
+		        background: #ff394a;
+	        }
+	        button.red:hover {
+		        background: #ff4a59;
+	        }
+	        span.warning {
+		        color:#ff394a;
+		        font-weight: bold;
+	        }
+	        input {
+	            border: solid 2px #cdd0da;
+	            border-radius: 5px;
+	            height: 32px;
+	            padding-left: 10px; 
+	            padding-right: 10px; 
+	        }
+	        
             
         </style>
     </head>
@@ -100,9 +136,9 @@
                   <thead>
                     <th>Site</th>
                     <th>UUID</th>
-                    <th colspan="3">Actions</th>
+                    <th colspan="3">Safe Actions</th>
                     <th> <!-- spacer --> </th>
-                    <th>Multi-Actions</th>
+                    <th colspan="2">Irreversable Actions</th>
                   </thead>
                   <tbody>
 
@@ -114,21 +150,21 @@
                         <form action="{{ url('tenant-admin/migrate') }}" method="POST">
                           @csrf
                           <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
-                          <button type="submit">Migrate</button>
+                          <button type="submit" class="blue">Migrate</button>
                         </form>
                       </td>
                       <td>
                         <form action="{{ url('tenant-admin/seed') }}" method="POST">
                           @csrf
                           <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
-                          <button type="submit">Seed</button>
+                          <button type="submit" class="blue">Seed</button>
                         </form>
                       </td>
                       <td>
                         <form action="{{ url('tenant-admin/setup-flex') }}" method="POST">
                           @csrf
                           <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
-                          <button type="submit">Flex</button>
+                          <button type="submit" class="blue">Flex</button>
                         </form>
                       </td>
                       <td style="width:60px;">
@@ -137,7 +173,14 @@
                         <form action="{{ url('tenant-admin/refresh') }}" method="POST">
                           @csrf
                           <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
-                          <button type="submit">Refresh</button>
+                          <button type="submit" class="red">Refresh</button>
+                        </form>
+                      </td>
+                      <td>
+                        <form action="{{ url('tenant-admin/delete') }}" method="POST">
+                          @csrf
+                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                          <button type="submit" class="red">Delete</button>
                         </form>
                       </td>
                     </tr>
@@ -150,13 +193,11 @@
                 
                 <form action="{{ url('tenant-admin/add') }}" method="POST">
                   @csrf
-                  <input type="text" name="tenant_name" />
-                  <button type="submit">Add</button>
+                  <input type="text" name="tenant_name" /> .dat2.test&nbsp;&nbsp;&nbsp;
+                  <button type="submit" class="blue" >Add Tenant</button>
                 </form>
                 
-                <hr />
-                
-                <h3>Help</h3>
+                <h3 style="margin-top: 50px;">Help</h3>
                 <table>
 	                <tr>
 		                <th>Action</th>
@@ -176,7 +217,11 @@
 		            </td>
 	                <tr>
 		                <td>Refresh</td>
-		                <td>Drops all tables for tenant then runs all of the above commands. <span style="color:red; font-weight: bold;">WARNING:</span> this will delete all of your tenants data.</td>
+		                <td>Drops all tables for tenant then runs all of the above commands. <span class="warning">WARNING:</span> this will delete all of your tenants data.</td>
+		            </td>
+	                <tr>
+		                <td>Delete</td>
+		                <td>Deletes tenant and tenant database. <span class="warning">WARNING:</span> this is irreversable.</td>
 		            </td>
                 </table>
                 

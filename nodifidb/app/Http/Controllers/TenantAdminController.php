@@ -28,9 +28,8 @@ class TenantAdminController extends Controller
      */
     public function add(Request $request)
     {
-      
         Tenant::new()
-            ->withDomains([$request->input('tenant_name')])
+            ->withDomains([$request->input('tenant_name').'.'.$_SERVER['SERVER_NAME']])
             //->withData(['plan' => 'free'])
             ->save();
       
@@ -148,6 +147,25 @@ class TenantAdminController extends Controller
             '--id' => 1,
         ]);
 
+        return \Redirect::action('TenantAdminController@index');
+    }
+
+    /**
+     * deletes tenant
+     *
+     * @return Response
+     */
+    public function delete(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+        
+        \Artisan::call('tenants:delete', [
+            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+            '--database' => true,
+            '--no-interaction' => true,
+            '--force' => true,
+        ]);
+        
         return \Redirect::action('TenantAdminController@index');
     }
 }
