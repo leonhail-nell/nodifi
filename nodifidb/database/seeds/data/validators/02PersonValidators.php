@@ -1,9 +1,7 @@
 <?php
 
 /**
- * ! NOTE: If a column/field name is updated,
- * ! CHANGE THE FIELD's VALUE HERE. or
- * ! we parse this file in the artisan command and update it there.
+ * ! NOTE: This gets updated in the artisan command ColumnRename
  */
 
 $resource = 'people';
