@@ -66,11 +66,25 @@
             
             table {
               width: 100%;
+			    border-spacing: 0;
+			    border-collapse: collapse;
             }
             
             th {
               text-align: left;
             }
+            tr:nth-child(even) {
+	            background: #f1f3f7;
+	        }
+	        td,th {
+		        padding: 10px 10px;
+	        }
+	        hr {
+				height: 2px;
+	            background-color: #cdd0da;
+	            border: none;
+	            margin: 10px 0;
+	        }
             
         </style>
     </head>
@@ -81,8 +95,6 @@
                 <div class="title m-b-md">
                     Tenant List
                 </div>
-                
-                <hr />
                 
                 <table>
                   <thead>
