@@ -138,7 +138,7 @@
                     <th>UUID</th>
                     <th colspan="3">Safe Actions</th>
                     <th> <!-- spacer --> </th>
-                    <th colspan="2">Irreversable Actions</th>
+                    <th colspan="2">Irreversible Actions</th>
                   </thead>
                   <tbody>
 
@@ -193,7 +193,7 @@
                 
                 <form action="{{ url('tenant-admin/add') }}" method="POST">
                   @csrf
-                  <input type="text" name="tenant_name" /> .dat2.test&nbsp;&nbsp;&nbsp;
+                  <input type="text" name="tenant_name" />&nbsp;&nbsp;.<?php echo $_SERVER['SERVER_NAME'] ?>&nbsp;&nbsp;&nbsp;
                   <button type="submit" class="blue" >Add Tenant</button>
                 </form>
                 
