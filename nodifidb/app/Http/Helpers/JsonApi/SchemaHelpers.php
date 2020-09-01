@@ -12,8 +12,7 @@ class SchemaHelpers
 
         foreach ($config as $k => $v) {
             $fieldName = str_replace('-', '_', $k);
-            $fieldValue = ($fieldName == "config") ? json_decode($resource->$fieldName) : $resource->$fieldName;
-            $fields[$k] = self::getCustomFieldFormat($fieldValue, $v['type']);
+            $fields[$k] = self::getCustomFieldFormat($resource->$fieldName, $v['type']);
         }
 
         return $fields;
