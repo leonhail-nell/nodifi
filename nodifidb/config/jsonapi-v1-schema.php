@@ -1108,7 +1108,7 @@ return [
             'validation' => '',
         ],
         'config' => [
-            'type' => 'string',
+            'type' => 'json',
             'validation' => '',
         ],
         'created-at' => [
