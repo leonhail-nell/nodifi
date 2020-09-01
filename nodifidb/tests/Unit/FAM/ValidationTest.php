@@ -4,6 +4,7 @@ namespace Tests\Unit\FAM;
 
 use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 
 class ValidationTest extends TenancyTestCase
@@ -34,17 +35,8 @@ class ValidationTest extends TenancyTestCase
 
     public function testFieldValidationRuleRelationship()
     {
-        $parentData = [
-            'fields',
-            ['validationRules', 'save'],
-            'name'
-        ];
-
-        $childData = [
-            'validation-rules',
-            ['field', 'associate'],
-            'name'
-        ];
+        $parentData = [ 'fields', 'hasMany', 'validationRules'];
+        $childData = [ 'validation-rules', 'belongsTo', 'field'];
 
         $this->relationshipChecker($parentData, $childData);
     }
@@ -52,51 +44,24 @@ class ValidationTest extends TenancyTestCase
 
     public function testFieldValidationRelationship()
     {
-        $parentData = [
-            'fields',
-            ['validations', 'save'],
-            'name'
-        ];
-
-        $childData = [
-            'validations',
-            ['field', 'associate'],
-            'message'
-        ];
+        $parentData = [ 'fields', 'hasMany', 'validations'];
+        $childData = [ 'validations', 'belongsTo', 'field'];
 
         $this->relationshipChecker($parentData, $childData);
     }
 
     public function testFieldFlowRelationship()
     {
-        $parentData = [
-            'fields',
-            ['flows', 'save'],
-            'name'
-        ];
-
-        $childData = [
-            'flows',
-            ['fields', 'save'],
-            'slug'
-        ];
+        $parentData = [ 'fields', 'belongsToMany', 'flows'];
+        $childData = [ 'flows', 'belongsToMany', 'fields'];
 
         $this->relationshipChecker($parentData, $childData);
     }
 
     public function testValidationRuleFlowRelationship()
     {
-        $parentData = [
-            'validation-rules',
-            ['flows', 'save'],
-            'name'
-        ];
-
-        $childData = [
-            'flows',
-            ['validationRules', 'save'],
-            'slug'
-        ];
+        $parentData = [ 'validation-rules', 'belongsToMany', 'flows'];
+        $childData = [ 'flows', 'belongsToMany', 'validationRules'];
 
         $this->relationshipChecker($parentData, $childData);
     }
@@ -109,51 +74,58 @@ class ValidationTest extends TenancyTestCase
 
     private function relationshipChecker($parentData, $childData)
     {
-        list($parent, $childRelationship, $parentField) = $parentData;
-        list($child, $parentRelationship, $childField) = $childData;
-
-        list($childRelationshipName, $chilFn) = $childRelationship;
-        list($parentRelationshipName, $parentFn) = $parentRelationship;
+        list($parent, $parentRelationshipType, $relationshipToChild) = $parentData;
+        list($child, $childRelationshipType, $relationshipToParent) = $childData;
 
         $parents = FactoryHelpers::makeResource($parent, 2);
         $children = FactoryHelpers::makeResource($child, 2);
 
         // relationship
-        $parents[0]->$childRelationshipName()->$chilFn($children[0]);
-        $parentsChild = $parents[0]->$childRelationshipName()->first();
+        $parents[0]->$relationshipToChild()->save($children[0]);
+
+        // regular approach
+        // $parentsChild = $parents[0]->$relationshipToChild()->first();
+        // $relationshipTest = $parentsChild->id == $children[0]->id;
+
+        // alternative approach
+        $parentClass = Resources::getClass($parent);
+        $parentData = $parentClass::with($relationshipToChild)->find($parents[0]->id);
+        $parentsChild = $parentData->$relationshipToChild->first();
+
         $relationshipTest = $parentsChild->id == $children[0]->id;
 
+        // -----------------------------------------------------------------------------
+
         // inverse-relationship
-        $children[1]->$parentRelationshipName()->$parentFn($parents[1]);
-        if ($parentFn == 'associate') {
-            $children[1]->save();
+        if ($childRelationshipType == 'belongsToMany') {
+            $children[1]->$relationshipToParent()->save($parents[1]);
+        } else {
+            $children[1]->$relationshipToParent()->associate($parents[1])->save();
         }
 
-        $childsParent = $children[1]->$parentRelationshipName()->first();
+        // regular approach
+        // $childsParent = $children[1]->$relationshipToParent()->first();
+        // $inverseRelationshipTest = $childsParent->id == $parents[1]->id;
+
+        // alternative approach
+        $childClass = Resources::getClass($child);
+        $childData = $childClass::with($relationshipToParent)->find($children[1]->id);
+        $childsParent = $childData->$relationshipToParent()->first();
+
         $inverseRelationshipTest = $childsParent->id == $parents[1]->id;
+
+        // -----------------------------------------------------------------------------
 
         $assertion = $relationshipTest && $inverseRelationshipTest;
 
+        // -----------------------------------------------------------------------------
+
         $output = [
             'relationship' => [
-                $parent => [
-                    'id' => $parents[0]->id,
-                    $parentField => $parents[0]->$parentField,
-                    $child => [
-                        'id' => $parentsChild->id,
-                        $childField => $parentsChild->$childField,
-                    ]
-                ]
+                $parent => $parentData->toArray()
             ],
             'inverse-relationship' => [
-                $child => [
-                    'id' => $children[1]->id,
-                    $childField => $children[1]->$childField,
-                    $parent => [
-                        'id' => $childsParent->id,
-                        $parentField => $childsParent->$parentField,
-                    ]
-                ]
+                $child => $childData->toArray()
             ]
         ];
 
