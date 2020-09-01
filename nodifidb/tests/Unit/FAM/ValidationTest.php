@@ -22,7 +22,7 @@ class ValidationTest extends TenancyTestCase
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
     // Add other seeders to be run on tenant here
-    protected $seeders = ['FlexSeeder', 'TestLocalFieldFlowSeeder'];
+    protected $seeders = [];
 
     private $debug = false;
 
