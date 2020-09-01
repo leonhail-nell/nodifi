@@ -31,6 +31,10 @@ class ColumnRename extends Command
         2) Edits name in resource validator rules data file
     ";
 
+    private $resource;
+    private $origColumns = [];
+    private $newColumns = [];
+
     /**
      * Create a new command instance.
      *
@@ -48,40 +52,53 @@ class ColumnRename extends Command
      */
     public function handle()
     {
-        $resource = $this->argument('resource');
-        $tableName = Resources::getTable($resource);
+        $this->resource = $this->argument('resource');
+        $tableName = Resources::getTable($this->resource);
 
         $oldCols = $this->argument('from');
         $newCols = $this->argument('to');
 
-        $oldColsArr = explode(',', $oldCols);
-        $newColsArr = explode(',', $newCols);
+        $this->origColumns = explode(',', $oldCols);
+        $this->newColumns = explode(',', $newCols);
 
         $tenant = $this->option('tenants');
 
-        if (count($oldColsArr) != count($newColsArr)) {
+        if (count($this->origColumns) != count($this->newColumns)) {
             Console::alert('Old and New Columns Count does not match.');
             die();
         }
 
-        // // 1) Creates and runs a migration file to update the column(s) and the fields table
-        $this->createRunRenameMigration($resource, $tableName, $oldCols, $newCols, $tenant);
+        // 1) Creates and runs  migration file to update the column(s) and the fields table
+        $this->createRunRenameMigration($tableName, $oldCols, $newCols, $tenant);
 
-        // 2) Edits name in resource validator rules data file
-        $this->updateValidatorRulesFile($resource, $oldColsArr, $newColsArr);
+        // 2) Edit resource validator rules data file
+        $this->updateResourceValidator();
 
-        $this->info(Resources::getClass($resource, true) . " columns succesfully renamed. Please commit and push changes.");
+        // 3) Edit Factory
+        $this->updateResourceFactory();
 
-        for($idx = 0; $idx < count($oldColsArr); $idx++) {
-            Console::info("[$tableName] $oldColsArr[$idx] => $newColsArr[$idx]");
+        // 3) Edit Model
+        $this->updateResourceModel();
+
+        // 4) Edit Strict Rule Seeeder // TODO: Add this when branch with strict rules have been merged
+        // $this->updateResourceValidator();
+
+        // 5) Manual update of jsonapi-schema
+        // TODO: Ask Dave if we can have a single source of truth for the fields in jsonapi-v1-schema and move those to their respective models
+        Console::alert("\nPlease update jsonapi-v1-schema.php.");
+
+        $this->info("\n" . Resources::getClass($this->resource, true) . " columns succesfully renamed. Please commit and push changes after checking.");
+
+        for($idx = 0; $idx < count($this->origColumns); $idx++) {
+            Console::info("[$tableName] {$this->origColumns[$idx]} => {$this->newColumns[$idx]}");
         }
     }
 
-    private function createRunRenameMigration($resource, $tableName, $oldCols, $newCols, $tenant)
+    private function createRunRenameMigration($tableName, $oldCols, $newCols, $tenant)
     {
         $this->initalizeTenancy($tenant);
 
-        $name = "{$resource}_rename_columns";
+        $name = "{$this->resource}_rename_columns";
 
         Artisan::call("make:migration-rename $name $tableName $oldCols $newCols");
 
@@ -97,36 +114,97 @@ class ColumnRename extends Command
         tenancy()->initialize($tenant);
     }
 
-    private function updateValidatorRulesFile($resource, $oldColsArr, $newColsArr)
+    private function updateResourceValidator()
     {
-        $path = base_path('database\\seeds\\data\\validators');
-        $dir = scandir($path);
+        $path = 'database\\seeds\\data\\validators';
 
-        $model = Resources::getClass($resource, true);
-        $validatorName = $model . 'Validators';
+        $model = Resources::getClass($this->resource, true);
+        $fileName = $model . 'Validators';
 
-        $validatorFile = array_filter($dir, function($file) use ($validatorName) {
-            return (strpos($file, $validatorName) !== false);
-        });
-        $validatorFile = array_pop($validatorFile);
-
-        if (empty($validatorFile)) {
-            Console::info("Validator data file [$validatorName] not found. Skipping file update.");
+        $emptyAlertFn = function() use ($fileName) {
+            Console::info("Validator data file [$fileName] not found. Skipping file update.");
             Console::info("Naming convention is [#][validatorName].php. It searches the file that contains the name above.\n");
-            return;
+        };
+
+        $this->updateRelatedFile($path, $fileName, $emptyAlertFn);
+    }
+
+    private function updateResourceFactory()
+    {
+        $path = 'database\\factories';
+
+        $model = Resources::getClass($this->resource, true);
+        $fileName = $model . 'Factory';
+
+        $emptyAlertFn = function() use ($fileName) {
+            Console::info("Resource factory [$fileName] not found. Skipping file update.");
+        };
+
+        $this->updateRelatedFile($path, $fileName, $emptyAlertFn);
+    }
+
+    private function updateResourceModel($path = '')
+    {
+        $path = "app\\Models";
+
+        $model = Resources::getClass($this->resource, true);
+
+        $emptyAlertFn = function() use ($model) {
+            Console::info("Resource model [$model] not found. Skipping file update.");
+        };
+
+        $this->updateRelatedFile($path, $model, $emptyAlertFn);
+    }
+
+    private function updateRelatedFile($filePath, $fileName, $emptyAlertFn)
+    {
+        $file = $this->getFile($filePath, $fileName);
+
+        if (empty($file)) {
+            $emptyAlertFn(); return;
         }
 
-        $file = file_get_contents($path . '\\'. $validatorFile);
+        $filePath = base_path($file);
+        $fileString = file_get_contents($filePath);
 
         // Edit the file. Update field references
-        for($idx = 0; $idx < count($oldColsArr); $idx++) {
-            $file = str_replace($oldColsArr[$idx], $newColsArr[$idx], $file);
+        for($idx = 0; $idx < count($this->origColumns); $idx++) {
+            $fileString = str_replace("'{$this->origColumns[$idx]}'", "'{$this->newColumns[$idx]}'", $fileString);
         }
 
         // Apply edits
-        $fileStream = fopen($path . '\\'. $validatorFile, 'w');
+        $fileStream = fopen($filePath, 'w');
 
-        fwrite($fileStream, $file);
+        fwrite($fileStream, $fileString);
         fclose($fileStream);
+
+        Console::warning("\n$filePath has been modified. Please check.");
+    }
+
+    // recursive
+    private function getFile($filePath, $fileName)
+    {
+        $path = base_path($filePath);
+        $files = scandir($path);
+
+        // remove current and parent directories
+        $files = array_diff($files, array('.', '..'));
+
+        $nestedFile = null;
+
+        foreach($files as $file)
+        {
+            $dir = "$filePath\\$file";
+
+            if (is_dir(base_path($dir))) {
+                if ($nestedFile = $this->getFile($dir, $fileName)) {
+                    return $nestedFile;
+                }
+            }
+
+            if (strpos($file, $fileName) !== false) {
+                return $dir;
+            }
+        }
     }
 }
