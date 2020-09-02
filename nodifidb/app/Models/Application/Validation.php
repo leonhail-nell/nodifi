@@ -9,8 +9,22 @@ class Validation extends Model
     // No mass assignment.
     protected $fillable = [];
 
-    protected $casts = [];
-    
+    protected $casts = [
+        'id'                 => 'integer',
+        'field_id'           => 'integer',
+        'validatable_type'   => 'string',
+        'validatable_id'     => 'integer',
+        'application_id'     => 'integer',
+        'validation_rule_id' => 'integer',
+        'rule_resource'      => 'string',
+        'rule_name'          => 'string',
+        'rule_level'         => 'string',
+        'passed'             => 'boolean',
+        'message'            => 'string',
+        'created_at'         => 'datetime',
+        'updated_at'         => 'datetime',
+    ];
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_id';
 
@@ -24,6 +38,11 @@ class Validation extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
@@ -33,7 +52,7 @@ class Validation extends Model
     {
         return $this->belongsTo('\App\Models\Application\ValidationRule');
     }
-    
+
     public function field()
     {
         return $this->belongsTo('\App\Models\Application\Field');
@@ -43,7 +62,7 @@ class Validation extends Model
     {
         return $this->morphTo();
     }
-    
+
     public static function foreignKeyName()
     {
         return Validation::FOREIGN_KEY_NAME;

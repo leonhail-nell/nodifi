@@ -17,14 +17,24 @@ class Step extends FlexModel
      * @var array
      */
     protected $fillable = [/* 'flow_id', 'layout_id',  */'index', 'name'];
-    
+
+    protected $casts = [
+        'id'                  => 'integer',
+        'flow_id'             => 'integer',
+        'layout_id'           => 'integer',
+        'index'               => 'integer',
+        'name'                => 'string',
+        'created_at'          => 'datetime',
+        'updated_at'          => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'step_id';
-    
+
     public static function foreignKeyName()
     {
         return Step::FOREIGN_KEY_NAME;
     }
-    
+
     public function getRelated() {
         return [
             'blocks'   => null,

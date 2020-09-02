@@ -36,6 +36,8 @@ class Visa extends Model
         'subclass'         => 'string',
         'name'             => 'string',
         'home_affairs_url' => 'string',
+        'created_at'       => 'datetime',
+        'updated_at'       => 'datetime',
     ];
 
     // default `type`
@@ -50,7 +52,12 @@ class Visa extends Model
         return [
         ];
     }
-    
+
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public static function foreignKeyName()
     {
         return Visa::FOREIGN_KEY_NAME;

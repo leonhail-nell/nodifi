@@ -17,9 +17,19 @@ class Block extends FlexModel
      * @var array
      */
     protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */'order'];
-    
+
+    protected $casts = [
+        'id'           => 'integer',
+        'step_id'      => 'integer',
+        'component_id' => 'integer',
+        'space_id'     => 'integer',
+        'order'        => 'integer',
+        'created_at'   => 'datetime',
+        'updated_at'   => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'block_id';
-    
+
     public static function foreignKeyName()
     {
         return Block::FOREIGN_KEY_NAME;

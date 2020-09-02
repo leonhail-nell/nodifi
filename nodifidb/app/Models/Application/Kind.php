@@ -9,7 +9,6 @@ class Kind extends Model
     protected $fillable = [
         'name',
         'parent_kind_id',
-        'app_object_id',
         'deactivated_at',
     ];
 
@@ -28,11 +27,11 @@ class Kind extends Model
     protected $casts = [
         'id'             => 'integer',
         'name'           => 'string',
+        'record_type'    => 'string',
         'parent_kind_id' => 'integer',
-        'app_object_id'  => 'integer',
+        'deactivated_at' => 'datetime',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',
-        'deactivated_at' => 'datetime',
     ];
 
     // default `type`
@@ -51,51 +50,56 @@ class Kind extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function loans()
     {
         return $this->hasMany('\App\Models\Application\Loan');
     }
-    
+
     public function people()
     {
         return $this->hasMany('\App\Models\Application\Person');
     }
-    
+
     public function businesses()
     {
         return $this->hasMany('\App\Models\Application\Business');
     }
-    
+
     public function purchases()
     {
         return $this->hasMany('\App\Models\Application\Purchase');
     }
-    
+
     public function assets()
     {
         return $this->hasMany('\App\Models\Application\Asset');
     }
-    
+
     public function liabilities()
     {
         return $this->hasMany('\App\Models\Application\Liability');
     }
-    
+
     public function incomes()
     {
         return $this->hasMany('\App\Models\Application\Income');
     }
-    
+
     public function expenses()
     {
         return $this->hasMany('\App\Models\Application\Expense');
     }
-    
+
     public function references()
     {
         return $this->hasMany('\App\Models\Application\Reference');
     }
-    
+
     public function parent() {
         return $this->belongsTo(Kind::class, 'parent_kind_id');
     }

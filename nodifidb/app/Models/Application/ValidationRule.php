@@ -11,9 +11,19 @@ class ValidationRule extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'data' => 'array',
+        'id'         => 'integer',
+        'field_id'   => 'integer',
+        'resource'   => 'string',
+        'strict'     => 'boolean',
+        'level'      => 'string',
+        'name'       => 'string',
+        'value'      => 'string',
+        'validator'  => 'string',
+        'data'       => 'array',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
-    
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_rule_id';
 
@@ -26,21 +36,26 @@ class ValidationRule extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function validations()
     {
         return $this->hasMany('\App\Models\Application\Validation');
     }
-    
+
     public function field()
     {
         return $this->belongsTo('\App\Models\Application\Field');
     }
-    
+
     public function flows()
     {
         return $this->belongsToMany('\App\Models\Flex\Flow','flx1_flow_validation_rule');
     }
-    
+
     public static function foreignKeyName()
     {
         return ValidationRule::FOREIGN_KEY_NAME;

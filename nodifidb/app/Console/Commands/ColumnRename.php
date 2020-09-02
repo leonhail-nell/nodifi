@@ -83,10 +83,6 @@ class ColumnRename extends Command
         // 4) Edit Strict Rule Seeeder // TODO: Add this when branch with strict rules have been merged
         // $this->updateResourceValidator();
 
-        // 5) Manual update of jsonapi-schema
-        // TODO: Ask Dave if we can have a single source of truth for the fields in jsonapi-v1-schema and move those to their respective models
-        Console::alert("\nPlease update jsonapi-v1-schema.php.");
-
         $this->info("\n" . Resources::getClass($this->resource, true) . " columns succesfully renamed. Please commit and push changes after checking.");
 
         for($idx = 0; $idx < count($this->origColumns); $idx++) {

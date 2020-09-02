@@ -107,6 +107,11 @@ class Person extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     /**
      * Return application this person belongs to
      */

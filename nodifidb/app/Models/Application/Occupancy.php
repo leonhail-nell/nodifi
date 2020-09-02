@@ -30,7 +30,7 @@ class Occupancy extends Model
         'start_date'                 => 'datetime:Y-m-d',
         'end_date'                   => 'datetime:Y-m-d',
         'residential_situation'      => 'string',
-        'situation'                  => 'string',
+        'occupancy_situation'        => 'string',
         'created_at'                 => 'datetime',
         'updated_at'                 => 'datetime',
     ];
@@ -51,6 +51,11 @@ class Occupancy extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
@@ -65,7 +70,7 @@ class Occupancy extends Model
     {
         return $this->belongsTo('\App\Models\Application\Person');
     }
-    
+
     public static function foreignKeyName()
     {
         return Occupancy::FOREIGN_KEY_NAME;

@@ -6,16 +6,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class StepStatus extends FlexModel
 {
-    protected $fillable = [
-        'value',
-    ];
-
     /**
      * The table associated with the model.
      *
      * @var string
      */
     protected $table = "{prefix}step_statuses";
+
+    protected $fillable = [
+        'value',
+    ];
+
+    protected $casts = [
+        'id'                       => 'integer',
+        'flow_status_id'           => 'integer',
+        'step_id'                  => 'integer',
+        'value'                    => 'string',
+        'created_at'               => 'datetime',
+        'updated_at'               => 'datetime',
+    ];
 
     protected const FOREIGN_KEY_NAME = 'step_status_id';
 

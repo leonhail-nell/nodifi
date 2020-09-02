@@ -17,14 +17,21 @@ class Layout extends FlexModel
      * @var array
      */
     protected $fillable = ['name'];
-    
+
+    protected $casts = [
+        'id'           => 'integer',
+        'name'         => 'string',
+        'created_at'   => 'datetime',
+        'updated_at'   => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'layout_id';
-    
+
     public static function foreignKeyName()
     {
         return Layout::FOREIGN_KEY_NAME;
     }
-    
+
     public function getRelated() {
         return [
             'steps'  => null,

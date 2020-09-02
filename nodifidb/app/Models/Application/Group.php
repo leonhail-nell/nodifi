@@ -46,6 +46,11 @@ class Group extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function users()
     {
         return $this->belongsToMany('\App\User', 'group_user');

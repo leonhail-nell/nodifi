@@ -133,6 +133,24 @@ class Resources
         return $model->getRelated();
     }
 
+    static function getSchemaFields($name, $exludeIdFields = true)
+    {
+        $model = self::getModel($name);
+        $fields = $model->getCasts();
+
+        if ($exludeIdFields)
+        {
+            $idFields = self::getFkFields($name);
+            $idFields[] = 'id';
+
+            $fields = array_filter($fields, function($field) use ($idFields) {
+                return !in_array($field, $idFields);
+            }, ARRAY_FILTER_USE_KEY);
+        }
+
+        return $fields;
+    }
+
     static function getTable($name) {
         return self::getModel($name)->getTable();
     }
