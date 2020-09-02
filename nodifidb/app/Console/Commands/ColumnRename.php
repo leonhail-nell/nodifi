@@ -83,7 +83,9 @@ class ColumnRename extends Command
         // 4) Edit Strict Rule Seeeder // TODO: Add this when branch with strict rules have been merged
         // $this->updateResourceValidator();
 
-        $this->info("\n" . Resources::getClass($this->resource, true) . " columns succesfully renamed. Please commit and push changes after checking.");
+        $this->info("\n Please run PHP ARTISAN TEST to check for issues.");
+
+        $this->info("\n" . Resources::getClass($this->resource, true) . " columns succesfully renamed. Please commit and push changes after checking for issues.");
 
         for($idx = 0; $idx < count($this->origColumns); $idx++) {
             Console::info("[$tableName] {$this->origColumns[$idx]} => {$this->newColumns[$idx]}");
