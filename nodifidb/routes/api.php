@@ -60,10 +60,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         $api->resource('validations')->relationships(function ($relation) {
             $relation->hasOne('application');
             $relation->hasOne('validation-rule');
+            $relation->hasOne('field');
+            $relation->hasOne('record', 'validatable');
         })->readOnly();
 
         $api->resource('validation-rules')->relationships(function ($relation) {
             $relation->hasMany('validations');
+            $relation->hasOne('field');
+            $relation->hasMany('flows');
         })->readOnly();
 
         // Primary Objects

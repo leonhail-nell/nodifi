@@ -25,6 +25,20 @@ class Schema extends BaseSchema
                     return $resource->validationRule;
                 },
             ],
+            'field' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->field;
+                },
+            ],
+            'record' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->validatable()->get();
+                },
+            ]
         ];
     }
 }

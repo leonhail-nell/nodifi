@@ -18,4 +18,14 @@ class Adapter extends BaseAdapter
     {
         return $this->belongsTo();
     }
+
+    protected function field()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function record()
+    {
+        return $this->belongsTo('validatable');
+    }
 }

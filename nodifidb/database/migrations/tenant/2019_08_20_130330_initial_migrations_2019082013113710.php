@@ -336,6 +336,7 @@ class InitialMigrations2019082013113710 extends Migration
             $table->string('subclass', 80)->nullable();
             $table->string('name')->nullable();
             $table->string('home_affairs_url')->nullable();
+            $table->timestamps();
         });
 
         Schema::create('addresses', function (Blueprint $table) {
