@@ -1,6 +1,28 @@
 <?php
 
 return [
+    'fields' => [
+        'record_type' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'label' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created-at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated-at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
     'addresses' => [
         'street-number' => [
             'type' => 'string',
