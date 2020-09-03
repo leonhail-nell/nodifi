@@ -63,7 +63,7 @@ class BaseValidators extends AbstractValidators
     {
         $default = [
             'page.number' => 'filled|numeric|min:1',
-            'page.size' => 'filled|numeric|between:1,100',
+            'page.size' => 'filled|numeric|between:1,500', // the max here is so we can grab entire tables of reference data in 1 request (like the 'kinds' resource)
         ];
 
         return array_merge($default, $this->queryRules);
