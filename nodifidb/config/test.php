@@ -43,6 +43,7 @@ return [
 			'settings' => [
 				'blacklist' => [
 					'users' => ['password'],
+					'validation-rules' => ['data'],
 				],
 			]
 		],
@@ -63,6 +64,7 @@ return [
 			'settings' => [
 				'blacklist' => [
 					'users' => ['password'],
+					'validation-rules' => ['data'],
 				],
 			]
 		],
