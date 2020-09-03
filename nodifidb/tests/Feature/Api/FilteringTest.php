@@ -40,7 +40,8 @@ class FilteringTest extends TestCase
         factory(Resources::getClass($this->resource), 5)->create();
 
         // GET Random Fields for filtering
-        $filteringParams = ValidatorsHelpers::getAllowedFilteringParameters($this->resource, ['id']);
+        $blacklist = config("test.tests.flex-api-filtering.settings.blacklist.{$this->resource}") ?: [];
+        $filteringParams = ValidatorsHelpers::getAllowedFilteringParameters($this->resource, array_merge(['id'], $blacklist));
         $filteringParams = CommonHelpers::randomize($filteringParams, 4);
 
         // Get Data for filter query param

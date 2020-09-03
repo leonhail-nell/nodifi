@@ -17,7 +17,7 @@ class SortingTest extends TestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = true;
@@ -188,7 +188,7 @@ class SortingTest extends TestCase
 
     private function buildSortFields()
     {
-        $blacklist = config("test.tests.flex-api-sorting.blacklist.{$this->resource}") ?: [];
+        $blacklist = config("test.tests.flex-api-sorting.settings.blacklist.{$this->resource}") ?: [];
         $fields = ValidatorsHelpers::getAllowedSortParameters($this->resource, $blacklist);
 
         $sortFields = $this->applyRandomSorting($fields);
