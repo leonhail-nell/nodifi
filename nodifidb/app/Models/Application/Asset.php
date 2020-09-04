@@ -81,6 +81,8 @@ class Asset extends Model
             'address'     => null,
             'incomes'     => null,
             'liabilities' => null,
+            'expenses'    => null,
+            'kind'        => null,
         ];
     }
 
