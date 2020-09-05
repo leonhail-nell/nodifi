@@ -13,7 +13,7 @@ class TenantsDelete extends Command
      *
      * @var string
      */
-    protected $signature = 'tenants:delete {--database} {--tenants=}';
+    protected $signature = 'tenants:delete {--database} {--force} {--tenants=}';
 
     /**
      * The console command description.
@@ -40,6 +40,7 @@ class TenantsDelete extends Command
     public function handle()
     {
 		$databaseOpt = $this->option('database');
+		$forceOpt = $this->option('force');
 		$tenantOpt = $this->option('tenants');
 		
 		try {
@@ -49,23 +50,35 @@ class TenantsDelete extends Command
 	    	die();
 		}
 		
-		if (!$databaseOpt) {
-			$this->logWarning($tenant);
+		if ($forceOpt) {
+			
+			$this->deleteTenant($tenant, $databaseOpt);
+			
 		} else {
-			$this->logWarningWithDatabase($tenant);
-		}
-	    
-        if ($this->confirm('Do you wish to continue?')) {
 			
-			$tenant->delete();
-			
-            Console::success("Successfully deleted tenant.");
-			
-			if ($databaseOpt) {
-				$this->dropDatabase($tenant->getDatabaseName());
+			if (!$databaseOpt) {
+				$this->logWarning($tenant);
+			} else {
+				$this->logWarningWithDatabase($tenant);
 			}
+			
+	        if ($this->confirm('Do you wish to continue?')) {
+				
+				$this->deleteTenant($tenant, $databaseOpt);
+			}
+
 		}
 		 
+    }
+    private function deleteTenant($tenant, $databaseOpt) {
+	    
+    	$tenant->delete();
+		
+        Console::success("Successfully deleted tenant.");
+		
+		if ($databaseOpt) {
+			$this->dropDatabase($tenant->getDatabaseName());
+		}
     }
     private function dropDatabase($db) {
 	    

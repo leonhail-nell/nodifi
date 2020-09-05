@@ -28,9 +28,8 @@ class TenantAdminController extends Controller
      */
     public function add(Request $request)
     {
-      
         Tenant::new()
-            ->withDomains([$request->input('tenant_name')])
+            ->withDomains([$request->input('tenant_name').'.'.$_SERVER['SERVER_NAME']])
             //->withData(['plan' => 'free'])
             ->save();
       
@@ -52,6 +51,121 @@ class TenantAdminController extends Controller
             '--tenants' => [$uuid],
         ]);
 
+        return \Redirect::action('TenantAdminController@index');
+    }
+
+    /**
+     * run seeders for a tenant
+     *
+     * @return Response
+     */
+    public function seed(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+        
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'DatabaseSeeder',
+        ]);
+        
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'LocalUserSeeder',
+        ]);
+
+        return \Redirect::action('TenantAdminController@index');
+    }
+
+    /**
+     * run seeders for a tenant
+     *
+     * @return Response
+     */
+    public function setupFlex(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+        
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'FlexSeeder',
+        ]);
+        
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'FlowSeeder',
+        ]);
+        
+        \Artisan::call('flow:config', [
+            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+            '--id' => 1,
+        ]);
+        
+        return \Redirect::action('TenantAdminController@index');
+    }
+
+    /**
+     * Refresh a tenant - caution: clears tenant database and re-migrates and runs seeders
+     *
+     * @return Response
+     */
+    public function refresh(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+		
+		// migrate refresh
+		
+        \Artisan::call('tenants:migrate-fresh', [
+            '--tenants' => [$uuid],
+        ]);
+        
+        // seed
+        
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'DatabaseSeeder',
+        ]);
+        
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'LocalUserSeeder',
+        ]);
+        
+        // setup flex (seed and generate config)
+        
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'FlexSeeder',
+        ]);
+        
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'FlowSeeder',
+        ]);
+        
+        \Artisan::call('flow:config', [
+            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+            '--id' => 1,
+        ]);
+
+        return \Redirect::action('TenantAdminController@index');
+    }
+
+    /**
+     * deletes tenant
+     *
+     * @return Response
+     */
+    public function delete(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+        
+        \Artisan::call('tenants:delete', [
+            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+            '--database' => true,
+            '--no-interaction' => true,
+            '--force' => true,
+        ]);
+        
         return \Redirect::action('TenantAdminController@index');
     }
 }

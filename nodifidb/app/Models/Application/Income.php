@@ -47,6 +47,10 @@ class Income extends Model
         'self_employed_date_registered_gst',
         'self_employed_gst_registered',
         'work_allowance_net_monthly',
+        'estimated_term_in_months',
+        'estimated_gap_before_in_weeks',
+        'start_date',
+        'end_date',
     ];
 
 
@@ -103,6 +107,10 @@ class Income extends Model
         'self_employed_date_registered_gst' => 'datetime:Y-m-d',
         'self_employed_gst_registered'      => 'string',
         'work_allowance_net_monthly'        => 'double',
+        'estimated_term_in_months'			=> 'integer',
+        'estimated_gap_before_in_weeks'		=> 'integer',
+        'start_date'                        => 'datetime:Y-m-d',
+        'end_date'           	            => 'datetime:Y-m-d',
         'created_at'                        => 'datetime',
         'updated_at'                        => 'datetime',
     ];

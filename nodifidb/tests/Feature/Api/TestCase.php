@@ -108,7 +108,7 @@ abstract class TestCase extends ResourcesTestCase
 
         if ($content && property_exists($content, 'message')) {
             Console::warning("Error in Request", false);
-            Console::alert($content->message, false);
+            Console::warning($content->message, false);
         }
     }
 
