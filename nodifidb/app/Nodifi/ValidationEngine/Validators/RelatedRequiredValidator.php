@@ -23,11 +23,11 @@ class RelatedRequiredValidator implements ValidatorInterface
     public function validate($record, $validation_rule): bool
     {
         $this->resource = $validation_rule->resource;
-        $this->data = json_decode($validation_rule->data);
+        $this->data = $validation_rule->data;
 
         $related = $this->data->related;
 
-        $this->relationship = $related->resource->relationship;
+        $this->relationship = $related->relationship;
         $this->min = $related->min;
         $this->max = $related->max;
 

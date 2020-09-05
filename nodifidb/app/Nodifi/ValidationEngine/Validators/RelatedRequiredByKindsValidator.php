@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
+use App\Nodifi\ValidationEngine\Validators\RelatedRequiredValidator;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 /**
@@ -13,7 +14,7 @@ class RelatedRequiredByKindsValidator extends RelatedRequiredValidator implement
 {
     private $message = '';
 
-    private $validatable_kind_ids;
+    protected $validatable_kind_ids;
 
     public function validate($record, $validation_rule): bool
     {
