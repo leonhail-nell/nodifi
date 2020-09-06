@@ -46,13 +46,28 @@ class Console
 		}
 	}
     public static function color($string, $colour, $alwaysOutput=true) {
+		
+		if (Console::runningInConsole()) {
 
-		if ($alwaysOutput || in_array('--debug', $_SERVER['argv'], true)) {
-
-	        $whiteReset = "\033[0m";
-
-	       	fwrite(STDERR, print_r($colour.$string.$whiteReset."\n", TRUE));
+			if ($alwaysOutput || in_array('--debug', $_SERVER['argv'], true)) {
+	
+		        $whiteReset = "\033[0m";
+	
+		       	fwrite(STDERR, print_r($colour.$string.$whiteReset."\n", TRUE));
+			}
+		
 		}
 
+    }
+    /*
+    *
+    * runningInConsole
+    *
+    * This is to check if the process running was executed via console. 
+    * E.g. If not, then it may have been initiited via the browser.
+    *
+    */
+    public static function runningInConsole() {
+	    return strpos(php_sapi_name(), 'cli') !== false;
     }
 }

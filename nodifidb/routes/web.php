@@ -20,5 +20,9 @@ Route::middleware('env.not.prod')->group(function () {
 	Route::get('/tenant-admin', 'TenantAdminController@index');
 	Route::post('/tenant-admin/add', 'TenantAdminController@add');
 	Route::post('/tenant-admin/migrate', 'TenantAdminController@migrate');
+	Route::post('/tenant-admin/refresh', 'TenantAdminController@refresh');
+	Route::post('/tenant-admin/seed', 'TenantAdminController@seed');
+	Route::post('/tenant-admin/setup-flex', 'TenantAdminController@setupFlex');
+	Route::post('/tenant-admin/delete', 'TenantAdminController@delete');
 
 });
