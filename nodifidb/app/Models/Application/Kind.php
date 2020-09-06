@@ -46,8 +46,17 @@ class Kind extends Model
     public function getRelated()
     {
         return [
-            'parent' => null,
-            'children' => null,
+            'loans'       => null,
+            'people'      => null,
+            'businesses'  => null,
+            'purchases'   => null,
+            'assets'      => null,
+            'liabilities' => null,
+            'incomes'     => null,
+            'expenses'    => null,
+            'references'  => null,
+            'parent'      => null,
+            'children'    => null,
         ];
     }
 
@@ -55,47 +64,47 @@ class Kind extends Model
     {
         return $this->hasMany('\App\Models\Application\Loan');
     }
-    
+
     public function people()
     {
         return $this->hasMany('\App\Models\Application\Person');
     }
-    
+
     public function businesses()
     {
         return $this->hasMany('\App\Models\Application\Business');
     }
-    
+
     public function purchases()
     {
         return $this->hasMany('\App\Models\Application\Purchase');
     }
-    
+
     public function assets()
     {
         return $this->hasMany('\App\Models\Application\Asset');
     }
-    
+
     public function liabilities()
     {
         return $this->hasMany('\App\Models\Application\Liability');
     }
-    
+
     public function incomes()
     {
         return $this->hasMany('\App\Models\Application\Income');
     }
-    
+
     public function expenses()
     {
         return $this->hasMany('\App\Models\Application\Expense');
     }
-    
+
     public function references()
     {
         return $this->hasMany('\App\Models\Application\Reference');
     }
-    
+
     public function parent() {
         return $this->belongsTo(Kind::class, 'parent_kind_id');
     }

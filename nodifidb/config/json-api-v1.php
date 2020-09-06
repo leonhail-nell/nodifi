@@ -60,6 +60,7 @@ return [
         'boxes'            => \App\Models\Application\Box::class,
         'businesses'       => \App\Models\Application\Business::class,
         'expenses'         => \App\Models\Application\Expense::class,
+        'fields'           => \App\Models\Application\Field::class,
         'groups'           => \App\Models\Application\Group::class,
         'incomes'          => \App\Models\Application\Income::class,
         'liabilities'      => \App\Models\Application\Liability::class,

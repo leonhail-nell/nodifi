@@ -19,4 +19,12 @@ class Adapter extends BaseAdapter
     protected function stepStatuses() {
         return $this->hasManyThrough();
     }
+
+    protected function validationRules() {
+        return $this->hasMany();
+    }
+
+    protected function fields() {
+        return $this->hasMany();
+    }
 }

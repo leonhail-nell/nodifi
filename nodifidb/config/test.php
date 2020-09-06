@@ -43,6 +43,7 @@ return [
 			'settings' => [
 				'blacklist' => [
 					'users' => ['password'],
+					'validation-rules' => ['data'],
 				],
 			]
 		],
@@ -63,6 +64,7 @@ return [
 			'settings' => [
 				'blacklist' => [
 					'users' => ['password'],
+					'validation-rules' => ['data'],
 				],
 			]
 		],
@@ -84,6 +86,19 @@ return [
 			'command' => 'phpunit tests\Unit\FAM\ValidationTest.php',
 			'settings' => []
 		],
+
+		'fam-related-req' => [
+			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredTest.php',
+			'settings' => []
+		],
+		'fam-related-req-kinds' => [
+			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredByKindsTest.php',
+			'settings' => []
+		],
+		'fam-related-kinds-req-kinds' => [
+			'command' => 'phpunit tests\Unit\Validators\RelatedKindsRequiredByKindsTest.php',
+			'settings' => []
+		]
 
 	],
 

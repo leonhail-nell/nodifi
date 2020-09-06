@@ -64,6 +64,7 @@ class Business extends Model
     {
         return [
             'application'       => null,
+            'kind'              => null,
             'addresses'         => null,
             'incomes'           => null,
             'assets'            => null,
@@ -74,7 +75,6 @@ class Business extends Model
             // 'businesses'        => null,
             // 'parentBusinesses'  => 'parent-businesses',
             // 'parentLoans'       => 'parent-loans',
-            'kind'              => null,
             'parentParts'       => 'parent-parts',
             'childParts'        => 'child-parts',
         ];
