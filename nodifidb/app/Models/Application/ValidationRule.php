@@ -11,7 +11,7 @@ class ValidationRule extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'data' => 'object',
+        'data' => 'array',
     ];
 
     // foreign key name

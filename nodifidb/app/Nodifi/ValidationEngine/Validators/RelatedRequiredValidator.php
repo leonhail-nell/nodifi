@@ -25,11 +25,11 @@ class RelatedRequiredValidator implements ValidatorInterface
         $this->resource = $validation_rule->resource;
         $this->data = $validation_rule->data;
 
-        $related = $this->data->related;
+        $related = $this->data['related'];
 
-        $this->relationship = $related->relationship;
-        $this->min = $related->min;
-        $this->max = $related->max;
+        $this->relationship = $related['relationship'];
+        $this->min = $related['min'];
+        $this->max = $related['max'];
 
         // validation
 
