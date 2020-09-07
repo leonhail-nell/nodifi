@@ -69,9 +69,6 @@ class RelatedRequiredTest extends TenancyTestCase
 
         $rule->save();
 
-        $rules = Resources::getClass('validation-rules');
-        $rule = $rules::where('validator', $this->validatorName)->first();
-
         $validator = $this->getValidatorClass();
 
         // Passing scenario - has exactly one relationship
