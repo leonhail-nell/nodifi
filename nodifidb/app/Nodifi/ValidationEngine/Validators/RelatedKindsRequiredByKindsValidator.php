@@ -19,7 +19,7 @@ class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidat
         // Main validation. Uses Parent Class's validate function. Has the same validation process.
         $passed = parent::validate($record, $validation_rule);
 
-        $related_record_kinds = implode(',', $this->data->related->kinds);
+        $related_record_kinds = implode(',', $this->data['related']['kinds']);
         $this->message = $passed ? 'Validation passed.' : "{$this->resource} with kind id(s) [{$this->validatable_kind_ids}]
             must only have a min: {$this->min} and max: {$this->max} {$this->relationship}(s) with kinds $related_record_kinds";
 
@@ -34,7 +34,7 @@ class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidat
     // from parent class (RelatedRequiredValidator). Called in parent class.
     protected function getRelatedRecords($record)
     {
-        $related_record_kinds = $this->data->related->kinds;
+        $related_record_kinds = $this->data['related']['kinds'];
 
         return $record->{$this->relationship}()->whereIn('kind_id', $related_record_kinds)->get();
     }

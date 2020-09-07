@@ -42,5 +42,575 @@ return array(
                 "kinds" => ["14"]
             ]
         ]
+    ],
+    [
+        'field_id' => 111,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'abn_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["116"]]
+    ],
+    [
+        'field_id' => 112,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'additional_notes_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["110","112","113","114"]]
+    ],
+    [
+        'field_id' => 113,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'benefit_amount_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["90","91","92","93","94","95","96","97","98","99","100","101"]]
+    ],
+    [
+        'field_id' => 114,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'bonus_monthly_net_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["115"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "bonus_monthly_net",
+                                                "value" => "null",
+                                                "operator" => "neq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "bonus_monthly_net",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "bonus_monthly_net",
+                                "value" => "",
+                                "operator" => "required"
+                            ],
+                    "error" => "Income of this kind require the \'bonus_monthly_net\' field to be populated if \'bonus_monthly_net \' is set to null. Otherwise, \'bonus_monthly_net\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 115,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'business_name_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["103","116"]]
+    ],
+    [
+        'field_id' => 116,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'commission_monthly_net_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["115"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "commission_monthly_net",
+                                                "value" => "null",
+                                                "operator" => "neq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "commission_monthly_net",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "commission_monthly_net",
+                                "value" => "",
+                                "operator" => "required"
+                            ],
+                    "error" => "Income of this kind require the \'commission_monthly_net\' field to be populated if \'commission_monthly_net \' is set to null. Otherwise, \'commission_monthly_net\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 117,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'contact_person_direct_mobile_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["115"]]
+    ],
+    [
+        'field_id' => 119,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'employer_name_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["115"]]
+    ],
+    [
+        'field_id' => 120,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'employment_contact_person_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["115"]]
+    ],
+    [
+        'field_id' => 121,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'employment_job_status_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["115","116"]]
+    ],
+    [
+        'field_id' => 122,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'employment_on_probation_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["115"]]
+    ],
+    [
+        'field_id' => 125,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'income_period_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["90","91","92","93","94","95","96","97","98","99","100","101","105","106","107","108","109","112","113","114","115"]]
+    ],
+    [
+        'field_id' => 126,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'investment_income_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["105","106","107","108","109"]]
+    ],
+    [
+        'field_id' => 127,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'job_title_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["115"]]
+    ],
+    [
+        'field_id' => 129,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'nature_of_business_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["116"]]
+    ],
+    [
+        'field_id' => 130,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'net_income_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["112","113","114","115"]]
+    ],
+    [
+        'field_id' => 132,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'net_standard_pay_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["115"]]
+    ],
+    [
+        'field_id' => 133,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'no_income_reason_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["110"]]
+    ],
+    [
+        'field_id' => 134,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'other_benefit_description_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["98"]]
+    ],
+    [
+        'field_id' => 137,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'reporting_period_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["116"]]
+    ],
+    [
+        'field_id' => 140,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'self_employed_date_registered_abn_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["116"]]
+    ],
+    [
+        'field_id' => 141,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'self_employed_date_registered_gst_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["116"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "self_employed_gst_registered",
+                                                "value" => "1",
+                                                "operator" => "eq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "self_employed_date_registered_gst",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "self_employed_date_registered_gst",
+                                "value" => "",
+                                "operator" => "required"
+                            ],
+                    "error" => "Income of this kind require the \'self_employed_date_registered_gst\' field to be populated if \'self_employed_gst_registered \' is set to TRUE. Otherwise, \'self_employed_date_registered_gst\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 142,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'self_employed_gst_registered_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["116"]]
+    ],
+    [
+        'field_id' => 135,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'overtime_pay_monthly_net_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["115"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "overtime_pay_monthly_net",
+                                                "value" => "null",
+                                                "operator" => "neq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "overtime_pay_monthly_net",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "overtime_pay_monthly_net",
+                                "value" => "",
+                                "operator" => "required"
+                            ],
+                    "error" => "Income of this kind require the \'overtime_pay_monthly_net\' field to be populated if \'overtime_pay_monthly_net \' is set to null. Otherwise, \'overtime_pay_monthly_net\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 146,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'work_allowance_net_monthly_net_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["115"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "work_allowance_net_monthly",
+                                                "value" => "null",
+                                                "operator" => "neq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "work_allowance_net_monthly",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "work_allowance_net_monthly",
+                                "value" => "",
+                                "operator" => "required"
+                            ],
+                    "error" => "Income of this kind require the \'work_allowance_net_monthly\' field to be populated if \'work_allowance_net_monthly \' is set to null. Otherwise, \'work_allowance_net_monthly\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 118,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'depreciation_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["116"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "application.loan.kind.id",
+                                                "value" => ["143","144","145","147"],
+                                                "operator" => "eq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "depreciation",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "depreciation",
+                                "value" => "0",
+                                "operator" => "gt"
+                            ],
+                    "error" => "Income of this kind require the \'depreciation\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'depreciation\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 123,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'gross_annual_income_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["116"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "application.loan.kind.id",
+                                                "value" => ["146"],
+                                                "operator" => "eq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "gross_annual_income",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "gross_annual_income",
+                                "value" => "0",
+                                "operator" => "gt"
+                            ],
+                    "error" => "Income of this kind require the \'gross_annual_income\' field to be populated if \'loan type \' is set to Consumer. Otherwise, \'gross_annual_income\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 131,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'net_monthly_amount_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["116"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "application.loan.kind.id",
+                                                "value" => ["146"],
+                                                "operator" => "eq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "net_monthly_amount",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "net_monthly_amount",
+                                "value" => "0",
+                                "operator" => "gt"
+                            ],
+                    "error" => "Income of this kind require the \'net_monthly_amount\' field to be populated if \'loan type \' is set to Consumer. Otherwise, \'net_monthly_amount\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 136,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'profit_before_tax_annual_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["116"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "application.loan.kind.id",
+                                                "value" => ["143","144","145","147"],
+                                                "operator" => "eq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "profit_before_tax_annual",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "profit_before_tax_annual",
+                                "value" => "0",
+                                "operator" => "gt"
+                            ],
+                    "error" => "Income of this kind require the \'profit_before_tax_annual\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'profit_before_tax_annual\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 138,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'revenue_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["116"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "application.loan.kind.id",
+                                                "value" => ["143","144","145","147"],
+                                                "operator" => "eq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "revenue",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "revenue",
+                                "value" => "0",
+                                "operator" => "gt"
+                            ],
+                    "error" => "Income of this kind require the \'revenue\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'revenue\' must be left blank."
+                ]
     ]
 );

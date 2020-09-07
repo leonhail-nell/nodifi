@@ -25,5 +25,96 @@ return array(
                 "kinds" => ["219"]
             ]
         ]
+    ],
+
+    [
+        'field_id' => 1,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'lead_purpose_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["143", "144", "145", "146", "147"]
+        ]
+    ],
+
+    [
+        'field_id' => 2,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'lead_loan_amount_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["143", "144", "145", "146", "147"]
+        ]
+    ],
+
+    [
+        'field_id' => 3,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'client_ideal_repayment_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["143", "144", "145", "146", "147"]
+        ]
+    ],
+
+    [
+        'field_id' => 4,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'requested_repayment_frequency_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["143", "144", "145", "146", "147"]
+            ]
+    ],
+
+    [
+        'field_id' => 17,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'submission_comments_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["143", "144", "145", "146", "147"]
+        ]
+    ],
+
+    [
+        'field_id' => 18,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'sale_type_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["143", "144", "145", "146", "147"]
+        ]
+    ],
+
+    [
+        'field_id' => 19,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'sum_purchase_price_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["143", "144", "145", "146", "147"]
+        ]
     ]
 );
