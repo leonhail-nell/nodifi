@@ -111,11 +111,15 @@ class Console
 		// make sure value is visible for log
 
 	    if (!$result) {
-		    $result = 0;
+		    $result = "0 (Fail)";
+		} else {
+		    $result = "1 (Pass)";
 		}
 
 		if (!$expectedResult) {
-			$expectedResult = 0;
+			$expectedResult = "0 (Fail)";
+		} else {
+		    $expectedResult = "1 (Pass)";
 		}
 
 	    self::info("Validatable:", $debug);

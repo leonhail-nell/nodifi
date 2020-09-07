@@ -17,7 +17,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = null;
+    protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -106,16 +106,23 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
 
         // ----------------------
 
-        Console::logScenario("Passing scenario - testing validatable kind(s) other than kind(s) $validatable_kinds_string");
+        Console::logScenario("Passing scenario - testing validatable kind(s) other than kind(s) $validatable_kinds_string [validation should pass, as validatable does not match a kind]");
 
         $passingRecord = FactoryHelpers::makeResource($resource);
         $passingRecord->kind()->associate($kinds::find(18))->save();
 
+/*
+		
+		// In this test, we're testing that validatables pass unconditionally (if they do not match any kinds in the validatable.kind data)
+		// So to isolate this logic, we want the test to otherwise fail, hence we do not add any related resources.
+		// e.g. even though the validator is expecting min 2 of resources (and this validatable has 0), the validatable is not of the kind that is under validation, so it passes by default.
+		
         for($count = 1; $count <= $min + 1; $count++)
         {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
             $passingRecord->$relationship()->save($relatedRecord);
         }
+*/
 
         $result = $validator->validate($passingRecord, $rule);
 

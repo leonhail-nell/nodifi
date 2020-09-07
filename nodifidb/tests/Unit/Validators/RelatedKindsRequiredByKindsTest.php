@@ -17,7 +17,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = null;
+    protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -119,8 +119,8 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
 
         Console::logScenario("Failing scenario: \n" .
             "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n" .
-            "2) The number of these incomes records related to the Asset record is BELOW within the min: $min range " .
-            "although the total number of connected incomes records is wthin range."
+            "2) The number of these incomes records related to the Asset record is BELOW the min: $min (out of range) " .
+            "although the total number of connected incomes records is within range."
         );
 
         $failingRecord = FactoryHelpers::makeResource($resource);
@@ -148,7 +148,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
 
         Console::logScenario("Failing scenario: \n" .
             "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n" .
-            "2) The number of these incomes records related to the Asset record is ABOVE within the max: $max range"
+            "2) The number of these incomes records related to the Asset record is ABOVE the max: $max (out of range)"
         );
 
         $failingRecord = FactoryHelpers::makeResource($resource);
