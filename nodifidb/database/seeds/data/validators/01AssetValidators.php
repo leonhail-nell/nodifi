@@ -326,7 +326,7 @@ return array(
                                 "value" => "",
                                 "operator" => "required"
                             ],
-                    "error" => "Asset of this kind require the \'other_institution\' field to be populated if \'number_of_dependants\' is set to \'Other Institution\'. Otherwise, \'other_institution\' must be left blank."
+                    "error" => "Asset of this kind require the \'other_institution\' field to be populated if \'financial_institution\' is set to \'Other Institution\'. Otherwise, \'other_institution\' must be left blank."
                 ]
     ],
     [
