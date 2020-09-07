@@ -100,16 +100,23 @@ class Console
 		self::h2($name, $debug);
 	}
 
-	public static function logRule($name, $debug = false) {
+	public static function logRule($resource, $rule, $debug = false) {
+		self::info("Rule Resource: $resource", $debug);
 		self::info("Rule data:", $debug);
-        self::log(json_encode($name->toArray()['data'], JSON_PRETTY_PRINT), $debug);
+        self::log(json_encode($rule->toArray()['data'], JSON_PRETTY_PRINT), $debug);
 	}
 
-	public static function logResult($record, $result, $expectedResult, $debug = false) {
+	public static function logResult($record, $result, $expectedResult, $debug = false)
+	{
+		// make sure value is visible for log
 
 	    if (!$result) {
-		    $result = 0; // make sure value is visible for log
-	    }
+		    $result = 0;
+		}
+
+		if (!$expectedResult) {
+			$expectedResult = 0;
+		}
 
 	    self::info("Validatable:", $debug);
         self::log(json_encode($record, JSON_PRETTY_PRINT), $debug);

@@ -97,7 +97,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
         // Console::assertion("Passing record: Has one related resource", $result $this->debug);
         //Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
 
-        Console::logRule($rule);
+        Console::logRule($resource, $rule);
         Console::logResult($output, $result, $expectedResult);
 
         $this->assertTrue($result);
@@ -122,7 +122,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
         // Console::assertion("Failing record: No related resource", !$result, $this->debug);
         //Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
 
-        Console::logRule($rule);
+        Console::logRule($resource, $rule);
         Console::logResult($output, $result, $expectedResult);
 
         $this->assertFalse($result);
