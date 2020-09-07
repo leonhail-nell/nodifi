@@ -97,7 +97,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $result = $validator->validate($passingRecord, $rule);
 
         $output = $this->makeOutput($resource, $passingRecord, $relationship);
-        $output[$relationship] = $passingRecord->$relationship()->get();
+        //$output[$relationship] = $passingRecord->$relationship()->get();
 
         Console::logRule($resource, $rule);
         Console::logResult($output, $result, $expectedResult);
@@ -120,7 +120,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $result = $validator->validate($passingRecord, $rule);
 
         $output = $this->makeOutput($resource, $passingRecord, $relationship);
-        $output[$relationship] = $passingRecord->$relationship()->get();
+        //$output[$relationship] = $passingRecord->$relationship()->get();
 
         Console::logRule($resource, $rule);
         Console::logResult($output, $result, $expectedResult);
@@ -147,7 +147,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $result = $validator->validate($failingRecord, $rule);
 
         $output = $this->makeOutput($resource, $failingRecord, $relationship);
-        $output[$relationship] = $failingRecord->$relationship()->get();
+        //$output[$relationship] = $failingRecord->$relationship()->get();
 
         Console::logRule($resource, $rule);
         Console::logResult($output, $result, $expectedResult);
@@ -170,7 +170,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $result = $validator->validate($failingRecord, $rule);
 
         $output = $this->makeOutput($resource, $failingRecord, $relationship);
-        $output[$relationship] = $failingRecord->$relationship()->get();
+        //$output[$relationship] = $failingRecord->$relationship()->get();
 
         Console::logRule($resource, $rule);
         Console::logResult($output, $result, $expectedResult);
@@ -200,7 +200,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         return [
             $resource => [
                 'id' => $record->id,
-                'kind_id' => $record->kind()->get()->pluck('id'),
+                'kind_id' => $record->kind()->first()->id,
                 $relationship => [
                     'count' => $record->$relationship()->get()->count(),
                     'ids' => $record->$relationship()->get()->pluck('id')
