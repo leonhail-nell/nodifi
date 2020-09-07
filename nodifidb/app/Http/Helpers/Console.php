@@ -112,7 +112,7 @@ class Console
 	    }
 
 	    self::info("Validatable:", $debug);
-        self::log(json_encode($record->toArray(), JSON_PRETTY_PRINT), $debug);
+        self::log(json_encode($record, JSON_PRETTY_PRINT), $debug);
         self::info("Validator Result: $result", $debug);
         self::info("Expected Result: $expectedResult", $debug);
         self::assertion("Unit Test Result", ($result == $expectedResult), $debug);
