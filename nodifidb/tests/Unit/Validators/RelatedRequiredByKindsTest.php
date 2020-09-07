@@ -76,7 +76,13 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
 
         $validator = $this->getValidatorClass();
 
-        // Passing scenario - has exactly one relationship
+        Console::logTitle($this->validatorName);
+
+        // Passing scenario
+        Console::logScenario("Passing scenario - validatable has exactly one relationship");
+
+        $expectedResult = 1; // pass
+
         $kinds = Resources::getClass('kinds');
 
         $passingRecord = FactoryHelpers::makeResource($resource);
@@ -88,20 +94,33 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $output = $passingRecord->toArray();
         $output[$relationship] = $passingRecord->$relationship()->first();
 
-        $passed = $validator->validate($passingRecord, $rule);
-        Console::assertion("Passing record: Has one related resource", $passed, $this->debug);
-        Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
-        $this->assertTrue($passed);
+        $result = $validator->validate($passingRecord, $rule);
 
-        // Failing scenario - no relationship
+        Console::logRule($rule);
+        Console::logResult($passingRecord, $result, $expectedResult);
+
+        //Console::assertion("Passing record: Has one related resource", $passed, $this->debug);
+        //Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
+
+        $this->assertTrue($result);
+
+        // Failing scenario
+        Console::logScenario("Failing scenario - validatable has no relationship");
+
+        $expectedResult = 0; // fail
 
         $failingRecord = FactoryHelpers::makeResource($resource);
         $failingRecord->kind()->associate($kinds::find(16))->save();
 
-        $failing = $validator->validate($failingRecord, $rule);
-        Console::assertion("Failing record: No related resource", !$failing, $this->debug);
-        Console::log(json_encode($failingRecord->toArray(), JSON_PRETTY_PRINT), $this->debug);
-        $this->assertFalse($failing);
+        $result = $validator->validate($failingRecord, $rule);
+
+        Console::logRule($rule);
+        Console::logResult($failingRecord, $result, $expectedResult);
+
+        //Console::assertion("Failing record: No related resource", !$result, $this->debug);
+        //Console::log(json_encode($failingRecord->toArray(), JSON_PRETTY_PRINT), $this->debug);
+
+        $this->assertFalse($result);
     }
 
     // ************************************************************
