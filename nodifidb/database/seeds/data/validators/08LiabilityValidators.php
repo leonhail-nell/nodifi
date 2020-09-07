@@ -93,7 +93,7 @@ return array(
         'strict' => '0',
         'level' => 'record',
         'value' => 'validator',
-        'name' => 'store_card_expenses_required',
+        'name' => 'pumpkin',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["125", "126"]],
@@ -110,24 +110,7 @@ return array(
         'strict' => '0',
         'level' => 'record',
         'value' => 'validator',
-        'name' => 'car_loan_expenses_required',
-        'validator' => 'RelatedKindsRequiredByKinds',
-        'data' => [
-            "validatable" => ["kinds" => ["125"]],
-            "related" => [
-                "relationship" => "expenses",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["71"]
-            ]
-        ]
-    ],
-    [
-        'resource' => $resource,
-        'strict' => '0',
-        'level' => 'record',
-        'value' => 'validator',
-        'name' => 'novated_lease_car_loan_expenses_required',
+        'name' => 'apple',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["126"]],
@@ -153,6 +136,23 @@ return array(
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["18", "19", "20", "21", "22", "23", "24", "25", "26","28", "29", "35", "36", "37", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49"]
+            ]
+        ]
+    ],
+    [
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'value' => 'validator',
+        'name' => 'other_asset_loan_required',
+        'validator' => 'RelatedKindsRequiredByKinds',
+        'data' => [
+            "validatable" => ["kinds" => ["127"]],
+            "related" => [
+                "relationship" => "expenses",
+                "min" => 1,
+                "max" => 1,
+                "kinds" => ["74"]
             ]
         ]
     ],
@@ -374,23 +374,6 @@ return array(
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["86"]
-            ]
-        ]
-    ],
-    [
-        'resource' => $resource,
-        'strict' => '0',
-        'level' => 'record',
-        'value' => 'validator',
-        'name' => 'oustanding_taxation_required',
-        'validator' => 'RelatedKindsRequiredByKinds',
-        'data' => [
-            "validatable" => ["kinds" => ["141"]],
-            "related" => [
-                "relationship" => "expenses",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["87"]
             ]
         ]
     ],

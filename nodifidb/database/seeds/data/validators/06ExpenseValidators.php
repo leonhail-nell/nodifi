@@ -22,7 +22,7 @@ return array(
                 "relationship" => "assets",
                 "min" => 0,
                 "max" => 1,
-                "kinds" => ["127"]
+                "kinds" => ["16"]
             ]
         ]
     ],
@@ -51,12 +51,12 @@ return array(
         'name' => 'credit_card_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["59"]],
+            "validatable" => ["kinds" => ["64"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["135","137"]
+                "kinds" => ["119"]
             ]
         ]
     ],
@@ -133,10 +133,10 @@ return array(
         'strict' => '0',
         'level' => 'record',
         'value' => 'validator',
-        'name' => 'car_loan_motor_vehicle_assets_required',
+        'name' => 'dummy',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["71"]],
+            "validatable" => ["kinds" => ["71","73"]],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
@@ -159,23 +159,6 @@ return array(
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["125"]
-            ]
-        ]
-    ],
-    [
-        'resource' => $resource,
-        'strict' => '0',
-        'level' => 'record',
-        'value' => 'validator',
-        'name' => 'novated_lease_motor_vehicle_assets_required',
-        'validator' => 'RelatedKindsRequiredByKinds',
-        'data' => [
-            "validatable" => ["kinds" => ["73"]],
-            "related" => [
-                "relationship" => "assets",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["33"]
             ]
         ]
     ],
@@ -210,23 +193,6 @@ return array(
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["18", "19", "20", "21", "22", "23", "24", "25", "26", "28", "29", "35", "36", "37", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49"]
-            ]
-        ]
-    ],
-    [
-        'resource' => $resource,
-        'strict' => '0',
-        'level' => 'record',
-        'value' => 'validator',
-        'name' => 'other_asset_loan_liabilities_required',
-        'validator' => 'RelatedKindsRequiredByKinds',
-        'data' => [
-            "validatable" => ["kinds" => ["74"]],
-            "related" => [
-                "relationship" => "assets",
-                "min" => 1,
-                "max" => 1,
-                "kinds" => ["127"]
             ]
         ]
     ],

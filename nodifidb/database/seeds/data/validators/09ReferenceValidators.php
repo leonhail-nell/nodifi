@@ -8,7 +8,7 @@ return array(
         'strict' => '0',
         'level' => 'record',
         'value' => 'validator',
-        'name' => 'accountant_business_landlord_personal_address_required',
+        'name' => 'coconut',
         'validator' => 'RelatedRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["151","152","153","154"]],
