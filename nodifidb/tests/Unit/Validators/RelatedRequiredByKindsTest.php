@@ -88,12 +88,6 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $passingRecord = FactoryHelpers::makeResource($resource);
         $passingRecord->kind()->associate($kinds::find(14))->save();
 
-        $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::find(14))->save();
-
-        $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::find(14))->save();
-
         for($count = 1; $count <= $min + 1; $count++)
         {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
