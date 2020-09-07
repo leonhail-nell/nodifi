@@ -119,7 +119,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
 
         Console::logScenario("Failing scenario: \n" .
             "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n" .
-            "2) The number of these incomes records related to the Asset record is BELOW within the min: $min range\n" .
+            "2) The number of these incomes records related to the Asset record is BELOW within the min: $min range " .
             "although the total number of connected incomes records is wthin range."
         );
 
