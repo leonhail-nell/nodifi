@@ -140,8 +140,9 @@ class IfThenElseConditionValidator implements ValidatorInterface
 
     private $booleanOperations = [
         'eq' => 'eq',
-        'ne' => 'ne',
+        'neq' => 'neq',
         'gt' => 'gt',
+        'gteq' => 'gteq',
         'lt' => 'lt',
         'true' => 'truey',
         'false' => 'falsey',
@@ -214,14 +215,15 @@ class IfThenElseConditionValidator implements ValidatorInterface
         // Get the comparison value.
         $values = $data['value'];
         if (!is_array($values)) {
-            $values = [ $values ];
+            $values = [$values];
         }
 
         // Do the operation on each value.
         $bools = [];
-        foreach($values as $value) {
+        foreach ($values as $value) {
             $bools[] = $this->$operator($field, $value);
         }
+
 
         // If one of the operations is true, the operation succeeds.
         return $this->or($bools);
@@ -234,7 +236,7 @@ class IfThenElseConditionValidator implements ValidatorInterface
     {
         // Resolve each condition in the function.
         $conditions = [];
-        foreach($data['conditions'] as $condition) {
+        foreach ($data['conditions'] as $condition) {
             $conditions[] = $this->resolveBoolean($condition);
         }
 
@@ -254,16 +256,25 @@ class IfThenElseConditionValidator implements ValidatorInterface
         Log::debug('Finding value for field: ' . $fieldName);
         $fieldPath = explode('.', $fieldName);
 
-        // For each bit in the path, figure out if its a function or property and call/access it.
-        $value = $resource;
-        foreach ($fieldPath as $path) {
-            Log::debug('Finding value for path: ' . $path);
-            if (isset($value->$path)) {
-                Log::debug('Path found.');
-                $value = $value->$path;
-            } else {
-                Log::debug('The field \'' . $fieldName . '\' does not exist (or is NULL) on the resource \'' . $resource->type . '\'.');
-                return NULL;
+        $value = "";
+
+        if (count($fieldPath) > 1) {
+            foreach ($fieldPath as $key => $path) {
+                if ($key != (count($fieldPath) - 1)) {
+                    $resource = $resource->$path()->first();
+                } else {
+                    $value = $resource->$path;
+                }
+            }
+        } else {
+            foreach ($fieldPath as $path) {
+                if (isset($resource->$path)) {
+                    Log::debug('Path found.');
+                    $value = $resource->$path;
+                } else {
+                    Log::debug('The field \'' . $fieldName . '\' does not exist (or is NULL) on the resource \'' . $resource->type . '\'.');
+                    return NULL;
+                }
             }
         }
 
@@ -294,7 +305,7 @@ class IfThenElseConditionValidator implements ValidatorInterface
         return $result;
     }
 
-    private function ne($field, $value): bool
+    private function neq($field, $value): bool
     {
         Log::debug('Boolean check: ' . $field . ' != ' . $value);
         return $field != $value;
@@ -310,6 +321,12 @@ class IfThenElseConditionValidator implements ValidatorInterface
     {
         Log::debug('Boolean check: ' . $field . ' > ' . $value);
         return floatval($field) > floatval($value);
+    }
+
+    private function gteq($field, $value): bool
+    {
+        Log::debug('Boolean check: ' . $field . ' >= ' . $value);
+        return floatval($field) >= floatval($value);
     }
 
     private function lt($field, $value): bool

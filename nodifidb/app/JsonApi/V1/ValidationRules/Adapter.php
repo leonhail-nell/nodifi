@@ -14,13 +14,11 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    // relationships
     protected function field()
     {
         return $this->belongsTo();
     }
 
-    // relationships
     protected function flows()
     {
         return $this->hasMany();

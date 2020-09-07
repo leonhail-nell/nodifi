@@ -6,5 +6,5 @@ interface ValidatorInterface
 {
     public function message(): string;
 
-    public function validate($resource, array $data): bool;
+    public function validate($resource, object $data): bool;
 }

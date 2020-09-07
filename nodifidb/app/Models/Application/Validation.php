@@ -9,21 +9,7 @@ class Validation extends Model
     // No mass assignment.
     protected $fillable = [];
 
-    protected $casts = [
-        'id'                 => 'integer',
-        'field_id'           => 'integer',
-        'validatable_type'   => 'string',
-        'validatable_id'     => 'integer',
-        'application_id'     => 'integer',
-        'validation_rule_id' => 'integer',
-        'rule_resource'      => 'string',
-        'rule_name'          => 'string',
-        'rule_level'         => 'string',
-        'passed'             => 'boolean',
-        'message'            => 'string',
-        'created_at'         => 'datetime',
-        'updated_at'         => 'datetime',
-    ];
+    protected $casts = [];
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_id';

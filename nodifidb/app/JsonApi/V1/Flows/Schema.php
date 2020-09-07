@@ -32,6 +32,20 @@ class Schema extends BaseSchema
                     return $resource->stepStatuses;
                 },
             ],
+            'validation-rules' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->validationRules;
+                },
+            ],
+            'fields' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->fields;
+                },
+            ],
         ];
     }
 }

@@ -61,7 +61,7 @@ class CUDTest extends TestCase
             $id = (factory(Resources::getClass($this->resource))->create())->id;
         }
 
-        Console::assertion($message, $assertion, false);
+        Console::assertion("[POST] Creation of Records", $assertion, false);
         $this->assertTrue($assertion);
 
         return $id;
@@ -85,7 +85,7 @@ class CUDTest extends TestCase
             Console::info("Record ID: $id | Response Resource ID: {$data->id}", false);
         }
 
-        Console::assertion($message, $assertion, false);
+        Console::assertion("[GET] Retrieveing of Records", $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -105,7 +105,7 @@ class CUDTest extends TestCase
             $assertion = $this->getRecord($attributes)->isNotEmpty();
         }
 
-        Console::assertion($message, $assertion, false);
+        Console::assertion('[PATCH] Updating of Records', $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -120,7 +120,7 @@ class CUDTest extends TestCase
         // if the Delete is not supported, automatically pass the test.
         $assertion = ($this->hasMethodSupport($message)) ? $this->getRecord(['id' => $record->id])->isEmpty() : true;
 
-        Console::assertion($message, $assertion, false);
+        Console::assertion('[DELETE] Deleting of Records', $assertion, false);
         $this->assertTrue($assertion);
     }
 
@@ -170,7 +170,6 @@ class CUDTest extends TestCase
     private function hasMethodSupport($message)
     {
         if (strpos($message, "method is not supported for this route") !== FALSE) {
-            Console::assertion("Method supported. Automatically Passing Test.", true, false);
             return false;
         }
 
@@ -179,12 +178,6 @@ class CUDTest extends TestCase
 
     private function getRecord($filters)
     {
-        // $formatedFilters = [];
-        // foreach($filters as $filter => $value) {
-        //     $filter = str_replace('-', '_', $filter);
-        //     $formatedFilters[$filter] = $value;
-        // }
-
         $model = Resources::getClass($this->resource);
 
         $filters = $this->snakerizeKeys($filters);

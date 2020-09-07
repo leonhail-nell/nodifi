@@ -13,30 +13,17 @@ class Field extends Model
         'label'
     ];
 
-    protected $casts = [
-        'id'                           => 'integer',
-        'record_type'                  => 'string',
-        'name'                         => 'string',
-        'label'                        => 'string',
-        'created_at'                   => 'datetime',
-        'updated_at'                   => 'datetime',
-    ];
+    protected $casts = [];
 
-    // foreign key name
     protected const FOREIGN_KEY_NAME = 'field_id';
 
     public function getRelated()
     {
         return [
-            'validations'     => null,
-            'validationRules' => 'validation-rules',
-            'flows'           => null,
+            'validations'      => null,
+            'validationRules'  => 'validation-rules',
+            'flows'            => null,
         ];
-    }
-
-    public function getCasts()
-    {
-        return $this->casts;
     }
 
     public function validations()
@@ -56,6 +43,6 @@ class Field extends Model
 
     public static function foreignKeyName()
     {
-        return SELF::FOREIGN_KEY_NAME;
+        return self::FOREIGN_KEY_NAME;
     }
 }

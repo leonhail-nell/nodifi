@@ -197,11 +197,6 @@ class Person extends Model
     //     return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
     //         ->withPivot('role_id');
     // }
-    public function parentLoans()
-    {
-        return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
-            ->withPivot('role_id');
-    }
 
     /**
      * Return kind attached
@@ -212,7 +207,8 @@ class Person extends Model
         return $this->belongsTo('\App\Models\Application\Kind');
     }
 
-    public function parentParts() {
+    public function parentParts()
+    {
         return $this->morphMany('App\Models\Application\Part', 'child_partable');
     }
 

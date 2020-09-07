@@ -45,8 +45,17 @@ class Kind extends Model
     public function getRelated()
     {
         return [
-            'parent' => null,
-            'children' => null,
+            'loans'       => null,
+            'people'      => null,
+            'businesses'  => null,
+            'purchases'   => null,
+            'assets'      => null,
+            'liabilities' => null,
+            'incomes'     => null,
+            'expenses'    => null,
+            'references'  => null,
+            'parent'      => null,
+            'children'    => null,
         ];
     }
 

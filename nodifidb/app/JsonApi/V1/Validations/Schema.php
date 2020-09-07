@@ -38,7 +38,7 @@ class Schema extends BaseSchema
                 self::DATA => function () use ($resource) {
                     return $resource->validatable()->get();
                 },
-            ]
+            ],
         ];
     }
 }
