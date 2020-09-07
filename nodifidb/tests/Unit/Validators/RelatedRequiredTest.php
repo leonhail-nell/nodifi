@@ -57,7 +57,7 @@ class RelatedRequiredTest extends TenancyTestCase
         $rule->strict    = '0';
         $rule->level     = 'record';
         $rule->value     = 'validator';
-        $rule->name      = 'related_required_unit_test_validator';
+        $rule->name      = 'related_required_unit_test';
         $rule->validator = $this->validatorName;
         $rule->data      = [
             'related' => [
