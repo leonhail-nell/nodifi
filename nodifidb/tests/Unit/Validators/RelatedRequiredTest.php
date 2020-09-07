@@ -17,7 +17,7 @@ class RelatedRequiredTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = null;
+    protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -73,32 +73,45 @@ class RelatedRequiredTest extends TenancyTestCase
         $rule = $rules::where('validator', $this->validatorName)->first();
 
         $validator = $this->getValidatorClass();
-
-        // Passing scenario - has exactly one relationship
-
+		
+		$this->logTestTitle();
+		
+		// passing scenario
+		
+		$this->logScenario("Passing scenario - validatable has exactly one relationship");
+		
+		$expectedResult = 1; // pass
+		
         $passingRecord = FactoryHelpers::makeResource($resource);
-
         $relatedRecord = FactoryHelpers::makeResource($relatedResource);
         $passingRecord->$relationship()->associate($relatedRecord);
         $passingRecord->save();
-
-        $passed = $validator->validate($passingRecord, $rule);
-        Console::assertion("Passing record: Has one related resource.", $passed, $this->debug);
-        Console::log(json_encode($passingRecord->toArray(), JSON_PRETTY_PRINT), $this->debug);
-        $this->assertTrue($passed);
-
-        // Failing scenario - no relationship
-
+		
+        $result = $validator->validate($passingRecord, $rule);
+        
+		$this->logRule($rule);
+		$this->logResult($passingRecord, $result, $expectedResult);
+        
+        $this->assertTrue($result);
+		
+		// failing scenario
+		
+		$this->logScenario("Failing scenario - validatable has no relationship");
+		
+		$expectedResult = 0; // fail
+		
         $failingRecord = FactoryHelpers::makeResource($resource);
 
-        $failing = $validator->validate($failingRecord, $rule);
-        Console::assertion("Failing record: No related resource.", !$failing, $this->debug);
-        Console::log(json_encode($failingRecord->toArray(), JSON_PRETTY_PRINT), $this->debug);
-        $this->assertFalse($failing);
+        $result = $validator->validate($failingRecord, $rule);
+        
+		$this->logRule($rule);
+		$this->logResult($failingRecord, $result, $expectedResult);
+		
+        $this->assertFalse($result);
     }
 
     // ************************************************************
-
+	
     public function testEnd() {
         $this->end();
     }
@@ -112,5 +125,40 @@ class RelatedRequiredTest extends TenancyTestCase
         $class = $this->validatorPath . $this->validatorName . 'Validator';
 
         return new $class();
+    }
+    
+    /*
+	*
+	* Log functions
+	*
+	*/
+    
+    private function logTestTitle() {
+	    
+        Console::h1("Testing: ".$this->validatorName."Validator", $this->debug);
+    }
+    
+    private function logScenario($scenario) {
+	    
+        Console::h2($scenario, $this->debug);
+    }
+    
+    private function logRule($rule) {
+	    
+        Console::info("Rule data:", $this->debug);
+        Console::log(json_encode($rule->toArray()['data'], JSON_PRETTY_PRINT), $this->debug);
+    }
+    
+    private function logResult($record, $result, $expectedResult) {
+	    
+	    if (!$result) {
+		    $result = 0; // make sure value is visible for log
+	    }
+	    
+	    Console::info("Validatable:", $this->debug);
+        Console::log(json_encode($record->toArray(), JSON_PRETTY_PRINT), $this->debug);
+        Console::info("Validator Result: $result", $this->debug);
+        Console::info("Expected Result: $expectedResult", $this->debug);
+        Console::assertion("Unit Test Result", ($result == $expectedResult), $this->debug);
     }
 }
