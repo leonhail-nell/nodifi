@@ -78,7 +78,7 @@ class RelatedRequiredTest extends TenancyTestCase
 		
 		// passing scenario
 		
-		$this->logScenario("Passing scenario - has exactly one relationship");
+		$this->logScenario("Passing scenario - validatable has exactly one relationship");
 		
 		$expectedResult = 1; // pass
 		
@@ -96,7 +96,7 @@ class RelatedRequiredTest extends TenancyTestCase
 		
 		// failing scenario
 		
-		$this->logScenario("Failing scenario - no relationship");
+		$this->logScenario("Failing scenario - validatable has no relationship");
 		
 		$expectedResult = 0; // fail
 		
@@ -104,7 +104,9 @@ class RelatedRequiredTest extends TenancyTestCase
 
         $result = $validator->validate($failingRecord, $rule);
         
+		$this->logRule($rule);
 		$this->logResult($failingRecord, $result, $expectedResult);
+		
         $this->assertFalse($result);
     }
 
@@ -148,6 +150,10 @@ class RelatedRequiredTest extends TenancyTestCase
     }
     
     private function logResult($record, $result, $expectedResult) {
+	    
+	    if (!$result) {
+		    $result = 0; // make sure value is visible for log
+	    }
 	    
 	    Console::info("Validatable:", $this->debug);
         Console::log(json_encode($record->toArray(), JSON_PRETTY_PRINT), $this->debug);
