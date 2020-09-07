@@ -59,6 +59,21 @@ class Console
 		}
 
     }
+    public static function h1($string, $alwaysOutput=true) {
+	    
+		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
+		Console::info($string, $alwaysOutput);
+		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
+	    
+    }
+    public static function h2($string, $alwaysOutput=true) {
+	    
+		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
+		Console::log($string, $alwaysOutput);
+		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
+	    
+    }
+    
     /*
     *
     * runningInConsole
