@@ -17,7 +17,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = null;
+    protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -47,66 +47,130 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
     {
         $rule = Resources::getModel('validation-rules');
 
-        $resource = 'expenses';
-        $relatedResource = 'assets';
-        $relationship = 'assets';
-        $min = 1;
-        $max = 1;
+        $resource = 'assets';
+        $relatedResource = 'incomes';
+        $relationship = 'incomes';
+        $validatableKinds = ['2', '6', '7', '13', '15', '17', '32'];
+        $relatedKinds = ['89', '102', '103', '104', '110', '111'];
+        $wrongRelatedKinds = ['55', '56', '57', '58', '59', '60'];
+        $min = 2;
+        $max = 4;
 
         $rule->resource  = $resource;
         $rule->strict    = '0';
         $rule->level     = 'record';
         $rule->value     = 'validator';
-        $rule->name      = 'loan_as_guarantor_investment_property_asset_required';
+        $rule->name      = 'related_kinds_required_by_kinds_unit_test';
         $rule->validator = $this->validatorName;
         $rule->data      = [
-            "validatable" => ["kinds" => ["77", "82"]],
+            "validatable" => ["kinds" => $validatableKinds],
             "related" => [
-                "relationship" => "assets",
+                "relationship" => $relationship,
                 "min" => $min,
                 "max" => $max,
-                "kinds" => ["14", "16"]
+                "kinds" => $relatedKinds
             ]
         ];
 
         $rule->save();
 
         $validator = $this->getValidatorClass();
-
-        // Passing scenario - has exactly one relationship
         $kinds = Resources::getClass('kinds');
 
+        Console::logTitle($this->validatorName);
+
+        // Passing scenario
+        $expectedResult = true;
+
+        $validatableKindsStr = json_encode($validatableKinds);
+        $relatedKindsStr = json_encode($relatedKinds);
+
+        // Scenario 1 -------------------------------------------------------
+
+        Console::logScenario("Passing scenario: \n" .
+            "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n" .
+            "2) The number of these incomes records related to the Asset record is within the min: $min and max: $max range"
+        );
+
         $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::find(77))->save();
+        $passingRecord->kind()->associate($kinds::find(2))->save();
 
-        $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-        $relatedRecord->kind()->associate($kinds::find(14))->save();
-        $passingRecord->$relationship()->save($relatedRecord);
+        for($count = 1; $count < $max; $count++)
+        {
+            $kind_id = $relatedKinds[$count - 1];
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $relatedRecord->kind()->associate($kinds::find($kind_id))->save();
+            $passingRecord->$relationship()->save($relatedRecord);
+        }
 
-        $output = $passingRecord->toArray();
-        $output[$relationship] = $passingRecord->$relationship()->first();
+        $output = $this->makeOutput($resource, $passingRecord, $relationship, $relatedKinds);
 
-        $passed = $validator->validate($passingRecord, $rule);
-        Console::assertion("Passing record: Has one related resource", $passed, $this->debug);
-        Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
-        $this->assertTrue($passed);
+        $result = $validator->validate($passingRecord, $rule);
 
-        // Failing scenario - does not have relationship with the right kind
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
+        // Failing scenario
+        $expectedResult = false;
+
+        // Scenario 1 -------------------------------------------------------
+
+        Console::logScenario("Failing scenario: \n" .
+            "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n" .
+            "2) The number of these incomes records related to the Asset record is BELOW the min: $min (out of range) " .
+            "although the total number of connected incomes records is within range."
+        );
 
         $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::find(82))->save();
+        $failingRecord->kind()->associate($kinds::find(6))->save();
 
-        $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-        $relatedRecord->kind()->associate($kinds::find(18))->save();
-        $failingRecord->$relationship()->save($relatedRecord);
+        for($count = 1; $count < $max; $count++)
+        {
+            $kind_id = ($count < $min) ? $relatedKinds[$count - 1] : $wrongRelatedKinds[$count - 1];
 
-        $output = $failingRecord->toArray();
-        $output[$relationship] = $failingRecord->$relationship()->first();
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $relatedRecord->kind()->associate($kinds::find($kind_id))->save();
+            $failingRecord->$relationship()->save($relatedRecord);
+        }
 
-        $failing = $validator->validate($failingRecord, $rule);
-        Console::assertion("Failing record: No related resource", !$failing, $this->debug);
-        Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
-        $this->assertFalse($failing);
+        $output = $this->makeOutput($resource, $failingRecord, $relationship, $relatedKinds);
+
+        $result = $validator->validate($failingRecord, $rule);
+
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
+        // Scenario 2 -------------------------------------------------------
+
+        Console::logScenario("Failing scenario: \n" .
+            "1) The Asset Record has a kind $validatableKindsStr that has incomes records with kinds $relatedKindsStr\n" .
+            "2) The number of these incomes records related to the Asset record is ABOVE the max: $max (out of range)"
+        );
+
+        $failingRecord = FactoryHelpers::makeResource($resource);
+        $failingRecord->kind()->associate($kinds::find(6))->save();
+
+        for($count = 1; $count <= $max + 1; $count++)
+        {
+            $kind_id = $relatedKinds[$count - 1];
+
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $relatedRecord->kind()->associate($kinds::find($kind_id))->save();
+            $failingRecord->$relationship()->save($relatedRecord);
+        }
+
+        $output = $this->makeOutput($resource, $failingRecord, $relationship, $relatedKinds);
+
+        $result = $validator->validate($failingRecord, $rule);
+
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
     }
 
     // ************************************************************
@@ -124,5 +188,31 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
         $class = $this->validatorPath . $this->validatorName . 'Validator';
 
         return new $class();
+    }
+
+    private function makeOutput($resource, $record, $relationship, $relatedKinds)
+    {
+        $relationshipRecords = $record->$relationship()->get();
+        $totalRelatinoshipCount = $relationshipRecords->count();
+        $rightRelationshipsCount = $relationshipRecords->whereIn('kind_id', $relatedKinds)->count();
+
+        $relationshipsData = array_map(function($record) {
+            return [
+                'id' => $record['id'],
+                'kind_id' => $record['kind_id']
+            ];
+        }, $relationshipRecords->toArray());
+
+        return [
+            $resource => [
+                'id' => $record->id,
+                'kind_id' => $record->kind()->first()->id,
+                $relationship => [
+                    'total_count' => $totalRelatinoshipCount,
+                    'related_kinds_count' => $rightRelationshipsCount,
+                    'data' => $relationshipsData,
+                ]
+            ]
+        ];
     }
 }

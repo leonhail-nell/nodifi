@@ -47,17 +47,17 @@ class RelatedRequiredTest extends TenancyTestCase
     {
         $rule = Resources::getModel('validation-rules');
 
-        $resource = 'occupancies';
-        $relatedResource = 'addresses';
-        $relationship = 'address';
-        $min = 1;
-        $max = 1;
+        $resource = 'assets';
+        $relatedResource = 'businesses';
+        $relationship = 'businesses';
+        $min = 2;
+        $max = 4;
 
         $rule->resource  = $resource;
         $rule->strict    = '0';
         $rule->level     = 'record';
         $rule->value     = 'validator';
-        $rule->name      = 'address_required';
+        $rule->name      = 'related_required_unit_test';
         $rule->validator = $this->validatorName;
         $rule->data      = [
             'related' => [
@@ -70,45 +70,81 @@ class RelatedRequiredTest extends TenancyTestCase
         $rule->save();
 
         $validator = $this->getValidatorClass();
-		
-		$this->logTestTitle();
-		
+
+		Console::logTitle($this->validatorName);
+
 		// passing scenario
-		
-		$this->logScenario("Passing scenario - validatable has exactly one relationship");
-		
-		$expectedResult = 1; // pass
-		
+		Console::logScenario("Passing scenario - Has related record count within $min and $max records");
+
+		$expectedResult = true; // pass
+
         $passingRecord = FactoryHelpers::makeResource($resource);
-        $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-        $passingRecord->$relationship()->associate($relatedRecord);
-        $passingRecord->save();
-		
+
+        for($count = 1; $count <= $min + 1; $count++)
+        {
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $passingRecord->$relationship()->save($relatedRecord);
+        }
+
         $result = $validator->validate($passingRecord, $rule);
-        
-		$this->logRule($rule);
-		$this->logResult($passingRecord, $result, $expectedResult);
-        
-        $this->assertTrue($result);
-		
+
+        $output = $this->makeOutput($resource, $passingRecord, $relationship);
+
+		Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
 		// failing scenario
-		
-		$this->logScenario("Failing scenario - validatable has no relationship");
-		
-		$expectedResult = 0; // fail
-		
+
+        $expectedResult = false; // fail
+
+        // ----------------------
+
+        Console::logScenario("Failing scenario - testing for related.min [Has less than $min related records]");
+
         $failingRecord = FactoryHelpers::makeResource($resource);
 
+        for($count = 1; $count <= $min - 1; $count++)
+        {
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $failingRecord->$relationship()->save($relatedRecord);
+        }
+
         $result = $validator->validate($failingRecord, $rule);
-        
-		$this->logRule($rule);
-		$this->logResult($failingRecord, $result, $expectedResult);
-		
-        $this->assertFalse($result);
+
+        $output = $this->makeOutput($resource, $failingRecord, $relationship);
+
+		Console::logRule($resource, $rule);
+		Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
+        // ----------------------
+
+        Console::logScenario("Failing scenario - testing for related.max [Has more than $max related records]");
+
+        $failingRecord = FactoryHelpers::makeResource($resource);
+
+        for($count = 1; $count <= $max + 1; $count++)
+        {
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $failingRecord->$relationship()->save($relatedRecord);
+        }
+
+        $result = $validator->validate($failingRecord, $rule);
+
+        $output = $this->makeOutput($resource, $failingRecord, $relationship);
+
+		Console::logRule($resource, $rule);
+		Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
     }
 
     // ************************************************************
-	
+
     public function testEnd() {
         $this->end();
     }
@@ -123,39 +159,16 @@ class RelatedRequiredTest extends TenancyTestCase
 
         return new $class();
     }
-    
-    /*
-	*
-	* Log functions
-	*
-	*/
-    
-    private function logTestTitle() {
-	    
-        Console::h1("Testing: ".$this->validatorName."Validator", $this->debug);
-    }
-    
-    private function logScenario($scenario) {
-	    
-        Console::h2($scenario, $this->debug);
-    }
-    
-    private function logRule($rule) {
-	    
-        Console::info("Rule data:", $this->debug);
-        Console::log(json_encode($rule->toArray()['data'], JSON_PRETTY_PRINT), $this->debug);
-    }
-    
-    private function logResult($record, $result, $expectedResult) {
-	    
-	    if (!$result) {
-		    $result = 0; // make sure value is visible for log
-	    }
-	    
-	    Console::info("Validatable:", $this->debug);
-        Console::log(json_encode($record->toArray(), JSON_PRETTY_PRINT), $this->debug);
-        Console::info("Validator Result: $result", $this->debug);
-        Console::info("Expected Result: $expectedResult", $this->debug);
-        Console::assertion("Unit Test Result", ($result == $expectedResult), $this->debug);
+
+    private function makeOutput($resource, $record, $relationship) {
+        return [
+            $resource => [
+                'id' => $record->id,
+                $relationship => [
+                    'count' => $record->$relationship()->get()->count(),
+                    'ids' => $record->$relationship()->get()->pluck('id')
+                ]
+            ]
+        ];
     }
 }

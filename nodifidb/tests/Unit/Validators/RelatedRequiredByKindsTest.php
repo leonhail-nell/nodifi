@@ -17,7 +17,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = null;
+    protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -48,17 +48,18 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $rule = Resources::getModel('validation-rules');
 
         $resource = 'assets';
-        $relatedResource = 'incomes';
-        $relationship = 'incomes';
-        $min = 1;
-        $max = 1;
+        $relatedResource = 'businesses';
+        $relationship = 'businesses';
+        $min = 2;
+        $max = 4;
         $validatableKinds = ["14","16"];
 
         $rule->resource  = $resource;
         $rule->strict    = '0';
         $rule->level     = 'record';
         $rule->value     = 'validator';
-        $rule->name      = 'investment_property_owner_occupied_address_required';
+        $rule->name       = 'related_required_by_kinds_unit_test_validator';
+        //$rule->name      = 'investment_property_owner_occupied_address_required';
         $rule->validator = $this->validatorName;
         $rule->data      = [
             "validatable" => ["kinds" =>  $validatableKinds],
@@ -73,32 +74,116 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
 
         $validator = $this->getValidatorClass();
 
-        // Passing scenario - has exactly one relationship
+        Console::logTitle($this->validatorName);
+
+        $validatable_kinds_string = implode(",", $validatableKinds);
+
+        // Passing scenario
+        Console::logScenario("Passing scenario - Has validatable of kinds $validatable_kinds_string with related record count within $min and $max records");
+
+        $expectedResult = true; // pass
+
         $kinds = Resources::getClass('kinds');
 
         $passingRecord = FactoryHelpers::makeResource($resource);
         $passingRecord->kind()->associate($kinds::find(14))->save();
 
-        $relatedRecord = FactoryHelpers::makeResource($relatedResource);
-        $passingRecord->$relationship()->save($relatedRecord);
+        for($count = 1; $count <= $min + 1; $count++)
+        {
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $passingRecord->$relationship()->save($relatedRecord);
+        }
 
-        $output = $passingRecord->toArray();
-        $output[$relationship] = $passingRecord->$relationship()->first();
+        $result = $validator->validate($passingRecord, $rule);
 
-        $passed = $validator->validate($passingRecord, $rule);
-        Console::assertion("Passing record: Has one related resource", $passed, $this->debug);
-        Console::log(json_encode($output, JSON_PRETTY_PRINT), $this->debug);
-        $this->assertTrue($passed);
+        $output = $this->makeOutput($resource, $passingRecord, $relationship);
+        //$output[$relationship] = $passingRecord->$relationship()->get();
 
-        // Failing scenario - no relationship
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
+        // ----------------------
+
+        Console::logScenario("Passing scenario - testing validatable kind(s) other than kind(s) $validatable_kinds_string [validation should pass, as validatable does not match a kind]");
+
+        $passingRecord = FactoryHelpers::makeResource($resource);
+        $passingRecord->kind()->associate($kinds::find(18))->save();
+
+/*
+		
+		// In this test, we're testing that validatables pass unconditionally (if they do not match any kinds in the validatable.kind data)
+		// So to isolate this logic, we want the test to otherwise fail, hence we do not add any related resources.
+		// e.g. even though the validator is expecting min 2 of resources (and this validatable has 0), the validatable is not of the kind that is under validation, so it passes by default.
+		
+        for($count = 1; $count <= $min + 1; $count++)
+        {
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $passingRecord->$relationship()->save($relatedRecord);
+        }
+*/
+
+        $result = $validator->validate($passingRecord, $rule);
+
+        $output = $this->makeOutput($resource, $passingRecord, $relationship);
+        //$output[$relationship] = $passingRecord->$relationship()->get();
+
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
+        // Failing scenario
+
+        $expectedResult = false; // fail
+
+        // ----------------------
+
+        Console::logScenario("Failing scenario - testing for validatable kind(s) $validatable_kinds_string related.min [Has less than $min related records]");
 
         $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::find(16))->save();
+        $failingRecord->kind()->associate($kinds::find(14))->save();
 
-        $failing = $validator->validate($failingRecord, $rule);
-        Console::assertion("Failing record: No related resource", !$failing, $this->debug);
-        Console::log(json_encode($failingRecord->toArray(), JSON_PRETTY_PRINT), $this->debug);
-        $this->assertFalse($failing);
+        for($count = 1; $count <= $min - 1; $count++)
+        {
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $failingRecord->$relationship()->save($relatedRecord);
+        }
+
+        $result = $validator->validate($failingRecord, $rule);
+
+        $output = $this->makeOutput($resource, $failingRecord, $relationship);
+        //$output[$relationship] = $failingRecord->$relationship()->get();
+
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
+        // ----------------------
+
+        Console::logScenario("Failing scenario - testing for validatable kind(s) $validatable_kinds_string related.max [Has more than $max related records]");
+
+        $failingRecord = FactoryHelpers::makeResource($resource);
+        $failingRecord->kind()->associate($kinds::find(14))->save();
+
+        for($count = 1; $count <= $max + 1; $count++)
+        {
+            $relatedRecord = FactoryHelpers::makeResource($relatedResource);
+            $failingRecord->$relationship()->save($relatedRecord);
+        }
+
+        $result = $validator->validate($failingRecord, $rule);
+
+        $output = $this->makeOutput($resource, $failingRecord, $relationship);
+        //$output[$relationship] = $failingRecord->$relationship()->get();
+
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
+
+        $this->assertEquals($expectedResult, $result);
+
     }
 
     // ************************************************************
@@ -116,5 +201,18 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $class = $this->validatorPath . $this->validatorName . 'Validator';
 
         return new $class();
+    }
+
+    private function makeOutput($resource, $record, $relationship) {
+        return [
+            $resource => [
+                'id' => $record->id,
+                'kind_id' => $record->kind()->first()->id,
+                $relationship => [
+                    'count' => $record->$relationship()->get()->count(),
+                    'ids' => $record->$relationship()->get()->pluck('id')
+                ]
+            ]
+        ];
     }
 }

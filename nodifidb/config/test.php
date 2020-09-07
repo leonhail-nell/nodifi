@@ -87,15 +87,15 @@ return [
 			'settings' => []
 		],
 
-		'fam-related-req' => [
+		'val-related-req' => [
 			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredTest.php',
 			'settings' => []
 		],
-		'fam-related-req-kinds' => [
+		'val-related-req-by-kinds' => [
 			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredByKindsTest.php',
 			'settings' => []
 		],
-		'fam-related-kinds-req-kinds' => [
+		'val-related-kinds-req-by-kinds' => [
 			'command' => 'phpunit tests\Unit\Validators\RelatedKindsRequiredByKindsTest.php',
 			'settings' => []
 		]

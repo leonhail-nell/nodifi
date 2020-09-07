@@ -46,43 +46,86 @@ class Console
 		}
 	}
     public static function color($string, $colour, $alwaysOutput=true) {
-		
+
 		if (Console::runningInConsole()) {
 
 			if ($alwaysOutput || in_array('--debug', $_SERVER['argv'], true)) {
-	
+
 		        $whiteReset = "\033[0m";
-	
+
 		       	fwrite(STDERR, print_r($colour.$string.$whiteReset."\n", TRUE));
 			}
-		
+
 		}
 
     }
     public static function h1($string, $alwaysOutput=true) {
-	    
+
 		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
 		Console::info($string, $alwaysOutput);
 		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
-	    
+
     }
     public static function h2($string, $alwaysOutput=true) {
-	    
+
 		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
 		Console::log($string, $alwaysOutput);
 		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
-	    
+
     }
-    
+
     /*
     *
     * runningInConsole
     *
-    * This is to check if the process running was executed via console. 
+    * This is to check if the process running was executed via console.
     * E.g. If not, then it may have been initiited via the browser.
     *
     */
     public static function runningInConsole() {
 	    return strpos(php_sapi_name(), 'cli') !== false;
+	}
+
+	/**
+	 * Console log functions
+	 *
+	 * @return void
+	 */
+
+	public static function logTitle($name, $debug = false) {
+		self::h1("Testing: ".$name."Validator", $debug);
+	}
+
+	public static function logScenario($name, $debug = false) {
+		self::h2($name, $debug);
+	}
+
+	public static function logRule($resource, $rule, $debug = false) {
+		self::info("Rule Resource: $resource", $debug);
+		self::info("Rule data:", $debug);
+        self::log(json_encode($rule->toArray()['data'], JSON_PRETTY_PRINT), $debug);
+	}
+
+	public static function logResult($record, $result, $expectedResult, $debug = false)
+	{
+		// make sure value is visible for log
+
+	    if (!$result) {
+		    $result = "0 (Fail)";
+		} else {
+		    $result = "1 (Pass)";
+		}
+
+		if (!$expectedResult) {
+			$expectedResult = "0 (Fail)";
+		} else {
+		    $expectedResult = "1 (Pass)";
+		}
+
+	    self::info("Validatable:", $debug);
+        self::log(json_encode($record, JSON_PRETTY_PRINT), $debug);
+        self::info("Validator Result: $result", $debug);
+        self::info("Expected Result: $expectedResult", $debug);
+        self::assertion("Unit Test Result", ($result == $expectedResult), $debug);
     }
 }
