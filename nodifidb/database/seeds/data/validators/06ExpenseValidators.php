@@ -82,7 +82,7 @@ return array(
         'strict' => '0',
         'level' => 'record',
         'value' => 'validator',
-        'name' => 'line_credit_secured_liabilities_required',
+        'name' => 'line_credit_unsecured_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["66"]],
@@ -418,105 +418,146 @@ return array(
         ]
     ],
     [
-        'field_id' => 147,
         'resource' => $resource,
+        'field' => 'lead_expense_type',
         'strict' => '0',
         'level' => 'field',
         'name' => 'lead_expense_type_required',
         'value' => 'required',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["56","57","58","59","60","61","62","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83","85","86","87"]]
+        'data' => [
+            "kinds" => [
+                "56","57","58","59","60","61","62",
+                "64","65","66","67","68","69","71",
+                "73","74","76","77","78","79","80",
+                "82","83","85","86","87"
+            ]
+        ]
     ],
     [
-        'field_id' => 148,
         'resource' => $resource,
+        'field' => 'expense_group',
         'strict' => '0',
         'level' => 'field',
         'name' => 'expense_group_required',
         'value' => 'required',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["56","57","58","59","60","61","62","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83","85","86","87"]]
+        'data' => [
+            "kinds" => [
+                "56","57","58","59","60","61","62",
+                "64","65","66","67","68","69","71",
+                "73","74","76","77","78","79","80",
+                "82","83","85","86","87"
+            ]
+        ]
     ],
     [
-        'field_id' => 149,
         'resource' => $resource,
+        'field' => 'payment_amount',
         'strict' => '0',
         'level' => 'field',
         'name' => 'payment_amount_required',
         'value' => 'required',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["56","57","58","59","60","61","62","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83","85","86","87"]]
+        'data' => [
+            "kinds" => [
+                "56","57","58","59","60","61","62",
+                "64","65","66","67","68","69","71",
+                "73","74","76","77","78","79","80",
+                "82","83","85","86","87"
+            ]
+        ]
     ],
     [
-        'field_id' => 150,
         'resource' => $resource,
+        'field' => 'payment_frequency',
         'strict' => '0',
         'level' => 'field',
         'name' => 'payment_frequency_required',
         'value' => 'required',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["56","57","58","59","60","61","62","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83","85","86","87"]]
+        'data' => [
+            "kinds" => [
+                "56","57","58","59","60","61","62",
+                "64","65","66","67","68","69","71",
+                "73","74","76","77","78","79","80",
+                "82","83","85","86","87"
+            ]
+        ]
     ],
     [
-        'field_id' => 151,
         'resource' => $resource,
+        'field' => 'financial_institution',
         'strict' => '0',
         'level' => 'field',
         'name' => 'financial_institution_required',
         'value' => 'required',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["59","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83"]]
+        'data' => [
+            "kinds" => [
+                "59","64","65","66","67","68",
+                "69","71","73","74","76","77",
+                "78","79","80","82","83"
+            ]
+        ]
     ],
     [
-        'field_id' => 152,
         'resource' => $resource,
+        'field' => 'other_institution',
         'strict' => '0',
         'level' => 'field',
         'name' => 'other_institution_conditionally_required',
         'value' => 'validator',
         'validator' => 'IfThenElseCondition',
         'data' => [
-                    "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
-                                            [
-                                                "field" => "kind.id",
-                                                "value" => ["59","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83"],
-                                                "operator" => "eq"
-                                            ],
-                                            [
-                                                "field" => "financial_institution",
-                                                "value" => "Other Institution",
-                                                "operator" => "eq"
-                                            ]
-                                        ]
-                            ],
-                    "else" => [
-                                "field" => "other_institution",
-                                "value" => "",
-                                "operator" => "empty"
-                            ],
-                    "then" => [
-                                "field" => "other_institution",
-                                "value" => "",
-                                "operator" => "required"
-                            ],
-                    "error" => "Expense of this kind require the \'other_institution\' field to be populated if \'number_of_dependants\' is set to \'Other Institution\'. Otherwise, \'other_institution\' must be left blank."
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => ["59","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83"],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "financial_institution",
+                        "value" => "Other Institution",
+                        "operator" => "eq"
+                    ]
                 ]
+            ],
+            "else" => [
+                "field" => "other_institution",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "other_institution",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Expense of this kind require the 'other_institution' field to be populated if 'number_of_dependants' is set to 'Other Institution'. " .
+                        "Otherwise, 'other_institution' must be left blank."
+        ]
     ],
     [
-        'field_id' => 153,
         'resource' => $resource,
+        'field' => 'to_be_paid_out',
         'strict' => '0',
         'level' => 'field',
         'name' => 'to_be_paid_out_required',
         'value' => 'required',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83","85","86","87"]]
+        'data' => [
+            "kinds" => [
+                "64","65","66","67","68","69","71",
+                "73","74","76","77","78","79","80",
+                "82","83","85","86","87"
+            ]
+        ]
     ],
     [
-        'field_id' => 155,
         'resource' => $resource,
+        'field' => 'living_food_and_clothing',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_food_and_clothing_required',
@@ -525,8 +566,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 156,
         'resource' => $resource,
+        'field' => 'living_transport',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_transport_required',
@@ -535,8 +576,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 157,
         'resource' => $resource,
+        'field' => 'living_utilities_and_rates',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_utilities_and_rates_required',
@@ -545,8 +586,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 158,
         'resource' => $resource,
+        'field' => 'living_lifestyle',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_lifestyle_required',
@@ -555,8 +596,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 159,
         'resource' => $resource,
+        'field' => 'living_tv_and_communications',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_tv_and_communications_required',
@@ -565,8 +606,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 160,
         'resource' => $resource,
+        'field' => 'living_child_care_fees',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_child_care_fees_required',
@@ -575,8 +616,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 161,
         'resource' => $resource,
+        'field' => 'living_family_maintenance',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_family_maintenance_required',
@@ -585,8 +626,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 162,
         'resource' => $resource,
+        'field' => 'living_insurance',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_insurance_required',
@@ -595,8 +636,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 163,
         'resource' => $resource,
+        'field' => 'living_education',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_education_required',
@@ -605,8 +646,8 @@ return array(
         'data' => ["kinds" => ["69"]]
     ],
     [
-        'field_id' => 164,
         'resource' => $resource,
+        'field' => 'living_other_living_expenses',
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_other_living_expenses_required',
