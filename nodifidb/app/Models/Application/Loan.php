@@ -128,6 +128,15 @@ class Loan extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 
     public function childParts() {
         return $this->morphMany('App\Models\Application\Part', 'parent_partable');

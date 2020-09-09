@@ -138,6 +138,15 @@ class Business extends Model
     {
         return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
     }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 
     /**
      * Return people attached as children to this business

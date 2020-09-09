@@ -157,4 +157,13 @@ class Asset extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 }

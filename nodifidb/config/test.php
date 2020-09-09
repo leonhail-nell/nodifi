@@ -86,6 +86,10 @@ return [
 			'command' => 'phpunit tests\Unit\FAM\ValidationTest.php',
 			'settings' => []
 		],
+		'fam-val-rel' => [
+			'command' => 'phpunit tests\Unit\Fam\ValidationResourcesRelationshipTest.php',
+			'settings' => []
+		],
 
 		'val-related-req' => [
 			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredTest.php',
