@@ -41,7 +41,7 @@ class RelatedRequiredValidator implements ValidatorInterface
             $passed = $this->withinMinCount($relatedRecord) && $this->withinMaxCount($relatedRecord);
         }
 
-        $this->message = $passed ? 'Validation passed.' : "{$this->resource} must only have a min: {$this->min} and max: {$this->max} {$this->relationship}(s)";
+        $this->message = $passed ? 'Validation passed.' : ucfirst("{$this->resource} must have {$this->descMinMax()} {$this->relationship}(s)");
 
         return $passed;
     }
@@ -80,4 +80,13 @@ class RelatedRequiredValidator implements ValidatorInterface
     protected function isValidatable($record) {
         return true;
     }
+    
+    // helper for message construction (used by extended classes also)
+    
+    protected function descMinMax() {
+		$min = $this->min ? "at least {$this->min}" : "";
+		$and = ($this->min && $this->max) ? " and " : "";
+		$max = $this->max ? "no more than {$this->max}" : "";
+		return $min.$and.$max;
+	}
 }

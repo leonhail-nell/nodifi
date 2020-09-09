@@ -61,7 +61,7 @@ class RequiredByKindsValidator implements ValidatorInterface
             $field = $validation_rule->field()->first()->name;
             $missingField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
             if ($missingField) {
-                $this->message = 'The following fields are missing from this resource: "' . $field . '". They are required for this resource because it\'s kind is "' . $resourceKind->name . '".';
+                $this->message = ucfirst("{$validation_rule->resource} of kind '{$resourceKind->name}' require the field '{$field}'.");
                 return false;
             }
 

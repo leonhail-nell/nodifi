@@ -4,6 +4,7 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Nodifi\ValidationEngine\Validators\RelatedRequiredByKindsValidator;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
+use App\Models\Application\Kind;
 
 /**
  * This validator checks if resource has a validatable kind related record which is based on the the resource, min, max & kinds constraints
@@ -20,9 +21,8 @@ class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidat
         $passed = parent::validate($record, $validation_rule);
 
         $related_record_kinds = implode(',', $this->data['related']['kinds']);
-        $this->message = $passed ? 'Validation passed.' : "{$this->resource} with kind id(s) [{$this->validatable_kind_ids}]
-            must only have a min: {$this->min} and max: {$this->max} {$this->relationship}(s) with kinds $related_record_kinds";
-
+        $this->message = $passed ? 'Validation passed.' : ucfirst("{$this->resource} of kind '{$record->kind()->first()->name}' must have {$this->descMinMax()} {$this->relationship} with 1 of these kinds: {$this->getRelatedKindsNames()}.");
+         
         return $passed;
     }
 
@@ -30,12 +30,22 @@ class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidat
     {
         return $this->message;
     }
-
+	
     // from parent class (RelatedRequiredValidator). Called in parent class.
+    
     protected function getRelatedRecords($record)
     {
         $related_record_kinds = $this->data['related']['kinds'];
 
         return $record->{$this->relationship}()->whereIn('kind_id', $related_record_kinds)->get();
+    }
+    
+    protected function getRelatedKindsNames() {
+	    
+	    $kinds = Kind::whereIn('id', $this->data['related']['kinds'])->pluck('name')->toArray();
+	    
+	    $wrappedKinds = array_map(function ($kind) { return "'".$kind."'"; }, $kinds);
+	    
+	    return implode(', ', $wrappedKinds);
     }
 }
