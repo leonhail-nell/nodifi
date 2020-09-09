@@ -61,7 +61,7 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
             $field = $validation_rule->field()->first()->name;
             $missingField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
             if ($missingField) {
-                $this->message = $this->makeMessage($passed, "{$validation_rule->resource} of kind '{$resourceKind->name}' require the field '{$field}'.");
+                $this->message = $this->makeMessage(false, "{$validation_rule->resource} of kind '{$resourceKind->name}' require the field '{$field}'.");
                 return false;
             }
 
