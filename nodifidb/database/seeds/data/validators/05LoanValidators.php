@@ -28,8 +28,8 @@ return array(
     ],
 
     [
-        'field_id' => 1,
         'resource' => $resource,
+        'field' => 'lead_purpose',
         'strict' => '0',
         'level' => 'field',
         'name' => 'lead_purpose_required',
@@ -41,8 +41,8 @@ return array(
     ],
 
     [
-        'field_id' => 2,
         'resource' => $resource,
+        'field' => 'lead_loan_amount',
         'strict' => '0',
         'level' => 'field',
         'name' => 'lead_loan_amount_required',
@@ -54,8 +54,8 @@ return array(
     ],
 
     [
-        'field_id' => 3,
         'resource' => $resource,
+        'field' => 'client_ideal_repayment',
         'strict' => '0',
         'level' => 'field',
         'name' => 'client_ideal_repayment_required',
@@ -67,11 +67,11 @@ return array(
     ],
 
     [
-        'field_id' => 4,
         'resource' => $resource,
+        'field' => 'requested_payment_frequency',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'requested_repayment_frequency_required',
+        'name' => 'requested_payment_frequency_required',
         'value' => 'required',
         'validator' => 'RequiredByKinds',
         'data' => [
@@ -80,8 +80,8 @@ return array(
     ],
 
     [
-        'field_id' => 17,
         'resource' => $resource,
+        'field' => 'submission_comments',
         'strict' => '0',
         'level' => 'field',
         'name' => 'submission_comments_required',
@@ -93,8 +93,8 @@ return array(
     ],
 
     [
-        'field_id' => 18,
         'resource' => $resource,
+        'field' => 'sale_type',
         'strict' => '0',
         'level' => 'field',
         'name' => 'sale_type_required',
@@ -106,8 +106,8 @@ return array(
     ],
 
     [
-        'field_id' => 19,
         'resource' => $resource,
+        'field' => 'sum_purchase_price',
         'strict' => '0',
         'level' => 'field',
         'name' => 'sum_purchase_price_required',
