@@ -20,7 +20,7 @@ return array(
             "validatable" => ["kinds" => ["59", "60"]],
             "related" => [
                 "relationship" => "assets",
-                "min" => 0,
+                "min" => 1,
                 "max" => 1,
                 "kinds" => ["16"]
             ]

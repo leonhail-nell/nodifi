@@ -54,10 +54,10 @@ class ValidationTestController extends Controller
         $liab1->kind()->associate(Kind::find(127));
         
         $liab2 = new Liability();
-        $liab2->kind()->associate(Kind::find(128));
+        //$liab2->kind()->associate(Kind::find(128));
         
         $liab3 = new Liability();
-        $liab3->kind()->associate(Kind::find(127));
+        //$liab3->kind()->associate(Kind::find(127));
         
         // relate asset to liabilities
         

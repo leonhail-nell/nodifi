@@ -189,7 +189,7 @@ return array(
             ],
             "related" => [
                 "relationship" => "liabilities",
-                "min" => 0,
+                "min" => null,
                 "max" => 1,
                 "kinds" => ["127"]
             ]
@@ -208,7 +208,7 @@ return array(
             ],
             "related" => [
                 "relationship" => "liabilities",
-                "min" => 0,
+                "min" => null,
                 "max" => 1,
                 "kinds" => ["125", "126"]
             ]
