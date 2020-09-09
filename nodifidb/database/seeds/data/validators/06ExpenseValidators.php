@@ -423,7 +423,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'lead_expense_type_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -440,7 +440,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'expense_group_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -457,7 +457,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'payment_amount_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -474,7 +474,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'payment_frequency_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -491,7 +491,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'financial_institution_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -533,7 +533,7 @@ return array(
             "then" => [
                 "field" => "other_institution",
                 "value" => "",
-                "operator" => "required"
+                "operator" => "validator"
             ],
             "error" => "Expense of this kind require the 'other_institution' field to be populated if 'number_of_dependants' is set to 'Other Institution'. " .
                         "Otherwise, 'other_institution' must be left blank."
@@ -545,7 +545,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'to_be_paid_out_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -561,7 +561,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_food_and_clothing_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -571,7 +571,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_transport_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -581,7 +581,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_utilities_and_rates_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -591,7 +591,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_lifestyle_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -601,7 +601,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_tv_and_communications_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -611,7 +611,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_child_care_fees_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -621,7 +621,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_family_maintenance_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -631,7 +631,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_insurance_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -641,7 +641,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_education_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ],
@@ -651,7 +651,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_other_living_expenses_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["69"]]
     ]

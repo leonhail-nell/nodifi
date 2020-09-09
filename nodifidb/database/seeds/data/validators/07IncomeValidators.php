@@ -49,7 +49,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'abn_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["116"]]
     ],
@@ -59,7 +59,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'additional_notes_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -73,7 +73,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'benefit_amount_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -114,7 +114,7 @@ return array(
                     "then" => [
                                 "field" => "bonus_monthly_net",
                                 "value" => "",
-                                "operator" => "required"
+                                "operator" => "validator"
                             ],
                     "error" => "Income of this kind require the \'bonus_monthly_net\' field to be populated if \'bonus_monthly_net \' is set to null. Otherwise, \'bonus_monthly_net\' must be left blank."
                 ]
@@ -125,7 +125,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'business_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -165,7 +165,7 @@ return array(
                     "then" => [
                                 "field" => "commission_monthly_net",
                                 "value" => "",
-                                "operator" => "required"
+                                "operator" => "validator"
                             ],
                     "error" => "Income of this kind require the \'commission_monthly_net\' field to be populated if \'commission_monthly_net \' is set to null. Otherwise, \'commission_monthly_net\' must be left blank."
                 ]
@@ -176,7 +176,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'contact_person_direct_mobile_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -190,7 +190,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'employer_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -204,7 +204,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_contact_person_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -218,7 +218,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_job_status_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -232,7 +232,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_on_probation_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -246,7 +246,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'income_period_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -263,7 +263,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'investment_income_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -277,7 +277,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'job_title_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -291,7 +291,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'nature_of_business_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -305,7 +305,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'net_income_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -319,7 +319,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'net_standard_pay_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -333,7 +333,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'no_income_reason_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -347,7 +347,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'other_benefit_description_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -361,7 +361,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'reporting_period_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -375,7 +375,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'self_employed_date_registered_abn_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -415,7 +415,7 @@ return array(
                     "then" => [
                                 "field" => "self_employed_date_registered_gst",
                                 "value" => "",
-                                "operator" => "required"
+                                "operator" => "validator"
                             ],
                     "error" => "Income of this kind require the \'self_employed_date_registered_gst\' field to be populated if \'self_employed_gst_registered \' is set to TRUE. Otherwise, \'self_employed_date_registered_gst\' must be left blank."
                 ]
@@ -426,7 +426,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'self_employed_gst_registered_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -466,7 +466,7 @@ return array(
                     "then" => [
                                 "field" => "overtime_pay_monthly_net",
                                 "value" => "",
-                                "operator" => "required"
+                                "operator" => "validator"
                             ],
                     "error" => "Income of this kind require the \'overtime_pay_monthly_net\' field to be populated if \'overtime_pay_monthly_net \' is set to null. Otherwise, \'overtime_pay_monthly_net\' must be left blank."
                 ]
@@ -503,7 +503,7 @@ return array(
                     "then" => [
                                 "field" => "work_allowance_net_monthly",
                                 "value" => "",
-                                "operator" => "required"
+                                "operator" => "validator"
                             ],
                     "error" => "Income of this kind require the \'work_allowance_net_monthly\' field to be populated if \'work_allowance_net_monthly \' is set to null. Otherwise, \'work_allowance_net_monthly\' must be left blank."
                 ]

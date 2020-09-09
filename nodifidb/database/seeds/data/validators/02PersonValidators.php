@@ -260,7 +260,7 @@ return [
                 "visa_sub_class_id_field" => "visa_sub_class_id",
                 "passport_number_field" => "passport_number"
             ],
-            "error" => "Primary passport number and visa subclass is required if primary citizenship is not Australia and New Zealand."
+            "error" => "Primary passport number and visa subclass is validator if primary citizenship is not Australia and New Zealand."
         ]
     ],
     [
@@ -269,7 +269,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'first_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
@@ -281,7 +281,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'last_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
@@ -293,7 +293,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'date_of_birth_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
@@ -305,7 +305,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'marital_status_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
@@ -317,7 +317,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'number_of_dependants_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
@@ -355,7 +355,7 @@ return [
                     "then" => [
                                 "field" => "age_of_dependants",
                                 "value" => "",
-                                "operator" => "required"
+                                "operator" => "validator"
                             ],
                     "error" => "Person of this kind require the \'age_of_dependants\' field to be populated if \'number_of_dependants\' is set to \'null\'. Otherwise, \'age_of_dependants\' must be left blank."
                 ]
@@ -366,7 +366,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'mobile_phone_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -376,7 +376,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'email_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -386,7 +386,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'primary_country_of_citizenship_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -396,7 +396,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'previous_bankrupt_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -406,7 +406,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'medicare_number_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -416,7 +416,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'drivers_licence_number_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -426,7 +426,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'drivers_licence_state_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -436,7 +436,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'drivers_licence_expiry_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -446,7 +446,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'gender_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
@@ -456,7 +456,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'name' => 'credit_status_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ]
