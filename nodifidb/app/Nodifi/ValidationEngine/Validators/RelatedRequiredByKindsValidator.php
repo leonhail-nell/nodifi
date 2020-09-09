@@ -23,7 +23,7 @@ class RelatedRequiredByKindsValidator extends RelatedRequiredValidator implement
         $passed = parent::validate($record, $validation_rule);
 
         $this->validatable_kind_ids = implode(',', $this->data['validatable']['kinds']);
-        $this->message = $passed ? 'Validation passed.' : ucfirst("{$this->resource} of kind '{$record->kind()->first()->name}' must have {$this->descMinMax()} {$this->relationship}.");
+        $this->message = $this->makeMessage($passed, "{$this->resource} of kind '{$record->kind()->first()->name}' must have {$this->descMinMax()} {$this->relationship}.");
 
         return $passed;
     }

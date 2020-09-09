@@ -41,25 +41,29 @@ class ValidationTestController extends Controller
         $application = new Application();
         $application->save();
 		
+/*
 		// create asset
 		
         $asset = new Asset();
         $asset->asset_description = "My Test Asset A";
-        $asset->kind()->associate(Kind::find(14));
+        $asset->kind()->associate(Kind::find(19));
         $asset->save();
+*/
         
-/*
         // create liabilities
         
         $liab1 = new Liability();
         $liab1->kind()->associate(Kind::find(127));
+/*
         
         $liab2 = new Liability();
         $liab2->kind()->associate(Kind::find(128));
         
         $liab3 = new Liability();
         $liab3->kind()->associate(Kind::find(127));
+*/
         
+/*
         // relate asset to liabilities
         
         $asset->liabilities()->save($liab1);
@@ -67,13 +71,21 @@ class ValidationTestController extends Controller
         $asset->liabilities()->save($liab3);
 */
         
+        // relate liabilities to application
+        
+        $application->liabilities()->save($liab1);
+        //$application->liabilities()->save($liab2);
+        //$application->liabilities()->save($liab3);
+        
         // relate asset to application
            
-        $application->assets()->save($asset);
+//         $application->assets()->save($asset);
         
         // run validation on asset
         
-		ValidationEngine::validateResource($application, 'assets', $asset->id);
+		//ValidationEngine::validateResource($application, 'assets', $asset->id);
+		
+		ValidationEngine::validateResource($application, 'liabilities', $liab1->id);
 		
 		dd('dump');
 		

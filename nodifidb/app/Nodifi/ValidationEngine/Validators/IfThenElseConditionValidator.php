@@ -129,7 +129,7 @@ use Illuminate\Support\Facades\Config;
  *
  * Examples of this validator's usage can be found in the `ValidationRulesTableSeeder`.
  */
-class IfThenElseConditionValidator implements ValidatorInterface
+class IfThenElseConditionValidator extends Validator implements ValidatorInterface
 {
     private $message = '';
 

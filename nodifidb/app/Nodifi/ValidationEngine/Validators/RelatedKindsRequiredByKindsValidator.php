@@ -21,7 +21,7 @@ class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidat
         $passed = parent::validate($record, $validation_rule);
 
         $related_record_kinds = implode(',', $this->data['related']['kinds']);
-        $this->message = $passed ? 'Validation passed.' : ucfirst("{$this->resource} of kind '{$record->kind()->first()->name}' must have {$this->descMinMax()} {$this->relationship} with 1 of these kinds: {$this->getRelatedKindsNames()}.");
+        $this->message = $this->makeMessage($passed, "{$this->resource} of kind '{$record->kind()->first()->name}' must have {$this->descMinMax()} {$this->relationship} with 1 of these kinds: {$this->getRelatedKindsNames()}.");
          
         return $passed;
     }
