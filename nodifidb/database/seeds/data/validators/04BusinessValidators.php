@@ -32,7 +32,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'business_legal_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["51", "52", "53"]
@@ -44,7 +44,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'abn_number_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["52", "53"]
@@ -56,7 +56,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'nature_of_business_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["51", "52", "53"]
@@ -94,7 +94,7 @@ return array(
             "then" => [
                 "field" => "date_registered_abn",
                 "value" => "",
-                "operator" => "required"
+                "operator" => "validator"
             ],
             "error" => "Business of this kind require the 'date_registered_abn' field to be populated if 'abn_number' is set to 'null'. ".
                         "Otherwise, 'date_registered_abn' must be left blank."
@@ -132,7 +132,7 @@ return array(
             "then" => [
                 "field" => "date_registered_gst",
                 "value" => "",
-                "operator" => "required"
+                "operator" => "validator"
             ],
             "error" => "Business of this kind require the 'date_registered_gst' field to be populated if 'gst_registered ' is set to 'null'. " .
                         "Otherwise, 'date_registered_gst' must be left blank."

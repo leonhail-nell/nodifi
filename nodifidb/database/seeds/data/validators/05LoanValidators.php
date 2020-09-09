@@ -33,7 +33,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'lead_purpose_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["143", "144", "145", "146", "147"]
@@ -46,7 +46,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'lead_loan_amount_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["143", "144", "145", "146", "147"]
@@ -59,7 +59,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'client_ideal_repayment_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["143", "144", "145", "146", "147"]
@@ -72,7 +72,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'requested_payment_frequency_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["143", "144", "145", "146", "147"]
@@ -85,7 +85,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'submission_comments_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["143", "144", "145", "146", "147"]
@@ -98,7 +98,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'sale_type_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["143", "144", "145", "146", "147"]
@@ -111,7 +111,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'sum_purchase_price_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["143", "144", "145", "146", "147"]

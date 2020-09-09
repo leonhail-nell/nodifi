@@ -13,7 +13,7 @@ return array(
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'required',
+        'value' => 'validator',
         'field' => 'being_sold_traded', // field name will be converted to id in seeder
         'name' => 'being_sold_traded_required',
         'validator' => 'RequiredByKinds',
@@ -29,7 +29,7 @@ return array(
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'required',
+        'value' => 'validator',
         'field' => 'covered_by_insurance', // field name will be converted to id in seeder
         'name' => 'covered_by_insurance_required',
         'validator' => 'RequiredByKinds',
@@ -45,7 +45,7 @@ return array(
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'required',
+        'value' => 'validator',
         'field' => 'description_other', // field name will be converted to id in seeder
         'name' => 'description_other_required',
         'validator' => 'RequiredByKinds',
@@ -57,7 +57,7 @@ return array(
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'required',
+        'value' => 'validator',
         'field' => 'financial_institution', // field name will be converted to id in seeder
         'name' => 'financial_institution_required',
         'validator' => 'RequiredByKinds',
@@ -69,7 +69,7 @@ return array(
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'required',
+        'value' => 'validator',
         'field' => 'make', // field name will be converted to id in seeder
         'name' => 'make_required',
         'validator' => 'RequiredByKinds',
@@ -86,7 +86,7 @@ return array(
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'required',
+        'value' => 'validator',
         'field' => 'model', // field name will be converted to id in seeder
         'name' => 'model_required',
         'validator' => 'RequiredByKinds',
@@ -103,7 +103,7 @@ return array(
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'required',
+        'value' => 'validator',
         'field' => 'year_of_manufacture', // field name will be converted to id in seeder
         'name' => 'year_required',
         'validator' => 'RequiredByKinds',
@@ -148,7 +148,7 @@ return array(
             "then" => [
                 "field" => "other_institution",
                 "value" => "",
-                "operator" => "required"
+                "operator" => "validator"
             ],
             "error" =>  "Assets of this kind require the 'other_institution' field to be populated if 'financial_institution' is set to 'Other Institution'." .
                         "Otherwise, 'other_institution' must be left blank."
@@ -220,7 +220,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'asset_description_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -239,7 +239,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'asset_value_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -257,7 +257,7 @@ return array(
         'strict' => '0',
         'level' => 'field',
         'name' => 'year_of_manufacture_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
