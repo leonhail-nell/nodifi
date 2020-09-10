@@ -52,4 +52,9 @@ class Part extends Model
     {
         return self::FOREIGN_KEY_NAME;
     }
+    
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 }

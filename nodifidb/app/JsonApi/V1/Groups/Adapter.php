@@ -37,4 +37,9 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+    protected function createdBy()
+    {
+        return $this->hasOne();
+    }
 }

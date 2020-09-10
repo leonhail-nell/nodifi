@@ -64,6 +64,7 @@ class Business extends Model
     {
         return [
             'application'       => null,
+            'kind'              => null,
             'addresses'         => null,
             'incomes'           => null,
             'assets'            => null,
@@ -74,7 +75,6 @@ class Business extends Model
             // 'businesses'        => null,
             // 'parentBusinesses'  => 'parent-businesses',
             // 'parentLoans'       => 'parent-loans',
-            'kind'              => null,
             'parentParts'       => 'parent-parts',
             'childParts'        => 'child-parts',
         ];
@@ -137,6 +137,15 @@ class Business extends Model
     public function expenses()
     {
         return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
+    }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
     /**

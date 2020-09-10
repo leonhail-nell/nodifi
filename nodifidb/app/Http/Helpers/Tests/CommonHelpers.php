@@ -90,6 +90,12 @@ class CommonHelpers
         return $formattedAttr;
     }
 
+    /*
+        desc: If you want to format the api response data and exclude properties you dont want to print.
+        $response : API response
+        $keys : keys you want to print
+    */
+
     static function formatAPIResponse($response, $keys=array())
     {
         $dataResponse = array();
@@ -125,6 +131,7 @@ class CommonHelpers
         }
 
         return $dataResponse;
+
     }
 
     static function printableArr($arr) {

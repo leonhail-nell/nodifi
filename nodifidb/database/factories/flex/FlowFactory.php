@@ -24,5 +24,9 @@ $factory->afterCreating(Flow::class, function($resource) {
     $step->statuses()->save(Helper::makeResource('step-statuses'));
     $step->save();
 
+    // belongsToMany
+    $resource->validationRules()->save(Helper::makeResource('validation-rules'));
+    $resource->fields()->save(Helper::makeResource('fields'));
+
     $resource->save();
 });

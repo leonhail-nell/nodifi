@@ -92,6 +92,15 @@ class Reference extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 
     public function parentParts() {
         return $this->morphMany('App\Models\Application\Part', 'child_partable');

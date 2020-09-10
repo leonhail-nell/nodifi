@@ -92,6 +92,7 @@ class RelationshipsTest extends TenancyTestCase
         
         $this->assertTrue($assertion);
     }
+/*
 
     public function testBusinessKind()
     {
@@ -285,6 +286,7 @@ class RelationshipsTest extends TenancyTestCase
         
         $this->assertTrue($assertion);
     }
+*/
 
 
     // ************************************************************

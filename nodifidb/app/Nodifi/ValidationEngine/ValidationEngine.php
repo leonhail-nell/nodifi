@@ -109,7 +109,7 @@ abstract class ValidationEngine
                 // Run validation logic, then generate a message based on
                 // it's result.
                 try {
-                    $passed = $validator->validate($record, $validationRule->data);
+                    $passed = $validator->validate($record, $validationRule);
                     $message = $validator->message();
                 } catch (\Throwable $ex) {
                     // If the validator throws an error, it means that something is broken
@@ -123,7 +123,9 @@ abstract class ValidationEngine
 
                 // Create a validation record in the database.
                 $validation = new Validation();
-                $validation->rule = $validationRule->name;
+                $validation->rule_resource = $validationRule->resource;
+                $validation->rule_name = $validationRule->name;
+                $validation->rule_level = $validationRule->level;
                 $validation->passed = $passed;
                 $validation->message = $message;
                 $validation->application()->associate($application);
@@ -195,5 +197,9 @@ abstract class ValidationEngine
             return '';
         }
 
+    }
+
+    public static function getValidatableResources() {
+        return self::$validatableResources;
     }
 }

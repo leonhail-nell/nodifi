@@ -1,6 +1,28 @@
 <?php
 
 return [
+    'fields' => [
+        'record_type' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'label' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created-at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated-at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
     'addresses' => [
         'street-number' => [
             'type' => 'string',
@@ -1003,7 +1025,15 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
-        'rule' => [
+        'rule-name' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'rule-resource' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'rule-level' => [
             'type' => 'string',
             'validation' => '',
         ],
@@ -1029,7 +1059,19 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
+        'strict' => [
+            'type' => 'boolean',
+            'validation' => '',
+        ],
+        'level' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
         'name' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'value' => [
             'type' => 'string',
             'validation' => '',
         ],

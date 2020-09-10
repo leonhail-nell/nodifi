@@ -27,6 +27,7 @@ class BaseValidators extends AbstractValidators
      *      the allowed fields, an empty array for none allowed, or null to allow all fields.
      */
     protected $allowedSortParameters = null;
+    protected $blacklistedSortingParameters = [];
 
     /**
      * The filters a client is allowed send.
@@ -35,7 +36,6 @@ class BaseValidators extends AbstractValidators
      *      the allowed filters, an empty array for none allowed, or null to allow all.
      */
     protected $allowedFilteringParameters = null;
-
     protected $blacklistedFilteringParameters = [];
 
     protected $rules = [];
@@ -86,7 +86,7 @@ class BaseValidators extends AbstractValidators
      */
     protected function allowedSortParameters(): AllowedSortParameters
     {
-        return new AllowedSortParameters(Helper::getAllowedSortParameters($this->resourceType, $this->blacklistedFilteringParameters));
+        return new AllowedSortParameters(Helper::getAllowedSortParameters($this->resourceType, $this->blacklistedSortingParameters));
     }
 
     /**
@@ -96,6 +96,6 @@ class BaseValidators extends AbstractValidators
     */
    protected function allowedFilteringParameters(): AllowedFilterParameters
    {
-       return new AllowedFilterParameters(Helper::getAllowedFilteringParameters($this->resourceType));
+       return new AllowedFilterParameters(Helper::getAllowedFilteringParameters($this->resourceType, $this->blacklistedFilteringParameters));
    }
 }

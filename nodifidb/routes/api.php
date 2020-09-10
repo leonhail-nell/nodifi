@@ -51,19 +51,36 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('groups')->relationships(function ($relation) {
             $relation->hasMany('users');
+            $relation->hasMany('created-by', 'users');
         });
 
-        $api->resource('kinds');
+        $api->resource('kinds')->relationships(function ($relation) {
+            $relation->hasMany('loans');
+            $relation->hasMany('people');
+            $relation->hasMany('businesses');
+            $relation->hasMany('purchases');
+            $relation->hasMany('assets');
+            $relation->hasMany('liabilities');
+            $relation->hasMany('incomes');
+            $relation->hasMany('expenses');
+            $relation->hasMany('references');
+            $relation->hasOne('parent', 'kinds');
+            $relation->hasMany('children', 'kinds');
+        });
 
         $api->resource('locations');
 
         $api->resource('validations')->relationships(function ($relation) {
             $relation->hasOne('application');
             $relation->hasOne('validation-rule');
+            $relation->hasOne('field');
+            $relation->hasOne('record', 'validatable');
         })->readOnly();
 
         $api->resource('validation-rules')->relationships(function ($relation) {
             $relation->hasMany('validations');
+            $relation->hasOne('field');
+            $relation->hasMany('flows');
         })->readOnly();
 
         // Primary Objects
@@ -185,6 +202,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('incomes');
             $relation->hasMany('liabilities');
             $relation->hasMany('expenses');
+            $relation->hasOne('kind');
         });
 
         $api->resource('liabilities')->relationships(function ($relation) {
@@ -235,6 +253,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('steps');
             $relation->hasMany('statuses', 'flow-statuses');
             $relation->hasMany('step-statuses');
+            $relation->hasMany('validation-rules');
+            $relation->hasMany('fields');
         });
 
         $api->resource('flow-statuses')->relationships(function ($relation) {

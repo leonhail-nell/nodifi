@@ -30,9 +30,9 @@ class ValidatorsHelpers
 
     static function getAllowedParamWithoutFK($resource, $blacklist = [])
     {
-        $fields = Resources::getTableColumns($resource, function ($field) use ($blacklist) {
-            $lastThreeChars = substr($field, -3);
-            return $lastThreeChars !== '_id' && !in_array($field, $blacklist);
+        $foreignKeys = Resources::getFkFields($resource);
+        $fields = Resources::getTableColumns($resource, function ($field) use ($foreignKeys, $blacklist) {
+            return !in_array($field, $foreignKeys) && !in_array($field, $blacklist);
         });
 
         return CommonHelpers::dasherizeArr($fields, 'values');

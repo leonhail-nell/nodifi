@@ -71,7 +71,7 @@ class Asset extends Model
     {
         return Asset::FOREIGN_KEY_NAME;
     }
-    
+
     public function getRelated()
     {
         return [
@@ -81,6 +81,8 @@ class Asset extends Model
             'address'     => null,
             'incomes'     => null,
             'liabilities' => null,
+            'expenses'    => null,
+            'kind'        => null,
         ];
     }
 
@@ -154,5 +156,14 @@ class Asset extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 }

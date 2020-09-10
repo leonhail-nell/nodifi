@@ -424,6 +424,15 @@ class InitialMigrations2019082013113710 extends Migration
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
+        Schema::create('fields', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('record_type');
+            $table->string('name');
+            $table->string('label');
+            $table->timestamps();
+
+        });
+
         // ! [FLEX1-569]
         // Schema::create('approles', function (Blueprint $table) {
         //     $table->increments('id');

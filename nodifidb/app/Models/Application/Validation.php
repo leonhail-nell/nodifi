@@ -10,7 +10,7 @@ class Validation extends Model
     protected $fillable = [];
 
     protected $casts = [];
-    
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_id';
 
@@ -19,6 +19,8 @@ class Validation extends Model
         return [
             'application'    => null,
             'validationRule' => 'validation-rule',
+            'field'          => null,
+            'validatable'    => 'record',
         ];
     }
 
@@ -32,11 +34,16 @@ class Validation extends Model
         return $this->belongsTo('\App\Models\Application\ValidationRule');
     }
 
+    public function field()
+    {
+        return $this->belongsTo('\App\Models\Application\Field');
+    }
+
     public function validatable()
     {
         return $this->morphTo();
     }
-    
+
     public static function foreignKeyName()
     {
         return Validation::FOREIGN_KEY_NAME;

@@ -43,6 +43,7 @@ return [
 			'settings' => [
 				'blacklist' => [
 					'users' => ['password'],
+					'validation-rules' => ['data'],
 				],
 			]
 		],
@@ -63,6 +64,7 @@ return [
 			'settings' => [
 				'blacklist' => [
 					'users' => ['password'],
+					'validation-rules' => ['data'],
 				],
 			]
 		],
@@ -80,6 +82,28 @@ return [
 			'command' => 'phpunit tests\Feature\Fam\PartsStructureTest.php',
 			'settings' => []
 		],
+		'fam-val' => [
+			'command' => 'phpunit tests\Unit\FAM\ValidationTest.php',
+			'settings' => []
+		],
+		'fam-val-rel' => [
+			'command' => 'phpunit tests\Unit\Fam\ValidationResourcesRelationshipTest.php',
+			'settings' => []
+		],
+
+		'val-related-req' => [
+			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredTest.php',
+			'settings' => []
+		],
+		'val-related-req-by-kinds' => [
+			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredByKindsTest.php',
+			'settings' => []
+		],
+		'val-related-kinds-req-by-kinds' => [
+			'command' => 'phpunit tests\Unit\Validators\RelatedKindsRequiredByKindsTest.php',
+			'settings' => []
+		]
+
 	],
 
 	// API REQUESTS

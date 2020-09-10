@@ -18,6 +18,7 @@ use App\Models\Flex\Component;
 use App\Models\Flex\Subscription;
 
 use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
 
 class RelationshipsTest extends TestCase
 {
@@ -37,19 +38,13 @@ class RelationshipsTest extends TestCase
 
         $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
 
-        // // https://tinyurl.com/y99bcvss
-        // // https://laracasts.com/discuss/channels/laravel/l51-how-to-change-factories-path-when-using-model-factories
-        $this->app->singleton(EloquentFactory::class, function ($app) {
-            return EloquentFactory::construct($app->make(FakerGenerator::class), 'database/factories/flex');
-        });
-
-        self::$flows         = factory(Flow::class, 2)->create();
-        self::$steps         = factory(Step::class, 6)->create();
-        self::$layouts       = factory(Layout::class, 2)->create();
-        self::$blocks        = factory(Block::class, 7)->create();
-        self::$spaces        = factory(Space::class, 2)->create();
-        self::$components    = factory(Component::class, 2)->create();
-        self::$subscriptions = factory(Subscription::class, 2)->create();
+        self::$flows         = factory(Resources::getClass('flows'), 2)->create();
+        self::$steps         = factory(Resources::getClass('steps'), 6)->create();
+        self::$layouts       = factory(Resources::getClass('layouts'), 2)->create();
+        self::$blocks        = factory(Resources::getClass('blocks'), 7)->create();
+        self::$spaces        = factory(Resources::getClass('spaces'), 2)->create();
+        self::$components    = factory(Resources::getClass('components'), 2)->create();
+        self::$subscriptions = factory(Resources::getClass('subscriptions'), 2)->create();
     }
 
     public function testFlowSteps() {
