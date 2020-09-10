@@ -52,6 +52,7 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
         $this->associateToValidation('liabilities');
         $this->associateToValidation('loans');
         $this->associateToValidation('occupancies');
+        $this->associateToValidation('parts');
         $this->associateToValidation('purchases');
         $this->associateToValidation('references');
     }
