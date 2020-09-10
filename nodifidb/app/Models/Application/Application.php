@@ -196,7 +196,7 @@ class Application extends Model
 
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->hasMany('\App\Models\Application\Validation');
     }
 
     /*

@@ -41,7 +41,7 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
     // ****** Add your testFunctions here ******************************
 
     public function testSomething() {
-        $this->associateToValidation('applications');
+        // $this->associateToValidation('applications'); // applications has a relationship but it is not a validatable, so we cant test it via this approach
         $this->associateToValidation('addresses');
         $this->associateToValidation('boxes');
         $this->associateToValidation('assets');
