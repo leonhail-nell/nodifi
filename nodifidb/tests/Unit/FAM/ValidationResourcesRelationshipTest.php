@@ -25,8 +25,6 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
     protected $seeders = [];
     
     private $debug = false;
-    
-    private static $application;
 
     // This runs every for testFunction
     public function setUp(): void {
@@ -34,9 +32,7 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
     }
 
     // Add any one time initializations here
-    protected function init() {
-        self::$application = FactoryHelpers::makeResource('applications');
-    }
+    protected function init() {}
 
     public function testStart() {
         $this->start();
@@ -45,6 +41,9 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
     // ****** Add your testFunctions here ******************************
 
     public function testSomething() {
+        $this->associateToValidation('applications');
+        $this->associateToValidation('addresses');
+        $this->associateToValidation('boxes');
         $this->associateToValidation('assets');
         $this->associateToValidation('businesses');
         $this->associateToValidation('people');
