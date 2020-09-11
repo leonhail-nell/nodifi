@@ -6,6 +6,7 @@ use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Validation;
+use App\Nodifi\ValidationEngine\ValidationEngine;
 
 class ValidationResourcesRelationshipTest extends TenancyTestCase
 {
@@ -103,6 +104,7 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
         $validation->rule_name = $validationRule->name;
         $validation->rule_level = $validationRule->level;
         $validation->passed = 1;
+        $validation->status = ValidationEngine::status200();
         $validation->message = "Validation passed.";
         $validation->validationRule()->associate($validationRule);
         $validation->validatable()->associate($record);
