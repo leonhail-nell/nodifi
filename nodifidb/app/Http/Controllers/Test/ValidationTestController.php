@@ -36,7 +36,15 @@ class ValidationTestController extends Controller
      */
     public function index()
     {
-		// create application
+		//$this->test1();
+		$this->testAssetFieldOtherInstitution();
+		
+		dd("done");
+    }
+    
+    protected function test1() {
+	    
+	    // create application
 		
         $application = new Application();
         $application->save();
@@ -80,9 +88,32 @@ class ValidationTestController extends Controller
 		ValidationEngine::validateResource($application, 'assets', $asset->id);
 		
 		ValidationEngine::validateResource($application, 'liabilities', $liab1->id);
+    }
+    
+    protected function testAssetFieldOtherInstitution() {
+	    
+	    // create application
 		
-		dd('dump');
+        $application = new Application();
+        $application->save();
+        
+		// create asset
 		
+        $asset = new Asset();
+        
+        // set conditionals to test rule
+        
+        $asset->kind()->associate(Kind::find(3));
+        $asset->financial_institution = "Other Institution";
+        $asset->save();
+        
+        // relate asset to application
+           
+		$application->assets()->save($asset);
+        
+        // run validation on asset
+        
+		ValidationEngine::validateResource($application, 'assets', $asset->id);
     }
 
 
