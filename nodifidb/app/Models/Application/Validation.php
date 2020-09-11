@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Nodifi\ValidationEngine\ValidationEngine;
 
 class Validation extends Model
 {
@@ -47,5 +48,26 @@ class Validation extends Model
     public static function foreignKeyName()
     {
         return Validation::FOREIGN_KEY_NAME;
+    }
+    
+    /* 
+	*
+	* short cuts 
+	*
+	*/
+    
+    public static function passed() {
+	    
+		return Validation::where('status', ValidationEngine::status200())->where('passed', 1);
+    }
+    
+    public static function failed() {
+	    
+		return Validation::where('status', ValidationEngine::status200())->where('passed', 0);
+    }
+    
+    public static function errors() {
+	    
+		return Validation::where('status', '!=', ValidationEngine::status200());
     }
 }

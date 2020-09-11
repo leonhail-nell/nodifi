@@ -24,6 +24,7 @@ use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use App\Models\Application\Validation;
 
 
 class ValidationTestController extends Controller
@@ -114,6 +115,9 @@ class ValidationTestController extends Controller
         // run validation on asset
         
 		ValidationEngine::validateResource($application, 'assets', $asset->id);
+		
+		dd(Validation::errors()->get()->toArray());
+		
     }
 
 
