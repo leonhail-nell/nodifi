@@ -109,10 +109,10 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "18", "19", "20", "21", "27", "28", "29",
-                "33", "34", "35", "36", "37", "38", "39",
-                "40", "41", "42", "43", "44", "45", "46",
-                "47", "48", "49"
+                "19", "20", "21", "28", "29",
+                "33", "35", "36", "37", "39",
+                "40", "41", "42", "43", "44",
+                "45", "46", "47", "48", "49"
             ]
         ]
     ],
@@ -250,22 +250,22 @@ return array(
                 "45", "46","47","48","49"
             ]
         ]
-    ],
-    [
-        'resource' => $resource,
-        'field' => 'year_of_manufacture',
-        'strict' => '0',
-        'level' => 'field',
-        'name' => 'year_of_manufacture_required',
-        'value' => 'validator',
-        'validator' => 'RequiredByKinds',
-        'data' => [
-            "kinds" => [
-                "19", "20", "21", "28", "29",
-                "33", "35", "36", "37", "39",
-                "40", "41", "42", "43", "44",
-                "45", "46", "47", "48", "49"
-            ]
-        ]
     ]
+    // [
+    //     'resource' => $resource,
+    //     'field' => 'year_of_manufacture',
+    //     'strict' => '0',
+    //     'level' => 'field',
+    //     'name' => 'year_of_manufacture_required',
+    //     'value' => 'validator',
+    //     'validator' => 'RequiredByKinds',
+    //     'data' => [
+    //         "kinds" => [
+    //             "19", "20", "21", "28", "29",
+    //             "33", "35", "36", "37", "39",
+    //             "40", "41", "42", "43", "44",
+    //             "45", "46", "47", "48", "49"
+    //         ]
+    //     ]
+    // ]
 );

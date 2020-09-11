@@ -18,8 +18,10 @@ class TestLocalFieldFlowSeeder extends Seeder
         ['name' => 'financial_institution'],
         ['name' => 'make'],
         ['name' => 'model'],
-        ['name' => 'year_of_manufacture'],
-        ['name' => 'other_institution']
+        ['name' => 'other_institution'],
+        ['name' => 'asset_description'],
+        ['name' => 'asset_value'],
+        ['name' => 'year_of_manufacture']
     ];
     
     const VALIDATION_RULES = [
@@ -29,8 +31,10 @@ class TestLocalFieldFlowSeeder extends Seeder
         ['name' => 'financial_institution_required'],
         ['name' => 'make_required'],
         ['name' => 'model_required'],
-        ['name' => 'year_required'],
-        ['name' => 'other_institution_conditionally_required']
+        ['name' => 'other_institution_conditionally_required'],
+        ['name' => 'asset_description_required'],
+        ['name' => 'asset_value_required'],
+        ['name' => 'year_of_manufacture_required']
     ];
 
     const FLOWS = [
@@ -39,13 +43,13 @@ class TestLocalFieldFlowSeeder extends Seeder
     ];
     
     const FIELD_FLOW_MAPPING = [
-        ['flx1_flow_idx' => 0, 'fields' => [0, 1, 2, 3, 7]],
-        ['flx1_flow_idx' => 1, 'fields' => [3, 4, 5, 6, 7]],
+        ['flx1_flow_idx' => 0, 'fields' => [0, 1, 2, 3, 7, 8, 9]],
+        ['flx1_flow_idx' => 1, 'fields' => [3, 4, 5, 6, 7, 8]],
     ];
     
     const VALIDATION_RULE_FLOW_MAPPING = [
-        ['flx1_flow_idx' => 0, 'validation_rules' => [0, 1, 2, 3, 7]],
-        ['flx1_flow_idx' => 1, 'validation_rules' => [3, 4, 5, 6, 7]],
+        ['flx1_flow_idx' => 0, 'validation_rules' => [0, 1, 2, 3, 7, 8, 9]],
+        ['flx1_flow_idx' => 1, 'validation_rules' => [3, 4, 5, 6, 7, 8]],
     ];
     
     /**
@@ -69,7 +73,9 @@ class TestLocalFieldFlowSeeder extends Seeder
         if (is_null($idx)) return null;
 
         $name = SELF::FIELDS[$idx]['name'];
-        return Field::where('name', $name)->first();
+        return Field::where('name', $name)
+                    ->where('record_type','assets')
+                    ->first();
     }
 
     static function flow($idx)
