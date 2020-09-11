@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Log;
 use App\Models\Application\Application;
 use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
+use App\Models\Application\Field;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use Illuminate\Support\Facades\Config;
@@ -130,6 +131,7 @@ abstract class ValidationEngine
                 $validation->message = $message;
                 $validation->application()->associate($application);
                 $validation->validationRule()->associate($validationRule);
+                $validation->field()->associate(Field::find($validationRule->field_id));
                 $validation->validatable()->associate($record);
                 $validation->save();
                 $validations[] = $validation;
