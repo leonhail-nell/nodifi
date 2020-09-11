@@ -49,25 +49,4 @@ class Validation extends Model
     {
         return Validation::FOREIGN_KEY_NAME;
     }
-    
-    /* 
-	*
-	* short cuts 
-	*
-	*/
-    
-    public static function passed() {
-	    
-		return Validation::where('status', ValidationEngine::status200())->where('passed', 1);
-    }
-    
-    public static function failed() {
-	    
-		return Validation::where('status', ValidationEngine::status200())->where('passed', 0);
-    }
-    
-    public static function errors() {
-	    
-		return Validation::where('status', '!=', ValidationEngine::status200());
-    }
 }

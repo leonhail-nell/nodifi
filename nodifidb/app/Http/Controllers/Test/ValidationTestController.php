@@ -47,8 +47,8 @@ class ValidationTestController extends Controller
 	    
 	    // create application
 		
-        $application = new Application();
-        $application->save();
+        $app = new Application();
+        $app->save();
 		
 		// create asset
 		
@@ -76,27 +76,27 @@ class ValidationTestController extends Controller
         
         // relate liabilities to application
         
-        $application->liabilities()->save($liab1);
-        $application->liabilities()->save($liab2);
-        $application->liabilities()->save($liab3);
+        $app->liabilities()->save($liab1);
+        $app->liabilities()->save($liab2);
+        $app->liabilities()->save($liab3);
         
         // relate asset to application
            
-		$application->assets()->save($asset);
+		$app->assets()->save($asset);
         
         // run validation on asset
         
-		ValidationEngine::validateResource($application, 'assets', $asset->id);
+		ValidationEngine::validateResource($app, 'assets', $asset->id);
 		
-		ValidationEngine::validateResource($application, 'liabilities', $liab1->id);
+		ValidationEngine::validateResource($app, 'liabilities', $liab1->id);
     }
     
     protected function testAssetFieldOtherInstitution() {
 	    
 	    // create application
 		
-        $application = new Application();
-        $application->save();
+        $app = new Application();
+        $app->save();
         
 		// create asset
 		
@@ -110,15 +110,35 @@ class ValidationTestController extends Controller
         
         // relate asset to application
            
-		$application->assets()->save($asset);
+		$app->assets()->save($asset);
         
         // run validation on asset
         
-		ValidationEngine::validateResource($application, 'assets', $asset->id);
+		ValidationEngine::validateResource($app, 'assets', $asset->id);
 		
-		dd(Validation::errors()->get()->toArray());
+		dd($this->vErrors($app)->first()->toArray());
 		
     }
-
+    
+    /* 
+	*
+	* short cuts for validations
+	*
+	*/
+    
+    protected function vPassed($app) {
+	    
+		return $app->validations()->where('status', '=', ValidationEngine::status200())->where('passed', 1);
+    }
+    
+    protected function vFailed($app) {
+	    
+		return $app->validations()->where('status', '=', ValidationEngine::status200())->where('passed', 0);
+    }
+    
+    protected function vErrors($app) {
+	    
+		return $app->validations()->where('status', '!=', ValidationEngine::status200());
+    }
 
 }
