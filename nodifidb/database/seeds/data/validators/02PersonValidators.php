@@ -355,7 +355,7 @@ return [
                     "then" => [
                                 "field" => "age_of_dependants",
                                 "value" => "",
-                                "operator" => "validator"
+                                "operator" => "required"
                             ],
                     "error" => "Person of this kind require the \'age_of_dependants\' field to be populated if \'number_of_dependants\' is set to \'null\'. Otherwise, \'age_of_dependants\' must be left blank."
                 ]

@@ -110,14 +110,26 @@ class ValidationTestController extends Controller
         
         // relate asset to application
            
-		$app->assets()->save($asset);
+  		$app->assets()->save($asset);
+          
+          // run validation on asset
+          
+  		ValidationEngine::validateResource($app, 'assets', $asset->id);
+      
+      if(!empty($this->vErrors($app)->first())) {
         
-        // run validation on asset
+        dd($this->vErrors($app)->first()->toArray());
         
-		ValidationEngine::validateResource($app, 'assets', $asset->id);
-		
-		dd($this->vErrors($app)->first()->toArray());
-		
+      } else {
+        
+        if(!empty($this->vPassed($app)->first()))
+          dd($this->vPassed($app)->first()->toArray());
+          
+        if(!empty($this->vFailed($app)->first()))
+          dd($this->vFailed($app)->first()->toArray());
+      
+      }
+    
     }
     
     /* 

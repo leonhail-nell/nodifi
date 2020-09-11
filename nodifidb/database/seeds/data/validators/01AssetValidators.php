@@ -148,7 +148,7 @@ return array(
             "then" => [
                 "field" => "other_institution",
                 "value" => "",
-                "operator" => "validator"
+                "operator" => "required"
             ],
             "error" =>  "Assets of this kind require the 'other_institution' field to be populated if 'financial_institution' is set to 'Other Institution'." .
                         "Otherwise, 'other_institution' must be left blank."
