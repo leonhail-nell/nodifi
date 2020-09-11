@@ -12,29 +12,23 @@ use Database\Seeds\Flex\V1\Flows\Flex1Test2\Seeder as Flex1Test2Seeder;
 class TestLocalFieldFlowSeeder extends Seeder
 {
     const FIELDS = [
-        ['name' => 'being_sold_traded'],
-        ['name' => 'covered_by_insurance'],
-        ['name' => 'description_other'],
-        ['name' => 'financial_institution'],
-        ['name' => 'make'],
-        ['name' => 'model'],
-        ['name' => 'other_institution'],
-        ['name' => 'asset_description'],
-        ['name' => 'asset_value'],
-        ['name' => 'year_of_manufacture']
+        ['name' => 'lead_purpose'],
+        ['name' => 'lead_loan_amount'],
+        ['name' => 'client_ideal_repayment'],
+        ['name' => 'requested_payment_frequency'],
+        ['name' => 'submission_comments'],
+        ['name' => 'sale_type'],
+        ['name' => 'sum_purchase_price']
     ];
     
     const VALIDATION_RULES = [
-        ['name' => 'being_sold_traded_required'],
-        ['name' => 'covered_by_insurance_required'],
-        ['name' => 'description_other_required'],
-        ['name' => 'financial_institution_required'],
-        ['name' => 'make_required'],
-        ['name' => 'model_required'],
-        ['name' => 'other_institution_conditionally_required'],
-        ['name' => 'asset_description_required'],
-        ['name' => 'asset_value_required'],
-        ['name' => 'year_of_manufacture_required']
+        ['name' => 'lead_purpose_required'],
+        ['name' => 'lead_loan_amount_required'],
+        ['name' => 'client_ideal_repayment_required'],
+        ['name' => 'requested_payment_frequency_required'],
+        ['name' => 'submission_comments_required'],
+        ['name' => 'sale_type_required'],
+        ['name' => 'sum_purchase_price_required']
     ];
 
     const FLOWS = [
@@ -43,13 +37,13 @@ class TestLocalFieldFlowSeeder extends Seeder
     ];
     
     const FIELD_FLOW_MAPPING = [
-        ['flx1_flow_idx' => 0, 'fields' => [0, 1, 2, 3, 7, 8, 9]],
-        ['flx1_flow_idx' => 1, 'fields' => [3, 4, 5, 6, 7, 8]],
+        ['flx1_flow_idx' => 0, 'fields' => [0, 1, 2, 3]],
+        ['flx1_flow_idx' => 1, 'fields' => [3, 4, 5, 6]],
     ];
     
     const VALIDATION_RULE_FLOW_MAPPING = [
-        ['flx1_flow_idx' => 0, 'validation_rules' => [0, 1, 2, 3, 7, 8, 9]],
-        ['flx1_flow_idx' => 1, 'validation_rules' => [3, 4, 5, 6, 7, 8]],
+        ['flx1_flow_idx' => 0, 'validation_rules' => [0, 1, 2, 3]],
+        ['flx1_flow_idx' => 1, 'validation_rules' => [3, 4, 5, 6]],
     ];
     
     /**
@@ -74,7 +68,7 @@ class TestLocalFieldFlowSeeder extends Seeder
 
         $name = SELF::FIELDS[$idx]['name'];
         return Field::where('name', $name)
-                    ->where('record_type','assets')
+                    ->where('record_type','loans')
                     ->first();
     }
 
