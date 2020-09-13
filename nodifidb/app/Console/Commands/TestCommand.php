@@ -24,16 +24,28 @@ class TestCommand extends Command
      * {--debug} option
      *
      *  - when included, additional logs will be output
+	 *
+     * {--include} option
+	 *
+	 * - this option only runs the ids specified (e.g. --include=1,2,3)
+	 *
+     * {--exclude} option
+	 *
+	 * - this option does not run the ids specified (e.g. --exclude=4,5,6)
      *
      */
-    protected $signature = 'test {name?} {--d|--debug}';
+    protected $signature = 'test {name?} {--d|debug} {--i|include=} {--e|exclude=}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Continuos integration script';
+	protected $description = 'Continuos integration script';
+
+	private $debug;
+	private $include = null;
+	private $exclude = null;
 
     /**
      * Create a new command instance.
@@ -58,17 +70,19 @@ class TestCommand extends Command
 
 		// options
 
-		$debugOpt = $this->option('debug');
+		$this->debug = $this->option('debug');
+		$this->include = $this->option('include'); // * wouldn't it be clearer to use "only" to whitelist IDs?
+		$this->exclude = $this->option('exclude'); // * and "except" to blacklist IDs?
 
 		// config
 
-        $commands = $this->getCommands($nameArg, $debugOpt);
+        $commands = $this->getCommands($nameArg);
 
         $passed = true;
 
         foreach($commands as $name => $command) {
 
-        	$debug = $debugOpt ? ' --debug' : '';
+        	$debug = $this->debug ? ' --debug' : '';
 
         	$this->logStart("Test '".$name."' : ".$command.$debug);
 
@@ -104,7 +118,7 @@ class TestCommand extends Command
 
     }
 
-    private function getCommands($nameArg, $debugOpt) {
+    private function getCommands($nameArg) {
 
 	    $allCommands = $this->getParsedConfigCommands();
 
@@ -117,6 +131,7 @@ class TestCommand extends Command
 
 	    if ($nameArg) {
 
+			// * an ID was passed (e.g php artisan test 1)
 		    if (intval($nameArg)) {
 			    if ($nameArg <= count($allCommands)) {
 					foreach($allCommands as $name => $command) {
@@ -126,7 +141,9 @@ class TestCommand extends Command
 						}
 					}
 			    }
-		    } else {
+			}
+			// * a name was passed (e.g. php artisan test flex-config)
+			else {
 
 	        	if (!array_key_exists($nameArg, $allCommands)) {
 		        	$this->logTestNotFound($nameArg);
@@ -135,9 +152,19 @@ class TestCommand extends Command
 			    $commands[$nameArg] = $allCommands[$nameArg];
 		    }
 
-	    } else {
+		}
+		else {
+			$commands = $allCommands;
 
-		    $commands = $allCommands;
+			if($this->include) {
+
+				$commands = $this->filterCommands($allCommands, $this->include, 'whitelist');
+			}
+
+			if ($this->exclude) {
+
+				$commands = $this->filterCommands($allCommands, $this->exclude, 'blacklist');
+			}
 	    }
 
 	    return $commands;
@@ -215,6 +242,26 @@ class TestCommand extends Command
 		Console::alert("Error: test '$testName' not found");
 		Console::log("Hint 1: run 'php artisan config:cache' to refresh the config cache");
 		Console::log("Hint 2: run 'php artisan test list' to see all tests");
+	}
+
+	private function filterCommands($commands, $filter, $type)
+	{
+		$filter = explode(',', $filter);
+		$filtered = [];
+
+		foreach($commands as $name => $command)
+		{
+			$commandId = array_search($name, array_keys($commands)) + 1;
+
+			$condition = $type == 'whitelist' ? in_array($commandId, $filter) : !in_array($commandId, $filter);
+
+			if ($condition) {
+				$filtered[$name] = $command;
+			}
+
+		}
+
+		return $filtered;
 	}
 
 }
