@@ -34,7 +34,7 @@ class TestCommand extends Command
 	 * - this option does not run the ids specified (e.g. --exclude=4,5,6)
      *
      */
-    protected $signature = 'test {name?} {--d|debug} {--i|include=} {--e|exclude=}';
+    protected $signature = 'test {name?} {--d|debug} {--e|exclude}';
 
     /**
      * The console command description.
@@ -44,8 +44,7 @@ class TestCommand extends Command
 	protected $description = 'Continuos integration script';
 
 	private $debug;
-	private $include = null;
-	private $exclude = null;
+	private $exclude;
 
     /**
      * Create a new command instance.
@@ -71,8 +70,7 @@ class TestCommand extends Command
 		// options
 
 		$this->debug = $this->option('debug');
-		$this->include = $this->option('include'); // * wouldn't it be clearer to use "only" to whitelist IDs?
-		$this->exclude = $this->option('exclude'); // * and "except" to blacklist IDs?
+		$this->exclude = $this->option('exclude');
 
 		// config
 
@@ -127,44 +125,13 @@ class TestCommand extends Command
 	        die();
         }
 
-        $commands = [];
-
 	    if ($nameArg) {
 
-			// * an ID was passed (e.g php artisan test 1)
-		    if (intval($nameArg)) {
-			    if ($nameArg <= count($allCommands)) {
-					foreach($allCommands as $name => $command) {
-						if (array_search($name, array_keys($allCommands)) == (intval($nameArg)-1)) {
-							$commands[$name] = $allCommands[$name];
-							break;
-						}
-					}
-			    }
-			}
-			// * a name was passed (e.g. php artisan test flex-config)
-			else {
-
-	        	if (!array_key_exists($nameArg, $allCommands)) {
-		        	$this->logTestNotFound($nameArg);
-		        	die();
-	        	}
-			    $commands[$nameArg] = $allCommands[$nameArg];
-		    }
+			$commands = $this->filterCommands($allCommands, $nameArg);
 
 		}
 		else {
 			$commands = $allCommands;
-
-			if($this->include) {
-
-				$commands = $this->filterCommands($allCommands, $this->include, 'whitelist');
-			}
-
-			if ($this->exclude) {
-
-				$commands = $this->filterCommands($allCommands, $this->exclude, 'blacklist');
-			}
 	    }
 
 	    return $commands;
@@ -244,21 +211,31 @@ class TestCommand extends Command
 		Console::log("Hint 2: run 'php artisan test list' to see all tests");
 	}
 
-	private function filterCommands($commands, $filter, $type)
+	private function filterCommands($commands, $filter)
 	{
 		$filter = explode(',', $filter);
+
+		$filter = array_filter($filter, function($name) {
+			return !empty($name);
+		});
+		$filter = array_map(function($name) {
+			return trim($name);
+		}, $filter);
+
 		$filtered = [];
 
 		foreach($commands as $name => $command)
 		{
+			// So we're checking for either an id and/or a name in the filter
 			$commandId = array_search($name, array_keys($commands)) + 1;
+			$excludeCondition = !in_array($commandId, $filter) && !in_array($name, $filter);
+			$includeCondition = in_array($commandId, $filter) || in_array($name, $filter);
 
-			$condition = $type == 'whitelist' ? in_array($commandId, $filter) : !in_array($commandId, $filter);
+			$condition = ($this->exclude) ? $excludeCondition : $includeCondition;
 
 			if ($condition) {
 				$filtered[$name] = $command;
 			}
-
 		}
 
 		return $filtered;
