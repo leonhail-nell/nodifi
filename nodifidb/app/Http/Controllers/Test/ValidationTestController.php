@@ -37,19 +37,118 @@ class ValidationTestController extends Controller
      */
     public function index()
     {
-		//$this->test1();
-		$this->testAssetFieldOtherInstitution();
-		
-		dd("done");
-    }
-    
-    protected function test1() {
+	    // reset
+	    
+	    Validation::query()->truncate();
 	    
 	    // create application
 		
         $app = new Application();
         $app->save();
+        
+	    // test
+	    
+	    $result = [];
+	    
+		$result[] = $this->testAssetKind5($app);
+		$result[] = $this->testAssetKind14($app);
+		$result[] = $this->testBusinessKind51($app);
 		
+		dd($result);
+    }
+    
+    ///////////////////////////////////////////////////////////////
+    
+    // Asset Tests 
+    
+    ///////////////////////////////////////////////////////////////
+    
+    protected function testAssetKind5($app) {
+	    
+		// create asset
+		
+        $resource = new Asset();
+        
+        // set conditionals to test rule
+        
+        $resource->kind()->associate(Kind::find(5));
+        $resource->financial_institution = "Other Institution";
+        $resource->save();
+        
+        // relate asset to application
+           
+  		$app->assets()->save($resource);
+          
+          // run validation on asset
+          
+  		ValidationEngine::validateResource($app, 'assets', $resource->id);
+      
+  		return $this->vResult($app);
+    
+    }
+        
+    protected function testAssetKind14($app) {
+	    
+		// create asset
+		
+        $resource = new Asset();
+        
+        // set conditionals to test rule
+        
+        $resource->kind()->associate(Kind::find(14));
+        $resource->save();
+        
+        // relate asset to application
+           
+  		$app->assets()->save($resource);
+          
+          // run validation on asset
+          
+  		ValidationEngine::validateResource($app, 'assets', $resource->id);
+      
+  		return $this->vResult($app);
+    
+    }
+    
+    ///////////////////////////////////////////////////////////////
+    
+    // Business Tests 
+    
+    ///////////////////////////////////////////////////////////////
+    
+    protected function testBusinessKind51($app) {
+	    
+		// create asset
+		
+        $resource = new Business();
+        
+        // set conditionals to test rule
+        
+        $resource->kind()->associate(Kind::find(51));
+        $resource->save();
+        
+        // relate asset to application
+           
+  		$app->businesses()->save($resource);
+          
+        // run validation on asset
+          
+  		ValidationEngine::validateResource($app, 'businesses', $resource->id);
+      
+  		return $this->vResult($app);
+    
+    }
+    
+    ///////////////////////////////////////////////////////////////
+    
+    // Other Tests 
+    
+    ///////////////////////////////////////////////////////////////
+    
+    // test1 is just a mixed bag of checks (was initial test)
+    
+    protected function test1($app) {
+	    
 		// create asset
 		
         $asset = new Asset();
@@ -91,52 +190,30 @@ class ValidationTestController extends Controller
 		ValidationEngine::validateResource($app, 'liabilities', $liab1->id);
     }
     
-    protected function testAssetFieldOtherInstitution() {
-	    
-	    // create application
-		
-        $app = new Application();
-        $app->save();
-        
-		// create asset
-		
-        $asset = new Asset();
-        
-        // set conditionals to test rule
-        
-        $asset->kind()->associate(Kind::find(3));
-        $asset->financial_institution = "Other Institution";
-        $asset->save();
-        
-        // relate asset to application
-           
-  		$app->assets()->save($asset);
-          
-          // run validation on asset
-          
-  		ValidationEngine::validateResource($app, 'assets', $asset->id);
-      
-      if(!empty($this->vErrors($app)->first())) {
-        
-        dd($this->vErrors($app)->first()->toArray());
-        
-      } else {
-        
-        if(!empty($this->vPassed($app)->first()))
-          dd($this->vPassed($app)->first()->toArray());
-          
-        if(!empty($this->vFailed($app)->first()))
-          dd($this->vFailed($app)->first()->toArray());
-      
-      }
-    
-    }
-    
     /* 
 	*
 	* short cuts for validations
 	*
 	*/
+    
+    protected function vResult($app) {
+	    
+	  if(!empty($this->vErrors($app)->first())) {
+        
+        return $this->vErrors($app)->first()->toArray();
+        
+      } else {
+        
+        if(!empty($this->vPassed($app)->first()))
+        
+          return $this->vPassed($app)->first()->toArray();
+          
+        if(!empty($this->vFailed($app)->first()))
+        
+          return $this->vFailed($app)->first()->toArray();
+      
+      }
+    }
     
     protected function vPassed($app) {
 	    
