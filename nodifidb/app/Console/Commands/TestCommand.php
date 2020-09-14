@@ -24,16 +24,27 @@ class TestCommand extends Command
      * {--debug} option
      *
      *  - when included, additional logs will be output
+	 *
+     * {--include} option
+	 *
+	 * - this option only runs the ids specified (e.g. --include=1,2,3)
+	 *
+     * {--exclude} option
+	 *
+	 * - this option does not run the ids specified (e.g. --exclude=4,5,6)
      *
      */
-    protected $signature = 'test {name?} {--d|--debug}';
+    protected $signature = 'test {name?} {--d|debug} {--x|exclude}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Continuos integration script';
+	protected $description = 'Continuos integration script';
+
+	private $debug;
+	private $exclude;
 
     /**
      * Create a new command instance.
@@ -58,17 +69,18 @@ class TestCommand extends Command
 
 		// options
 
-		$debugOpt = $this->option('debug');
+		$this->debug = $this->option('debug');
+		$this->exclude = $this->option('exclude');
 
 		// config
 
-        $commands = $this->getCommands($nameArg, $debugOpt);
+        $commands = $this->getCommands($nameArg);
 
         $passed = true;
 
         foreach($commands as $name => $command) {
 
-        	$debug = $debugOpt ? ' --debug' : '';
+        	$debug = $this->debug ? ' --debug' : '';
 
         	$this->logStart("Test '".$name."' : ".$command.$debug);
 
@@ -104,7 +116,7 @@ class TestCommand extends Command
 
     }
 
-    private function getCommands($nameArg, $debugOpt) {
+    private function getCommands($nameArg) {
 
 	    $allCommands = $this->getParsedConfigCommands();
 
@@ -113,31 +125,13 @@ class TestCommand extends Command
 	        die();
         }
 
-        $commands = [];
-
 	    if ($nameArg) {
 
-		    if (intval($nameArg)) {
-			    if ($nameArg <= count($allCommands)) {
-					foreach($allCommands as $name => $command) {
-						if (array_search($name, array_keys($allCommands)) == (intval($nameArg)-1)) {
-							$commands[$name] = $allCommands[$name];
-							break;
-						}
-					}
-			    }
-		    } else {
+			$commands = $this->filterCommands($allCommands, $nameArg);
 
-	        	if (!array_key_exists($nameArg, $allCommands)) {
-		        	$this->logTestNotFound($nameArg);
-		        	die();
-	        	}
-			    $commands[$nameArg] = $allCommands[$nameArg];
-		    }
-
-	    } else {
-
-		    $commands = $allCommands;
+		}
+		else {
+			$commands = $allCommands;
 	    }
 
 	    return $commands;
@@ -215,6 +209,36 @@ class TestCommand extends Command
 		Console::alert("Error: test '$testName' not found");
 		Console::log("Hint 1: run 'php artisan config:cache' to refresh the config cache");
 		Console::log("Hint 2: run 'php artisan test list' to see all tests");
+	}
+
+	private function filterCommands($commands, $filter)
+	{
+		$filter = explode(',', $filter);
+
+		$filter = array_filter($filter, function($name) {
+			return !empty($name);
+		});
+		$filter = array_map(function($name) {
+			return trim($name);
+		}, $filter);
+
+		$filtered = [];
+
+		foreach($commands as $name => $command)
+		{
+			// So we're checking for either an id and/or a name in the filter
+			$commandId = array_search($name, array_keys($commands)) + 1;
+			$excludeCondition = !in_array($commandId, $filter) && !in_array($name, $filter);
+			$includeCondition = in_array($commandId, $filter) || in_array($name, $filter);
+
+			$condition = ($this->exclude) ? $excludeCondition : $includeCondition;
+
+			if ($condition) {
+				$filtered[$name] = $command;
+			}
+		}
+
+		return $filtered;
 	}
 
 }
