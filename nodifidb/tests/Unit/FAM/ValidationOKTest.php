@@ -52,17 +52,17 @@ class ValidationOKTest extends TenancyTestCase
 	    [
 		  'name' => 'addresses',
 		  'model' => 'Address',
-		  'app_relationship' => 'addresses', // addresses not in database
-	    ],
-	    [
-		  'name' => 'boxes',
-		  'model' => 'Box',
-		  'app_relationship' => 'box',
+		  'app_relationship' => 'addresses',
 	    ],
 	    [
 		  'name' => 'assets',
 		  'model' => 'Asset',
 		  'app_relationship' => 'assets',
+	    ],
+	    [
+		  'name' => 'boxes',
+		  'model' => 'Box',
+		  'app_relationship' => 'box',
 	    ],
 	    [
 		  'name' => 'businesses',
