@@ -96,8 +96,8 @@ class ValidationOKTest extends TenancyTestCase
 	    ],
 	    [
 		  'name' => 'parts',
-		  'model' => 'Purchase',
-		  'app_relationship' => 'purchases',
+		  'model' => 'Part',
+		  'app_relationship' => 'parts',
 	    ],
 	    [
 		  'name' => 'people',
@@ -141,9 +141,9 @@ class ValidationOKTest extends TenancyTestCase
         }
         
         if ($this->databaseSetting == "retain") {
-        	Console::h1('Check validations table in database for full output');
+        	Console::h1('Check validations table in database for full output', $debug);
         } else {
-        	Console::h1('For full output, set $databaseSetting to "retain" in test class, then check validations table in database after running test.');
+        	Console::h1('For full output, set $databaseSetting to "retain" in test class, then check validations table in database after running test.', $debug);
         }
     }
     
@@ -167,18 +167,18 @@ class ValidationOKTest extends TenancyTestCase
         
         if (count($kinds)) {
 	        
-	        Console::log('Running validation for '.$resourceClass.' kinds:');
+	        Console::log('Running validation for '.$resourceClass.' kinds:', $debug);
 	        
 	        Console::log("--------------------", $debug);
 	        Console::log("id \t name", $debug);
 	        Console::log("-- \t ----", $debug);
 	        
-	        foreach($kinds->toArray() as $kind) {
+	        foreach($kinds as $kind) {
 		        
-	        	Console::log($kind['id']." \t ".$kind['name']);
+	        	Console::log($kind->id." \t ".$kind->name, $debug);
 	        	
 	        	$resource = new $fullClassPath();
-	        	$resource->kind()->associate(Kind::find($kind['id'])); 
+	        	$resource->kind()->associate($kind); 
 				$resource->save();
 				$app->{$appRelationship}()->save($resource);
 			}
@@ -186,6 +186,7 @@ class ValidationOKTest extends TenancyTestCase
 	        Console::log("--------------------", $debug);
 	        
         } else {
+	        Console::log("Running validation (no kinds exist for $resourceName)", $debug);
         	$resource = new $fullClassPath();
 			$resource->save();
 			$app->{$appRelationship}()->save($resource);
