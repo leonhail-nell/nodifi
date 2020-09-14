@@ -34,7 +34,7 @@ class TestCommand extends Command
 	 * - this option does not run the ids specified (e.g. --exclude=4,5,6)
      *
      */
-    protected $signature = 'test {name?} {--d|debug} {--e|exclude}';
+    protected $signature = 'test {name?} {--d|debug} {--x|exclude}';
 
     /**
      * The console command description.
