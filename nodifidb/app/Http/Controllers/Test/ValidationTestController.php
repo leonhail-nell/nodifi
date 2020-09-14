@@ -41,6 +41,10 @@ class ValidationTestController extends Controller
 	    
 	    Validation::query()->truncate();
 	    
+	    $kinds = Kind::where('record_type', 'businesses')->get();
+	    
+	    dd($kinds->toArray());
+	    
 	    // create application
 		
         $app = new Application();
@@ -82,6 +86,10 @@ class ValidationTestController extends Controller
           // run validation on asset
           
   		ValidationEngine::validateResource($app, 'assets', $resource->id);
+      
+        $validations = $resource->validations()->select('status', 'passed', 'message')->get()->toJson();
+        
+        dd($validations);
       
   		return $this->vResult($app);
     
