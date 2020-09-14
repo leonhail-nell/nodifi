@@ -141,9 +141,9 @@ class ValidationOKTest extends TenancyTestCase
         }
         
         if ($this->databaseSetting == "retain") {
-        	Console::h1('Check validations table in database for full output', $debug);
+        	Console::h1('Check validations table in database for full output', $this->debug);
         } else {
-        	Console::h1('For full output, set $databaseSetting to "retain" in test class, then check validations table in database after running test.', $debug);
+        	Console::h1('For full output, set $databaseSetting to "retain" in test class, then check validations table in database after running test.', $this->debug);
         }
     }
     

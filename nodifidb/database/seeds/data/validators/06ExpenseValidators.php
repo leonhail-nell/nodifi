@@ -539,7 +539,7 @@ return array(
             "then" => [
                 "field" => "other_institution",
                 "value" => "",
-                "operator" => "validator"
+                "operator" => "required"
             ],
             "error" => "Expense of this kind require the 'other_institution' field to be populated if 'number_of_dependants' is set to 'Other Institution'. " .
                         "Otherwise, 'other_institution' must be left blank."
