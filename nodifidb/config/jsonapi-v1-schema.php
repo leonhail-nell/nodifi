@@ -2,7 +2,7 @@
 
 return [
     'fields' => [
-        'record_type' => [
+        'record-type' => [
             'type' => 'string',
             'validation' => ''
         ],
