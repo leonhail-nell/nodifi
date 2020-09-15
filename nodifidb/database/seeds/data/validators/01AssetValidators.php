@@ -164,7 +164,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["14","16"]],
             "related" => [
-                "resource" => "address",
+                "relationship" => "address",
                 "min" => 1,
                 "max" => 1
             ]

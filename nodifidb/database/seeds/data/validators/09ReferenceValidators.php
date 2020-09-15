@@ -38,32 +38,32 @@ return array(
     ],
 
     [
-        'field_id' => 62,
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
+        'field' => 'is_business',
         'name' => 'is_business_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["151", "152", "153"]]
     ],
 
     [
-        'field_id' => 63,
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
+        'field' => 'phone',
         'name' => 'phone_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["151", "152", "153", "154"]]
     ],
     [
-        'field_id' => 60,
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
+        'field' => 'business_name',
         'name' => 'business_name_conditionally_required',
         'value' => 'validator',
         'validator' => 'IfThenElseCondition',
@@ -97,10 +97,10 @@ return array(
                 ]
     ],
     [
-        'field_id' => 64,
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
+        'field' => 'date',
         'name' => 'date_conditionally_required',
         'value' => 'validator',
         'validator' => 'IfThenElseCondition',
@@ -134,10 +134,10 @@ return array(
                 ]
     ],
     [
-        'field_id' => 65,
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
+        'field' => 'relationship',
         'name' => 'relationship_conditionally_required',
         'value' => 'validator',
         'validator' => 'IfThenElseCondition',
@@ -171,10 +171,10 @@ return array(
                 ]
     ],
     [
-        'field_id' => 65,
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
+        'field' => 'relationship',
         'name' => 'relationship_conditionally_required',
         'value' => 'validator',
         'validator' => 'IfThenElseCondition',

@@ -19,8 +19,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["52"]],
             "related" => [
-                "resource" => "parts",
-                "relationship" => "child",
+                "relationship" => "childParts",
                 "min" => 1,
                 "max" => null,
                 "kinds" => ["216"]
