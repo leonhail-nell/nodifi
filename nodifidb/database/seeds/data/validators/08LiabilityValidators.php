@@ -393,5 +393,142 @@ return array(
                 "kinds" => ["87"]
             ]
         ]
+    ],
+    [
+        'field_id' => 180,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'amount_financed_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["125","126","127","129","130","131","132","133","135","136","137"]]
+    ],
+    [
+        'field_id' => 181,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'amount_financed_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["119","120","121","122","123","125","126","127","129","130","131","132","133","135","136","137","139","140","141"]]
+    ],
+    [
+        'field_id' => 182,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'credit_limit_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["119","120","121","122","123"]]
+    ],
+    [
+        'field_id' => 183,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'description_other_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["127","131","140"]]
+    ],
+    [
+        'field_id' => 184,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'end_date_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["125","126","127","129","130","131","132","133","135","136","137","139","140","141"]]
+    ],
+    [
+        'field_id' => 185,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'financial_institution_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["119","120","121","122","123","125","126","127","129","130","131","132","133","135","136","137"]]
+    ],
+    [
+        'field_id' => 186,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'interest_rate_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["125","126","127","129","130","131","132","133","135","136","137"]]
+    ],
+    [
+        'field_id' => 187,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'liability_description_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["119","120","121","122","123","125","126","127","129","130","131","132","133","135","136","137","139","140","141"]]
+    ],
+    [
+        'field_id' => 189,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'mortgage_structure_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["135","136","137"]]
+    ],
+    [
+        'field_id' => 190,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'other_institution_conditionally_required',
+        'value' => 'validator',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["119","120","121","122","123","125","126","127","129","130","131","132","133","135","136","137"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "financial_institution",
+                                                "value" => "Other Institution",
+                                                "operator" => "eq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "other_institution",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "other_institution",
+                                "value" => "",
+                                "operator" => "required"
+                            ],
+                    "error" => "Liability of this kind require the \'other_institution\' field to be populated if \'number_of_dependants\' is set to \'Other Institution\'. Otherwise, \'other_institution\' must be left blank."
+                ]
+    ],
+    [
+        'field_id' => 191,
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'to_be_paid_out_required',
+        'value' => 'required',
+        'validator' => 'RequiredByKinds',
+        'data' => ["kinds" => ["119","120","121","122","123","125","126","127","129","130","131","132","133","135","136","137","139","140","141"]]
     ]
 );

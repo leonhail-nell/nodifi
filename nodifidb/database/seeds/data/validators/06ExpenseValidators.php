@@ -36,7 +36,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["59"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["135","137"]
@@ -53,7 +53,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["64"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["119"]
@@ -70,7 +70,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["65"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["120"]
@@ -87,7 +87,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["66"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["121"]
@@ -104,7 +104,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["67"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["122"]
@@ -121,7 +121,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["68"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["123"]
@@ -138,7 +138,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["71","73"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["33"]
@@ -155,7 +155,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["71"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["125"]
@@ -172,7 +172,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["73"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["126"]
@@ -189,7 +189,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["74"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => [
@@ -212,7 +212,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["74"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["127"]
@@ -229,7 +229,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["76"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["129"]
@@ -246,7 +246,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["77", "82"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["14", "16"]
@@ -263,7 +263,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["77"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["130"]
@@ -280,7 +280,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["78"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["131"]
@@ -297,7 +297,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["79"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["132"]
@@ -314,7 +314,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["80"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["133"]
@@ -331,7 +331,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["82"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["135"]
@@ -348,7 +348,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["83"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["14"]
@@ -365,7 +365,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["83"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["136"]
@@ -382,7 +382,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["85"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["139"]
@@ -399,7 +399,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["86"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["140"]
@@ -416,7 +416,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["87"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["141"]

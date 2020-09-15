@@ -309,7 +309,7 @@ return [
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
-        ]
+        ] 
     ],
     [
         'resource' => $resource,
@@ -333,20 +333,20 @@ return [
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["148"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "number_of_dependants",
-                                                "value" => "0",
+                                                "field" => "number_of_dependants", 
+                                                "value" => "0", 
                                                 "operator" => "gt"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "age_of_dependants",
                                 "value" => "",
@@ -356,9 +356,9 @@ return [
                                 "field" => "age_of_dependants",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Person of this kind require the \'age_of_dependants\' field to be populated if \'number_of_dependants\' is set to \'null\'. Otherwise, \'age_of_dependants\' must be left blank."
-                ]
+                ] 
     ],
     [
         'resource' => $resource,

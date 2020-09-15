@@ -19,7 +19,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["108"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["14"]
@@ -36,7 +36,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["108"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["14"]

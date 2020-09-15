@@ -164,7 +164,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["14","16"]],
             "related" => [
-                "relationship" => "address",
+                "resource" => "address",
                 "min" => 1,
                 "max" => 1
             ]
@@ -240,15 +240,34 @@ return array(
         'level' => 'field',
         'name' => 'asset_value_required',
         'value' => 'validator',
-        'validator' => 'RequiredByKinds',
+        'validator' => 'IfThenElseCondition',
         'data' => [
-            "kinds" => [
-                "3", "4", "5", "6", "8", "9", "10", "11", "12",
-                "14", "16", "19", "20", "21", "22", "23", "24",
-                "25", "26", "28", "29", "30", "31", "33", "35",
-                "36", "37", "39", "40", "41", "42", "43", "44",
-                "45", "46","47","48","49"
-            ]
-        ]
+                    "if" => [
+                                "function" => "and",
+                                "conditions" =>  [
+                                            [
+                                                "field" => "kind.id",
+                                                "value" => ["3","4","5"],
+                                                "operator" => "eq"
+                                            ],
+                                            [
+                                                "field" => "financial_institution",
+                                                "value" => "Other Institution",
+                                                "operator" => "eq"
+                                            ]
+                                        ]
+                            ],
+                    "else" => [
+                                "field" => "other_institution",
+                                "value" => "",
+                                "operator" => "empty"
+                            ],
+                    "then" => [
+                                "field" => "other_institution",
+                                "value" => "",
+                                "operator" => "required"
+                            ],
+                    "error" => "Asset of this kind require the \'other_institution\' field to be populated if \'number_of_dependants\' is set to \'Other Institution\'. Otherwise, \'other_institution\' must be left blank."
+                ]
     ]
 );
