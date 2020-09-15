@@ -19,7 +19,8 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["52"]],
             "related" => [
-                "relationship" => "childParts",
+                "resource" => "parts",
+                "relationship" => "child",
                 "min" => 1,
                 "max" => null,
                 "kinds" => ["216"]
@@ -66,20 +67,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["51"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "abn_number",
-                                                "value" => "0",
+                                                "field" => "abn_number", 
+                                                "value" => "0", 
                                                 "operator" => "neq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "date_registered_abn",
                                 "value" => "",
@@ -89,9 +90,9 @@ return array(
                                 "field" => "date_registered_abn",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Business of this kind require the \'date_registered_abn\' field to be populated if \'abn_number\' is set to \'null\'. Otherwise, \'date_registered_abn\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 53,
@@ -103,20 +104,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["51","52","53"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "gst_registered",
-                                                "value" => "1",
+                                                "field" => "gst_registered", 
+                                                "value" => "1", 
                                                 "operator" => "eq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "date_registered_gst",
                                 "value" => "",
@@ -126,8 +127,8 @@ return array(
                                 "field" => "date_registered_gst",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Business of this kind require the \'date_registered_gst\' field to be populated if \'gst_registered \' is set to \'null\'. Otherwise, \'date_registered_gst\' must be left blank."
-                ]
+                ] 
     ]
 );

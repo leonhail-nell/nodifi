@@ -18,7 +18,7 @@ return array(
         'validator' => 'RelatedRequired',
         'data' => [
             'related' => [
-                'relationship' => 'address',
+                'resource' => 'addresses',
                 'min' => 1,
                 'max' => 1
             ]

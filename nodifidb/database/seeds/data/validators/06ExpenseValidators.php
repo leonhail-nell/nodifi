@@ -19,7 +19,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["59", "60"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 0,
                 "max" => 1,
                 "kinds" => ["16"]
@@ -36,7 +36,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["59"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["135","137"]
@@ -53,7 +53,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["64"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["119"]
@@ -70,7 +70,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["65"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["120"]
@@ -87,7 +87,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["66"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["121"]
@@ -104,7 +104,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["67"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["122"]
@@ -121,7 +121,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["68"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["123"]
@@ -138,7 +138,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["71","73"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["33"]
@@ -155,7 +155,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["71"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["125"]
@@ -172,7 +172,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["73"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["126"]
@@ -189,7 +189,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["74"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["18", "19", "20", "21", "22", "23", "24", "25", "26", "28", "29", "35", "36", "37", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49"]
@@ -206,7 +206,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["74"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["127"]
@@ -223,7 +223,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["76"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["129"]
@@ -240,7 +240,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["77", "82"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["14", "16"]
@@ -257,7 +257,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["77"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["130"]
@@ -274,7 +274,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["78"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["131"]
@@ -291,7 +291,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["79"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["132"]
@@ -308,7 +308,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["80"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["133"]
@@ -325,7 +325,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["82"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["135"]
@@ -342,7 +342,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["83"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["14"]
@@ -359,7 +359,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["83"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["136"]
@@ -376,7 +376,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["85"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["139"]
@@ -393,7 +393,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["86"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["140"]
@@ -410,7 +410,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["87"]],
             "related" => [
-                "relationship" => "liabilities",
+                "resource" => "liabilities",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["141"]
@@ -419,7 +419,7 @@ return array(
     ],
     [
         'field_id' => 147,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'lead_expense_type_required',
@@ -429,7 +429,7 @@ return array(
     ],
     [
         'field_id' => 148,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'expense_group_required',
@@ -439,7 +439,7 @@ return array(
     ],
     [
         'field_id' => 149,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'payment_amount_required',
@@ -449,7 +449,7 @@ return array(
     ],
     [
         'field_id' => 150,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'payment_frequency_required',
@@ -459,7 +459,7 @@ return array(
     ],
     [
         'field_id' => 151,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'financial_institution_required',
@@ -477,20 +477,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["59","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "financial_institution",
-                                                "value" => "Other Institution",
+                                                "field" => "financial_institution", 
+                                                "value" => "Other Institution", 
                                                 "operator" => "eq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "other_institution",
                                 "value" => "",
@@ -500,13 +500,13 @@ return array(
                                 "field" => "other_institution",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Expense of this kind require the \'other_institution\' field to be populated if \'number_of_dependants\' is set to \'Other Institution\'. Otherwise, \'other_institution\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 153,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'to_be_paid_out_required',
@@ -516,7 +516,7 @@ return array(
     ],
     [
         'field_id' => 155,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_food_and_clothing_required',
@@ -526,7 +526,7 @@ return array(
     ],
     [
         'field_id' => 156,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_transport_required',
@@ -536,7 +536,7 @@ return array(
     ],
     [
         'field_id' => 157,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_utilities_and_rates_required',
@@ -546,7 +546,7 @@ return array(
     ],
     [
         'field_id' => 158,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_lifestyle_required',
@@ -556,7 +556,7 @@ return array(
     ],
     [
         'field_id' => 159,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_tv_and_communications_required',
@@ -566,7 +566,7 @@ return array(
     ],
     [
         'field_id' => 160,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_child_care_fees_required',
@@ -576,7 +576,7 @@ return array(
     ],
     [
         'field_id' => 161,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_family_maintenance_required',
@@ -586,7 +586,7 @@ return array(
     ],
     [
         'field_id' => 162,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_insurance_required',
@@ -596,7 +596,7 @@ return array(
     ],
     [
         'field_id' => 163,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_education_required',
@@ -606,7 +606,7 @@ return array(
     ],
     [
         'field_id' => 164,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'living_other_living_expenses_required',

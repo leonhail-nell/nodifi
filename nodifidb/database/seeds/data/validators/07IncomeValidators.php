@@ -19,7 +19,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["108"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["14"]
@@ -36,7 +36,7 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["108"]],
             "related" => [
-                "relationship" => "assets",
+                "resource" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => ["14"]
@@ -45,7 +45,7 @@ return array(
     ],
     [
         'field_id' => 111,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'abn_required',
@@ -55,7 +55,7 @@ return array(
     ],
     [
         'field_id' => 112,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'additional_notes_required',
@@ -65,7 +65,7 @@ return array(
     ],
     [
         'field_id' => 113,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'benefit_amount_required',
@@ -83,20 +83,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["115"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "bonus_monthly_net",
-                                                "value" => "null",
+                                                "field" => "bonus_monthly_net", 
+                                                "value" => "null", 
                                                 "operator" => "neq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "bonus_monthly_net",
                                 "value" => "",
@@ -106,13 +106,13 @@ return array(
                                 "field" => "bonus_monthly_net",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'bonus_monthly_net\' field to be populated if \'bonus_monthly_net \' is set to null. Otherwise, \'bonus_monthly_net\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 115,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'business_name_required',
@@ -130,20 +130,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["115"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "commission_monthly_net",
-                                                "value" => "null",
+                                                "field" => "commission_monthly_net", 
+                                                "value" => "null", 
                                                 "operator" => "neq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "commission_monthly_net",
                                 "value" => "",
@@ -153,13 +153,13 @@ return array(
                                 "field" => "commission_monthly_net",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'commission_monthly_net\' field to be populated if \'commission_monthly_net \' is set to null. Otherwise, \'commission_monthly_net\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 117,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'contact_person_direct_mobile_required',
@@ -169,7 +169,7 @@ return array(
     ],
     [
         'field_id' => 119,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'employer_name_required',
@@ -179,7 +179,7 @@ return array(
     ],
     [
         'field_id' => 120,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_contact_person_required',
@@ -189,7 +189,7 @@ return array(
     ],
     [
         'field_id' => 121,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_job_status_required',
@@ -199,7 +199,7 @@ return array(
     ],
     [
         'field_id' => 122,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_on_probation_required',
@@ -209,7 +209,7 @@ return array(
     ],
     [
         'field_id' => 125,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'income_period_required',
@@ -219,7 +219,7 @@ return array(
     ],
     [
         'field_id' => 126,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'investment_income_required',
@@ -229,7 +229,7 @@ return array(
     ],
     [
         'field_id' => 127,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'job_title_required',
@@ -239,7 +239,7 @@ return array(
     ],
     [
         'field_id' => 129,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'nature_of_business_required',
@@ -249,7 +249,7 @@ return array(
     ],
     [
         'field_id' => 130,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'net_income_required',
@@ -259,7 +259,7 @@ return array(
     ],
     [
         'field_id' => 132,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'net_standard_pay_required',
@@ -269,7 +269,7 @@ return array(
     ],
     [
         'field_id' => 133,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'no_income_reason_required',
@@ -279,7 +279,7 @@ return array(
     ],
     [
         'field_id' => 134,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'other_benefit_description_required',
@@ -289,7 +289,7 @@ return array(
     ],
     [
         'field_id' => 137,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'reporting_period_required',
@@ -299,7 +299,7 @@ return array(
     ],
     [
         'field_id' => 140,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'self_employed_date_registered_abn_required',
@@ -317,20 +317,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["116"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "self_employed_gst_registered",
-                                                "value" => "1",
+                                                "field" => "self_employed_gst_registered", 
+                                                "value" => "1", 
                                                 "operator" => "eq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "self_employed_date_registered_gst",
                                 "value" => "",
@@ -340,13 +340,13 @@ return array(
                                 "field" => "self_employed_date_registered_gst",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'self_employed_date_registered_gst\' field to be populated if \'self_employed_gst_registered \' is set to TRUE. Otherwise, \'self_employed_date_registered_gst\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 142,
-        'resource' => $resource,
+        'resource' => $resource, 
         'strict' => '0',
         'level' => 'field',
         'name' => 'self_employed_gst_registered_required',
@@ -364,20 +364,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["115"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "overtime_pay_monthly_net",
-                                                "value" => "null",
+                                                "field" => "overtime_pay_monthly_net", 
+                                                "value" => "null", 
                                                 "operator" => "neq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "overtime_pay_monthly_net",
                                 "value" => "",
@@ -387,9 +387,9 @@ return array(
                                 "field" => "overtime_pay_monthly_net",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'overtime_pay_monthly_net\' field to be populated if \'overtime_pay_monthly_net \' is set to null. Otherwise, \'overtime_pay_monthly_net\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 146,
@@ -401,20 +401,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["115"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "work_allowance_net_monthly",
-                                                "value" => "null",
+                                                "field" => "work_allowance_net_monthly", 
+                                                "value" => "null", 
                                                 "operator" => "neq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "work_allowance_net_monthly",
                                 "value" => "",
@@ -424,9 +424,9 @@ return array(
                                 "field" => "work_allowance_net_monthly",
                                 "value" => "",
                                 "operator" => "required"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'work_allowance_net_monthly\' field to be populated if \'work_allowance_net_monthly \' is set to null. Otherwise, \'work_allowance_net_monthly\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 118,
@@ -438,20 +438,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["116"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "application.loan.kind.id",
-                                                "value" => ["143","144","145","147"],
+                                                "field" => "application.loan.kind.id", 
+                                                "value" => ["143","144","145","147"], 
                                                 "operator" => "eq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "depreciation",
                                 "value" => "",
@@ -461,9 +461,9 @@ return array(
                                 "field" => "depreciation",
                                 "value" => "0",
                                 "operator" => "gt"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'depreciation\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'depreciation\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 123,
@@ -475,20 +475,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["116"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "application.loan.kind.id",
-                                                "value" => ["146"],
+                                                "field" => "application.loan.kind.id", 
+                                                "value" => ["146"], 
                                                 "operator" => "eq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "gross_annual_income",
                                 "value" => "",
@@ -498,9 +498,9 @@ return array(
                                 "field" => "gross_annual_income",
                                 "value" => "0",
                                 "operator" => "gt"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'gross_annual_income\' field to be populated if \'loan type \' is set to Consumer. Otherwise, \'gross_annual_income\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 131,
@@ -512,20 +512,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["116"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "application.loan.kind.id",
-                                                "value" => ["146"],
+                                                "field" => "application.loan.kind.id", 
+                                                "value" => ["146"], 
                                                 "operator" => "eq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "net_monthly_amount",
                                 "value" => "",
@@ -535,9 +535,9 @@ return array(
                                 "field" => "net_monthly_amount",
                                 "value" => "0",
                                 "operator" => "gt"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'net_monthly_amount\' field to be populated if \'loan type \' is set to Consumer. Otherwise, \'net_monthly_amount\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 136,
@@ -549,20 +549,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["116"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "application.loan.kind.id",
-                                                "value" => ["143","144","145","147"],
+                                                "field" => "application.loan.kind.id", 
+                                                "value" => ["143","144","145","147"], 
                                                 "operator" => "eq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "profit_before_tax_annual",
                                 "value" => "",
@@ -572,9 +572,9 @@ return array(
                                 "field" => "profit_before_tax_annual",
                                 "value" => "0",
                                 "operator" => "gt"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'profit_before_tax_annual\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'profit_before_tax_annual\' must be left blank."
-                ]
+                ] 
     ],
     [
         'field_id' => 138,
@@ -586,20 +586,20 @@ return array(
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
+                                "function" => "and", 
+                                "conditions" =>  [ 
                                             [
                                                 "field" => "kind.id",
                                                 "value" => ["116"],
                                                 "operator" => "eq"
-                                            ],
+                                            ], 
                                             [
-                                                "field" => "application.loan.kind.id",
-                                                "value" => ["143","144","145","147"],
+                                                "field" => "application.loan.kind.id", 
+                                                "value" => ["143","144","145","147"], 
                                                 "operator" => "eq"
                                             ]
                                         ]
-                            ],
+                            ], 
                     "else" => [
                                 "field" => "revenue",
                                 "value" => "",
@@ -609,8 +609,8 @@ return array(
                                 "field" => "revenue",
                                 "value" => "0",
                                 "operator" => "gt"
-                            ],
+                            ], 
                     "error" => "Income of this kind require the \'revenue\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'revenue\' must be left blank."
-                ]
+                ] 
     ]
 );

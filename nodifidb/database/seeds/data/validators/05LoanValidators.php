@@ -19,14 +19,15 @@ return array(
         'data' => [
             "validatable" => ["kinds" => ["143", "144", "145", "147"]],
             "related" => [
-                "relationship" => "childParts",
+                "resource" => "parts",
+                "relationship" => "child",
                 "min" => 1,
                 "max" => null,
                 "kinds" => ["219"]
             ]
         ]
     ],
-
+    
     [
         'field_id' => 1,
         'resource' => $resource,
@@ -36,10 +37,10 @@ return array(
         'value' => 'required',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["143", "144", "145", "146", "147"]
+            "kinds" => ["143", "144", "145", "146", "147"] 
         ]
     ],
-
+    
     [
         'field_id' => 2,
         'resource' => $resource,
@@ -50,9 +51,9 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["143", "144", "145", "146", "147"]
-        ]
+        ] 
     ],
-
+    
     [
         'field_id' => 3,
         'resource' => $resource,
@@ -65,7 +66,7 @@ return array(
             "kinds" => ["143", "144", "145", "146", "147"]
         ]
     ],
-
+    
     [
         'field_id' => 4,
         'resource' => $resource,
@@ -78,7 +79,7 @@ return array(
             "kinds" => ["143", "144", "145", "146", "147"]
             ]
     ],
-
+    
     [
         'field_id' => 17,
         'resource' => $resource,
@@ -91,7 +92,7 @@ return array(
             "kinds" => ["143", "144", "145", "146", "147"]
         ]
     ],
-
+    
     [
         'field_id' => 18,
         'resource' => $resource,
@@ -104,7 +105,7 @@ return array(
             "kinds" => ["143", "144", "145", "146", "147"]
         ]
     ],
-
+    
     [
         'field_id' => 19,
         'resource' => $resource,
