@@ -105,14 +105,14 @@ return array(
         'level' => 'field',
         'value' => 'validator',
         'field' => 'year_of_manufacture', // field name will be converted to id in seeder
-        'name' => 'year_required',
+        'name' => 'year_of_manufacture_required',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "18", "19", "20", "21", "27", "28", "29",
-                "33", "34", "35", "36", "37", "38", "39",
-                "40", "41", "42", "43", "44", "45", "46",
-                "47", "48", "49"
+                "19", "20", "21", "28", "29",
+                "33", "35", "36", "37", "39",
+                "40", "41", "42", "43", "44",
+                "45", "46", "47", "48", "49"
             ]
         ]
     ],
@@ -148,9 +148,9 @@ return array(
             "then" => [
                 "field" => "other_institution",
                 "value" => "",
-                "operator" => "validator"
+                "operator" => "required"
             ],
-            "error" =>  "Assets of this kind require the 'other_institution' field to be populated if 'financial_institution' is set to 'Other Institution'." .
+            "error" =>  "Assets of this kind require the 'other_institution' field to be populated if 'financial_institution' is set to 'Other Institution'. " .
                         "Otherwise, 'other_institution' must be left blank."
         ]
     ],
@@ -242,30 +242,9 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [
-                "3", "4", "5", "6", "8", "9", "10", "11", "12",
-                "14", "16", "19", "20", "21", "22", "23", "24",
-                "25", "26", "28", "29", "30", "31", "33", "35",
-                "36", "37", "39", "40", "41", "42", "43", "44",
-                "45", "46","47","48","49"
-            ]
+            "kinds" => ["3","4","5","6","8","9","10","11","12","14","16",
+            "19","20","21","22","23","24","25","26","28","29","30","31","33",
+            "35","36","37","39","40","41","42","43","44","45","46","47","48","49"]
         ]
     ],
-    [
-        'resource' => $resource,
-        'field' => 'year_of_manufacture',
-        'strict' => '0',
-        'level' => 'field',
-        'name' => 'year_of_manufacture_required',
-        'value' => 'validator',
-        'validator' => 'RequiredByKinds',
-        'data' => [
-            "kinds" => [
-                "19", "20", "21", "28", "29",
-                "33", "35", "36", "37", "39",
-                "40", "41", "42", "43", "44",
-                "45", "46", "47", "48", "49"
-            ]
-        ]
-    ]
 );

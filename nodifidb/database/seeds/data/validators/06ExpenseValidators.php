@@ -468,7 +468,7 @@ return array(
         'data' => [
             "kinds" => [
                 "56","57","58","59","60","61","62",
-                "64","65","66","67","68","69","71",
+                "64","65","66","67","68","71",
                 "73","74","76","77","78","79","80",
                 "82","83","85","86","87"
             ]
@@ -485,7 +485,7 @@ return array(
         'data' => [
             "kinds" => [
                 "56","57","58","59","60","61","62",
-                "64","65","66","67","68","69","71",
+                "64","65","66","67","68","71",
                 "73","74","76","77","78","79","80",
                 "82","83","85","86","87"
             ]
@@ -502,7 +502,7 @@ return array(
         'data' => [
             "kinds" => [
                 "59","64","65","66","67","68",
-                "69","71","73","74","76","77",
+                "71","73","74","76","77",
                 "78","79","80","82","83"
             ]
         ]
@@ -539,7 +539,7 @@ return array(
             "then" => [
                 "field" => "other_institution",
                 "value" => "",
-                "operator" => "validator"
+                "operator" => "required"
             ],
             "error" => "Expense of this kind require the 'other_institution' field to be populated if 'number_of_dependants' is set to 'Other Institution'. " .
                         "Otherwise, 'other_institution' must be left blank."
@@ -555,7 +555,7 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "64","65","66","67","68","69","71",
+                "64","65","66","67","68","71",
                 "73","74","76","77","78","79","80",
                 "82","83","85","86","87"
             ]

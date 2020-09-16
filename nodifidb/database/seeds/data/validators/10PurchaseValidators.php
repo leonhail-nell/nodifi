@@ -63,7 +63,7 @@ return array(
             "then" => [
                 "field" => "trade_in_description",
                 "value" => "",
-                "operator" => "validator"
+                "operator" => "required"
             ],
             "error" => "Purchase of this kind require the 'trade_in_description' field to be populated if 'trade_in_amount ' is greater than '0'. " .
                         "Otherwise, 'trade_in_description' must be left blank."
@@ -106,7 +106,7 @@ return array(
             "then" => [
                 "field" => "payout_to",
                 "value" => "",
-                "operator" => "validator"
+                "operator" => "required"
             ],
             "error" => "Reference of this kind require the 'payout_to' field to be populated if 'payout_amount ' is set to 'null'. " .
                         "Otherwise, 'payout_to' must be left blank."
@@ -179,5 +179,17 @@ return array(
                 "178","182","183","184","186","187"
             ]
         ]
-    ]
+    ],
+    [
+        'resource' => $resource,
+        'field' => 'description',
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'description_required',
+        'value' => 'validator',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["185"]
+        ]
+    ],
 );
