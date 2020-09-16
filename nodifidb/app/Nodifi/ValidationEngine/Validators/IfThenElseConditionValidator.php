@@ -261,7 +261,11 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
         if (count($fieldPath) > 1) {
             foreach ($fieldPath as $key => $path) {
                 if ($key != (count($fieldPath) - 1)) {
-                    $resource = $resource->$path()->first();
+                    if(isset($resource)){
+                        $resource = $resource->$path()->first();
+                    } else {
+                        return NULL;
+                    }
                 } else {
                     $value = $resource->$path;
                 }

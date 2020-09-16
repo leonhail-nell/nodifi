@@ -24,6 +24,7 @@ use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use App\Models\Application\Validation;
 
 
 class ValidationTestController extends Controller
@@ -36,19 +37,126 @@ class ValidationTestController extends Controller
      */
     public function index()
     {
-		//$this->test1();
-		$this->testAssetFieldOtherInstitution();
-		
-		dd("done");
-    }
-    
-    protected function test1() {
+	    // reset
+	    
+	    Validation::query()->truncate();
+	    
+	    $kinds = Kind::where('record_type', 'businesses')->get();
+	    
+	    dd($kinds->toArray());
 	    
 	    // create application
 		
-        $application = new Application();
-        $application->save();
+        $app = new Application();
+        $app->save();
+        
+	    // test
+	    
+	    $result = [];
+	    
+		$result[] = $this->testAssetKind5($app);
+		$result[] = $this->testAssetKind14($app);
+		$result[] = $this->testBusinessKind51($app);
 		
+		dd($result);
+    }
+    
+    ///////////////////////////////////////////////////////////////
+    
+    // Asset Tests 
+    
+    ///////////////////////////////////////////////////////////////
+    
+    protected function testAssetKind5($app) {
+	    
+		// create asset
+		
+        $resource = new Asset();
+        
+        // set conditionals to test rule
+        
+        $resource->kind()->associate(Kind::find(5));
+        $resource->financial_institution = "Other Institution";
+        $resource->save();
+        
+        // relate asset to application
+           
+  		$app->assets()->save($resource);
+          
+          // run validation on asset
+          
+  		ValidationEngine::validateResource($app, 'assets', $resource->id);
+      
+        $validations = $resource->validations()->select('status', 'passed', 'message')->get()->toJson();
+        
+        dd($validations);
+      
+  		return $this->vResult($app);
+    
+    }
+        
+    protected function testAssetKind14($app) {
+	    
+		// create asset
+		
+        $resource = new Asset();
+        
+        // set conditionals to test rule
+        
+        $resource->kind()->associate(Kind::find(14));
+        $resource->save();
+        
+        // relate asset to application
+           
+  		$app->assets()->save($resource);
+          
+          // run validation on asset
+          
+  		ValidationEngine::validateResource($app, 'assets', $resource->id);
+      
+  		return $this->vResult($app);
+    
+    }
+    
+    ///////////////////////////////////////////////////////////////
+    
+    // Business Tests 
+    
+    ///////////////////////////////////////////////////////////////
+    
+    protected function testBusinessKind51($app) {
+	    
+		// create asset
+		
+        $resource = new Business();
+        
+        // set conditionals to test rule
+        
+        $resource->kind()->associate(Kind::find(51));
+        $resource->save();
+        
+        // relate asset to application
+           
+  		$app->businesses()->save($resource);
+          
+        // run validation on asset
+          
+  		ValidationEngine::validateResource($app, 'businesses', $resource->id);
+      
+  		return $this->vResult($app);
+    
+    }
+    
+    ///////////////////////////////////////////////////////////////
+    
+    // Other Tests 
+    
+    ///////////////////////////////////////////////////////////////
+    
+    // test1 is just a mixed bag of checks (was initial test)
+    
+    protected function test1($app) {
+	    
 		// create asset
 		
         $asset = new Asset();
@@ -75,46 +183,59 @@ class ValidationTestController extends Controller
         
         // relate liabilities to application
         
-        $application->liabilities()->save($liab1);
-        $application->liabilities()->save($liab2);
-        $application->liabilities()->save($liab3);
+        $app->liabilities()->save($liab1);
+        $app->liabilities()->save($liab2);
+        $app->liabilities()->save($liab3);
         
         // relate asset to application
            
-		$application->assets()->save($asset);
+		$app->assets()->save($asset);
         
         // run validation on asset
         
-		ValidationEngine::validateResource($application, 'assets', $asset->id);
+		ValidationEngine::validateResource($app, 'assets', $asset->id);
 		
-		ValidationEngine::validateResource($application, 'liabilities', $liab1->id);
+		ValidationEngine::validateResource($app, 'liabilities', $liab1->id);
     }
     
-    protected function testAssetFieldOtherInstitution() {
+    /* 
+	*
+	* short cuts for validations
+	*
+	*/
+    
+    protected function vResult($app) {
 	    
-	    // create application
-		
-        $application = new Application();
-        $application->save();
+	  if(!empty($this->vErrors($app)->first())) {
         
-		// create asset
-		
-        $asset = new Asset();
+        return $this->vErrors($app)->first()->toArray();
         
-        // set conditionals to test rule
+      } else {
         
-        $asset->kind()->associate(Kind::find(3));
-        $asset->financial_institution = "Other Institution";
-        $asset->save();
+        if(!empty($this->vPassed($app)->first()))
         
-        // relate asset to application
-           
-		$application->assets()->save($asset);
+          return $this->vPassed($app)->first()->toArray();
+          
+        if(!empty($this->vFailed($app)->first()))
         
-        // run validation on asset
-        
-		ValidationEngine::validateResource($application, 'assets', $asset->id);
+          return $this->vFailed($app)->first()->toArray();
+      
+      }
     }
-
+    
+    protected function vPassed($app) {
+	    
+		return $app->validations()->where('status', '=', ValidationEngine::status200())->where('passed', 1);
+    }
+    
+    protected function vFailed($app) {
+	    
+		return $app->validations()->where('status', '=', ValidationEngine::status200())->where('passed', 0);
+    }
+    
+    protected function vErrors($app) {
+	    
+		return $app->validations()->where('status', '!=', ValidationEngine::status200());
+    }
 
 }

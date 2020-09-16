@@ -20,7 +20,7 @@ class TestLocalFieldFlowSeeder extends Seeder
         ['name' => 'sale_type'],
         ['name' => 'sum_purchase_price']
     ];
-    
+
     const VALIDATION_RULES = [
         ['name' => 'lead_purpose_required'],
         ['name' => 'lead_loan_amount_required'],
@@ -35,17 +35,17 @@ class TestLocalFieldFlowSeeder extends Seeder
         ['slug' => 'flex-1-test-1'],
         ['slug' => 'flex-1-test-2'],
     ];
-    
+
     const FIELD_FLOW_MAPPING = [
         ['flx1_flow_idx' => 0, 'fields' => [0, 1, 2, 3]],
         ['flx1_flow_idx' => 1, 'fields' => [3, 4, 5, 6]],
     ];
-    
+
     const VALIDATION_RULE_FLOW_MAPPING = [
         ['flx1_flow_idx' => 0, 'validation_rules' => [0, 1, 2, 3]],
         ['flx1_flow_idx' => 1, 'validation_rules' => [3, 4, 5, 6]],
     ];
-    
+
     /**
      * Run the database seeds.
      *
@@ -57,11 +57,11 @@ class TestLocalFieldFlowSeeder extends Seeder
             Flex1Test1Seeder::class,
             Flex1Test2Seeder::class,
         ]);
-        
+
         $this->setFieldFlow();
         $this->setValidationRuleFlow();
     }
-    
+
     static function field($idx)
     {
         if (is_null($idx)) return null;
@@ -79,7 +79,7 @@ class TestLocalFieldFlowSeeder extends Seeder
         $slug = SELF::FLOWS[$idx]['slug'];
         return Flow::where('slug', $slug)->first();
     }
-    
+
     static function validation_rule($idx)
     {
         if (is_null($idx)) return null;
@@ -87,11 +87,11 @@ class TestLocalFieldFlowSeeder extends Seeder
         $name = SELF::VALIDATION_RULES[$idx]['name'];
         return ValidationRule::where('name', $name)->first();
     }
-    
+
     public function setFieldFlow()
     {
         $mapping = SELF::FIELD_FLOW_MAPPING;
-        
+
         foreach ($mapping as $map) {
             $flow = SELF::flow($map['flx1_flow_idx']);
 
@@ -107,11 +107,11 @@ class TestLocalFieldFlowSeeder extends Seeder
 
         return;
     }
-    
+
     public function setValidationRuleFlow()
     {
         $mapping = SELF::VALIDATION_RULE_FLOW_MAPPING;
-        
+
         foreach ($mapping as $map) {
             $flow = SELF::flow($map['flx1_flow_idx']);
 

@@ -94,7 +94,7 @@ return array(
             "then" => [
                 "field" => "date_registered_abn",
                 "value" => "",
-                "operator" => "validator"
+                "operator" => "required"
             ],
             "error" => "Business of this kind require the 'date_registered_abn' field to be populated if 'abn_number' is set to 'null'. ".
                         "Otherwise, 'date_registered_abn' must be left blank."
@@ -132,10 +132,23 @@ return array(
             "then" => [
                 "field" => "date_registered_gst",
                 "value" => "",
-                "operator" => "validator"
+                "operator" => "required"
             ],
             "error" => "Business of this kind require the 'date_registered_gst' field to be populated if 'gst_registered ' is set to 'null'. " .
                         "Otherwise, 'date_registered_gst' must be left blank."
         ]
+    ],
+    [
+        'resource' => $resource,
+        'field' => 'acn_number',
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'acn_number_required',
+        'value' => 'validator',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["51"]
+        ]
     ]
+
 );

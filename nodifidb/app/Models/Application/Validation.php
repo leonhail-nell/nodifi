@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Nodifi\ValidationEngine\ValidationEngine;
 
 class Validation extends Model
 {

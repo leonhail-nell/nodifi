@@ -114,7 +114,7 @@ return array(
                     "then" => [
                                 "field" => "bonus_monthly_net",
                                 "value" => "",
-                                "operator" => "validator"
+                                "operator" => "required"
                             ],
                     "error" => "Income of this kind require the \'bonus_monthly_net\' field to be populated if \'bonus_monthly_net \' is set to null. Otherwise, \'bonus_monthly_net\' must be left blank."
                 ]
@@ -165,7 +165,7 @@ return array(
                     "then" => [
                                 "field" => "commission_monthly_net",
                                 "value" => "",
-                                "operator" => "validator"
+                                "operator" => "required"
                             ],
                     "error" => "Income of this kind require the \'commission_monthly_net\' field to be populated if \'commission_monthly_net \' is set to null. Otherwise, \'commission_monthly_net\' must be left blank."
                 ]
@@ -415,7 +415,7 @@ return array(
                     "then" => [
                                 "field" => "self_employed_date_registered_gst",
                                 "value" => "",
-                                "operator" => "validator"
+                                "operator" => "required"
                             ],
                     "error" => "Income of this kind require the \'self_employed_date_registered_gst\' field to be populated if \'self_employed_gst_registered \' is set to TRUE. Otherwise, \'self_employed_date_registered_gst\' must be left blank."
                 ]
@@ -466,7 +466,7 @@ return array(
                     "then" => [
                                 "field" => "overtime_pay_monthly_net",
                                 "value" => "",
-                                "operator" => "validator"
+                                "operator" => "required"
                             ],
                     "error" => "Income of this kind require the \'overtime_pay_monthly_net\' field to be populated if \'overtime_pay_monthly_net \' is set to null. Otherwise, \'overtime_pay_monthly_net\' must be left blank."
                 ]
@@ -503,7 +503,7 @@ return array(
                     "then" => [
                                 "field" => "work_allowance_net_monthly",
                                 "value" => "",
-                                "operator" => "validator"
+                                "operator" => "required"
                             ],
                     "error" => "Income of this kind require the \'work_allowance_net_monthly\' field to be populated if \'work_allowance_net_monthly \' is set to null. Otherwise, \'work_allowance_net_monthly\' must be left blank."
                 ]
