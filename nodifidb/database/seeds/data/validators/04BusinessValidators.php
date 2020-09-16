@@ -137,5 +137,18 @@ return array(
             "error" => "Business of this kind require the 'date_registered_gst' field to be populated if 'gst_registered ' is set to 'null'. " .
                         "Otherwise, 'date_registered_gst' must be left blank."
         ]
+    ],
+    [
+        'resource' => $resource,
+        'field' => 'acn_number',
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'acn_number_required',
+        'value' => 'validator',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["51"]
+        ]
     ]
+
 );
