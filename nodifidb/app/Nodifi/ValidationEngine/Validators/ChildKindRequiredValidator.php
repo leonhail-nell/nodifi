@@ -17,65 +17,30 @@ class ChildKindRequiredValidator extends Validator implements ValidatorInterface
     
     protected $message;
 
-    public function validate($resource, $validatable): bool
+    public function validate($resource): bool
     {
-        $this->resource = $validation_rule->resource;
-        $this->data = $validation_rule->data;
-
-        $related = $this->data['related'];
-
-        $this->relationship = $related['relationship'];
-        $this->min = $related['min'];
-        $this->max = $related['max'];
-
-        // validation
-
-        $relatedRecord = $this->getRelatedRecords($record);
-
+        
         $passed = true;
+        $fail_message = null;
+        
+        if(isset($resource->kind))
+        {
+            $kind = Kind::find($resource->kind->id);
+            $children = $kind->children()->pluck('name');
 
-        if ($this->isValidatable($record)) {
-            $passed = $this->withinMinCount($relatedRecord) && $this->withinMaxCount($relatedRecord);
+            $passed = $children->isEmpty();
+            
+            $fail_message = ucfirst($resource->type)." of kind `".$kind->name."` require a sub-selection of 1 of these kinds: `".$children->implode("`,`")."`";
         }
 
-        $this->message = $this->makeMessage($passed, "{$this->resource} must have {$this->descMinMax()} {$this->relationship}(s)");
-
+        $this->message = $this->makeMessage($passed, $fail_message);
+        
         return $passed;
     }
 
     public function message(): string
     {
         return $this->message;
-    }
-
-    private function withinMinCount($record)
-    {
-        $count = count($record);
-        $min = $this->min ?? 0;
-
-        return $count >= $min;
-    }
-
-    private function withinMaxCount($record)
-    {
-        $count = count($record);
-
-        // if max is null, then there is no maximum limit
-        return is_null($this->max) || $count <= $this->max;
-    }
-
-    // overwritable - defaults to just getting the relationship
-    // depends on the related {resource e.g. kinds} property
-    // if validator rule data has related {resource}, we will filter relationship.
-    protected function getRelatedRecords($record) {
-        return $record->{$this->relationship}()->get();
-    }
-
-    // overwritable - defaults to true
-    // depends on the validatable property of validationRule->data
-    // if validator rule data has validatable, child validator class will overwrite this to suit its needs
-    protected function isValidatable($record) {
-        return true;
     }
     
 }
