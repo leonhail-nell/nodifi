@@ -40,7 +40,7 @@ class Asset extends Model
      */
     protected $casts = [
         'id'=>'integer',
-        'kind_id'=>'integer',
+        'kind_id'=>'string',
         'address_id'=>'integer',
         'asset_description'=>'string',
         'asset_value'=>'double',
@@ -157,7 +157,7 @@ class Asset extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */

@@ -15,7 +15,7 @@ class CreateValidationsTable extends Migration
     {
         Schema::create('validations', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('field_id')->unsigned()->nullable();
+            $table->string('field_id', 30)->nullable();
             $table->string('validatable_type')->nullable();
             $table->integer('validatable_id')->nullable();
             $table->integer('application_id')->unsigned()->nullable();

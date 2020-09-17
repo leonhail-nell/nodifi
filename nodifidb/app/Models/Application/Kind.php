@@ -26,9 +26,9 @@ class Kind extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'integer',
+        'id'             => 'string',
         'name'           => 'string',
-        'parent_kind_id' => 'integer',
+        'parent_kind_id' => 'string',
         'app_object_id'  => 'integer',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',

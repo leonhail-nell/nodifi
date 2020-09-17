@@ -15,8 +15,8 @@ class CreateFieldFlx1FlowTable extends Migration
     {
         Schema::create('field_flx1_flow', function (Blueprint $table) {
             $table->unsignedBigInteger('flow_id')->nullable();
-            $table->unsignedBigInteger('field_id')->nullable();
-            
+            $table->string('field_id', 30)->nullable();
+
             $table->foreign('flow_id')->references('id')->on('flx1_flows');
             $table->foreign('field_id')->references('id')->on('fields');
         });

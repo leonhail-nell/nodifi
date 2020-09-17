@@ -53,7 +53,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('liabilities', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->double('amount_financed', 10)->nullable();
             $table->double('amount_owing', 10)->nullable();
             $table->double('credit_limit', 10)->nullable();
@@ -82,7 +82,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('loans', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->string('lead_purpose', 255)->nullable();
             $table->double('lead_loan_amount', 10)->nullable();
             $table->double('client_ideal_repayment', 10)->nullable();
@@ -108,7 +108,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('people', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->string('first_name', 40)->nullable();
             $table->string('last_name', 40)->nullable();
             $table->date('date_of_birth')->nullable();
@@ -141,7 +141,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('businesses', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->string('business_legal_name')->nullable();
             $table->string('abn_number', 30)->nullable();
             $table->string('acn_number', 30)->nullable();
@@ -160,7 +160,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('references', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->integer('person_id')->nullable();
             $table->integer('address_id')->nullable();
             $table->string('business_name', 128)->nullable();
@@ -175,7 +175,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('purchases', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->double('purchase_price', 7)->nullable();
             $table->double('cash_deposit', 7)->nullable();
             $table->double('trade_in_amount', 16)->nullable();
@@ -208,7 +208,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('incomes', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->integer('address_id')->nullable();
             $table->string('lead_employment_type', 255)->nullable();
             $table->string('lead_income_type', 255)->nullable();
@@ -256,7 +256,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('expenses', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->string('lead_expense_type', 255)->nullable();
             $table->string('expense_group', 255)->nullable();
             $table->double('payment_amount', 10)->nullable();
@@ -281,7 +281,7 @@ class InitialMigrations2019082013113710 extends Migration
         Schema::create('assets', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id')->nullable();
-            $table->integer('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->integer('address_id')->nullable();
             $table->string('asset_description')->nullable();
             $table->double('asset_value', 10)->nullable();
@@ -313,10 +313,10 @@ class InitialMigrations2019082013113710 extends Migration
         });
 
         Schema::create('kinds', function (Blueprint $table) {
-            $table->increments('id');
+            $table->string('id', 30)->unique();
             $table->string('record_type', 30)->nullable();
             $table->string('name')->nullable();
-            $table->integer('parent_kind_id')->nullable();
+            $table->string('parent_kind_id', 30)->nullable();
             $table->timestamp('deactivated_at')->nullable();
             $table->timestamps();
         });
@@ -425,7 +425,7 @@ class InitialMigrations2019082013113710 extends Migration
         });
 
         Schema::create('fields', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->string('id', 30)->unique();
             $table->string('record_type');
             $table->string('name');
             $table->string('label');
@@ -444,7 +444,7 @@ class InitialMigrations2019082013113710 extends Migration
             $table->bigIncrements('id');
             $table->smallInteger('priority')->nullable();
             $table->unsignedInteger('application_id')->nullable();
-            $table->unsignedInteger('kind_id')->nullable();
+            $table->string('kind_id', 30)->nullable();
             $table->integer('parent_partable_id')->nullable();
             $table->string('parent_partable_type', 255)->nullable();
             $table->integer('child_partable_id')->nullable();

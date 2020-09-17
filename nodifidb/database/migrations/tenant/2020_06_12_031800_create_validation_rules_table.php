@@ -15,7 +15,7 @@ class CreateValidationRulesTable extends Migration
     {
         Schema::create('validation_rules', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('field_id')->nullable();
+            $table->string('field_id', 30)->nullable();
             $table->string('resource');
             $table->tinyInteger('strict');
             $table->string('level');
