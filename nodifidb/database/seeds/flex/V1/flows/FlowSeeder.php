@@ -4,6 +4,8 @@ use Illuminate\Database\Seeder;
 use Database\Seeds\Flex\V1\Flows\Flex1Test1\Seeder as Flex1Test1Seeder;
 use Database\Seeds\Flex\V1\Flows\ConsumerAsset1\Seeder as ConsumerAsset1Seeder;
 use Database\Seeds\Flex\V1\Flows\Dave1Test1\Seeder as Dave1Test1Seeder;
+use Database\Seeds\Flex\V1\Flows\JsonImportTest1\Seeder as JsonImportTest1;
+
 
 use App\Models\Flex\Flow;
 use App\Models\Flex\Step;
@@ -23,6 +25,7 @@ class FlowSeeder extends Seeder
         $this->call([
             Flex1Test1Seeder::class,
             ConsumerAsset1Seeder::class,
+            JsonImportTest1::class,
         ]);
     }
     
