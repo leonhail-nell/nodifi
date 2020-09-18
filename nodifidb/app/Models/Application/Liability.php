@@ -37,7 +37,7 @@ class Liability extends Model
      */
     protected $casts = [
         'id'                         => 'integer',
-        'kind_id'                    => 'integer',
+        'kind_id'                    => 'string',
         'amount_financed'            => 'double',
         'amount_owing'               => 'double',
         'credit_limit'               => 'double',
@@ -117,7 +117,7 @@ class Liability extends Model
     {
         return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
     }
-    
+
     /**
      * Return kind attached
      */
@@ -126,7 +126,7 @@ class Liability extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -135,7 +135,7 @@ class Liability extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Liability::FOREIGN_KEY_NAME;

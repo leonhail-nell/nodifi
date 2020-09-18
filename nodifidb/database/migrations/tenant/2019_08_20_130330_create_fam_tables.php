@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class InitialMigrations2019082013113710 extends Migration
+class CreateFamTables extends Migration
 {
 
     /**
@@ -410,7 +410,7 @@ class InitialMigrations2019082013113710 extends Migration
         //     $table->bigInteger('role_id')->nullable();
         // });
 
-		Schema::create('application_permissions', function (Blueprint $table) {
+        Schema::create('application_permissions', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedInteger('application_id');
             $table->unsignedInteger('user_id');
@@ -430,7 +430,6 @@ class InitialMigrations2019082013113710 extends Migration
             $table->string('name');
             $table->string('label');
             $table->timestamps();
-
         });
 
         // ! [FLEX1-569]
@@ -454,6 +453,38 @@ class InitialMigrations2019082013113710 extends Migration
             // $table->foreign('application_id')->references('id')->on('applications'); // ->onDelete('cascade')?
             // $table->foreign('kind_id')->references('id')->on('kinds');
         });
+
+        Schema::create('validation_rules', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('field_id', 30)->nullable();
+            $table->string('resource');
+            $table->tinyInteger('strict');
+            $table->string('level');
+            $table->string('name');
+            $table->string('value');
+            $table->string('validator');
+            $table->json('data');
+            $table->timestamps();
+        });
+
+        Schema::create('validations', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('field_id', 30)->nullable();
+            $table->string('validatable_type')->nullable();
+            $table->integer('validatable_id')->nullable();
+            $table->integer('application_id')->unsigned()->nullable();
+            $table->integer('validation_rule_id')->unsigned()->nullable();
+            $table->string('rule_resource');
+            $table->string('rule_name');
+            $table->string('rule_level');
+            $table->string('status');
+            $table->boolean('passed');
+            $table->string('message');
+            $table->timestamps();
+
+            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
+            $table->foreign('validation_rule_id')->references('id')->on('validation_rules')->onDelete('cascade');
+        });
     }
 
     /**
@@ -463,23 +494,7 @@ class InitialMigrations2019082013113710 extends Migration
      */
     public function down()
     {
-        Schema::table('group_user', function (Blueprint $table) {
-            $table->dropForeign(['group_id']);
-            $table->dropForeign(['user_id']);
-        });
-
-        Schema::table('groups', function (Blueprint $table) {
-            $table->dropForeign(['created_by_user_id']);
-        });
-
-        Schema::table('applications', function (Blueprint $table) {
-            $table->dropForeign(['group_id']);
-        });
-
-        Schema::table('parts', function (Blueprint $table) {
-            $table->dropForeign(['application_id']);
-            $table->dropForeign(['kind_id']);
-        });
+        $this->dropForeignKeys();
 
         Schema::dropIfExists('addressables');
         Schema::dropIfExists('addresses');
@@ -513,5 +528,34 @@ class InitialMigrations2019082013113710 extends Migration
         // Schema::dropIfExists('approles'); // ! [FLEX1-569]
         Schema::dropIfExists('group_user');
         Schema::dropIfExists('groups');
+
+        Schema::dropIfExists('validation_rules');
+        Schema::dropIfExists('validations');
+    }
+
+    private function dropForeignKeys()
+    {
+        Schema::table('group_user', function (Blueprint $table) {
+            $table->dropForeign(['group_id']);
+            $table->dropForeign(['user_id']);
+        });
+
+        Schema::table('groups', function (Blueprint $table) {
+            $table->dropForeign(['created_by_user_id']);
+        });
+
+        Schema::table('applications', function (Blueprint $table) {
+            $table->dropForeign(['group_id']);
+        });
+
+        // Schema::table('parts', function (Blueprint $table) {
+        //     $table->dropForeign(['application_id']);
+        //     $table->dropForeign(['kind_id']);
+        // });
+
+        Schema::table('validations', function (Blueprint $table) {
+            $table->dropForeign(['application_id']);
+            $table->dropForeign(['validation_rule_id']);
+        });
     }
 }

@@ -30,7 +30,7 @@ class Reference extends Model
      */
     protected $casts = [
         'id'         => 'integer',
-        'kind_id'    => 'integer',
+        'kind_id'    => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -92,7 +92,7 @@ class Reference extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */
