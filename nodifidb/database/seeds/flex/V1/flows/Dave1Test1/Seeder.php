@@ -42,7 +42,7 @@ class Seeder extends BaseSeeder {
         $this->createFlow();
         $this->createSteps();
         $this->createBlocks();
-        $this->createSettings();
+        // this->createSettings();
     }
     
     	
@@ -94,7 +94,7 @@ class Seeder extends BaseSeeder {
     // relate
 
     private function relateSteps() {
-
+		
         for( $i=0; $i<count($this->steps); $i++ ) {
 	        
 	    	$this->flow->steps()->save($this->steps[$i]);

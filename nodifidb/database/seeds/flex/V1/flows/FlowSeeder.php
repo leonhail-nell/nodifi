@@ -3,6 +3,7 @@
 use Illuminate\Database\Seeder;
 use Database\Seeds\Flex\V1\Flows\Flex1Test1\Seeder as Flex1Test1Seeder;
 use Database\Seeds\Flex\V1\Flows\ConsumerAsset1\Seeder as ConsumerAsset1Seeder;
+use Database\Seeds\Flex\V1\Flows\Dave1Test1\Seeder as Dave1Test1Seeder;
 
 use App\Models\Flex\Flow;
 use App\Models\Flex\Step;

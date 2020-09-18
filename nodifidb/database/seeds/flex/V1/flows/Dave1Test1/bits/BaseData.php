@@ -4,6 +4,18 @@ namespace Database\Seeds\Flex\V1\Flows\Dave1Test1\Bits;
 
 class BaseData {
 	
+	
+	
+	
+	
+	
+	// !!!!!!!!!!!! - just build a tool to seed from a json config. We still need the databases so things liek the step statuses can reference the step records in the database/api
+	
+	
+	
+	
+	
+	
     const FLOW = [
         'slug' 			=> 'dave-1-test-1', 
         'description' 	=> "Dave's Test", 
@@ -11,10 +23,20 @@ class BaseData {
     ];
     
     const STEPS = [
-        ['name' => 'Test Step A'],
-        ['name' => 'Test Step B'],
-        ['name' => 'Purchase Details'],
-        ['name' => 'Credit History Details']
+        [
+	        'attributes' => [
+		        'name' => 'Step A', 
+		        'layout_id' => 2, 
+		        'index' => 1,
+	        },
+	        'blocks' => [
+		        'blocks'
+	        ]
+	        
+        ],
+        ['name' => 'Step B', 'layout_id' => 2, 'index' => 2],
+        ['name' => 'Step C', 'layout_id' => 2, 'index' => 3],
+        ['name' => 'Step D', 'layout_id' => 2, 'index' => 4]
     ];
 
 /*
