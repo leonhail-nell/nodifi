@@ -46,6 +46,7 @@ class BaseData {
     const SUBSCRIPTIONS = [
         ['name' => 'Stepable'],
         ['name' => 'Navable'],
+        ['name' => 'Appable'],
     ];
 
     static function layout($idx)
