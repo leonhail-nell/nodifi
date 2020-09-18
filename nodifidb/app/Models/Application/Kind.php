@@ -9,7 +9,6 @@ class Kind extends Model
     protected $fillable = [
         'name',
         'parent_kind_id',
-        'app_object_id',
         'deactivated_at',
     ];
 
@@ -26,13 +25,12 @@ class Kind extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'integer',
+        'id'             => 'string',
         'name'           => 'string',
-        'parent_kind_id' => 'integer',
-        'app_object_id'  => 'integer',
+        'parent_kind_id' => 'string',
+        'deactivated_at' => 'datetime',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',
-        'deactivated_at' => 'datetime',
     ];
 
     // default `type`

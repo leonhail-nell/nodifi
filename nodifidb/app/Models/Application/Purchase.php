@@ -50,7 +50,7 @@ class Purchase extends Model
      */
     protected $casts = [
         'id'                      => 'integer',
-        'kind_id'                 => 'integer',
+        'kind_id'                 => 'string',
         'purchase_price'          => 'double',
         'cash_deposit'            => 'double',
         'trade_in_amount'         => 'double',
@@ -100,7 +100,7 @@ class Purchase extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     /**
      * Return kind attached
      */
@@ -109,7 +109,7 @@ class Purchase extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -118,7 +118,7 @@ class Purchase extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Purchase::FOREIGN_KEY_NAME;

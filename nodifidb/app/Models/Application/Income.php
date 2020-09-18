@@ -68,7 +68,7 @@ class Income extends Model
      */
     protected $casts = [
         'id'                                => 'integer',
-        'kind_id'                           => 'integer',
+        'kind_id'                           => 'string',
         'lead_employment_type'              => 'string',
         'lead_income_type'                  => 'string',
         'abn'                               => 'string',
@@ -178,7 +178,7 @@ class Income extends Model
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -196,7 +196,7 @@ class Income extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     public static function foreignKeyName()
     {
         return Income::FOREIGN_KEY_NAME;
