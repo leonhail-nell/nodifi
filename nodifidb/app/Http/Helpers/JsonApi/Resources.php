@@ -120,6 +120,10 @@ class Resources
         return $foreignKey;
     }
 
+    static function getReferencePrefix($name) {
+        return config(self::getConfig($name) . ".reference_prefix");
+    }
+
     static function getModel($name) {
         $model = self::getClass($name);
 
