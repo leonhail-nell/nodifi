@@ -50,7 +50,7 @@ class Person extends Model
      */
     protected $casts = [
         'id'                                    => 'integer',
-        'kind_id'                               => 'integer',
+        'kind_id'                               => 'string',
         'first_name'                            => 'string',
         'last_name'                             => 'string',
         'date_of_birth'                         => 'datetime:Y-m-d',
@@ -172,7 +172,7 @@ class Person extends Model
     {
         return $this->hasMany('\App\Models\Application\Reference');
     }
-    
+
     /**
      * Return validations attached
      */

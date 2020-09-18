@@ -9,7 +9,6 @@ class Kind extends Model
     protected $fillable = [
         'name',
         'parent_kind_id',
-        'app_object_id',
         'deactivated_at',
     ];
 
@@ -29,10 +28,9 @@ class Kind extends Model
         'id'             => 'string',
         'name'           => 'string',
         'parent_kind_id' => 'string',
-        'app_object_id'  => 'integer',
+        'deactivated_at' => 'datetime',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',
-        'deactivated_at' => 'datetime',
     ];
 
     // default `type`
