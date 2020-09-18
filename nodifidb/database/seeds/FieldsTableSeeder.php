@@ -17,10 +17,8 @@ class FieldsTableSeeder extends Seeder
      *
      * @return void
      */
-    // ! Duplicate yung copy mo, try mo rename talaga ng iba or delete
     public function run()
     {
-        dd('here');
         // truncate the fields table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         DB::table(Resources::getTable('fields'))->truncate();
@@ -30,7 +28,6 @@ class FieldsTableSeeder extends Seeder
 
         // get all the field data from the path
         $this->populate($fields);
-        dd($fields);
 
         foreach ($fields as $field) {
             $resource = $field['resource'];
@@ -69,7 +66,6 @@ class FieldsTableSeeder extends Seeder
         $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
 
         foreach (glob($fullPath."/*") as $filename) {
-
             // TODO: Remove this once it's applied to the other seeder data
             // if (str_contains($filename, 'Asset.php') === false) {
             //     continue;
