@@ -8,13 +8,26 @@ use App\Models\Flex\Component;
 use App\Models\Flex\Subscription;
 
 class BaseData {
+	
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUTS ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+        
     const LAYOUTS = [
         ['name' => 'FullWidth1'],
         ['name' => 'LeftSideBar1'],
         ['name' => 'RightSideBar1'],
         ['name' => 'DualSideBar1'],
     ];
-
+    
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SPACES ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+        
     const SPACES = [
         ['name' => 'Header'],
         ['name' => 'Footer'],
@@ -22,6 +35,12 @@ class BaseData {
         ['name' => 'LeftSideBar'],
         ['name' => 'RightSideBar'],
     ];
+    
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUT_SPACE_MAPPING ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment).
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const LAYOUT_SPACE_MAPPING = [
         ['layout_idx' => 0, 'spaces' => [0, 1, 2]],
@@ -29,6 +48,12 @@ class BaseData {
         ['layout_idx' => 2, 'spaces' => [0, 1, 2, 4]],
         ['layout_idx' => 3, 'spaces' => [0, 1, 2, 3, 4]],
     ];
+    
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE COMPONENTS ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const COMPONENTS = [
         ['name' => 'HelloWorld1'],
@@ -42,6 +67,12 @@ class BaseData {
         ['name' => 'Header1'],
         ['name' => 'Footer1'],
     ];
+    
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const SUBSCRIPTIONS = [
         ['name' => 'Stepable'],

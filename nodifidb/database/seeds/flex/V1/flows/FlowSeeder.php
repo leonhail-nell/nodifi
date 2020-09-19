@@ -19,7 +19,7 @@ class FlowSeeder extends Seeder
     {
 	    if(!App::environment('prod', 'production')) {
 		    
-	    	$this->resetFlowTables(); // careful. This may reset referenced ids. Restricted to !production ATM
+	    	$this->resetFlowTables(); // FOR TESTING ONLY!
 	    }
 	    
         $this->call([

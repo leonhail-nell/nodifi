@@ -5,13 +5,42 @@ use Database\Seeds\Flex\V1\Bits\ComponentsSeeder;
 use Database\Seeds\Flex\V1\Bits\LayoutsAndSpacesSeeder;
 use Database\Seeds\Flex\V1\Bits\SubscriptionsSeeder;
 
+use App\Models\Flex\Component;
+use App\Models\Flex\Layout;
+use App\Models\Flex\Space;
+use App\Models\Flex\Subscription;
+
 class FlexSeeder extends Seeder {
 
     public function run() {
+	    
+	    // IMPORTANT
+	    // truncate all tables before seeding to avoid possiblity of duplicates and id shifts.
+	    // As long as they're truncated (auto increment reset to 0), the auto increment will ensure the re-seeded records match the existing records as long as
+	    // any newly added records are ADDED TO THE END of their seeding arrays in the BaseData. NEVER INSERT INBETWEEN OR BEFORE existing records. NEVER REMOVE records.
+	    // Read more in Database\Seeds\Flex\V1\Bits\BaseData
+	    
+	    $this->truncateFlexTables(); 
+	    
+	    // seed
+	    
         $this->call([
             ComponentsSeeder::class,
             LayoutsAndSpacesSeeder::class,
             SubscriptionsSeeder::class,
         ]);
+    }
+    
+    protected function truncateFlexTables() {
+	
+		DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+		
+		Component::query()->truncate();
+		Layout::query()->truncate();
+		Space::query()->truncate();
+		Subscription::query()->truncate();
+		DB::table('flx1_layout_space')->truncate();
+		
+		DB::statement('SET FOREIGN_KEY_CHECKS=1;');
     }
 }
