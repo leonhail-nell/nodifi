@@ -21,17 +21,19 @@ class Seeder extends BaseSeeder {
 	protected $settings = [
 							'flows' => [
 								[
-								'slug' => 'json-import-test-1',
-								'description' => 'Test import 1 from json flow',
+								'slug' => 'json-import-test',
+								'description' => "Test import from json flow",
 								'controller' => null,
-								'config' => 'data.json',
+								'config' => 'json-import-test.json',
 								],
+/*
 								[
-								'slug' => 'json-import-test-2',
-								'description' => 'Test import 2 from json flow',
+								'slug' => 'paul-test',
+								'description' => "Test import from Paul's my-flow-app-59 test flow",
 								'controller' => null,
-								'config' => 'data.json',
+								'config' => 'paul-test.json',
 								],
+*/
 							]
 						];
 	
@@ -56,8 +58,8 @@ class Seeder extends BaseSeeder {
 	    // flows
 	    
 	    $flow = new Flow([
-	    					'slug' 			=> $data['slug'],
-	    					'description' 	=> $data['description'],
+    					'slug' 			=> $data['slug'],
+    					'description' 	=> $data['description'],
 	    				]);
 	    $flow->save();
 	    
@@ -76,7 +78,9 @@ class Seeder extends BaseSeeder {
 
 			    // flow.steps.layout
 			    
-				$layout = Layout::where('name', $stepData['layout']['name'])->first();
+				$layout = Layout::where('name', $stepData['layout']['name'])->firstOr(function () use ($data, $stepData) {
+				    $this->errorNotFoundInData("Layout", $data, $stepData['layout']['name']);
+				});
 				$layout->steps()->save($step);
 				$layout->save();
 						    	
@@ -84,7 +88,9 @@ class Seeder extends BaseSeeder {
 		    		
 		    		foreach($stepData['layout']['spaces'] as $spaceData) {
 		    		
-		    			$space = Space::where('name', $spaceData['name'])->first();
+		    			$space = Space::where('name', $spaceData['name'])->firstOr(function () use ($data, $spaceData) {
+						    $this->errorNotFoundInData("Space", $data, $spaceData['name']);
+						});
 		    			
 						// flow.steps.layout.spaces.blocks
 		    			
@@ -99,14 +105,39 @@ class Seeder extends BaseSeeder {
 							
 								// flow.steps.layout.spaces.blocks.component
 								
-								$component = Component::where('name', $blockData['component']['name'])->first();
+								$component = Component::where('name', $blockData['component']['name'])->firstOr(function () use ($data, $blockData) {
+								    $this->errorNotFoundInData("Component", $data, $blockData['component']['name']);
+								});
 								$component->blocks()->save($block);
 								$component->save();
 								
 								// flow.steps.layout.spaces.blocks.subscriptions
 								
+								foreach($blockData['subscriptions'] as $subscriptionName) {
+									
+									$subscription = Subscription::where('name', $subscriptionName)->first();
+									
+									// IMPORTANT: do not use save(). The syncWithoutDetaching() method prevents duplicate pairings in the pivot table
+									
+									$subscription->blocks()->syncWithoutDetaching($block->id); 
+									$subscription->save();
+									
+								}
 								
 								// flow.steps.layout.spaces.blocks.settings
+								
+								foreach($blockData['settings'] as $setting) {
+									
+									$setting = new Setting([
+															'name' 		=> $setting['name'],
+															'value' 	=> $setting['value'],
+															'context'	=> $setting['context'],
+															]);
+									
+									$setting->block()->associate($block); 
+									$setting->save();
+									
+								}
 						}
 						
 		    		}
@@ -132,6 +163,10 @@ class Seeder extends BaseSeeder {
 		
 		}
 
+    }
+    
+    protected function errorNotFoundInData($type, $data, $name) {
+	    dd("Error: $type with name '$name' not found in database.", json_encode($data, JSON_PRETTY_PRINT));
     }
     
 }

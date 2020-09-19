@@ -19,7 +19,7 @@ class FlowSeeder extends Seeder
     {
 	    if(!App::environment('prod', 'production')) {
 		    
-	    	$this->resetFlowTables(); // FOR TESTING ONLY!
+	    	$this->resetFlowTables(); // FOR TESTING ONLY! - this can misalign ids (e.g. if a step is insterted inbetween 2 existing steps, this will offset the auto increment, then anything referencing the steps will be misaligned
 	    }
 	    
         $this->call([
@@ -37,6 +37,7 @@ class FlowSeeder extends Seeder
 		Step::query()->truncate();
 		Block::query()->truncate();
 		Setting::query()->truncate();
+		DB::table('flx1_block_subscription')->truncate(); // temp for testing
 		
 		DB::statement('SET FOREIGN_KEY_CHECKS=1;');
     }
