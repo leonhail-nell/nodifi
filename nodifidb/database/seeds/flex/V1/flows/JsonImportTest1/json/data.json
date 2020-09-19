@@ -1,12 +1,182 @@
 {
-	"jobject": {
-		"jarray": [{
-				"jprop11": "val 11",
-				"jprop12": "val 22"
+	"flow": {
+		"steps": [{
+				"id": 1,
+				"name": "Test Step A",
+				"layout": {
+					"name": "DualSideBar1",
+					"spaces": [{
+							"name": "Header",
+							"blocks": [{
+								"id": 1,
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									},
+									{
+										"name": "showLeftSideBarMinimiseButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"id": 8,
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [{
+									"id": 2,
+									"component": {
+										"name": "TestEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								},
+								{
+									"id": 3,
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [{
+									"id": 4,
+									"component": {
+										"name": "HelloWorld1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"id": 5,
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "RightSideBar",
+							"blocks": [{
+									"id": 6,
+									"component": {
+										"name": "HelloWorld2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"id": 7,
+									"component": {
+										"name": "HelloWorld3"
+									},
+									"subscriptions": [],
+									"settings": []
+								}
+							]
+						}
+					]
+				}
 			},
 			{
-				"jprop21": "val 21",
-				"jprop22": "val 22"
+				"id": 2,
+				"name": "Test Step B",
+				"layout": {
+					"name": "DualSideBar1",
+					"spaces": [{
+							"name": "Header",
+							"blocks": []
+						},
+						{
+							"name": "Footer",
+							"blocks": []
+						},
+						{
+							"name": "Page",
+							"blocks": []
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": []
+						},
+						{
+							"name": "RightSideBar",
+							"blocks": []
+						}
+					]
+				}
+			},
+			{
+				"id": 3,
+				"name": "Purchase Details",
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [{
+							"name": "Header",
+							"blocks": []
+						},
+						{
+							"name": "Footer",
+							"blocks": []
+						},
+						{
+							"name": "Page",
+							"blocks": []
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": []
+						}
+					]
+				}
+			},
+			{
+				"id": 4,
+				"name": "Credit History Details",
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [{
+							"name": "Header",
+							"blocks": []
+						},
+						{
+							"name": "Footer",
+							"blocks": []
+						},
+						{
+							"name": "Page",
+							"blocks": []
+						}
+					]
+				}
 			}
 		]
 	}
