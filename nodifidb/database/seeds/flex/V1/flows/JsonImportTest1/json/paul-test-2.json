@@ -1,0 +1,182 @@
+ {
+ 	"flow": {
+ 		"steps": [
+ 		{
+ 			"name": "PurchaseEditor1",
+ 			"id": "171",
+ 			"layout": {
+ 				"name": "LeftSideBar1",
+ 				"spaces": [{
+ 					"name": "Header",
+ 					"blocks": [{
+ 						"id": "5",
+ 						"component": {
+ 							"name": "Header1"
+ 						},
+ 						"subscriptions": [],
+ 						"settings": [{
+ 							"name": "showLeftSideBarToggleButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}, {
+ 							"name": "showLeftSideBarMinimiseButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}]
+ 					}]
+ 				}, {
+ 					"name": "Page",
+ 					"blocks": [{
+ 						"id": "6",
+ 						"component": {
+ 							"name": "PurchaseEditor1"
+ 						},
+ 						"subscriptions": ["Stepable"]
+ 					}, {
+ 						"id": "7",
+ 						"component": {
+ 							"name": "StepIncrementer1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"id": "8",
+ 						"component": {
+ 							"name": "StepSelector1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "Footer",
+ 					"blocks": [{
+ 						"id": "9",
+ 						"component": {
+ 							"name": "Footer1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				}]
+ 			}
+ 		}, {
+ 			"name": "ResidentialHistoryEditor1",
+ 			"id": "172",
+ 			"layout": {
+ 				"name": "LeftSideBar1",
+ 				"spaces": [{
+ 					"name": "Header",
+ 					"blocks": [{
+ 						"id": "12",
+ 						"component": {
+ 							"name": "Header1"
+ 						},
+ 						"subscriptions": [],
+ 						"settings": [{
+ 							"name": "showLeftSideBarToggleButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}, {
+ 							"name": "showLeftSideBarMinimiseButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}]
+ 					}]
+ 				}, {
+ 					"name": "Page",
+ 					"blocks": [{
+ 						"id": "13",
+ 						"component": {
+ 							"name": "ResidentialHistoryEditor1"
+ 						},
+ 						"subscriptions": ["Stepable"]
+ 					}, {
+ 						"id": "14",
+ 						"component": {
+ 							"name": "StepIncrementer1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"id": "15",
+ 						"component": {
+ 							"name": "StepSelector1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "Footer",
+ 					"blocks": [{
+ 						"id": "16",
+ 						"component": {
+ 							"name": "Footer1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				}]
+ 			}
+ 		},
+ 		{
+ 			"name": "EmploymentHistoryEditor1",
+ 			"id": "170",
+ 			"layout": {
+ 				"name": "LeftSideBar1",
+ 				"spaces": [{
+ 					"name": "Header",
+ 					"blocks": [{
+ 						"id": "1",
+ 						"component": {
+ 							"name": "Header1"
+ 						},
+ 						"subscriptions": [],
+ 						"settings": [{
+ 							"name": "showLeftSideBarToggleButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}, {
+ 							"name": "showLeftSideBarMinimiseButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}]
+ 					}]
+ 				}, {
+ 					"name": "Page",
+ 					"blocks": [{
+ 						"id": "2",
+ 						"component": {
+ 							"name": "EmploymentHistoryEditor1"
+ 						},
+ 						"subscriptions": ["Stepable"]
+ 					}, {
+ 						"id": "55334",
+ 						"component": {
+ 							"name": "StepIncrementer1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"id": "3",
+ 						"component": {
+ 							"name": "StepSelector1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "Footer",
+ 					"blocks": [{
+ 						"id": "4",
+ 						"component": {
+ 							"name": "Footer1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				}]
+ 			}
+ 		}
+ 		]
+ 	}
+ }

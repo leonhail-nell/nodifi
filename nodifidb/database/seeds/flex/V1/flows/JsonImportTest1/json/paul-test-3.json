@@ -1,0 +1,133 @@
+ {
+ 	"flow": {
+ 		"steps": [
+ 		 {
+ 			"name": "ResidentialHistoryEditor1",
+ 			"layout": {
+ 				"name": "DualSideBar1",
+ 				"spaces": [{
+ 					"name": "Header",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Header1"
+ 						},
+ 						"subscriptions": [],
+ 						"settings": [{
+ 							"name": "showLeftSideBarToggleButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}, {
+ 							"name": "showLeftSideBarMinimiseButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}]
+ 					}]
+ 				}, {
+ 					"name": "Page",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "ResidentialHistoryEditor1"
+ 						},
+ 						"subscriptions": ["Stepable"]
+ 					}, {
+ 						"component": {
+ 							"name": "StepIncrementer1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, 
+ 				{
+ 					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "HelloWorld1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				},
+ 				{
+ 					"name": "RightSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "StepSelector1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "Footer",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Footer1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				}
+ 				]
+ 			}
+ 		},
+ 		{
+ 			"name": "EmploymentHistoryEditor1",
+ 			"layout": {
+ 				"name": "DualSideBar1",
+ 				"spaces": [{
+ 					"name": "Header",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Header1"
+ 						},
+ 						"subscriptions": [],
+ 						"settings": [{
+ 							"name": "showLeftSideBarToggleButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}, {
+ 							"name": "showLeftSideBarMinimiseButton",
+ 							"value": true,
+ 							"context": "component"
+ 						}]
+ 					}]
+ 				}, {
+ 					"name": "Page",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "EmploymentHistoryEditor1"
+ 						},
+ 						"subscriptions": ["Stepable"]
+ 					}, {
+ 						"component": {
+ 							"name": "StepIncrementer1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, 
+ 				{
+ 					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "HelloWorld1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				},
+ 				{
+ 					"name": "RightSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "StepSelector1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "Footer",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Footer1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				}]
+ 			}
+ 		}
+ 		]
+ 	}
+ }

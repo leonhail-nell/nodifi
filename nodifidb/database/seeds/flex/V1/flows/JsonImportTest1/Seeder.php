@@ -22,18 +22,24 @@ class Seeder extends BaseSeeder {
 							'flows' => [
 								[
 								'slug' => 'json-import-test',
-								'description' => "Test import from json flow",
-								'controller' => null,
+								'description' => "Test import from json flow.",
 								'config' => 'json-import-test.json',
 								],
-/*
 								[
-								'slug' => 'paul-test',
-								'description' => "Test import from Paul's my-flow-app-59 test flow",
-								'controller' => null,
-								'config' => 'paul-test.json',
+								'slug' => 'paul-test-1',
+								'description' => "Test import from Paul's my-flow-app-59 test flow.",
+								'config' => 'paul-test-1.json',
 								],
-*/
+								[
+								'slug' => 'paul-test-2',
+								'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
+								'config' => 'paul-test-2.json',
+								],
+								[
+								'slug' => 'paul-test-3',
+								'description' => "Test import from Paul's my-flow-app-59 test flow. Steps and layouts changed.",
+								'config' => 'paul-test-3.json',
+								],
 							]
 						];
 	
@@ -79,7 +85,7 @@ class Seeder extends BaseSeeder {
 			    // flow.steps.layout
 			    
 				$layout = Layout::where('name', $stepData['layout']['name'])->firstOr(function () use ($data, $stepData) {
-				    $this->errorNotFoundInData("Layout", $data, $stepData['layout']['name']);
+				    $this->errorLayoutNotFoundInData($stepData['layout']['name'], $data);
 				});
 				$layout->steps()->save($step);
 				$layout->save();
@@ -89,7 +95,7 @@ class Seeder extends BaseSeeder {
 		    		foreach($stepData['layout']['spaces'] as $spaceData) {
 		    		
 		    			$space = Space::where('name', $spaceData['name'])->firstOr(function () use ($data, $spaceData) {
-						    $this->errorNotFoundInData("Space", $data, $spaceData['name']);
+						    $this->errorSpaceNotFoundInData($spaceData['name'], $data);
 						});
 		    			
 						// flow.steps.layout.spaces.blocks
@@ -106,37 +112,45 @@ class Seeder extends BaseSeeder {
 								// flow.steps.layout.spaces.blocks.component
 								
 								$component = Component::where('name', $blockData['component']['name'])->firstOr(function () use ($data, $blockData) {
-								    $this->errorNotFoundInData("Component", $data, $blockData['component']['name']);
+								    $this->errorComponentNotFoundInData($blockData['component']['name'], $data);
 								});
 								$component->blocks()->save($block);
 								$component->save();
 								
 								// flow.steps.layout.spaces.blocks.subscriptions
 								
-								foreach($blockData['subscriptions'] as $subscriptionName) {
+								if (isset($blockData['subscriptions'])) {
 									
-									$subscription = Subscription::where('name', $subscriptionName)->first();
-									
-									// IMPORTANT: do not use save(). The syncWithoutDetaching() method prevents duplicate pairings in the pivot table
-									
-									$subscription->blocks()->syncWithoutDetaching($block->id); 
-									$subscription->save();
-									
+									foreach($blockData['subscriptions'] as $subscriptionName) {
+										
+										$subscription = Subscription::where('name', $subscriptionName)->first();
+										
+										// IMPORTANT: do not use save(). The syncWithoutDetaching() method prevents duplicate pairings in the pivot table
+										
+										$subscription->blocks()->syncWithoutDetaching($block->id); 
+										$subscription->save();
+										
+									}
+								
 								}
 								
 								// flow.steps.layout.spaces.blocks.settings
 								
-								foreach($blockData['settings'] as $setting) {
-									
-									$setting = new Setting([
-															'name' 		=> $setting['name'],
-															'value' 	=> $setting['value'],
-															'context'	=> $setting['context'],
-															]);
-									
-									$setting->block()->associate($block); 
-									$setting->save();
-									
+								if (isset($blockData['settings'])) {
+								
+									foreach($blockData['settings'] as $setting) {
+										
+										$setting = new Setting([
+																'name' 		=> $setting['name'],
+																'value' 	=> $setting['value'],
+																'context'	=> $setting['context'],
+																]);
+										
+										$setting->block()->associate($block); 
+										$setting->save();
+										
+									}
+								
 								}
 						}
 						
@@ -165,8 +179,26 @@ class Seeder extends BaseSeeder {
 
     }
     
-    protected function errorNotFoundInData($type, $data, $name) {
-	    dd("Error: $type with name '$name' not found in database.", json_encode($data, JSON_PRETTY_PRINT));
+    /*
+    *
+    * error functions
+    *
+    */
+    
+    protected function errorLayoutNotFoundInData($name, $data) {
+	    $this->errorRecordNotFoundInData('Layout', $name, $data);
+    }
+    
+    protected function errorSpaceNotFoundInData($name, $data) {
+	    $this->errorRecordNotFoundInData('Space', $name, $data);
+    }
+    
+    protected function errorComponentNotFoundInData($name, $data) {
+	    $this->errorRecordNotFoundInData('Component', $name, $data);
+    }
+    
+    protected function errorRecordNotFoundInData($record, $name, $data) {
+	    dd("Error: $record with name '$name' not found in database.", json_encode($data, JSON_PRETTY_PRINT));
     }
     
 }
