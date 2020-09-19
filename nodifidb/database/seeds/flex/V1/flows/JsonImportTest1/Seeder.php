@@ -88,9 +88,11 @@ class Seeder extends BaseSeeder {
 		    			
 						// flow.steps.layout.spaces.blocks
 		    			
+		    			$blockIndex = 1;
+		    			
 						foreach($spaceData['blocks'] as $blockData) {
 							
-							$block = new Block();
+							$block = new Block(['order' => $blockIndex++]);
 							$block->step()->associate($step);
 							$block->space()->associate($space);
 							$block->save();
