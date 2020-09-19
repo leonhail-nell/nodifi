@@ -162,10 +162,12 @@ class TenantAdminController extends Controller
             '--id' => 1,
         ]);   
              
+/*
         \Artisan::call('flow:config', [
             '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
             '--id' => 2,
         ]); 
+*/
              
     }
 }

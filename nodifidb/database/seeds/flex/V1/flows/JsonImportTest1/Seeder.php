@@ -11,6 +11,7 @@ use App\Models\Flex\Setting;
 use App\Models\Flex\Layout;
 use App\Models\Flex\Subscription;
 use App\Models\Flex\Component;
+use App\Models\Flex\Space;
 
 class Seeder extends BaseSeeder {
 	
@@ -60,27 +61,53 @@ class Seeder extends BaseSeeder {
 	    				]);
 	    $flow->save();
 	    
-	    // steps
+	    // flow.steps
 	    	
 		$stepIndex = 1;		
 		
 	    foreach($data['config']['flow']['steps'] as $stepData) {
-		    
-		    // step
 		    
 	    	$step = new Step([
 	    					'name' 	=> $stepData['name'],
 	    					'index' => $stepIndex++,
 							]);
 			$step->flow()->associate($flow);
-		    
-			    // step.layout
+		    $step->save();
+
+			    // flow.steps.layout
 			    
 				$layout = Layout::where('name', $stepData['layout']['name'])->first();
-				$step->layout()->associate($layout);
-		    	$step->save();
-		    	
-		    	//
+				$layout->steps()->save($step);
+				$layout->save();
+						    	
+		    		// flow.steps.layout.spaces
+		    		
+		    		foreach($stepData['layout']['spaces'] as $spaceData) {
+		    		
+		    			$space = Space::where('name', $spaceData['name'])->first();
+		    			
+						// flow.steps.layout.spaces.blocks
+		    			
+						foreach($spaceData['blocks'] as $blockData) {
+							
+							$block = new Block();
+							$block->step()->associate($step);
+							$block->space()->associate($space);
+							$block->save();
+							
+								// flow.steps.layout.spaces.blocks.component
+								
+								$component = Component::where('name', $blockData['component']['name'])->first();
+								$component->blocks()->save($block);
+								$component->save();
+								
+								// flow.steps.layout.spaces.blocks.subscriptions
+								
+								
+								// flow.steps.layout.spaces.blocks.settings
+						}
+						
+		    		}
 						
 	    }
 	    

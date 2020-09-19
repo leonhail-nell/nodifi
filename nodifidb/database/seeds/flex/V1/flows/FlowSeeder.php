@@ -24,7 +24,7 @@ class FlowSeeder extends Seeder
 	    
         $this->call([
             Flex1Test1Seeder::class,
-            ConsumerAsset1Seeder::class,
+            // ConsumerAsset1Seeder::class,
             JsonImportTest1::class,
         ]);
     }
