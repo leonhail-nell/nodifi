@@ -9,11 +9,14 @@ use App\Models\Flex\Subscription;
 
 class BaseData {
 	
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUTS ARRAY. 
+    // IMPORTANT : DO NOT EVER TRUNCATE DATA OR DELETE RECORDS ON PRODUCTION - IDS MAY MISALIGN WITH REFERENCES
     //
-    // Existing ids must not shift (generated via auto increment). 
-    // DO NOT insert before or inbetween existing records.
-    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+    // Note for editing:
+    //
+    // You can safely put new records at any index in the arrays below (though unless there's a good reason, please append them to the end for better alignment wiht the database records).
+    // Existing records won't be touched (other than the layout_space pivot table).
+    // so even if the records in the arrays here change index, their existing autoincremented ids in the database remain untouched, so any references won't be affected.
+    // Please DO NOT change the below to reference indexes between the arrays (e.g. between LAYOUT_SPACE_MAPPING and LAYOUTS). This can also result in misalignemnt.
         
     const LAYOUTS = [
         ['name' => 'FullWidth1'],
@@ -21,12 +24,6 @@ class BaseData {
         ['name' => 'RightSideBar1'],
         ['name' => 'DualSideBar1'],
     ];
-    
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SPACES ARRAY. 
-    //
-    // Existing ids must not shift (generated via auto increment). 
-    // DO NOT insert before or inbetween existing records.
-    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
         
     const SPACES = [
         ['name' => 'Header'],
@@ -35,25 +32,13 @@ class BaseData {
         ['name' => 'LeftSideBar'],
         ['name' => 'RightSideBar'],
     ];
-    
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUT_SPACE_MAPPING ARRAY. 
-    //
-    // Existing ids must not shift (generated via auto increment).
-    // DO NOT insert before or inbetween existing records.
-    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const LAYOUT_SPACE_MAPPING = [
-        ['layout_idx' => 0, 'spaces' => [0, 1, 2]],
-        ['layout_idx' => 1, 'spaces' => [0, 1, 2, 3]],
-        ['layout_idx' => 2, 'spaces' => [0, 1, 2, 4]],
-        ['layout_idx' => 3, 'spaces' => [0, 1, 2, 3, 4]],
+        ['layout_name' => 'FullWidth1', 	'space_names' => ['Header', 'Footer', 'Page']],
+        ['layout_name' => 'LeftSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar']],
+        ['layout_name' => 'RightSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'RightSideBar']],
+        ['layout_name' => 'DualSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar', 'RightSideBar']],
     ];
-    
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE COMPONENTS ARRAY. 
-    //
-    // Existing ids must not shift (generated via auto increment). 
-    // DO NOT insert before or inbetween existing records.
-    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const COMPONENTS = [
         ['name' => 'HelloWorld1'],
@@ -70,12 +55,6 @@ class BaseData {
         ['name' => 'ResidentialHistoryEditor1'],
         ['name' => 'LoanEditor1'],
     ];
-    
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY. 
-    //
-    // Existing ids must not shift (generated via auto increment). 
-    // DO NOT insert before or inbetween existing records.
-    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const SUBSCRIPTIONS = [
         ['name' => 'Stepable'],
@@ -117,19 +96,26 @@ class BaseData {
 
     static function setLayoutSpace()
     {
+	    // we can safely truncate the pivot (it only contains references, not referenced values). 
+	    // This will prevent duplicates and then once reseeded, will give us a fresh and complete relationship set between Layouts ans Spaces as dictated by the LAYOUT_SPACE_MAPPING
+	    // It also allows us to correct mistakes in LAYOUT_SPACE_MAPPING, as all errors will be truncated ourt before the corrected re-seed.
+	    
+        \DB::table('flx1_layout_space')->truncate(); 
+        
         $mapping = SELF::LAYOUT_SPACE_MAPPING;
 
         foreach ($mapping as $map) {
-            $layout = SELF::layout($map['layout_idx']);
+	        
+	        $layout = Layout::where('name', $map['layout_name'])->first();
+	        
+	        foreach($map['space_names'] as $spaceName) {
+	        
+	        	$space = Space::where('name', $spaceName)->first();
+				
+				$layout->spaces()->save($space); 
+	        
+	        }
 
-            foreach ($map['spaces'] as $spaceIdx) {
-
-                $space = SELF::space($spaceIdx);
-                // prevent duplicates
-                if ($layout->spaces()->where('space_id', $space->id)->count() == 0) {
-                    $layout->spaces()->save($space);
-                }
-            }
         }
 
         return;
