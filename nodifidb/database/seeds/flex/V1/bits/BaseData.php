@@ -9,22 +9,25 @@ use App\Models\Flex\Subscription;
 
 class BaseData {
 	
-    // IMPORTANT : DO NOT EVER TRUNCATE DATA OR DELETE RECORDS ON PRODUCTION - IDS MAY MISALIGN WITH REFERENCES
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUTS ARRAY. 
     //
-    // Note for editing:
-    //
-    // You can safely put new records at any index in the arrays below (though unless there's a good reason, please append them to the end for better alignment wiht the database records).
-    // Existing records won't be touched (other than the layout_space pivot table).
-    // so even if the records in the arrays here change index, their existing autoincremented ids in the database remain untouched, so any references won't be affected.
-    // Please DO NOT change the below to reference indexes between the arrays (e.g. between LAYOUT_SPACE_MAPPING and LAYOUTS). This can also result in misalignemnt.
-        
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+         
     const LAYOUTS = [
         ['name' => 'FullWidth1'],
         ['name' => 'LeftSideBar1'],
         ['name' => 'RightSideBar1'],
         ['name' => 'DualSideBar1'],
     ];
-        
+    
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SPACES ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+      
     const SPACES = [
         ['name' => 'Header'],
         ['name' => 'Footer'],
@@ -32,13 +35,22 @@ class BaseData {
         ['name' => 'LeftSideBar'],
         ['name' => 'RightSideBar'],
     ];
-
+	
+	// NOTE: The order of the array elements in the LAYOUT_SPACE_MAPPING array isn't critical (it's just pivot data) 
+	// but unless you have a good reason, just append any new reocrds to the end, to keep in good habits.
+	
     const LAYOUT_SPACE_MAPPING = [
         ['layout_name' => 'FullWidth1', 	'space_names' => ['Header', 'Footer', 'Page']],
         ['layout_name' => 'LeftSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar']],
         ['layout_name' => 'RightSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'RightSideBar']],
         ['layout_name' => 'DualSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar', 'RightSideBar']],
     ];
+
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE COMPONENTS ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const COMPONENTS = [
         ['name' => 'HelloWorld1'],
@@ -55,6 +67,12 @@ class BaseData {
         ['name' => 'ResidentialHistoryEditor1'],
         ['name' => 'LoanEditor1'],
     ];
+    
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const SUBSCRIPTIONS = [
         ['name' => 'Stepable'],
@@ -96,12 +114,7 @@ class BaseData {
 
     static function setLayoutSpace()
     {
-	    // we can safely truncate the pivot (it only contains references, not referenced values). 
-	    // This will prevent duplicates and then once reseeded, will give us a fresh and complete relationship set between Layouts ans Spaces as dictated by the LAYOUT_SPACE_MAPPING
-	    // It also allows us to correct mistakes in LAYOUT_SPACE_MAPPING, as all errors will be truncated ourt before the corrected re-seed.
-	    
-        \DB::table('flx1_layout_space')->truncate(); 
-        
+	   
         $mapping = SELF::LAYOUT_SPACE_MAPPING;
 
         foreach ($mapping as $map) {
