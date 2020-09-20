@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Stancl\Tenancy\Tenant;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use App\Models\Flex\Flow;
 
 class TenantAdminController extends Controller
 {
@@ -156,31 +158,23 @@ class TenantAdminController extends Controller
         ]);
         
         // generate flow configs
-       
-        \Artisan::call('flow:config', [
-            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-            '--id' => 1,
-        ]);   
-             
-        \Artisan::call('flow:config', [
-            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-            '--id' => 2,
-        ]);    
-           
-        \Artisan::call('flow:config', [
-            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-            '--id' => 3,
-        ]);     
-           
-        \Artisan::call('flow:config', [
-            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-            '--id' => 4,
-        ]);     
-           
-        \Artisan::call('flow:config', [
-            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-            '--id' => 5,
-        ]); 
+        
+        $tenant = tenancy()->find($uuid);
+        
+        $flowIds = $tenant->run(function ($tenant) {
+	        
+	        return Flow::all()->pluck('id')->toArray();
+		    
+		});
+		
+		foreach($flowIds as $flowId) {
+		
+	        \Artisan::call('flow:config', [
+	            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
+	            '--id' => $flowId,
+	        ]);  
+        
+        }
              
     }
 }

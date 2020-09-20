@@ -3,6 +3,7 @@
 namespace Database\Seeds\Flex\V1\Flows\JsonImportTest1;
 
 use Illuminate\Database\Seeder as BaseSeeder;
+use Illuminate\Support\Facades\Log;
 use App\Http\Helpers\Console;
 use App\Models\Flex\Flow;
 use App\Models\Flex\Step;
