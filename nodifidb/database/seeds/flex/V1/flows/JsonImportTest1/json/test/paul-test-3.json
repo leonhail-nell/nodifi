@@ -1,113 +1,10 @@
  {
  	"flow": {
- 		"steps": [{
- 			"name": "EmploymentHistoryEditor1",
- 			"layout": {
- 				"name": "LeftSideBar1",
- 				"spaces": [{
- 					"name": "Header",
- 					"blocks": [{
- 						"component": {
- 							"name": "Header1"
- 						},
- 						"subscriptions": [],
- 						"settings": [{
- 							"name": "showLeftSideBarToggleButton",
- 							"value": true,
- 							"context": "component"
- 						}, {
- 							"name": "showLeftSideBarMinimiseButton",
- 							"value": true,
- 							"context": "component"
- 						}]
- 					}]
- 				}, {
- 					"name": "Page",
- 					"blocks": [{
- 						"component": {
- 							"name": "EmploymentHistoryEditor1"
- 						},
- 						"subscriptions": ["Stepable"]
- 					}, {
- 						"component": {
- 							"name": "StepIncrementer1"
- 						},
- 						"subscriptions": ["Navable"]
- 					}]
- 				}, {
- 					"name": "LeftSideBar",
- 					"blocks": [{
- 						"component": {
- 							"name": "StepSelector1"
- 						},
- 						"subscriptions": ["Navable"]
- 					}]
- 				}, {
- 					"name": "Footer",
- 					"blocks": [{
- 						"component": {
- 							"name": "Footer1"
- 						},
- 						"subscriptions": []
- 					}]
- 				}]
- 			}
- 		}, {
- 			"name": "PurchaseEditor1",
- 			"layout": {
- 				"name": "LeftSideBar1",
- 				"spaces": [{
- 					"name": "Header",
- 					"blocks": [{
- 						"component": {
- 							"name": "Header1"
- 						},
- 						"subscriptions": [],
- 						"settings": [{
- 							"name": "showLeftSideBarToggleButton",
- 							"value": true,
- 							"context": "component"
- 						}, {
- 							"name": "showLeftSideBarMinimiseButton",
- 							"value": true,
- 							"context": "component"
- 						}]
- 					}]
- 				}, {
- 					"name": "Page",
- 					"blocks": [{
- 						"component": {
- 							"name": "PurchaseEditor1"
- 						},
- 						"subscriptions": ["Stepable"]
- 					}, {
- 						"component": {
- 							"name": "StepIncrementer1"
- 						},
- 						"subscriptions": ["Navable"]
- 					}]
- 				}, {
- 					"name": "LeftSideBar",
- 					"blocks": [{
- 						"component": {
- 							"name": "StepSelector1"
- 						},
- 						"subscriptions": ["Navable"]
- 					}]
- 				}, {
- 					"name": "Footer",
- 					"blocks": [{
- 						"component": {
- 							"name": "Footer1"
- 						},
- 						"subscriptions": []
- 					}]
- 				}]
- 			}
- 		}, {
+ 		"steps": [
+ 		 {
  			"name": "ResidentialHistoryEditor1",
  			"layout": {
- 				"name": "LeftSideBar1",
+ 				"name": "DualSideBar1",
  				"spaces": [{
  					"name": "Header",
  					"blocks": [{
@@ -117,11 +14,11 @@
  						"subscriptions": [],
  						"settings": [{
  							"name": "showLeftSideBarToggleButton",
- 							"value": true,
+ 							"value": 1,
  							"context": "component"
  						}, {
  							"name": "showLeftSideBarMinimiseButton",
- 							"value": true,
+ 							"value": 1,
  							"context": "component"
  						}]
  					}]
@@ -138,8 +35,82 @@
  						},
  						"subscriptions": ["Navable"]
  					}]
- 				}, {
+ 				}, 
+ 				{
  					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "HelloWorld1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				},
+ 				{
+ 					"name": "RightSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "StepSelector1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "Footer",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Footer1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				}
+ 				]
+ 			}
+ 		},
+ 		{
+ 			"name": "EmploymentHistoryEditor1",
+ 			"layout": {
+ 				"name": "DualSideBar1",
+ 				"spaces": [{
+ 					"name": "Header",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Header1"
+ 						},
+ 						"subscriptions": [],
+ 						"settings": [{
+ 							"name": "showLeftSideBarToggleButton",
+ 							"value": 1,
+ 							"context": "component"
+ 						}, {
+ 							"name": "showLeftSideBarMinimiseButton",
+ 							"value": 1,
+ 							"context": "component"
+ 						}]
+ 					}]
+ 				}, {
+ 					"name": "Page",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "EmploymentHistoryEditor1"
+ 						},
+ 						"subscriptions": ["Stepable"]
+ 					}, {
+ 						"component": {
+ 							"name": "StepIncrementer1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, 
+ 				{
+ 					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "HelloWorld1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				},
+ 				{
+ 					"name": "RightSideBar",
  					"blocks": [{
  						"component": {
  							"name": "StepSelector1"
@@ -156,6 +127,7 @@
  					}]
  				}]
  			}
- 		}]
+ 		}
+ 		]
  	}
  }

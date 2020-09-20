@@ -14,11 +14,11 @@
  						"subscriptions": [],
  						"settings": [{
  							"name": "showLeftSideBarToggleButton",
- 							"value": true,
+ 							"value": 1,
  							"context": "component"
  						}, {
  							"name": "showLeftSideBarMinimiseButton",
- 							"value": true,
+ 							"value": 1,
  							"context": "component"
  						}]
  					}]
@@ -66,11 +66,11 @@
  						"subscriptions": [],
  						"settings": [{
  							"name": "showLeftSideBarToggleButton",
- 							"value": true,
+ 							"value": 1,
  							"context": "component"
  						}, {
  							"name": "showLeftSideBarMinimiseButton",
- 							"value": true,
+ 							"value": 1,
  							"context": "component"
  						}]
  					}]
@@ -119,11 +119,11 @@
  						"subscriptions": [],
  						"settings": [{
  							"name": "showLeftSideBarToggleButton",
- 							"value": true,
+ 							"value": 1,
  							"context": "component"
  						}, {
  							"name": "showLeftSideBarMinimiseButton",
- 							"value": true,
+ 							"value": 1,
  							"context": "component"
  						}]
  					}]
