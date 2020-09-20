@@ -8,8 +8,6 @@ use App\Models\Application\Kind;
 
 /**
  * This validator checks if the selected validatbale is the lowest depth kind.
- *
- * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
  */
 
 class ChildKindRequiredValidator extends Validator implements ValidatorInterface
@@ -17,16 +15,16 @@ class ChildKindRequiredValidator extends Validator implements ValidatorInterface
     
     protected $message;
 
-    public function validate($resource): bool
+    public function validate($resource, $validation_rule): bool
     {
         
         $passed = true;
         $fail_message = null;
         
-        if(isset($resource->kind))
+        if(isset($resource->kind)) // checks if resource has kind relationship
         {
             $kind = Kind::find($resource->kind->id);
-            $children = $kind->children()->pluck('name');
+            $children = $kind->children()->pluck('name'); // get all the children if it has
 
             $passed = $children->isEmpty();
             

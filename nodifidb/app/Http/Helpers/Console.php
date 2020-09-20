@@ -127,5 +127,33 @@ class Console
         self::info("Validator Result: $result", $debug);
         self::info("Expected Result: $expectedResult", $debug);
         self::assertion("Unit Test Result", ($result == $expectedResult), $debug);
+	}
+	
+	public static function logValidationsPassedResult($result, $expectedResult, $debug = false)
+	{
+		if (!$result) {
+			$result = "0 (Fail)";
+		} else {
+			$result = "1 (Pass)";
+		}
+
+		if (!$expectedResult) {
+			$expectedResult = "0 (Fail)";
+		} else {
+			$expectedResult = "1 (Pass)";
+		}
+
+        self::info("validations.passed", $debug);
+        self::info(" - Expected Result: $expectedResult", $debug);
+        self::info(" - Validator Result: $result", $debug);
+        self::assertion(" - Unit Test Result: ", ($result == $expectedResult), $debug);
+	}
+	
+	public static function logValidationsMessageResult($resultMessage, $expectedMessage, $debug = false)
+	{
+        self::info("validations.message", $debug);
+        self::info(" - Expected Result: $expectedMessage", $debug);
+        self::info(" - Validator Result: $resultMessage", $debug);
+        self::assertion(" - Unit Test Result: ", ($resultMessage === $expectedMessage), $debug);
     }
 }

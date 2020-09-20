@@ -6,6 +6,9 @@ use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use App\Http\Helpers\DataHelpers;
+
+use App\Models\Application\Kind;
 
 class ChildKindRequiredTest extends TenancyTestCase
 {
@@ -26,7 +29,9 @@ class ChildKindRequiredTest extends TenancyTestCase
     
     private $validatorPath = '\\App\\Nodifi\\ValidationEngine\\Validators\\';
     private $validatorName = 'ChildKindRequired';
-
+    private $validatableKindId = 17;
+    private $kindIds = [];
+    
     // This runs every for testFunction
     public function setUp(): void {
         parent::setUp();
@@ -41,14 +46,54 @@ class ChildKindRequiredTest extends TenancyTestCase
 
     // ****** Add your testFunctions here ******************************
 
-    public function testValidator() {
-        
+    public function testValidator()
+    {
         $resource = 'assets';
         $expectedResult = true;
         $validator = $this->getValidatorClass();
-        $record = FactoryHelpers::makeResource($resource);
+        
+        // $kindNew = FactoryHelpers::makeResource('kinds');
+        // $kindNew->parent_kind_id = 28;
+        // $kindNew->save();
+        
+        $kind = Kind::find($this->validatableKindId);
+        
+        $childrenKinds = $kind->children()->get();
+        
+        $kinds = $this->getKindsHierarchy($kind,$resource);
+        sort($this->kindIds);
         
         Console::logTitle($this->validatorName);
+        Console::logScenario("Kinds");
+        Console::log(json_encode($kinds, JSON_PRETTY_PRINT),false);
+        
+        foreach ($this->kindIds as $id) {
+            
+            $recordKind = Kind::find($id);
+            $record = FactoryHelpers::makeResource($resource);
+            $record->kind()->associate($recordKind)->save();
+            
+            $output = $this->makeOutput($record,$recordKind);
+            
+            $expectedResult = !$this->hasChildren($recordKind->children()->get());
+            $expectedMessage = $this->getExpectedMessage($resource,$expectedResult,$recordKind);
+            
+            $result = $validator->validate($record,null);
+            $resultMessage = $validator->message();
+            
+            Console::logScenario("Test $id - $resource with kind `$recordKind->name`");
+            Console::log(json_encode($output, JSON_PRETTY_PRINT), false);
+            
+            Console::logValidationsPassedResult($result, $expectedResult); // validations.passed
+            $passedAssertion = ($expectedResult == $result);
+            
+            Console::logValidationsMessageResult($resultMessage, $expectedMessage); // validations.message
+            $messageAssertion = ($resultMessage === $expectedMessage);
+            
+            $this->assertEquals($passedAssertion, $messageAssertion);
+            
+        }
+        
         
     }
 
@@ -67,5 +112,123 @@ class ChildKindRequiredTest extends TenancyTestCase
         $class = $this->validatorPath . $this->validatorName . 'Validator';
 
         return new $class();
+    }
+    
+    private function makeOutput($record,$kind)
+    {    
+        $children_ids = $this->getChildrenIds($kind);
+        
+        return [
+            $record->type => [
+                "id" => $record->id,
+                "kind_id" => $record->name,
+                "kind" => [
+                    "id" => $kind->id,
+                    "name" => $kind->name,
+                    "children_ids" => $children_ids
+                ]
+            ]
+        ];
+    }
+    
+    
+    private function getKindsHierarchy($parent)
+    {   
+        $ctr=0;
+        $kindData["kinds"] = [
+            "id" => $parent->id,
+            "name" => $parent->name,
+            "children" => []
+        ];
+        
+        $children = $parent->children()->get();
+        array_push($this->kindIds,$parent->id);
+        
+        foreach ($children as $child) {
+            if( $this->hasChildren($child->children()->get()) ){
+                $childData = [
+                    "id" => $child->id,
+                    "name" => $child->name,
+                    "children" => []
+                ];
+                $data = $this->getChildrenHierarchy($child,$childData);
+                array_push($this->kindIds,$child->id);
+            } else {
+                $data = [
+                    "id" => $child->id,
+                    "name" => $child->name,
+                    "children" => []
+                ];
+                if($ctr!=1){
+                    array_push($this->kindIds,$child->id);
+                    $ctr=1; 
+                }
+            }
+            array_push($kindData["kinds"]["children"],$data);
+        }
+        
+        return $kindData;
+    }
+    
+    private function getChildrenHierarchy($parent,$childrenData=array())
+    {   
+        $ctr=0;
+        $children = $parent->children()->get();
+        
+        foreach ($children as $child) {
+            if( $this->hasChildren($child->children()->get()) ){
+                $childData = [
+                    "id" => $child->id,
+                    "name" => $child->name,
+                    "children" => []
+                ];
+                $data = $this->getChildrenHierarchy($child,$childData);
+                array_push($this->kindIds,$child->id);
+            } else {
+                $data = [
+                    "id" => $child->id,
+                    "name" => $child->name,
+                    "children" => []
+                ];
+                if($ctr!=1){
+                    array_push($this->kindIds,$child->id);
+                    $ctr=1; 
+                }
+            }
+            array_push($childrenData['children'],$data);
+        }
+        
+        return $childrenData;
+    }
+    
+    private function getExpectedMessage($resource,$expectedResult,$kind){
+
+        $limit = 255; // this is the database field limit for validations.message. Please see App\Nodifi\ValidationEngine\Validators\Validator.php
+        if(!$expectedResult){
+            $children = $kind->children()->pluck('name');
+            $message = DataHelpers::maxString($limit, ucfirst($resource)." of kind `".$kind->name."` require a sub-selection of 1 of these kinds: `".$children->implode("`,`")."`");
+        } else {
+            $message = "Validation passed.";
+        }
+        
+        return $message;
+
+    }
+    
+    private function getChildrenIds($parent)
+    {
+        $childrenIds = $parent->children()->pluck('id');
+        if(!empty($childrenIds))
+            return $childrenIds;
+            
+        return [];
+    }
+    
+    private function hasChildren($children)
+    {   
+        if($children->isNotEmpty())
+            return true;
+        
+        return false;
     }
 }
