@@ -1,13 +1,11 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
+return array(
 
-$resourceType = 'people';
+    'resource' => 'people',
 
-return array([
-    'record_type' => Resources::getTable($resourceType),
-    'name' => class_basename(Resources::getClass($resourceType)),
-    'children' => array(
-        ['name' => 'Individual'],
-    )
-]);
+    // Head
+    ['id' => '1', 'name' => '' /* will be added in the seeder */],
+
+    ['id' => '2', 'parent_kind_id' => '1', 'name' => 'Individual'],
+);

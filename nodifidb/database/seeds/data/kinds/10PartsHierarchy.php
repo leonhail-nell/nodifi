@@ -1,24 +1,22 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
+return array(
 
-$resourceType = 'parts';
+    'resource' => 'parts',
 
-return array([
-    'record_type' => Resources::getTable($resourceType),
-    'name' => class_basename(Resources::getClass($resourceType)),
-    'children' => array(
-        [ 'name' => 'Applicant' ],
-        [ 'name' => 'Beneficial Owner' ],
-        [ 'name' => 'Director' ],
-        [ 'name' => 'Guarantor' ],
-        [ 'name' => 'Non-Borrowing Spouse' ],
-        [ 'name' => 'Partner' ],
-        [ 'name' => 'Purchaser - Sourcing' ],
-        [ 'name' => 'Reference - Accountant' ],
-        [ 'name' => 'Reference - Business' ],
-        [ 'name' => 'Reference - Landlord' ],
-        [ 'name' => 'Reference - Personal' ],
-        [ 'name' => 'Trustee' ],
-    )
-]);
+    // Head
+    ['id' => '1', 'name' => '' /* will be added in the seeder */],
+
+    ['id' => '2',  'parent_kind_id' => '1', 'name' => 'Applicant' ],
+    ['id' => '3',  'parent_kind_id' => '1', 'name' => 'Beneficial Owner' ],
+    ['id' => '4',  'parent_kind_id' => '1', 'name' => 'Director' ],
+    ['id' => '5',  'parent_kind_id' => '1', 'name' => 'Guarantor' ],
+    ['id' => '6',  'parent_kind_id' => '1', 'name' => 'Non-Borrowing Spouse' ],
+    ['id' => '7',  'parent_kind_id' => '1', 'name' => 'Partner' ],
+    ['id' => '8',  'parent_kind_id' => '1', 'name' => 'Purchaser - Sourcing' ],
+    ['id' => '9',  'parent_kind_id' => '1', 'name' => 'Reference - Accountant' ],
+    ['id' => '10', 'parent_kind_id' => '1', 'name' => 'Reference - Business' ],
+    ['id' => '11', 'parent_kind_id' => '1', 'name' => 'Reference - Landlord' ],
+    ['id' => '12', 'parent_kind_id' => '1', 'name' => 'Reference - Personal' ],
+    ['id' => '13', 'parent_kind_id' => '1', 'name' => 'Trustee' ],
+);

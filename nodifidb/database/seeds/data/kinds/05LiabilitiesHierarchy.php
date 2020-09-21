@@ -1,56 +1,43 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
+return array(
 
-$resourceType = 'liabilities';
+    'resource' => 'liabilities',
 
-return array([
-    'record_type' => Resources::getTable($resourceType),
-    'name' => class_basename(Resources::getClass($resourceType)),
-    'children' => array(
-        [
-            'name' => 'Cards & Credit',
-            'children' => array(
-                ['name' => 'Credit Card'],
-                ['name' => 'Fuel Card'],
-                ['name' => 'Line of Credit - Unsecured'],
-                ['name' => 'Overdraft'],
-                ['name' => 'Store Card'],
-            )
-        ],
-        [
-            'name' => 'Loan - Asset',
-            'children' => array(
-                ['name' => 'Car Loan'],
-                ['name' => 'Novated Lease'],
-                ['name' => 'Other Asset Loan'],
-            )
-        ],
-        [
-            'name' => 'Loan - Other',
-            'children' => array(
-                ['name' => 'Interest-Free (non-card)'],
-                ['name' => 'Loan as Guarantor'],
-                ['name' => 'Other Loan'],
-                ['name' => 'Pay-Day Loan'],
-                ['name' => 'Unsecured Personal Loan'],
-            )
-        ],
-        [
-            'name' => 'Loan - Real Estate',
-            'children' => array(
-                ['name' => 'Line of Credit - Secured'],
-                ['name' => 'Mortgage - Investment'],
-                ['name' => 'Mortgage - Owner Occupied'],
-            )
-        ],
-        [
-            'name' => 'Other Liability',
-            'children' => array(
-                ['name' => 'HECS-HELP'],
-                ['name' => 'Other Liability'],
-                ['name' => 'Outstanding Taxation'],
-            )
-        ],
-    )
-]);
+    // Head
+    ['id' => '1', 'name' => '' /* will be added in the seeder */],
+
+    // Cards & Credit family
+    ['id' => '2',  'parent_kind_id' => '1', 'name' => 'Cards & Credit'],
+    ['id' => '3',  'parent_kind_id' => '2', 'name' => 'Credit Card'],
+    ['id' => '4',  'parent_kind_id' => '2', 'name' => 'Fuel Card'],
+    ['id' => '5',  'parent_kind_id' => '2', 'name' => 'Line of Credit - Unsecured'],
+    ['id' => '6',  'parent_kind_id' => '2', 'name' => 'Overdraft'],
+    ['id' => '7',  'parent_kind_id' => '2', 'name' => 'Store Card'],
+
+    // Loan - Asset family
+    ['id' => '8',   'parent_kind_id' => '1', 'name' => 'Loan - Asset'],
+    ['id' => '9',   'parent_kind_id' => '8', 'name' => 'Car Loan'],
+    ['id' => '10',  'parent_kind_id' => '8', 'name' => 'Novated Lease'],
+    ['id' => '11',  'parent_kind_id' => '8', 'name' => 'Other Asset Loan'],
+
+    // Loan - Other family
+    ['id' => '12', 'parent_kind_id' => '1',  'name' => 'Loan - Other'],
+    ['id' => '13', 'parent_kind_id' => '12', 'name' => 'Interest-Free (non-card)'],
+    ['id' => '14', 'parent_kind_id' => '12', 'name' => 'Loan as Guarantor'],
+    ['id' => '15', 'parent_kind_id' => '12', 'name' => 'Other Loan'],
+    ['id' => '16', 'parent_kind_id' => '12', 'name' => 'Pay-Day Loan'],
+    ['id' => '17', 'parent_kind_id' => '12', 'name' => 'Unsecured Personal Loan'],
+
+    // Loan - Real Estate family
+    ['id' => '18', 'parent_kind_id' => '1',  'name' => 'Loan - Real Estate'],
+    ['id' => '19', 'parent_kind_id' => '18', 'name' => 'Line of Credit - Secured'],
+    ['id' => '20', 'parent_kind_id' => '18', 'name' => 'Mortgage - Investment'],
+    ['id' => '21', 'parent_kind_id' => '18', 'name' => 'Mortgage - Owner Occupied'],
+
+    // Other Liability family
+    ['id' => '22', 'parent_kind_id' => '1',  'name' => 'Other Liability'],
+    ['id' => '23', 'parent_kind_id' => '22', 'name' => 'HECS-HELP'],
+    ['id' => '24', 'parent_kind_id' => '22', 'name' => 'Other Liability'],
+    ['id' => '25', 'parent_kind_id' => '22', 'name' => 'Outstanding Taxation'],
+);

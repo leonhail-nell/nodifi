@@ -1,17 +1,15 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
+return array(
 
-$resourceType = 'loans';
+    'resource' => 'loans',
 
-return array([
-    'record_type' => Resources::getTable($resourceType),
-    'name' => class_basename(Resources::getClass($resourceType)),
-    'children' => array(
-        ['name' => 'Company'],
-        ['name' => 'Partnership'],
-        ['name' => 'Trust'],
-        ['name' => 'Individual'],
-        ['name' => 'Sole Trader'],
-    )
-]);
+    // Head
+    ['id' => '1', 'name' => '' /* will be added in the seeder */],
+
+    ['id' => '2', 'parent_kind_id' => '1', 'name' => 'Company'],
+    ['id' => '3', 'parent_kind_id' => '1', 'name' => 'Partnership'],
+    ['id' => '4', 'parent_kind_id' => '1', 'name' => 'Trust'],
+    ['id' => '5', 'parent_kind_id' => '1', 'name' => 'Individual'],
+    ['id' => '6', 'parent_kind_id' => '1', 'name' => 'Sole Trader'],
+);
