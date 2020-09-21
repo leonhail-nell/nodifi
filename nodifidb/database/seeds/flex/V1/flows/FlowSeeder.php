@@ -5,10 +5,6 @@
 * FlowSeeder
 *
 * IMPORTANT!
-*
-* DO NOT edit flows. DO NOT edit existing json data once the flow has been seeded on production. This can break references to existing record ids.
-*
-* IMPORTANT!
 * 
 * This seeder is additive. 
 * It will not replace any existing records (using flows.slug to check for exisiting). 
@@ -17,11 +13,9 @@
 * 
 * How to work with this seeder:
 *
-* This seeder seeds from json files declared in $data.
-*
-* To add a flow 	- create a json file (or duplicate and rename an existing one) then make a new entry in the $data to point to it
-* To edit a flow 	- DO NOT EDIT FLOWS. If you want to make an update to an existing flow, duplicate the json file into a new file, then make a new entry in the $data to point to it
-* To remove a flow 	- DO NOT REMOVE FLOWS.
+* This seeder seeds flows from json files. 
+* The json file paths are defined in BaseData.
+* See BaseData for for further details.
 * 
 * WIP - We will be introducing a versioning system so to help manage and reference flows.
 *
@@ -29,6 +23,7 @@
 *
 */
 
+use Database\Seeds\Flex\V1\Flows\Bits\BaseData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
 use App\Http\Helpers\Console;
@@ -43,57 +38,17 @@ use App\Models\Flex\Space;
 
 class FlowSeeder extends Seeder
 {
-	const DATA_PATH_WINDOWS = 'Database\Seeds\Flex\V1\Flows\JsonImportTest1\Json';
-	const DATA_PATH_LINUX 	= 'database/seeds/flex/V1/flows/JsonImportTest1/json';
+	const DATA_PATH_WINDOWS = 'Database\Seeds\Flex\V1\Flows\Json';
+	const DATA_PATH_LINUX 	= 'database/seeds/flex/V1/flows/json';
 	
-	protected $data = [
-						'flows' => [
-							[
-							'slug' => 'paul-test-1',
-							'description' => "Test import from Paul's my-flow-app-59 test flow.",
-							'config' => 'test/paul-test-1.json',
-							],
-							[
-							'slug' => 'paul-test-2',
-							'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
-							'config' => 'test/paul-test-2.json',
-							],
-
-							[
-							'slug' => 'paul-test-3',
-							'description' => "Test import from Paul's my-flow-app-59 test flow. Steps and layouts changed.",
-							'config' => 'test/paul-test-3.json',
-							],
-
-							[
-							'slug' => 'b2b-consumer-asset',
-							'description' => "B2B full application for consumer asset loans.",
-							'config' => 'b2b/b2b-consumer-asset.json',
-							],
-							[
-							'slug' => 'b2b-consumer-personal',
-							'description' => "B2B full application for consumer personal loans.",
-							'config' => 'b2b/b2b-consumer-personal.json',
-							],
-/*
-							[
-							'slug' => 'b2b-commercial-asset',
-							'description' => "B2B full application for commercial asset loans.",
-							'config' => 'b2b/b2b-commercial-asset.json',
-							],
-							[
-							'slug' => 'b2b-commercial-funding',
-							'description' => "B2B full application for commercial business funding loans.",
-							'config' => 'b2b/b2b-commercial-funding.json',
-							],
-*/
-						]
-					];
+	protected $data;
 						
     public function run()
     {
 		Log::debug("FlowSeeder: Start seed.");
 	    
+        $this->data = BaseData::flows();
+  
         $this->parseConfigJsonFilesToArrays();
         
         $this->createRecordsForAllFlows();
@@ -103,7 +58,7 @@ class FlowSeeder extends Seeder
     
     protected function createRecordsForAllFlows() {
 	    
-	    foreach($this->data['flows'] as $data) {
+	    foreach($this->data as $data) {
 	    	
 	    	$this->createRecordsForFlow($data);
 	    
@@ -246,7 +201,7 @@ class FlowSeeder extends Seeder
 	    
 	    $configs = [];
 	    
-	    foreach($this->data['flows'] as &$flow) {
+	    foreach($this->data as &$flow) {
 		    
 		    $jsonContents = file_get_contents($fullPath."/".$flow['config']);
 		    
