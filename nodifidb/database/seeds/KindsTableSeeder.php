@@ -56,6 +56,10 @@ class KindsTableSeeder extends Seeder
             $kind['id'] = "$prefix-" . $kind['id'];
             $kind['record_type'] = $record_type;
 
+            if (isset($kind['parent_kind_id'])){
+                $kind['parent_kind_id'] = "$prefix-" . $kind['parent_kind_id'];
+            }
+
             Kind::create($kind);
         }
     }
