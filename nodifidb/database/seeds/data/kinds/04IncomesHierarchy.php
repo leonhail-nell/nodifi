@@ -43,4 +43,5 @@ return array(
 
     ['id' => '28',  'parent_kind_id' => '1',  'name' => 'PAYG Employment'],
     ['id' => '29',  'parent_kind_id' => '1',  'name' => 'Self-Employed'],
+    ['id' => '30',  'parent_kind_id' => '1',  'name' => 'Business Income'],
 );
