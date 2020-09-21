@@ -34,7 +34,7 @@ class ConfigurationTest extends TestCase
 
         // currently the only flow in the config example that the database has
 
-        $flow = Flow::where('slug', 'flex-1-test-1')->first();
+        $flow = Flow::find(1);
 
         Storage::disk('local')->put($fileOutputPath, Flow::configuration($flow->id));
 
