@@ -41,6 +41,11 @@ class BaseData {
 	
 	const FLOWS = [
 					[
+					'slug' => 'phpunit-test-1',
+					'description' => "Original test flow (used to be flex-1-test-1). Used in unit tests.",
+					'config' => 'test/phpunit-test-1.json',
+					],
+					[
 					'slug' => 'paul-test-1',
 					'description' => "Test import from Paul's my-flow-app-59 test flow.",
 					'config' => 'test/paul-test-1.json',
@@ -65,6 +70,7 @@ class BaseData {
 					'description' => "B2B full application for consumer personal loans.",
 					'config' => 'b2b/b2b-consumer-personal.json',
 					],
+					
 				];
     
     public static function flows() {
