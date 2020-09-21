@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
 
 class Kind extends Model
@@ -114,5 +115,19 @@ class Kind extends Model
     public static function foreignKeyName()
     {
         return Kind::FOREIGN_KEY_NAME;
+    }
+
+    // * NOTE: We instead of having prefixed ids, what we can do is have UNIQUE CONSTRAINTS
+    // * https://tinyurl.com/y62984ay (Explanation)
+    // * https://tinyurl.com/y66cvwb6 (Laravel implementation)
+    public static function resource($name, $id)
+    {
+        $prefix = Resources::getReferencePrefix($name);
+        $id = "$prefix-" . strval($id);
+
+        return SELF::where([
+            'id' => $id,
+            'record_type' => $name
+        ])->first();
     }
 }
