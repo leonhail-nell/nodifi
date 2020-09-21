@@ -6,6 +6,7 @@ use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use Illuminate\Http\Resources\Json\Resource;
 
 class RelatedRequiredByKindsTest extends TenancyTestCase
 {
@@ -17,7 +18,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -52,7 +53,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $relationship = 'businesses';
         $min = 2;
         $max = 4;
-        $validatableKinds = ["14","16"];
+        $validatableKinds = ["10-14","10-16"];
 
         $rule->resource  = $resource;
         $rule->strict    = '0';
@@ -86,7 +87,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $kinds = Resources::getClass('kinds');
 
         $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::find(14))->save();
+        $passingRecord->kind()->associate($kinds::resource('assets', 14))->save();
 
         for($count = 1; $count <= $min + 1; $count++)
         {
@@ -109,14 +110,14 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         Console::logScenario("Passing scenario - testing validatable kind(s) other than kind(s) $validatable_kinds_string [validation should pass, as validatable does not match a kind]");
 
         $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::find(18))->save();
+        $passingRecord->kind()->associate($kinds::resource('expenses', 18))->save();
 
 /*
-		
+
 		// In this test, we're testing that validatables pass unconditionally (if they do not match any kinds in the validatable.kind data)
 		// So to isolate this logic, we want the test to otherwise fail, hence we do not add any related resources.
 		// e.g. even though the validator is expecting min 2 of resources (and this validatable has 0), the validatable is not of the kind that is under validation, so it passes by default.
-		
+
         for($count = 1; $count <= $min + 1; $count++)
         {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
@@ -143,7 +144,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         Console::logScenario("Failing scenario - testing for validatable kind(s) $validatable_kinds_string related.min [Has less than $min related records]");
 
         $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::find(14))->save();
+        $failingRecord->kind()->associate($kinds::resource('assets', 14))->save();
 
         for($count = 1; $count <= $min - 1; $count++)
         {
@@ -166,7 +167,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         Console::logScenario("Failing scenario - testing for validatable kind(s) $validatable_kinds_string related.max [Has more than $max related records]");
 
         $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::find(14))->save();
+        $failingRecord->kind()->associate($kinds::resource('assets', 14))->save();
 
         for($count = 1; $count <= $max + 1; $count++)
         {

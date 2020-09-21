@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Kind extends Model
 {
+    public $incrementing = false;
+
     protected $fillable = [
         'name',
         'parent_kind_id',

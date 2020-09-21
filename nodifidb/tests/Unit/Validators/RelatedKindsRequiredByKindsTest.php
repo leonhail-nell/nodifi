@@ -17,7 +17,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -50,9 +50,9 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
         $resource = 'assets';
         $relatedResource = 'incomes';
         $relationship = 'incomes';
-        $validatableKinds = ['2', '6', '7', '13', '15', '17', '32'];
-        $relatedKinds = ['89', '102', '103', '104', '110', '111'];
-        $wrongRelatedKinds = ['55', '56', '57', '58', '59', '60'];
+        $validatableKinds = ['10-3', '10-4', '10-5', '10-8', '10-9', '10-10', '10-11'];
+        $relatedKinds = ['12-3', '12-4', '12-5', '12-6', '12-7', '12-8'];
+        $wrongRelatedKinds = ['1-2', '2-2', '3-2', '4-2', '5-2', '6-2'];
         $min = 2;
         $max = 4;
 
@@ -93,7 +93,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
         );
 
         $passingRecord = FactoryHelpers::makeResource($resource);
-        $passingRecord->kind()->associate($kinds::find(2))->save();
+        $passingRecord->kind()->associate($kinds::resource('assets', 3))->save();
 
         for($count = 1; $count < $max; $count++)
         {
@@ -124,7 +124,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
         );
 
         $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::find(6))->save();
+        $failingRecord->kind()->associate($kinds::resource('assets', 4))->save();
 
         for($count = 1; $count < $max; $count++)
         {
@@ -152,7 +152,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
         );
 
         $failingRecord = FactoryHelpers::makeResource($resource);
-        $failingRecord->kind()->associate($kinds::find(6))->save();
+        $failingRecord->kind()->associate($kinds::resource('assets', 5))->save();
 
         for($count = 1; $count <= $max + 1; $count++)
         {
