@@ -42,7 +42,7 @@ class BaseData {
 	const FLOWS = [
 					[
 					'slug' => 'phpunit-test-1',
-					'description' => "Original test flow (used to be flex-1-test-1). Used in unit tests.",
+					'description' => "Do not remove. Is original test flow (used to be flex-1-test-1). Used in unit tests.",
 					'config' => 'test/phpunit-test-1.json',
 					],
 					[
