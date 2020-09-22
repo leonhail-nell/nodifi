@@ -66,18 +66,18 @@ return array(
     ['id' => '45', 'parent_kind_id' => '1',  'name' => 'Real Estate - Construction'],
 
     // Insurance - GAP Cover family
-    ['id' => '46', 'parent_kind_id' => '1',  'name' => 'Insurance - GAP Cover'],
-    ['id' => '47', 'parent_kind_id' => '46', 'name' => 'GAP Option 1' ],
-    ['id' => '48', 'parent_kind_id' => '46', 'name' => 'GAP Option 2' ],
-    ['id' => '49', 'parent_kind_id' => '46', 'name' => 'GAP Option 3' ],
-    ['id' => '50', 'parent_kind_id' => '46', 'name' => 'GAP Option 4' ],
+    // ['id' => '46', 'parent_kind_id' => '1',  'name' => 'Insurance - GAP Cover'],
+    // ['id' => '47', 'parent_kind_id' => '46', 'name' => 'GAP Option 1' ],
+    // ['id' => '48', 'parent_kind_id' => '46', 'name' => 'GAP Option 2' ],
+    // ['id' => '49', 'parent_kind_id' => '46', 'name' => 'GAP Option 3' ],
+    // ['id' => '50', 'parent_kind_id' => '46', 'name' => 'GAP Option 4' ],
 
     // Insurance - CCI Cover family
-    ['id' => '51', 'parent_kind_id' => '1',  'name' => 'Insurance - CCI Cover'],
-    ['id' => '52', 'parent_kind_id' => '51', 'name' => 'Loan Termination Insurance' ],
-    ['id' => '53', 'parent_kind_id' => '51', 'name' => 'Loan Protection Insurance' ],
+    // ['id' => '51', 'parent_kind_id' => '1',  'name' => 'Insurance - CCI Cover'],
+    // ['id' => '52', 'parent_kind_id' => '51', 'name' => 'Loan Termination Insurance' ],
+    // ['id' => '53', 'parent_kind_id' => '51', 'name' => 'Loan Protection Insurance' ],
 
     // Insurance - Warranty family
-    ['id' => '54', 'parent_kind_id' => '1',  'name' => 'Insurance - Warranty'],
-    ['id' => '55', 'parent_kind_id' => '54', 'name' => 'Warranty Product' ],
+    // ['id' => '54', 'parent_kind_id' => '1',  'name' => 'Insurance - Warranty'],
+    // ['id' => '55', 'parent_kind_id' => '54', 'name' => 'Warranty Product' ],
 );
