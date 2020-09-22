@@ -42,7 +42,7 @@ class Expense extends Model
      */
     protected $casts = [
         'id'                           => 'integer',
-        'kind_id'                      => 'integer',
+        'kind_id'                      => 'string',
         'lead_expense_type'            => 'string',
         'expense_group'                => 'string',
         'payment_amount'               => 'double',
@@ -146,7 +146,7 @@ class Expense extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -155,7 +155,7 @@ class Expense extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Expense::FOREIGN_KEY_NAME;
