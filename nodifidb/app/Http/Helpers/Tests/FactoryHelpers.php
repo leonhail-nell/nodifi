@@ -51,4 +51,8 @@ class FactoryHelpers
 
         return $part;
     }
+
+    static function getRandomRecords($resource, $filter = [], $count = 1) {
+        return Resources::getRandomRecords($resource, $filter, $count);
+    }
 }

@@ -17,12 +17,14 @@ return array(
         'name' => 'mortgage_owner_occupied_asset_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["59", "60"]],
+            "validatable" => [
+                "kinds" => [ "11-6", "11-7" ]
+            ],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["16"]
+                "kinds" => [ "10-16" ]
             ]
         ]
     ],
@@ -34,12 +36,12 @@ return array(
         'name' => 'mortgage_line_credit_secured_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["59"]],
+            "validatable" => ["kinds" => ["11-6"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["135","137"]
+                "kinds" => ["13-19","13-21"]
             ]
         ]
     ],
@@ -51,12 +53,12 @@ return array(
         'name' => 'credit_card_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["64"]],
+            "validatable" => ["kinds" => ["11-11"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["119"]
+                "kinds" => ["13-3"]
             ]
         ]
     ],
@@ -68,12 +70,12 @@ return array(
         'name' => 'fuel_card_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["65"]],
+            "validatable" => ["kinds" => ["11-12"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["120"]
+                "kinds" => ["13-4"]
             ]
         ]
     ],
@@ -85,12 +87,12 @@ return array(
         'name' => 'line_credit_unsecured_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["66"]],
+            "validatable" => ["kinds" => ["11-13"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["121"]
+                "kinds" => ["13-5"]
             ]
         ]
     ],
@@ -102,12 +104,12 @@ return array(
         'name' => 'overdraft_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["67"]],
+            "validatable" => ["kinds" => ["11-14"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["122"]
+                "kinds" => ["13-6"]
             ]
         ]
     ],
@@ -119,12 +121,12 @@ return array(
         'name' => 'store_card_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["68"]],
+            "validatable" => ["kinds" => ["11-15"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["123"]
+                "kinds" => ["13-7"]
             ]
         ]
     ],
@@ -136,12 +138,12 @@ return array(
         'name' => 'dummy',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["71","73"]],
+            "validatable" => ["kinds" => ["11-18","11-20"]],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["33"]
+                "kinds" => ["10-33"]
             ]
         ]
     ],
@@ -153,12 +155,12 @@ return array(
         'name' => 'car_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["71"]],
+            "validatable" => ["kinds" => ["11-18"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["125"]
+                "kinds" => ["13-9"]
             ]
         ]
     ],
@@ -170,12 +172,12 @@ return array(
         'name' => 'novated_lease_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["73"]],
+            "validatable" => ["kinds" => ["11-20"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["126"]
+                "kinds" => ["13-10"]
             ]
         ]
     ],
@@ -187,17 +189,17 @@ return array(
         'name' => 'other_asset_loan_equipment_assets_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["74"]],
+            "validatable" => ["kinds" => ["11-21"]],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
                 "max" => 1,
                 "kinds" => [
-                    "18", "19", "20", "21", "22",
-                    "23", "24", "25", "26", "28",
-                    "29", "35", "36", "37", "39",
-                    "40", "41", "42", "43", "44",
-                    "45", "46", "47", "48", "49"
+                    "10-18", "10-19", "10-20", "10-21", "10-22",
+                    "10-23", "10-24", "10-25", "10-26", "10-28",
+                    "10-29", "10-35", "10-36", "10-37", "10-39",
+                    "10-40", "10-41", "10-42", "10-43", "10-44",
+                    "10-45", "10-46", "10-47", "10-48", "10-49"
                 ]
             ]
         ]
@@ -210,12 +212,12 @@ return array(
         'name' => 'other_asset_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["74"]],
+            "validatable" => ["kinds" => ["11-21"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["127"]
+                "kinds" => ["13-11"]
             ]
         ]
     ],
@@ -227,12 +229,12 @@ return array(
         'name' => 'interest_free_finance_interest_free_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["76"]],
+            "validatable" => ["kinds" => ["11-23"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["129"]
+                "kinds" => ["13-13"]
             ]
         ]
     ],
@@ -244,12 +246,12 @@ return array(
         'name' => 'loan_as_guarantor_investment_property_asset_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["77", "82"]],
+            "validatable" => ["kinds" => ["11-24", "11-29"]],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["14", "16"]
+                "kinds" => ["10-14", "10-16"]
             ]
         ]
     ],
@@ -261,12 +263,12 @@ return array(
         'name' => 'loan_as_guarantor_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["77"]],
+            "validatable" => ["kinds" => ["11-24"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["130"]
+                "kinds" => ["13-14"]
             ]
         ]
     ],
@@ -278,12 +280,12 @@ return array(
         'name' => 'other_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["78"]],
+            "validatable" => ["kinds" => ["11-25"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["131"]
+                "kinds" => ["13-15"]
             ]
         ]
     ],
@@ -295,12 +297,12 @@ return array(
         'name' => 'pay_day_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["79"]],
+            "validatable" => ["kinds" => ["11-26"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["132"]
+                "kinds" => ["13-16"]
             ]
         ]
     ],
@@ -312,12 +314,12 @@ return array(
         'name' => 'unsecured_personal_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["80"]],
+            "validatable" => ["kinds" => ["11-27"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["133"]
+                "kinds" => ["13-17"]
             ]
         ]
     ],
@@ -329,12 +331,12 @@ return array(
         'name' => 'line_credit_secured_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["82"]],
+            "validatable" => ["kinds" => ["11-29"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["135"]
+                "kinds" => ["13-19"]
             ]
         ]
     ],
@@ -346,12 +348,12 @@ return array(
         'name' => 'mortgage_investment_investment_property_asset_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["83"]],
+          "validatable" => ["kinds" => ["11-30"]],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["14"]
+                "kinds" => ["10-14"]
             ]
         ]
     ],
@@ -363,12 +365,12 @@ return array(
         'name' => 'mortgage_investment_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["83"]],
+          "validatable" => ["kinds" => ["11-30"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["136"]
+                "kinds" => ["13-20"]
             ]
         ]
     ],
@@ -380,12 +382,12 @@ return array(
         'name' => 'hecs_help_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["85"]],
+            "validatable" => ["kinds" => ["11-32"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["139"]
+                "kinds" => ["13-23"]
             ]
         ]
     ],
@@ -397,12 +399,12 @@ return array(
         'name' => 'other_expense_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["86"]],
+            "validatable" => ["kinds" => ["11-33"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["140"]
+                "kinds" => ["13-24"]
             ]
         ]
     ],
@@ -414,12 +416,12 @@ return array(
         'name' => 'outstanding_taxation_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["87"]],
+            "validatable" => ["kinds" => ["11-34"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["141"]
+                "kinds" => ["13-25"]
             ]
         ]
     ],
@@ -433,10 +435,10 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "56","57","58","59","60","61","62",
-                "64","65","66","67","68","69","71",
-                "73","74","76","77","78","79","80",
-                "82","83","85","86","87"
+                "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
+                "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-18",
+                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
+                "11-29", "11-30", "11-32", "11-33", "11-34"
             ]
         ]
     ],
@@ -450,10 +452,10 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "56","57","58","59","60","61","62",
-                "64","65","66","67","68","69","71",
-                "73","74","76","77","78","79","80",
-                "82","83","85","86","87"
+                "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
+                "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-18",
+                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
+                "11-29", "11-30", "11-32", "11-33", "11-34"
             ]
         ]
     ],
@@ -467,10 +469,10 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "56","57","58","59","60","61","62",
-                "64","65","66","67","68","71",
-                "73","74","76","77","78","79","80",
-                "82","83","85","86","87"
+                "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
+                "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
+                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
+                "11-29", "11-30", "11-32", "11-33", "11-34"
             ]
         ]
     ],
@@ -484,10 +486,10 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "56","57","58","59","60","61","62",
-                "64","65","66","67","68","71",
-                "73","74","76","77","78","79","80",
-                "82","83","85","86","87"
+                "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
+                "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
+                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
+                "11-29", "11-30", "11-32", "11-33", "11-34"
             ]
         ]
     ],
@@ -501,9 +503,9 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "59","64","65","66","67","68",
-                "71","73","74","76","77",
-                "78","79","80","82","83"
+                "11-6",  "11-11", "11-12", "11-13", "11-14", "11-15",
+                "11-18", "11-20", "11-21", "11-23", "11-24", "11-25",
+                "11-26", "11-27", "11-29", "11-30"
             ]
         ]
     ],
@@ -521,7 +523,11 @@ return array(
                 "conditions" =>  [
                     [
                         "field" => "kind.id",
-                        "value" => ["59","64","65","66","67","68","69","71","73","74","76","77","78","79","80","82","83"],
+                        "value" => [
+                            "11-6",  "11-11", "11-12", "11-13", "11-14", "11-15",
+                            "11-16", "11-18", "11-20", "11-21", "11-23", "11-24",
+                            "11-25", "11-26", "11-27", "11-29", "11-30"
+                        ],
                         "operator" => "eq"
                     ],
                     [
@@ -555,9 +561,9 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "64","65","66","67","68","71",
-                "73","74","76","77","78","79","80",
-                "82","83","85","86","87"
+                "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
+                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26",
+                "11-27", "11-29", "11-30", "11-32", "11-33", "11-34"
             ]
         ]
     ],
@@ -569,7 +575,7 @@ return array(
         'name' => 'living_food_and_clothing_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -579,7 +585,7 @@ return array(
         'name' => 'living_transport_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -589,7 +595,7 @@ return array(
         'name' => 'living_utilities_and_rates_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -599,7 +605,7 @@ return array(
         'name' => 'living_lifestyle_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -609,7 +615,7 @@ return array(
         'name' => 'living_tv_and_communications_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -619,7 +625,7 @@ return array(
         'name' => 'living_child_care_fees_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -629,7 +635,7 @@ return array(
         'name' => 'living_family_maintenance_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -639,7 +645,7 @@ return array(
         'name' => 'living_insurance_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -649,7 +655,7 @@ return array(
         'name' => 'living_education_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ],
     [
         'resource' => $resource,
@@ -659,6 +665,6 @@ return array(
         'name' => 'living_other_living_expenses_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["69"]]
+        'data' => ["kinds" => [ "11-16" ]]
     ]
 );

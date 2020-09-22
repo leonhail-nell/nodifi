@@ -17,12 +17,14 @@ return array(
         'name' => 'commercial_child_parts_reference_business_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["143", "144", "145", "147"]],
+            "validatable" => [
+                "kinds" => [ "2-2", "2-3", "2-4", "2-6" ]
+            ],
             "related" => [
                 "relationship" => "childParts",
                 "min" => 1,
                 "max" => null,
-                "kinds" => ["219"]
+                "kinds" => [ "3-10" ]
             ]
         ]
     ],
@@ -36,7 +38,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["143", "144", "145", "146", "147"]
+            "kinds" => [ "2-2", "2-3", "2-4", "2-5", "2-6" ]
         ]
     ],
 
@@ -49,7 +51,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["143", "144", "145", "146", "147"]
+            "kinds" => [ "2-2", "2-3", "2-4", "2-5", "2-6" ]
         ]
     ],
 
@@ -62,7 +64,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["143", "144", "145", "146", "147"]
+            "kinds" => [ "2-2", "2-3", "2-4", "2-5", "2-6" ]
         ]
     ],
 
@@ -75,7 +77,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["143", "144", "145", "146", "147"]
+            "kinds" => [ "2-2", "2-3", "2-4", "2-5", "2-6" ]
             ]
     ],
 
@@ -88,7 +90,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["143", "144", "145", "146", "147"]
+            "kinds" => [ "2-2", "2-3", "2-4", "2-5", "2-6" ]
         ]
     ],
 
@@ -101,7 +103,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["143", "144", "145", "146", "147"]
+            "kinds" => [ "2-2", "2-3", "2-4", "2-5", "2-6" ]
         ]
     ],
 
@@ -114,7 +116,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["143", "144", "145", "146", "147"]
+            "kinds" => [ "2-2", "2-3", "2-4", "2-5", "2-6" ]
         ]
     ]
 );

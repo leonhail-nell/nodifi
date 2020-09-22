@@ -425,7 +425,8 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('fields', function (Blueprint $table) {
-            $table->string('id', 30)->unique();
+            $table->increments('id');
+            // $table->string('id', 30)->unique();
             $table->string('record_type');
             $table->string('name');
             $table->string('label');
@@ -456,7 +457,8 @@ class CreateFamTables extends Migration
 
         Schema::create('validation_rules', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('field_id', 30)->nullable();
+            $table->unsignedInteger('field_id')->nullable();
+            // $table->string('field_id', 30)->nullable();
             $table->string('resource');
             $table->tinyInteger('strict');
             $table->string('level');
@@ -469,7 +471,8 @@ class CreateFamTables extends Migration
 
         Schema::create('validations', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('field_id', 30)->nullable();
+            $table->unsignedInteger('field_id')->nullable();
+            // $table->string('field_id', 30)->nullable();
             $table->string('validatable_type')->nullable();
             $table->integer('validatable_id')->nullable();
             $table->integer('application_id')->unsigned()->nullable();
