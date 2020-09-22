@@ -6,7 +6,7 @@ class CommonHelpers
 {
     static function randomize($data, $limit = null, $customFormatFn = null)
     {
-        if (empty($data)) return [];
+        if (count($data) === 0) return [];
 
         $limit = is_null($limit) ? count($data) : min(count($data), $limit);
         $count = mt_rand(1, $limit);

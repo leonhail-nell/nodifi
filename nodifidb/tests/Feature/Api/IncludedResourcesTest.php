@@ -17,7 +17,7 @@ class IncludedResourcesTest extends TestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = '';
+    protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
     // Set to true if you encouter it.
     protected $persistentConnection = true;
@@ -68,11 +68,6 @@ class IncludedResourcesTest extends TestCase
 
             $content = json_decode($response->content());
             $assertion = isset($content->included) && $this->hasRelationship($content->included);
-
-            if (!$assertion) {
-                Console::alert("Intermittent Bug Debug");
-                dump($this->resource, $this->resourceRecord->id, $content);
-            }
 
             Console::info('Content Payload:', false);
             Console::dump($content, false);

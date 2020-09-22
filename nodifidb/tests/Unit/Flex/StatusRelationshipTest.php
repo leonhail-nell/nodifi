@@ -5,7 +5,7 @@ namespace Tests\Unit\Flex;
 use Tests\TestCase;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use FlowStepStatusSeeder, FlexSeeder, Database\Seeds\Flex\V1\Flows\Flex1Test1\Seeder as Fl1T1Seeder;
+use FlowStepStatusSeeder, FlexSeeder, FlowSeeder as Fl1T1Seeder;
 
 use App\Models\Application\Application;
 use App\Http\Helpers\Console;

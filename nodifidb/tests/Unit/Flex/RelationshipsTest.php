@@ -2,27 +2,31 @@
 
 namespace Tests\Unit\Flex;
 
-use Tests\TestCase;
-
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithoutMiddleware;
-use Illuminate\Database\Eloquent\Factory as EloquentFactory;
-use Faker\Generator as FakerGenerator;
-
-use App\Models\Flex\Flow;
-use App\Models\Flex\Step;
-use App\Models\Flex\Layout;
-use App\Models\Flex\Block;
-use App\Models\Flex\Space;
-use App\Models\Flex\Component;
-use App\Models\Flex\Subscription;
-
+use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 
-class RelationshipsTest extends TestCase
+class RelationshipsTest extends TenancyTestCase
 {
-    use RefreshDatabase;
+    // See other Variables in Parent Class
+
+	/**
+     * Can be set to refresh / delete
+     * null - recreates database. basically cleans it up
+     * retain - retains data
+     * delete - deletes tenant and database
+     */
+    protected $databaseSetting = null;
+    // Sometimes there's an issue where there are too many db connections,
+    // Set this to true if you encouter it.
+    protected $persistentConnection = false;
+    // Add other seeders to be run on tenant here
+    protected $seeders = [];
+
+    // This runs every for testFunction
+    public function setUp(): void {
+        parent::setUp();
+    }
 
     private static $flows;
     private static $steps;
@@ -32,12 +36,8 @@ class RelationshipsTest extends TestCase
     private static $components;
     private static $subscriptions;
 
-    public function setUp(): void
-    {
-        parent::setUp();
-
-        $this->artisan('migrate', ['--path' => 'database/migrations/tenant']);
-
+    // Add any one time initializations here
+    protected function init() {
         self::$flows         = factory(Resources::getClass('flows'), 2)->create();
         self::$steps         = factory(Resources::getClass('steps'), 6)->create();
         self::$layouts       = factory(Resources::getClass('layouts'), 2)->create();
@@ -46,6 +46,12 @@ class RelationshipsTest extends TestCase
         self::$components    = factory(Resources::getClass('components'), 2)->create();
         self::$subscriptions = factory(Resources::getClass('subscriptions'), 2)->create();
     }
+
+    public function testStart() {
+        $this->start();
+    }
+
+    // ****** Add your testFunctions here ******************************
 
     public function testFlowSteps() {
         self::$flows[0]->steps()->save(self::$steps[0]);
@@ -143,5 +149,11 @@ class RelationshipsTest extends TestCase
         Console::assertion("Block-Subscription", $assertion, false);
 
         $this->assertTrue($assertion);
+    }
+
+    // ************************************************************
+
+    public function testEnd() {
+        $this->end();
     }
 }

@@ -1,0 +1,80 @@
+<?php
+
+/*
+*
+* BaseData (for use in FlowSeeder)
+*
+* IMPORTANT!
+*
+* ONCE A FLOW IS ON PRODUCTION 
+*
+* DO NOT edit existing flows. This can break references to existing record ids.
+* - DO NOT edit existing json data once the flow has been seeded on production. 
+* - DO NOT change the json file that a flow uses.
+*
+* To add a flow:
+* Create a new json file (or duplicate and rename an existing one) then make a new entry in the FLOWS const to point to it
+*
+* To edit a flow:
+* DO NOT EDIT FLOWS ON PRODUCTION. 
+* If you want to make an update to an existing flow, duplicate the json file into a new file, then make a new entry in the FLOWS const to point to it.
+*
+* To remove a flow:
+* DO NOT REMOVE FLOWS ON PRODUCTION. 
+* 
+* PRE-PRODUCTION DEVELOPEMENT 
+* 
+* If you are working on a flow that HAS NOT YET BEEN DEPLOYED TO PRODUCTION, and you want to refesh its seeding, 
+* the FlowSeeder wont allow this because it won't let you change existing flows. 
+* However, you can go into the database and delete the seeded 'flows' record (this will cascade delete the supporting table records also, steps, blocks etc)
+* You can then make updates to the json or FLOWS config and re-seed as if it were a new flow.
+* 
+* WIP - We will be introducing a versioning system so to help manage and reference flows.
+*
+* Read more here: https://positivegroup.atlassian.net/browse/FLEX1-854
+*
+*/
+
+namespace Database\Seeds\Flex\V1\Flows\Bits;
+
+class BaseData {
+	
+	const FLOWS = [
+					[
+					'slug' => 'phpunit-test-1',
+					'description' => "Do not remove. Is original test flow (used to be flex-1-test-1). Used in unit tests.",
+					'config' => 'test/phpunit-test-1.json',
+					],
+					[
+					'slug' => 'paul-test-1',
+					'description' => "Test import from Paul's my-flow-app-59 test flow.",
+					'config' => 'test/paul-test-1.json',
+					],
+					[
+					'slug' => 'paul-test-2',
+					'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
+					'config' => 'test/paul-test-2.json',
+					],
+					[
+					'slug' => 'paul-test-3',
+					'description' => "Test import from Paul's my-flow-app-59 test flow. Steps and layouts changed.",
+					'config' => 'test/paul-test-3.json',
+					],
+					[
+					'slug' => 'b2b-consumer-asset',
+					'description' => "B2B full application for consumer asset loans.",
+					'config' => 'b2b/b2b-consumer-asset.json',
+					],
+					[
+					'slug' => 'b2b-consumer-personal',
+					'description' => "B2B full application for consumer personal loans.",
+					'config' => 'b2b/b2b-consumer-personal.json',
+					],
+					
+				];
+    
+    public static function flows() {
+	    
+	    return self::FLOWS;
+    } 
+}

@@ -37,7 +37,7 @@ $factory->afterCreating(ValidationRule::class, function ($resource) {
     $resource->validations()->save($validation);
 
     // belongsTo
-    $resource->field()->associate(Helper::makeResource('fields'));
+    $resource->field()->associate(Helper::getRandomRecords('fields'));
 
     // belongsToMany
     $resource->flows()->save(Helper::makeResource('flows'));

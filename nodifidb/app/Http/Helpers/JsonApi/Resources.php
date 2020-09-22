@@ -4,6 +4,7 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\GroupTenantHelpers;
+use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\User;
@@ -183,5 +184,16 @@ class Resources
             $lastThreeChars = substr($field, -3);
             return $lastThreeChars === '_id';
         });
+    }
+
+    static function getRandomRecords($resource, $filter = [], $count = 1)
+    {
+        $resourceClass = self::getClass($resource);
+
+        $records = $resourceClass::where($filter)->get();
+
+        $randomRecord = CommonHelpers::randomize($records, $count);
+
+        return array_pop($randomRecord);
     }
 }

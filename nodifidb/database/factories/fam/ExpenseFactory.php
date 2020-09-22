@@ -33,7 +33,9 @@ $factory->afterCreating(Expense::class, function ($resource) {
     // belongsTo
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
-    $resource->kind()->associate(Helper::makeResource('kinds'));
+    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
+        'record_type' => 'expenses'
+    ]));
 
     // morphedByMany
     $resource->businesses()->save(Helper::makeResource('businesses'));

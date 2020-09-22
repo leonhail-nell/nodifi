@@ -17,12 +17,12 @@ return array(
         'name' => 'partnership_child_parts_partner_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["52"]],
+            "validatable" => ["kinds" => [ "5-3" ]],
             "related" => [
                 "relationship" => "childParts",
                 "min" => 1,
                 "max" => null,
-                "kinds" => ["216"]
+                "kinds" => [ "3-7" ]
             ]
         ]
     ],
@@ -35,7 +35,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["51", "52", "53"]
+            "kinds" => [ "5-2", "5-3", "5-4" ]
         ]
     ],
     [
@@ -47,7 +47,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["52", "53"]
+            "kinds" => [ "5-3", "5-4" ]
         ]
     ],
     [
@@ -59,7 +59,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["51", "52", "53"]
+            "kinds" => [ "5-2", "5-3", "5-4" ]
         ]
     ],
     [
@@ -76,7 +76,7 @@ return array(
                 "conditions" =>  [
                     [
                         "field" => "kind.id",
-                        "value" => ["51"],
+                        "value" => [ "5-2" ],
                         "operator" => "eq"
                     ],
                     [
@@ -114,7 +114,7 @@ return array(
                 "conditions" =>  [
                     [
                         "field" => "kind.id",
-                        "value" => ["51","52","53"],
+                        "value" => [ "5-2","5-3","5-4" ],
                         "operator" => "eq"
                     ],
                     [
@@ -147,7 +147,7 @@ return array(
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["51"]
+            "kinds" => [ "5-2" ]
         ]
     ]
 

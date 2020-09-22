@@ -27,7 +27,9 @@ $factory->afterCreating(Liability::class, function ($resource) {
 
     // belongsTo
     $resource->application()->associate(Helper::makeResource('applications'));
-    $resource->kind()->associate(Helper::makeResource('kinds'));
+    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
+        'record_type' => 'liabilities'
+    ]));
 
     // morphedByMany
     $resource->businesses()->save(Helper::makeResource('businesses'));
