@@ -26,6 +26,12 @@ class Flow extends FlexModel
     }
 
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated() {
         return [
             'steps'        => null,
@@ -45,12 +51,12 @@ class Flow extends FlexModel
     public function stepStatuses() {
         return $this->hasManyThrough("$this->modelPath\StepStatus", "$this->modelPath\Step");
     }
-    
+
     public function validationRules()
     {
         return $this->belongsToMany('\App\Models\Application\ValidationRule','flx1_flow_validation_rule');
     }
-    
+
     public function fields()
     {
         return $this->belongsToMany('\App\Models\Application\Field','field_flx1_flow');

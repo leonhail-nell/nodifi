@@ -14,15 +14,21 @@ class FlowStatus extends FlexModel
      * @var string
      */
     protected $table = "{prefix}flow_statuses";
-    
+
     protected const FOREIGN_KEY_NAME = 'flow_status_id';
-    
+
     public static function foreignKeyName()
     {
         return FlowStatus::FOREIGN_KEY_NAME;
     }
-    
 
+
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated() {
         return [
             'application'  => null,

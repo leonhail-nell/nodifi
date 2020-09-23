@@ -24,6 +24,12 @@ class StepStatus extends FlexModel
         return StepStatus::FOREIGN_KEY_NAME;
     }
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated() {
         return [
             'flowStatus'  => 'flow-status',

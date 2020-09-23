@@ -17,14 +17,20 @@ class Step extends FlexModel
      * @var array
      */
     protected $fillable = [/* 'flow_id', 'layout_id',  */'index', 'name'];
-    
+
     protected const FOREIGN_KEY_NAME = 'step_id';
-    
+
     public static function foreignKeyName()
     {
         return Step::FOREIGN_KEY_NAME;
     }
-    
+
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated() {
         return [
             'blocks'   => null,

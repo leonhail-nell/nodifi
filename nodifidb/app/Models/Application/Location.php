@@ -44,12 +44,18 @@ class Location extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'location_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
         ];
     }
-    
+
     public static function foreignKeyName()
     {
         return Location::FOREIGN_KEY_NAME;
