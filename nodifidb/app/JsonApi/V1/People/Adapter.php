@@ -49,17 +49,28 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function businesses()
+    // ! [FLEX1-569]
+    // protected function parentBusinesses()
+    // {
+    //     return $this->morphMany(
+    //         $this->hasMany('parentBusinesses')
+    //     );
+    // }
+
+    // protected function parentLoans()
+    // {
+    //     return $this->morphMany(
+    //         $this->hasMany('parentLoans')
+    //     );
+    // }
+
+    protected function parentParts()
     {
-        return $this->morphMany(
-            $this->hasMany('parentBusinesses')
-        );
+        return $this->hasMany();
     }
 
-    protected function loans()
+    public function kind()
     {
-        return $this->morphMany(
-            $this->hasMany('parentLoans')
-        );
+        return $this->belongsTo();
     }
 }

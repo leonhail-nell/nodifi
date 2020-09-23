@@ -13,4 +13,9 @@ class Adapter extends BaseAdapter
     {
         return $this->belongsTo();
     }
+
+    protected function kind()
+    {
+        return $this->belongsTo();
+    }
 }

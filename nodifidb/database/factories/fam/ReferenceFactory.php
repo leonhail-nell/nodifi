@@ -4,6 +4,7 @@
 
 use App\Models\Application\Reference;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use Faker\Generator as Faker;
 
 $factory->define(Reference::class, function (Faker $faker) {
@@ -12,7 +13,7 @@ $factory->define(Reference::class, function (Faker $faker) {
         'email' => $faker->email,
         'is_business' => $faker->randomElement(['yes', 'no']),
         'phone' => $faker->phoneNumber,
-        'date' => $faker->dateTime(),
+        'date' => $faker->date(),
         'relationship' => $faker->word,
     ];
 });
@@ -26,7 +27,9 @@ $factory->afterCreating(Reference::class, function ($resource) {
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
     // morphedByMany
-    $resource->parentLoans()->save(Helper::makeResource('loans'));
+    // ! [FLEX1-569]
+    // $resource->parentLoans()->save(Helper::makeResource('loans'));
+    $resource->parentParts()->save(FactoryHelpers::makePart('parent', 'loans'));
 
     $resource->save();
 });

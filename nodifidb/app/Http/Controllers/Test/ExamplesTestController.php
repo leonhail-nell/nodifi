@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Test;
 
 use App\Tenant;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
@@ -11,7 +12,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Address;
 use App\Models\Application\Income;
 
-class ExamplesController extends Controller
+class ExamplesTestController extends Controller
 {
 
     /**

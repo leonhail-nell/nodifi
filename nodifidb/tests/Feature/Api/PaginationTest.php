@@ -46,7 +46,7 @@ class PaginationTest extends TestCase
         $assertion  =   $page->{'per-page'} == self::DEFAULT_PAGE_SIZE &&
                         $page->{'current-page'} == self::DEFAULT_PAGE_NUMBER;
 
-        Console::assertion('Pagination Default', $assertion);
+        Console::assertion('Pagination Default', $assertion, false);
 
         return $assertion;
     }
@@ -82,7 +82,9 @@ class PaginationTest extends TestCase
         $assertion  =   $page->{'per-page'} == $assertSizeValue &&
                         $page->{'current-page'} == $assertPageNumber;
 
-        Console::assertion('Pagination with Args', $assertion);
+        Console::assertion('Pagination with Args', $assertion, false);
+        Console::info('Page Property:', false);
+        Console::dump(CommonHelpers::jsonToArray($page), false);
 
         $this->content = $content;
 
@@ -93,8 +95,11 @@ class PaginationTest extends TestCase
     {
         $assertion = true;
 
-        if (!property_exists($this->content, 'links')) {
+        if (!property_exists($this->content, 'links'))
+        {
             $assertion = false;
+
+            Console::warning('No Page Links');
         }
         else
         {
@@ -104,11 +109,13 @@ class PaginationTest extends TestCase
                 !property_exists($links, 'next') && !property_exists($links, 'prev')) {
                 $assertion = false;
             }
+
+            Console::info('Page Links:', false);
+            Console::dump(CommonHelpers::jsonToArray($links), false);
         }
 
-        Console::assertion('Pagination Links', $assertion);
+        Console::assertion('Pagination Links', $assertion, false);
 
         return $assertion;
     }
-
 }

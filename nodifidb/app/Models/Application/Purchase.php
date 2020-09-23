@@ -100,7 +100,7 @@ class Purchase extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-
+    
     /**
      * Return kind attached
      */
@@ -108,6 +108,15 @@ class Purchase extends Model
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
+    }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
     
     public static function foreignKeyName()

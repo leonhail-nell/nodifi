@@ -14,6 +14,7 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $middleware = [
+        \Fruitcake\Cors\HandleCors::class,
         \App\Http\Middleware\CheckForMaintenanceMode::class,
         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
         \App\Http\Middleware\TrimStrings::class,
@@ -65,6 +66,7 @@ class Kernel extends HttpKernel
         'headers' => \App\Http\Middleware\Headers::class,
         'group.tenants' => \App\Http\Middleware\GroupTenants::class,
         'resource.validate' => \App\Http\Middleware\Validation::class,
+        'env.not.prod' => \App\Http\Middleware\EnvNotProd::class,
     ];
 
     /**

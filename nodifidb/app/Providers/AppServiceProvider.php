@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Config;
 class AppServiceProvider extends ServiceProvider
 {
 	CONST MODEL_PATH_WINDOWS = 'App\Models\Models.php';
-	CONST MODEL_PATH_LINUX 	= 'app/models\models.php';
+	CONST MODEL_PATH_LINUX 	= 'app/Models/models.php';
 
     /**
      * Register any application services.

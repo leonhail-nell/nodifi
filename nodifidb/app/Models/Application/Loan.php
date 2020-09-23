@@ -76,10 +76,12 @@ class Loan extends Model
     {
         return [
             'application' => null,
-            'businesses'  => null,
-            'people'      => null,
-            'references'  => null,
+            // ! [FLEX1-569]
+            // 'businesses'  => null,
+            // 'people'      => null,
+            // 'references'  => null,
             'kind'        => null,
+            'childParts'  => 'child-parts',
         ];
     }
 
@@ -88,52 +90,58 @@ class Loan extends Model
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
-
-    /*
-        // dave note : disabling this for now. Thinking we will just store types as strings. Will be subject to testing.
-
-        public function type()
-        {
-            return $this->belongsTo('\App\Type');
-        }
-    */
-
     /**
      * Return businesses attached as children to this loan
      */
-    public function businesses()
-    {
-        return $this->morphToMany('\App\Models\Application\Business', 'businessable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function businesses()
+    // {
+    //     return $this->morphToMany('\App\Models\Application\Business', 'businessable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return people attached as children to this loan
      */
-    public function people()
-    {
-        return $this->morphToMany('\App\Models\Application\Person', 'personable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function people()
+    // {
+    //     return $this->morphToMany('\App\Models\Application\Person', 'personable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return references attached as children to this loan
      */
-    public function references()
-    {
-        return $this->morphToMany('\App\Models\Application\Reference', 'referenceable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function references()
+    // {
+    //     return $this->morphToMany('\App\Models\Application\Reference', 'referenceable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return kind attached
-     */
+    */
 
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
     
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+
+    public function childParts() {
+        return $this->morphMany('App\Models\Application\Part', 'parent_partable');
+    }
+
     public static function foreignKeyName()
     {
         return Loan::FOREIGN_KEY_NAME;

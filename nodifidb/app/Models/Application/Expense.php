@@ -147,6 +147,15 @@ class Expense extends Model
         return $this->belongsTo('\App\Models\Application\Kind');
     }
     
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+    
     public static function foreignKeyName()
     {
         return Expense::FOREIGN_KEY_NAME;

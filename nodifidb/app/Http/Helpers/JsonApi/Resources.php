@@ -93,12 +93,17 @@ class Resources
         return $configPath;
     }
 
-    static function getClass($name)
+    static function getClass($name, $shorthand = false)
     {
         $class = config(self::getConfig($name) . ".class");
 
         if (!isset($class)) {
             Console::alert("Model Class for [$name] not found in config. Please check model.php file.");
+        }
+
+        if ($shorthand) {
+            $class = explode('\\', $class);
+            $class = $class[count($class) - 1];
         }
 
         return $class;
@@ -178,5 +183,13 @@ class Resources
         }
 
         return $aliases;
+    }
+
+    static function getFkFields($resource)
+    {
+        return self::getTableColumns($resource, function($field) {
+            $lastThreeChars = substr($field, -3);
+            return $lastThreeChars === '_id';
+        });
     }
 }

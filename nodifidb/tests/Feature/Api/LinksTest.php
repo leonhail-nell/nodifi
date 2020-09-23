@@ -5,6 +5,7 @@ namespace Tests\Feature\Api;
 use Tests\Feature\Api\TestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class LinksTest extends TestCase
 {
@@ -39,7 +40,7 @@ class LinksTest extends TestCase
 
         // $this->assertTrue($assertion);
 
-        Console::assertion("Top Level Links doesnt seem to be supported in package. Automatically Passing", true);
+        Console::assertion("Top Level Links doesnt seem to be supported in package. Automatically Passing", true, false);
         $this->assertTrue(true);
     }
 
@@ -49,7 +50,12 @@ class LinksTest extends TestCase
 
         $assertion = property_exists($data, 'links') && $data->links->self;
 
-        Console::assertion('Resource Level Links', $assertion);
+        if ($assertion) {
+            Console::info("Links:", false);
+            Console::dump(CommonHelpers::jsonToArray($data->links->self), false);
+        }
+
+        Console::assertion('Resource Level Links', $assertion, false);
 
         $this->assertTrue($assertion);
     }
@@ -64,15 +70,45 @@ class LinksTest extends TestCase
         }
         else
         {
-            $relationships = $data->relationships;
-
             $related = Resources::getRelatedAliases($resource);
 
-            // get first relationship from getRelated function
-            $relationship = $relationships->{array_key_first($related)};
+            if (empty($related)) {
+                $assertion = false;
 
-            $assertion = property_exists($relationship, 'links') && $relationship->links->self;
-            Console::assertion('Resource relationship', $assertion);
+                Console::warning("No related functions found. Please check your eloquent model.");
+            }
+            else
+            {
+                $relationships = $data->relationships;
+
+                $relationshipsLog = [];
+                $assertion = true;
+
+                foreach($related as $relationship => $alias)
+                {
+                    if (!property_exists($relationships, $relationship))
+                    {
+                        Console::warning("$relationship relationship does not exist on $resource. Please check api, schema, and adapter files.");
+
+                        $assertion = false;
+                    }
+                    else
+                    {
+                        $data = $relationships->$relationship;
+
+                        if (!property_exists($data, 'links') && !property_exists($data->links, 'self')) {
+                            $assertion = false;
+                        }
+
+                        $relationshipsLog[$relationship] = $data->links->self;
+                    }
+                }
+
+                Console::info('Links:', false);
+                Console::dump($relationshipsLog, false);
+            }
+
+            Console::assertion('Resource relationship', $assertion, false);
         }
 
         $this->assertTrue($assertion);

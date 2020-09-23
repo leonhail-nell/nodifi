@@ -29,7 +29,7 @@ class TestLocalFieldFlowSeeder extends Seeder
         ['name' => 'financial_institution_required'],
         ['name' => 'make_required'],
         ['name' => 'model_required'],
-        ['name' => 'year_required'],
+        ['name' => 'year_of_manufacture_required'],
         ['name' => 'other_institution_conditionally_required']
     ];
 

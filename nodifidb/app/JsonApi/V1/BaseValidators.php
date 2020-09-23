@@ -3,12 +3,12 @@
 namespace App\JsonApi\V1;
 
 use App\Http\Helpers\JsonApi\ValidatorsHelpers as Helper;
-use App\Models\Application\ValidationRule;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedFilterParameters;
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedIncludePaths;
 use CloudCreativity\LaravelJsonApi\Contracts\ContainerInterface;
 use CloudCreativity\LaravelJsonApi\Factories\Factory;
+use CloudCreativity\LaravelJsonApi\Rules\AllowedSortParameters;
 
 class BaseValidators extends AbstractValidators
 {
@@ -29,6 +29,7 @@ class BaseValidators extends AbstractValidators
      *      the allowed fields, an empty array for none allowed, or null to allow all fields.
      */
     protected $allowedSortParameters = null;
+    protected $blacklistedSortingParameters = [];
 
     /**
      * The filters a client is allowed send.
@@ -37,6 +38,7 @@ class BaseValidators extends AbstractValidators
      *      the allowed filters, an empty array for none allowed, or null to allow all.
      */
     protected $allowedFilteringParameters = null;
+    protected $blacklistedFilteringParameters = [];
 
     protected $rules = [];
 
@@ -77,7 +79,7 @@ class BaseValidators extends AbstractValidators
     {
         $default = [
             'page.number' => 'filled|numeric|min:1',
-            'page.size' => 'filled|numeric|between:1,100',
+            'page.size' => 'filled|numeric|between:1,500', // the max here is so we can grab entire tables of reference data in 1 request (like the 'kinds' resource)
         ];
 
         return array_merge($default, $this->queryRules);
@@ -94,12 +96,22 @@ class BaseValidators extends AbstractValidators
     }
 
     /**
-     * Get a rule for the allowed filtering parameters.
+     * Get a rule for the allowed sort parameters.
      *
-     * @return AllowedFilterParameters
+     * @return AllowedSortParameters
      */
-    protected function allowedFilteringParameters(): AllowedFilterParameters
+    protected function allowedSortParameters(): AllowedSortParameters
     {
-        return new AllowedFilterParameters(Helper::getAllowedFilteringParameters($this->resourceType));
+        return new AllowedSortParameters(Helper::getAllowedSortParameters($this->resourceType, $this->blacklistedSortingParameters));
     }
+
+    /**
+    * Get a rule for the allowed filtering parameters.
+    *
+    * @return AllowedFilterParameters
+    */
+   protected function allowedFilteringParameters(): AllowedFilterParameters
+   {
+       return new AllowedFilterParameters(Helper::getAllowedFilteringParameters($this->resourceType, $this->blacklistedFilteringParameters));
+   }
 }

@@ -15,13 +15,15 @@ class CreateValidationsTable extends Migration
     {
         Schema::create('validations', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('validatable_type');
-            $table->integer('validatable_id');
-            $table->integer('application_id')->unsigned();
-            $table->integer('validation_rule_id')->unsigned();
+            $table->integer('field_id')->unsigned()->nullable();
+            $table->string('validatable_type')->nullable();
+            $table->integer('validatable_id')->nullable();
+            $table->integer('application_id')->unsigned()->nullable();
+            $table->integer('validation_rule_id')->unsigned()->nullable();
             $table->string('rule_resource');
             $table->string('rule_name');
             $table->string('rule_level');
+            $table->string('status');
             $table->boolean('passed');
             $table->string('message');
             $table->timestamps();

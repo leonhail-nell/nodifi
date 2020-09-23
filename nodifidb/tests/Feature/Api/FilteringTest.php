@@ -7,6 +7,7 @@ use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
+use CloudCreativity\LaravelJsonApi\Pagination\Page;
 
 class FilteringTest extends TestCase
 {
@@ -16,10 +17,11 @@ class FilteringTest extends TestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting;
+    protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
     // Set to true if you encouter it.
     protected $persistentConnection = true;
+    private $debug = false;
 
     private $resource;
     private $filters;
@@ -29,126 +31,98 @@ class FilteringTest extends TestCase
     {
         $this->resource = $resource;
 
-        $resourceClass = Resources::getClass($resource);
-        factory($resourceClass, 5)->create();
+        $this->filteringResponse();
+        $this->noFk();
+    }
 
-        $this->data = $resourceClass::all();
-        $this->filters = $this->buildFilters($this->getRandFields());
+    private function filteringResponse()
+    {
+        factory(Resources::getClass($this->resource), 5)->create();
 
-        $assertion = $this->filterTest() && $this->foreignKeyIsNotAllowed();
+        // GET Random Fields for filtering
+        $blacklist = config("test.tests.flex-api-filtering.settings.blacklist.{$this->resource}") ?: [];
+        $filteringParams = ValidatorsHelpers::getAllowedFilteringParameters($this->resource, array_merge(['id'], $blacklist));
+        $filteringParams = CommonHelpers::randomize($filteringParams, 4);
+
+        // Get Data for filter query param
+        $fields = CommonHelpers::arr_str_replace('-', '_', $filteringParams, 'values');
+        $model = Resources::getModel($this->resource);
+
+        $records = $model::selectRaw('`' . implode('`,`', $fields) . '`')->limit(mt_rand(1, 3))->get();
+
+        $filterData = [];
+        foreach($records as $record)
+        {
+            $record = $record->toArray();
+
+            foreach($record as $field => $value) {
+                $field = str_replace('_', '-', $field);
+                $filterData[$field][] = $value;
+            }
+        }
+
+        $filterQuery = [];
+        foreach($filterData as $field => $values) {
+            $filterQuery[] = "filter[$field]=" . urlencode(implode(',', $values));
+        }
+
+        $filterQueryParam = implode('&', $filterQuery);
+
+        // Perform api request
+        $response = $this->getRequest($this->resource, null, $filterQueryParam);
+        $data = json_decode($response->content())->data;
+
+        $assertion = true;
+        foreach($filterData as $field => $values) {
+            foreach($data as $record)
+            {
+                if (!CommonHelpers::hasAttributes(json_decode($response->content()))) continue;
+
+                $value = $record->attributes->$field;
+
+                if (!in_array($value, $values)) {
+                    Console::info("Field [$field] value [$value] not in query param", $this->debug);
+                    $assertion = false;
+                    break;
+                }
+            }
+        }
+
+        $output = Commonhelpers::printableArr(CommonHelpers::formatAPIResponse($response, $filteringParams));
+        Console::log($output, $this->debug);
+
+        Console::assertion("Filtering Query Param", $assertion, $this->debug);
 
         $this->assertTrue($assertion);
     }
 
-    private function filterTest()
+    private function noFk()
     {
-        list($testData, $requestParam) = $this->filters;
+        $foreignKeys = Resources::getFkFields($this->resource);
+        $foreignKeys = CommonHelpers::arr_str_replace('_', '-', $foreignKeys, 'values');
 
-        $response = $this->getRequest($this->resource, null, $requestParam);
-        try {
-            $data = json_decode($response->content())->data;
-        } catch(\Exception $ex) {
-            Console::warning($response->content());
+        $assertion = false;
+
+        if (empty($foreignKeys)) {
+            $assertion = true;
         }
-
-        $status = 'passing';
-        $debugData = [];
-
-        foreach ($data as $row)
+        else
         {
-            $debugValues['id'] = $row->id;
-            $attributes = $row->attributes;
-
-            foreach ($testData as $field => $values)
-            {
-                if ($field !== 'id' && !property_exists($attributes, $field)) {
-                    dump('Field not Found: ' . $field, 'In Attributes:', $attributes);
-                    return false;
-                }
-
-                $debugValues[$field] = ($field != 'id') ? $attributes->$field : $row->id;
-
-                if (!in_array($debugValues[$field], $values)) {
-                    $status = 'failing';
-                }
+            $filterQuery = [];
+            foreach($foreignKeys as $field) {
+                $filterQuery[] = "filter[$field]=1";
             }
 
-            $debugData[] = $debugValues;
-        }
+            $filterQueryParam = implode(',', $filterQuery);
+            $response = $this->getRequest($this->resource, null, $filterQueryParam);
+            $content = json_decode($response->content());
 
-        $assertion = ($status == 'passing') ? true : false;
-
-        Console::assertion("Filtering Call", $assertion);
-        Console::info("Queried Data:");
-        dump($debugData);
-        Console::info("");
-
-        return $assertion;
-    }
-
-    private function foreignKeyIsNotAllowed()
-    {
-        $fkFields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
-
-        // no foreign keys for table
-        if (empty($fkFields)) {
-            Console::info("Passing Automatically. No Foreign keys Found.");
-            return true;
-        }
-
-        $fields = CommonHelpers::randomize($fkFields, 2);
-        $response = $this->getRequest($this->resource, null, $this->buildFilters($fields)[1]);
-        $content = json_decode($response->content());
-
-        Console::info("\nForeign Keys: "); dump($fkFields);
-
-        if (property_exists($content, 'message')) {
-            $message = $content->message;
-
-            if (strpos($message, "Filter parameter") !== FALSE && strpos($message, "not allowed")) {
-                Console::assertion("Foreign key use is disabled", true);
-                return true;
+            if (isset($content->exception) && strpos($content->message, 'Filter parameter') !== false) {
+                $assertion = true;
             }
         }
 
-        dump($content);
-
-        return false;
-    }
-
-    private function buildFilters($fields)
-    {
-        $filters = [];
-        foreach($fields as $field)
-        {
-            $randRow = rand(1, 3);
-
-            $strFilter = [];
-            while($randRow > 0)
-            {
-                $value = $this->data[$randRow--]->$field;
-
-                if (is_null($value)) {
-                    continue;
-                }
-
-                $filters[$field][] = $value;
-                $strFilter[] = urlencode($value);
-            }
-
-            $filters['str'][] = "filter[$field]=" . implode(',', $strFilter);
-        }
-
-        $strFilter = implode('&', $filters['str']);
-        unset($filters['str']);
-
-        return [$filters, $strFilter];
-    }
-
-    private function getRandFields()
-    {
-        $fields = ValidatorsHelpers::getAllowedFilteringParameters($this->resource);
-
-        return CommonHelpers::randomize($fields);
+        Console::assertion('No Foreign Keys', $assertion, $this->debug);
+        $this->assertTrue($assertion);
     }
 }

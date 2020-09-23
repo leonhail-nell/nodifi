@@ -9,7 +9,7 @@ $factory->define(Flow::class, function (Faker $faker) {
         'slug' => $faker->slug,
         'description' => $faker->sentence,
         'controller' => $faker->word,
-        // 'config' => '{}' // not fillable.
+        // 'config' => 'N/A' // not fillable.
     ];
 });
 
@@ -23,6 +23,10 @@ $factory->afterCreating(Flow::class, function($resource) {
     // hasManyThrough
     $step->statuses()->save(Helper::makeResource('step-statuses'));
     $step->save();
+
+    // belongsToMany
+    $resource->validationRules()->save(Helper::makeResource('validation-rules'));
+    $resource->fields()->save(Helper::makeResource('fields'));
 
     $resource->save();
 });

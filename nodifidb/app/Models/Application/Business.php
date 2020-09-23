@@ -63,17 +63,20 @@ class Business extends Model
     public function getRelated()
     {
         return [
-            'application'      => null,
-            'addresses'        => null,
-            'incomes'          => null,
-            'assets'           => null,
-            'liabilities'      => null,
-            'expenses'         => null,
-            'people'           => null,
-            'businesses'       => null,
-            'parentBusinesses' => 'parent-businesses',
-            'parentLoans'      => 'parent-loans',
-            'kind'             => null,
+            'application'       => null,
+            'kind'              => null,
+            'addresses'         => null,
+            'incomes'           => null,
+            'assets'            => null,
+            'liabilities'       => null,
+            'expenses'          => null,
+            // ! [FLEX1-569]
+            // 'people'            => null,
+            // 'businesses'        => null,
+            // 'parentBusinesses'  => 'parent-businesses',
+            // 'parentLoans'       => 'parent-loans',
+            'parentParts'       => 'parent-parts',
+            'childParts'        => 'child-parts',
         ];
     }
 
@@ -84,6 +87,15 @@ class Business extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
+
+    /**
+     * Return kind this business belongs to
+     */
+    public function kind()
+    {
+        return $this->belongsTo('\App\Models\Application\Kind');
+    }
+
 
     /**
      * Return addresses attached
@@ -99,9 +111,8 @@ class Business extends Model
      */
     public function incomes()
     {
-        return $this->morphToMany('\App\Models\Application\Income', 'incomeable')
+        return $this->morphToMany('\App\Models\Application\Income', 'incomeable');
 //            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
-            ->withPivot('start_date', 'end_date');
     }
 
     /**
@@ -127,52 +138,64 @@ class Business extends Model
     {
         return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
     }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 
     /**
      * Return people attached as children to this business
      */
-    public function people()
-    {
-        return $this->morphToMany('\App\Models\Application\Person', 'personable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function people()
+    // {
+    //     return $this->morphToMany('\App\Models\Application\Person', 'personable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return businesses attached as children to this business
      */
-    public function businesses()
-    {
-        return $this->morphToMany('\App\Models\Application\Business', 'businessable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function businesses()
+    // {
+    //     return $this->morphToMany('\App\Models\Application\Business', 'businessable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return businesses attached as parents to this business
      */
-    public function parentBusinesses()
-    {
-        return $this->morphedByMany('\App\Models\Application\Business', 'businessable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function parentBusinesses()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Business', 'businessable')
+    //         ->withPivot('role_id');
+    // }
 
     /**
      * Return loans attached as parents to this person
      */
-    public function parentLoans()
-    {
-        return $this->morphedByMany('\App\Models\Application\Loan', 'businessable')
-            ->withPivot('role_id');
+    // ! [FLEX1-569]
+    // public function parentLoans()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Loan', 'businessable')
+    //         ->withPivot('role_id');
+    // }
+
+    public function parentParts() {
+        return $this->morphMany('App\Models\Application\Part', 'child_partable');
     }
 
-    /**
-     * Return kind attached
-     */
-
-    public function kind()
-    {
-        return $this->belongsTo('\App\Models\Application\Kind');
+    public function childParts() {
+        return $this->morphMany('App\Models\Application\Part', 'parent_partable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Business::FOREIGN_KEY_NAME;

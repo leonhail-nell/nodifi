@@ -10,7 +10,8 @@ class Occupancy extends Model
         'start_date',
         'end_date',
         'residential_situation',
-        'situation',
+        'occupancy_situation',
+        'estimated_term_in_months',
     ];
 
     /**
@@ -30,7 +31,8 @@ class Occupancy extends Model
         'start_date'                 => 'datetime:Y-m-d',
         'end_date'                   => 'datetime:Y-m-d',
         'residential_situation'      => 'string',
-        'situation'                  => 'string',
+        'occupancy_situation'        => 'string',
+        'estimated_term_in_months'   => 'integer',
         'created_at'                 => 'datetime',
         'updated_at'                 => 'datetime',
     ];
@@ -59,6 +61,11 @@ class Occupancy extends Model
     public function address()
     {
         return $this->belongsTo('\App\Models\Application\Address');
+    }
+    
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
     public function person()

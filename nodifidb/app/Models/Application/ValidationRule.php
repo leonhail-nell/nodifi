@@ -22,6 +22,8 @@ class ValidationRule extends Model
     {
         return [
             'validations' => null,
+            'field'       => null,
+            'flows'       => null,
         ];
     }
 

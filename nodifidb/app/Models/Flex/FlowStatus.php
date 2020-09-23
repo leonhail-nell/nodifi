@@ -4,6 +4,10 @@ namespace App\Models\Flex;
 
 class FlowStatus extends FlexModel
 {
+    protected $fillable = [
+        'current_step',
+    ];
+
     /**
      * The table associated with the model.
      *

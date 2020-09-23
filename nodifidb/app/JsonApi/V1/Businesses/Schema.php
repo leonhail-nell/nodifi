@@ -32,13 +32,6 @@ class Schema extends BaseSchema
                     return $resource->assets;
                 },
             ],
-            'businesses' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->businesses;
-                },
-            ],
             'expenses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -60,11 +53,54 @@ class Schema extends BaseSchema
                     return $resource->liabilities;
                 },
             ],
-            'people' => [
+            // ! [FLEX1-569]
+            // 'people' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->people;
+            //     },
+            // ],
+            // 'businesses' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->businesses;
+            //     },
+            // ],
+            // 'parent-businesses' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->parentBusinesses;
+            //     },
+            // ],
+            // 'parent-loans' => [
+            //     self::SHOW_SELF => true,
+            //     self::SHOW_RELATED => true,
+            //     self::DATA => function () use ($resource) {
+            //         return $resource->parentLoans;
+            //     },
+            // ],
+            'parent-parts' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->people;
+                    return $resource->parentParts;
+                },
+            ],
+            'child-parts' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->childParts;
+                },
+            ],
+            'kind' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->kind;
                 },
             ],
         ];

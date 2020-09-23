@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Nodifi\ValidationEngine\ValidationEngine;
 
 class Validation extends Model
 {
@@ -10,7 +11,7 @@ class Validation extends Model
     protected $fillable = [];
 
     protected $casts = [];
-    
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_id';
 
@@ -19,6 +20,8 @@ class Validation extends Model
         return [
             'application'    => null,
             'validationRule' => 'validation-rule',
+            'field'          => null,
+            'validatable'    => 'record',
         ];
     }
 
@@ -31,7 +34,7 @@ class Validation extends Model
     {
         return $this->belongsTo('\App\Models\Application\ValidationRule');
     }
-    
+
     public function field()
     {
         return $this->belongsTo('\App\Models\Application\Field');
@@ -41,7 +44,7 @@ class Validation extends Model
     {
         return $this->morphTo();
     }
-    
+
     public static function foreignKeyName()
     {
         return Validation::FOREIGN_KEY_NAME;

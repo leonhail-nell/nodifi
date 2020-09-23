@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Test;
 
 use App\Tenant;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
@@ -22,8 +23,10 @@ use App\Models\Application\Reference;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
+use App\Nodifi\ValidationEngine\ValidationEngine;
 
-class DaveController extends Controller
+
+class DaveTestController extends Controller
 {
 
     /**
@@ -33,7 +36,7 @@ class DaveController extends Controller
      */
     public function index()
     {
-
+		
         ////////////////////////////////////////////////////
         // create records
         ////////////////////////////////////////////////////
@@ -210,7 +213,10 @@ class DaveController extends Controller
 
         // relationship: application->assets
 
-         $application->assets()->save($aAsset);
+
+		
+
+        // $application->assets()->save($aAsset);
         // $application->assets()->save($bAsset);
         // $cAsset->application()->associate($application); $cAsset->save();
         // dd($application->assets()->get());
@@ -628,7 +634,21 @@ class DaveController extends Controller
 
         /////////////////////////////////////////////////////////////////////////////////
         /////////////////////////////////////////////////////////////////////////////////
-
+		
+		// validation tests
+		
+		$aAsset->bsb_number = "123";
+		
+        //$application->assets()->save($aAsset);
+        
+		ValidationEngine::validateResource($application, 'assets', $aAsset->id);
+		
+		dd($aAsset->load('application')->toArray());
+		
+        /////////////////////////////////////////////////////////////////////////////////
+        /////////////////////////////////////////////////////////////////////////////////
+		
+		
         $application = Application::with(
             [
                 'people', 'people.addresses', 'people.incomes', 'people.assets', 'people.liabilities', 'people.expenses',

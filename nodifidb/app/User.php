@@ -52,12 +52,12 @@ class User extends Authenticatable
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_id';
 
-    public static function getRelated()
+    public function getRelated()
     {
         return [
             'applications' => null,
-            'role' => null,
             'groups' => null,
+            'role' => null,
         ];
     }
 
@@ -78,7 +78,7 @@ class User extends Authenticatable
 
     public function groups()
     {
-        return $this->belongsToMany('\App\Models\Application\Group');
+        return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
     }
 
     public static function foreignKeyName()

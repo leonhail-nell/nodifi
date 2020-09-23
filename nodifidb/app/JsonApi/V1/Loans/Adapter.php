@@ -14,20 +14,31 @@ class Adapter extends BaseAdapter
         return $this->belongsTo();
     }
 
-    protected function businesses()
+    // ! [FLEX1-569]
+    // protected function businesses()
+    // {
+    //     return $this->hasMany();
+    // }
+
+    // protected function people()
+    // {
+    //     return $this->morphMany(
+    //         $this->hasMany('people')
+    //     );
+    // }
+
+    // protected function references()
+    // {
+    //     return $this->hasMany();
+    // }
+
+    protected function childParts()
     {
         return $this->hasMany();
     }
 
-    protected function people()
+    protected function kind()
     {
-        return $this->morphMany(
-            $this->hasMany('people')
-        );
-    }
-
-    protected function references()
-    {
-        return $this->hasMany();
+        return $this->belongsTo();
     }
 }

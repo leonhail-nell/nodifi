@@ -43,19 +43,25 @@ class Group extends Model
         return [
             'users'        => null,
             'applications' => null,
+            'createdBy'    => 'created-by',
         ];
     }
 
     public function users()
     {
-        return $this->belongsToMany('\App\User');
+        return $this->belongsToMany('\App\User', 'group_user');
     }
 
     public function applications()
     {
         return $this->hasMany('\App\Models\Application\Application');
     }
-    
+
+    public function createdBy()
+    {
+        return $this->belongsTo('\App\User', 'created_by_user_id');
+    }
+
     public static function foreignKeyName()
     {
         return Group::FOREIGN_KEY_NAME;

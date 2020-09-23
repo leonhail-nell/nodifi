@@ -45,11 +45,13 @@ class Reference extends Model
     public function getRelated()
     {
         return [
-            'application' => null,
-            'parentLoans' => 'parent-loans',
-            'address'     => null,
-            'person'      => null,
-            'kind'        => null,
+            'application'  => null,
+            // ! [FLEX1-569]
+            // 'parentLoans'  => 'parent-loans',
+            'address'      => null,
+            'person'       => null,
+            'kind'         => null,
+            'parentParts'  => 'parent-parts',
         ];
     }
 
@@ -65,11 +67,12 @@ class Reference extends Model
     /**
      * Return loans attached as parents to this person
      */
-    public function parentLoans()
-    {
-        return $this->morphedByMany('\App\Models\Application\Loan', 'referenceable')
-            ->withPivot('role_id');
-    }
+    // ! [FLEX1-569]
+    // public function parentLoans()
+    // {
+    //     return $this->morphedByMany('\App\Models\Application\Loan', 'referenceable')
+    //         ->withPivot('role_id');
+    // }
 
     public function address()
     {
@@ -90,9 +93,22 @@ class Reference extends Model
         return $this->belongsTo('\App\Models\Application\Kind');
     }
     
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+
+    public function parentParts() {
+        return $this->morphMany('App\Models\Application\Part', 'child_partable');
+    }
+
     public static function foreignKeyName()
     {
         return Reference::FOREIGN_KEY_NAME;
     }
-    
+
 }

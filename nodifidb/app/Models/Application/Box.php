@@ -49,6 +49,15 @@ class Box extends Model
         return $this->belongsTo('\App\Models\Application\Application');
     }
     
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+    
     public static function foreignKeyName()
     {
         return Box::FOREIGN_KEY_NAME;

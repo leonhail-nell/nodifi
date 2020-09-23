@@ -53,4 +53,9 @@ class Adapter extends BaseAdapter
             $this->hasMany('expenses')
         );
     }
+
+    protected function kind()
+    {
+        return $this->belongsTo();
+    }
 }

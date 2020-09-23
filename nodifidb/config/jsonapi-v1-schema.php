@@ -1,16 +1,38 @@
 <?php
 
 return [
+    'fields' => [
+        'record_type' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'name' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'label' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created-at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+        'updated-at' => [
+            'type' => 'datetime',
+            'validation' => ''
+        ],
+    ],
     'addresses' => [
-        'street_number' => [
+        'street-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'street_name' => [
+        'street-name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'street_type' => [
+        'street-type' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -30,11 +52,11 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ]
@@ -44,11 +66,11 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
-            'type' => 'date',
+        'created-at' => [
+            'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -58,53 +80,53 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'assets' => [
-        'asset_description' => [
+        'asset-description' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'asset_value' => [
+        'asset-value' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'bank_account_name' => [
+        'bank-account-name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'bank_account_number' => [
+        'bank-account-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'bsb_number' => [
+        'bsb-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'being_refinanced' => [
+        'being-refinanced' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'being_sold_traded' => [
+        'being-sold-traded' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'covered_by_insurance' => [
+        'covered-by-insurance' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'description_other' => [
+        'description-other' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'financial_institution' => [
+        'financial-institution' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -116,165 +138,165 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'other_institution' => [
+        'other-institution' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'year_of_manufacture' => [
+        'year-of-manufacture' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ]
     ],
     'boxes' => [
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'businesses' => [
-        'business_legal_name' => [
+        'business-legal-name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'abn_number' => [
+        'abn-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'acn_number' => [
+        'acn-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'business_phone_number' => [
+        'business-phone-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'registered_business_name' => [
+        'registered-business-name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'nature_of_business' => [
+        'nature-of-business' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'date_registered_abn' => [
+        'date-registered-abn' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
+        'date-registered-gst' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
+        'gst-registered' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'deposit-available' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'last-tax-return-available' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'cash-flow-forecast-available' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'date_registered_gst' => [
-            'type' => 'datetime',
-            'validation' => ''
-        ],
-        'gst_registered' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'deposit_available' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'last_tax_return_available' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'cash_flow_forecast_available' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'created_at' => [
-            'type' => 'datetime',
-            'validation' => ''
-        ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ]
     ],
     'expenses' => [
-        'lead_expense_type' => [
+        'lead-expense-type' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'expense_group' => [
+        'expense-group' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'payment_amount' => [
+        'payment-amount' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'payment_frequency' => [
+        'payment-frequency' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'financial_institution' => [
+        'financial-institution' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'other_institution' => [
+        'other-institution' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'to_be_paid_out' => [
+        'to-be-paid-out' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'living_food_and_clothing' => [
+        'living-food-and-clothing' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_transport' => [
+        'living-transport' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_utilities_and_rates' => [
+        'living-utilities-and-rates' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_lifestyle' => [
+        'living-lifestyle' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_tv_and_communications' => [
+        'living-tv-and-communications' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_child_care_fees' => [
+        'living-child-care-fees' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_family_maintenance' => [
+        'living-family-maintenance' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_insurance' => [
+        'living-insurance' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_education' => [
+        'living-education' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'living_other_living_expenses' => [
+        'living-other-living-expenses' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -288,21 +310,21 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'incomes' => [
-        'lead_employment_type' => [
+        'lead-employment-type' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'lead_income_type' => [
+        'lead-income-type' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -310,27 +332,27 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'additional_notes' => [
+        'additional-notes' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'benefit_amount' => [
+        'benefit-amount' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'bonus_monthly_net' => [
+        'bonus-monthly-net' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'business_name' => [
+        'business-name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'commission_monthly_net' => [
+        'commission-monthly-net' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'contact_person_direct_mobile' => [
+        'contact-person-direct-mobile' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -338,79 +360,87 @@ return [
             'type' => 'double',
             'validation' => ''
         ],
-        'employer_name' => [
+        'employer-name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'employment_contact_person' => [
+        'employment-contact-person' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'employment_job_status' => [
+        'employment-job-status' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'employment_on_probation' => [
+        'employment-on-probation' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'gross_annual_income' => [
+        'end-date' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
+        'gross-annual-income' => [
             'type' => 'integer',
             'validation' => ''
         ],
-        'income_additional_comments' => [
+        'income-additional-comments' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'income_period' => [
+        'income-period' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'investment_income' => [
+        'income-situation' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'investment-income' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'job_title' => [
+        'job-title' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'lead_employment_situation' => [
+        'lead-employment-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'nature_of_business' => [
+        'nature-of-business' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'net_income' => [
+        'net-income' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'net_monthly_amount' => [
+        'net-monthly-amount' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'net_standard_pay' => [
+        'net-standard-pay' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'no_income_reason' => [
+        'no-income-reason' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'other_benefit_description' => [
+        'other-benefit-description' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'overtime_pay_monthly_net' => [
+        'overtime-pay-monthly-net' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'profit_before_tax_annual' => [
+        'profit-before-tax-annual' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'reporting_period' => [
+        'reporting-period' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -418,175 +448,187 @@ return [
             'type' => 'double',
             'validation' => ''
         ],
-        'same_industry' => [
+        'same-industry' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'self_employed_date_registered_abn' => [
-            'type' => 'datetime',
+        'self-employed-date-registered-abn' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'self_employed_date_registered_gst' => [
-            'type' => 'datetime',
+        'self-employed-date-registered-gst' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'self_employed_gst_registered' => [
+        'self-employed-gst-registered' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'work_allowance_net_monthly' => [
+        'estimated-term-in-months' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'estimated-gap-before-in-weeks' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'start-date' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
+        'work-allowance-net-monthly' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'liabilities' => [
-        'amount_financed' => [
+        'amount-financed' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'amount_owing' => [
+        'amount-owing' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'credit_limit' => [
+        'credit-limit' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'description_other' => [
+        'description-other' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'end_date' => [
+        'end-date' => [
+            'type' => 'date',
+            'validation' => ''
+        ],
+        'financial-institution' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'interest-rate' => [
+            'type' => 'double',
+            'validation' => ''
+        ],
+        'liability-description' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'loan-account-number' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'mortgage-structure' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'other-institution' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'to-be-paid-out' => [
+            'type' => 'string',
+            'validation' => ''
+        ],
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'financial_institution' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'interest_rate' => [
-            'type' => 'double',
-            'validation' => ''
-        ],
-        'liability_description' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'loan_account_number' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'mortgage_structure' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'other_institution' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'to_be_paid_out' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
-        'created_at' => [
-            'type' => 'datetime',
-            'validation' => ''
-        ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'loans' => [
-        'lead_purpose' => [
+        'lead-purpose' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'lead_loan_amount' => [
+        'lead-loan-amount' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'client_ideal_repayment' => [
+        'client-ideal-repayment' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'requested_payment_frequency' => [
+        'requested-payment-frequency' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'quoted_lender_selection' => [
+        'quoted-lender-selection' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'quoted_term_months' => [
+        'quoted-term-months' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'quoted_monthly_payments' => [
+        'quoted-monthly-payments' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'quoted_payment_terms' => [
+        'quoted-payment-terms' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'quoted_naf' => [
+        'quoted-naf' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'quoted_balloon' => [
+        'quoted-balloon' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'quoted_base_rate' => [
+        'quoted-base-rate' => [
             'type' => 'integer',
             'validation' => ''
         ],
-        'quoted_customer_rate' => [
+        'quoted-customer-rate' => [
             'type' => 'integer',
             'validation' => ''
         ],
-        'quoted_broker_commission_inc_gst' => [
+        'quoted-broker-commission-inc-gst' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'quoted_bank_fees' => [
+        'quoted-bank-fees' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'quoted_broker_fee' => [
+        'quoted-broker-fee' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'quoted_account_fee' => [
+        'quoted-account-fee' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'submission_comments' => [
+        'submission-comments' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'sale_type' => [
+        'sale-type' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'sum_purchase_price' => [
+        'sum-purchase-price' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -604,7 +646,7 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'state_abr' => [
+        'state-abr' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -612,71 +654,81 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'occupancies' => [
-        'start_date' => [
-            'type' => 'datetime',
+        'start-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'end_date' => [
-            'type' => 'datetime',
+        'end-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'residential_situation' => [
+        'residential-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'situation' => [
+        'occupancy-situation' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'estimated-term-in-months' => [
+            'type' => 'integer',
+            'validation' => ''
+        ],
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
+    'parts' => [
+        'priority' => [
+            'type' => 'integer',
+            'validation' => '',
+        ],
+    ],
     'people' => [
-        'first_name' => [
+        'first-name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'last_name' => [
+        'last-name' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'date_of_birth' => [
-            'type' => 'datetime',
+        'date-of-birth' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'marital_status' => [
+        'marital-status' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'number_of_dependants' => [
-            'type' => 'interger',
+        'number-of-dependants' => [
+            'type' => 'integer',
             'validation' => ''
         ],
-        'age_of_dependants' => [
+        'age-of-dependants' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'mobile_phone' => [
+        'mobile-phone' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'other_phone' => [
+        'other-phone' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -684,105 +736,105 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'primary_country_of_citizenship' => [
+        'primary-country-of-citizenship' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'secondary_country_of_citizenship' => [
+        'secondary-country-of-citizenship' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'visa_expiry_date' => [
-            'type' => 'datetime',
+        'visa-expiry-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'previous_bankrupt' => [
+        'previous-bankrupt' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'bankruptcy_status' => [
+        'bankruptcy-status' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'bankruptcy_declared_date' => [
-            'type' => 'datetime',
+        'bankruptcy-declared-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'bankruptcy_discharge_date' => [
-            'type' => 'datetime',
+        'bankruptcy-discharge-date' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'medicare_number' => [
+        'medicare-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'drivers_licence_number' => [
+        'drivers-licence-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'drivers_licence_state' => [
+        'drivers-licence-state' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'drivers_licence_card_number' => [
+        'drivers-licence-card-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'drivers_licence_expiry' => [
-            'type' => 'datetime',
+        'drivers-licence-expiry' => [
+            'type' => 'date',
             'validation' => ''
         ],
-        'passport_number' => [
+        'passport-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'passport_expiry' => [
-            'type' => 'datetime',
+        'passport-expiry' => [
+            'type' => 'date',
             'validation' => ''
         ],
         'gender' => [
             'type' => 'integer',
             'validation' => ''
         ],
-        'credit_status' => [
+        'credit-status' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'purchases' => [
-        'purchase_price' => [
+        'purchase-price' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'cash_deposit' => [
+        'cash-deposit' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'trade_in_amount' => [
+        'trade-in-amount' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'trade_in_description' => [
+        'trade-in-description' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'payout_amount' => [
+        'payout-amount' => [
             'type' => 'double',
             'validation' => ''
         ],
-        'payout_to' => [
+        'payout-to' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'required_loan_amount' => [
+        'required-loan-amount' => [
             'type' => 'double',
             'validation' => ''
         ],
@@ -794,7 +846,7 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'year_of_manufacture' => [
+        'year-of-manufacture' => [
             'type' => 'integer',
             'validation' => ''
         ],
@@ -818,19 +870,19 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'serial_number' => [
+        'serial-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'engine_number' => [
+        'engine-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'registration_number' => [
+        'registration-number' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'registration_state' => [
+        'registration-state' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -842,11 +894,11 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'fuel_type' => [
+        'fuel-type' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'body_type' => [
+        'body-type' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -862,17 +914,17 @@ return [
             'type' => 'integer',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ]
     ],
     'references' => [
-        'business_name' => [
+        'business-name' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -880,11 +932,11 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'is_business' => [
+        'is-business' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'business_name' => [
+        'business-name' => [
             'type' => 'string',
             'validation' => ''
         ],
@@ -900,12 +952,12 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
 
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -921,19 +973,19 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'record_type' => [
+        'record-type' => [
             'type' => 'string',
             'validation' => ''
         ],
-        'deactivated_at' => [
+        'deactivated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -943,37 +995,45 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
+        'password' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
         'email' => [
             'type' => 'string',
             'validation' => '',
         ],
-        'email_verified_at' => [
+        'email-verified-at' => [
             'type' => 'datetime',
             'validation' => '',
         ],
-        'remember_token' => [
+        'remember-token' => [
             'type' => 'string',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'validations' => [
-        'validatable_type' => [
+        'validatable-type' => [
             'type' => 'string',
             'validation' => '',
         ],
-        'validatable_id' => [
-            'type' => 'integer',
+        'rule-name' => [
+            'type' => 'string',
             'validation' => '',
         ],
-        'rule_name' => [
+        'rule-resource' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'rule-level' => [
             'type' => 'string',
             'validation' => '',
         ],
@@ -985,11 +1045,49 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => '',
         ],
-        'updated_at' => [
+        'updated-at' => [
+            'type' => 'datetime',
+            'validation' => '',
+        ],
+    ],
+    'validation-rules' => [
+        'resource' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'strict' => [
+            'type' => 'boolean',
+            'validation' => '',
+        ],
+        'level' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'name' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'value' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'validator' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'data' => [
+            'type' => 'string',
+            'validation' => '',
+        ],
+        'created-at' => [
+            'type' => 'datetime',
+            'validation' => '',
+        ],
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => '',
         ],
@@ -1003,23 +1101,23 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'home_affairs_url' => [
+        'home-affairs-url' => [
             'type' => 'string',
             'validation' => ''
         ],
     ],
 
-    // FLEX ----------------------------------------------------------------------------------------------------------------------
-    'blocks' => [
+     // FLEX ----------------------------------------------------------------------------------------------------------------------
+     'blocks' => [
         'order' => [
             'type' => 'integer',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -1029,11 +1127,11 @@ return [
             'type' => 'sring',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -1052,28 +1150,28 @@ return [
             'validation' => '',
         ],
         'config' => [
-            'type' => 'string',
+            'type' => 'json',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
     ],
     'flow-statuses' => [
-        'current_step' => [
+        'current-step' => [
             'type' => 'integer',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -1083,11 +1181,11 @@ return [
             'type' => 'sring',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -1105,11 +1203,11 @@ return [
             'type' => 'string',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -1119,11 +1217,11 @@ return [
             'type' => 'sring',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -1137,11 +1235,11 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -1151,11 +1249,11 @@ return [
             'type' => 'string',
             'validation' => ''
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
@@ -1165,11 +1263,11 @@ return [
             'type' => 'sring',
             'validation' => '',
         ],
-        'created_at' => [
+        'created-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],
-        'updated_at' => [
+        'updated-at' => [
             'type' => 'datetime',
             'validation' => ''
         ],

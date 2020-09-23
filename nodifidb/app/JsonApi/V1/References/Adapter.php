@@ -23,4 +23,21 @@ class Adapter extends BaseAdapter
     {
         return $this->belongsTo();
     }
+
+    // ! [FLEX1-569]
+    // protected function parentLoans()
+    // {
+    //     return $this->morphMany(
+    //         $this->hasMany('parentLoans')
+    //     );
+    // }
+    protected function parentParts()
+    {
+        return $this->hasMany();
+    }
+
+    protected function kind()
+    {
+        return $this->belongsTo();
+    }
 }

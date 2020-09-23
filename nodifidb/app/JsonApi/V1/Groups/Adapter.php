@@ -6,6 +6,7 @@ use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class Adapter extends BaseAdapter
 {
@@ -17,12 +18,14 @@ class Adapter extends BaseAdapter
         $resources = new Resources();
         $query = $resources->groupedResult($query, new Group());
 
-        $this->filterWithScopes($query, $filters);
+        parent::filter($query, $filters);
     }
 
-    public function creating(Group $group, $resource)
+    protected function creating(Group $group)
     {
-        $group->created_by_user_id = \request()->user()->id;
+        $user = (config('app.env') == 'production') ? Auth::user() : Resources::getModel('users')::first();
+
+        $group->createdBy()->associate($user);
     }
 
     protected function users()
@@ -33,5 +36,10 @@ class Adapter extends BaseAdapter
     protected function applications()
     {
         return $this->hasMany();
+    }
+
+    protected function createdBy()
+    {
+        return $this->hasOne();
     }
 }
