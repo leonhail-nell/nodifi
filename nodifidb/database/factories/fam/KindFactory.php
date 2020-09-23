@@ -8,7 +8,7 @@ use Faker\Generator as Faker;
 
 $factory->define(Kind::class, function (Faker $faker) {
     return [
-        'id' => $faker->word . '-' . strval($faker->randomDigit()),
+        'id' => $faker->word . '-' . strval(mt_rand(1, 29) + mt_rand(1, 29)),
         'name' => $faker->name,
         'parent_kind_id' => 0,
         'record_type' => $faker->randomElement(['Address', 'Asset', 'Business', 'Purchase']),
