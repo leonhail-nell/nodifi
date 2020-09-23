@@ -8,7 +8,6 @@ use Faker\Generator as Faker;
 
 $factory->define(Expense::class, function (Faker $faker) {
     return [
-        'lead_expense_type' => $faker->name,
         'expense_group' => $faker->name,
         'payment_amount' => $faker->randomFloat(),
         'payment_frequency' => $faker->randomElement(['yearly', 'bi-annual', 'quarterly', 'monthly']),

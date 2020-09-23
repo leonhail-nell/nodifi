@@ -427,23 +427,6 @@ return array(
     ],
     [
         'resource' => $resource,
-        'field' => 'lead_expense_type',
-        'strict' => '0',
-        'level' => 'field',
-        'name' => 'lead_expense_type_required',
-        'value' => 'validator',
-        'validator' => 'RequiredByKinds',
-        'data' => [
-            "kinds" => [
-                "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
-                "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-18",
-                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
-                "11-29", "11-30", "11-32", "11-33", "11-34"
-            ]
-        ]
-    ],
-    [
-        'resource' => $resource,
         'field' => 'expense_group',
         'strict' => '0',
         'level' => 'field',

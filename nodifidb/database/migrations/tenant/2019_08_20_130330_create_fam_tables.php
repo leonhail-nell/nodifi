@@ -257,7 +257,6 @@ class CreateFamTables extends Migration
             $table->increments('id');
             $table->integer('application_id')->nullable();
             $table->string('kind_id', 30)->nullable();
-            $table->string('lead_expense_type', 255)->nullable();
             $table->string('expense_group', 255)->nullable();
             $table->double('payment_amount', 10)->nullable();
             $table->string('payment_frequency', 255)->nullable();
@@ -360,7 +359,6 @@ class CreateFamTables extends Migration
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->string('residential_situation', 255)->nullable();
-            $table->string('situation', 255)->nullable();
             $table->string('occupancy_situation', 255)->nullable();
             $table->integer('estimated_term_in_months')->nullable();
             $table->timestamps();

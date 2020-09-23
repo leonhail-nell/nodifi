@@ -8,7 +8,6 @@ class Validators extends BaseValidators
 {
     protected $resourceType = 'expenses';
     protected $rules = [
-        'lead-expense-type'            => 'required|string|max:255',
         'expense-group'                => 'required|string|max:255',
         'payment-amount'               => 'nullable|numeric',
         'payment-frequency'            => 'nullable|string|max:255',

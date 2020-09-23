@@ -224,10 +224,6 @@ return [
         ]
     ],
     'expenses' => [
-        'lead-expense-type' => [
-            'type' => 'string',
-            'validation' => ''
-        ],
         'expense-group' => [
             'type' => 'string',
             'validation' => ''
