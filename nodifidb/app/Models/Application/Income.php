@@ -122,6 +122,12 @@ class Income extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'income_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -131,6 +137,7 @@ class Income extends Model
             'address'     => null,
             'assets'      => null,
             'kind'        => null,
+            'validations' => null,
         ];
     }
 
@@ -178,7 +185,7 @@ class Income extends Model
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -196,7 +203,7 @@ class Income extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     public static function foreignKeyName()
     {
         return Income::FOREIGN_KEY_NAME;

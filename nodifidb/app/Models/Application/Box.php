@@ -37,10 +37,17 @@ class Box extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'box_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
             'application' => null,
+            'validations' => null,
         ];
     }
 
@@ -48,7 +55,7 @@ class Box extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -57,7 +64,7 @@ class Box extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Box::FOREIGN_KEY_NAME;

@@ -42,6 +42,12 @@ class Reference extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'reference_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -51,6 +57,7 @@ class Reference extends Model
             'address'      => null,
             'person'       => null,
             'kind'         => null,
+            'validations'  => null,
             'parentParts'  => 'parent-parts',
         ];
     }
@@ -92,7 +99,7 @@ class Reference extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */

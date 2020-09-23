@@ -20,6 +20,12 @@ class Part extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'part_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -27,6 +33,7 @@ class Part extends Model
             'kind'           => null,
             'parent'         => null,
             'child'          => null,
+            'validations'    => null,
         ];
     }
 
@@ -52,7 +59,7 @@ class Part extends Model
     {
         return self::FOREIGN_KEY_NAME;
     }
-    
+
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

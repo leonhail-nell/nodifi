@@ -88,11 +88,18 @@ class Purchase extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'purchase_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
             'application' => null,
             'kind'        => null,
+            'validations' => null,
         ];
     }
 
@@ -100,7 +107,7 @@ class Purchase extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     /**
      * Return kind attached
      */
@@ -109,7 +116,7 @@ class Purchase extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -118,7 +125,7 @@ class Purchase extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Purchase::FOREIGN_KEY_NAME;

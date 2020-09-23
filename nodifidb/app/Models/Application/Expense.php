@@ -71,6 +71,12 @@ class Expense extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'expense_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -81,6 +87,7 @@ class Expense extends Model
             'assets'      => null,
             'liabilities' => null,
             'kind'        => null,
+            'validations' => null,
         ];
     }
 
@@ -146,7 +153,7 @@ class Expense extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -155,7 +162,7 @@ class Expense extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Expense::FOREIGN_KEY_NAME;
