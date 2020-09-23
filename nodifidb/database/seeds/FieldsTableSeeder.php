@@ -66,11 +66,6 @@ class FieldsTableSeeder extends Seeder
         $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
 
         foreach (glob($fullPath."/*") as $filename) {
-            // TODO: Remove this once it's applied to the other seeder data
-            // if (str_contains($filename, 'Asset.php') === false) {
-            //     continue;
-            // }
-
             $container[] = require $filename;
         }
     }
