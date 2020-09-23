@@ -57,6 +57,9 @@ class ChildKindRequiredTest extends TenancyTestCase
         // $kindNew->save();
         
         $kind = Kind::find($this->validatableKindId);
+        $record = FactoryHelpers::makeResource($resource);
+        $record->kind()->associate($kind)->save();
+        $kind_id = $record->kind_id;
         
         $childrenKinds = $kind->children()->get();
         
@@ -70,13 +73,15 @@ class ChildKindRequiredTest extends TenancyTestCase
         foreach ($this->kindIds as $id) {
             
             $recordKind = Kind::find($id);
-            $record = FactoryHelpers::makeResource($resource);
-            $record->kind()->associate($recordKind)->save();
             
-            $output = $this->makeOutput($record,$recordKind);
+            $kind_id = ($kind_id == $id) ? $kind_id : null;
+            
+            $output = $this->makeOutput($record,$recordKind,$kind_id);
             
             $expectedResult = !$this->hasChildren($recordKind->children()->get());
             $expectedMessage = $this->getExpectedMessage($resource,$expectedResult,$recordKind);
+            
+            $record->kind()->associate($recordKind)->save();
             
             $result = $validator->validate($record,null);
             $resultMessage = $validator->message();
@@ -114,21 +119,36 @@ class ChildKindRequiredTest extends TenancyTestCase
         return new $class();
     }
     
-    private function makeOutput($record,$kind)
+    private function makeOutput($record,$kind,$kind_id=null)
     {    
         $children_ids = $this->getChildrenIds($kind);
         
-        return [
-            $record->type => [
-                "id" => $record->id,
-                "kind_id" => $record->name,
-                "kind" => [
-                    "id" => $kind->id,
-                    "name" => $kind->name,
-                    "children_ids" => $children_ids
+        if($kind_id!=null){
+            return [
+                $record->type => [
+                    "id" => $record->id,
+                    "kind_id" => $record->kind_id,
+                    "kind" => [
+                        "id" => $kind->id,
+                        "name" => $kind->name,
+                        "children_ids" => $children_ids
+                    ]
                 ]
-            ]
-        ];
+            ];
+        } else {
+            return [
+                $record->type => [
+                    "id" => $record->id,
+                    "kind" => [
+                        "id" => $kind->id,
+                        "name" => $kind->name,
+                        "children_ids" => $children_ids
+                    ]
+                ]
+            ];
+        }
+        
+        
     }
     
     
