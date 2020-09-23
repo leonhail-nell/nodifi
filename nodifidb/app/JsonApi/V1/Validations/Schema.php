@@ -32,7 +32,7 @@ class Schema extends BaseSchema
                     return $resource->field;
                 },
             ],
-            'record' => [
+            'validatable' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {

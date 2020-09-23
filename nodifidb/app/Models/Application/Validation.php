@@ -21,7 +21,7 @@ class Validation extends Model
             'application'    => null,
             'validationRule' => 'validation-rule',
             'field'          => null,
-            'validatable'    => 'record',
+            'validatable'    => null,
         ];
     }
 
