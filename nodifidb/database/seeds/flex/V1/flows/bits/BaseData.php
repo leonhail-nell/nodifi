@@ -56,9 +56,14 @@ class BaseData {
 					'config' => 'test/paul-test-2.json',
 					],
 					[
-					'slug' => 'paul-test-3',
+					'slug' => 'paul-test-2',
+					'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
+					'config' => 'test/paul-test-2.json',
+					],
+					[
+					'slug' => 'paul-test-4',
 					'description' => "Test import from Paul's my-flow-app-59 test flow. Steps and layouts changed.",
-					'config' => 'test/paul-test-3.json',
+					'config' => 'test/paul-test-4.json',
 					],
 					[
 					'slug' => 'b2b-consumer-asset',
