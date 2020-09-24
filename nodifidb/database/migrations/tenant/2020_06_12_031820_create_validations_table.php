@@ -23,6 +23,7 @@ class CreateValidationsTable extends Migration
             $table->string('rule_resource');
             $table->string('rule_name');
             $table->string('rule_level');
+            $table->string('status');
             $table->boolean('passed');
             $table->string('message');
             $table->timestamps();

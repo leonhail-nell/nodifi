@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Config;
  *
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder`.
  */
-class RequiredByKindsValidator implements ValidatorInterface
+class RequiredByKindsValidator extends Validator implements ValidatorInterface
 {
     private $message = '';
 
@@ -61,7 +61,7 @@ class RequiredByKindsValidator implements ValidatorInterface
             $field = $validation_rule->field()->first()->name;
             $missingField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
             if ($missingField) {
-                $this->message = 'The following fields are missing from this resource: "' . $field . '". They are required for this resource because it\'s kind is "' . $resourceKind->name . '".';
+                $this->message = $this->makeMessage(false, "{$validation_rule->resource} of kind '{$resourceKind->name}' require the field '{$field}'.");
                 return false;
             }
 

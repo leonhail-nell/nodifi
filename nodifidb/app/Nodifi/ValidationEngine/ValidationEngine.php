@@ -35,6 +35,19 @@ abstract class ValidationEngine
         'incomes',
         'expenses',
     ];
+    
+    /**
+     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html
+     *
+     */
+    
+    protected const STATUS_200 = '200 OK';
+    protected const STATUS_400 = '400 Bad Request';
+    
+    // public accessors for statuses
+    
+    public static function status200() { return self::STATUS_200; }
+    public static function status400() { return self::STATUS_400; }
 
     /**
      * Validates an application in the Nodifi database by running all
@@ -114,6 +127,7 @@ abstract class ValidationEngine
                 try {
                     $passed = $validator->validate($record, $validationRule);
                     $message = $validator->message();
+                    $status = self::STATUS_200;
                 } catch (\Throwable $ex) {
                     // If the validator throws an error, it means that something is broken
                     // or out of place. In this case, we fail the validation to raise its
@@ -122,6 +136,7 @@ abstract class ValidationEngine
                     $passed = false;
                     $path = explode('/', $ex->getFile());
                     $message = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+                    $status = self::STATUS_400;
                 }
 
                 // Create a validation record in the database.
@@ -131,6 +146,7 @@ abstract class ValidationEngine
                 $validation->rule_level = $validationRule->level;
                 $validation->passed = $passed;
                 $validation->message = $message;
+                $validation->status = $status;
                 $validation->application()->associate($application);
                 if (!empty($field)) {
                     $validation->field()->associate($field);

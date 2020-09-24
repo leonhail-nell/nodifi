@@ -3,6 +3,7 @@
 namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Nodifi\ValidationEngine\ValidatorInterface;
+use App\Http\Helpers\DataHelpers;
 
 /**
  * This validator checks if resource has a particular related record based on the the resource, min and max constraints
@@ -10,7 +11,7 @@ use App\Nodifi\ValidationEngine\ValidatorInterface;
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
  */
 
-class RelatedRequiredValidator implements ValidatorInterface
+class RelatedRequiredValidator extends Validator implements ValidatorInterface
 {
     private $message = '';
 
@@ -41,7 +42,7 @@ class RelatedRequiredValidator implements ValidatorInterface
             $passed = $this->withinMinCount($relatedRecord) && $this->withinMaxCount($relatedRecord);
         }
 
-        $this->message = $passed ? 'Validation passed.' : "{$this->resource} must only have a min: {$this->min} and max: {$this->max} {$this->relationship}(s)";
+        $this->message = $this->makeMessage($passed, "{$this->resource} must have {$this->descMinMax()} {$this->relationship}(s)");
 
         return $passed;
     }
@@ -80,4 +81,5 @@ class RelatedRequiredValidator implements ValidatorInterface
     protected function isValidatable($record) {
         return true;
     }
+    
 }

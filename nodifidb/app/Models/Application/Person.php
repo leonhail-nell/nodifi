@@ -177,6 +177,15 @@ class Person extends Model
     {
         return $this->hasMany('\App\Models\Application\Reference');
     }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 
     /**
      * Return businesses attached as parents to this person

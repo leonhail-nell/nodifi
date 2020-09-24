@@ -4,6 +4,7 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Nodifi\ValidationEngine\Validators\RelatedRequiredValidator;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
+use App\Models\Application\Kind;
 
 /**
  * This validator checks if resource has a particular kind and a particular related record, min, max & kinds constraints
@@ -22,8 +23,7 @@ class RelatedRequiredByKindsValidator extends RelatedRequiredValidator implement
         $passed = parent::validate($record, $validation_rule);
 
         $this->validatable_kind_ids = implode(',', $this->data['validatable']['kinds']);
-        $this->message = $passed ? 'Validation passed.' : "{$this->resource} with kind id(s) [{$this->validatable_kind_ids}]
-            must only have a min: {$this->min} and max: {$this->max} {$this->relationship}(s)";
+        $this->message = $this->makeMessage($passed, "{$this->resource} of kind '{$record->kind()->first()->name}' must have {$this->descMinMax()} {$this->relationship}.");
 
         return $passed;
     }
@@ -34,6 +34,7 @@ class RelatedRequiredByKindsValidator extends RelatedRequiredValidator implement
     }
 
     // from parent class. Called in parent class.
+    
     protected function isValidatable($record)
     {
         $record_kind = $record->kind()->first();

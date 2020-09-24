@@ -260,72 +260,72 @@ return [
                 "visa_sub_class_id_field" => "visa_sub_class_id",
                 "passport_number_field" => "passport_number"
             ],
-            "error" => "Primary passport number and visa subclass is required if primary citizenship is not Australia and New Zealand."
+            "error" => "Primary passport number and visa subclass is validator if primary citizenship is not Australia and New Zealand."
         ]
     ],
     [
-        'field_id' => 20,
         'resource' => $resource,
+        'field' => 'first_name',
         'strict' => '0',
         'level' => 'field',
         'name' => 'first_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
         ]
     ],
     [
-        'field_id' => 21,
         'resource' => $resource,
+        'field' => 'last_name',
         'strict' => '0',
         'level' => 'field',
         'name' => 'last_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
         ]
     ],
     [
-        'field_id' => 22,
         'resource' => $resource,
+        'field' => 'date_of_birth',
         'strict' => '0',
         'level' => 'field',
         'name' => 'date_of_birth_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
         ]
     ],
     [
-        'field_id' => 23,
         'resource' => $resource,
+        'field' => 'marital_status',
         'strict' => '0',
         'level' => 'field',
         'name' => 'marital_status_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
         ]
     ],
     [
-        'field_id' => 24,
         'resource' => $resource,
+        'field' => 'number_of_dependants',
         'strict' => '0',
         'level' => 'field',
         'name' => 'number_of_dependants_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["149"]
         ]
     ],
     [
-        'field_id' => 25,
         'resource' => $resource,
+        'field' => 'age_of_dependants',
         'strict' => '0',
         'level' => 'field',
         'name' => 'age_of_dependants_conditionally_required',
@@ -361,102 +361,102 @@ return [
                 ]
     ],
     [
-        'field_id' => 26,
         'resource' => $resource,
+        'field' => 'mobile_phone',
         'strict' => '0',
         'level' => 'field',
         'name' => 'mobile_phone_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 28,
         'resource' => $resource,
+        'field' => 'email',
         'strict' => '0',
         'level' => 'field',
         'name' => 'email_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 29,
         'resource' => $resource,
+        'field' => 'primary_country_of_citizenship',
         'strict' => '0',
         'level' => 'field',
         'name' => 'primary_country_of_citizenship_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 33,
         'resource' => $resource,
+        'field' => 'previous_bankrupt',
         'strict' => '0',
         'level' => 'field',
         'name' => 'previous_bankrupt_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 37,
         'resource' => $resource,
+        'field' => 'medicare_number',
         'strict' => '0',
         'level' => 'field',
         'name' => 'medicare_number_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 38,
         'resource' => $resource,
+        'field' => 'drivers_licence_number',
         'strict' => '0',
         'level' => 'field',
         'name' => 'drivers_licence_number_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 39,
         'resource' => $resource,
+        'field' => 'drivers_licence_state',
         'strict' => '0',
         'level' => 'field',
         'name' => 'drivers_licence_state_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 41,
         'resource' => $resource,
+        'field' => 'drivers_licence_expiry',
         'strict' => '0',
         'level' => 'field',
         'name' => 'drivers_licence_expiry_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 44,
         'resource' => $resource,
+        'field' => 'gender',
         'strict' => '0',
         'level' => 'field',
         'name' => 'gender_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ],
     [
-        'field_id' => 45,
         'resource' => $resource,
+        'field' => 'credit_status',
         'strict' => '0',
         'level' => 'field',
         'name' => 'credit_status_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["149"]]
     ]

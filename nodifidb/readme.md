@@ -55,7 +55,7 @@ Once you have the `client_id` and `client_secret`, you can use them to access th
 
 ### 5. Generate sample data.
 
-You can use `DaveController.php` and `ExampleController.php` to generate sample data by accessing the `/dave` and `/example` routes respectively.
+You can use `DaveTestController.php` and `ExampleTestController.php` to generate sample data by accessing the `/test/dave` and `/test/example` routes respectively.
 
 ### 6. Initiate Flex and create a Flow.
 

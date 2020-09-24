@@ -109,6 +109,15 @@ class Address extends Model
         return $this->hasMany('\App\Models\Application\Occupancy');
     }
 
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+
     public static function foreignKeyName()
     {
         return Address::FOREIGN_KEY_NAME;

@@ -67,6 +67,11 @@ class Occupancy extends Model
     {
         return $this->belongsTo('\App\Models\Application\Address');
     }
+    
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 
     public function person()
     {

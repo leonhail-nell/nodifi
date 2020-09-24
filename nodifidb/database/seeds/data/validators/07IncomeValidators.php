@@ -44,38 +44,47 @@ return array(
         ]
     ],
     [
-        'field_id' => 111,
         'resource' => $resource,
+        'field' => 'abn',
         'strict' => '0',
         'level' => 'field',
         'name' => 'abn_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => ["116"]]
     ],
     [
-        'field_id' => 112,
         'resource' => $resource,
+        'field' => 'additional_notes',
         'strict' => '0',
         'level' => 'field',
         'name' => 'additional_notes_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["110","112","113","114"]]
+        'data' => [
+            "kinds" => [
+                "110","112","113","114"
+            ]
+        ]
     ],
     [
-        'field_id' => 113,
         'resource' => $resource,
+        'field' => 'benefit_amount',
         'strict' => '0',
         'level' => 'field',
         'name' => 'benefit_amount_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["90","91","92","93","94","95","96","97","98","99","100","101"]]
+        'data' => [
+            "kinds" => [
+                "90","91","92","93","94","95",
+                "96","97","98","99","100","101"
+            ]
+        ]
     ],
     [
-        'field_id' => 114,
         'resource' => $resource,
+        'field' => 'bonus_monthly_net',
         'strict' => '0',
         'level' => 'field',
         'name' => 'bonus_monthly_net_conditionally_required',
@@ -111,18 +120,22 @@ return array(
                 ]
     ],
     [
-        'field_id' => 115,
         'resource' => $resource,
+        'field' => 'business_name',
         'strict' => '0',
         'level' => 'field',
         'name' => 'business_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["103","116"]]
+        'data' => [
+            "kinds" => [
+                "103","116"
+            ]
+        ]
     ],
     [
-        'field_id' => 116,
         'resource' => $resource,
+        'field' => 'commission_monthly_net',
         'strict' => '0',
         'level' => 'field',
         'name' => 'commission_monthly_net_conditionally_required',
@@ -158,158 +171,221 @@ return array(
                 ]
     ],
     [
-        'field_id' => 117,
         'resource' => $resource,
+        'field' => 'contact_person_direct_mobile',
         'strict' => '0',
         'level' => 'field',
         'name' => 'contact_person_direct_mobile_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["115"]]
+        'data' => [
+            "kinds" => [
+                "115"
+            ]
+        ]
     ],
     [
-        'field_id' => 119,
         'resource' => $resource,
+        'field' => 'employer_name',
         'strict' => '0',
         'level' => 'field',
         'name' => 'employer_name_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["115"]]
+        'data' => [
+            "kinds" => [
+                "115"
+            ]
+        ]
     ],
     [
-        'field_id' => 120,
         'resource' => $resource,
+        'field' => 'employment_contact_person',
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_contact_person_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["115"]]
+        'data' => [
+            "kinds" => [
+                "115"
+            ]
+        ]
     ],
     [
-        'field_id' => 121,
         'resource' => $resource,
+        'field' => 'employment_job_status',
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_job_status_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["115","116"]]
+        'data' => [
+            "kinds" => [
+                "115","116"
+            ]
+        ]
     ],
     [
-        'field_id' => 122,
         'resource' => $resource,
+        'field' => 'employment_on_probation',
         'strict' => '0',
         'level' => 'field',
         'name' => 'employment_on_probation_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["115"]]
+        'data' => [
+            "kinds" => [
+                "115"
+            ]
+        ]
     ],
     [
-        'field_id' => 125,
         'resource' => $resource,
+        'field' => 'income_period',
         'strict' => '0',
         'level' => 'field',
         'name' => 'income_period_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["90","91","92","93","94","95","96","97","98","99","100","101","105","106","107","108","109","112","113","114","115"]]
+        'data' => [
+            "kinds" => [
+                "90","91","92","93","94",
+                "95","96","97","98","99",
+                "100","101","105","106","107",
+                "108","109","112","113","114","115"
+            ]
+        ]
     ],
     [
-        'field_id' => 126,
         'resource' => $resource,
+        'field' => 'investment_income',
         'strict' => '0',
         'level' => 'field',
         'name' => 'investment_income_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["105","106","107","108","109"]]
+        'data' => [
+            "kinds" => [
+                "105","106","107","108","109"
+            ]
+        ]
     ],
     [
-        'field_id' => 127,
         'resource' => $resource,
+        'field' => 'job_title',
         'strict' => '0',
         'level' => 'field',
         'name' => 'job_title_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["115"]]
+        'data' => [
+            "kinds" => [
+                "115"
+            ]
+        ]
     ],
     [
-        'field_id' => 129,
         'resource' => $resource,
+        'field' => 'nature_of_business',
         'strict' => '0',
         'level' => 'field',
         'name' => 'nature_of_business_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["116"]]
+        'data' => [
+            "kinds" => [
+                "116"
+            ]
+        ]
     ],
     [
-        'field_id' => 130,
         'resource' => $resource,
+        'field' => 'net_income',
         'strict' => '0',
         'level' => 'field',
         'name' => 'net_income_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["112","113","114","115"]]
+        'data' => [
+            "kinds" => [
+                "112","113","114","115"
+            ]
+        ]
     ],
     [
-        'field_id' => 132,
         'resource' => $resource,
+        'field' => 'net_standard_pay',
         'strict' => '0',
         'level' => 'field',
         'name' => 'net_standard_pay_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["115"]]
+        'data' => [
+            "kinds" => [
+                "115"
+            ]
+        ]
     ],
     [
-        'field_id' => 133,
         'resource' => $resource,
+        'field' => 'no_income_reason',
         'strict' => '0',
         'level' => 'field',
         'name' => 'no_income_reason_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["110"]]
+        'data' => [
+            "kinds" => [
+                "110"
+            ]
+        ]
     ],
     [
-        'field_id' => 134,
         'resource' => $resource,
+        'field' => 'other_benefit_description',
         'strict' => '0',
         'level' => 'field',
         'name' => 'other_benefit_description_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["98"]]
+        'data' => [
+            "kinds" => [
+                "98"
+            ]
+        ]
     ],
     [
-        'field_id' => 137,
         'resource' => $resource,
+        'field' => 'reporting_period',
         'strict' => '0',
         'level' => 'field',
         'name' => 'reporting_period_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["116"]]
+        'data' => [
+            "kinds" => [
+                "116"
+            ]
+        ]
     ],
     [
-        'field_id' => 140,
         'resource' => $resource,
+        'field' => 'self_employed_date_registered_abn',
         'strict' => '0',
         'level' => 'field',
         'name' => 'self_employed_date_registered_abn_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["116"]]
+        'data' => [
+            "kinds" => [
+                "116"
+            ]
+        ]
     ],
     [
-        'field_id' => 141,
         'resource' => $resource,
+        'field' => 'self_employed_date_registered_gst',
         'strict' => '0',
         'level' => 'field',
         'name' => 'self_employed_date_registered_gst_conditionally_required',
@@ -345,18 +421,22 @@ return array(
                 ]
     ],
     [
-        'field_id' => 142,
         'resource' => $resource,
+        'field' => 'self_employed_gst_registered',
         'strict' => '0',
         'level' => 'field',
         'name' => 'self_employed_gst_registered_required',
-        'value' => 'required',
+        'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["116"]]
+        'data' => [
+            "kinds" => [
+                "116"
+            ]
+        ]
     ],
     [
-        'field_id' => 135,
         'resource' => $resource,
+        'field' => 'overtime_pay_monthly_net',
         'strict' => '0',
         'level' => 'field',
         'name' => 'overtime_pay_monthly_net_conditionally_required',
@@ -392,11 +472,11 @@ return array(
                 ]
     ],
     [
-        'field_id' => 146,
         'resource' => $resource,
+        'field' => 'work_allowance_net_monthly',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'work_allowance_net_monthly_net_conditionally_required',
+        'name' => 'work_allowance_net_monthly_conditionally_required',
         'value' => 'validator',
         'validator' => 'IfThenElseCondition',
         'data' => [
@@ -429,8 +509,8 @@ return array(
                 ]
     ],
     [
-        'field_id' => 118,
         'resource' => $resource,
+        'field' => 'depreciation',
         'strict' => '0',
         'level' => 'field',
         'name' => 'depreciation_conditionally_required',
@@ -466,8 +546,8 @@ return array(
                 ]
     ],
     [
-        'field_id' => 123,
         'resource' => $resource,
+        'field' => 'gross_annual_income',
         'strict' => '0',
         'level' => 'field',
         'name' => 'gross_annual_income_conditionally_required',
@@ -503,8 +583,8 @@ return array(
                 ]
     ],
     [
-        'field_id' => 131,
         'resource' => $resource,
+        'field' => 'net_monthly_amount',
         'strict' => '0',
         'level' => 'field',
         'name' => 'net_monthly_amount_conditionally_required',
@@ -540,8 +620,8 @@ return array(
                 ]
     ],
     [
-        'field_id' => 136,
         'resource' => $resource,
+        'field' => 'profit_before_tax_annual',
         'strict' => '0',
         'level' => 'field',
         'name' => 'profit_before_tax_annual_conditionally_required',
@@ -577,8 +657,8 @@ return array(
                 ]
     ],
     [
-        'field_id' => 138,
         'resource' => $resource,
+        'field' => 'revenue',
         'strict' => '0',
         'level' => 'field',
         'name' => 'revenue_conditionally_required',

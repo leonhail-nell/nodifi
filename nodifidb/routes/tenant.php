@@ -10,5 +10,12 @@ Route::get('/api', function () {
     return view('welcome');
 });
 
-Route::get('/examples', 'ExamplesController@index');
-Route::get('/dave', 'DaveController@index');
+// test routes
+
+Route::group(['prefix' => 'test'], function () {
+	
+	Route::get('/examples', 'Test\ExamplesTestController@index');
+	Route::get('/dave', 'Test\DaveTestController@index');
+	Route::get('/validation', 'Test\ValidationTestController@index');
+	
+});

@@ -182,6 +182,15 @@ class Income extends Model
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
+    
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
 
     /**
      * Return kind attached

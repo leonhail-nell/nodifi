@@ -129,7 +129,7 @@ use Illuminate\Support\Facades\Config;
  *
  * Examples of this validator's usage can be found in the `ValidationRulesTableSeeder`.
  */
-class IfThenElseConditionValidator implements ValidatorInterface
+class IfThenElseConditionValidator extends Validator implements ValidatorInterface
 {
     private $message = '';
 
@@ -261,7 +261,11 @@ class IfThenElseConditionValidator implements ValidatorInterface
         if (count($fieldPath) > 1) {
             foreach ($fieldPath as $key => $path) {
                 if ($key != (count($fieldPath) - 1)) {
-                    $resource = $resource->$path()->first();
+                    if(isset($resource)){
+                        $resource = $resource->$path()->first();
+                    } else {
+                        return NULL;
+                    }
                 } else {
                     $value = $resource->$path;
                 }

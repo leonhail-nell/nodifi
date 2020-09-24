@@ -19,9 +19,11 @@ return [
 	 *
 	 * * Test settings are configurations used in your test files.
 	 */
+	 
 	'tests' => [
 
 		// flex
+		
 	    'flex-config' => [
 			'command' => 'phpunit tests\Unit\Flex\ConfigurationTest.php',
 			'settings' => []
@@ -70,6 +72,7 @@ return [
 		],
 
 		// fam
+		
 	    'fam-rel' => [
 			'command' => 'phpunit tests\Unit\FAM\RelationshipsTest.php',
 			'settings' => []
@@ -86,7 +89,17 @@ return [
 			'command' => 'phpunit tests\Unit\FAM\ValidationTest.php',
 			'settings' => []
 		],
-
+		'fam-val-rel' => [
+			'command' => 'phpunit tests\Unit\Fam\ValidationResourcesRelationshipTest.php',
+			'settings' => []
+		],
+		'fam-val-ok' => [
+			'command' => 'phpunit tests\Unit\FAM\ValidationOKTest.php',
+			'settings' => []
+		],
+		
+		// val
+		
 		'val-related-req' => [
 			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredTest.php',
 			'settings' => []
@@ -103,6 +116,7 @@ return [
 	],
 
 	// API REQUESTS
+	
 	'api' => [
 		'relationships' => [
 			'references' => [
