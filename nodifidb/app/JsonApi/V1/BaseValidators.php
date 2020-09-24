@@ -6,8 +6,6 @@ use App\Http\Helpers\JsonApi\ValidatorsHelpers as Helper;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedFilterParameters;
 use CloudCreativity\LaravelJsonApi\Validation\AbstractValidators;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedIncludePaths;
-use CloudCreativity\LaravelJsonApi\Contracts\ContainerInterface;
-use CloudCreativity\LaravelJsonApi\Factories\Factory;
 use CloudCreativity\LaravelJsonApi\Rules\AllowedSortParameters;
 
 class BaseValidators extends AbstractValidators
@@ -45,20 +43,6 @@ class BaseValidators extends AbstractValidators
     protected $queryRules = [];
 
     /**
-     * AbstractValidators constructor.
-     *
-     * @param Factory $factory
-     * @param ContainerInterface $container
-     */
-    public function __construct(Factory $factory, ContainerInterface $container)
-    {
-        $this->factory = $factory;
-        $this->container = $container;
-
-        $this->rules = Helper::getStrictRules($this->resourceType);
-    }
-
-    /**
      * Get resource validation rules.
      *
      * @param mixed|null $record
@@ -67,7 +51,9 @@ class BaseValidators extends AbstractValidators
      */
     protected function rules($record = null): array
     {
-        return $this->rules;
+        $rules = Helper::getStrictRules($this->resourceType);
+
+        return array_merge($this->rules, $rules);
     }
 
     /**
