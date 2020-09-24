@@ -4,6 +4,7 @@ namespace Tests;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
 
 abstract class ApiTestCase extends TenancyTestCase
@@ -170,7 +171,7 @@ abstract class ApiTestCase extends TenancyTestCase
         $output = [];
         foreach($relationships as $relationship => $resourceType)
         {
-            $resource = factory(Resources::getClass($resourceType))->create();
+            $resource = FactoryHelpers::makeResource($resourceType);
 
             $output[$relationship]['data'] = [
               'type' => $resourceType,
