@@ -36,6 +36,9 @@ return [
 			'command' => 'phpunit tests\Unit\Flex\StatusRelationshipTest.php',
 			'settings' => []
 		],
+
+		// jsonapi
+
 		'flex-api-cud' => [
 			'command' => 'phpunit tests\Feature\Api\JsonApi\CUDTest',
 			'settings' => []
@@ -115,7 +118,14 @@ return [
 		'val-child-kind-req' => [
 			'command' => 'phpunit tests\Unit\Validators\ChildKindRequiredTest.php',
 			'settings' => []
-		]
+		],
+
+		// api
+
+		'api-validate' => [
+			'command' => 'phpunit tests\Feature\Api\ValidateTest.php',
+			'settings' => []
+		],
 
 	],
 
@@ -123,6 +133,10 @@ return [
 
 	'api' => [
 		'relationships' => [
+			'assets' => [
+				'application' => 'applications',
+				'kind' => 'kinds',
+			],
 			'references' => [
 				'person' => 'people',
 				'address' => 'addresses',
