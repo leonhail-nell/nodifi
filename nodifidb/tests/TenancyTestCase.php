@@ -120,6 +120,10 @@ abstract class TenancyTestCase extends BaseTestCase
 
     private function refreshTenant() {
         $this->clearData();
+
+        // run DatabaseSeeder (default seeder)
+        $this->artisan('tenants:seed', ['--tenants' => $this->tenant['id']]);
+
         $this->artisan('tenants:seed', ['--class' => 'LocalUserSeeder', '--tenants' => $this->tenant['id']]);
 
         foreach($this->seeders as $seeder) {

@@ -73,6 +73,11 @@ class Liability extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     /**
      * Return Application attached
      */
@@ -117,7 +122,7 @@ class Liability extends Model
     {
         return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
     }
-    
+
     /**
      * Return kind attached
      */
@@ -126,7 +131,7 @@ class Liability extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -135,7 +140,7 @@ class Liability extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Liability::FOREIGN_KEY_NAME;

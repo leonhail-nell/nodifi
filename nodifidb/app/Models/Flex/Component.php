@@ -17,14 +17,21 @@ class Component extends FlexModel
      * @var array
      */
     protected $fillable = ['name'];
-    
+
+    protected $casts = [
+        'id'           => 'integer',
+        'name'         => 'string',
+        'created_at'   => 'datetime',
+        'updated_at'   => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'component_id';
-    
+
     public static function foreignKeyName()
     {
         return Component::FOREIGN_KEY_NAME;
     }
-    
+
     public function getRelated() {
         return [
             'blocks' => null,

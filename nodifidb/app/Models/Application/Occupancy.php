@@ -53,6 +53,11 @@ class Occupancy extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
@@ -72,7 +77,7 @@ class Occupancy extends Model
     {
         return $this->belongsTo('\App\Models\Application\Person');
     }
-    
+
     public static function foreignKeyName()
     {
         return Occupancy::FOREIGN_KEY_NAME;

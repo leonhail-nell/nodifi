@@ -4,24 +4,33 @@ namespace App\Models\Flex;
 
 class FlowStatus extends FlexModel
 {
-    protected $fillable = [
-        'current_step',
-    ];
-
     /**
      * The table associated with the model.
      *
      * @var string
      */
     protected $table = "{prefix}flow_statuses";
-    
+
+    protected $fillable = [
+        'current_step',
+    ];
+
+    protected $casts = [
+        'id'                       => 'integer',
+        'application_id'           => 'integer',
+        'flow_id'                  => 'integer',
+        'current_step'             => 'integer',
+        'created_at'               => 'datetime',
+        'updated_at'               => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'flow_status_id';
-    
+
     public static function foreignKeyName()
     {
         return FlowStatus::FOREIGN_KEY_NAME;
     }
-    
+
 
     public function getRelated() {
         return [

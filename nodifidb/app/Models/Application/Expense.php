@@ -84,6 +84,11 @@ class Expense extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     /**
      * Return Application attached
      */
@@ -146,7 +151,7 @@ class Expense extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -155,7 +160,7 @@ class Expense extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Expense::FOREIGN_KEY_NAME;

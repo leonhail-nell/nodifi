@@ -29,10 +29,19 @@ class Reference extends Model
      * @var array
      */
     protected $casts = [
-        'id'         => 'integer',
-        'kind_id'    => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
+        'id'             => 'integer',
+        'application_id' => 'integer',
+        'kind_id'        => 'integer',
+        'person_id'      => 'integer',
+        'address_id'     => 'integer',
+        'business_name'  => 'string',
+        'email'          => 'string',
+        'is_business'    => 'string',
+        'phone'          => 'string',
+        'date'           => 'datetime:Y-m-d',
+        'relationship'   => 'string',
+        'created_at'     => 'datetime',
+        'updated_at'     => 'datetime',
     ];
 
     // default `type`
@@ -53,6 +62,11 @@ class Reference extends Model
             'kind'         => null,
             'parentParts'  => 'parent-parts',
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     /**

@@ -18,13 +18,22 @@ class Flow extends FlexModel
      */
     protected $fillable = ['slug', 'description', 'controller', 'config'];
 
+    protected $casts = [
+        'id'           => 'integer',
+        'slug'         => 'string',
+        'description'  => 'string',
+        'controller'   => 'string',
+        'config'       => 'json',
+        'created_at'   => 'datetime',
+        'updated_at'   => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'flow_id';
 
     public static function foreignKeyName()
     {
         return Flow::FOREIGN_KEY_NAME;
     }
-
 
     public function getRelated() {
         return [
@@ -45,12 +54,12 @@ class Flow extends FlexModel
     public function stepStatuses() {
         return $this->hasManyThrough("$this->modelPath\StepStatus", "$this->modelPath\Step");
     }
-    
+
     public function validationRules()
     {
         return $this->belongsToMany('\App\Models\Application\ValidationRule','flx1_flow_validation_rule');
     }
-    
+
     public function fields()
     {
         return $this->belongsToMany('\App\Models\Application\Field','field_flx1_flow');

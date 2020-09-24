@@ -25,9 +25,7 @@ abstract class BaseSchema extends SchemaProvider
      */
     public function getAttributes($resource)
     {
-        $fields = config("jsonapi-v1-schema.{$this->resourceType}");
-
-        return Helper::configFields($fields, $resource);
+        return Helper::configFields($this->resourceType, $resource);
     }
 
     // Auto Loaded included resources

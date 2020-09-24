@@ -34,6 +34,8 @@ class Role extends Model
     protected $casts = [
         'id'   => 'integer',
         'name' => 'string',
+        'created_at'=>'datetime',
+        'updated_at'=>'datetime',
     ];
 
     // default `type`
@@ -48,6 +50,11 @@ class Role extends Model
     {
         return [
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public static function foreignKeyName()

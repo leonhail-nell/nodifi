@@ -64,6 +64,11 @@ class Address extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
@@ -103,7 +108,7 @@ class Address extends Model
     {
         return $this->hasMany('\App\Models\Application\Occupancy');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -112,7 +117,7 @@ class Address extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Address::FOREIGN_KEY_NAME;

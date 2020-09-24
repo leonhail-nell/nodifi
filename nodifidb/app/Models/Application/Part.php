@@ -17,6 +17,15 @@ class Part extends Model
         'priority'
     ];
 
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'priority' => 'integer',
+    ];
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'part_id';
 
@@ -28,6 +37,11 @@ class Part extends Model
             'parent'         => null,
             'child'          => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function application() {
