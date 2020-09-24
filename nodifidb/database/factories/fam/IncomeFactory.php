@@ -65,5 +65,8 @@ $factory->afterCreating(Income::class, function ($resource) {
     // morphToMany
     $resource->assets()->save(Helper::makeResource('assets'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });
