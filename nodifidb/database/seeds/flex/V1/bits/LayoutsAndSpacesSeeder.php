@@ -16,6 +16,8 @@ class LayoutsAndSpacesSeeder extends Seeder
      */
     public function run()
     {
+    	// IMPORTANT : DO NOT EVER TRUNCATE DATA OR DELETE RECORDS ON PRODUCTION - IDS MAY MISALIGN WITH REFERENCES. See Database\Seeds\Flex\V1\Bits\BaseData for details.
+    	
         $this->seedSpaces();
         $this->seedLayouts();
         $this->seedLayoutSpace();

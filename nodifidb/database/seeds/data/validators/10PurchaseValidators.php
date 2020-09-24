@@ -179,5 +179,17 @@ return array(
                 "178","182","183","184","186","187"
             ]
         ]
-    ]
+    ],
+    [
+        'resource' => $resource,
+        'field' => 'description',
+        'strict' => '0',
+        'level' => 'field',
+        'name' => 'description_required',
+        'value' => 'validator',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => ["185"]
+        ]
+    ],
 );

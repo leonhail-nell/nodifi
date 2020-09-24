@@ -1,0 +1,171 @@
+{
+	"flow": {
+		"steps": [{
+				"name": "Test Step A",
+				"layout": {
+					"name": "DualSideBar1",
+					"spaces": [{
+							"name": "Header",
+							"blocks": [{
+								"component": {
+									"name": "Header1"
+								},
+								"subscriptions": [],
+								"settings": [{
+										"name": "showLeftSideBarToggleButton",
+										"value": 1,
+										"context": "component"
+									},
+									{
+										"name": "showLeftSideBarMinimiseButton",
+										"value": 1,
+										"context": "component"
+									}
+								]
+							}]
+						},
+						{
+							"name": "Footer",
+							"blocks": [{
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": [],
+								"settings": []
+							}]
+						},
+						{
+							"name": "Page",
+							"blocks": [{
+									"component": {
+										"name": "TestEditor1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": [{
+									"component": {
+										"name": "HelloWorld1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepSelector1"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "RightSideBar",
+							"blocks": [{
+									"component": {
+										"name": "HelloWorld2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "HelloWorld3"
+									},
+									"subscriptions": [],
+									"settings": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Test Step B",
+				"layout": {
+					"name": "DualSideBar1",
+					"spaces": [{
+							"name": "Header",
+							"blocks": []
+						},
+						{
+							"name": "Footer",
+							"blocks": []
+						},
+						{
+							"name": "Page",
+							"blocks": []
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": []
+						},
+						{
+							"name": "RightSideBar",
+							"blocks": []
+						}
+					]
+				}
+			},
+			{
+				"name": "Purchase Details",
+				"layout": {
+					"name": "LeftSideBar1",
+					"spaces": [{
+							"name": "Header",
+							"blocks": []
+						},
+						{
+							"name": "Footer",
+							"blocks": []
+						},
+						{
+							"name": "Page",
+							"blocks": []
+						},
+						{
+							"name": "LeftSideBar",
+							"blocks": []
+						}
+					]
+				}
+			},
+			{
+				"name": "Credit History Details",
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [{
+							"name": "Header",
+							"blocks": []
+						},
+						{
+							"name": "Footer",
+							"blocks": []
+						},
+						{
+							"name": "Page",
+							"blocks": []
+						}
+					]
+				}
+			}
+		]
+	}
+}
