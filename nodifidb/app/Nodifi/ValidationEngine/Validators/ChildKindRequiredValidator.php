@@ -28,7 +28,7 @@ class ChildKindRequiredValidator extends Validator implements ValidatorInterface
 
             $passed = $children->isEmpty();
             
-            $fail_message = ucfirst($resource->type)." of kind `".$kind->name."` require a sub-selection of 1 of these kinds: `".$children->implode("`,`")."`";
+            $fail_message = ucfirst($resource->type)." of kind '".$kind->name."' require a sub-selection of 1 of these kinds: '".$children->implode("','")."'";
         }
 
         $this->message = $this->makeMessage($passed, $fail_message);
