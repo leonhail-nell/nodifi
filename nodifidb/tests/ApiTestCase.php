@@ -1,14 +1,12 @@
 <?php
 
-namespace Tests\Feature\Api;
+namespace Tests;
 
-use Tests\ResourcesTestCase;
-use Illuminate\Support\Facades\URL;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
+use Illuminate\Support\Facades\URL;
 
-abstract class TestCase extends ResourcesTestCase
+abstract class ApiTestCase extends TenancyTestCase
 {
     protected $namespace = 'api/v1';
     private $headers = [
@@ -21,7 +19,7 @@ abstract class TestCase extends ResourcesTestCase
     {
         parent::setUp();
 
-        URL::forceRootUrl("http://{$this->tenantDomain}");
+        URL::forceRootUrl("http://{$this->domain}");
     }
 
     /**
@@ -191,8 +189,8 @@ abstract class TestCase extends ResourcesTestCase
         $this->refreshApplication();
 
         // required after refresh because it gets unloaded after application is refreshed
-        tenancy()->initialize(tenancy()->findByDomain($this->tenantDomain));
+        tenancy()->initialize(tenancy()->findByDomain($this->domain));
 
-        URL::forceRootUrl("http://{$this->tenantDomain}");
+        URL::forceRootUrl("http://{$this->domain}");
     }
 }

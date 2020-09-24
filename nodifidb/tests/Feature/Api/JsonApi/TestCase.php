@@ -1,10 +1,10 @@
 <?php
 
-namespace Tests;
+namespace Tests\Feature\Api\JsonApi;
 
-use Tests\TenancyTestCase;
+use Tests\ApiTestCase;
 
-abstract class ResourcesTestCase extends TenancyTestCase
+abstract class TestCase extends ApiTestCase
 {
     protected $tenantDomain;
 
