@@ -18,13 +18,22 @@ class Setting extends FlexModel
      */
     protected $fillable = [ /* 'block_id', */ 'name','value','context' ];
 
+    protected $casts = [
+        'id'                 => 'integer',
+        'block_id'           => 'integer',
+        'name'               => 'string',
+        'value'              => 'integer',
+        'context'            => 'string',
+        'created_at'         => 'datetime',
+        'updated_at'         => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'setting_id';
 
     public static function foreignKeyName()
     {
         return Setting::FOREIGN_KEY_NAME;
     }
-
 
     /*
      * ****************************************

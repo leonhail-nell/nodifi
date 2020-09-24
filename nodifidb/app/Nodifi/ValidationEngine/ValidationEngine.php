@@ -105,6 +105,9 @@ abstract class ValidationEngine
             // Get the eloquent model of the resources we want to validate.
             $eloquentClass = self::getEloquentClass($validationRule->resource);
 
+            // Get validation rule field
+            $field = $validationRule->field()->first();
+
             if (!$eloquentClass) {
                 Log::debug('The eloquent class for resource "' . $validationRule->resource . '" does not exist. Skipping this validation rule.');
                 continue;
@@ -145,6 +148,9 @@ abstract class ValidationEngine
                 $validation->message = $message;
                 $validation->status = $status;
                 $validation->application()->associate($application);
+                if (!empty($field)) {
+                    $validation->field()->associate($field);
+                }
                 $validation->validationRule()->associate($validationRule);
                 $validation->validatable()->associate($record);
                 $validation->save();

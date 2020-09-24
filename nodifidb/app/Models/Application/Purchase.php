@@ -103,6 +103,11 @@ class Purchase extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

@@ -18,6 +18,16 @@ class Flow extends FlexModel
      */
     protected $fillable = ['slug', 'description', 'controller', 'config'];
 
+    protected $casts = [
+        'id'           => 'integer',
+        'slug'         => 'string',
+        'description'  => 'string',
+        'controller'   => 'string',
+        'config'       => 'json',
+        'created_at'   => 'datetime',
+        'updated_at'   => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'flow_id';
 
     public static function foreignKeyName()

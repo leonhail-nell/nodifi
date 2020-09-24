@@ -28,13 +28,13 @@ class Location extends Model
      */
     protected $casts = [
         'id'         => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
         'name'       => 'string',
         'postcode'   => 'string',
         'locality'   => 'string',
         'state_abr'  => 'string',
         'country'    => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     // default `type`
@@ -54,6 +54,11 @@ class Location extends Model
     {
         return [
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public static function foreignKeyName()

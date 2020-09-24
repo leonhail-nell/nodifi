@@ -27,8 +27,13 @@ class Validation extends Model
             'application'    => null,
             'validationRule' => 'validation-rule',
             'field'          => null,
-            'validatable'    => 'record',
+            'validatable'    => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function application()

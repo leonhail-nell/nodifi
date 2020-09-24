@@ -87,6 +87,11 @@ class Business extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     /**
      * Return application this business belongs to
      */

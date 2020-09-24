@@ -79,6 +79,11 @@ class Application extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     /**
      * Return user attached
      */

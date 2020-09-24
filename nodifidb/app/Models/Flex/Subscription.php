@@ -18,6 +18,13 @@ class Subscription extends FlexModel
      */
     protected $fillable = ['name'];
 
+    protected $casts = [
+        'id'           => 'integer',
+        'name'         => 'string',
+        'created_at'   => 'datetime',
+        'updated_at'   => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'subscription_id';
 
     public static function foreignKeyName()

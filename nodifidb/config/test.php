@@ -111,6 +111,10 @@ return [
 		'val-related-kinds-req-by-kinds' => [
 			'command' => 'phpunit tests\Unit\Validators\RelatedKindsRequiredByKindsTest.php',
 			'settings' => []
+		],
+		'val-child-kind-req' => [
+			'command' => 'phpunit tests\Unit\Validators\ChildKindRequiredTest.php',
+			'settings' => []
 		]
 
 	],

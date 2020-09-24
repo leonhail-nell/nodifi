@@ -91,6 +91,11 @@ class Expense extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     /**
      * Return Application attached
      */

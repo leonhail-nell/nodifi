@@ -12,7 +12,17 @@ class ValidationRule extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'data' => 'array',
+        'id'         => 'integer',
+        'field_id'   => 'integer',
+        'resource'   => 'string',
+        'strict'     => 'boolean',
+        'level'      => 'string',
+        'name'       => 'string',
+        'value'      => 'string',
+        'validator'  => 'string',
+        'data'       => 'array',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     // foreign key name
@@ -31,6 +41,11 @@ class ValidationRule extends Model
             'field'       => null,
             'flows'       => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function validations()
