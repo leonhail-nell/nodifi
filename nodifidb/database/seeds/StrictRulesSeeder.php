@@ -63,8 +63,6 @@ class StrictRulesSeeder extends Seeder
                     'value' => $fieldRule,
                     'strict' => 1,
                     'level' => 'field',
-                    'validator' => null,
-                    'data' => null,
                 ];
 
                 ValidationRule::updateOrCreate([

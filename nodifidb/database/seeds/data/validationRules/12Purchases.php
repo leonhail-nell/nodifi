@@ -10,7 +10,7 @@ return [
         'payout_amount'        => 'nullable|numeric',
         'payout_to'            => 'nullable|string|max:10',
         'required_loan_amount' => 'nullable|numeric',
-        'desription'           => 'nullable|string|max:255',
+        'description'          => 'nullable|string|max:255',
         'condition'            => 'nullable|string|max:255',
         'year_of_manufacture'  => 'nullable|integer',
         'make'                 => 'nullable|string|max:255',

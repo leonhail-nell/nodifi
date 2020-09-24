@@ -29,7 +29,7 @@ return [
         'net_standard_pay'                  => 'nullable|numeric',
         'no_income_reason'                  => 'nullable|string|max:255',
         'other_benefit_description'         => 'nullable|string|max:255',
-        'overtime_pay_onthly_net'           => 'nullable|numeric',
+        'overtime_pay_monthly_net'           => 'nullable|numeric',
         'profit_before_tax_annual'          => 'nullable|numeric',
         'reporting_period'                  => 'nullable|string|max:255',
         'revenue'                           => 'nullable|numeric',
