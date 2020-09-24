@@ -71,7 +71,7 @@ class IncludedResourcesTest extends TestCase
 
             if (!$assertion) {
                 Console::alert("Intermittent Bug Debug");
-                dump($this->resource, $this->resourceRecord->id, $content);
+                dump($this->resource, $params, $this->resourceRecord->id, $content);
             }
 
             Console::info('Content Payload:', false);
