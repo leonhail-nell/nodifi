@@ -28,15 +28,20 @@ class Validation
 
         if ($isAllowedMethod && $isValidate)
         {
-            $namespace = config('json-api-v1.url.namespace');
-            $resource = explode($namespace, url()->current())[1];
-
             config([
                 'models.validate' => true,
-                'models.validate.resource' => $resource,
+                'models.validate.resource' => $this->getResourceFromUrl(),
             ]);
         }
 
         return;
+    }
+
+    private function getResourceFromUrl() {
+        $namespace = config('json-api-v1.url.namespace');
+        $resource = explode($namespace, url()->current())[1];
+        $resource = explode('/', $resource)[0];
+
+        return $resource;
     }
 }
