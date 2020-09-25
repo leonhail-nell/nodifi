@@ -8,7 +8,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\DB;
 
-class ValidationApiTest extends ApiTestCase
+class ValidationTest extends ApiTestCase
 {
     // See other Variables in Parent Class
 

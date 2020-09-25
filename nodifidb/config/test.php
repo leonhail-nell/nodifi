@@ -122,8 +122,8 @@ return [
 
 		// api
 
-		'api-validate' => [
-			'command' => 'phpunit tests\Feature\Api\ValidationApiTest.php',
+		'api-validation' => [
+			'command' => 'phpunit tests\Feature\Api\ValidationTest.php',
 			'settings' => []
 		],
 
