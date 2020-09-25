@@ -123,7 +123,7 @@ return [
 		// api
 
 		'api-validate' => [
-			'command' => 'phpunit tests\Feature\Api\ValidateTest.php',
+			'command' => 'phpunit tests\Feature\Api\ValidationApiTest.php',
 			'settings' => []
 		],
 

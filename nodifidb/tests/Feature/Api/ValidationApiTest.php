@@ -8,7 +8,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\DB;
 
-class ValidateTest extends ApiTestCase
+class ValidationApiTest extends ApiTestCase
 {
     // See other Variables in Parent Class
 
@@ -41,6 +41,12 @@ class ValidateTest extends ApiTestCase
 
     // ****** Add your testFunctions here ******************************
 
+    public function testStrictRules()
+    {
+        $this->strictRules('POST');
+        $this->strictRules('PATCH');
+    }
+
     public function testValidate()
     {
         $this->createRule();
@@ -55,6 +61,91 @@ class ValidateTest extends ApiTestCase
     public function testEnd() {
         $this->end();
     }
+
+    private function strictRules($method)
+    {
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::table('validation_rules')->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+
+        $validationRules = Resources::getModel('validation-rules');
+        $rule = new $validationRules();
+
+        $rule->field_id     = 46; // business_legal_name
+        $rule->resource     = 'businesses';
+        $rule->strict       = 1;
+        $rule->level        = 'field';
+        $rule->name         = 'Sample';
+        $rule->value        = 'required';
+
+        $rule->save();
+
+        // With Business Legal Name
+
+        $this->strictRuleScenario('POST', 'Business Legal Name is required. Field has value.', 'passing');
+        $this->strictRuleScenario('PATCH', 'Business Legal Name is required. Field has value.', 'passing');
+
+        // Without Business Legal Name
+
+        $this->strictRuleScenario('POST', 'Business Legal Name is required. Field is NULL.', 'failing');
+        $this->strictRuleScenario('PATCH', 'Business Legal Name is required. Field is NULL.', 'failing');
+    }
+
+    private function strictRuleScenario($method, $scenario, $type)
+    {
+        $id = null;
+        if ($method == 'PATCH') {
+            $record = FactoryHelpers::makeResource('businesses');
+            $id = $record->id;
+        }
+
+        $api = $this->generateApiUrl('', 'businesses', $id);
+        $body = $this->generateRequestBody(strtolower($method), 'businesses', $id);
+
+        if ($type == 'failing') {
+            $body['data']['attributes']['business-legal-name'] = null;
+        }
+
+        Console::h1("Testing Strict Rule via API", $this->debug);
+        Console::logScenario("[$method] Scenario: $scenario. \n" . url()->current() , $this->debug);
+
+        switch ($method) {
+            case 'POST':
+                $response = $this->postJson($api, $body, $this->headers());
+                break;
+
+            case 'PATCH':
+                $response = $this->patchJson($api, $body, $this->headers());
+                break;
+
+            default:
+                # code...
+                break;
+        }
+
+        $content = json_decode($response->content());
+
+        $assertion = !isset($content->exception);
+        $expected = ($type == 'passing') ? 1 : 0;
+        $result = $assertion ? 1 : 0;
+
+        $assertion = $expected === $result;
+
+        Console::info("Request Body:", $this->debug);
+        Console::log(json_encode($body, JSON_PRETTY_PRINT), $this->debug);
+
+        Console::log("Expected: $expected", $this->debug);
+        Console::log("Actual: $result", $this->debug);
+        Console::assertion("Passing", $assertion, $this->debug);
+
+        $this->refreshURL();
+
+        $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * ========================================================================================================
+     */
 
     private function validateRequest($method)
     {
