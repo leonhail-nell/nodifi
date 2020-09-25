@@ -86,7 +86,7 @@ class ChildKindRequiredTest extends TenancyTestCase
             $result = $validator->validate($record,null);
             $resultMessage = $validator->message();
             
-            Console::logScenario("Test $id - $resource with kind `$recordKind->name`");
+            Console::logScenario("Test $id - $resource with kind '$recordKind->name'");
             Console::log(json_encode($output, JSON_PRETTY_PRINT), false);
             
             Console::logValidationsPassedResult($result, $expectedResult); // validations.passed
@@ -226,7 +226,7 @@ class ChildKindRequiredTest extends TenancyTestCase
         $limit = 255; // this is the database field limit for validations.message. Please see App\Nodifi\ValidationEngine\Validators\Validator.php
         if(!$expectedResult){
             $children = $kind->children()->pluck('name');
-            $message = DataHelpers::maxString($limit, ucfirst($resource)." of kind `".$kind->name."` require a sub-selection of 1 of these kinds: `".$children->implode("`,`")."`");
+            $message = DataHelpers::maxString($limit, ucfirst($resource)." of kind '".$kind->name."' require a sub-selection of 1 of these kinds: '".$children->implode("','")."'");
         } else {
             $message = "Validation passed.";
         }
