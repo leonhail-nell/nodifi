@@ -175,9 +175,9 @@ class ValidationTest extends ApiTestCase
                 break;
         }
 
-        Console::h1("Testing Validate param query on an Asset $method request");
+        Console::h1("Testing Validate param query on an Asset $method request", $this->debug);
         Console::logScenario("Scenario: Will call an asset $method request with a '?validate=1' query param." .
-                            "Expects it to have 1 validation record");
+                            "Expects it to have 1 validation record", $this->debug);
 
         $output = [
             'asset' => $asset->id,
@@ -189,7 +189,7 @@ class ValidationTest extends ApiTestCase
 
         $assertion = $asset->validations()->get()->count() === 1;
 
-        Console::assertion("Passing", $assertion);
+        Console::assertion("Passing", $assertion, $this->debug);
 
         $this->assertTrue($assertion);
     }
