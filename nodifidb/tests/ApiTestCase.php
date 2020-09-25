@@ -81,7 +81,7 @@ abstract class ApiTestCase extends TenancyTestCase
         return $response;
     }
 
-    private function generateApiUrl(String $namespace, String $resource, String $id = null, String $parameters = null)
+    protected function generateApiUrl(String $namespace, String $resource, String $id = null, String $parameters = null)
     {
         $namespace = ($namespace == '') ? $this->namespace : $namespace;
         $id = is_null($id) ? '' : "/$id";
@@ -90,7 +90,7 @@ abstract class ApiTestCase extends TenancyTestCase
         return "$namespace/$resource" . $id . $parameters;
     }
 
-    private function logs($method, Array $data, $body = null)
+    protected function logs($method, Array $data, $body = null)
     {
         list($resource, $response, $parameters) = $data;
         $parameters = is_null($parameters) ? '' : "?$parameters";
@@ -116,7 +116,7 @@ abstract class ApiTestCase extends TenancyTestCase
      * @param resource resource name in config('models.tenants)
      * @param id (optional) only needed for patch requests
      */
-    private function generateRequestBody(String $type, String $resource, Int $id = null)
+    protected function generateRequestBody(String $type, String $resource, Int $id = null)
     {
         $body = array(
             'data' => [
@@ -142,7 +142,7 @@ abstract class ApiTestCase extends TenancyTestCase
     /**
      * @param resource resource name in config('models.tenants)
      */
-    private function generateAttributes(String $resource)
+    protected function generateAttributes(String $resource)
     {
         //  Make a eloquent record from factory. This doesn't save it to database.
         $dummyRecord = factory(Resources::getClass($resource))->make();
@@ -162,7 +162,7 @@ abstract class ApiTestCase extends TenancyTestCase
     /**
      * @param resource resource name in config('models.tenants)
      */
-    private function generateRelationships(String $resource)
+    protected function generateRelationships(String $resource)
     {
         $relationships = config("test.api.relationships.$resource");
 
@@ -185,7 +185,7 @@ abstract class ApiTestCase extends TenancyTestCase
 
     // Needs to be called every after Request in a single test function.
     // Not doing this will result to each request appending to the previous request
-    private function refreshURL()
+    protected function refreshURL()
     {
         $this->refreshApplication();
 
@@ -193,5 +193,9 @@ abstract class ApiTestCase extends TenancyTestCase
         tenancy()->initialize(tenancy()->findByDomain($this->domain));
 
         URL::forceRootUrl("http://{$this->domain}");
+    }
+
+    protected function headers() {
+        return $this->headers;
     }
 }
