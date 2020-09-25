@@ -50,7 +50,8 @@ class ValidatorsHelpers
             }
             else {
                 $field = $rule->field()->first();
-                $rules[$field->name] = $rule->value;
+                $fieldName = str_replace('_', '-', $field->name);
+                $rules[$fieldName] = $rule->value;
             }
         }
 
