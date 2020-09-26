@@ -6,29 +6,29 @@
 *
 * IMPORTANT!
 *
-* ONCE A FLOW IS ON PRODUCTION 
+* ONCE A FLOW IS ON PRODUCTION
 *
 * DO NOT edit existing flows. This can break references to existing record ids.
-* - DO NOT edit existing json data once the flow has been seeded on production. 
+* - DO NOT edit existing json data once the flow has been seeded on production.
 * - DO NOT change the json file that a flow uses.
 *
 * To add a flow:
 * Create a new json file (or duplicate and rename an existing one) then make a new entry in the FLOWS const to point to it
 *
 * To edit a flow:
-* DO NOT EDIT FLOWS ON PRODUCTION. 
+* DO NOT EDIT FLOWS ON PRODUCTION.
 * If you want to make an update to an existing flow, duplicate the json file into a new file, then make a new entry in the FLOWS const to point to it.
 *
 * To remove a flow:
-* DO NOT REMOVE FLOWS ON PRODUCTION. 
-* 
-* PRE-PRODUCTION DEVELOPEMENT 
-* 
-* If you are working on a flow that HAS NOT YET BEEN DEPLOYED TO PRODUCTION, and you want to refesh its seeding, 
-* the FlowSeeder wont allow this because it won't let you change existing flows. 
+* DO NOT REMOVE FLOWS ON PRODUCTION.
+*
+* PRE-PRODUCTION DEVELOPEMENT
+*
+* If you are working on a flow that HAS NOT YET BEEN DEPLOYED TO PRODUCTION, and you want to refesh its seeding,
+* the FlowSeeder wont allow this because it won't let you change existing flows.
 * However, you can go into the database and delete the seeded 'flows' record (this will cascade delete the supporting table records also, steps, blocks etc)
 * You can then make updates to the json or FLOWS config and re-seed as if it were a new flow.
-* 
+*
 * WIP - We will be introducing a versioning system so to help manage and reference flows.
 *
 * Read more here: https://positivegroup.atlassian.net/browse/FLEX1-854
@@ -38,7 +38,7 @@
 namespace Database\Seeds\Flex\V1\Flows\Bits;
 
 class BaseData {
-	
+
 	const FLOWS = [
 					[
 					'slug' => 'phpunit-test-1',
@@ -75,11 +75,15 @@ class BaseData {
 					'description' => "B2B full application for consumer personal loans.",
 					'config' => 'b2b/b2b-consumer-personal.json',
 					],
-					
+					[
+					'slug' => 'flow-1',
+					'description' => "B2B full application for consumer personal loans.",
+					'config' => 'b2b/flow-1.json',
+					],
 				];
-    
+
     public static function flows() {
-	    
+
 	    return self::FLOWS;
-    } 
+    }
 }
