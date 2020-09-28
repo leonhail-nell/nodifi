@@ -3,6 +3,7 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Models\Application\ValidationRule;
 
 class ValidatorsHelpers
 {
@@ -36,5 +37,24 @@ class ValidatorsHelpers
         });
 
         return CommonHelpers::dasherizeArr($fields, 'values');
+    }
+
+    static function getStrictRules($resourceType)
+    {
+        $rulesRecords = ValidationRule::strictRules($resourceType);
+
+        $rules = [];
+        foreach($rulesRecords as $rule) {
+            if ($rule->value == 'validator') {
+                // not supported yet
+            }
+            else {
+                $field = $rule->field()->first();
+                $fieldName = str_replace('_', '-', $field->name);
+                $rules[$fieldName] = $rule->value;
+            }
+        }
+
+        return $rules;
     }
 }

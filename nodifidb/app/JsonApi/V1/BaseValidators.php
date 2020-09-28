@@ -51,7 +51,9 @@ class BaseValidators extends AbstractValidators
      */
     protected function rules($record = null): array
     {
-        return $this->rules;
+        $rules = Helper::getStrictRules($this->resourceType);
+
+        return array_merge($this->rules, $rules);
     }
 
     /**

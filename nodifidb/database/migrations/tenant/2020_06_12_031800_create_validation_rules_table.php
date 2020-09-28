@@ -20,7 +20,7 @@ class CreateValidationRulesTable extends Migration
             $table->tinyInteger('strict');
             $table->string('level');
             $table->string('name');
-            $table->string('value');
+            $table->string('value')->nullable();
             $table->string('validator');
             $table->json('data');
             $table->timestamps();

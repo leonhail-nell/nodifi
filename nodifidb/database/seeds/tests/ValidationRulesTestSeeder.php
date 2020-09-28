@@ -23,7 +23,9 @@ class ValidationRulesTestSeeder extends Seeder
                     'name' => 'asset_description',
                     'value' => 'validator',
                     'validator' => 'Laravel',
-                    'data' => '{"rule": "required"}'
+                    'data' => '{
+                        "rule": "required"
+                    }'
                 ],
                 [
                     'field_id' => 145,
@@ -34,9 +36,9 @@ class ValidationRulesTestSeeder extends Seeder
                     'value' => 'validator',
                     'validator' => 'Laravel',
                     'data' => '{
-                                    "rule": "in:Accommodation Expense,Card & Credit Payment,Living Expenses,Loan Payment - Asset Finance,
-                                                Loan Payment - Other,Loan Payment - Property Investment,Other Expense"
-                                }'
+                        "rule": "in:Accommodation Expense,Card & Credit Payment,Living Expenses,Loan Payment - Asset Finance,
+                                Loan Payment - Other,Loan Payment - Property Investment,Other Expense"
+                    }'
                 ]
             ]
         );

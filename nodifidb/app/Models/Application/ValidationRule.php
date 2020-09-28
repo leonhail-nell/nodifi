@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
 
 class ValidationRule extends Model
@@ -59,5 +60,15 @@ class ValidationRule extends Model
     public static function foreignKeyName()
     {
         return ValidationRule::FOREIGN_KEY_NAME;
+    }
+
+    public static function strictRules($resourceType)
+    {
+        $tableName = Resources::getTable($resourceType);
+
+        return self::where([
+            'resource' => $tableName,
+            'strict' => 1,
+        ])->get();
     }
 }
