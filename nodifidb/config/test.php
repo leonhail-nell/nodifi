@@ -122,8 +122,12 @@ return [
 
 		// api
 
-		'api-validation' => [
-			'command' => 'phpunit tests\Feature\Api\ValidationTest.php',
+		'api-non-strict-rules' => [
+			'command' => 'phpunit tests\Feature\Api\NonStrictRulesTest.php',
+			'settings' => []
+		],
+		'api-strict-rules' => [
+			'command' => 'phpunit tests\Feature\Api\StrictRulesTest.php',
 			'settings' => []
 		],
 
