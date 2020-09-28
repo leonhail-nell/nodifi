@@ -2,8 +2,6 @@
 
 namespace Tests\Feature\Api\JsonApi;
 
-use Tests\ApiTestCase;
-
 abstract class TestCase extends ApiTestCase
 {
     protected $tenantDomain;
