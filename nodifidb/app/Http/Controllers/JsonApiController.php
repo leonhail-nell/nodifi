@@ -41,20 +41,15 @@ class JsonApiController extends JAC
 
     // for both creation and update of resource
     protected function saved($record, $request) {
-        $this->runValidations('saved', $record, $request);
+        $this->runValidations($record);
     }
-
-    // for fetching of resources
-    // protected function searched($results, $request) {
-    //     $this->runValidations('searched', $results, $request);
-    // }
 
     // for fetching of specific resource
-    protected function didRead($results, $request) {
-        $this->runValidations('didRead', $results, $request);
+    protected function reading($record, $request) {
+        $this->runValidations($record);
     }
 
-    private function runValidations($type, $data, $request)
+    private function runValidations($record)
     {
         $validate = config('models.validate');
         $resource = config('models.validate.resource');
@@ -64,12 +59,12 @@ class JsonApiController extends JAC
 
         // run non-strict rules
 
-        $resourceId = $data->id;
+        $resourceId = $record->id;
 
         if ($resource == 'applications') {
-            ValidationEngine::validateApplication($data);
+            ValidationEngine::validateApplication($record);
         } else {
-            $application = $data->application()->first();
+            $application = $record->application()->first();
             ValidationEngine::validateResource($application, $resource, $resourceId);
         }
     }
