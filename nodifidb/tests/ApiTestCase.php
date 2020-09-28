@@ -2,7 +2,6 @@
 
 namespace Tests;
 
-use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
@@ -16,6 +15,9 @@ abstract class ApiTestCase extends TenancyTestCase
     ];
     protected $useActingAs = false;
 
+    protected $api = '';
+    protected $body = [];
+
     public function setUp(): void
     {
         parent::setUp();
@@ -23,101 +25,75 @@ abstract class ApiTestCase extends TenancyTestCase
         URL::forceRootUrl("http://{$this->domain}");
     }
 
-    /**
-     * Maybe create a Request Class for these
-     */
+    // --------------------------------------------------------
+    // REQUEST FUNCTIONS
+    // --------------------------------------------------------
+    protected function getRequest(String $resource, $id = null, String $parameters = null, String $namespace = '') {
+        return $this->request('get', [$resource, $id, $parameters, $namespace]);
+    }
 
-    protected function getRequest(String $resource, $id = null, String $parameters = null, String $namespace = '')
+    protected function postRequest(String $resource, String $parameters = null, String $namespace = '') {
+        $id = null;
+        return $this->request('post', [$resource, $id, $parameters, $namespace]);
+    }
+
+    protected function patchRequest(String $resource, Int $id, String $parameters = null, String $namespace = '') {
+        return $this->request('patch', [$resource, $id, $parameters, $namespace]);
+    }
+
+    protected function deleteRequest(String $resource, Int $id, String $namespace = '') {
+        $parameters = null;
+        return $this->request('patch', [$resource, $id, $parameters, $namespace]);
+    }
+
+    protected function request($method, $data): \Illuminate\Foundation\Testing\TestResponse
     {
-        $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
+        list($resource, $id, $parameters, $namespace) = $data;
 
-        $response = $this->getJson($api, $this->headers);
+        $this->api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
+        $this->body = $this->generateRequestBody($method, $resource, $id);
 
-        $this->logs('get', [$resource, $response, $parameters]);
+        // getJson, postJson, patchJson, deleteJson
+        if ($method == 'get') {
+            $response = $this->getJson($this->api, $this->headers);
+        } else {
+            $response = $this->{$method . 'Json'}($this->api, $this->body, $this->headers);
+        }
 
         $this->refreshURL();
 
         return $response;
     }
 
-    protected function postRequest(String $resource, String $parameters = null, String $namespace = '')
+    // --------------------------------------------------------
+    // REQUEST HELPERS
+    // --------------------------------------------------------
+
+    protected function generateApiUrl(String $namespace, String $resource, String $id = null, String $parameters = null): String
     {
-        $api = $this->generateApiUrl($namespace, $resource, null, $parameters);
-        $body = $this->generateRequestBody('post', $resource);
-
-        $response = $this->postJson($api, $body, $this->headers);
-
-        $this->logs('post', [$resource, $response, $parameters], $body);
-
-        $this->refreshURL();
-
-        return $response;
-    }
-
-    protected function patchRequest(String $resource, Int $id, String $parameters = null, String $namespace = '')
-    {
-        $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
-        $body = $this->generateRequestBody('patch', $resource, $id);
-
-        $response = $this->patchJson($api, $body, $this->headers);
-
-        $this->logs('patch', [$resource, $response, $parameters], $body);
-
-        $this->refreshURL();
-
-        return $response;
-    }
-
-    protected function deleteRequest(String $resource, Int $id, String $namespace = '')
-    {
-        $api = $this->generateApiUrl($namespace, $resource, $id);
-
-        $response = $this->deleteJson($api, [], $this->headers);
-
-        $this->logs('delete', [$resource, $response, null]);
-
-        $this->refreshURL();
-
-        return $response;
-    }
-
-    protected function generateApiUrl(String $namespace, String $resource, String $id = null, String $parameters = null)
-    {
-        $namespace = ($namespace == '') ? $this->namespace : $namespace;
-        $id = is_null($id) ? '' : "/$id";
-        $parameters = is_null($parameters) ? '' : "?$parameters";
+        $namespace = $this->namespace ?: $namespace;
+        $id = $id ? "/$id" : '';
+        $parameters = $parameters ? "?$parameters" : '';
 
         return "$namespace/$resource" . $id . $parameters;
     }
 
-    protected function logs($method, Array $data, $body = null)
-    {
-        list($resource, $response, $parameters) = $data;
-        $parameters = is_null($parameters) ? '' : "?$parameters";
-
-        Console::info("\nResource: $resource", false);
-        Console::info('['.strtoupper($method).'] URL: ' . url()->current() . $parameters, false);
-
-        if (in_array($method, ['post', 'patch'])) {
-            Console::log("Body:", false);
-            Console::dump(json_encode($body, JSON_PRETTY_PRINT), false);
-        }
-
-        $content = json_decode($response->content());
-
-        if ($content && property_exists($content, 'message')) {
-            Console::warning("Error in Request", false);
-            Console::warning($content->message, false);
-        }
+    protected function endpoint() {
+        return url()->current() .  $this->api;
     }
 
     /**
      * @param type http POST/PATCH
      * @param resource resource name in config('models.tenants)
      * @param id (optional) only needed for patch requests
+     *
+     * @return Array
      */
-    protected function generateRequestBody(String $type, String $resource, Int $id = null)
+    protected function generateRequestBody(String $type, String $resource, Int $id = null): Array
     {
+        // exclude these methods
+        if (in_array($type, ['get', 'delete'])) return [];
+
         $body = array(
             'data' => [
                 'type' => $resource
@@ -141,8 +117,10 @@ abstract class ApiTestCase extends TenancyTestCase
 
     /**
      * @param resource resource name in config('models.tenants)
+     *
+     * @return Array
      */
-    protected function generateAttributes(String $resource)
+    protected function generateAttributes(String $resource): Array
     {
         //  Make a eloquent record from factory. This doesn't save it to database.
         $dummyRecord = factory(Resources::getClass($resource))->make();
@@ -161,12 +139,14 @@ abstract class ApiTestCase extends TenancyTestCase
 
     /**
      * @param resource resource name in config('models.tenants)
+     *
+     * @return
      */
-    protected function generateRelationships(String $resource)
+    protected function generateRelationships(String $resource): Array
     {
         $relationships = config("test.api.relationships.$resource");
 
-        if (is_null($relationships)) return null;
+        if (is_null($relationships)) return [];
 
         $output = [];
         foreach($relationships as $relationship => $resourceType)
@@ -182,10 +162,9 @@ abstract class ApiTestCase extends TenancyTestCase
         return $output;
     }
 
-
     // Needs to be called every after Request in a single test function.
     // Not doing this will result to each request appending to the previous request
-    protected function refreshURL()
+    protected function refreshURL(): void
     {
         $this->refreshApplication();
 
@@ -195,7 +174,7 @@ abstract class ApiTestCase extends TenancyTestCase
         URL::forceRootUrl("http://{$this->domain}");
     }
 
-    protected function headers() {
+    protected function headers(): Array {
         return $this->headers;
     }
 }
