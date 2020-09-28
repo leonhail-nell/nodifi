@@ -31,7 +31,9 @@ class StrictRulesSeeder extends Seeder
 
 		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-        foreach (glob($path."/*") as $filename) {
+        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser 
+	    
+        foreach (glob($fullPath."/*") as $filename) {
             $container[] = require $filename;
         }
     }
