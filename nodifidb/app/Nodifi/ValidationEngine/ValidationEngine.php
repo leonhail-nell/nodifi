@@ -4,6 +4,7 @@ namespace App\Nodifi\ValidationEngine;
 
 use Illuminate\Support\Facades\Log;
 use App\Models\Application\Application;
+use App\Models\Application\Field;
 use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
@@ -104,6 +105,9 @@ abstract class ValidationEngine
 
             // Get the eloquent model of the resources we want to validate.
             $eloquentClass = self::getEloquentClass($validationRule->resource);
+            
+            // Get validation rule field
+            $field = $validationRule->field()->first();
 
             if (!$eloquentClass) {
                 Log::debug('The eloquent class for resource "' . $validationRule->resource . '" does not exist. Skipping this validation rule.');
@@ -144,7 +148,10 @@ abstract class ValidationEngine
                 $validation->passed = $passed;
                 $validation->message = $message;
                 $validation->status = $status;
-                $validation->application()->associate($application);
+                if (!empty($field)) {
+                    $validation->field()->associate($field);
+                }
+                $validation->application()->associate();
                 $validation->validationRule()->associate($validationRule);
                 $validation->validatable()->associate($record);
                 $validation->save();
