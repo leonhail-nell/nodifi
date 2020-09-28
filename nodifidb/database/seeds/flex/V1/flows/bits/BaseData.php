@@ -77,8 +77,8 @@ class BaseData {
 					],
 					[
 					'slug' => 'flow-1',
-					'description' => "B2B full application for consumer personal loans.",
-					'config' => 'b2b/flow-1.json',
+					'description' => "B2C flow 1 application for consumer asset loans.",
+					'config' => 'b2c/flow-1.json',
 					],
 				];
 
