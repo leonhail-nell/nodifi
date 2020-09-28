@@ -3,6 +3,7 @@
 namespace App\JsonApi\V1\Parts;
 
 use App\JsonApi\V1\BaseSchema;
+use App\Models\Application\Part;
 
 class Schema extends BaseSchema
 {
@@ -10,6 +11,7 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
+        // dd(Part::find($resource->id)->parent);
         return [
             'application' => [
                 self::SHOW_SELF => true,
@@ -29,14 +31,16 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->parent ? $resource->parent()->get() : null;
+                    // NOTE: This will depend to Laravel instead of JSON API Package because in the package, if its morphTo relationship, the data will be placed to its attribute with "able" suffix.
+                    return (Part::find($resource->id)->parent) ? $resource->parent()->get() : null;
                 },
             ],
             'child' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->child ? $resource->child()->get() : null;
+                    // NOTE: This will depend to Laravel instead of JSON API Package because in the package, if its morphTo relationship, the data will be placed to its attribute with "able" suffix.
+                    return (Part::find($resource->id)->child) ? $resource->child()->get() : null;
                 },
             ],
         ];
