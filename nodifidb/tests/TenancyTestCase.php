@@ -6,6 +6,7 @@ use Tests\TestCase as BaseTestCase;
 use App\Http\Helpers\Console;
 use App\Models\Application\Kind;
 use Illuminate\Support\Facades\DB;
+use App\Traits\TestLogging;
 
 /**
  * ! If any changes are made to this class. PLEASE MAKE SURE it won't conflict with its child classes.
@@ -13,6 +14,8 @@ use Illuminate\Support\Facades\DB;
  */
 abstract class TenancyTestCase extends BaseTestCase
 {
+    use TestLogging;
+
     protected $tenant;
     protected $domain;
     protected $subDomain = 'phpunit';
