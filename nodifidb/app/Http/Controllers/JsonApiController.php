@@ -39,8 +39,13 @@ class JsonApiController extends JAC
     // --- HOOKS -------------------------------------------------------------------
     // https://laravel-json-api.readthedocs.io/en/latest/basics/controllers/
 
-    // for both creation and update of resource
-    protected function saved($record, $request) {
+    // runs this after the record is created
+    protected function created($record, $request) {
+        $this->runValidations($record);
+    }
+
+    // runs this before the record is updated
+    protected function updating($record, $request) {
         $this->runValidations($record);
     }
 
