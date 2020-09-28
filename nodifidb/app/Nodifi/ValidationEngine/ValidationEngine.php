@@ -151,7 +151,7 @@ abstract class ValidationEngine
                 if (!empty($field)) {
                     $validation->field()->associate($field);
                 }
-                $validation->application()->associate();
+                $validation->application()->associate($application);
                 $validation->validationRule()->associate($validationRule);
                 $validation->validatable()->associate($record);
                 $validation->save();
