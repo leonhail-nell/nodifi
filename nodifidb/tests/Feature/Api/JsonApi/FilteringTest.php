@@ -21,7 +21,7 @@ class FilteringTest extends TestCase
     // Sometimes there's an issue where there are too many db connections,
     // Set to true if you encouter it.
     protected $persistentConnection = true;
-    private $debug = false;
+    protected $debug = false;
 
     private $resource;
     private $filters;

@@ -22,7 +22,7 @@ class PartsTest extends TenancyTestCase
     protected $persistentConnection = false;
     // Add other seeders to be run on tenant here
     protected $seeders = [];
-    private $debug = false;
+    protected $debug = false;
 
     // This runs every for testFunction
     public function setUp(): void {
