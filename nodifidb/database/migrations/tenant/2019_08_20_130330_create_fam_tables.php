@@ -312,7 +312,7 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('kinds', function (Blueprint $table) {
-            $table->string('id', 30)->unique();
+            $table->string('id', 30)->primary();
             $table->string('record_type', 30)->nullable();
             $table->string('name')->nullable();
             $table->string('parent_kind_id', 30)->nullable();
@@ -423,7 +423,7 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('fields', function (Blueprint $table) {
-            $table->string('id', 30)->unique();
+            $table->string('id', 30)->primary();
             $table->string('record_type');
             $table->string('name');
             $table->string('label');
