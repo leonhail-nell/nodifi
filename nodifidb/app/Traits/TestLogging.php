@@ -76,7 +76,7 @@ trait TestLogging
     // ---------------------------------------------------
 
     private function require($name) {
-        if (empty($this->$name)) { Console::alert("$name not set. Please add the said data for test clarity. Thank you."); }
+        if (!is_bool($this->$name) && empty($this->$name)) { Console::alert("$name not set. Please add the said data for test clarity. Thank you."); }
     }
 
     private function getOrSet($name, $data)
@@ -107,10 +107,10 @@ trait TestLogging
                 Console::info($name, $this->show);
                 Console::log(json_encode($value, JSON_PRETTY_PRINT), $this->show);
             } else {
-                Console::log("$name: $value");
+                Console::log("$name: $value", $this->show);
             }
 
-            Console::log('');
+            Console::log('', $this->show);
         }
     }
 }
