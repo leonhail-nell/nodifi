@@ -21,11 +21,12 @@ class LaravelValidator extends Validator implements ValidatorInterface
         $passed = true;
 
         // get field specified in the validation rule
-        $field = Field::where('field_id', $validation_rule->field_id)->first();
+        $field = Field::find($validation_rule->field_id);
+        $fieldName = str_replace('_', '-', $field->name);
 
         $validator = Validator::make($record->toArray(),
                                     [
-                                        $field->name => implode('|', $this->data)
+                                        $fieldName => implode('|', $this->data)
                                     ]
                                 );
 

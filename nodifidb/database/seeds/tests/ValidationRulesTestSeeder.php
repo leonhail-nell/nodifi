@@ -20,7 +20,7 @@ class ValidationRulesTestSeeder extends Seeder
                     'resource' => 'assets',
                     'strict' => 1,
                     'level' => 'field',
-                    'name' => 'asset_description',
+                    'name' => 'asset_description_required',
                     'value' => 'validator',
                     'validator' => 'Laravel',
                     'data' => '{
@@ -28,16 +28,15 @@ class ValidationRulesTestSeeder extends Seeder
                     }'
                 ],
                 [
-                    'field_id' => 145,
-                    'resource' => 'expenses',
-                    'strict' => 0,
+                    'field_id' => 164,
+                    'resource' => 'assets',
+                    'strict' => 1,
                     'level' => 'field',
-                    'name' => 'lead_expense_type',
+                    'name' => 'bank_account_name_in',
                     'value' => 'validator',
                     'validator' => 'Laravel',
                     'data' => '{
-                        "rule": "in:Accommodation Expense,Card & Credit Payment,Living Expenses,Loan Payment - Asset Finance,
-                                Loan Payment - Other,Loan Payment - Property Investment,Other Expense"
+                        "rule": "in:Banco De Oro,Security Bank"
                     }'
                 ]
             ]
