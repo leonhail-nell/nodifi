@@ -70,5 +70,8 @@ $factory->afterCreating(Person::class, function ($resource) {
     // $resource->parentLoans()->save(Helper::makeResource('loans'));
     $resource->parentParts()->save(Helper::makePart('parent', 'businesses'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

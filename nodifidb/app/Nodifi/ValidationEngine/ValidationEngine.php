@@ -35,17 +35,17 @@ abstract class ValidationEngine
         'incomes',
         'expenses',
     ];
-    
+
     /**
      * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html
      *
      */
-    
+
     protected const STATUS_200 = '200 OK';
     protected const STATUS_400 = '400 Bad Request';
-    
+
     // public accessors for statuses
-    
+
     public static function status200() { return self::STATUS_200; }
     public static function status400() { return self::STATUS_400; }
 
@@ -95,7 +95,9 @@ abstract class ValidationEngine
         $validations = [];
 
         // Get the validation rules for the resources.
-        $validationRules = ValidationRule::where('resource', $resource)->get();
+        $validationRules = ValidationRule::where('resource', $resource)
+                                            ->whereNotNull('validator')
+                                            ->get();
 
         // For each validation rule.
         foreach ($validationRules as $validationRule) {
@@ -104,6 +106,9 @@ abstract class ValidationEngine
 
             // Get the eloquent model of the resources we want to validate.
             $eloquentClass = self::getEloquentClass($validationRule->resource);
+
+            // Get validation rule field
+            $field = $validationRule->field()->first();
 
             if (!$eloquentClass) {
                 Log::debug('The eloquent class for resource "' . $validationRule->resource . '" does not exist. Skipping this validation rule.');
@@ -145,6 +150,9 @@ abstract class ValidationEngine
                 $validation->message = $message;
                 $validation->status = $status;
                 $validation->application()->associate($application);
+                if (!empty($field)) {
+                    $validation->field()->associate($field);
+                }
                 $validation->validationRule()->associate($validationRule);
                 $validation->validatable()->associate($record);
                 $validation->save();

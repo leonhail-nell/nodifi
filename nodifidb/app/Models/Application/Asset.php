@@ -39,25 +39,25 @@ class Asset extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'kind_id'=>'integer',
-        'address_id'=>'integer',
-        'asset_description'=>'string',
-        'asset_value'=>'double',
-        'bank_account_name'=>'string',
-        'bank_account_number'=>'string',
-        'bsb_number'=>'string',
-        'being_refinanced'=>'string',
-        'being_sold_traded'=>'string',
-        'covered_by_insurance'=>'string',
-        'description_other'=>'string',
-        'financial_institution'=>'string',
-        'make'=>'string',
-        'model'=>'string',
-        'other_institution'=>'string',
-        'year_of_manufacture'=>'string',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'id'                      =>'integer',
+        'kind_id'                 =>'integer',
+        'address_id'              =>'integer',
+        'asset_description'       =>'string',
+        'asset_value'             =>'double',
+        'bank_account_name'       =>'string',
+        'bank_account_number'     =>'string',
+        'bsb_number'              =>'string',
+        'being_refinanced'        =>'string',
+        'being_sold_traded'       =>'string',
+        'covered_by_insurance'    =>'string',
+        'description_other'       =>'string',
+        'financial_institution'   =>'string',
+        'make'                    =>'string',
+        'model'                   =>'string',
+        'other_institution'       =>'string',
+        'year_of_manufacture'     =>'string',
+        'created_at'              =>'datetime',
+        'updated_at'              =>'datetime',
     ];
 
     // default `type`
@@ -72,6 +72,12 @@ class Asset extends Model
         return Asset::FOREIGN_KEY_NAME;
     }
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -83,7 +89,13 @@ class Asset extends Model
             'liabilities' => null,
             'expenses'    => null,
             'kind'        => null,
+            'validations' => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     /**
@@ -157,7 +169,7 @@ class Asset extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */

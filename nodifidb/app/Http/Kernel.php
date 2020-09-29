@@ -65,6 +65,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'headers' => \App\Http\Middleware\Headers::class,
         'group.tenants' => \App\Http\Middleware\GroupTenants::class,
+        'resource.validate' => \App\Http\Middleware\Validation::class,
         'env.not.prod' => \App\Http\Middleware\EnvNotProd::class,
     ];
 

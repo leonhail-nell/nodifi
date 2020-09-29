@@ -24,7 +24,7 @@ class RelatedKindsRequiredByKindsTest extends TenancyTestCase
     // Add other seeders to be run on tenant here
     protected $seeders = ['KindsTableSeeder' /* 'FieldsTableSeeder', 'ValidationRulesTableSeeder' */];
 
-    private $debug = false;
+    protected $debug = false;
 
     private $validatorPath = '\\App\\Nodifi\\ValidationEngine\\Validators\\';
     private $validatorName = 'RelatedKindsRequiredByKinds';

@@ -15,12 +15,10 @@ class Income extends Model
         'additional_notes',
         'benefit_amount',
         'bonus_monthly_net',
-        'business_address_id',
         'business_name',
         'commission_monthly_net',
         'contact_person_direct_mobile',
         'depreciation',
-        'employer_address_id',
         'employer_name',
         'employment_contact_person',
         'employment_job_status',
@@ -29,7 +27,6 @@ class Income extends Model
         'income_additional_comments',
         'income_period',
         'investment_income',
-        'investment_property_address_id',
         'job_title',
         'lead_employment_situation',
         'nature_of_business',
@@ -75,21 +72,20 @@ class Income extends Model
         'additional_notes'                  => 'string',
         'benefit_amount'                    => 'double',
         'bonus_monthly_net'                 => 'double',
-        'business_address_id'               => 'integer',
         'business_name'                     => 'string',
         'commission_monthly_net'            => 'double',
         'contact_person_direct_mobile'      => 'string',
         'depreciation'                      => 'double',
-        'employer_address_id'               => 'integer',
         'employer_name'                     => 'string',
         'employment_contact_person'         => 'string',
         'employment_job_status'             => 'string',
         'employment_on_probation'           => 'string',
+        'end_date'                          => 'datetime:Y-m-d',
         'gross_annual_income'               => 'double',
         'income_additional_comments'        => 'string',
         'income_period'                     => 'string',
+        'income_situation'                  => 'string',
         'investment_income'                 => 'double',
-        'investment_property_address_id'    => 'integer',
         'job_title'                         => 'string',
         'lead_employment_situation'         => 'string',
         'nature_of_business'                => 'string',
@@ -106,6 +102,9 @@ class Income extends Model
         'self_employed_date_registered_abn' => 'datetime:Y-m-d',
         'self_employed_date_registered_gst' => 'datetime:Y-m-d',
         'self_employed_gst_registered'      => 'string',
+        'estimated_term_in_months'          => 'integer',
+        'estimated_gap_before_in_weeks'     => 'integer',
+        'start_date'                        => 'datetime:Y-m-d',
         'work_allowance_net_monthly'        => 'double',
         'estimated_term_in_months'			=> 'integer',
         'estimated_gap_before_in_weeks'		=> 'integer',
@@ -122,6 +121,12 @@ class Income extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'income_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -131,7 +136,13 @@ class Income extends Model
             'address'     => null,
             'assets'      => null,
             'kind'        => null,
+            'validations' => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     /**
@@ -178,7 +189,7 @@ class Income extends Model
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -196,7 +207,7 @@ class Income extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     public static function foreignKeyName()
     {
         return Income::FOREIGN_KEY_NAME;

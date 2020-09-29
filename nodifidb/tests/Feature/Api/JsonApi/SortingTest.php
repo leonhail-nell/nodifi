@@ -1,8 +1,8 @@
 <?php
 
-namespace Tests\Feature\Api;
+namespace Tests\Feature\Api\JsonApi;
 
-use Tests\Feature\Api\TestCase;
+use Tests\Feature\Api\JsonApi\TestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\JsonApi\Resources;

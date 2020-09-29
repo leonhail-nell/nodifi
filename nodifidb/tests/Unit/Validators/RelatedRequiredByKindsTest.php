@@ -24,7 +24,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
     // Add other seeders to be run on tenant here
     protected $seeders = ['KindsTableSeeder' /* 'FieldsTableSeeder', 'ValidationRulesTableSeeder' */];
 
-    private $debug = false;
+    protected $debug = false;
 
     private $validatorPath = '\\App\\Nodifi\\ValidationEngine\\Validators\\';
     private $validatorName = 'RelatedRequiredByKinds';
@@ -112,11 +112,11 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $passingRecord->kind()->associate($kinds::find(18))->save();
 
 /*
-		
+
 		// In this test, we're testing that validatables pass unconditionally (if they do not match any kinds in the validatable.kind data)
 		// So to isolate this logic, we want the test to otherwise fail, hence we do not add any related resources.
 		// e.g. even though the validator is expecting min 2 of resources (and this validatable has 0), the validatable is not of the kind that is under validation, so it passes by default.
-		
+
         for($count = 1; $count <= $min + 1; $count++)
         {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);

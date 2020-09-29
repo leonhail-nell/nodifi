@@ -87,7 +87,7 @@ class Resources
         $config = config($configPath);
 
         if (!isset($config)) {
-            Console::alert("Resource [$name] not found in config. Please check model.php file.");
+            dd("Resource [$name] not found in config. Please check model.php file.");
         }
 
         return $configPath;
@@ -98,7 +98,7 @@ class Resources
         $class = config(self::getConfig($name) . ".class");
 
         if (!isset($class)) {
-            Console::alert("Model Class for [$name] not found in config. Please check model.php file.");
+            dd("Model Class for [$name] not found in config. Please check model.php file.");
         }
 
         if ($shorthand) {
@@ -114,7 +114,7 @@ class Resources
         $foreignKey = config(self::getConfig($name) . ".foreign_key");
 
         if (!isset($foreignKey)) {
-            Console::alert("Model Foreign Key for [$name] not found in config. Please check model.php file.");
+            dd("Model Foreign Key for [$name] not found in config. Please check model.php file.");
         }
 
         return $foreignKey;
@@ -133,8 +133,38 @@ class Resources
         return $model->getRelated();
     }
 
+    static function getSchemaFields($name, $exludeIdFields = true)
+    {
+        $model = self::getModel($name);
+        $fields = $model->getCasts();
+
+        if ($exludeIdFields)
+        {
+            $idFields = self::getFkFields($name);
+            $idFields[] = 'id';
+
+            $fields = array_filter($fields, function($field) use ($idFields) {
+                return !in_array($field, $idFields);
+            }, ARRAY_FILTER_USE_KEY);
+        }
+
+        return $fields;
+    }
+
     static function getTable($name) {
         return self::getModel($name)->getTable();
+    }
+
+    static function getFieldName($name, $field)
+    {
+        $table = self::getTable($name);
+
+        // Check if Table Has the field
+        if (!in_array($field, self::getTableColumns($name))) {
+            Console::alert("Field [$field] not found in table [$table]"); die();
+        }
+
+        return $field;
     }
 
     static function getTableColumns(String $name, $blacklist = null)

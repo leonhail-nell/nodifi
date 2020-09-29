@@ -6,16 +6,20 @@ use Carbon\Carbon;
 
 class SchemaHelpers
 {
-    public static function configFields($config, $resource)
+    public static function configFields($resourceType, $resource)
     {
-        $fields = [];
+        $fields = Resources::getSchemaFields($resourceType);
 
-        foreach ($config as $k => $v) {
-            $fieldName = str_replace('-', '_', $k);
-            $fields[$k] = self::getCustomFieldFormat($resource->$fieldName, $v['type']);
+        $fieldsValues = [];
+        foreach($fields as $name => $type)
+        {
+            $value = $resource->$name;
+            $name = str_replace('_', '-', $name);
+
+            $fieldsValues[$name] = self::getCustomFieldFormat($value, $type);
         }
 
-        return $fields;
+        return $fieldsValues;
     }
 
     private static function getCustomFieldFormat($value, $type) {
@@ -24,6 +28,7 @@ class SchemaHelpers
             case 'date':
             case 'datetime':
             case 'timestamp':
+            case 'datetime:Y-m-d': // I don't know how to fix this yet, from model $casts
                 $value = $value ? self::dateFieldFormat($type, $value) : null;
                 break;
             case 'json':
@@ -36,7 +41,7 @@ class SchemaHelpers
 
     private static function dateFieldFormat($type, $value)
     {
-        $format = ($type == 'date') ? 'Y-m-d' : 'Y-m-d H:i:s';
+        $format = in_array($type, ['date', 'datetime:Y-m-d']) ? 'Y-m-d' : 'Y-m-d H:i:s';
         return Carbon::parse($value)->format($format);
     }
 }

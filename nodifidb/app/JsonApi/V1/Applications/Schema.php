@@ -109,10 +109,6 @@ class Schema extends BaseSchema
                     return $resource->user;
                 },
             ],
-            'validations' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-            ],
             'flow-statuses' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -132,6 +128,13 @@ class Schema extends BaseSchema
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->parts;
+                },
+            ],
+            'validations' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->validations;
                 },
             ],
         ];
