@@ -28,8 +28,8 @@ class NonStrictRulesTest extends ApiTestCase
     protected $debug = false;
 
     private $_scenario;
-    private $_scnearioMethod;
-    private $rule;
+    private $_scenarioMethod;
+    private $_scenarioExpectation;
 
     // This runs every for testFunction
     public function setUp(): void {
@@ -45,41 +45,41 @@ class NonStrictRulesTest extends ApiTestCase
 
     // ****** Add your testFunctions here ******************************
 
-    // public function testValidate()
-    // {
-            // $this->_scenario = 1;
-            //     $this->createRule();
+    public function testValidate()
+    {
+            $this->_scenario = 1;
+                $this->createRule();
 
-    //     $this->description("Tests the validate=1 API query parameter using Sample Validator: \n" . json_encode($this->rule, JSON_PRETTY_PRINT));
+        $this->description("Tests the validate=1 API query parameter using Sample Validator: \n" . json_encode($this->rule, JSON_PRETTY_PRINT));
 
-    //     $this->runFirstScenario('get');
-    //     $this->runFirstScenario('patch');
-    //     $this->runFirstScenario('post');
-    // }
+        $this->runFirstScenario('get');
+        $this->runFirstScenario('patch');
+        $this->runFirstScenario('post');
+    }
 
-    // public function testWithoutValidate()
-    // {
-            // $this->_scenario = 2;
-            //     $this->createRule();
+    public function testWithoutValidate()
+    {
+            $this->_scenario = 2;
+                $this->createRule();
 
-    //     $this->description("Tests that non-strict rules aren't run without the validate=1 query parameter");
+        $this->description("Tests that non-strict rules aren't run without the validate=1 query parameter");
 
-    //     $this->runSecondScenario('get');
-    //     $this->runSecondScenario('patch');
-    //     $this->runSecondScenario('post');
-    // }
+        $this->runSecondScenario('get');
+        $this->runSecondScenario('patch');
+        $this->runSecondScenario('post');
+    }
 
-    // public function testValidateIncludeValidations()
-    // {
-            // $this->_scenario = 3;
-    //     $this->createRule();
+    public function testValidateIncludeValidations()
+    {
+            $this->_scenario = 3;
+        $this->createRule();
 
-    //     $this->description("Tests if both validate=1 and include=validations query parameters in a single request will work.");
+        $this->description("Tests if both validate=1 and include=validations query parameters in a single request will work.");
 
-    //     $this->runThirdScenario('get');
-    //     $this->runThirdScenario('patch');
-    //     $this->runThirdScenario('post');
-    // }
+        $this->runThirdScenario('get');
+        $this->runThirdScenario('patch');
+        $this->runThirdScenario('post');
+    }
 
     public function testLaravelRules()
     {
@@ -105,6 +105,10 @@ class NonStrictRulesTest extends ApiTestCase
         $this->runFourthScenario('get');
         $this->runFourthScenario('patch');
         $this->runFourthScenario('post');
+
+        $this->runFourthScenario('get', 'failing');
+        $this->runFourthScenario('patch', 'failing');
+        $this->runFourthScenario('post', 'failing');
     }
 
     // ************************************************************
@@ -172,11 +176,14 @@ class NonStrictRulesTest extends ApiTestCase
         $this->logAndAssert($method, $content, $assertion, $actual, $expected, $debug);
     }
 
-    private function runFourthScenario($method)
+    private function runFourthScenario($method, $expectation = 'passing')
     {
-        $this->_scnearioMethod = $method;
-        $updateData = [
+        $this->_scenarioMethod = $method;
+        $this->_scenarioExpectation = $expectation;
+        $updateData = $expectation == 'passing' ? [
             'bank_account_name' => 'Security Bank'
+        ] : [
+            'asset_description' => ''
         ];
         list($content, $record) = $this->scenarioRequest($method, $this->createRecord($method, $updateData));
 
@@ -189,9 +196,16 @@ class NonStrictRulesTest extends ApiTestCase
             return ['id' => $validation->id];
         }, $includedValidations);
 
-        $assertion = $recordValidations->count() == 2 && !in_array(0, $recordValidations->pluck('passed')->toArray());
-        $expected = "Record has 2 validation records and both are passing.";
-        $actual = $assertion ? $expected : "Validations is less than 2 or one or both aren't passing.";
+
+        if ($expectation == 'passing') {
+            $assertion = $recordValidations->count() == 2 && !in_array(0, $recordValidations->pluck('passed')->toArray());
+            $expected = "Record has 2 validation records and both are passing.";
+            $actual = $assertion ? $expected : "Validations is less than 2 or one or both aren't passing.";
+        } else {
+            $assertion = $recordValidations->count() == 2 && in_array(0, $recordValidations->pluck('passed')->toArray());
+            $expected = "Record has 2 validation records and both are failing.";
+            $actual = $assertion ? $expected : "Has No Validation Records or one or both are passing.";
+        }
 
         $debug = [
             'endpoint' => "[$method] " . $this->endpoint(),
@@ -316,8 +330,12 @@ class NonStrictRulesTest extends ApiTestCase
     {
         $body = parent::generateRequestBody($type, $resource, $id);
 
-        if ($this->_scenario == 4 && $this->_scnearioMethod != 'get') {
-            $body['data']['attributes']['bank-account-name'] = 'Banco De Oro';
+        if ($this->_scenario == 4 && $this->_scenarioMethod != 'get') {
+            if ($this->_scenarioExpectation == 'passing') {
+                $body['data']['attributes']['bank-account-name'] = 'Banco De Oro';
+            } else if ($this->_scenarioExpectation == 'failing') {
+                $body['data']['attributes']['asset-description'] = '';
+            }
         }
 
         return $body;
