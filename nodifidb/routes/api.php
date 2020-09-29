@@ -84,6 +84,12 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('flows');
             $relation->hasMany('validations');
         })->readOnly();
+        
+        $api->resource('fields')->relationships(function ($relation) {
+            $relation->hasMany('validations');
+            $relation->hasMany('validation-rules');
+            $relation->hasMany('flows');
+        })->readOnly();
 
         // Primary Objects
         // Only allow validation for FAM resources
