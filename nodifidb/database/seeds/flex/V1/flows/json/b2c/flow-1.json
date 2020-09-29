@@ -394,18 +394,7 @@
                     "name": "Header1"
                   },
                   "subscriptions": [],
-                  "settings": [
-                    {
-                      "name": "showLeftSideBarToggleButton",
-                      "value": 1,
-                      "context": "component"
-                    },
-                    {
-                      "name": "showLeftSideBarMinimiseButton",
-                      "value": 1,
-                      "context": "component"
-                    }
-                  ]
+                  "settings": []
                 }
               ]
             },
@@ -457,18 +446,7 @@
                     "name": "Header1"
                   },
                   "subscriptions": [],
-                  "settings": [
-                    {
-                      "name": "showLeftSideBarToggleButton",
-                      "value": 1,
-                      "context": "component"
-                    },
-                    {
-                      "name": "showLeftSideBarMinimiseButton",
-                      "value": 1,
-                      "context": "component"
-                    }
-                  ]
+                  "settings": []
                 }
               ]
             },
