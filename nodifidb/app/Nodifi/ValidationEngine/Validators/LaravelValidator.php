@@ -29,7 +29,7 @@ class LaravelValidator extends Validator implements ValidatorInterface
             $passed = false;
         }
 
-        $this->message = $passed ? 'Validator passed.' : $validator->errors();
+        $this->message = $passed ? 'Validator passed.' : $validator->errors()->first($field->name);
 
         return $passed;
     }

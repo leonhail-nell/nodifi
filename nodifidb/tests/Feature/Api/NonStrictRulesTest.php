@@ -18,7 +18,7 @@ class NonStrictRulesTest extends ApiTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -187,7 +187,7 @@ class NonStrictRulesTest extends ApiTestCase
         ];
         list($content, $record) = $this->scenarioRequest($method, $this->createRecord($method, $updateData));
 
-        $recordValidations = $record->validations()->select('id', 'passed')->get();
+        $recordValidations = $record->validations()->select('id', 'passed', 'message')->get();
 
         $includedValidations = isset($content->included) ?
             array_filter($content->included, function($resource) { return $resource->type == 'validations'; }) :
