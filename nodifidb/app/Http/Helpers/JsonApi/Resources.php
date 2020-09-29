@@ -155,6 +155,18 @@ class Resources
         return self::getModel($name)->getTable();
     }
 
+    static function getFieldName($name, $field)
+    {
+        $table = self::getTable($name);
+
+        // Check if Table Has the field
+        if (!in_array($field, self::getTableColumns($name))) {
+            Console::alert("Field [$field] not found in table [$table]"); die();
+        }
+
+        return $field;
+    }
+
     static function getTableColumns(String $name, $blacklist = null)
     {
         $columns = Schema::getColumnListing(self::getTable($name));

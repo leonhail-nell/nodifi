@@ -16,5 +16,8 @@ $factory->afterCreating(Box::class, function ($resource, $faker) {
 
     $resource->application()->associate(Helper::makeResource('applications'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

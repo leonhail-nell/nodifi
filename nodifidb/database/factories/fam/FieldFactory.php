@@ -21,5 +21,8 @@ $factory->afterCreating(Field::class, function ($resource) {
     $resource->validationRules()->save(Helper::makeResource('validation-rules'));
     $resource->flows()->save(Helper::makeResource('flows'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

@@ -38,12 +38,11 @@ class ValidationTestController extends Controller
     public function index()
     {
 	    // reset
-	    
 	    Validation::query()->truncate();
 	    
 	    $kinds = Kind::where('record_type', 'businesses')->get();
 	    
-	    dd($kinds->toArray());
+	    //dd($kinds->toArray());
 	    
 	    // create application
 		

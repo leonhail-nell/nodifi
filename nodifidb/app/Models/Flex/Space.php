@@ -32,6 +32,13 @@ class Space extends FlexModel
         return Space::FOREIGN_KEY_NAME;
     }
 
+
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated() {
         return [
             'blocks'  => null,

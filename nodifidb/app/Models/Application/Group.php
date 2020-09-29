@@ -38,6 +38,12 @@ class Group extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'group_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [

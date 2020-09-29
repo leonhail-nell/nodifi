@@ -21,8 +21,8 @@ class CreateValidationRulesTable extends Migration
             $table->string('level');
             $table->string('name');
             $table->string('value')->nullable();
-            $table->string('validator');
-            $table->json('data');
+            $table->string('validator')->nullable();
+            $table->json('data')->nullable();
             $table->timestamps();
         });
     }

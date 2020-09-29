@@ -72,6 +72,12 @@ class Loan extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'loan_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -82,6 +88,7 @@ class Loan extends Model
             // 'references'  => null,
             'kind'        => null,
             'childParts'  => 'child-parts',
+            'validations' => null,
         ];
     }
 
@@ -133,7 +140,7 @@ class Loan extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */

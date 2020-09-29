@@ -73,4 +73,9 @@ class Adapter extends BaseAdapter
     {
         return $this->belongsTo();
     }
+
+    protected function validations()
+    {
+        return $this->hasMany();
+    }
 }

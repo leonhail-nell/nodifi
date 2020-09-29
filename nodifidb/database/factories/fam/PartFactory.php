@@ -25,5 +25,8 @@ $factory->afterCreating(Part::class, function ($resource) {
     $resource->parent()->associate(Helper::makeResource(array_pop($parent)));
     $resource->child()->associate(Helper::makeResource(array_pop($child)));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

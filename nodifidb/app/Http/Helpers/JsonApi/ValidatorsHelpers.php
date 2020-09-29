@@ -2,6 +2,7 @@
 
 namespace App\Http\Helpers\JsonApi;
 
+use App\Models\Application\ValidationRule;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\ValidationRule;
 

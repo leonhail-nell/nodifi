@@ -32,5 +32,8 @@ $factory->afterCreating(Address::class, function ($resource, $faker) {
     // morphedByMany
     $resource->businesses()->save(Helper::makeResource('businesses'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

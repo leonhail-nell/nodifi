@@ -4,14 +4,18 @@ namespace Tests;
 
 use Tests\TestCase as BaseTestCase;
 use App\Http\Helpers\Console;
+use App\Models\Application\Kind;
 use Illuminate\Support\Facades\DB;
+use App\Traits\TestLogging;
 
 /**
- * NOTE: If any changes are made to this class. PLEASE MAKE SURE it won't conflict with its child classes.
+ * ! If any changes are made to this class. PLEASE MAKE SURE it won't conflict with its child classes.
  * ALSO MAKE SURE that the make-tenancy-test.stub is updated if necessary.
  */
 abstract class TenancyTestCase extends BaseTestCase
 {
+    use TestLogging;
+
     protected $tenant;
     protected $domain;
     protected $subDomain = 'phpunit';
@@ -62,7 +66,7 @@ abstract class TenancyTestCase extends BaseTestCase
     protected function start()
     {
         // Re-migrates database and re-runs all seeders
-        $this->refreshTenant();
+        $this->refreshTenant($this->tenant['id']);
         $this->setMaxConnections(self::MAX_CONNECTIONS);
         $this->init();
 
@@ -102,7 +106,7 @@ abstract class TenancyTestCase extends BaseTestCase
             break;
 
             default:
-                $this->clearData();
+                $this->clearData($this->tenant['id']);
 
                 $message = "{$this->domain} data removed.";
             break;
@@ -114,20 +118,25 @@ abstract class TenancyTestCase extends BaseTestCase
         $this->assertTrue(true);
     }
 
-    private function clearData() {
-        $this->artisan('tenants:migrate-fresh', ['--tenants' => $this->tenant['id']]);
+    private function clearData($tenantId) {
+        $this->artisan('tenants:migrate-fresh', ['--tenants' => $tenantId]);
     }
 
-    private function refreshTenant() {
-        $this->clearData();
+    private function refreshTenant($tenantId)
+    {
+        $this->clearData($tenantId);
 
-        // run DatabaseSeeder (default seeder)
-        $this->artisan('tenants:seed', ['--tenants' => $this->tenant['id']]);
+        $this->runSeeders($tenantId);
+    }
 
-        $this->artisan('tenants:seed', ['--class' => 'LocalUserSeeder', '--tenants' => $this->tenant['id']]);
+    private function runSeeders($tenantId)
+    {
+        $this->artisan('tenants:seed', ['--tenants' => $tenantId]); // default DatabaseSeeder
+
+        $this->seeders = array_merge($this->seeders, ['LocalUserSeeder']);
 
         foreach($this->seeders as $seeder) {
-            $this->artisan('tenants:seed', ['--class' => $seeder, '--tenants' => $this->tenant['id']]);
+            $this->artisan('tenants:seed', ['--class' => $seeder, '--tenants' => $tenantId]);
         }
     }
 

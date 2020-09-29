@@ -35,6 +35,12 @@ class Block extends FlexModel
         return Block::FOREIGN_KEY_NAME;
     }
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated() {
         return [
             'settings'      => null,

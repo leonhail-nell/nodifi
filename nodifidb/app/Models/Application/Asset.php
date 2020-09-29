@@ -72,6 +72,12 @@ class Asset extends Model
         return Asset::FOREIGN_KEY_NAME;
     }
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -83,6 +89,7 @@ class Asset extends Model
             'liabilities' => null,
             'expenses'    => null,
             'kind'        => null,
+            'validations' => null,
         ];
     }
 
@@ -162,7 +169,7 @@ class Asset extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
-    
+
     /**
      * Return validations attached
      */

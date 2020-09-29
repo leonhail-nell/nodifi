@@ -61,6 +61,12 @@ class Liability extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'liability_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -70,6 +76,7 @@ class Liability extends Model
             'assets'      => null,
             'expenses'    => null,
             'kind'        => null,
+            'validations' => null,
         ];
     }
 

@@ -17,6 +17,12 @@ class Field extends Model
 
     protected const FOREIGN_KEY_NAME = 'field_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [

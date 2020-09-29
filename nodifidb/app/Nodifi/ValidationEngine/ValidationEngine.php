@@ -35,17 +35,17 @@ abstract class ValidationEngine
         'incomes',
         'expenses',
     ];
-    
+
     /**
      * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html
      *
      */
-    
+
     protected const STATUS_200 = '200 OK';
     protected const STATUS_400 = '400 Bad Request';
-    
+
     // public accessors for statuses
-    
+
     public static function status200() { return self::STATUS_200; }
     public static function status400() { return self::STATUS_400; }
 
@@ -95,7 +95,9 @@ abstract class ValidationEngine
         $validations = [];
 
         // Get the validation rules for the resources.
-        $validationRules = ValidationRule::where('resource', $resource)->get();
+        $validationRules = ValidationRule::where('resource', $resource)
+                                            ->whereNotNull('validator')
+                                            ->get();
 
         // For each validation rule.
         foreach ($validationRules as $validationRule) {

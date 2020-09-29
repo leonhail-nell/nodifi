@@ -44,11 +44,18 @@ class Occupancy extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'occupancy_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
             'application' => null,
             'address'     => null,
+            'validations' => null,
             'person'      => null,
         ];
     }
@@ -67,7 +74,7 @@ class Occupancy extends Model
     {
         return $this->belongsTo('\App\Models\Application\Address');
     }
-    
+
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

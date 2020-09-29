@@ -24,7 +24,7 @@ class ValidationTest extends TenancyTestCase
     // Add other seeders to be run on tenant here
     protected $seeders = [];
 
-    private $debug = false;
+    protected $debug = false;
 
     public function testStart()
     {
