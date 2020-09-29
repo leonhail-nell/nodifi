@@ -28,6 +28,7 @@ class NonStrictRulesTest extends ApiTestCase
     protected $debug = false;
 
     private $_scenario;
+    private $_scnearioMethod;
     private $rule;
 
     // This runs every for testFunction
@@ -97,7 +98,9 @@ class NonStrictRulesTest extends ApiTestCase
             'strict' => 0
         ]);
 
-        $this->description("Tests Laravel Validator with Non Strict Laravel Rules");
+        $rules = Resources::getClass('validation-rules')::select('id', 'field_id', 'name', 'data')->get()->toArray();
+
+        $this->description("Tests Laravel Validator with Non Strict Laravel Rules. The rules for testing are: \n" .  json_encode($rules, JSON_PRETTY_PRINT));
 
         $this->runFourthScenario('get');
         $this->runFourthScenario('patch');
@@ -116,7 +119,7 @@ class NonStrictRulesTest extends ApiTestCase
 
     private function runFirstScenario($method)
     {
-        list($content, $record) = $this->scenarioRequest($method);
+        list($content, $record) = $this->scenarioRequest($method, $this->createRecord($method));
 
         $assertion = $record->validations()->get()->count() === 1;
         $expected = 'Has one validation';
@@ -127,7 +130,7 @@ class NonStrictRulesTest extends ApiTestCase
 
     private function runSecondScenario($method)
     {
-        list($content, $record) = $this->scenarioRequest($method);
+        list($content, $record) = $this->scenarioRequest($method, $this->createRecord($method));
 
         $assertion = $record->validations()->get()->count() === 0;
         $expected = "No validation";
@@ -138,7 +141,7 @@ class NonStrictRulesTest extends ApiTestCase
 
     private function runThirdScenario($method)
     {
-        list($content, $record) = $this->scenarioRequest($method);
+        list($content, $record) = $this->scenarioRequest($method, $this->createRecord($method));
 
         // we expect that it'll only have one validations
         $recordValidation = $record->validations()->first();
@@ -171,36 +174,47 @@ class NonStrictRulesTest extends ApiTestCase
 
     private function runFourthScenario($method)
     {
-        list($content, $record) = $this->scenarioRequest($method);
+        $this->_scnearioMethod = $method;
+        $updateData = [
+            'bank_account_name' => 'Security Bank'
+        ];
+        list($content, $record) = $this->scenarioRequest($method, $this->createRecord($method, $updateData));
 
-        $recordValidations = $record->validations()->get();
+        $recordValidations = $record->validations()->select('id', 'passed')->get();
 
         $includedValidations = isset($content->included) ?
             array_filter($content->included, function($resource) { return $resource->type == 'validations'; }) :
             null;
         $includedValidations = array_map(function($validation) {
-            return ['id' => $validation->id, 'passed' => $validation->attributes->passed];
+            return ['id' => $validation->id];
         }, $includedValidations);
 
-        $assertion = $recordValidations->pluck('id') == collect($includedValidations)->pluck('id');
-        $expected = "Included Validations are the same as in the ones in the database";
-        $actual = $assertion ? $expected : "Validations are not the same";
+        $assertion = $recordValidations->count() == 2 && !in_array(0, $recordValidations->pluck('passed')->toArray());
+        $expected = "Record has 2 validation records and both are passing.";
+        $actual = $assertion ? $expected : "Validations is less than 2 or one or both aren't passing.";
 
         $debug = [
             'endpoint' => "[$method] " . $this->endpoint(),
-            'request_body' => $this->body,
+            // 'request_body' => $this->body,
+            'asset_validations' => $recordValidations->toArray(),
             'response_payload' => [
-                'asset_id' => isset($content->data) ? $content->data->id : null,
-                'included_validations' => $includedValidations,
-                'exception' => !$assertion ? $content->exception : null,
-                'message' => !$assertion ? $content->message : null,
+                'asset' => [
+                    'id' => isset($content->data) ? $content->data->id : null,
+                    'attributes' => [
+                        'asset-description' => isset($content->data) ? json_decode(json_encode($content->data->attributes), true)['asset-description'] : null,
+                        'bank-account-name' => isset($content->data) ? json_decode(json_encode($content->data->attributes), true)['bank-account-name'] : null,
+                    ],
+                    'included_validations' => $includedValidations,
+                ],
+                'exception' => $content->exception ?? null,
+                'message' => $content->message ?? null,
             ]
         ];
 
         $this->logAndAssert($method, $content, $assertion, $actual, $expected, $debug);
     }
 
-    private function scenarioRequest($method)
+    private function scenarioRequest($method, $record = null)
     {
         switch ($this->_scenario) {
             case 1:
@@ -219,12 +233,6 @@ class NonStrictRulesTest extends ApiTestCase
             default:
                 # code...
                 break;
-        }
-
-        if (in_array($method, ['get', 'patch'])) {
-            $application = FactoryHelpers::makeResource('applications');
-            $record = FactoryHelpers::makeResource('assets');
-            $record->application()->associate($application)->save();
         }
 
         switch ($method) {
@@ -264,8 +272,8 @@ class NonStrictRulesTest extends ApiTestCase
             'response_payload' => [
                 'asset_id' => isset($content->data) ? $content->data->id : null,
                 'asset_validation_ids' => $validations,
-                'exception' => !$assertion ? $content->exception : null,
-                'message' => !$assertion ? $content->message : null,
+                'exception' => $content->exception ?? null,
+                'message' => $content->message ?? null,
             ]
         ];
 
@@ -308,10 +316,30 @@ class NonStrictRulesTest extends ApiTestCase
     {
         $body = parent::generateRequestBody($type, $resource, $id);
 
-        if ($this->_scenario == 4) {
+        if ($this->_scenario == 4 && $this->_scnearioMethod != 'get') {
             $body['data']['attributes']['bank-account-name'] = 'Banco De Oro';
         }
 
         return $body;
+    }
+
+    private function createRecord($method, $updateData = null)
+    {
+        if (!in_array($method, ['get', 'patch'])) return null;
+
+        $application = FactoryHelpers::makeResource('applications');
+        $record = FactoryHelpers::makeResource('assets');
+        $record->application()->associate($application)->save();
+
+        if ($updateData)
+        {
+            foreach($updateData as $field => $value) {
+                $record->$field = $value;
+            }
+
+            $record->save();
+        }
+
+        return $record;
     }
 }
