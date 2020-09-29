@@ -43,27 +43,27 @@ class NonStrictRulesTest extends ApiTestCase
 
     // ****** Add your testFunctions here ******************************
 
-    // public function testValidate()
-    // {
-    //     $this->createRule();
+    public function testValidate()
+    {
+        $this->createRule();
 
-    //     $this->description("Tests the validate=1 API query parameter using Sample Validator: \n" . json_encode($this->rule, JSON_PRETTY_PRINT));
+        $this->description("Tests the validate=1 API query parameter using Sample Validator: \n" . json_encode($this->rule, JSON_PRETTY_PRINT));
 
-    //     $this->runFirstScenario('get');
-    //     $this->runFirstScenario('patch');
-    //     $this->runFirstScenario('post');
-    // }
+        $this->runFirstScenario('get');
+        $this->runFirstScenario('patch');
+        $this->runFirstScenario('post');
+    }
 
-    // public function testWithoutValidate()
-    // {
-    //     $this->createRule();
+    public function testWithoutValidate()
+    {
+        $this->createRule();
 
-    //     $this->description("Tests that non-strict rules aren't run without the validate=1 query parameter");
+        $this->description("Tests that non-strict rules aren't run without the validate=1 query parameter");
 
-    //     $this->runSecondScenario('get');
-    //     $this->runSecondScenario('patch');
-    //     $this->runSecondScenario('post');
-    // }
+        $this->runSecondScenario('get');
+        $this->runSecondScenario('patch');
+        $this->runSecondScenario('post');
+    }
 
     public function testValidateIncludeValidations()
     {
