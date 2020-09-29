@@ -19,7 +19,6 @@
                 height: 100vh;
                 margin: 0;
                 margin-top: 50px;
-                margin-bottom: 50px;
             }
 
             .full-height {
@@ -45,8 +44,23 @@
             .content {
                 max-width: 1000px;
                 margin: 0 auto;
+                margin-bottom: 100px;
             }
-
+            h1 {
+                font-size: 50px;
+            }
+            .base-domain {
+                font-size: 30px;
+                font-weight: normal;
+            }
+            .badge {
+                font-size: 18px;
+                border-radius: 5px;
+                display: inline-block;
+                padding: 6px 12px;
+                font-weight: bold;
+	            background: #f1f3f7;
+            }
             .title {
                 font-size: 30px;
             }
@@ -137,6 +151,12 @@
         <div>
 
             <div class="content">
+                <div class="heading">
+                    <h1>{{ config('app.name') }} 
+	                    <span class="base-domain">{{ config('tenancy.central_domain') }}</span>
+	                    <span class="badge">{{ config('app.env') }}</span>
+	                </h1>
+                </div>
                 <div class="title m-b-md">
                     Tenant List
                 </div>
