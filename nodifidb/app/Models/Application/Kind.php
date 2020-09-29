@@ -9,7 +9,6 @@ class Kind extends Model
     protected $fillable = [
         'name',
         'parent_kind_id',
-        'app_object_id',
         'deactivated_at',
     ];
 
@@ -28,11 +27,11 @@ class Kind extends Model
     protected $casts = [
         'id'             => 'integer',
         'name'           => 'string',
+        'record_type'    => 'string',
         'parent_kind_id' => 'integer',
-        'app_object_id'  => 'integer',
+        'deactivated_at' => 'datetime',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',
-        'deactivated_at' => 'datetime',
     ];
 
     // default `type`
@@ -43,6 +42,12 @@ class Kind extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'kind_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -58,6 +63,11 @@ class Kind extends Model
             'parent'      => null,
             'children'    => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function loans()

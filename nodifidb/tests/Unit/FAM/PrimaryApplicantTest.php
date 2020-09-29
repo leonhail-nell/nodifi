@@ -24,7 +24,7 @@ class PrimaryApplicantTest extends TenancyTestCase
     // Add other seeders to be run on tenant here
     protected $seeders = ['KindsTableSeeder'];
 
-    private $debug = false;
+    protected $debug = false;
 
     // This runs every for testFunction
     public function setUp(): void {

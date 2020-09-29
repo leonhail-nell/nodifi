@@ -49,6 +49,12 @@ class Application extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -71,6 +77,11 @@ class Application extends Model
             'stepStatuses' => 'step-statuses',
             'parts'        => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     /**

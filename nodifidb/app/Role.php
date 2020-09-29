@@ -51,6 +51,11 @@ class Role extends Model
         ];
     }
 
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public function user()
     {
         return $this->hasOne('\App\User');

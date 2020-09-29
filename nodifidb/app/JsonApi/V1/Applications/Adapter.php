@@ -91,12 +91,12 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function validations()
+    protected function parts()
     {
         return $this->hasMany();
     }
 
-    protected function parts()
+    protected function validations()
     {
         return $this->hasMany();
     }

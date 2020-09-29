@@ -31,7 +31,14 @@ class Schema extends BaseSchema
                 self::DATA => function () use ($resource) {
                     return $resource->person;
                 },
-            ]
+            ],
+            'validations' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->validations;
+                },
+            ],
         ];
     }
 }

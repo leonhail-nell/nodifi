@@ -14,7 +14,7 @@ class Validators extends BaseValidators
     {
         $id = ($record) ? $record->id : null;
 
-        return [
+        return array_merge($this->rules, [
             'slug' => [
                 'required',
                 Rule::unique('groups')->ignore($id),
@@ -23,6 +23,6 @@ class Validators extends BaseValidators
                 'required',
                 Rule::unique('groups')->ignore($id),
             ]
-        ];
+        ]);
     }
 }

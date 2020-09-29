@@ -36,6 +36,8 @@ class Visa extends Model
         'subclass'         => 'string',
         'name'             => 'string',
         'home_affairs_url' => 'string',
+        'created_at'       => 'datetime',
+        'updated_at'       => 'datetime',
     ];
 
     // default `type`
@@ -45,12 +47,23 @@ class Visa extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'visa_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
         ];
     }
-    
+
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
     public static function foreignKeyName()
     {
         return Visa::FOREIGN_KEY_NAME;

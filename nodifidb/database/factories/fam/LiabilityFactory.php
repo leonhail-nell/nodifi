@@ -37,5 +37,8 @@ $factory->afterCreating(Liability::class, function ($resource) {
     $resource->assets()->save(Helper::makeResource('assets'));
     $resource->expenses()->save(Helper::makeResource('expenses'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

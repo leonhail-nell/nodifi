@@ -43,5 +43,8 @@ $factory->afterCreating(Purchase::class, function ($resource) {
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

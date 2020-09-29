@@ -19,11 +19,11 @@ return [
 	 *
 	 * * Test settings are configurations used in your test files.
 	 */
-	 
+
 	'tests' => [
 
 		// flex
-		
+
 	    'flex-config' => [
 			'command' => 'phpunit tests\Unit\Flex\ConfigurationTest.php',
 			'settings' => []
@@ -36,12 +36,15 @@ return [
 			'command' => 'phpunit tests\Unit\Flex\StatusRelationshipTest.php',
 			'settings' => []
 		],
+
+		// jsonapi
+
 		'flex-api-cud' => [
-			'command' => 'phpunit tests\Feature\Api\CUDTest',
+			'command' => 'phpunit tests\Feature\Api\JsonApi\CUDTest',
 			'settings' => []
 		],
 		'flex-api-filtering' => [
-			'command' => 'phpunit tests\Feature\Api\FilteringTest',
+			'command' => 'phpunit tests\Feature\Api\JsonApi\FilteringTest',
 			'settings' => [
 				'blacklist' => [
 					'users' => ['password'],
@@ -50,19 +53,19 @@ return [
 			]
 		],
 		'flex-api-included' => [
-			'command' => 'phpunit tests\Feature\Api\IncludedResourcesTest',
+			'command' => 'phpunit tests\Feature\Api\JsonApi\IncludedResourcesTest',
 			'settings' => []
 		],
 		'flex-api-links' => [
-			'command' => 'phpunit tests\Feature\Api\LinksTest',
+			'command' => 'phpunit tests\Feature\Api\JsonApi\LinksTest',
 			'settings' => []
 		],
 		'flex-api-pagination' => [
-			'command' => 'phpunit tests\Feature\Api\PaginationTest',
+			'command' => 'phpunit tests\Feature\Api\JsonApi\PaginationTest',
 			'settings' => []
 		],
 		'flex-api-sorting' => [
-			'command' => 'phpunit tests\Feature\Api\SortingTest',
+			'command' => 'phpunit tests\Feature\Api\JsonApi\SortingTest',
 			'settings' => [
 				'blacklist' => [
 					'users' => ['password'],
@@ -72,7 +75,7 @@ return [
 		],
 
 		// fam
-		
+
 	    'fam-rel' => [
 			'command' => 'phpunit tests\Unit\FAM\RelationshipsTest.php',
 			'settings' => []
@@ -97,9 +100,9 @@ return [
 			'command' => 'phpunit tests\Unit\FAM\ValidationOKTest.php',
 			'settings' => []
 		],
-		
+
 		// val
-		
+
 		'val-related-req' => [
 			'command' => 'phpunit tests\Unit\Validators\RelatedRequiredTest.php',
 			'settings' => []
@@ -115,14 +118,29 @@ return [
 		'val-child-kind-req' => [
 			'command' => 'phpunit tests\Unit\Validators\ChildKindRequiredTest.php',
 			'settings' => []
-		]
+		],
+
+		// api
+
+		'api-non-strict-rules' => [
+			'command' => 'phpunit tests\Feature\Api\NonStrictRulesTest.php',
+			'settings' => []
+		],
+		'api-strict-rules' => [
+			'command' => 'phpunit tests\Feature\Api\StrictRulesTest.php',
+			'settings' => []
+		],
 
 	],
 
 	// API REQUESTS
-	
+
 	'api' => [
 		'relationships' => [
+			'assets' => [
+				'application' => 'applications',
+				'kind' => 'kinds',
+			],
 			'references' => [
 				'person' => 'people',
 				'address' => 'addresses',
