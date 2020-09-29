@@ -4,7 +4,6 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Models\Application\ValidationRule;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\ValidationRule;
 
 class ValidatorsHelpers
 {
@@ -52,7 +51,7 @@ class ValidatorsHelpers
             else {
                 $field = $rule->field()->first();
                 $fieldName = str_replace('_', '-', $field->name);
-                $rules[$fieldName] = $rule->value;
+                $rules[$fieldName] = $rule->data;
             }
         }
 

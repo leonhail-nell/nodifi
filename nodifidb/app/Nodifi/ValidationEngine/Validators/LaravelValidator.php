@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
+use App\Models\Application\Field;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use Illuminate\Support\Facades\Validator;
 
@@ -19,14 +20,20 @@ class LaravelValidator extends Validator implements ValidatorInterface
 
         $passed = true;
 
+        // get field specified in the validation rule
+        $field = Field::where('field_id', $validation_rule->field_id)->first();
+
         $validator = Validator::make($record->toArray(),
-                    $this->data['rule']);
+                                    [
+                                        $field->name => implode('|', $this->data)
+                                    ]
+                                );
 
         if ($validator->fails()) {
-            return $validator->errors();
+            $passed = false;
         }
 
-        $this->message = 'Validator passed.';
+        $this->message = $passed ? 'Validator passed.' : $validator->errors();
 
         return $passed;
     }
