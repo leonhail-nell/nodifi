@@ -31,8 +31,6 @@ class SchemaHelpers
             case 'datetime:Y-m-d': // I don't know how to fix this yet, from model $casts
                 $value = $value ? self::dateFieldFormat($type, $value) : null;
                 break;
-            case 'json':
-                $value = $value ? json_decode($value) : null;
             break;
         }
 

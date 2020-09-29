@@ -23,7 +23,7 @@ class Flow extends FlexModel
         'slug'         => 'string',
         'description'  => 'string',
         'controller'   => 'string',
-        'config'       => 'json',
+        'config'       => 'object',
         'created_at'   => 'datetime',
         'updated_at'   => 'datetime',
     ];
