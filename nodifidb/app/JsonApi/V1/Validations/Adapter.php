@@ -24,8 +24,8 @@ class Adapter extends BaseAdapter
         return $this->belongsTo();
     }
 
-    protected function record()
+    protected function validatable()
     {
-        return $this->belongsTo('validatable');
+        return $this->belongsTo();
     }
 }

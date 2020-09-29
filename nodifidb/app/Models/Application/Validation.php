@@ -10,19 +10,45 @@ class Validation extends Model
     // No mass assignment.
     protected $fillable = [];
 
-    protected $casts = [];
+    protected $casts = [
+        'id'                 => 'integer',
+        'field_id'           => 'integer',
+        'validatable_type'   => 'string',
+        'validatable_id'     => 'integer',
+        'application_id'     => 'integer',
+        'validation_rule_id' => 'integer',
+        'rule_resource'      => 'string',
+        'rule_name'          => 'string',
+        'rule_level'         => 'string',
+        'status'             => 'string',
+        'passed'             => 'boolean',
+        'message'            => 'string',
+        'created_at'         => 'datetime',
+        'updated_at'         => 'datetime',
+    ];
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
             'application'    => null,
             'validationRule' => 'validation-rule',
             'field'          => null,
-            'validatable'    => 'record',
+            'validatable'    => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function application()

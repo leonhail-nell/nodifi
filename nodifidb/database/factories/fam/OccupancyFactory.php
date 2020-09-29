@@ -23,5 +23,8 @@ $factory->afterCreating(Occupancy::class, function ($resource) {
     $resource->address()->associate(Helper::makeResource('addresses'));
     $resource->person()->associate(Helper::makeResource('people'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

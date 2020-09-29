@@ -13,10 +13,23 @@ class Field extends Model
         'label'
     ];
 
-    protected $casts = [];
+    protected $casts = [
+        'id'         	=> 'integer',
+        'record-type'	=> 'string',
+        'name'       	=> 'string',
+        'label'       	=> 'string',
+        'created_at' 	=> 'datetime',
+        'updated_at' 	=> 'datetime',
+    ];
 
     protected const FOREIGN_KEY_NAME = 'field_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [

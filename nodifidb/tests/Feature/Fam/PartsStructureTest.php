@@ -24,7 +24,7 @@ class PartsStructureTest extends TenancyTestCase
     protected $persistentConnection = false;
     // Add other seeders to be run on tenant here
     protected $seeders = ['KindsTableSeeder'];
-    private $debug = false;
+    protected $debug = false;
 
     private $namespace = 'api/v1';
     private $headers = [
@@ -228,9 +228,9 @@ class PartsStructureTest extends TenancyTestCase
         if (!isset($content->data)) {
             dd($body, $content);
         }
-		
+
         Console::log("POST {$this->namespace}/$resource \tRecord created with id: ".$content->data->id, false);
-		
+
         $this->refreshURL();
 
         return $content->data->id;

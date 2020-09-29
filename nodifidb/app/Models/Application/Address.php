@@ -50,6 +50,12 @@ class Address extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'address_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -61,7 +67,13 @@ class Address extends Model
             'expenses'    => null,
             'incomes'     => null,
             'occupancies' => null,
+            'validations' => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function application()
@@ -103,7 +115,7 @@ class Address extends Model
     {
         return $this->hasMany('\App\Models\Application\Occupancy');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -112,7 +124,7 @@ class Address extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Address::FOREIGN_KEY_NAME;

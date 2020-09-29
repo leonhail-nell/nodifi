@@ -44,5 +44,8 @@ $factory->afterCreating(Loan::class, function ($resource) {
     // $resource->references()->save(Helper::makeResource('references'));
     $resource->childParts()->save(FactoryHelpers::makePart('child', 'businesses'));
 
+    // morphMany
+    $resource->validations()->save(Helper::makeResource('validations'));
+
     $resource->save();
 });

@@ -6,9 +6,6 @@ use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
 use App\Models\Flex\Flow;
 
-use Database\Seeds\Flex\V1\Flows\Flex1Test1\Seeder as Flex1Test1Seeder;
-use Database\Seeds\Flex\V1\Flows\Flex1Test2\Seeder as Flex1Test2Seeder;
-
 class TestLocalFieldFlowSeeder extends Seeder
 {
     const FIELDS = [
@@ -32,8 +29,8 @@ class TestLocalFieldFlowSeeder extends Seeder
     ];
 
     const FLOWS = [
-        ['slug' => 'flex-1-test-1'],
-        ['slug' => 'flex-1-test-2'],
+        ['slug' => 'phpunit-test-1'],
+        ['slug' => 'phpunit-test-1'],
     ];
 
     const FIELD_FLOW_MAPPING = [
@@ -54,8 +51,7 @@ class TestLocalFieldFlowSeeder extends Seeder
     public function run()
     {
         $this->call([
-            Flex1Test1Seeder::class,
-            Flex1Test2Seeder::class,
+	        FlowSeeder::class,
         ]);
 
         $this->setFieldFlow();

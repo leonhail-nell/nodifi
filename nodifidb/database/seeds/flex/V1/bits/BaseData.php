@@ -8,13 +8,26 @@ use App\Models\Flex\Component;
 use App\Models\Flex\Subscription;
 
 class BaseData {
+	
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUTS ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+         
     const LAYOUTS = [
         ['name' => 'FullWidth1'],
         ['name' => 'LeftSideBar1'],
         ['name' => 'RightSideBar1'],
         ['name' => 'DualSideBar1'],
     ];
-
+    
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SPACES ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+      
     const SPACES = [
         ['name' => 'Header'],
         ['name' => 'Footer'],
@@ -22,13 +35,22 @@ class BaseData {
         ['name' => 'LeftSideBar'],
         ['name' => 'RightSideBar'],
     ];
-
+	
+	// NOTE: The order of the array elements in the LAYOUT_SPACE_MAPPING array isn't critical (it's just pivot data) 
+	// but unless you have a good reason, just append any new reocrds to the end, to keep in good habits.
+	
     const LAYOUT_SPACE_MAPPING = [
-        ['layout_idx' => 0, 'spaces' => [0, 1, 2]],
-        ['layout_idx' => 1, 'spaces' => [0, 1, 2, 3]],
-        ['layout_idx' => 2, 'spaces' => [0, 1, 2, 4]],
-        ['layout_idx' => 3, 'spaces' => [0, 1, 2, 3, 4]],
+        ['layout_name' => 'FullWidth1', 	'space_names' => ['Header', 'Footer', 'Page']],
+        ['layout_name' => 'LeftSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar']],
+        ['layout_name' => 'RightSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'RightSideBar']],
+        ['layout_name' => 'DualSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar', 'RightSideBar']],
     ];
+
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE COMPONENTS ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const COMPONENTS = [
         ['name' => 'HelloWorld1'],
@@ -41,11 +63,21 @@ class BaseData {
         ['name' => 'CreditHistoryEditor1'],
         ['name' => 'Header1'],
         ['name' => 'Footer1'],
+        ['name' => 'EmploymentHistoryEditor1'],
+        ['name' => 'ResidentialHistoryEditor1'],
+        ['name' => 'LoanEditor1'],
     ];
+    
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY. 
+    //
+    // Existing ids must not shift (generated via auto increment). 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
     const SUBSCRIPTIONS = [
         ['name' => 'Stepable'],
         ['name' => 'Navable'],
+        ['name' => 'Appable'],
     ];
 
     static function layout($idx)
@@ -82,19 +114,21 @@ class BaseData {
 
     static function setLayoutSpace()
     {
+	   
         $mapping = SELF::LAYOUT_SPACE_MAPPING;
 
         foreach ($mapping as $map) {
-            $layout = SELF::layout($map['layout_idx']);
+	        
+	        $layout = Layout::where('name', $map['layout_name'])->first();
+	        
+	        foreach($map['space_names'] as $spaceName) {
+	        
+	        	$space = Space::where('name', $spaceName)->first();
+				
+				$layout->spaces()->save($space); 
+	        
+	        }
 
-            foreach ($map['spaces'] as $spaceIdx) {
-
-                $space = SELF::space($spaceIdx);
-                // prevent duplicates
-                if ($layout->spaces()->where('space_id', $space->id)->count() == 0) {
-                    $layout->spaces()->save($space);
-                }
-            }
         }
 
         return;
