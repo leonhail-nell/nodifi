@@ -125,12 +125,50 @@ class QuoteHelpers
 
     public static function getTermCurrentResidential($occupancy)
     {
+        $occupancies = $occupancy::where('residential_situation','Current')->first();
+
+        if (!empty($occupancies->estimated_term_in_months)) {
+           return $occupancies->estimated_term_in_months;
+        }
+
+        $start_date = Carbon::parse($occupancies->start_date);
+        $now = Carbon::now();
+
+        $diff = $start_date->diffInMonths($now);
+
+        return $diff;
 
     }
 
+    public static function getTermPreviousResidential($occupancy)
+    {
+        $occupancies = $occupancy::where('residential_situation', 'Previous')->get()->toArray();
 
+        if(is_array($occupancies)){
 
+            foreach ($occupancies as $key => $value) {
 
+                if (!empty($value['estimated_term_in_months'])) {
 
+                    $date_diff[] = $value['estimated_term_in_months'];
+
+                }else{
+
+                    $start_date = Carbon::parse($value['start_date']);
+                    $end_date = Carbon::parse($value['end_date']);
+
+                    $diff = $start_date->diffInMonths($end_date);
+
+                    $date_diff[] = $diff;
+
+                }
+
+            }
+
+            return array_sum($date_diff);
+        }
+
+        return 0;
+    }
 
 }

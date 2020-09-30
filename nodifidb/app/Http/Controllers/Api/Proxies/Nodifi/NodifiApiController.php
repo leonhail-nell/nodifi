@@ -42,7 +42,12 @@ class NodifiApiController extends Controller
         $term_current_employment = QuoteHelpers::getTimeInEmploymentMonths($income);
         $loan_product = QuoteHelpers::getLoanProduct($loans);
 
-        dd($loan_product);
+
+        $term_current_residential = QuoteHelpers::getTermCurrentResidential($occupancy);
+        $term_previous_residential = QuoteHelpers::getTermPreviousResidential($occupancy);
+
+
+        dd($term_previous_residential);
 
 
         if(isset($request['attributes'])) {
