@@ -118,7 +118,7 @@ abstract class ApiTestCase extends TenancyTestCase
      * @param resource resource name in config('models.tenants)
      * @param id (optional) only needed for patch requests
      */
-    protected function generateRequestBody(String $type, String $resource, Int $id = null)
+    protected function generateRequestBody(String $type, String $resource, String $id = null)
     {
         $body = array(
             'data' => [

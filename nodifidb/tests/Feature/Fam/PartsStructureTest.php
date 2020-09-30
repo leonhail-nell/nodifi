@@ -226,7 +226,7 @@ class PartsStructureTest extends TenancyTestCase
         $content = json_decode($response->content());
 
         if (!isset($content->data)) {
-            dd($body, $content);
+            dd(json_encode($body), $content);
         }
 
         Console::log("POST {$this->namespace}/$resource \tRecord created with id: ".$content->data->id, false);

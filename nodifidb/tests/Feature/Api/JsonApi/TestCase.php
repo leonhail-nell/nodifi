@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Api\JsonApi;
 
+use Illuminate\Support\Facades\DB;
+
 abstract class TestCase extends ApiTestCase
 {
     protected $tenantDomain;
@@ -15,7 +17,12 @@ abstract class TestCase extends ApiTestCase
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init() {
+        // note: we shouldn't check for strict rules for json api tests
+        DB::table('validation_rules')->where('strict', 1)->update([
+            'strict' => 0,
+        ]);
+    }
 
     /**
         * ! test to be run by resources

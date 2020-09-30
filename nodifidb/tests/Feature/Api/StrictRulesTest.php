@@ -69,7 +69,7 @@ class StrictRulesTest extends ApiTestCase
         $validationRules = Resources::getModel('validation-rules');
         $rule = new $validationRules();
 
-        $rule->field_id     = 46; // business_legal_name
+        $rule->field_id     = '5-1'; // business_legal_name
         $rule->resource     = 'businesses';
         $rule->strict       = 1;
         $rule->level        = 'field';
