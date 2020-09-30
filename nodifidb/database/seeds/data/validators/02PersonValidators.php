@@ -10,11 +10,10 @@ $resource = 'people';
 
 return [
     [
+        "id" => '1',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'three_year_occupancy_history',
-        'value' => 'validator',
         'validator' => 'Timespan',
         'data' => [
             "criteria" => [
@@ -30,11 +29,10 @@ return [
         ]
     ],
     [
+        "id" => '2',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'three_year_income_history',
-        'value' => 'validator',
         'validator' => 'Timespan',
         'data' => [
             "criteria" => [
@@ -50,11 +48,10 @@ return [
         ]
     ],
     [
+        "id" => '3',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'no_gaps_in_occupancy_history',
-        'value' => 'validator',
         'validator' => 'NoGaps',
         'data' => [
             "criteria" => [
@@ -70,11 +67,10 @@ return [
         ]
     ],
     [
+        "id" => '4',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'no_gaps_in_income_history',
-        'value' => 'validator',
         'validator' => 'NoGaps',
         'data' => [
             "criteria" => [
@@ -90,11 +86,10 @@ return [
         ]
     ],
     [
+        "id" => '5',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'chronological_in_occupancy_history',
-        'value' => 'validator',
         'validator' => 'ChronologicalDates',
         'data' => [
             "criteria" => ["operator" => "lteq"],
@@ -107,11 +102,10 @@ return [
         ]
     ],
     [
+        "id" => '6',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'chronological_in_income_history',
-        'value' => 'validator',
         'validator' => 'ChronologicalDates',
         'data' => [
             "criteria" => ["operator" => "lteq"],
@@ -124,11 +118,10 @@ return [
         ]
     ],
     [
+        "id" => '7',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'no_overlap_in_occupancy_history',
-        'value' => 'validator',
         'validator' => 'NoOverlap',
         'data' => [
             "criteria" => ["operator" => "neq"],
@@ -141,11 +134,10 @@ return [
         ]
     ],
     [
+        "id" => '8',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'complete_dates_in_occupancy',
-        'value' => 'validator',
         'validator' => 'CompleteDates',
         'data' => [
             "criteria" => ["operator" => "neq"],
@@ -158,11 +150,10 @@ return [
         ]
     ],
     [
+        "id" => '9',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'has_one_current_in_occupancy',
-        'value' => 'validator',
         'validator' => 'HasOneCurrent',
         'data' => [
             "criteria" => [
@@ -177,11 +168,10 @@ return [
         ]
     ],
     [
+        "id" => '10',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'has_one_current_in_income',
-        'value' => 'validator',
         'validator' => 'HasOneCurrent',
         'data' => [
             "criteria" => [
@@ -196,11 +186,10 @@ return [
         ]
     ],
     [
+        "id" => '11',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'most_recent_in_occupancy_history',
-        'value' => 'validator',
         'validator' => 'MostRecent',
         'data' => [
             "criteria" => ["operator" => "lteq"],
@@ -214,11 +203,10 @@ return [
         ]
     ],
     [
+        "id" => '12',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'same_numberof_dependants_people',
-        'value' => 'validator',
         'validator' => 'SameNumber',
         'data' => [
             "criteria" => ["operator" => "eq"],
@@ -230,11 +218,10 @@ return [
         ]
     ],
     [
+        "id" => '13',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'has_medicare_number_australian_people',
-        'value' => 'validator',
         'validator' => 'HasMedicare',
         'data' => [
             "criteria" => ["operator" => "neq"],
@@ -247,11 +234,10 @@ return [
         ]
     ],
     [
+        "id" => '14',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'name' => 'passport_visa_required_non_australian_people',
-        'value' => 'validator',
         'validator' => 'NonAustralian',
         'data' => [
             "criteria" => ["operator" => "neq"],
@@ -264,72 +250,66 @@ return [
         ]
     ],
     [
+        "id" => '15',
         'resource' => $resource,
-        'field' => 'first_name',
+        "field_id" => "4-1", // first_name
         'strict' => '0',
         'level' => 'field',
-        'name' => 'first_name_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "4-2" ]
         ]
     ],
     [
+        "id" => '16',
         'resource' => $resource,
-        'field' => 'last_name',
+        "field_id" => "4-3", // last_name
         'strict' => '0',
         'level' => 'field',
-        'name' => 'last_name_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "4-2" ]
         ]
     ],
     [
+        "id" => '17',
         'resource' => $resource,
-        'field' => 'date_of_birth',
+        "field_id" => "4-4", // date_of_birth
         'strict' => '0',
         'level' => 'field',
-        'name' => 'date_of_birth_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "4-2" ]
         ]
     ],
     [
+        "id" => '18',
         'resource' => $resource,
-        'field' => 'marital_status',
+        "field_id" => "4-5", // marital_status
         'strict' => '0',
         'level' => 'field',
-        'name' => 'marital_status_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "4-2" ]
         ]
     ],
     [
+        "id" => '19',
         'resource' => $resource,
-        'field' => 'number_of_dependants',
+        "field_id" => "4-6", // number_of_dependants
         'strict' => '0',
         'level' => 'field',
-        'name' => 'number_of_dependants_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "4-2" ]
         ]
     ],
     [
+        "id" => '20',
         'resource' => $resource,
-        'field' => 'age_of_dependants',
+        "field_id" => "4-7", // age_of_dependants
         'strict' => '0',
         'level' => 'field',
-        'name' => 'age_of_dependants_conditionally_required',
-        'value' => 'validator',
         'validator' => 'IfThenElseCondition',
         'data' => [
                     "if" => [
@@ -361,102 +341,92 @@ return [
                 ]
     ],
     [
+        "id" => '21',
         'resource' => $resource,
-        'field' => 'mobile_phone',
+        "field_id" => "4-8", // mobile_phone
         'strict' => '0',
         'level' => 'field',
-        'name' => 'mobile_phone_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '22',
         'resource' => $resource,
-        'field' => 'email',
+        "field_id" => "4-10", // email
         'strict' => '0',
         'level' => 'field',
-        'name' => 'email_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '23',
         'resource' => $resource,
-        'field' => 'primary_country_of_citizenship',
+        "field_id" => "4-11", // primary_country_of_citizenship
         'strict' => '0',
         'level' => 'field',
-        'name' => 'primary_country_of_citizenship_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '24',
         'resource' => $resource,
-        'field' => 'previous_bankrupt',
+        "field_id" => "4-14", // previous_bankrupt
         'strict' => '0',
         'level' => 'field',
-        'name' => 'previous_bankrupt_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '25',
         'resource' => $resource,
-        'field' => 'medicare_number',
+        "field_id" => "4-18", // medicare_number
         'strict' => '0',
         'level' => 'field',
-        'name' => 'medicare_number_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '26',
         'resource' => $resource,
-        'field' => 'drivers_licence_number',
+        "field_id" => "4-19", // drivers_licence_number
         'strict' => '0',
         'level' => 'field',
-        'name' => 'drivers_licence_number_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '27',
         'resource' => $resource,
-        'field' => 'drivers_licence_state',
+        "field_id" => "4-20", // drivers_licence_state
         'strict' => '0',
         'level' => 'field',
-        'name' => 'drivers_licence_state_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '28',
         'resource' => $resource,
-        'field' => 'drivers_licence_expiry',
+        "field_id" => "4-22", // drivers_licence_expiry
         'strict' => '0',
         'level' => 'field',
-        'name' => 'drivers_licence_expiry_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '29',
         'resource' => $resource,
-        'field' => 'gender',
+        "field_id" => "4-25", // gender
         'strict' => '0',
         'level' => 'field',
-        'name' => 'gender_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ],
     [
+        "id" => '30',
         'resource' => $resource,
-        'field' => 'credit_status',
+        "field_id" => "4-26", // credit_status
         'strict' => '0',
         'level' => 'field',
-        'name' => 'credit_status_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => ["4-2"] ]
     ]

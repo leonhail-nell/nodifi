@@ -4,11 +4,10 @@ $resource = "references";
 
 return array(
     [
+        "id" => "1",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'coconut',
         'validator' => 'RelatedRequiredByKinds',
         'data' => [
             "validatable" => [
@@ -23,11 +22,10 @@ return array(
     ],
 
     [
+        "id" => "2",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'accountant_personal_person_required',
         'validator' => 'RelatedRequiredByKinds',
         'data' => [
             "validatable" => [
@@ -42,12 +40,11 @@ return array(
     ],
 
     [
+        "id" => "3",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'field' => 'is_business',
-        'name' => 'is_business_required',
-        'value' => 'validator',
+        "field_id" => "6-3", // 'is_business',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["6-2", "6-3", "6-4"]
@@ -55,24 +52,22 @@ return array(
     ],
 
     [
+        "id" => "4",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'field' => 'phone',
-        'name' => 'phone_required',
-        'value' => 'validator',
+        "field_id" => "6-4", // 'phone',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["6-2", "6-3", "6-4", "6-5"]
         ]
     ],
     [
+        "id" => "5",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'field' => 'business_name',
-        'name' => 'business_name_conditionally_required',
-        'value' => 'validator',
+        "field_id" => "6-1", // 'business_name',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -104,12 +99,11 @@ return array(
         ]
     ],
     [
+        "id" => "6",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'field' => 'date',
-        'name' => 'date_conditionally_required',
-        'value' => 'validator',
+        "field_id" => "6-5", // 'date',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -141,12 +135,11 @@ return array(
         ]
     ],
     [
+        "id" => "7",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'field' => 'relationship',
-        'name' => 'relationship_conditionally_required',
-        'value' => 'validator',
+        "field_id" => "6-6", // 'relationship',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -178,12 +171,11 @@ return array(
         ]
     ],
     [
+        "id" => "8",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'field' => 'relationship',
-        'name' => 'relationship_conditionally_required',
-        'value' => 'validator',
+        "field_id" => "6-6", // 'relationship',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [

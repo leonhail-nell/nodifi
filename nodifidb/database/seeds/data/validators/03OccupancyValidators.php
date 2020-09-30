@@ -10,6 +10,7 @@ $resource = 'occupancies';
 
 return array(
     [
+        'id' => '1',
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',

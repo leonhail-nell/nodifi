@@ -10,12 +10,11 @@ $resource = 'assets';
 
 return array(
     [
+        "id" => "1",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'validator',
-        'field' => 'being_sold_traded', // field name will be converted to id in seeder
-        'name' => 'being_sold_traded_required',
+        "field_id" => "10-7", // 'being_sold_traded'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -26,12 +25,11 @@ return array(
         ],
     ],
     [
+        "id" => "2",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'validator',
-        'field' => 'covered_by_insurance', // field name will be converted to id in seeder
-        'name' => 'covered_by_insurance_required',
+        "field_id" => "10-8", // 'covered_by_insurance'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -44,12 +42,11 @@ return array(
         ],
     ],
     [
+        "id" => "3",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'validator',
-        'field' => 'description_other', // field name will be converted to id in seeder
-        'name' => 'description_other_required',
+        "field_id" => "10-9", // 'description_other'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -58,24 +55,22 @@ return array(
         ]
     ],
     [
+        "id" => "4",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'validator',
-        'field' => 'financial_institution', // field name will be converted to id in seeder
-        'name' => 'financial_institution_required',
+        "field_id" => "10-10", // 'financial_institution'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["10-3", "10-4", "10-5"]
         ]
     ],
     [
+        "id" => "5",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'validator',
-        'field' => 'make', // field name will be converted to id in seeder
-        'name' => 'make_required',
+        "field_id" => "10-11", // 'make'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -87,12 +82,11 @@ return array(
         ]
     ],
     [
+        "id" => "6",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'validator',
-        'field' => 'model', // field name will be converted to id in seeder
-        'name' => 'model_required',
+        "field_id" => "10-12", // 'model'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -104,12 +98,11 @@ return array(
         ]
     ],
     [
+        "id" => "7",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'validator',
-        'field' => 'year_of_manufacture', // field name will be converted to id in seeder
-        'name' => 'year_of_manufacture_required',
+        "field_id" => "10-14", // 'year_of_manufacture'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -121,12 +114,11 @@ return array(
         ]
     ],
     [
+        "id" => "8",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
-        'value' => 'validator',
-        'field' => 'other_institution', // field name will be converted to id in seeder
-        'name' => 'other_institution_conditionally_required',
+        "field_id" => "10-13", // 'other_institution'
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -159,11 +151,10 @@ return array(
         ]
     ],
     [
+        "id" => "9",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'property_address_required',
         'validator' => 'RelatedRequiredByKinds',
         'data' => [
             "validatable" => [
@@ -177,11 +168,10 @@ return array(
         ]
     ],
     [
+        "id" => "10",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'carrot',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => [
@@ -202,11 +192,10 @@ return array(
         ]
     ],
     [
+        "id" => "11",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'motor_vehicle_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => [
@@ -221,12 +210,11 @@ return array(
         ]
     ],
     [
+        "id" => "12",
         'resource' => $resource,
-        'field' => 'asset_description',
+        "field_id" => "10-1", // 'asset_description
         'strict' => '0',
         'level' => 'field',
-        'name' => 'asset_description_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -240,12 +228,11 @@ return array(
         ]
     ],
     [
+        "id" => "13",
         'resource' => $resource,
-        'field' => 'asset_value',
+        "field_id" => "10-2", // 'asset_value
         'strict' => '0',
         'level' => 'field',
-        'name' => 'asset_value_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [

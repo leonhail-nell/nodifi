@@ -10,11 +10,10 @@ $resource = 'businesses';
 
 return array(
     [
+        "id" => "1",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'partnership_child_parts_partner_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => [ "5-3" ]],
@@ -27,48 +26,44 @@ return array(
         ]
     ],
     [
+        "id" => "2",
         'resource' => $resource,
-        'field' => 'business_legal_name',
+        "field_id" => "5-1", // business_legal_name',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'business_legal_name_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "5-2", "5-3", "5-4" ]
         ]
     ],
     [
+        "id" => "3",
         'resource' => $resource,
-        'field' => 'abn_number',
+        "field_id" => "5-2", // abn_number',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'abn_number_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "5-3", "5-4" ]
         ]
     ],
     [
+        "id" => "4",
         'resource' => $resource,
-        'field' => 'nature_of_business',
+        "field_id" => "5-6", // nature_of_business',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'nature_of_business_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "5-2", "5-3", "5-4" ]
         ]
     ],
     [
+        "id" => "5",
         'resource' => $resource,
-        'field' => 'date_registered_abn',
+        "field_id" => "5-7", // date_registered_abn',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'date_registered_abn_conditionally_required',
-        'value' => 'validator',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -101,12 +96,11 @@ return array(
         ]
     ],
     [
+        "id" => "6",
         'resource' => $resource,
-        'field' => 'date_registered_gst',
+        "field_id" => "5-8", // date_registered_gst',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'date_registered_gst_conditionally_required',
-        'value' => 'validator',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -139,12 +133,11 @@ return array(
         ]
     ],
     [
+        "id" => "7",
         'resource' => $resource,
-        'field' => 'acn_number',
+        "field_id" => "5-3", // acn_number',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'acn_number_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [ "5-2" ]

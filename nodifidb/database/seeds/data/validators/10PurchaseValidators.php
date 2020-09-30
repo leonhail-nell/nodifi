@@ -10,12 +10,11 @@ $resource = "purchases";
 
 return array(
     [
+        "id" => "1",
         'resource' => $resource,
-        'field' => 'purchase_price',
+        "field_id" => "9-1", // 'purchase_price',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'purchase_price_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -27,12 +26,11 @@ return array(
         ]
     ],
     [
+        "id" => "2",
         'resource' => $resource,
-        'field' => 'trade_in_description',
+        "field_id" => "9-4", // 'trade_in_description',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'trade_in_description_conditionally_required',
-        'value' => 'validator',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -70,12 +68,11 @@ return array(
         ]
     ],
     [
+        "id" => "3",
         'resource' => $resource,
-        'field' => 'payout_to',
+        "field_id" => "9-6", // 'payout_to',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'payout_to_conditionally_required',
-        'value' => 'validator',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -113,12 +110,11 @@ return array(
         ]
     ],
     [
+        "id" => "4",
         'resource' => $resource,
-        'field' => 'condition',
+        "field_id" => "9-9", // 'condition',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'condition_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -130,12 +126,11 @@ return array(
         ]
     ],
     [
+        "id" => "5",
         'resource' => $resource,
-        'field' => 'year_of_manufacture',
+        "field_id" => "9-10", // 'year_of_manufacture',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'year_of_manufacture_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -147,12 +142,11 @@ return array(
         ]
     ],
     [
+        "id" => "6",
         'resource' => $resource,
-        'field' => 'make',
+        "field_id" => "9-11", // 'make',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'make_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -164,12 +158,11 @@ return array(
         ]
     ],
     [
+        "id" => "7",
         'resource' => $resource,
-        'field' => 'model',
+        "field_id" => "9-12", // 'model',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'model_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -181,12 +174,11 @@ return array(
         ]
     ],
     [
+        "id" => "8",
         'resource' => $resource,
-        'field' => 'description',
+        "field_id" => "9-8", // 'description',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'description_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => ["9-31"]

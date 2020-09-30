@@ -10,11 +10,10 @@ $resource = "expenses";
 
 return array(
     [
+        "id" => "1",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'mortgage_owner_occupied_asset_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => [
@@ -29,11 +28,10 @@ return array(
         ]
     ],
     [
+        "id" => "2",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'mortgage_line_credit_secured_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-6"]],
@@ -46,11 +44,10 @@ return array(
         ]
     ],
     [
+        "id" => "3",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'credit_card_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-11"]],
@@ -63,11 +60,10 @@ return array(
         ]
     ],
     [
+        "id" => "4",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'fuel_card_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-12"]],
@@ -80,11 +76,10 @@ return array(
         ]
     ],
     [
+        "id" => "5",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'line_credit_unsecured_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-13"]],
@@ -97,11 +92,10 @@ return array(
         ]
     ],
     [
+        "id" => "6",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'overdraft_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-14"]],
@@ -114,11 +108,10 @@ return array(
         ]
     ],
     [
+        "id" => "7",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'store_card_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-15"]],
@@ -131,11 +124,10 @@ return array(
         ]
     ],
     [
+        "id" => "8",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'dummy',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-18","11-20"]],
@@ -148,11 +140,10 @@ return array(
         ]
     ],
     [
+        "id" => "9",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'car_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-18"]],
@@ -165,11 +156,10 @@ return array(
         ]
     ],
     [
+        "id" => "10",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'novated_lease_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-20"]],
@@ -182,11 +172,10 @@ return array(
         ]
     ],
     [
+        "id" => "11",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'other_asset_loan_equipment_assets_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-21"]],
@@ -205,11 +194,10 @@ return array(
         ]
     ],
     [
+        "id" => "12",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'other_asset_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-21"]],
@@ -222,11 +210,10 @@ return array(
         ]
     ],
     [
+        "id" => "13",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'interest_free_finance_interest_free_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-23"]],
@@ -239,11 +226,10 @@ return array(
         ]
     ],
     [
+        "id" => "14",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'loan_as_guarantor_investment_property_asset_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-24", "11-29"]],
@@ -256,11 +242,10 @@ return array(
         ]
     ],
     [
+        "id" => "15",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'loan_as_guarantor_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-24"]],
@@ -273,11 +258,10 @@ return array(
         ]
     ],
     [
+        "id" => "16",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'other_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-25"]],
@@ -290,11 +274,10 @@ return array(
         ]
     ],
     [
+        "id" => "17",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'pay_day_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-26"]],
@@ -307,11 +290,10 @@ return array(
         ]
     ],
     [
+        "id" => "18",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'unsecured_personal_loan_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-27"]],
@@ -324,11 +306,10 @@ return array(
         ]
     ],
     [
+        "id" => "19",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'line_credit_secured_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-29"]],
@@ -341,11 +322,10 @@ return array(
         ]
     ],
     [
+        "id" => "20",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'mortgage_investment_investment_property_asset_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
           "validatable" => ["kinds" => ["11-30"]],
@@ -358,11 +338,10 @@ return array(
         ]
     ],
     [
+        "id" => "21",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'mortgage_investment_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
           "validatable" => ["kinds" => ["11-30"]],
@@ -375,11 +354,10 @@ return array(
         ]
     ],
     [
+        "id" => "22",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'hecs_help_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-32"]],
@@ -392,11 +370,10 @@ return array(
         ]
     ],
     [
+        "id" => "23",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'other_expense_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-33"]],
@@ -409,11 +386,10 @@ return array(
         ]
     ],
     [
+        "id" => "24",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',
-        'value' => 'validator',
-        'name' => 'outstanding_taxation_liabilities_required',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => ["kinds" => ["11-34"]],
@@ -426,12 +402,11 @@ return array(
         ]
     ],
     [
+        "id" => "25",
         'resource' => $resource,
-        'field' => 'expense_group',
+        "field_id" => "11-1", // 'expense_group',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'expense_group_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -443,12 +418,11 @@ return array(
         ]
     ],
     [
+        "id" => "26",
         'resource' => $resource,
-        'field' => 'payment_amount',
+        "field_id" => "11-2", // 'payment_amount',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'payment_amount_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -460,12 +434,11 @@ return array(
         ]
     ],
     [
+        "id" => "27",
         'resource' => $resource,
-        'field' => 'payment_frequency',
+        "field_id" => "11-3", // 'payment_frequency',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'payment_frequency_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -477,12 +450,11 @@ return array(
         ]
     ],
     [
+        "id" => "28",
         'resource' => $resource,
-        'field' => 'financial_institution',
+        "field_id" => "11-4", // 'financial_institution',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'financial_institution_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -493,12 +465,11 @@ return array(
         ]
     ],
     [
+        "id" => "29",
         'resource' => $resource,
-        'field' => 'other_institution',
+        "field_id" => "11-5", // 'other_institution',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'other_institution_conditionally_required',
-        'value' => 'validator',
         'validator' => 'IfThenElseCondition',
         'data' => [
             "if" => [
@@ -535,12 +506,11 @@ return array(
         ]
     ],
     [
+        "id" => "30",
         'resource' => $resource,
-        'field' => 'to_be_paid_out',
+        "field_id" => "11-6", // 'to_be_paid_out',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'to_be_paid_out_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
@@ -551,102 +521,92 @@ return array(
         ]
     ],
     [
+        "id" => "31",
         'resource' => $resource,
-        'field' => 'living_food_and_clothing',
+        "field_id" => "11-7", // 'living_food_and_clothing',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_food_and_clothing_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "32",
         'resource' => $resource,
-        'field' => 'living_transport',
+        "field_id" => "11-8", // 'living_transport',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_transport_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "33",
         'resource' => $resource,
-        'field' => 'living_utilities_and_rates',
+        "field_id" => "11-9", // 'living_utilities_and_rates',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_utilities_and_rates_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "34",
         'resource' => $resource,
-        'field' => 'living_lifestyle',
+        "field_id" => "11-10", // 'living_lifestyle',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_lifestyle_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "35",
         'resource' => $resource,
-        'field' => 'living_tv_and_communications',
+        "field_id" => "11-11", // 'living_tv_and_communications',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_tv_and_communications_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "36",
         'resource' => $resource,
-        'field' => 'living_child_care_fees',
+        "field_id" => "11-12", // 'living_child_care_fees',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_child_care_fees_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "37",
         'resource' => $resource,
-        'field' => 'living_family_maintenance',
+        "field_id" => "11-13", // 'living_family_maintenance',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_family_maintenance_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "38",
         'resource' => $resource,
-        'field' => 'living_insurance',
+        "field_id" => "11-14", // 'living_insurance',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_insurance_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "39",
         'resource' => $resource,
-        'field' => 'living_education',
+        "field_id" => "11-15", // 'living_education',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_education_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ],
     [
+        "id" => "40",
         'resource' => $resource,
-        'field' => 'living_other_living_expenses',
+        "field_id" => "11-16", // 'living_other_living_expenses',
         'strict' => '0',
         'level' => 'field',
-        'name' => 'living_other_living_expenses_required',
-        'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
     ]
