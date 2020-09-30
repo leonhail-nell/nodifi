@@ -3,8 +3,6 @@
 return [
     'resource_type' => 'incomes',
     'rules' => [
-        'lead_employment_type'              => 'nullable|string|max:255',
-        'lead_income_type'                  => 'nullable|string|max:255',
         'abn'                               => 'nullable|string|max:30',
         'additional_notes'                  => 'nullable|string',
         'benefit_amount'                    => 'nullable|numeric',
@@ -22,7 +20,6 @@ return [
         'income_period'                     => 'nullable|string|max:255',
         'investment_income'                 => 'nullable|numeric',
         'job_title'                         => 'nullable|string|max:120',
-        'lead_employment_situation'         => 'nullable|string|max:255',
         'nature_of_business'                => 'nullable|string|max:128',
         'net_income'                        => 'nullable|numeric',
         'net_monthly_amount'                => 'nullable|numeric',

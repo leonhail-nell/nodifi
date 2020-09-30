@@ -8,8 +8,6 @@ use Faker\Generator as Faker;
 
 $factory->define(Income::class, function (Faker $faker) {
     return [
-        'lead_employment_type' => $faker->name,
-        'lead_income_type' => $faker->name,
         'abn' => $faker->ean8,
         'additional_notes' => $faker->sentence(),
         'benefit_amount' => $faker->randomFloat(),
@@ -29,7 +27,6 @@ $factory->define(Income::class, function (Faker $faker) {
         'income_situation' => $faker->sentence(),
         'investment_income' => $faker->randomFloat(),
         'job_title' => $faker->name,
-        'lead_employment_situation' => $faker->name,
         'nature_of_business' => $faker->name,
         'net_income' => $faker->randomFloat(),
         'net_monthly_amount' => $faker->randomFloat(),

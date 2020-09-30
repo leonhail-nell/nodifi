@@ -210,8 +210,6 @@ class CreateFamTables extends Migration
             $table->integer('application_id')->nullable();
             $table->string('kind_id', 30)->nullable();
             $table->integer('address_id')->nullable();
-            $table->string('lead_employment_type', 255)->nullable();
-            $table->string('lead_income_type', 255)->nullable();
             $table->string('abn', 30)->nullable();
             $table->text('additional_notes')->nullable();
             $table->double('benefit_amount', 10)->nullable();
@@ -231,7 +229,6 @@ class CreateFamTables extends Migration
             $table->string('income_situation', 255)->nullable();
             $table->double('investment_income', 10)->nullable();
             $table->string('job_title', 120)->nullable();
-            $table->string('lead_employment_situation', 255)->nullable();
             $table->string('nature_of_business', 128)->nullable();
             $table->double('net_income', 10)->nullable();
             $table->double('net_monthly_amount', 10)->nullable();
