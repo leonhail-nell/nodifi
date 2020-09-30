@@ -1,10 +1,8 @@
 <?php
 
-namespace Tests;
+namespace Tests\Feature\Api\JsonApi;
 
-use Tests\TenancyTestCase;
-
-abstract class ResourcesTestCase extends TenancyTestCase
+abstract class TestCase extends ApiTestCase
 {
     protected $tenantDomain;
 
@@ -53,6 +51,7 @@ abstract class ResourcesTestCase extends TenancyTestCase
     public function testUsers()           { $this->_tests('users');            }
     public function testValidations()     { $this->_tests('validations');      }
     public function testValidationRules() { $this->_tests('validation-rules'); }
+    public function testFields()          { $this->_tests('fields');           }
     public function testVisas()           { $this->_tests('visas');            }
 
     // FLEX

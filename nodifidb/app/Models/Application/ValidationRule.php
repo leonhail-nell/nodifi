@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
 
 class ValidationRule extends Model
@@ -11,12 +12,28 @@ class ValidationRule extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'data' => 'array',
+        'id'         => 'integer',
+        'field_id'   => 'integer',
+        'resource'   => 'string',
+        'strict'     => 'boolean',
+        'level'      => 'string',
+        'name'       => 'string',
+        'value'      => 'string',
+        'validator'  => 'string',
+        'data'       => 'array',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_rule_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -24,6 +41,11 @@ class ValidationRule extends Model
             'field'       => null,
             'flows'       => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function validations()
@@ -44,5 +66,15 @@ class ValidationRule extends Model
     public static function foreignKeyName()
     {
         return ValidationRule::FOREIGN_KEY_NAME;
+    }
+
+    public static function strictRules($resourceType)
+    {
+        $tableName = Resources::getTable($resourceType);
+
+        return self::where([
+            'resource' => $tableName,
+            'strict' => 1,
+        ])->get();
     }
 }

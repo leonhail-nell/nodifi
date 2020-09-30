@@ -1,0 +1,180 @@
+<?php
+
+namespace Tests;
+
+use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\FactoryHelpers;
+use Illuminate\Support\Facades\URL;
+
+abstract class ApiTestCase extends TenancyTestCase
+{
+    protected $namespace = 'api/v1';
+    private $headers = [
+        'Accept' => 'application/vnd.api+json',
+        'Content-Type' => 'application/vnd.api+json'
+    ];
+    protected $useActingAs = false;
+
+    protected $api = '';
+    protected $body = [];
+
+    public function setUp(): void
+    {
+        parent::setUp();
+
+        URL::forceRootUrl("http://{$this->domain}");
+    }
+
+    // --------------------------------------------------------
+    // REQUEST FUNCTIONS
+    // --------------------------------------------------------
+    protected function getRequest(String $resource, $id = null, String $parameters = null, String $namespace = '') {
+        return $this->request('get', [$resource, $id, $parameters, $namespace]);
+    }
+
+    protected function postRequest(String $resource, String $parameters = null, String $namespace = '') {
+        $id = null;
+        return $this->request('post', [$resource, $id, $parameters, $namespace]);
+    }
+
+    protected function patchRequest(String $resource, Int $id, String $parameters = null, String $namespace = '') {
+        return $this->request('patch', [$resource, $id, $parameters, $namespace]);
+    }
+
+    protected function deleteRequest(String $resource, Int $id, String $namespace = '') {
+        $parameters = null;
+        return $this->request('patch', [$resource, $id, $parameters, $namespace]);
+    }
+
+    protected function request($method, $data): \Illuminate\Foundation\Testing\TestResponse
+    {
+        list($resource, $id, $parameters, $namespace) = $data;
+
+        $this->api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
+        $this->body = $this->generateRequestBody($method, $resource, $id);
+
+        // getJson, postJson, patchJson, deleteJson
+        if ($method == 'get') {
+            $response = $this->getJson($this->api, $this->headers);
+        } else {
+            $response = $this->{$method . 'Json'}($this->api, $this->body, $this->headers);
+        }
+
+        $this->refreshURL();
+
+        return $response;
+    }
+
+    // --------------------------------------------------------
+    // REQUEST HELPERS
+    // --------------------------------------------------------
+
+    protected function generateApiUrl(String $namespace, String $resource, String $id = null, String $parameters = null): String
+    {
+        $namespace = $this->namespace ?: $namespace;
+        $id = $id ? "/$id" : '';
+        $parameters = $parameters ? "?$parameters" : '';
+
+        return "$namespace/$resource" . $id . $parameters;
+    }
+
+    protected function endpoint() {
+        return url()->current() .  $this->api;
+    }
+
+    /**
+     * @param type http POST/PATCH
+     * @param resource resource name in config('models.tenants)
+     * @param id (optional) only needed for patch requests
+     *
+     * @return Array
+     */
+    protected function generateRequestBody(String $type, String $resource, Int $id = null): Array
+    {
+        // exclude these methods
+        if (in_array($type, ['get', 'delete'])) return [];
+
+        $body = array(
+            'data' => [
+                'type' => $resource
+            ],
+        );
+
+        if ($attributes = $this->generateAttributes($resource)) {
+            $body['data']['attributes'] = $attributes;
+        }
+
+        if ($relationships = $this->generateRelationships($resource)) {
+            $body['data']['relationships'] = $relationships;
+        }
+
+        if ($type == 'patch') {
+            $body['data']['id'] = (string) $id;
+        }
+
+        return $body;
+    }
+
+    /**
+     * @param resource resource name in config('models.tenants)
+     *
+     * @return Array
+     */
+    protected function generateAttributes(String $resource): Array
+    {
+        //  Make a eloquent record from factory. This doesn't save it to database.
+        $dummyRecord = factory(Resources::getClass($resource))->make();
+
+        // Get attributes and values (array)
+        $attributes = json_decode($dummyRecord, true);
+
+        $formattedAttr = [];
+        foreach($attributes as $field => $value) {
+            $field = str_replace('_', '-', $field);
+            $formattedAttr[$field] = $value;
+        }
+
+        return $formattedAttr;
+    }
+
+    /**
+     * @param resource resource name in config('models.tenants)
+     *
+     * @return
+     */
+    protected function generateRelationships(String $resource): Array
+    {
+        $relationships = config("test.api.relationships.$resource");
+
+        if (is_null($relationships)) return [];
+
+        $output = [];
+        foreach($relationships as $relationship => $resourceType)
+        {
+            $resource = FactoryHelpers::makeResource($resourceType);
+
+            $output[$relationship]['data'] = [
+              'type' => $resourceType,
+              'id' =>  (string) $resource->id,
+            ];
+        }
+
+        return $output;
+    }
+
+    // Needs to be called every after Request in a single test function.
+    // Not doing this will result to each request appending to the previous request
+    protected function refreshURL(): void
+    {
+        $this->refreshApplication();
+
+        // required after refresh because it gets unloaded after application is refreshed
+        tenancy()->initialize(tenancy()->findByDomain($this->domain));
+
+        URL::forceRootUrl("http://{$this->domain}");
+    }
+
+    protected function headers(): Array {
+        return $this->headers;
+    }
+}

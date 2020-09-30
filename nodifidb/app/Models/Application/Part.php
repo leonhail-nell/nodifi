@@ -17,9 +17,24 @@ class Part extends Model
         'priority'
     ];
 
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'priority' => 'integer',
+    ];
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'part_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -27,7 +42,13 @@ class Part extends Model
             'kind'           => null,
             'parent'         => null,
             'child'          => null,
+            'validations'    => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function application() {
@@ -52,7 +73,7 @@ class Part extends Model
     {
         return self::FOREIGN_KEY_NAME;
     }
-    
+
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

@@ -342,6 +342,7 @@ class InitialMigrations2019082013113710 extends Migration
             $table->string('subclass', 80)->nullable();
             $table->string('name')->nullable();
             $table->string('home_affairs_url')->nullable();
+            $table->timestamps();
         });
 
         Schema::create('addresses', function (Blueprint $table) {
@@ -482,10 +483,10 @@ class InitialMigrations2019082013113710 extends Migration
             $table->dropForeign(['group_id']);
         });
 
-        Schema::table('parts', function (Blueprint $table) {
-            $table->dropForeign(['application_id']);
-            $table->dropForeign(['kind_id']);
-        });
+        // Schema::table('parts', function (Blueprint $table) {
+        //     $table->dropForeign(['application_id']);
+        //     $table->dropForeign(['kind_id']);
+        // });
 
         Schema::dropIfExists('addressables');
         Schema::dropIfExists('addresses');

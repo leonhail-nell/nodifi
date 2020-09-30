@@ -88,6 +88,12 @@ class Person extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'people_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
@@ -99,12 +105,18 @@ class Person extends Model
             'expenses'         => null,
             'occupancies'      => null,
             'references'       => null,
+            'validations'      => null,
             // ! [FLEX1-569]
             // 'parentBusinesses' => 'parent-businesses',
             // 'parentLoans'      => 'parent-loans',
             'kind'             => null,
             'parentParts'  => 'parent-parts',
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     /**
@@ -172,7 +184,7 @@ class Person extends Model
     {
         return $this->hasMany('\App\Models\Application\Reference');
     }
-    
+
     /**
      * Return validations attached
      */

@@ -1,14 +1,15 @@
 <?php
 
-namespace Tests\Feature\Api;
+namespace Tests\Feature\Api\JsonApi;
 
-use Tests\ResourcesTestCase;
-use Illuminate\Support\Facades\URL;
+use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\Tests\FactoryHelpers;
+use Illuminate\Support\Facades\URL;
 
-abstract class TestCase extends ResourcesTestCase
+// TODO Apply new ApiTestCase (the one in Tests\) to TestCase and JsonApi Tests
+abstract class ApiTestCase extends TenancyTestCase
 {
     protected $namespace = 'api/v1';
     private $headers = [
@@ -21,7 +22,7 @@ abstract class TestCase extends ResourcesTestCase
     {
         parent::setUp();
 
-        URL::forceRootUrl("http://{$this->tenantDomain}");
+        URL::forceRootUrl("http://{$this->domain}");
     }
 
     /**
@@ -82,7 +83,7 @@ abstract class TestCase extends ResourcesTestCase
         return $response;
     }
 
-    private function generateApiUrl(String $namespace, String $resource, String $id = null, String $parameters = null)
+    protected function generateApiUrl(String $namespace, String $resource, String $id = null, String $parameters = null)
     {
         $namespace = ($namespace == '') ? $this->namespace : $namespace;
         $id = is_null($id) ? '' : "/$id";
@@ -91,7 +92,7 @@ abstract class TestCase extends ResourcesTestCase
         return "$namespace/$resource" . $id . $parameters;
     }
 
-    private function logs($method, Array $data, $body = null)
+    protected function logs($method, Array $data, $body = null)
     {
         list($resource, $response, $parameters) = $data;
         $parameters = is_null($parameters) ? '' : "?$parameters";
@@ -117,7 +118,7 @@ abstract class TestCase extends ResourcesTestCase
      * @param resource resource name in config('models.tenants)
      * @param id (optional) only needed for patch requests
      */
-    private function generateRequestBody(String $type, String $resource, Int $id = null)
+    protected function generateRequestBody(String $type, String $resource, Int $id = null)
     {
         $body = array(
             'data' => [
@@ -143,7 +144,7 @@ abstract class TestCase extends ResourcesTestCase
     /**
      * @param resource resource name in config('models.tenants)
      */
-    private function generateAttributes(String $resource)
+    protected function generateAttributes(String $resource)
     {
         //  Make a eloquent record from factory. This doesn't save it to database.
         $dummyRecord = factory(Resources::getClass($resource))->make();
@@ -163,7 +164,7 @@ abstract class TestCase extends ResourcesTestCase
     /**
      * @param resource resource name in config('models.tenants)
      */
-    private function generateRelationships(String $resource)
+    protected function generateRelationships(String $resource)
     {
         $relationships = config("test.api.relationships.$resource");
 
@@ -172,7 +173,7 @@ abstract class TestCase extends ResourcesTestCase
         $output = [];
         foreach($relationships as $relationship => $resourceType)
         {
-            $resource = factory(Resources::getClass($resourceType))->create();
+            $resource = FactoryHelpers::makeResource($resourceType);
 
             $output[$relationship]['data'] = [
               'type' => $resourceType,
@@ -186,13 +187,17 @@ abstract class TestCase extends ResourcesTestCase
 
     // Needs to be called every after Request in a single test function.
     // Not doing this will result to each request appending to the previous request
-    private function refreshURL()
+    protected function refreshURL()
     {
         $this->refreshApplication();
 
         // required after refresh because it gets unloaded after application is refreshed
-        tenancy()->initialize(tenancy()->findByDomain($this->tenantDomain));
+        tenancy()->initialize(tenancy()->findByDomain($this->domain));
 
-        URL::forceRootUrl("http://{$this->tenantDomain}");
+        URL::forceRootUrl("http://{$this->domain}");
+    }
+
+    protected function headers() {
+        return $this->headers;
     }
 }

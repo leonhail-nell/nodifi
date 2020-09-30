@@ -8,7 +8,6 @@ class Box extends Model
 {
     protected $fillable = [
         'folder_id',
-        'loan_id',
     ];
     /**
      * Primary key type.
@@ -23,11 +22,11 @@ class Box extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'folder_id'=>'string',
-        'loan_id'=>'integer',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'id'             =>'integer',
+        'application_id' =>'string',
+        'folder_id'      =>'string',
+        'created_at'     =>'datetime',
+        'updated_at'     =>'datetime',
     ];
 
     // default `type`
@@ -37,18 +36,30 @@ class Box extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'box_id';
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated()
     {
         return [
             'application' => null,
+            'validations' => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     /**
      * Return validations attached
      */
@@ -57,7 +68,7 @@ class Box extends Model
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
-    
+
     public static function foreignKeyName()
     {
         return Box::FOREIGN_KEY_NAME;

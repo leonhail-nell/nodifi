@@ -17,15 +17,30 @@ class Setting extends FlexModel
      * @var array
      */
     protected $fillable = [ /* 'block_id', */ 'name','value','context' ];
-    
+
+    protected $casts = [
+        'id'                 => 'integer',
+        'block_id'           => 'integer',
+        'name'               => 'string',
+        'value'              => 'integer',
+        'context'            => 'string',
+        'created_at'         => 'datetime',
+        'updated_at'         => 'datetime',
+    ];
+
     protected const FOREIGN_KEY_NAME = 'setting_id';
-    
+
     public static function foreignKeyName()
     {
         return Setting::FOREIGN_KEY_NAME;
     }
-    
 
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
     public function getRelated() {
         return [
             'block' => null,

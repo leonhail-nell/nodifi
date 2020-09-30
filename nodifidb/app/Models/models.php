@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Helpers\Console;
+
 $config = [
     'models' => [
         'central' => [],
@@ -58,7 +60,14 @@ foreach ($resources as $modelPath => $models) {
         $morphMapName = is_null($morphMapName) ? $resource : $morphMapName;
 
         $class = "$modelPath\\$model";
-        $foreignKey = $class::foreignKeyName();
+
+        try {
+            $foreignKey = $class::foreignKeyName();
+        } catch (\Throwable $th) {
+            Console::alert("Error: " . $th->getMessage());
+            Console::warning("Please check if foreignKeyName() method exists on $class");
+            die();
+        }
 
         // Config Structure in models.tenants
         /**

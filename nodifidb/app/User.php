@@ -37,9 +37,9 @@ class User extends Authenticatable
     protected $casts = [
         'id'=>'integer',
         'username'=>'string',
+        'password'=>'string',
         'email'=>'string',
         'email_verified_at'=>'datetime',
-        'password'=>'string',
         'remember_token'=>'string',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
@@ -59,6 +59,11 @@ class User extends Authenticatable
             'groups' => null,
             'role' => null,
         ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 
     public function findForPassport($username)
