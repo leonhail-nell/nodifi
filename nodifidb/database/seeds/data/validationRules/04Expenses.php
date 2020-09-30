@@ -3,7 +3,6 @@
 return [
     'resource_type' => 'expenses',
     'rules' => [
-        'lead_expense_type'            => 'required|string|max:255',
         'expense_group'                => 'required|string|max:255',
         'payment_amount'               => 'nullable|numeric',
         'payment_frequency'            => 'nullable|string|max:255',
