@@ -16,7 +16,7 @@ class Validation extends Model
         'validatable_type'   => 'string',
         'validatable_id'     => 'integer',
         'application_id'     => 'integer',
-        'validation_rule_id' => 'integer',
+        'validation_rule_id' => 'string',
         'rule_resource'      => 'string',
         'rule_name'          => 'string',
         'rule_level'         => 'string',

@@ -124,7 +124,7 @@ class CreateFlexTables extends Migration
         // * NOTE: These tables uses are still vague
         Schema::create("{$this->prefix}flow_validation_rule", function (Blueprint $table) {
             $table->unsignedBigInteger('flow_id')->nullable();
-            $table->unsignedInteger('validation_rule_id')->nullable();
+            $table->string('validation_rule_id', 30);
 
             $table->foreign('flow_id')->references('id')->on('flx1_flows');
             $table->foreign('validation_rule_id')->references('id')->on('validation_rules');

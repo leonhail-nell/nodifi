@@ -451,15 +451,15 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('validation_rules', function (Blueprint $table) {
-            $table->increments('id');
+            $table->string('id', 30)->primary();
             $table->string('field_id', 30)->nullable();
             $table->string('resource');
             $table->tinyInteger('strict');
             $table->string('level');
-            $table->string('name');
-            $table->string('value');
-            $table->string('validator')->nullable();
-            $table->json('data')->nullable();
+            $table->string('name')->nullable();
+            $table->string('value')->nullable();
+            $table->string('validator');
+            $table->json('data');
             $table->timestamps();
         });
 
@@ -469,7 +469,7 @@ class CreateFamTables extends Migration
             $table->string('validatable_type')->nullable();
             $table->integer('validatable_id')->nullable();
             $table->integer('application_id')->unsigned()->nullable();
-            $table->integer('validation_rule_id')->unsigned()->nullable();
+            $table->string('validation_rule_id', 30);
             $table->string('rule_resource');
             $table->string('rule_name');
             $table->string('rule_level');

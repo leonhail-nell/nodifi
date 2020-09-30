@@ -12,7 +12,7 @@ class ValidationRule extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'id'         => 'integer',
+        'id'         => 'string',
         'field_id'   => 'string',
         'resource'   => 'string',
         'strict'     => 'boolean',
