@@ -51,8 +51,12 @@ class ValidatorsHelpers
             else {
                 $field = $rule->field()->first();
                 $fieldName = str_replace('_', '-', $field->name);
-                $rules[$fieldName] = $rule->value;
+                $rules[$fieldName][] = $rule->value;
             }
+        }
+
+        foreach($rules as $field => $rulesArr) {
+            $rules[$field] = implode('|', $rulesArr);
         }
 
         return $rules;
