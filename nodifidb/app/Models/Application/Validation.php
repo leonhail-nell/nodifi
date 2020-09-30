@@ -12,7 +12,7 @@ class Validation extends Model
 
     protected $casts = [
         'id'                 => 'integer',
-        'field_id'           => 'integer',
+        'field_id'           => 'string',
         'validatable_type'   => 'string',
         'validatable_id'     => 'integer',
         'application_id'     => 'integer',

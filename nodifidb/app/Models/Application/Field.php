@@ -16,7 +16,7 @@ class Field extends Model
     ];
 
     protected $casts = [
-        'id'         	=> 'integer',
+        'id'         	=> 'string',
         'record-type'	=> 'string',
         'name'       	=> 'string',
         'label'       	=> 'string',
