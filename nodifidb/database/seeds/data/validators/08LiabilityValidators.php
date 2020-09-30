@@ -594,5 +594,247 @@ return array(
                 "13-25"
             ]
         ]
-    ]
+    ],
+    [
+        "id" => "35",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-1", // amount_financed"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "36",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-2", // amount_owing"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "37",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-2", // amount_owing"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "38",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-3", // credit_limit"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "39",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-4", // description_other"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "40",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-4", // description_other"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "41",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-5", // end_date"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date"
+        ]
+    ],
+    [
+        "id" => "42",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "43",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "44",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-7", // interest_rate"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "45",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-8", // liability_description"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "46",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-8", // liability_description"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "47",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-8", // liability_description"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "48",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-9", // loan_account_number"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "49",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-9", // loan_account_number"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:30"
+        ]
+    ],
+    [
+        "id" => "50",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "51",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "52",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-11", // other_institution"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "53",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-11", // other_institution"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "54",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-12", // to_be_paid_out"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "55",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-12", // to_be_paid_out"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "56",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-12", // to_be_paid_out"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
 );

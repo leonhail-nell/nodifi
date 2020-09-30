@@ -24,5 +24,71 @@ return array(
                 'max' => 1
             ]
         ]
-    ]
+    ],
+    [
+        "id" => "2",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-1", // start_date"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date"
+        ]
+    ],
+    [
+        "id" => "3",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-2", // end_date"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date"
+        ]
+    ],
+    [
+        "id" => "4",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-3", // residential_situation"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "5",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-3", // residential_situation"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "6",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-4", // occupancy_situation"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "7",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-4", // occupancy_situation"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
 );

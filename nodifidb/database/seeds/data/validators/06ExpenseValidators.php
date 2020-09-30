@@ -609,5 +609,247 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => ["kinds" => [ "11-16" ]]
-    ]
+    ],
+    [
+        "id" => "41",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-1", // expense_group"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "42",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-1", // expense_group"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "43",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-1", // expense_group"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "44",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-2", // payment_amount"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "45",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-3", // payment_frequency"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "46",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-3", // payment_frequency"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "47",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-4", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "48",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-4", // financial_institution"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "49",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-5", // other_institution"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "50",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-5", // other_institution"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "51",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-6", // to_be_paid_out"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "52",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-6", // to_be_paid_out"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "53",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-7", // living_food_and_clothing"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "54",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-8", // living_transport"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "55",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-9", // living_utilities_and_rates"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "56",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-10", // living_lifestyle"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "57",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-11", // living_tv_and_communications"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "58",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-12", // living_child_care_fees"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "59",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-13", // living_family_maintenance"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "60",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-14", // living_insurance"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "61",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-15", // living_education"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "62",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-16", // living_other_living_expenses"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
 );

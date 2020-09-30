@@ -244,5 +244,324 @@ return array(
                 "10-47", "10-48","10-49"
             ]
         ]
-    ]
+    ],
+    [
+        "id" => "14",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-1", // asset_description"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "15",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-1", // asset_description"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "16",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-1", // asset_description"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "17",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-2", // asset_value"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "18",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-2", // asset_value"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "19",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-3", // bank_account_name"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "20",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-3", // bank_account_name"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "21",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-4", // bank_account_number"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "22",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-4", // bank_account_number"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:18"
+        ]
+    ],
+    [
+        "id" => "23",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-5", // bsb_number"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "24",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-5", // bsb_number"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:18"
+        ]
+    ],
+    [
+        "id" => "25",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-6", // being_refinanced"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "26",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-6", // being_refinanced"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "27",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-7", // being_sold_traded"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "28",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-7", // being_sold_traded"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "29",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-8", // covered_by_insurance"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "30",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-8", // covered_by_insurance"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "31",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-9", // description_other"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "32",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-9", // description_other"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "33",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-10", // financial_institution"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "34",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-10", // financial_institution"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "35",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-11", // make"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "36",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-11", // make"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "37",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-12", // model"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "38",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-12", // model"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:100"
+        ]
+    ],
+    [
+        "id" => "39",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-13", // other_institution"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "40",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-13", // other_institution"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "41",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-14", // year_of_manufacture"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "integer"
+        ]
+    ],
+    [
+        "id" => "42",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-14", // year_of_manufacture"
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "digits:4"
+        ]
+    ],
 );

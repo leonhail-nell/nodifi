@@ -205,5 +205,137 @@ return array(
             ],
             "error" => "Reference of this kind require the \'relationship\' field to be populated if \'relationship \' is set to Business. Otherwise, \'relationship\' must be left blank."
         ]
-    ]
+    ],
+    [
+        "id" => "9",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-1", // business_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "10",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-1", // business_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:128"
+        ]
+    ],
+    [
+        "id" => "11",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-2", // email"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "12",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-2", // email"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "13",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-3", // is_business"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "14",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-3", // is_business"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "15",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-4", // phone"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "16",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-4", // phone"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "17",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-4", // phone"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "18",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-5", // date"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date"
+        ]
+    ],
+    [
+        "id" => "19",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "20",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
 );

@@ -21,7 +21,7 @@ class ValidationRulesTableSeeder extends Seeder
     {
         // truncate the fields table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table(Resources::getTable('fields'))->truncate();
+        DB::table(Resources::getTable('validation-rules'))->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $container = [];
