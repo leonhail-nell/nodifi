@@ -78,4 +78,77 @@ foreach ($resources as $modelPath => $models) {
     }
 }
 
+$config["mapColumns"] = [
+        
+    "loan_product" => [
+        "resource" => "loan",
+        "field" => null,
+        "function" => "getLoanProduct"
+    ],
+    "term_requested" => [
+        "resource" => "loan",
+        "field" => "quoted_term_months",
+        "function" => null
+    ],
+    "balloon_requested" => [
+        "resource" => "loan",
+        "field" => "quoted_balloon",
+        "function" => null
+    ],
+    "vendor_type" => [
+        "resource" => "loan",
+        "field" => "sale_type",
+        "function" => null
+    ],
+    "payment_terms" => [
+        "resource" => "loan",
+        "field" => "quoted_payment_terms",
+        "function" => null
+    ],
+    "requested_broker_fee" => [
+        "resource" => "loan",
+        "field" => "quoted_broker_fee",
+        "function" => null
+    ],
+    "requested_writing_fee" => [
+        "resource" => "loan",
+        "field" => "quoted_customer_fee",
+        "function" => null
+    ],
+    
+    "asset_type" => [
+        "resource" => "purchases",
+        "field" => "kind_id",
+        "function" => "getKindName"
+    ],
+    "sub_asset_type" => [
+        "resource" => "purchases",
+        "field" => "kind_id",
+        "function" => "getKindName"
+    ],
+    
+    "client_age" => [
+        "resource" => "people",
+        "field" => "date_of_birth",
+        "function" => "getClientAge"
+    ],
+    "date_of_birth" => [
+        "resource" => "people",
+        "field" => "date_of_birth",
+        "function" => null
+    ],
+    "credit_history" => [
+        "resource" => "people",
+        "field" => "credit_status",
+        "function" => null
+    ],
+    "previous_bankrupt" => [
+        "resource" => "people",
+        "field" => "previous_bankrupt",
+        "function" => null
+    ],
+    
+    
+];
+
 return $config;

@@ -4,13 +4,45 @@ namespace App\Http\Helpers\Nodifi\Api;
 
 use Carbon\Carbon;
 
+use App\Models\Application\Kind;
+use App\Nodifi\ValidationEngine\Validators\ChildKindRequiredValidator;
+
 class QuoteHelpers
 {
 
+    public static function getFieldValue($field,$resource,$callFunction)
+    {
+        $value = "";
+        if($callFunction){
+            
+            $param = ($callFunction == "getClientAge") ? $resource->{$field} : $resource;
+            $value = self::{$callFunction}($param);
+            
+        } else {
+            $value = $resource->{$field};
+        }
+        
+        return $value;
+        
+    }
+    
+    
+    public static function getKindName($resource)
+    {
+        $validator = new ChildKindRequiredValidator;
+        
+        if($validator->validate($resource,null)){
+            return Kind::find($resource->kind->parent_kind_id)->name;
+        }
+        
+        return Kind::find($resource->kind->id)->name;
+        
+    }
+    
     public static function getClientAge($date)
     {
         if (isset($date)) {
-            return intval(Carbon::now()->format('Y-m-d')) - intval($date);
+            return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
         }
         return 0;
 

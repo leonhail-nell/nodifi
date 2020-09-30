@@ -7,10 +7,6 @@ use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Helpers\Nodifi\Api\QuoteHelpers;
-use App\Models\Application\Business;
-use App\Models\Application\Income;
-use App\Models\Application\Loan;
-use App\Models\Application\Occupancy;
 
 class NodifiApiController extends Controller
 {
@@ -28,27 +24,6 @@ class NodifiApiController extends Controller
     {
         $this->nodifi_api_url = env('NODIFI_API_URL');
         $this->token          = $this->getAuthToken();
-
-        $client_age = QuoteHelpers::getClientAge('1982-11-16');
-        $loans = Loan::find(1);
-        $income = Income::where('application_id', 1)->get();
-        $business = Business::where('application_id', 1)->first();
-        $occupancy = Occupancy::find(1);
-
-
-        $gap_between_jobs = QuoteHelpers::getHowLongWasTheGapWeeks($income);
-        $term_previous_employment = QuoteHelpers::getTimeInPreviousEmploymentMonths($income);
-        $gst_registered_term = QuoteHelpers::getTimeInPreviousEmploymentMonths($income, $business);
-        $term_current_employment = QuoteHelpers::getTimeInEmploymentMonths($income);
-        $loan_product = QuoteHelpers::getLoanProduct($loans);
-
-
-        $term_current_residential = QuoteHelpers::getTermCurrentResidential($occupancy);
-        $term_previous_residential = QuoteHelpers::getTermPreviousResidential($occupancy);
-
-
-        dd($term_previous_residential);
-
 
         if(isset($request['attributes'])) {
             $this->setPostParams($request['attributes']);

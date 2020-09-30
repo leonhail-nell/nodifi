@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\Nodifi\Api\QuoteHelpers as ProxyHelper;
+use App\Models\Application\Application;
 
 class QuoteController extends NodifiApiController
 {
@@ -31,6 +33,28 @@ class QuoteController extends NodifiApiController
         $result = DataHelpers::sanitize_keys($response);
 
         return $result;
+    }
+    
+    public function getAppQuotes(Request $request)
+    {
+        $result = array();
+        
+        $map_columns = config('mapColumns');
+        
+        $application = Application::find($request->id);
+        
+        foreach ($map_columns as $key => $data) {
+            
+            $relationship = $data['resource'];
+            $field = $data['field'];
+            $callFunction = $data['function'];
+            $resource = $application->{$relationship}()->first();
+            $result[$key] = ProxyHelper::getFieldValue($field,$resource,$callFunction);            
+            
+        }
+        
+        return $result;
+        
     }
 
 }
