@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class NodifiApiController extends Controller
 {
@@ -26,17 +27,22 @@ class NodifiApiController extends Controller
         if(isset($request['attributes'])) {
             $this->setPostParams($request['attributes']);
         } else {
-            $this->setPostParams([]);
+            $this->setPostParams($request->input());
         }
     }
 
     private function setPostParams($reqInputs)
     {
+
         $inputs = [];
+
         foreach($reqInputs as $k => $v) {
+
+            $k = str_replace('-', '_', $k);
             $inputs[$k] = $v;
         }
         $inputs['token'] = $this->token;
+
         $this->post_params = $inputs;
     }
 
