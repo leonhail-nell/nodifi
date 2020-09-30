@@ -42,6 +42,7 @@ class Loan extends Model
      */
     protected $casts = [
         'id'                               => 'integer',
+        'kind_id'                          => 'string',
         'lead_purpose'                     => 'string',
         'lead_loan_amount'                 => 'double',
         'client_ideal_repayment'           => 'double',

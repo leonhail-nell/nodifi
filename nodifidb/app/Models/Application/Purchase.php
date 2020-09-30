@@ -50,7 +50,7 @@ class Purchase extends Model
      */
     protected $casts = [
         'id'                      => 'integer',
-        'kind_id'                 => 'integer',
+        'kind_id'                 => 'string',
         'purchase_price'          => 'double',
         'cash_deposit'            => 'double',
         'trade_in_amount'         => 'double',

@@ -1,12 +1,17 @@
 <?php
 
-use Illuminate\Database\Seeder;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Field;
 use Carbon\Carbon;
-use App\Http\Helpers\DatabaseColumnHelpers;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Seeder;
 
 class FieldsTableSeeder extends Seeder
 {
+
+    CONST DATA_PATH_WINDOWS = 'Database\Seeds\Data\Fields';
+    CONST DATA_PATH_LINUX 	= 'database/seeds/data/fields';
+
     /**
      * Run the database seeds.
      *
@@ -14,60 +19,54 @@ class FieldsTableSeeder extends Seeder
      */
     public function run()
     {
-        $models = config('models.tenants');
-        $exclude_col_arr = [ 'id', 'created_at', 'updated_at'];
+        // truncate the fields table
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::table(Resources::getTable('fields'))->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-        foreach ($models as $model) {
-            array_push($exclude_col_arr,$model['foreign_key']);
+        $fields = [];
+
+        // get all the field data from the path
+        $this->populate($fields);
+
+        foreach ($fields as $field) {
+            $resource = $field['resource'];
+            $record_type = Resources::getTable($resource);
+            $prefix = Resources::getReferencePrefix($resource);
+
+            $this->insert_field($field, $record_type, $prefix);
         }
-
-        $table_arr = ['loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies', 'incomes',
-                            'expenses', 'assets', 'liabilities', 'kinds', 'locations', 'visas'];
-
-
-        foreach ($table_arr as $table) {
-            $col_arr = $this->getColumns($table, $exclude_col_arr);
-            foreach ($col_arr as $col) {
-                $this->insertField($table, $col);
-            }
-        }
     }
 
-    private function getColumns(string $resource, array $exclude_arr) : array {
+    private function insert_field(Array $data, string $record_type, string $prefix): void {
+        // unset unwanted mapping to avoid issue in loop
+        unset($data['resource']);
 
-        // retrieve table columns from each resource
-        $db_column_helpers = new DatabaseColumnHelpers;
+        foreach ($data as $key => $value)
+        {
+            $id = $prefix . '-' . $value['id'];
 
-        return $db_column_helpers->getTableColumns($resource, $exclude_arr);
-    }
+            $data = [
+                'id' => $id,
+                'record_type' => $record_type,
+                'name' => $value['name'],
+                'label' => ucwords(preg_replace('/_+/', ' ', $value['name'])),
+            ];
 
-    private function insertField(string $record_type, string $name) : void {
-
-        $data = [
-            'record_type' => $record_type,
-            'name' => $name,
-            'label' => ucwords(preg_replace('/_+/', ' ', $name)),
-            'created_at' => Carbon::now()->format('Y-m-d H:i:s')
-        ];
-
-        $this->insertIfNotExisting($data);
-
-    }
-
-    private function insertIfNotExisting(array $data): void {
-        if ($this->getRow($data)->isEmpty()) {
-            DB::table('fields')->insert($data);
+            Field::create($data);
         }
 
         return;
     }
 
-    private function getRow(array $data): Illuminate\Support\Collection {
+    private function populate(Array &$container): void {
 
-        $where = array_filter($data, function ($field) {
-            return !in_array($field, ['created_at']);
-        }, ARRAY_FILTER_USE_KEY);
+		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-        return DB::table('fields')->where($where)->get();
+        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
+
+        foreach (glob($fullPath."/*") as $filename) {
+            $container[] = require $filename;
+        }
     }
 }

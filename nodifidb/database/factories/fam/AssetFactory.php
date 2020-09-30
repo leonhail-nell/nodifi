@@ -29,7 +29,9 @@ $factory->afterCreating(Asset::class, function ($resource, $faker) {
 
     // belongsTo
     $resource->application()->associate(Helper::makeResource('applications'));
-    $resource->kind()->associate(Helper::makeResource('kinds'));
+    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
+        'record_type' => 'assets'
+    ]));
     $resource->address()->associate(Helper::makeResource('addresses'));
 
     // morphedByMany

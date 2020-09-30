@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Field extends Model
 {
+    public $incrementing = false;
+
     //No mass assignment.
     protected $fillable = [
         'record_type',

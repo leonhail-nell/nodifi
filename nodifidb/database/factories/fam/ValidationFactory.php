@@ -23,7 +23,7 @@ $factory->afterCreating(Validation::class, function ($resource)
 {
     // belongsTo
     $resource->application()->associate(Helper::makeResource('applications'));
-    $resource->field()->associate(Helper::makeResource('fields'));
+    $resource->field()->associate(Helper::getRandomRecords('fields'));
     $resource->validationRule()->associate(Helper::makeResource('validation-rules'));
 
     // validatable resource - overwrite default values

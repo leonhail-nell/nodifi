@@ -2,10 +2,13 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
 
 class Kind extends Model
 {
+    public $incrementing = false;
+
     protected $fillable = [
         'name',
         'parent_kind_id',
@@ -25,10 +28,10 @@ class Kind extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'integer',
+        'id'             => 'string',
         'name'           => 'string',
         'record_type'    => 'string',
-        'parent_kind_id' => 'integer',
+        'parent_kind_id' => 'string',
         'deactivated_at' => 'datetime',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',
@@ -126,5 +129,19 @@ class Kind extends Model
     public static function foreignKeyName()
     {
         return Kind::FOREIGN_KEY_NAME;
+    }
+
+    // * NOTE: We instead of having prefixed ids, what we can do is have UNIQUE CONSTRAINTS
+    // * https://tinyurl.com/y62984ay (Explanation)
+    // * https://tinyurl.com/y66cvwb6 (Laravel implementation)
+    public static function resource($name, $id)
+    {
+        $prefix = Resources::getReferencePrefix($name);
+        $id = "$prefix-" . strval($id);
+
+        return SELF::where([
+            'id' => $id,
+            'record_type' => $name
+        ])->first();
     }
 }

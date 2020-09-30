@@ -272,7 +272,7 @@ return [
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["149"]
+            "kinds" => [ "4-2" ]
         ]
     ],
     [
@@ -284,7 +284,7 @@ return [
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["149"]
+            "kinds" => [ "4-2" ]
         ]
     ],
     [
@@ -296,7 +296,7 @@ return [
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["149"]
+            "kinds" => [ "4-2" ]
         ]
     ],
     [
@@ -308,7 +308,7 @@ return [
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["149"]
+            "kinds" => [ "4-2" ]
         ]
     ],
     [
@@ -320,7 +320,7 @@ return [
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["149"]
+            "kinds" => [ "4-2" ]
         ]
     ],
     [
@@ -337,7 +337,7 @@ return [
                                 "conditions" =>  [
                                             [
                                                 "field" => "kind.id",
-                                                "value" => ["148"],
+                                                "value" => [ "4-1" ],
                                                 "operator" => "eq"
                                             ],
                                             [
@@ -368,7 +368,7 @@ return [
         'name' => 'mobile_phone_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -378,7 +378,7 @@ return [
         'name' => 'email_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -388,7 +388,7 @@ return [
         'name' => 'primary_country_of_citizenship_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -398,7 +398,7 @@ return [
         'name' => 'previous_bankrupt_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -408,7 +408,7 @@ return [
         'name' => 'medicare_number_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -418,7 +418,7 @@ return [
         'name' => 'drivers_licence_number_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -428,7 +428,7 @@ return [
         'name' => 'drivers_licence_state_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -438,7 +438,7 @@ return [
         'name' => 'drivers_licence_expiry_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -448,7 +448,7 @@ return [
         'name' => 'gender_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ],
     [
         'resource' => $resource,
@@ -458,6 +458,6 @@ return [
         'name' => 'credit_status_required',
         'value' => 'validator',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["149"]]
+        'data' => [ "kinds" => ["4-2"] ]
     ]
 ];

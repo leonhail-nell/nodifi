@@ -65,7 +65,7 @@ class Income extends Model
      */
     protected $casts = [
         'id'                                => 'integer',
-        'kind_id'                           => 'integer',
+        'kind_id'                           => 'string',
         'lead_employment_type'              => 'string',
         'lead_income_type'                  => 'string',
         'abn'                               => 'string',

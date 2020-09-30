@@ -37,7 +37,7 @@ class Liability extends Model
      */
     protected $casts = [
         'id'                         => 'integer',
-        'kind_id'                    => 'integer',
+        'kind_id'                    => 'string',
         'amount_financed'            => 'double',
         'amount_owing'               => 'double',
         'credit_limit'               => 'double',

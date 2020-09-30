@@ -19,7 +19,6 @@ class CUDTest extends TestCase
      */
     protected $databaseSetting;
     protected $persistentConnection = true;
-    protected $useActingAs = true;
 
     private $resource;
     private $responses = [];
@@ -58,14 +57,14 @@ class CUDTest extends TestCase
             $id = $record->first()->id;
         }
         else {
-            $id = (factory(Resources::getClass($this->resource))->create())->id;
+            $resource = FactoryHelpers::getRandomRecords($this->resource);
+            $id = $resource ? $resource->id : (factory(Resources::getClass($this->resource))->create())->id;
         }
 
         Console::assertion("[POST] Creation of Records", $assertion, false);
         $this->assertTrue($assertion);
 
         return $id;
-
     }
 
     private function getResource($id)
@@ -91,7 +90,7 @@ class CUDTest extends TestCase
 
     private function updateResource()
     {
-        $record = factory(Resources::getClass($this->resource))->create();
+        $record = FactoryHelpers::getRandomRecords($this->resource) ?: factory(Resources::getClass($this->resource))->create();
 
         $response = $this->patchRequest($this->resource, $record->id);
 

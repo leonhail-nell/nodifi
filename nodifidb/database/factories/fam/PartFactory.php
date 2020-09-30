@@ -17,7 +17,9 @@ $factory->afterCreating(Part::class, function ($resource) {
 
     // belongsTo
     $resource->application()->associate(Helper::makeResource('applications'));
-    $resource->kind()->associate(Helper::makeResource('kinds'));
+    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
+        'record_type' => 'parts'
+    ]));
 
     $parent = CommonHelpers::randomize(['loans', 'businesses'], 1);
     $child = CommonHelpers::randomize(['businesses', 'people', 'references'], 1);

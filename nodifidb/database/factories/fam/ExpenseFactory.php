@@ -8,7 +8,6 @@ use Faker\Generator as Faker;
 
 $factory->define(Expense::class, function (Faker $faker) {
     return [
-        'lead_expense_type' => $faker->name,
         'expense_group' => $faker->name,
         'payment_amount' => $faker->randomFloat(),
         'payment_frequency' => $faker->randomElement(['yearly', 'bi-annual', 'quarterly', 'monthly']),
@@ -33,7 +32,9 @@ $factory->afterCreating(Expense::class, function ($resource) {
     // belongsTo
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
-    $resource->kind()->associate(Helper::makeResource('kinds'));
+    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
+        'record_type' => 'expenses'
+    ]));
 
     // morphedByMany
     $resource->businesses()->save(Helper::makeResource('businesses'));
