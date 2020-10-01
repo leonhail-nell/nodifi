@@ -76,13 +76,14 @@ class QuoteHelpers
     public static function getKindName($resource,$is_parent)
     {
         $validator = new ChildKindRequiredValidator;
+        $parentKind = Kind::find($resource->kind->parent_kind_id);
         $childKind = null;
         
-        if($validator->validate($resource,null)){
+        if($validator->validate($resource,null) && ($parentKind->parent_kind_id!=null)){
             $childKind = $resource->kind->name;
         }
         
-        $parentKind = ($childKind) ? Kind::find($resource->kind->parent_kind_id)->name : $resource->kind->name;
+        $parentKind = ($childKind) ? $parentKind->name : $resource->kind->name;
         
         return ($is_parent == "parent") ? $parentKind : $childKind;
         

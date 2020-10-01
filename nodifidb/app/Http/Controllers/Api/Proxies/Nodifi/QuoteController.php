@@ -19,7 +19,7 @@ class QuoteController extends NodifiApiController
 
     public function run(Request $request)
     {
-        $this->nodAPICall();
+        return $this->nodAPICall();
     }
     
     public function runFullApp(Request $request)
@@ -56,7 +56,7 @@ class QuoteController extends NodifiApiController
         }
         
         $this->setPostParams($result);
-        $this->nodAPICall();
+        return $this->nodAPICall();
         
     }
     
