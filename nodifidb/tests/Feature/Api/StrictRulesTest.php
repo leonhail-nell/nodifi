@@ -17,7 +17,7 @@ class StrictRulesTest extends ApiTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = null;
+    protected $databaseSetting = 'retain';
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -60,6 +60,9 @@ class StrictRulesTest extends ApiTestCase
         $this->runSecondScenario('passing', "Field is in selection.", 'patch');
         $this->runSecondScenario('failing', "Field is NOT in selection.", 'post');
         $this->runSecondScenario('failing', "Field is NOT in selection.", 'patch');
+
+        $this->runThirdScenario("[GET] Test with validation engine via query param validate=1");
+        $this->runFourthScenario("[POST] Test with validation engine via query param validate=1");
     }
 
     // ************************************************************
@@ -82,6 +85,7 @@ class StrictRulesTest extends ApiTestCase
 
     private function runFirstScenario($scenarioType, $scenario, $httpMethod)
     {
+        $this->scenarioNumber = 1;
         $this->scenarioType = $scenarioType;
 
         $this->scenario("[$httpMethod] Asset Description is required. $scenario");
@@ -111,7 +115,7 @@ class StrictRulesTest extends ApiTestCase
             'endpoint' => "[$httpMethod] " . $this->endpoint(),
             'request_body' => $this->body,
             'response_payload' => [
-                'business_id' => isset($content->data) ? $content->data->id : null,
+                'asset_id' => isset($content->data) ? $content->data->id : null,
                 'exception' => !$assertion ? $content->exception : null,
                 'message' => !$assertion ? $content->message : null,
             ]
@@ -129,6 +133,7 @@ class StrictRulesTest extends ApiTestCase
 
     private function runSecondScenario($scenarioType, $scenario, $httpMethod)
     {
+        $this->scenarioNumber = 2;
         $this->scenarioType = $scenarioType;
 
         $this->scenario("[$httpMethod] Bank Account Name must be in [Banco De Oro,Security Bank]. $scenario");
@@ -158,9 +163,90 @@ class StrictRulesTest extends ApiTestCase
             'endpoint' => "[$httpMethod] " . $this->endpoint(),
             'request_body' => $this->body,
             'response_payload' => [
-                'business_id' => isset($content->data) ? $content->data->id : null,
+                'asset_id' => isset($content->data) ? $content->data->id : null,
                 'exception' => !$assertion ? $content->exception : null,
                 'message' => !$assertion ? $content->message : null,
+            ]
+        ]);
+
+        $this->result($assertion);
+
+        $this->expected($expected);
+        $this->actual($actual);
+
+        $this->log();
+
+        $this->assertEquals($expected, $actual);
+    }
+
+    private function runThirdScenario($scenario)
+    {
+        $this->scenarioNumber = 3;
+        $this->scenarioType = 'passing';
+
+        $this->scenario($scenario);
+
+        $application = FactoryHelpers::makeResource('applications');
+        $record = FactoryHelpers::makeResource('assets');
+        $record->application()->associate($application);
+        $record->asset_description = '';
+        $record->save();
+
+        $validations = $record->validations()->get();
+
+        $this->getRequest('assets', $record->id, 'validate=1');
+
+        $assertion = $validations->count() == 0;
+        $expected = 'Record has no validation records';
+        $actual = $assertion ? $expected : 'Record has validation records';
+
+        $this->debug([
+            'endpoint' => "[GET] " . $this->endpoint(),
+            'asset' => [
+                'id' => $record->id,
+                'asset_description' => $record->asset_description,
+                'validations' => $validations->pluck('id'),
+            ]
+        ]);
+
+        $this->result($assertion);
+
+        $this->expected($expected);
+        $this->actual($actual);
+
+        $this->log();
+
+        $this->assertEquals($expected, $actual);
+    }
+
+    private function runFourthScenario($scenario)
+    {
+        $this->scenarioNumber = 4;
+        $this->scenarioType = 'failing';
+
+        $this->scenario($scenario);
+
+        // remove all records from validations
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::table('validations')->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+
+        $response = $this->postRequest('assets', 'validate=1');
+        $content = json_decode($response->content());
+
+        $validationsCount = Resources::getClass('validations')::get()->count();
+
+        $assertion = isset($content->exception) && $validationsCount == 0;
+        $expected = 'Exception is NOT null and there are NO validation records';
+        $actual = $assertion ? $expected : 'Exception is null or there are validation records';
+
+        $this->debug([
+            'endpoint' => "[POST] " . $this->endpoint(),
+            'request_body' => $this->body,
+            'validations_count' => $validationsCount,
+            'response_payload' => [
+                'exception' => $assertion ? $content->exception : null,
+                'message' => $assertion ? $content->message : null,
             ]
         ]);
 
@@ -178,7 +264,7 @@ class StrictRulesTest extends ApiTestCase
     {
         $body = parent::generateRequestBody($type, $resource, $id);
 
-        if ($this->scenarioNumber = 1 && $this->scenarioType == 'failing') {
+        if (in_array($this->scenarioNumber, [1, 4]) && $this->scenarioType == 'failing') {
             $body['data']['attributes']['asset-description'] = '';
         }
         else if ($this->scenarioNumber = 2 && $this->scenarioType == 'passing') {
