@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use Symfony\Component\Process\Exception\ProcessFailedException;
 use Symfony\Component\Process\Process;
 use App\Http\Helpers\Console;
+use Illuminate\Support\Facades\Artisan;
 
 class TestCommand extends Command
 {
@@ -45,6 +46,7 @@ class TestCommand extends Command
 
 	private $debug;
 	private $exclude;
+	private $commands;
 
     /**
      * Create a new command instance.
@@ -74,7 +76,14 @@ class TestCommand extends Command
 
 		// config
 
-        $commands = $this->getCommands($nameArg);
+		$this->commands = $this->getParsedConfigCommands();
+
+		if ($nameArg == "list") {
+			$this->logList($this->commands); die();
+		}
+
+		// if arg is null run all tests else filter them
+		$commands = is_null($nameArg) ? $this->commands : $this->filterCommands($nameArg);
 
         $passed = true;
 
@@ -82,7 +91,9 @@ class TestCommand extends Command
 
         	$debug = $this->debug ? ' --debug' : '';
 
-        	$this->logStart("Test '".$name."' : ".$command.$debug);
+			$id = array_search($name, $this->getCommandNames()) + 1;
+
+			$this->logStart("Test $id - '$name' : $command$debug");
 
 			$process = new Process(explode(' ', $command.$debug));
 			$process->setTimeout(config('test.settings.timeout'));
@@ -113,28 +124,6 @@ class TestCommand extends Command
 				$this->logFinalPass();
 			}
 		}
-
-    }
-
-    private function getCommands($nameArg) {
-
-	    $allCommands = $this->getParsedConfigCommands();
-
-        if ($nameArg == "list") {
-			$this->logList($allCommands);
-	        die();
-        }
-
-	    if ($nameArg) {
-
-			$commands = $this->filterCommands($allCommands, $nameArg);
-
-		}
-		else {
-			$commands = $allCommands;
-	    }
-
-	    return $commands;
 
     }
 
@@ -191,17 +180,28 @@ class TestCommand extends Command
 		Console::log('');
 	}
 
-	private function logList($commands) {
+	private function logList($commands)
+	{
+		// src: https://tinyurl.com/ybvbpevd (Table layouts)
 
-        Console::log("id\tname\t\tcommand");
-    	Console::log("----------------------------------------");
+		$phpunitCommand = config('test.settings.paths.phpunit');
 
-    	$i = 1;
-    	foreach($commands as $name => $command) {
+		$headers = ['ID', 'NAME', "COMMAND [$phpunitCommand]"];
 
-    		Console::log("$i\t$name\t$command");
-    		$i++;
-    	}
+		$output = [];
+		foreach($commands as $name => $command)
+		{
+			$commandId = array_search($name, $this->getCommandNames()) + 1;
+			$command = explode(' ', $command)[1];
+
+			$output[] = [
+				$commandId,
+				$name,
+				$command
+			];
+		}
+
+		$this->table($headers, $output);
 	}
 
 	private function logTestNotFound($testName) {
@@ -211,7 +211,7 @@ class TestCommand extends Command
 		Console::log("Hint 2: run 'php artisan test list' to see all tests");
 	}
 
-	private function filterCommands($commands, $filter)
+	private function filterCommands($filter)
 	{
 		$filter = explode(',', $filter);
 
@@ -222,12 +222,14 @@ class TestCommand extends Command
 			return trim($name);
 		}, $filter);
 
+		$filter = $this->parseRanges($filter);
+
 		$filtered = [];
 
-		foreach($commands as $name => $command)
+		foreach($this->commands as $name => $command)
 		{
 			// So we're checking for either an id and/or a name in the filter
-			$commandId = array_search($name, array_keys($commands)) + 1;
+			$commandId = array_search($name, $this->getCommandNames()) + 1;
 			$excludeCondition = !in_array($commandId, $filter) && !in_array($name, $filter);
 			$includeCondition = in_array($commandId, $filter) || in_array($name, $filter);
 
@@ -238,7 +240,56 @@ class TestCommand extends Command
 			}
 		}
 
+		Console::info("\nRunning the following command(s)...");
+		$this->logList($filtered);
+
 		return $filtered;
 	}
 
+	private function parseRanges($input)
+	{
+		$output = [];
+		foreach($input as $key)
+		{
+			if (!str_contains($key, '-')) {
+				$output[] = $key;
+			}
+			else
+			{
+				$ranges = explode('-', $key);
+				$min = $ranges[0];
+				$max = $ranges[1];
+
+				if (!is_numeric($min) || !is_numeric($max)) {
+					$output[] = $key;
+				}
+				else
+				{
+					$min = intval($min);
+					$max = intval($max);
+
+					if ($min > $max) {
+						Console::alert("Range [$key] error: Min $min is greater than Max $max"); die();
+					}
+					else if ($min < 1 || $max > count($this->commands)) {
+						Console::alert("Range [$key] error: Min $min or Max $max IDs does not exist in test list.");
+						Artisan::call('test list');
+						die();
+					}
+					else {
+						while($min <= $max) {
+							$output[] = strval($min);
+							$min++;
+						}
+					}
+				}
+			}
+		}
+
+		return $output;
+	}
+
+	private function getCommandNames() {
+		return array_keys($this->commands);
+	}
 }

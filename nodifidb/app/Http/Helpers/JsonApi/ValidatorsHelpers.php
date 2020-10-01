@@ -45,14 +45,9 @@ class ValidatorsHelpers
 
         $rules = [];
         foreach($rulesRecords as $rule) {
-            if ($rule->value == 'validator') {
-                // not supported yet
-            }
-            else {
-                $field = $rule->field()->first();
-                $fieldName = str_replace('_', '-', $field->name);
-                $rules[$fieldName][] = $rule->value;
-            }
+            $field = $rule->field()->first();
+            $fieldName = str_replace('_', '-', $field->name);
+            $rules[$fieldName][] = $rule->data['rule'];
         }
 
         foreach($rules as $field => $rulesArr) {

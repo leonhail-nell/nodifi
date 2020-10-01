@@ -97,6 +97,7 @@ abstract class ValidationEngine
 
         // Get the validation rules for the resources.
         $validationRules = ValidationRule::where('resource', $resource)
+                                            ->where('strict', '0')
                                             ->whereNotNull('validator')
                                             ->get();
 

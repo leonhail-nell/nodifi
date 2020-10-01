@@ -80,6 +80,11 @@ class BaseData {
 					'description' => "B2C flow 1 application for consumer asset loans.",
 					'config' => 'b2c/flow-1.json',
 					],
+					[
+					'slug' => 'dave-test-1',
+					'description' => "Dave's test flow 1.",
+					'config' => 'test/dave-test-1.json',
+					],
 				];
 
     public static function flows() {
