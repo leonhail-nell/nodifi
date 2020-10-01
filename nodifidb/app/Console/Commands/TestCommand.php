@@ -79,7 +79,7 @@ class TestCommand extends Command
 		$this->commands = $this->getParsedConfigCommands();
 
 		if ($nameArg == "list") {
-			$this->logList(); die();
+			$this->logList($this->commands); die();
 		}
 
 		// if arg is null run all tests else filter them
@@ -180,7 +180,7 @@ class TestCommand extends Command
 		Console::log('');
 	}
 
-	private function logList()
+	private function logList($commands)
 	{
 		// src: https://tinyurl.com/ybvbpevd (Table layouts)
 
@@ -188,20 +188,20 @@ class TestCommand extends Command
 
 		$headers = ['ID', 'NAME', "COMMAND [$phpunitCommand]"];
 
-		$commandId = 1;
-		$commands = [];
-		foreach($this->commands as $name => $command)
+		$output = [];
+		foreach($commands as $name => $command)
 		{
+			$commandId = array_search($name, $this->getCommandNames()) + 1;
 			$command = explode(' ', $command)[1];
 
-			$commands[] = [
-				$commandId++,
+			$output[] = [
+				$commandId,
 				$name,
 				$command
 			];
 		}
 
-		$this->table($headers, $commands);
+		$this->table($headers, $output);
 	}
 
 	private function logTestNotFound($testName) {
@@ -239,6 +239,9 @@ class TestCommand extends Command
 				$filtered[$name] = $command;
 			}
 		}
+
+		Console::info("\nRunning the following command(s)...");
+		$this->logList($filtered);
 
 		return $filtered;
 	}
