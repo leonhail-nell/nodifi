@@ -87,7 +87,7 @@ class CreateFamTables extends Migration
             $table->double('lead_loan_amount', 10)->nullable();
             $table->double('client_ideal_repayment', 10)->nullable();
             $table->string('requested_payment_frequency', 255)->nullable();
-            $table->string('quoted_lender_selection', 100)->nullable();
+            $table->string('quoted_lender_selected', 100)->nullable();
             $table->integer('quoted_term_months')->nullable();
             $table->double('quoted_monthly_payments', 10)->nullable();
             $table->string('quoted_payment_terms', 50)->nullable();

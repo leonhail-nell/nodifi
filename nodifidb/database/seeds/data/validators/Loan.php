@@ -226,7 +226,7 @@ return array(
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
-        "field_id" => "2-5", // quoted_lender_selection"
+        "field_id" => "2-5", // quoted_lender_selected"
         "validator" => "Laravel",
         "data" => [
             "rule" => "string"
@@ -237,7 +237,7 @@ return array(
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
-        "field_id" => "2-5", // quoted_lender_selection"
+        "field_id" => "2-5", // quoted_lender_selected"
         "validator" => "Laravel",
         "data" => [
             "rule" => "max:100"

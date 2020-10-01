@@ -13,7 +13,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'lead_loan_amount' => $faker->randomFloat(),
         'client_ideal_repayment' => $faker->randomFloat(),
         'requested_payment_frequency' => $faker->word,
-        'quoted_lender_selection' => $faker->word,
+        'quoted_lender_selected' => $faker->word,
         'quoted_term_months' => $faker->randomDigit,
         'quoted_monthly_payments' => $faker->randomFloat(),
         'quoted_payment_terms' => $faker->word,

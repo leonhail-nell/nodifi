@@ -20,7 +20,7 @@ return array(
     ],
     [
         'id'          => '5',
-        'name'        => 'quoted_lender_selection',
+        'name'        => 'quoted_lender_selected',
     ],
     [
         'id'          => '6',
