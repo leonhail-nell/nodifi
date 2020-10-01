@@ -10,7 +10,7 @@ use Faker\Generator as Faker;
 
 $factory->define(Field::class, function (Faker $faker) {
     return [
-        'id'          => $faker->word . '-' . strval(mt_rand(1, 29) + mt_rand(1, 29)),
+        'id'          => $faker->unique()->word . '-' . strval(mt_rand(1, 29) + mt_rand(1, 29)),
         'record_type' => $faker->name,
         'name'        => $faker->name,
         'label'       => $faker->name,
@@ -30,7 +30,7 @@ $factory->afterCreating(Field::class, function ($resource) {
     $validation->save();
 
     $resource->validations()->save($validation);
-    $resource->validationRules()->save(Helper::makeResource('validation-rules'));
+    $resource->validationRules()->save(Helper::getRandomRecords('validation-rules'));
     $resource->flows()->save(Helper::makeResource('flows'));
 
     $resource->save();

@@ -55,6 +55,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
         $max = 4;
         $validatableKinds = ["10-14","10-16"];
 
+        $rule->id        = 'test-29';
         $rule->resource  = $resource;
         $rule->strict    = '0';
         $rule->level     = 'record';

@@ -22,14 +22,14 @@ $factory->define(Validation::class, function (Faker $faker) {
 $factory->afterCreating(Validation::class, function ($resource)
 {
     // belongsTo
+    $validatableResource = CommonHelpers::randomize(['loans', 'people', 'businesses', 'references'], 1);
+    $validatableResource = array_pop($validatableResource);
+
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->field()->associate(Helper::getRandomRecords('fields'));
-    $resource->validationRule()->associate(Helper::makeResource('validation-rules'));
-
-    // validatable resource - overwrite default values
-    $validatableResources = ValidationEngine::getValidatableResources();
-    $validatableResource = CommonHelpers::randomize($validatableResources, 1);
-    $validatableResource = array_pop($validatableResource);
+    $resource->validationRule()->associate(Helper::getRandomRecords('validation-rules', [
+        'resource' => $validatableResource
+    ]));
 
     $resource->validatable()->associate(Helper::makeResource($validatableResource));
 

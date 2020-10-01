@@ -69,12 +69,15 @@ class StrictRulesTest extends ApiTestCase
         $validationRules = Resources::getModel('validation-rules');
         $rule = new $validationRules();
 
+        $rule->id           = 'test-29';
         $rule->field_id     = '5-1'; // business_legal_name
         $rule->resource     = 'businesses';
         $rule->strict       = 1;
         $rule->level        = 'field';
         $rule->name         = 'Sample';
         $rule->value        = 'required';
+        $rule->validator    = 'Sample';
+        $rule->data         = [];
 
         $rule->save();
 

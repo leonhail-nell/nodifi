@@ -53,6 +53,7 @@ class RelatedRequiredTest extends TenancyTestCase
         $min = 2;
         $max = 4;
 
+        $rule->id        = 'test-29';
         $rule->resource  = $resource;
         $rule->strict    = '0';
         $rule->level     = 'record';

@@ -222,8 +222,8 @@ class Resources
 
         $records = $resourceClass::where($filter)->get();
 
-        $randomRecord = CommonHelpers::randomize($records, $count);
+        $randomRecords = CommonHelpers::randomize($records, $count);
 
-        return array_pop($randomRecord);
+        return $count == 1 ? array_pop($randomRecords) : $randomRecords;
     }
 }

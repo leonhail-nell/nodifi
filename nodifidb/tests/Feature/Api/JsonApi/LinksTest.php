@@ -21,7 +21,8 @@ class LinksTest extends TestCase
 
     public function _tests($resource)
     {
-        $record = factory(Resources::getClass($resource))->create();
+        $record = Resources::getRandomRecords($resource);
+        $record = empty($record) ? factory(Resources::getClass($resource))->create() : $record;
 
         $response = $this->getRequest($resource, $record->id);
         $this->content = json_decode($response->content());
