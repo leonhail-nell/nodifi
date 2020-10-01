@@ -1,8 +1,14 @@
 <?php
 
+/**
+ * This configuration is for the mapping of columns from DAT to NOD
+ * 
+ */
+
 return [
     "mapColumns" => [
         
+        // loan
         "loan_product" => [
             "resource" => "loan",
             "field" => null,
@@ -39,6 +45,7 @@ return [
             "function" => null
         ],
         
+        // purchases
         "asset_type" => [
             "resource" => "purchases",
             "field" => "parent",
@@ -115,6 +122,7 @@ return [
             "function" => null
         ],
         
+        // incomes
         "business_income_verification_method" => [
             "resource" => "incomes",
             "field" => "income_verification_method",
@@ -151,6 +159,7 @@ return [
             "function" => "getHowLongWasTheGapWeeks"
         ],
         
+        // occupancies
         "residential_status" => [
             "resource" => "occupancies",
             "field" => "occupancy_situation",
@@ -167,6 +176,7 @@ return [
             "function" => "getTermPreviousResidential"
         ],
         
+        // people
         "client_age" => [
             "resource" => "people",
             "field" => "date_of_birth",
