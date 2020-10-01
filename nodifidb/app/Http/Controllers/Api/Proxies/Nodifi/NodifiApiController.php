@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Http\Helpers\Nodifi\Api\QuoteHelpers;
+use Illuminate\Support\Facades\Config;
 
 class NodifiApiController extends Controller
 {
+    CONST CONFIG_PATH_WINDOWS = 'App\Http\Controllers\Api\Proxies\Nodifi\Config.php';
+	CONST CONFIG_PATH_LINUX 	= 'app/Http/Controllers/Api/Proxies/Nodifi/config.php';
 
     protected $headers = [
         'Accept' => 'application/json',
@@ -24,7 +26,8 @@ class NodifiApiController extends Controller
     {
         $this->nodifi_api_url = env('NODIFI_API_URL');
         $this->token          = $this->getAuthToken();
-
+        $this->setConfig();
+        
         if(isset($request['attributes'])) {
             $this->setPostParams($request['attributes']);
         } else {
@@ -64,6 +67,14 @@ class NodifiApiController extends Controller
         $response = json_decode($request->getBody()->getContents());
 
         return $response->data->token;
+    }
+    
+	private function setConfig()
+	{
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS : self::CONFIG_PATH_LINUX;
+        $configData = require base_path($path);
+
+        Config::set($configData);
     }
 
 }

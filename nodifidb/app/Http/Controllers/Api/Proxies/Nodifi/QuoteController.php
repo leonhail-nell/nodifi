@@ -38,7 +38,6 @@ class QuoteController extends NodifiApiController
     public function getAppQuotes(Request $request)
     {
         $result = array();
-        
         $map_columns = config('mapColumns');
         
         $application = Application::find($request->id);
@@ -48,7 +47,23 @@ class QuoteController extends NodifiApiController
             $relationship = $data['resource'];
             $field = $data['field'];
             $callFunction = $data['function'];
-            $resource = $application->{$relationship}()->first();
+            
+            switch($relationship)
+            {
+                case "occupancies":
+                case "incomes":
+                    $resource = $application->primaryApplicant()->{$relationship}()->get();
+                break;
+                
+                case "people":
+                    $resource = $application->primaryApplicant();
+                break;
+                
+                default:
+                    $resource = $application->{$relationship}()->first();
+                break;
+            }
+            
             $result[$key] = ProxyHelper::getFieldValue($field,$resource,$callFunction);            
             
         }

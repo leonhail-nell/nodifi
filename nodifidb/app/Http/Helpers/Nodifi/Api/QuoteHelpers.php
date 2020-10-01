@@ -5,6 +5,7 @@ namespace App\Http\Helpers\Nodifi\Api;
 use Carbon\Carbon;
 
 use App\Models\Application\Kind;
+use App\Models\Application\Application;
 use App\Nodifi\ValidationEngine\Validators\ChildKindRequiredValidator;
 
 class QuoteHelpers
@@ -15,8 +16,32 @@ class QuoteHelpers
         $value = "";
         if($callFunction){
             
-            $param = ($callFunction == "getClientAge") ? $resource->{$field} : $resource;
-            $value = self::{$callFunction}($param);
+            switch($callFunction)
+            {
+                case "getClientAge":
+                    $value = self::{$callFunction}($resource->$field);
+                break;
+                
+                case "getKindName":
+                    $value = self::{$callFunction}($resource,$field);
+                break;
+                
+                case "getCurrentIncome":
+                case "getCurrentOccupancy":
+                    $value = self::{$callFunction}($resource)->$field;
+                break;
+                
+                case "getAbnRegisteredTerm":
+                case "getGstRegisteredTerm":
+                    $income = self::getCurrentIncome($resource);
+                    $business = $income->businesses()->first();
+                    $value = self::{$callFunction}($income,$business);
+                break;
+                
+                default:
+                    $value = self::{$callFunction}($resource);
+                break;
+            }
             
         } else {
             $value = $resource->{$field};
@@ -27,15 +52,18 @@ class QuoteHelpers
     }
     
     
-    public static function getKindName($resource)
+    public static function getKindName($resource,$is_parent)
     {
         $validator = new ChildKindRequiredValidator;
+        $childKind = null;
         
         if($validator->validate($resource,null)){
-            return Kind::find($resource->kind->parent_kind_id)->name;
+            $childKind = $resource->kind->name;
         }
         
-        return Kind::find($resource->kind->id)->name;
+        $parentKind = ($childKind) ? Kind::find($resource->kind->parent_kind_id)->name : $resource->kind->name;
+        
+        return ($is_parent == "parent") ? $parentKind : $childKind;
         
     }
     
@@ -68,6 +96,15 @@ class QuoteHelpers
         $current_income = $incomes->where('income_situation', 'Current')->first();
         if (!empty($current_income)) {
             return $current_income;
+        }
+        return null;
+    }
+    
+    public static function getCurrentOccupancy($occupancies)
+    {
+        $current_occupancy = $occupancies->where('occupancy_situation', 'Current')->first();
+        if (!empty($current_occupancy)) {
+            return $current_occupancy;
         }
         return null;
     }
@@ -148,7 +185,7 @@ class QuoteHelpers
 
     public static function getLoanProduct($loans)
     {
-        if (in_array($loans->kind_id,['2-5'])) {
+        if (in_array($loans->kind->name,['Individual'])) {
            return 'Consumer Asset';
         }else{
            return 'Commercial Asset';
@@ -157,7 +194,7 @@ class QuoteHelpers
 
     public static function getTermCurrentResidential($occupancy)
     {
-        $occupancies = $occupancy::where('residential_situation','Current')->first();
+        $occupancies = self::getCurrentOccupancy($occupancy);
 
         if (!empty($occupancies->estimated_term_in_months)) {
            return $occupancies->estimated_term_in_months;
@@ -174,7 +211,7 @@ class QuoteHelpers
 
     public static function getTermPreviousResidential($occupancy)
     {
-        $occupancies = $occupancy::where('residential_situation', 'Previous')->get()->toArray();
+        $occupancies = $occupancy->where('occupancy_situation', 'Previous')->toArray();
 
         if(is_array($occupancies)){
 
