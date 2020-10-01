@@ -111,12 +111,12 @@ class StrictRulesTest extends ApiTestCase
 
         $this->debug([
             'endpoint' => "[$httpMethod] " . $this->endpoint(),
-            'request_body' => $this->body,
             'response_payload' => [
                 'asset_id' => isset($content->data) ? $content->data->id : null,
-                'exception' => !$assertion ? $content->exception : null,
-                'message' => !$assertion ? $content->message : null,
-            ]
+                'exception' => $content->exception ?? null,
+                'message' => $content->message ?? null,
+            ],
+            'request_body' => $this->body,
         ]);
 
         $this->result($assertion);
@@ -153,18 +153,23 @@ class StrictRulesTest extends ApiTestCase
 
         $content = json_decode($response->content());
 
-        $assertion = !isset($content->exception);
-        $expected = ($this->scenarioType == 'passing') ? 'Exception is null' : 'Exception is NOT null';
-        $actual = $assertion ?  'Exception is null' : 'Exception is NOT null';
+        $assertion = $this->scenarioType == 'passing' ? !isset($content->exception) : isset($content->exception);
+
+        list($success, $error) = ($this->scenarioType == 'passing') ?
+            ['Exception is null', 'Exception is NOT null'] :
+            ['Exception is NOT null', 'Exception is null'];
+
+        $expected = $success;
+        $actual = $assertion ? $success : $error;
 
         $this->debug([
             'endpoint' => "[$httpMethod] " . $this->endpoint(),
-            'request_body' => $this->body,
             'response_payload' => [
                 'asset_id' => isset($content->data) ? $content->data->id : null,
-                'exception' => !$assertion ? $content->exception : null,
-                'message' => !$assertion ? $content->message : null,
-            ]
+                'exception' => $content->exception ?? null,
+                'message' => $content->message ?? null,
+            ],
+            'request_body' => $this->body,
         ]);
 
         $this->result($assertion);
@@ -179,10 +184,10 @@ class StrictRulesTest extends ApiTestCase
 
     protected function modifyRequestBody(&$body)
     {
-        if ($this->scenarioNumber = 1 && $this->scenarioType == 'failing') {
+        if ($this->scenarioNumber == 1 && $this->scenarioType == 'failing') {
             $body['data']['attributes']['asset-description'] = '';
         }
-        else if ($this->scenarioNumber == 1 && $this->scenarioType == 'passing') {
+        else if ($this->scenarioType == 'passing') {
             $body['data']['attributes']['bank-account-name'] = 'Banco De Oro';
         }
     }
