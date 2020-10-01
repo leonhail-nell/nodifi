@@ -60,6 +60,7 @@ class Kind extends Model
             'incomes'     => null,
             'expenses'    => null,
             'references'  => null,
+            'parts'  	  => null,
             'parent'      => null,
             'children'    => null,
         ];
@@ -113,6 +114,11 @@ class Kind extends Model
     public function references()
     {
         return $this->hasMany('\App\Models\Application\Reference');
+    }
+
+    public function parts()
+    {
+        return $this->hasMany('\App\Models\Application\Part');
     }
 
     public function parent() {

@@ -65,6 +65,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('incomes');
             $relation->hasMany('expenses');
             $relation->hasMany('references');
+            $relation->hasMany('parts');
             $relation->hasOne('parent', 'kinds');
             $relation->hasMany('children', 'kinds');
         });
@@ -83,6 +84,12 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasOne('field');
             $relation->hasMany('flows');
             $relation->hasMany('validations');
+        })->readOnly();
+        
+        $api->resource('fields')->relationships(function ($relation) {
+            $relation->hasMany('validations');
+            $relation->hasMany('validation-rules');
+            $relation->hasMany('flows');
         })->readOnly();
 
         // Primary Objects

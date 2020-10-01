@@ -51,6 +51,7 @@ abstract class TestCase extends ApiTestCase
     public function testUsers()           { $this->_tests('users');            }
     public function testValidations()     { $this->_tests('validations');      }
     public function testValidationRules() { $this->_tests('validation-rules'); }
+    public function testFields()          { $this->_tests('fields');           }
     public function testVisas()           { $this->_tests('visas');            }
 
     // FLEX
