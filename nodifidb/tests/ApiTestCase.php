@@ -112,8 +112,13 @@ abstract class ApiTestCase extends TenancyTestCase
             $body['data']['id'] = (string) $id;
         }
 
+        $this->modifyRequestBody($body);
+
         return $body;
     }
+
+    // Note: Override this function if you want to modify request body before calling the request
+    protected function modifyRequestBody(&$body) {}
 
     /**
      * @param resource resource name in config('models.tenants)

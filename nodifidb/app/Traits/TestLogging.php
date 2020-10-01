@@ -30,10 +30,11 @@ trait TestLogging
         $this->require('description');
 
         $this->require('scenario');
-        Console::h2("Scenario " . SELF::$scenarioCount++ .": $this->scenario", $this->show);
+        Console::log("\n================================================================================\n", $this->show);
+        Console::h2("SCENARIO " . SELF::$scenarioCount++ .": $this->scenario", $this->show);
 
         $this->require('result');
-        Console::assertion("Result", $this->result, $this->show);
+        Console::assertion("Result", boolval($this->result), $this->show);
 
         $this->require('expected');
         Console::log("Expected: {$this->expected}", $this->show);
@@ -46,7 +47,7 @@ trait TestLogging
         Console::info("DEBUG DATA:", $this->show);
         $this->logFormattedData($this->debug);
 
-        Console::log("--------------------------------------------------------------------------------\n", $this->show);
+        Console::log("================================================================================", $this->show);
     }
 
     /**
@@ -70,13 +71,18 @@ trait TestLogging
     }
 
     public function result($passing = null) {
+        // must be boolean
+        if (!is_null($passing) && !is_bool($passing)) {
+            Console::alert("Result value MUST be boolean (true or false). Value passed => $passing. Please check code."); die();
+        }
+
         return $this->getOrSet('result', $passing);
     }
 
     // ---------------------------------------------------
 
     private function require($name) {
-        if (empty($this->$name)) { Console::alert("$name not set. Please add the said data for test clarity. Thank you."); }
+        if (!is_bool($this->$name) && empty($this->$name)) { Console::alert("$name not set. Please add the said data for test clarity. Thank you."); }
     }
 
     private function getOrSet($name, $data)
@@ -107,10 +113,10 @@ trait TestLogging
                 Console::info($name, $this->show);
                 Console::log(json_encode($value, JSON_PRETTY_PRINT), $this->show);
             } else {
-                Console::log("$name: $value");
+                Console::log("$name: $value", $this->show);
             }
 
-            Console::log('');
+            Console::log('', $this->show);
         }
     }
 }
