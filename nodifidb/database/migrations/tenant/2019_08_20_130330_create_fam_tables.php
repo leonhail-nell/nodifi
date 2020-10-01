@@ -469,9 +469,9 @@ class CreateFamTables extends Migration
             $table->string('validatable_type')->nullable();
             $table->integer('validatable_id')->nullable();
             $table->integer('application_id')->unsigned()->nullable();
-            $table->string('validation_rule_id', 30);
+            $table->string('validation_rule_id', 30)->nullable();
             $table->string('rule_resource');
-            $table->string('rule_name');
+            $table->string('rule_name')->nullable();
             $table->string('rule_level');
             $table->string('status');
             $table->boolean('passed');
