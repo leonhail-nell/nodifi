@@ -19,23 +19,10 @@ class QuoteController extends NodifiApiController
 
     public function run(Request $request)
     {
-
-        $client = new Client();
-        $url    = $this->nodifi_api_url . '/v1/quotes/run';
-
-        $req = $client->request('POST', $url, [
-            'headers'     => $this->headers,
-            'form_params' => $this->post_params
-        ]);
-
-        $response = json_decode($req->getBody()->getContents(), true);
-
-        $result = DataHelpers::sanitize_keys($response);
-
-        return $result;
+        $this->nodAPICall();
     }
     
-    public function getAppQuotes(Request $request)
+    public function runFullApp(Request $request)
     {
         $result = array();
         $map_columns = config('mapColumns');
@@ -68,8 +55,26 @@ class QuoteController extends NodifiApiController
             
         }
         
-        return $result;
+        $this->setPostParams($result);
+        $this->nodAPICall();
         
+    }
+    
+    public function nodAPICall()
+    {       
+        $client = new Client();
+        $url    = $this->nodifi_api_url . '/v1/quotes/run';
+
+        $req = $client->request('POST', $url, [
+            'headers'     => $this->headers,
+            'form_params' => $this->post_params
+        ]);
+
+        $response = json_decode($req->getBody()->getContents(), true);
+
+        $result = DataHelpers::sanitize_keys($response);
+
+        return $result;
     }
 
 }

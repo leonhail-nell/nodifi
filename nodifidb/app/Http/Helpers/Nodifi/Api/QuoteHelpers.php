@@ -44,7 +44,28 @@ class QuoteHelpers
             }
             
         } else {
+            
             $value = $resource->{$field};
+            
+            switch($field)
+            {
+                case "date_of_birth":
+                    $value = $value->format('Y-m-d');
+                break;
+                
+                case "requested_broker_fee":
+                    $value = ($value > 0) ? $value : 2500;
+                break;
+                
+                case "requested_writing_rate":
+                    $value = ($value > 0) ? $value : 30;
+                break;
+                
+                default:
+                    $value = $value;
+                break;
+            }
+            
         }
         
         return $value;

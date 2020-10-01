@@ -33,9 +33,9 @@ return [
             "field" => "quoted_broker_fee",
             "function" => null
         ],
-        "requested_writing_fee" => [
+        "requested_writing_rate" => [
             "resource" => "loan",
-            "field" => "quoted_customer_fee",
+            "field" => "quoted_customer_rate",
             "function" => null
         ],
         

@@ -35,7 +35,7 @@ class NodifiApiController extends Controller
         }
     }
 
-    private function setPostParams($reqInputs)
+    public function setPostParams($reqInputs)
     {
 
         $inputs = [];
