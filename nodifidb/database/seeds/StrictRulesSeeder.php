@@ -31,8 +31,8 @@ class StrictRulesSeeder extends Seeder
 
 		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser 
-	    
+        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
+
         foreach (glob($fullPath."/*") as $filename) {
             $container[] = require $filename;
         }
@@ -60,11 +60,15 @@ class StrictRulesSeeder extends Seeder
 
                 $validationRule = [
                     'resource' => $table,
-                    // 'field_id' => $fieldId,
-                    // 'name' => $ruleName,
-                    'value' => $fieldRule,
+                    'field_id' => $fieldId,
+                    'name' => $ruleName,
+                    'validator' => 'Laravel',
+                    //'value' => $fieldRule,
                     'strict' => 1,
                     'level' => 'field',
+                    'data'  => [
+                        "rule" => $fieldRule
+                    ]
                 ];
 
                 ValidationRule::updateOrCreate([
