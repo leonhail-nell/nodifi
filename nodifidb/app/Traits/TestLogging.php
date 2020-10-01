@@ -30,10 +30,11 @@ trait TestLogging
         $this->require('description');
 
         $this->require('scenario');
-        Console::h2("Scenario " . SELF::$scenarioCount++ .": $this->scenario", $this->show);
+        Console::log("\n================================================================================\n", $this->show);
+        Console::h2("SCENARIO " . SELF::$scenarioCount++ .": $this->scenario", $this->show);
 
         $this->require('result');
-        Console::assertion("Result", $this->result, $this->show);
+        Console::assertion("\nResult", $this->result, $this->show);
 
         $this->require('expected');
         Console::log("Expected: {$this->expected}", $this->show);
@@ -46,7 +47,7 @@ trait TestLogging
         Console::info("DEBUG DATA:", $this->show);
         $this->logFormattedData($this->debug);
 
-        Console::log("--------------------------------------------------------------------------------\n", $this->show);
+        Console::log("================================================================================", $this->show);
     }
 
     /**
