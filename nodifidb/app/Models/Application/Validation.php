@@ -27,6 +27,10 @@ class Validation extends Model
         'updated_at'         => 'datetime',
     ];
 
+    static $excludeFromSchemaAttributes = [
+        'validatable_type'
+    ];
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_id';
 

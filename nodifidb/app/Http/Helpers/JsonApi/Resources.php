@@ -143,15 +143,17 @@ class Resources
         $model = self::getModel($name);
         $fields = $model->getCasts();
 
+        $exclude = self::getClass($name)::$excludeFromSchemaAttributes ?? [];
+
         if ($exludeIdFields)
         {
-            $idFields = self::getFkFields($name);
-            $idFields[] = 'id';
-
-            $fields = array_filter($fields, function($field) use ($idFields) {
-                return !in_array($field, $idFields);
-            }, ARRAY_FILTER_USE_KEY);
+            $exclude = array_merge($exclude, self::getFkFields($name));
+            $exclude[] = 'id';
         }
+
+        $fields = array_filter($fields, function($field) use ($exclude) {
+            return !in_array($field, $exclude);
+        }, ARRAY_FILTER_USE_KEY);
 
         return $fields;
     }
