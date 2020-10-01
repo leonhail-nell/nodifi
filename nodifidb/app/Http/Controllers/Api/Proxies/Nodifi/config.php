@@ -2,12 +2,12 @@
 
 /**
  * This configuration is for the mapping of columns from DAT to NOD
- * 
+ *
  */
 
 return [
     "mapColumns" => [
-        
+
         // loan
         "loan_product" => [
             "resource" => "loan",
@@ -44,7 +44,7 @@ return [
             "field" => "quoted_customer_rate",
             "function" => null
         ],
-        
+
         // purchases
         "asset_type" => [
             "resource" => "purchases",
@@ -121,7 +121,7 @@ return [
             "field" => "dealer_retail",
             "function" => null
         ],
-        
+
         // incomes
         "business_income_verification_method" => [
             "resource" => "incomes",
@@ -158,11 +158,11 @@ return [
             "field" => null,
             "function" => "getHowLongWasTheGapWeeks"
         ],
-        
+
         // occupancies
         "residential_status" => [
             "resource" => "occupancies",
-            "field" => "occupancy_situation",
+            "field" => "situation",
             "function" => "getCurrentOccupancy"
         ],
         "term_current_residential" => [
@@ -175,7 +175,7 @@ return [
             "field" => null,
             "function" => "getTermPreviousResidential"
         ],
-        
+
         // people
         "client_age" => [
             "resource" => "people",
@@ -197,5 +197,5 @@ return [
             "field" => "previous_bankrupt",
             "function" => null
         ],
-    ]  
+    ]
 ];
