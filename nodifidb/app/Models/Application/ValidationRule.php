@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class ValidationRule extends Model
 {
+    public $incrementing = false;
+
     // No mass assignment.
     protected $fillable = [];
 
