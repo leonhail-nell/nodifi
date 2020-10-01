@@ -326,10 +326,8 @@ class NonStrictRulesTest extends ApiTestCase
         $this->rule = $rule;
     }
 
-    protected function generateRequestBody(String $type, String $resource, Int $id = null): Array
+    protected function modifyRequestBody(&$body)
     {
-        $body = parent::generateRequestBody($type, $resource, $id);
-
         if ($this->_scenario == 4 && $this->_scenarioMethod != 'get') {
             if ($this->_scenarioExpectation == 'passing') {
                 $body['data']['attributes']['bank-account-name'] = 'Banco De Oro';
@@ -337,8 +335,6 @@ class NonStrictRulesTest extends ApiTestCase
                 $body['data']['attributes']['asset-description'] = '';
             }
         }
-
-        return $body;
     }
 
     private function createRecord($method, $updateData = null)

@@ -174,17 +174,13 @@ class StrictRulesTest extends ApiTestCase
         $this->assertEquals($expected, $actual);
     }
 
-    protected function generateRequestBody(String $type, String $resource, Int $id = null): Array
+    protected function modifyRequestBody(&$body)
     {
-        $body = parent::generateRequestBody($type, $resource, $id);
-
         if ($this->scenarioNumber = 1 && $this->scenarioType == 'failing') {
             $body['data']['attributes']['asset-description'] = '';
         }
         else if ($this->scenarioNumber = 2 && $this->scenarioType == 'passing') {
             $body['data']['attributes']['bank-account-name'] = 'Banco De Oro';
         }
-
-        return $body;
     }
 }
