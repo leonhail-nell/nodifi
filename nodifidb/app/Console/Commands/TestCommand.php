@@ -182,11 +182,18 @@ class TestCommand extends Command
 
 	private function logList()
 	{
-		$headers = ['ID', 'NAME', 'COMMAND'];
+		// src: https://tinyurl.com/ybvbpevd (Table layouts)
+
+		$phpunitCommand = config('test.settings.paths.phpunit');
+
+		$headers = ['ID', 'NAME', "COMMAND [$phpunitCommand]"];
 
 		$commandId = 1;
 		$commands = [];
-    	foreach($this->commands as $name => $command) {
+		foreach($this->commands as $name => $command)
+		{
+			$command = explode(' ', $command)[1];
+
 			$commands[] = [
 				$commandId++,
 				$name,
