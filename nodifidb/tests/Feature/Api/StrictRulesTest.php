@@ -26,6 +26,7 @@ class StrictRulesTest extends ApiTestCase
 
     private $rule;
     private $scenarioType;
+    private $scenarioNumber;
 
     // This runs every for testFunction
     public function setUp(): void {
@@ -82,6 +83,7 @@ class StrictRulesTest extends ApiTestCase
 
     private function runFirstScenario($scenarioType, $scenario, $httpMethod)
     {
+        $this->scenarioNumber = 1;
         $this->scenarioType = $scenarioType;
 
         $this->scenario("[$httpMethod] Asset Description is required. $scenario");
@@ -111,7 +113,7 @@ class StrictRulesTest extends ApiTestCase
             'endpoint' => "[$httpMethod] " . $this->endpoint(),
             'request_body' => $this->body,
             'response_payload' => [
-                'business_id' => isset($content->data) ? $content->data->id : null,
+                'asset_id' => isset($content->data) ? $content->data->id : null,
                 'exception' => !$assertion ? $content->exception : null,
                 'message' => !$assertion ? $content->message : null,
             ]
@@ -129,6 +131,7 @@ class StrictRulesTest extends ApiTestCase
 
     private function runSecondScenario($scenarioType, $scenario, $httpMethod)
     {
+        $this->scenarioNumber = 2;
         $this->scenarioType = $scenarioType;
 
         $this->scenario("[$httpMethod] Bank Account Name must be in [Banco De Oro,Security Bank]. $scenario");
@@ -158,7 +161,7 @@ class StrictRulesTest extends ApiTestCase
             'endpoint' => "[$httpMethod] " . $this->endpoint(),
             'request_body' => $this->body,
             'response_payload' => [
-                'business_id' => isset($content->data) ? $content->data->id : null,
+                'asset_id' => isset($content->data) ? $content->data->id : null,
                 'exception' => !$assertion ? $content->exception : null,
                 'message' => !$assertion ? $content->message : null,
             ]
@@ -179,7 +182,7 @@ class StrictRulesTest extends ApiTestCase
         if ($this->scenarioNumber = 1 && $this->scenarioType == 'failing') {
             $body['data']['attributes']['asset-description'] = '';
         }
-        else if ($this->scenarioNumber = 2 && $this->scenarioType == 'passing') {
+        else if ($this->scenarioNumber == 1 && $this->scenarioType == 'passing') {
             $body['data']['attributes']['bank-account-name'] = 'Banco De Oro';
         }
     }
