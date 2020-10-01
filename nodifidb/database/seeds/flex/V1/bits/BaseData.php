@@ -68,6 +68,8 @@ class BaseData {
         ['name' => 'LoanEditor1'],
         ['name' => 'QuoteResult1'],
         ['name' => 'CallToAction1'],
+        ['name' => 'TestEditor2'],
+        ['name' => 'TestEditor3'],
     ];
     
     // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY. 

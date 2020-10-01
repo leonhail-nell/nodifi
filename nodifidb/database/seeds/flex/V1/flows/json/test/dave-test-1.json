@@ -1,0 +1,110 @@
+ {
+ 	"flow": {
+ 		"steps": [{
+ 			"name": "Step 1",
+ 			"layout": {
+ 				"name": "LeftSideBar1",
+ 				"spaces": [{
+ 					"name": "Header",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Header1"
+ 						},
+ 						"subscriptions": [],
+ 						"settings": [{
+ 							"name": "showLeftSideBarToggleButton",
+ 							"value": 1,
+ 							"context": "component"
+ 						}, {
+ 							"name": "showLeftSideBarMinimiseButton",
+ 							"value": 1,
+ 							"context": "component"
+ 						}]
+ 					}]
+ 				}, {
+ 					"name": "Page",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "TestEditor3"
+ 						},
+ 						"subscriptions": ["Stepable"]
+ 					}, {
+ 						"component": {
+ 							"name": "StepIncrementer1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "StepSelector1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "Footer",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Footer1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				}]
+ 			}
+ 		}, {
+ 			"name": "Step 2",
+ 			"layout": {
+ 				"name": "LeftSideBar1",
+ 				"spaces": [{
+ 					"name": "Header",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Header1"
+ 						},
+ 						"subscriptions": [],
+ 						"settings": [{
+ 							"name": "showLeftSideBarToggleButton",
+ 							"value": 1,
+ 							"context": "component"
+ 						}, {
+ 							"name": "showLeftSideBarMinimiseButton",
+ 							"value": 1,
+ 							"context": "component"
+ 						}]
+ 					}]
+ 				}, {
+ 					"name": "Page",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "TestEditor3"
+ 						},
+ 						"subscriptions": ["Stepable"]
+ 					}, {
+ 						"component": {
+ 							"name": "StepIncrementer1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "LeftSideBar",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "StepSelector1"
+ 						},
+ 						"subscriptions": ["Navable"]
+ 					}]
+ 				}, {
+ 					"name": "Footer",
+ 					"blocks": [{
+ 						"component": {
+ 							"name": "Footer1"
+ 						},
+ 						"subscriptions": []
+ 					}]
+ 				}]
+ 			}
+ 		}
+ 		]
+ 	}
+ }
