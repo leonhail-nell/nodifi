@@ -85,7 +85,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('flows');
             $relation->hasMany('validations');
         })->readOnly();
-        
+
         $api->resource('fields')->relationships(function ($relation) {
             $relation->hasMany('validations');
             $relation->hasMany('validation-rules');
@@ -132,7 +132,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
             $api->resource('people')->relationships(function ($relation) {
                 $relation->hasOne('application');
-                $relation->hasMany('addresses');
                 $relation->hasMany('incomes');
                 $relation->hasMany('assets');
                 $relation->hasMany('liabilities');

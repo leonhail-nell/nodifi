@@ -54,7 +54,6 @@ $factory->afterCreating(Person::class, function ($resource) {
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
     // morphToMany
-    $resource->addresses()->save(Helper::makeResource('addresses'));
     $resource->incomes()->save(Helper::makeResource('incomes'));
     $resource->assets()->save(Helper::makeResource('assets'));
     $resource->liabilities()->save(Helper::makeResource('liabilities'));
