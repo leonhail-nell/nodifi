@@ -18,13 +18,6 @@ class Schema extends BaseSchema
                     return $resource->application;
                 },
             ],
-            'addresses' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->addresses;
-                },
-            ],
             'incomes' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,

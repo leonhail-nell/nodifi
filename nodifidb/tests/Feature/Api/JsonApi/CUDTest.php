@@ -92,9 +92,9 @@ class CUDTest extends TestCase
     private function updateResource()
     {
         $record = factory(Resources::getClass($this->resource))->create();
-
+        //dd($record->id);
         $response = $this->patchRequest($this->resource, $record->id);
-
+        //dd($response);
         list($assertion, $message) = $this->checkResponse('PATCH', $response);
 
         if ($this->hasMethodSupport($message))
@@ -188,7 +188,6 @@ class CUDTest extends TestCase
     private function getAttributesFromResponse($response)
     {
         $content = json_decode($response->content());
-
         $attributes = null;
         if (CommonHelpers::hasAttributes($content)) {
             $attributes = CommonHelpers::jsonToArray($content->data->attributes);
