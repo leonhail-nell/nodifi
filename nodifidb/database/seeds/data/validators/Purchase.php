@@ -668,4 +668,40 @@ return array(
             "rule" => "integer"
         ]
     ],
+    [
+        "id" => "53",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-9", // condition
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'New',
+                'Demo',
+                'Used',
+            ])
+        ]
+    ],
+    [
+        "id" => "54",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-19", // registration_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'Australian Capital Territory',
+                'New South Wales',
+                'Northern Territory',
+                'Queensland',
+                'South Australia',
+                'Tasmania',
+                'Victoria',
+                'Western Australia',
+                'Outside Australia',
+            ])
+        ]
+    ],
 );

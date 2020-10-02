@@ -1190,5 +1190,124 @@ return array(
             "rule" => "numeric"
         ]
     ],
-
+    [
+        "id" => "81",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-11", // employment_job_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'Full-Time',
+                'Part-Time',
+                'Casual',
+                'Contract',
+                'Self-Employed - Sole-Trader',
+                'Self-Employed - Company',
+                'Self-Employed - Other',
+                'Not Gainfully Employed',
+                'Other Income',
+            ])
+        ]
+    ],
+    [
+        "id" => "82",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-12", // employment_on_probation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', ['Yes', 'No'])
+        ]
+    ],
+    [
+        "id" => "83",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-16", // income_period
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'Weekly',
+                'Fortnightly',
+                'Monthly',
+                'Annual',
+            ])
+        ]
+    ],
+    [
+        "id" => "84",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-17", // income_situation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'Current Income',
+                'Secondary Income',
+                'Previous Income',
+            ])
+        ]
+    ],
+    [
+        "id" => "85",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-18", // income_verification_method
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'Full Documentation',
+                'No Documentation',
+                'Self Declaration',
+            ])
+        ]
+    ],
+    [
+        "id" => "86",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-25", // no_income_reason
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'Student',
+                'Travel',
+                'Illness',
+                'Prison',
+            ])
+        ]
+    ],
+    [
+        "id" => "87",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-29", // reporting_period
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'Previous FY',
+                'Current FY YTD',
+                'Projected',
+            ])
+        ]
+    ],
+    [
+        "id" => "88",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-31", // same_industry
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', ['Yes', 'No'])
+        ]
+    ],
 );

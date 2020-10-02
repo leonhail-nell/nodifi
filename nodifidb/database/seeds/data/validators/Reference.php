@@ -338,4 +338,23 @@ return array(
             "rule" => "max:255"
         ]
     ],
+    [
+        "id" => "21",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', [
+                'Friend',
+                'Family Member',
+                'Accountant',
+                'Landlord - RE Agent',
+                'Landlord - Private',
+                'Trade',
+                'Work Colleague',
+            ])
+        ]
+    ],
 );
