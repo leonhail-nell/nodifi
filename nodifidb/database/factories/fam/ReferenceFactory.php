@@ -10,11 +10,11 @@ use Faker\Generator as Faker;
 $factory->define(Reference::class, function (Faker $faker) {
     return [
         'business_name' => $faker->name,
-        'email' => $faker->email,
-        'is_business' => $faker->randomElement(['yes', 'no']),
-        'phone' => $faker->phoneNumber,
-        'date' => $faker->date(),
-        'relationship' => $faker->word,
+        'email'         => $faker->email,
+        'is_business'   => $faker->randomElement(['yes', 'no']),
+        'phone'         => $faker->phoneNumber,
+        'date'          => $faker->date(),
+        'relationship'  => $faker->word,
     ];
 });
 
@@ -24,7 +24,9 @@ $factory->afterCreating(Reference::class, function ($resource) {
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
     $resource->person()->associate(Helper::makeResource('people'));
-    $resource->kind()->associate(Helper::makeResource('kinds'));
+    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
+        'resource' => 'references'
+    ]));
 
     // morphedByMany
     // ! [FLEX1-569]

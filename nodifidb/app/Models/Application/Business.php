@@ -36,7 +36,7 @@ class Business extends Model
      */
     protected $casts = [
         'id'                                => 'integer',
-        'kind_id'                           => 'integer',
+        'kind_id'                           => 'string',
         'business_legal_name'               => 'string',
         'abn_number'                        => 'string',
         'acn_number'                        => 'string',

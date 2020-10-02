@@ -44,6 +44,10 @@ class StrictRulesSeeder extends Seeder
         $table = Resources::getTable($resourceType);
         $rules = $data['rules'];
 
+        $output = [];
+
+        $id = 1;
+
         foreach($rules as $field => $rule)
         {
             $fieldId = $this->getFieldRecordId($resourceType, $field);
@@ -56,27 +60,23 @@ class StrictRulesSeeder extends Seeder
                 $blacklist = ['nullable'];
                 if (in_array($ruleName, $blacklist)) continue;
 
-                $ruleName = "{$field}_{$ruleName}";
-
-                $validationRule = [
-                    'resource' => $table,
-                    'field_id' => $fieldId,
-                    'name' => $ruleName,
-                    'validator' => 'Laravel',
-                    //'value' => $fieldRule,
-                    'strict' => 1,
-                    'level' => 'field',
-                    'data'  => [
-                        "rule" => $fieldRule
-                    ]
+                $output[] = [
+                    "id" => "$id\",//",
+                    'resource' => "\$resource\",//",
+                    'strict' => "1\",//",
+                    'level' => "field\",//",
+                    "field_id" => $fieldId . "\", // $field", // 'being_sold_traded'
+                    'validator' => "Laravel\",//",
+                    'data' => [
+                        "rule" => $fieldRule,
+                    ],
                 ];
 
-                ValidationRule::updateOrCreate([
-                    'name' => $ruleName,
-                    'field_id' => $fieldId,
-                ], $validationRule);
+                $id++;
             }
         }
+
+        dd($output);
     }
 
     private function getFieldRecordId($resource, $field)
@@ -84,7 +84,7 @@ class StrictRulesSeeder extends Seeder
         $fields = Resources::getClass('fields');
 
         $record = $fields::where([
-            'record_type' => $resource,
+            'resource' => $resource,
             'name' => $field,
         ])->first();
 

@@ -45,7 +45,7 @@ class PrimaryApplicantTest extends TenancyTestCase
         $application = FactoryHelpers::makeResource('applications');
         $people = FactoryHelpers::makeResource('people', 3);
         $kind = Resources::getClass('kinds');
-        $applicantKind = $kind::where('record_type', 'parts')->where('name', 'Applicant')->first();
+        $applicantKind = $kind::where('resource', 'parts')->where('name', 'Applicant')->first();
 
         $priority = 1;
         $primaryApplicant = null;

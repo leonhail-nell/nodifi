@@ -222,7 +222,7 @@ class MakeRenameColMigration extends GeneratorCommand
         $fields = Resources::getClass('fields');
         $nonExistingCols = array_filter($ogColsArr, function($col) use ($fields, $resource)
         {
-            $field = $fields::where('record_type', $resource)
+            $field = $fields::where('resource', $resource)
                 ->where('name', $col)
                 ->first();
 

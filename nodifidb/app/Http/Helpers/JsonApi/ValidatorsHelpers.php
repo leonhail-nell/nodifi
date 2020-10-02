@@ -50,8 +50,8 @@ class ValidatorsHelpers
             $rules[$fieldName][] = $rule->data['rule'];
         }
 
-        foreach($rules as $name => $rulesArr) {
-            $rules[$name] = implode('|', $rulesArr);
+        foreach($rules as $field => $rulesArr) {
+            $rules[$field] = implode('|', $rulesArr);
         }
 
         return $rules;

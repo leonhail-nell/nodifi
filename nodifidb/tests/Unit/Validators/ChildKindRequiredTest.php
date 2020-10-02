@@ -29,7 +29,7 @@ class ChildKindRequiredTest extends TenancyTestCase
     
     private $validatorPath = '\\App\\Nodifi\\ValidationEngine\\Validators\\';
     private $validatorName = 'ChildKindRequired';
-    private $validatableKindId = 17;
+    private $validatableKindId = "10-17";
     private $kindIds = [];
     
     // This runs every for testFunction

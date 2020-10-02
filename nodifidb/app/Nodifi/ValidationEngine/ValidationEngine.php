@@ -4,9 +4,9 @@ namespace App\Nodifi\ValidationEngine;
 
 use Illuminate\Support\Facades\Log;
 use App\Models\Application\Application;
+use App\Models\Application\Field;
 use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
-use App\Models\Application\Field;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use Illuminate\Support\Facades\Config;

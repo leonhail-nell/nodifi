@@ -1,0 +1,1194 @@
+<?php
+
+/**
+ * ! NOTE: If a column/field name is updated,
+ * ! CHANGE THE FIELD's VALUE HERE. or
+ * ! we parse this file in the artisan command and update it there.
+ */
+
+$resource = "incomes";
+
+return array(
+    [
+        "id" => "1",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'RelatedKindsRequiredByKinds',
+        'data' => [
+            "validatable" => [
+                "kinds" => [ "12-21" ]
+            ],
+            "related" => [
+                "relationship" => "assets",
+                "min" => 1,
+                "max" => 1,
+                "kinds" => [ "10-14" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "2",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'RelatedKindsRequiredByKinds',
+        'data' => [
+            "validatable" => [
+                "kinds" => [ "12-21" ]
+            ],
+            "related" => [
+                "relationship" => "assets",
+                "min" => 1,
+                "max" => 1,
+                "kinds" => [ "10-14" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "3",
+        'resource' => $resource,
+        "field_id" => "12-1", // 'abn',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [ "12-29" ]
+        ]
+    ],
+    [
+        "id" => "4",
+        'resource' => $resource,
+        "field_id" => "12-2", // 'additional_notes',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [ "12-23", "12-25", "12-26", "12-27" ]
+        ]
+    ],
+    [
+        "id" => "5",
+        'resource' => $resource,
+        "field_id" => "12-3", // 'benefit_amount',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-3", "12-4",  "12-5",  "12-6",  "12-7",  "12-8",
+                "12-9", "12-10", "12-11", "12-12", "12-13", "12-14"
+            ]
+        ]
+    ],
+    [
+        "id" => "6",
+        'resource' => $resource,
+        "field_id" => "12-4", // 'bonus_monthly_net',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => ["12-28"],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "bonus_monthly_net",
+                        "value" => "null",
+                        "operator" => "neq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "bonus_monthly_net",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "bonus_monthly_net",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Income of this kind require the \'bonus_monthly_net\' field to be populated if \'bonus_monthly_net \' is set to null. Otherwise, \'bonus_monthly_net\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "7",
+        'resource' => $resource,
+        "field_id" => "12-5", // 'business_name',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-16", "12-29"
+            ]
+        ]
+    ],
+    [
+        "id" => "8",
+        'resource' => $resource,
+        "field_id" => "12-6", // 'commission_monthly_net',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "12-28" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "commission_monthly_net",
+                        "value" => "null",
+                        "operator" => "neq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "commission_monthly_net",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "commission_monthly_net",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Income of this kind require the \'commission_monthly_net\' field to be populated if \'commission_monthly_net \' is set to null. Otherwise, \'commission_monthly_net\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "9",
+        'resource' => $resource,
+        "field_id" => "12-7", // 'contact_person_direct_mobile',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-28"
+            ]
+        ]
+    ],
+    [
+        "id" => "10",
+        'resource' => $resource,
+        "field_id" => "12-9", // 'employer_name',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-28"
+            ]
+        ]
+    ],
+    [
+        "id" => "11",
+        'resource' => $resource,
+        "field_id" => "12-10", // 'employment_contact_person',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-28"
+            ]
+        ]
+    ],
+    [
+        "id" => "12",
+        'resource' => $resource,
+        "field_id" => "12-11", // 'employment_job_status',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-28","12-29"
+            ]
+        ]
+    ],
+    [
+        "id" => "13",
+        'resource' => $resource,
+        "field_id" => "12-12", // 'employment_on_probation',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-28"
+            ]
+        ]
+    ],
+    [
+        "id" => "14",
+        'resource' => $resource,
+        "field_id" => "12-16", // 'income_period',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-3",  "12-4",  "12-5",  "12-6",  "12-7",  "12-8",  "12-9",
+                "12-10", "12-11", "12-12", "12-13", "12-14", "12-18", "12-19",
+                "12-20", "12-21", "12-22", "12-25", "12-26", "12-27", "12-28"
+            ]
+        ]
+    ],
+    [
+        "id" => "15",
+        'resource' => $resource,
+        "field_id" => "12-19", // 'investment_income',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-18", "12-19", "12-20", "12-21", "12-22"
+            ]
+        ]
+    ],
+    [
+        "id" => "16",
+        'resource' => $resource,
+        "field_id" => "12-20", // 'job_title',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-28"
+            ]
+        ]
+    ],
+    [
+        "id" => "17",
+        'resource' => $resource,
+        "field_id" => "12-21", // 'nature_of_business',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-29"
+            ]
+        ]
+    ],
+    [
+        "id" => "18",
+        'resource' => $resource,
+        "field_id" => "12-22", // 'net_income',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-25", "12-26", "12-27", "12-28"
+            ]
+        ]
+    ],
+    [
+        "id" => "19",
+        'resource' => $resource,
+        "field_id" => "12-24", // 'net_standard_pay',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-28"
+            ]
+        ]
+    ],
+    [
+        "id" => "20",
+        'resource' => $resource,
+        "field_id" => "12-25", // 'no_income_reason',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-23"
+            ]
+        ]
+    ],
+    [
+        "id" => "21",
+        'resource' => $resource,
+        "field_id" => "12-26", // 'other_benefit_description',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-11"
+            ]
+        ]
+    ],
+    [
+        "id" => "22",
+        'resource' => $resource,
+        "field_id" => "12-29", // 'reporting_period',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-29"
+            ]
+        ]
+    ],
+    [
+        "id" => "23",
+        'resource' => $resource,
+        "field_id" => "12-32", // 'self_employed_date_registered_abn',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "12-29"
+            ]
+        ]
+    ],
+    [
+        "id" => "24",
+        'resource' => $resource,
+        "field_id" => "12-33", // 'self_employed_date_registered_gst',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "12-29" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "self_employed_gst_registered",
+                        "value" => "1",
+                        "operator" => "eq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "self_employed_date_registered_gst",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "self_employed_date_registered_gst",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Income of this kind require the \'self_employed_date_registered_gst\' field to be populated if \'self_employed_gst_registered \' is set to TRUE. Otherwise, \'self_employed_date_registered_gst\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "25",
+        'resource' => $resource,
+        "field_id" => "12-34", // 'self_employed_gst_registered',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [ "12-29" ]
+        ]
+    ],
+    [
+        "id" => "26",
+        'resource' => $resource,
+        "field_id" => "12-27", // 'overtime_pay_monthly_net',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => ["12-28"],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "overtime_pay_monthly_net",
+                        "value" => "null",
+                        "operator" => "neq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "overtime_pay_monthly_net",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "overtime_pay_monthly_net",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Income of this kind require the \'overtime_pay_monthly_net\' field to be populated if \'overtime_pay_monthly_net \' is set to null. Otherwise, \'overtime_pay_monthly_net\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "27",
+        'resource' => $resource,
+        "field_id" => "12-38", // 'work_allowance_net_monthly',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "12-28" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "work_allowance_net_monthly",
+                        "value" => "null",
+                        "operator" => "neq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "work_allowance_net_monthly",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "work_allowance_net_monthly",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Income of this kind require the \'work_allowance_net_monthly\' field to be populated if \'work_allowance_net_monthly \' is set to null. Otherwise, \'work_allowance_net_monthly\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "28",
+        'resource' => $resource,
+        "field_id" => "12-8", // 'depreciation',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "12-29" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "application.loan.kind.id",
+                        "value" => [ "2-2", "2-3", "2-4", "2-6" ],
+                        "operator" => "eq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "depreciation",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "depreciation",
+                "value" => "0",
+                "operator" => "gt"
+            ],
+            "error" => "Income of this kind require the \'depreciation\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'depreciation\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "29",
+        'resource' => $resource,
+        "field_id" => "12-14", // 'gross_annual_income',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "12-29" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "application.loan.kind.id",
+                        "value" => [ "2-5" ],
+                        "operator" => "eq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "gross_annual_income",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "gross_annual_income",
+                "value" => "0",
+                "operator" => "gt"
+            ],
+            "error" => "Income of this kind require the \'gross_annual_income\' field to be populated if \'loan type \' is set to Consumer. Otherwise, \'gross_annual_income\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "30",
+        'resource' => $resource,
+        "field_id" => "12-23", // 'net_monthly_amount',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "12-29" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "application.loan.kind.id",
+                        "value" => [ "2-5" ],
+                        "operator" => "eq"
+                    ]
+                ]
+            ],
+            "else" => [
+                        "field" => "net_monthly_amount",
+                        "value" => "",
+                        "operator" => "empty"
+                    ],
+            "then" => [
+                        "field" => "net_monthly_amount",
+                        "value" => "0",
+                        "operator" => "gt"
+                    ],
+            "error" => "Income of this kind require the \'net_monthly_amount\' field to be populated if \'loan type \' is set to Consumer. Otherwise, \'net_monthly_amount\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "31",
+        'resource' => $resource,
+        "field_id" => "12-28", // 'profit_before_tax_annual',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "12-29" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "application.loan.kind.id",
+                        "value" => [ "2-2", "2-3", "2-4", "2-6" ],
+                        "operator" => "eq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "profit_before_tax_annual",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "profit_before_tax_annual",
+                "value" => "0",
+                "operator" => "gt"
+            ],
+            "error" => "Income of this kind require the \'profit_before_tax_annual\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'profit_before_tax_annual\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "32",
+        'resource' => $resource,
+        "field_id" => "12-30", // 'revenue',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "12-29" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "application.loan.kind.id",
+                        "value" => [ "2-2", "2-3", "2-4", "2-6" ],
+                        "operator" => "eq"
+                    ]
+                ]
+            ],
+            "else" => [
+                        "field" => "revenue",
+                        "value" => "",
+                        "operator" => "empty"
+                    ],
+            "then" => [
+                        "field" => "revenue",
+                        "value" => "0",
+                        "operator" => "gt"
+                    ],
+            "error" => "Income of this kind require the \'revenue\' field to be populated if \'loan type \' is set to Commercial. Otherwise, \'revenue\' must be left blank."
+        ]
+    ],
+    [
+        "id" => "33",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-1", // abn"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "34",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-1", // abn"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:30"
+        ]
+    ],
+    [
+        "id" => "35",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-2", // additional_notes"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "36",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-3", // benefit_amount"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "37",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-4", // bonus_monthly_net"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "38",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-5", // business_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "39",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-5", // business_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:128"
+        ]
+    ],
+    [
+        "id" => "40",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-6", // commission_monthly_net"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "41",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-7", // contact_person_direct_mobile"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "42",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-7", // contact_person_direct_mobile"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "43",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-8", // depreciation"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "44",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-9", // employer_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "45",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-9", // employer_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:128"
+        ]
+    ],
+    [
+        "id" => "46",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-10", // employment_contact_person"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "47",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-10", // employment_contact_person"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:128"
+        ]
+    ],
+    [
+        "id" => "48",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-11", // employment_job_status"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "49",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-11", // employment_job_status"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "50",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-12", // employment_on_probation"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "51",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-12", // employment_on_probation"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "52",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-14", // gross_annual_income"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "53",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-15", // income_additional_comments"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "54",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-15", // income_additional_comments"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "55",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-16", // income_period"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "56",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-16", // income_period"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "57",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-19", // investment_income"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "58",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-20", // job_title"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "59",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-20", // job_title"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:120"
+        ]
+    ],
+    [
+        "id" => "60",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-21", // nature_of_business"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "61",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-21", // nature_of_business"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:128"
+        ]
+    ],
+    [
+        "id" => "62",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-22", // net_income"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "63",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-23", // net_monthly_amount"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "64",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-24", // net_standard_pay"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "65",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-25", // no_income_reason"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "66",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-25", // no_income_reason"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "67",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-26", // other_benefit_description"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "68",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-26", // other_benefit_description"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "69",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-27", // overtime_pay_monthly_net"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "70",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-28", // profit_before_tax_annual"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "71",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-29", // reporting_period"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "72",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-29", // reporting_period"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "73",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-30", // revenue"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "74",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-31", // same_industry"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "75",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-31", // same_industry"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "76",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-32", // self_employed_date_registered_abn"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date"
+        ]
+    ],
+    [
+        "id" => "77",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-33", // self_employed_date_registered_gst"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date"
+        ]
+    ],
+    [
+        "id" => "78",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-34", // self_employed_gst_registered"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "79",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-34", // self_employed_gst_registered"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "80",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-38", // work_allowance_net_monthly"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+
+);
