@@ -64,7 +64,6 @@ class Reference extends Model
             // ! [FLEX1-569]
             // 'parentLoans'  => 'parent-loans',
             'address'      => null,
-            'person'       => null,
             'kind'         => null,
             'validations'  => null,
             'parentParts'  => 'parent-parts',
@@ -98,11 +97,6 @@ class Reference extends Model
     public function address()
     {
         return $this->belongsTo('\App\Models\Application\Address');
-    }
-
-    public function person()
-    {
-        return $this->belongsTo('\App\Models\Application\Person');
     }
 
     /**
