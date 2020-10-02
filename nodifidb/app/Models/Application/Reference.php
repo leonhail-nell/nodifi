@@ -32,7 +32,6 @@ class Reference extends Model
         'id'             => 'integer',
         'application_id' => 'integer',
         'kind_id'        => 'string',
-        'person_id'      => 'integer',
         'address_id'     => 'integer',
         'business_name'  => 'string',
         'email'          => 'string',

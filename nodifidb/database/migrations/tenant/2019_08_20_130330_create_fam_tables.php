@@ -161,7 +161,6 @@ class CreateFamTables extends Migration
             $table->increments('id');
             $table->integer('application_id')->nullable();
             $table->string('kind_id', 30)->nullable();
-            $table->integer('person_id')->nullable();
             $table->integer('address_id')->nullable();
             $table->string('business_name', 128)->nullable();
             $table->string('email', 255)->nullable();
