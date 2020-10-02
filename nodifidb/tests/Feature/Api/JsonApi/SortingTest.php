@@ -30,7 +30,10 @@ class SortingTest extends TestCase
     public function _tests($resource)
     {
         $model = Resources::getClass($resource);
-        factory($model, 5)->create();
+
+        if (empty(Resources::getRandomRecords($resource, [], 5))) {
+            factory($model, 5)->create();
+        }
 
         $this->resource = $resource;
         $this->sortFields = $this->buildSortFields();

@@ -18,7 +18,7 @@ class PartsStructureTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -207,7 +207,7 @@ class PartsStructureTest extends TenancyTestCase
 
         // Kind Relationship
         $kinds = Resources::getClass('kinds');
-        $kind = $kinds::where([ 'record_type' => $resource, 'name' => $kind])->first();
+        $kind = $kinds::where([ 'resource' => $resource, 'name' => $kind])->first();
 
         if ($kind === null)
         {
@@ -226,7 +226,7 @@ class PartsStructureTest extends TenancyTestCase
         $content = json_decode($response->content());
 
         if (!isset($content->data)) {
-            dd($body, $content);
+            dd(json_encode($body), $content);
         }
 
         Console::log("POST {$this->namespace}/$resource \tRecord created with id: ".$content->data->id, false);

@@ -7,13 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class ValidationRule extends Model
 {
+    public $incrementing = false;
+
     // No mass assignment.
     protected $fillable = [];
 
     // The 'data' field is json data.
     protected $casts = [
-        'id'         => 'integer',
-        'field_id'   => 'integer',
+        'id'         => 'string',
+        'field_id'   => 'string',
         'resource'   => 'string',
         'strict'     => 'boolean',
         'level'      => 'string',

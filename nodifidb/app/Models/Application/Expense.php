@@ -9,7 +9,6 @@ class Expense extends Model
 {
     protected $fillable = [
         'kind_id',
-        'lead_expense_type',
         'expense_group',
         'payment_amount',
         'payment_frequency',
@@ -42,8 +41,7 @@ class Expense extends Model
      */
     protected $casts = [
         'id'                           => 'integer',
-        'kind_id'                      => 'integer',
-        'lead_expense_type'            => 'string',
+        'kind_id'                      => 'string',
         'expense_group'                => 'string',
         'payment_amount'               => 'double',
         'payment_frequency'            => 'string',

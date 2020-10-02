@@ -313,13 +313,12 @@ class NonStrictRulesTest extends ApiTestCase
         $validationRules = Resources::getModel('validation-rules');
         $rule = new $validationRules();
 
-        $rule->field_id     = 10;
+        $rule->id        = 'test-29';
         $rule->resource     = 'assets';
         $rule->strict       = 0;
-        $rule->level        = 'field';
-        $rule->name         = 'Sample';
-        $rule->value        = 'validator';
+        $rule->level        = 'record';
         $rule->validator    = 'Sample';
+        $rule->data         = [];
 
         $rule->save();
 

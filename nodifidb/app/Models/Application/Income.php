@@ -9,8 +9,6 @@ class Income extends Model
 {
     protected $fillable = [
         'kind_id',
-        'lead_employment_type',
-        'lead_income_type',
         'abn',
         'additional_notes',
         'benefit_amount',
@@ -28,7 +26,6 @@ class Income extends Model
         'income_period',
         'investment_income',
         'job_title',
-        'lead_employment_situation',
         'nature_of_business',
         'net_income',
         'net_monthly_amount',
@@ -65,9 +62,7 @@ class Income extends Model
      */
     protected $casts = [
         'id'                                => 'integer',
-        'kind_id'                           => 'integer',
-        'lead_employment_type'              => 'string',
-        'lead_income_type'                  => 'string',
+        'kind_id'                           => 'string',
         'abn'                               => 'string',
         'additional_notes'                  => 'string',
         'benefit_amount'                    => 'double',
@@ -87,7 +82,6 @@ class Income extends Model
         'income_situation'                  => 'string',
         'investment_income'                 => 'double',
         'job_title'                         => 'string',
-        'lead_employment_situation'         => 'string',
         'nature_of_business'                => 'string',
         'net_income'                        => 'double',
         'net_monthly_amount'                => 'double',

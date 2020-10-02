@@ -120,14 +120,48 @@ class CreateFlexTables extends Migration
             $table->foreign('block_id')->references('id')->on("{$this->prefix}blocks")->onDelete('cascade');
             $table->foreign('subscription_id')->references('id')->on("{$this->prefix}subscriptions");
         });
+
+        // * NOTE: These tables uses are still vague
+        Schema::create("{$this->prefix}flow_validation_rule", function (Blueprint $table) {
+            $table->unsignedBigInteger('flow_id')->nullable();
+            $table->string('validation_rule_id', 30);
+
+            $table->foreign('flow_id')->references('id')->on('flx1_flows');
+            $table->foreign('validation_rule_id')->references('id')->on('validation_rules');
+        });
+        Schema::create("field_{$this->prefix}flow", function (Blueprint $table) {
+            $table->unsignedBigInteger('flow_id')->nullable();
+            $table->string('field_id', 30)->nullable();
+
+            $table->foreign('flow_id')->references('id')->on('flx1_flows');
+            $table->foreign('field_id')->references('id')->on('fields');
+        });
+        // * --------------------------------------------
     }
 
     /**
      * Reverse the migrations.
-     *
+     *"
      * @return void
      */
     public function down()
+    {
+        $this->dropForeignKeys();
+
+        Schema::drop("{$this->prefix}flows");
+        Schema::drop("{$this->prefix}layouts");
+        Schema::drop("{$this->prefix}components");
+        Schema::drop("{$this->prefix}spaces");
+        Schema::drop("{$this->prefix}subscriptions");
+        Schema::drop("{$this->prefix}steps");
+        Schema::drop("{$this->prefix}blocks");
+        Schema::drop("{$this->prefix}layout_space");
+        Schema::drop("{$this->prefix}block_subscription");
+        Schema::drop("{$this->prefix}flow_validation_rule");
+        Schema::drop("field_{$this->prefix}flow");
+    }
+
+    private function dropForeignKeys()
     {
         Schema::table("{$this->prefix}flow_statuses", function (Blueprint $table) {
             $table->dropForeign(['application_id']);
@@ -157,15 +191,13 @@ class CreateFlexTables extends Migration
             $table->dropForeign(['flow_id']);
             $table->dropForeign(['layout_id']);
         });
-
-        Schema::drop("{$this->prefix}flows");
-        Schema::drop("{$this->prefix}layouts");
-        Schema::drop("{$this->prefix}components");
-        Schema::drop("{$this->prefix}spaces");
-        Schema::drop("{$this->prefix}subscriptions");
-        Schema::drop("{$this->prefix}steps");
-        Schema::drop("{$this->prefix}blocks");
-        Schema::drop("{$this->prefix}layout_space");
-        Schema::drop("{$this->prefix}block_subscription");
+        Schema::table("{$this->prefix}flow_validation_rule", function (Blueprint $table) {
+            $table->dropForeign(['flow_id']);
+            $table->dropForeign(['validation_rule_id']);
+        });
+        Schema::table("field_{$this->prefix}flow", function (Blueprint $table) {
+            $table->dropForeign(['flow_id']);
+            $table->dropForeign(['field_id']);
+        });
     }
 }
