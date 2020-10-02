@@ -64,7 +64,7 @@ class TestLocalFieldFlowSeeder extends Seeder
 
         $name = SELF::FIELDS[$idx]['name'];
         return Field::where('name', $name)
-                    ->where('record_type','loans')
+                    ->where('resource','loans')
                     ->first();
     }
 

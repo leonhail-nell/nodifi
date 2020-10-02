@@ -310,7 +310,7 @@ class CreateFamTables extends Migration
 
         Schema::create('kinds', function (Blueprint $table) {
             $table->string('id', 30)->primary();
-            $table->string('record_type', 30)->nullable();
+            $table->string('resource', 30)->nullable();
             $table->string('name')->nullable();
             $table->string('parent_kind_id', 30)->nullable();
             $table->timestamp('deactivated_at')->nullable();
@@ -422,7 +422,7 @@ class CreateFamTables extends Migration
 
         Schema::create('fields', function (Blueprint $table) {
             $table->string('id', 30)->primary();
-            $table->string('record_type');
+            $table->string('resource');
             $table->string('name');
             $table->string('label');
             $table->timestamps();

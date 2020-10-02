@@ -30,7 +30,7 @@ class Kind extends Model
     protected $casts = [
         'id'             => 'string',
         'name'           => 'string',
-        'record_type'    => 'string',
+        'resource'       => 'string',
         'parent_kind_id' => 'string',
         'deactivated_at' => 'datetime',
         'created_at'     => 'datetime',
@@ -137,9 +137,6 @@ class Kind extends Model
         return Kind::FOREIGN_KEY_NAME;
     }
 
-    // * NOTE: We instead of having prefixed ids, what we can do is have UNIQUE CONSTRAINTS
-    // * https://tinyurl.com/y62984ay (Explanation)
-    // * https://tinyurl.com/y66cvwb6 (Laravel implementation)
     public static function resource($name, $id)
     {
         $prefix = Resources::getReferencePrefix($name);
@@ -147,7 +144,7 @@ class Kind extends Model
 
         return SELF::where([
             'id' => $id,
-            'record_type' => $name
+            'resource' => $name
         ])->first();
     }
 }

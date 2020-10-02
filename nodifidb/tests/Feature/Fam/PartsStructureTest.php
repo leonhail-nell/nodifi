@@ -207,7 +207,7 @@ class PartsStructureTest extends TenancyTestCase
 
         // Kind Relationship
         $kinds = Resources::getClass('kinds');
-        $kind = $kinds::where([ 'record_type' => $resource, 'name' => $kind])->first();
+        $kind = $kinds::where([ 'resource' => $resource, 'name' => $kind])->first();
 
         if ($kind === null)
         {

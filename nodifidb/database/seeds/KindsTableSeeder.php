@@ -49,12 +49,12 @@ class KindsTableSeeder extends Seeder
     private function insertResourceKinds($resource, $data)
     {
         $prefix = Resources::getReferencePrefix($resource);
-        $record_type = Resources::getTable($resource);
+        $resource = Resources::getTable($resource);
 
         foreach($data as $kind)
         {
             $kind['id'] = "$prefix-" . $kind['id'];
-            $kind['record_type'] = $record_type;
+            $kind['resource'] = $resource;
 
             if (isset($kind['parent_kind_id'])){
                 $kind['parent_kind_id'] = "$prefix-" . $kind['parent_kind_id'];

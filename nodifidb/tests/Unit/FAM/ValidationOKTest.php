@@ -163,7 +163,7 @@ class ValidationOKTest extends TenancyTestCase
 
         $fullClassPath = 'App\\Models\\Application\\'.$resourceClass;
 
-        $kinds = Kind::where('record_type', $resourceName)->get();
+        $kinds = Kind::where('resource', $resourceName)->get();
 
         if (count($kinds)) {
 

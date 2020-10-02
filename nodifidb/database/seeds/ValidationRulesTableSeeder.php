@@ -58,7 +58,7 @@ class ValidationRulesTableSeeder extends Seeder
 
     private function getFieldId($resource, $name)
     {
-        $field = $this->fields::where('record_type', $resource)
+        $field = $this->fields::where('resource', $resource)
             ->where('name', $name)->first();
 
         if (empty($field)) {

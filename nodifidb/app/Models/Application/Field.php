@@ -10,14 +10,14 @@ class Field extends Model
 
     //No mass assignment.
     protected $fillable = [
-        'record_type',
+        'resource',
         'name',
         'label'
     ];
 
     protected $casts = [
         'id'         	=> 'string',
-        'record-type'	=> 'string',
+        'resource'	    => 'string',
         'name'       	=> 'string',
         'label'       	=> 'string',
         'created_at' 	=> 'datetime',

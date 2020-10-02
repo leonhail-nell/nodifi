@@ -84,7 +84,7 @@ class StrictRulesSeeder extends Seeder
         $fields = Resources::getClass('fields');
 
         $record = $fields::where([
-            'record_type' => $resource,
+            'resource' => $resource,
             'name' => $field,
         ])->first();
 

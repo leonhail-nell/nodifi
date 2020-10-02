@@ -30,15 +30,14 @@ class FieldsTableSeeder extends Seeder
         $this->populate($fields);
 
         foreach ($fields as $field) {
-            $resource = $field['resource'];
-            $record_type = Resources::getTable($resource);
-            $prefix = Resources::getReferencePrefix($resource);
+            $resource = Resources::getTable($field['resource']);
+            $prefix = Resources::getReferencePrefix($field['resource']);
 
-            $this->insert_field($field, $record_type, $prefix);
+            $this->insert_field($field, $resource, $prefix);
         }
     }
 
-    private function insert_field(Array $data, string $record_type, string $prefix): void {
+    private function insert_field(Array $data, string $resource, string $prefix): void {
         // unset unwanted mapping to avoid issue in loop
         unset($data['resource']);
 
@@ -48,7 +47,7 @@ class FieldsTableSeeder extends Seeder
 
             $data = [
                 'id' => $id,
-                'record_type' => $record_type,
+                'resource' => $resource,
                 'name' => $value['name'],
                 'label' => ucwords(preg_replace('/_+/', ' ', $value['name'])),
             ];
