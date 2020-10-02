@@ -35,8 +35,5 @@ $factory->afterCreating(Application::class, function($resource) {
     $resource->validations()->save(Helper::makeResource('validations'));
     $resource->flowStatuses()->save(Helper::makeResource('flow-statuses'));
 
-    // morphMany
-    $resource->validations()->save(Helper::makeResource('validations'));
-
     $resource->save();
 });

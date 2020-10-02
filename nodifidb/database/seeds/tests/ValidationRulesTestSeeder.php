@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class ValidationRulesTestSeeder extends Seeder
+{
+
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        DB::table('validation_rules')->insert([
+            [
+                'id'        => 'test-19',
+                'field_id'  => '10-1',
+                'resource'  => 'assets',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'asset_description_required',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    "rule" => "required"
+                ]),
+            ],
+            [
+                'id'        => 'test-20',
+                'field_id'  => '10-3',
+                'resource'  => 'assets',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'bank_account_name_in',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    "rule" => "in:Banco De Oro,Security Bank"
+                ]),
+            ]
+        ]);
+    }
+}

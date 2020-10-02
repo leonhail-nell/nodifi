@@ -31,8 +31,8 @@ class StrictRulesSeeder extends Seeder
 
 		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser 
-	    
+        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
+
         foreach (glob($fullPath."/*") as $filename) {
             $container[] = require $filename;
         }
@@ -43,6 +43,10 @@ class StrictRulesSeeder extends Seeder
         $resourceType = $data['resource_type'];
         $table = Resources::getTable($resourceType);
         $rules = $data['rules'];
+
+        $output = [];
+
+        $id = 1;
 
         foreach($rules as $field => $rule)
         {
@@ -56,23 +60,23 @@ class StrictRulesSeeder extends Seeder
                 $blacklist = ['nullable'];
                 if (in_array($ruleName, $blacklist)) continue;
 
-                $ruleName = "{$field}_{$ruleName}";
-
-                $validationRule = [
-                    'resource' => $table,
-                    // 'field_id' => $fieldId,
-                    // 'name' => $ruleName,
-                    'value' => $fieldRule,
-                    'strict' => 1,
-                    'level' => 'field',
+                $output[] = [
+                    "id" => "$id\",//",
+                    'resource' => "\$resource\",//",
+                    'strict' => "1\",//",
+                    'level' => "field\",//",
+                    "field_id" => $fieldId . "\", // $field", // 'being_sold_traded'
+                    'validator' => "Laravel\",//",
+                    'data' => [
+                        "rule" => $fieldRule,
+                    ],
                 ];
 
-                ValidationRule::updateOrCreate([
-                    'name' => $ruleName,
-                    'field_id' => $fieldId,
-                ], $validationRule);
+                $id++;
             }
         }
+
+        dd($output);
     }
 
     private function getFieldRecordId($resource, $field)
@@ -80,7 +84,7 @@ class StrictRulesSeeder extends Seeder
         $fields = Resources::getClass('fields');
 
         $record = $fields::where([
-            'record_type' => $resource,
+            'resource' => $resource,
             'name' => $field,
         ])->first();
 

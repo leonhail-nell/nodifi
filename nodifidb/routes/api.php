@@ -68,9 +68,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('incomes');
             $relation->hasMany('expenses');
             $relation->hasMany('references');
+            $relation->hasMany('parts');
             $relation->hasOne('parent', 'kinds');
             $relation->hasMany('children', 'kinds');
-        });
+        })->readOnly();
 
         $api->resource('locations');
 

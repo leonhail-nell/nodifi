@@ -11,7 +11,7 @@ class Loan extends Model
         'lead_loan_amount',
         'client_ideal_repayment',
         'requested_payment_frequency',
-        'quoted_lender_selection',
+        'quoted_lender_selected',
         'quoted_term_months',
         'quoted_monthly_payments',
         'quoted_payment_terms',
@@ -42,11 +42,12 @@ class Loan extends Model
      */
     protected $casts = [
         'id'                               => 'integer',
+        'kind_id'                          => 'string',
         'lead_purpose'                     => 'string',
         'lead_loan_amount'                 => 'double',
         'client_ideal_repayment'           => 'double',
         'requested_payment_frequency'      => 'string',
-        'quoted_lender_selection'          => 'string',
+        'quoted_lender_selected'           => 'string',
         'quoted_term_months'               => 'string',
         'quoted_monthly_payments'          => 'double',
         'quoted_payment_terms'             => 'string',

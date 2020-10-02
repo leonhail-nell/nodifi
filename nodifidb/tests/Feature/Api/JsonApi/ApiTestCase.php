@@ -5,8 +5,9 @@ namespace Tests\Feature\Api\JsonApi;
 use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
+use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\Tests\FactoryHelpers;
 
 // TODO Apply new ApiTestCase (the one in Tests\) to TestCase and JsonApi Tests
 abstract class ApiTestCase extends TenancyTestCase
@@ -16,7 +17,6 @@ abstract class ApiTestCase extends TenancyTestCase
         'Accept' => 'application/vnd.api+json',
         'Content-Type' => 'application/vnd.api+json'
     ];
-    protected $useActingAs = false;
 
     public function setUp(): void
     {
@@ -56,7 +56,7 @@ abstract class ApiTestCase extends TenancyTestCase
         return $response;
     }
 
-    protected function patchRequest(String $resource, Int $id, String $parameters = null, String $namespace = '')
+    protected function patchRequest(String $resource, $id, String $parameters = null, String $namespace = '')
     {
         $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
         $body = $this->generateRequestBody('patch', $resource, $id);
@@ -70,7 +70,7 @@ abstract class ApiTestCase extends TenancyTestCase
         return $response;
     }
 
-    protected function deleteRequest(String $resource, Int $id, String $namespace = '')
+    protected function deleteRequest(String $resource, $id, String $namespace = '')
     {
         $api = $this->generateApiUrl($namespace, $resource, $id);
 
@@ -118,7 +118,7 @@ abstract class ApiTestCase extends TenancyTestCase
      * @param resource resource name in config('models.tenants)
      * @param id (optional) only needed for patch requests
      */
-    protected function generateRequestBody(String $type, String $resource, Int $id = null)
+    protected function generateRequestBody(String $type, String $resource, String $id = null)
     {
         $body = array(
             'data' => [
@@ -153,7 +153,8 @@ abstract class ApiTestCase extends TenancyTestCase
         $attributes = json_decode($dummyRecord, true);
 
         $formattedAttr = [];
-        foreach($attributes as $field => $value) {
+        foreach($attributes as $field => $value)
+        {
             $field = str_replace('_', '-', $field);
             $formattedAttr[$field] = $value;
         }
@@ -173,7 +174,11 @@ abstract class ApiTestCase extends TenancyTestCase
         $output = [];
         foreach($relationships as $relationship => $resourceType)
         {
-            $resource = FactoryHelpers::makeResource($resourceType);
+            $resource = FactoryHelpers::getRandomRecords($resourceType);
+
+            if (!$resource) {
+                $resource = factory(Resources::getClass($resourceType))->create();
+            }
 
             $output[$relationship]['data'] = [
               'type' => $resourceType,

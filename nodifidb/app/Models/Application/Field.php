@@ -6,16 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Field extends Model
 {
+    public $incrementing = false;
+
     //No mass assignment.
     protected $fillable = [
-        'record_type',
+        'resource',
         'name',
         'label'
     ];
 
     protected $casts = [
-        'id'         	=> 'integer',
-        'record-type'	=> 'string',
+        'id'         	=> 'string',
+        'resource'	    => 'string',
         'name'       	=> 'string',
         'label'       	=> 'string',
         'created_at' 	=> 'datetime',

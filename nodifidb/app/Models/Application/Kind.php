@@ -2,10 +2,13 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
 
 class Kind extends Model
 {
+    public $incrementing = false;
+
     protected $fillable = [
         'name',
         'parent_kind_id',
@@ -25,10 +28,10 @@ class Kind extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'integer',
+        'id'             => 'string',
         'name'           => 'string',
-        'record_type'    => 'string',
-        'parent_kind_id' => 'integer',
+        'resource'       => 'string',
+        'parent_kind_id' => 'string',
         'deactivated_at' => 'datetime',
         'created_at'     => 'datetime',
         'updated_at'     => 'datetime',
@@ -60,6 +63,7 @@ class Kind extends Model
             'incomes'     => null,
             'expenses'    => null,
             'references'  => null,
+            'parts'  	  => null,
             'parent'      => null,
             'children'    => null,
         ];
@@ -115,6 +119,11 @@ class Kind extends Model
         return $this->hasMany('\App\Models\Application\Reference');
     }
 
+    public function parts()
+    {
+        return $this->hasMany('\App\Models\Application\Part');
+    }
+
     public function parent() {
         return $this->belongsTo(Kind::class, 'parent_kind_id');
     }
@@ -126,5 +135,16 @@ class Kind extends Model
     public static function foreignKeyName()
     {
         return Kind::FOREIGN_KEY_NAME;
+    }
+
+    public static function resource($name, $id)
+    {
+        $prefix = Resources::getReferencePrefix($name);
+        $id = "$prefix-" . strval($id);
+
+        return SELF::where([
+            'id' => $id,
+            'resource' => $name
+        ])->first();
     }
 }

@@ -3,6 +3,7 @@
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\ValidationRule;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ValidationRulesTableSeeder extends Seeder
 {
@@ -18,6 +19,11 @@ class ValidationRulesTableSeeder extends Seeder
      */
     public function run()
     {
+        // truncate the fields table
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::table(Resources::getTable('validation-rules'))->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+
         $container = [];
 
         $this->fields = Resources::getClass('fields');
@@ -34,8 +40,8 @@ class ValidationRulesTableSeeder extends Seeder
 
 		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser 
-	        
+        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
+
         foreach (glob($fullPath."/*") as $filename) {
             $container[] = require $filename;
         }
@@ -44,28 +50,15 @@ class ValidationRulesTableSeeder extends Seeder
     // recursive
     private function insert(Array $data): void
     {
-        foreach ($data as $record)
-        {
-            // some rules aren't field based, only update those wiitth fields
-            if (isset($record['field'])) {
-                // replace field name from data file
-                $record['field_id'] = $this->getFieldId($record['resource'], $record['field']);
-                // remove field from record, this will not be used in resource update/creation
-                unset($record['field']);
-            }
-
-            $checkRecord = [
-                'resource' => $record['resource'],
-                'name' => $record['name'],
-                // 'validator' => $record['validator']
-            ];
-            ValidationRule::updateOrCreate($checkRecord, $record);
+        foreach ($data as $record) {
+            $record['id'] = Resources::getReferencePrefix($record['resource']) .'-'. $record['id'];
+            ValidationRule::create($record);
         }
     }
 
     private function getFieldId($resource, $name)
     {
-        $field = $this->fields::where('record_type', $resource)
+        $field = $this->fields::where('resource', $resource)
             ->where('name', $name)->first();
 
         if (empty($field)) {

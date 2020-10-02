@@ -30,7 +30,7 @@ class MigrationHelpers
             $fieldName = ($type == 'migrate') ? $ogCols[$idx] : $newCols[$idx];
             $newFieldName = ($type == 'migrate') ? $newCols[$idx] : $ogCols[$idx];
 
-            $field = $fields::where('record_type', $recordType)
+            $field = $fields::where('resource', $recordType)
                 ->where('name', $fieldName)
                 ->first();
 
