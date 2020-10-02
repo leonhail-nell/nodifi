@@ -92,9 +92,8 @@ class CUDTest extends TestCase
     private function updateResource()
     {
         $record = factory(Resources::getClass($this->resource))->create();
-        //dd($record->id);
         $response = $this->patchRequest($this->resource, $record->id);
-        //dd($response);
+
         list($assertion, $message) = $this->checkResponse('PATCH', $response);
 
         if ($this->hasMethodSupport($message))
