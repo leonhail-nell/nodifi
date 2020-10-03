@@ -25,7 +25,7 @@ class TestQuotesEndpointsDataSeeder extends Seeder
 
     public function makeLoanApplication($loanProduct)
     {
-        $commercial_kinds = [143,144,145,147];
+        $commercial_kinds = ['2-2','2-3','2-4','2-6'];
         $employment_type = ['Full Time','Part Time','Casual','Self Employed - Sole Trader','Self Employed - Company'];
         $income_verification_method = ['Full Documentation', 'Self Declaration'];
         $term_months = [12,24,36,48,60,72,84];
@@ -33,13 +33,13 @@ class TestQuotesEndpointsDataSeeder extends Seeder
         $vehicle_condition = ['Used', 'New'];
         $year = ['2015','2016','2019','2020'];
         $credit_history = ['No Infringements','Paid Infringements'];
-        $purchases_kinds = [156, 166, 167, 168, 169, 172];
+        $purchases_kinds = ['9-2','9-10','9-11', '9-12', '9-14', '9-27'];
         $residential_status = ['Renter Agent', 'Mortgage', 'Own Outright'];
 
         $application = FactoryHelpers::makeResource('applications');
 
         $loans = FactoryHelpers::makeResource('loans');
-        $loans->kind_id = ($loanProduct == "Consumer") ? 146 : $commercial_kinds[$this->getRandomIndex($commercial_kinds)];
+        $loans->kind_id = ($loanProduct == "Consumer") ? '2-5' : $commercial_kinds[$this->getRandomIndex($commercial_kinds)];
         $loans->quoted_term_months = $term_months[$this->getRandomIndex($term_months)];
         $loans->sale_type = $term_months[$this->getRandomIndex($sale_type)];
         $loans->quoted_broker_fee = 2500;
@@ -82,7 +82,7 @@ class TestQuotesEndpointsDataSeeder extends Seeder
 
             $occupancy = FactoryHelpers::makeResource('occupancies');
             $occupancy->occupancy_situation = $situation;
-            $occupancy->situation = $residential_status[$this->getRandomIndex($residential_status)];
+            $occupancy->residential_situation = $residential_status[$this->getRandomIndex($residential_status)];
             $occupancy->start_date = '2010-08-05';
             $occupancy->end_date = '2020-10-01';
             $occupancy->application()->associate($application);
@@ -103,7 +103,7 @@ class TestQuotesEndpointsDataSeeder extends Seeder
         $part = FactoryHelpers::makeResource('parts');
         $part->application()->associate($application);
         $part->priority = 1;
-        $part->kind_id = 211;
+        $part->kind_id = '3-2';
         $part->parent()->associate($parent);
         $part->child()->associate($child);
         $part->save();

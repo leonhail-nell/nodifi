@@ -162,7 +162,7 @@ return [
         // occupancies
         "residential_status" => [
             "resource" => "occupancies",
-            "field" => "situation",
+            "field" => "residential_situation",
             "function" => "getCurrentOccupancy"
         ],
         "term_current_residential" => [
