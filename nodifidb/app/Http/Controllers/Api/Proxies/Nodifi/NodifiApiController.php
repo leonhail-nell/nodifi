@@ -26,12 +26,14 @@ class NodifiApiController extends Controller
         if(isset($request['attributes'])) {
             $this->setPostParams($request['attributes']);
         } else {
-            $this->setPostParams($request->input);
+            $this->setPostParams($request->input());
         }
     }
 
     private function setPostParams($reqInputs)
     {
+        $reqInputs = (isset($reqInputs['data']['attributes']['glasses-data'])) ? $reqInputs['data']['attributes']['glasses-data'] : $reqInputs;
+        
         $inputs = [];
         foreach($reqInputs as $k => $v) {
             $inputs[$k] = $v;
