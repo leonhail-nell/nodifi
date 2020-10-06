@@ -26,7 +26,7 @@ class NodifiApiController extends Controller
         if(isset($request['attributes'])) {
             $this->setPostParams($request['attributes']);
         } else {
-            $this->setPostParams([]);
+            $this->setPostParams($request->input);
         }
     }
 

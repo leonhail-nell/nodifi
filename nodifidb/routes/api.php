@@ -33,6 +33,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     // Proxies
     if (!Helpers::isCLI()) {
         Route::get('/proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
+        Route::get('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
     }
 
     JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
@@ -85,7 +86,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('flows');
             $relation->hasMany('validations');
         })->readOnly();
-        
+
         $api->resource('fields')->relationships(function ($relation) {
             $relation->hasMany('validations');
             $relation->hasMany('validation-rules');
