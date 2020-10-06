@@ -36,7 +36,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     if (!Helpers::isCLI()) {
         Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run');
         Route::get('/api/v1/app-quotes/{id}', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
-        Route::post('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
+        Route::get('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
     }
 
     JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
