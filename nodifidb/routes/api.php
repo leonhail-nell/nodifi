@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
+
+
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
     // Auth : Login
@@ -32,7 +34,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
     // Proxies
     if (!Helpers::isCLI()) {
-        Route::get('/proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
+        Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run');
+        Route::get('/api/v1/app-quotes/{id}', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
         Route::post('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
     }
 

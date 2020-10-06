@@ -25,24 +25,6 @@ return array(
         "id" => "2",
         'resource' => $resource,
         'strict' => '0',
-        'level' => 'record',
-        'validator' => 'RelatedRequiredByKinds',
-        'data' => [
-            "validatable" => [
-                "kinds" => ["6-2","6-5"]
-            ],
-            "related" => [
-                "relationship" => "person",
-                "min" => 1,
-                "max" => 1
-            ]
-        ]
-    ],
-
-    [
-        "id" => "3",
-        'resource' => $resource,
-        'strict' => '0',
         'level' => 'field',
         "field_id" => "6-3", // 'is_business',
         'validator' => 'RequiredByKinds',
@@ -52,7 +34,7 @@ return array(
     ],
 
     [
-        "id" => "4",
+        "id" => "3",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
@@ -63,7 +45,7 @@ return array(
         ]
     ],
     [
-        "id" => "5",
+        "id" => "4",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
@@ -99,7 +81,7 @@ return array(
         ]
     ],
     [
-        "id" => "6",
+        "id" => "5",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
@@ -135,7 +117,7 @@ return array(
         ]
     ],
     [
-        "id" => "7",
+        "id" => "6",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
@@ -171,7 +153,7 @@ return array(
         ]
     ],
     [
-        "id" => "8",
+        "id" => "7",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'field',
@@ -207,7 +189,7 @@ return array(
         ]
     ],
     [
-        "id" => "9",
+        "id" => "8",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -218,7 +200,7 @@ return array(
         ]
     ],
     [
-        "id" => "10",
+        "id" => "9",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -229,7 +211,7 @@ return array(
         ]
     ],
     [
-        "id" => "11",
+        "id" => "10",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -240,7 +222,7 @@ return array(
         ]
     ],
     [
-        "id" => "12",
+        "id" => "11",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -248,6 +230,17 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "12",
+        "resource" => "$resource",
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-3", // is_business"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
         ]
     ],
     [
@@ -258,22 +251,11 @@ return array(
         "field_id" => "6-3", // is_business"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "string"
-        ]
-    ],
-    [
-        "id" => "14",
-        "resource" => "$resource",
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "6-3", // is_business"
-        "validator" => "Laravel",
-        "data" => [
             "rule" => "max:20"
         ]
     ],
     [
-        "id" => "15",
+        "id" => "14",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -284,7 +266,7 @@ return array(
         ]
     ],
     [
-        "id" => "16",
+        "id" => "15",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -295,7 +277,7 @@ return array(
         ]
     ],
     [
-        "id" => "17",
+        "id" => "16",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -306,7 +288,7 @@ return array(
         ]
     ],
     [
-        "id" => "18",
+        "id" => "17",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -317,7 +299,7 @@ return array(
         ]
     ],
     [
-        "id" => "19",
+        "id" => "18",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
@@ -328,7 +310,7 @@ return array(
         ]
     ],
     [
-        "id" => "20",
+        "id" => "19",
         "resource" => "$resource",
         "strict" => "1",
         "level" => "field",
