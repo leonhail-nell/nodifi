@@ -6,7 +6,6 @@ use Carbon\Carbon;
 
 use App\Models\Application\Kind;
 use App\Models\Application\Application;
-use App\Nodifi\ValidationEngine\Validators\ChildKindRequiredValidator;
 
 class QuoteHelpers
 {
@@ -75,11 +74,11 @@ class QuoteHelpers
     
     public static function getKindName($resource,$is_parent)
     {
-        $validator = new ChildKindRequiredValidator;
+        $children = Kind::find($resource->kind->id)->children()->pluck('id');
         $parentKind = Kind::find($resource->kind->parent_kind_id);
         $childKind = null;
         
-        if($validator->validate($resource,null) && ($parentKind->parent_kind_id!=null)){
+        if($children->isEmpty() && ($parentKind->parent_kind_id!=null)){
             $childKind = $resource->kind->name;
         }
         
