@@ -564,4 +564,12 @@ return array(
           "rule" => "digits:4"
         ]
     ],
+    [
+        "id" => "43",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
 );
