@@ -24,10 +24,7 @@ $factory->afterCreating(Reference::class, function ($resource) {
     // belongsTo
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
-    $resource->person()->associate(Helper::makeResource('people'));
-    $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'references'
-    ]));
+    $resource->kind()->associate(Helper::makeResource('kinds'));
 
     // morphedByMany
     // ! [FLEX1-569]
