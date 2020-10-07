@@ -9,7 +9,7 @@ class DataHelpers
         return mb_strimwidth($string, 0, $maxLength, "...");
     }
 
-    public static function sanitize_keys(array $array)
+    public static function sanitizeKeys(array $array)
     {
         $keys = array();
 
@@ -24,7 +24,7 @@ class DataHelpers
             $keys[$newKey] = $value;
 
             if (is_array($value)) {
-                $keys[$newKey] = self::sanitize_keys($value);
+                $keys[$newKey] = self::sanitizeKeys($value);
             }
         }
 

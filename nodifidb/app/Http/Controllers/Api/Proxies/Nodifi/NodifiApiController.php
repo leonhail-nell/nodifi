@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Http\Helpers\Nodifi\Api\QuoteHelpers as ProxyHelper;
+use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use Illuminate\Support\Facades\Config;
 
 class NodifiApiController extends Controller
@@ -20,6 +20,7 @@ class NodifiApiController extends Controller
 
     protected $token;
     protected $post_params;
+    protected $apiRouteNOD;
 
     protected $nodifi_api_url;
 
@@ -39,7 +40,7 @@ class NodifiApiController extends Controller
     public function setPostParams($reqInputs)
     {
         
-        $requestPayload = (isset($reqInputs["data"])) ? ProxyHelper::getDataPayload($reqInputs["data"]) : $reqInputs;
+        $requestPayload = (isset($reqInputs["data"])) ? ProxyHelpers::standardPayload($reqInputs["data"]) : $reqInputs;
         
         $inputs = [];
 
@@ -78,6 +79,23 @@ class NodifiApiController extends Controller
         $configData = require base_path($path);
 
         Config::set($configData);
+    }
+    
+    public function nodAPICall()
+    {       
+        $client = new Client();
+        $url    = $this->nodifi_api_url . '/v1/'.$this->apiRouteNOD;
+
+        $req = $client->request('POST', $url, [
+            'headers'     => $this->headers,
+            'form_params' => $this->post_params
+        ]);
+
+        $response = json_decode($req->getBody()->getContents(), true);
+       
+        $payloadData = ProxyHelpers::standardPayload($response,false,$this->apiRouteNOD);
+        
+        return $payloadData;
     }
 
 }

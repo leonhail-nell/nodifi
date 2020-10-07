@@ -6,8 +6,9 @@ use Carbon\Carbon;
 
 use App\Models\Application\Kind;
 use App\Models\Application\Application;
+use App\Http\Helpers\DataHelpers;
 
-class QuoteHelpers
+class ProxyHelpers
 {
 
     public static function getDataPayload($payload)
@@ -20,11 +21,61 @@ class QuoteHelpers
             break;
             
             case "glasses-guides":
-                return $payload['attributes']['glasses-data'];
+                return $payload['attributes']['input'];
             
             default:
                 return null;
             break;
+        }
+    }
+    
+    public static function standardPayload($payloadData, $isRequest=true, $apiRoute=null)
+    {
+        if($isRequest){
+            
+            switch($payloadData['type'])
+            {
+                case "quotes":
+                case "app-quotes":
+                    return $payloadData['attributes'];
+                break;
+                
+                case "glasses-guides":
+                    return $payloadData['attributes']['input'];
+                
+                default:
+                    return null;
+                break;
+            }
+            
+        } else {
+            
+            switch($apiRoute){
+                
+                case "glasses-guides":
+                    return [
+                        "data" => [
+                            "type" => "glasses-guides",
+                            "attributes" => [
+                                "output" => $payloadData
+                            ]
+                        ]
+                    ];
+                break;
+                
+                default:
+                    return [
+                        "data" => [
+                            "id" => $payloadData['id'],
+                            "type" => $payloadData['type'],
+                            "attributes" => [
+                                "output" => DataHelpers::sanitizeKeys($payloadData['attributes'])
+                            ]
+                        ]
+                    ];
+                break;
+            }
+            
         }
     }
     

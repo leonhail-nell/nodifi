@@ -10,19 +10,14 @@ class GlassesGuideController extends NodifiApiController
 {
     public function __construct(Request $request = null)
     {
+        $this->apiRouteNOD = 'glasses-guides';
         parent::__construct($request);
     }
 
     public function run(Request $request)
     {
-        $client = new Client();
-        $url    = $this->nodifi_api_url . '/v1/glasses-guides';
-
-        $req = $client->request('POST', $url, [
-            'headers'     => $this->headers,
-            'form_params' => $this->post_params
-        ]);
-
-        return response()->json(json_decode($req->getBody()->getContents()));
+        
+        return $this->nodAPICall($this->apiRouteNOD);
+        
     }
 }
