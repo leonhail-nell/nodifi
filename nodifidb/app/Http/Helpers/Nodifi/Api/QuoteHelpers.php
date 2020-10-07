@@ -10,6 +10,21 @@ use App\Models\Application\Application;
 class QuoteHelpers
 {
 
+    public static function getDataPayload($payload)
+    {
+        switch($payload['type'])
+        {
+            case "quotes":
+            case "app-quotes":
+                return $payload['attributes'];
+            break;
+            
+            default:
+                return null;
+            break;
+        }
+    }
+    
     public static function getFieldValue($field,$resource,$callFunction)
     {
         $value = "";

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\Nodifi\Api\QuoteHelpers as ProxyHelper;
 use Illuminate\Support\Facades\Config;
 
 class NodifiApiController extends Controller
@@ -37,10 +38,12 @@ class NodifiApiController extends Controller
 
     public function setPostParams($reqInputs)
     {
-
+        
+        $requestPayload = (isset($reqInputs["data"])) ? ProxyHelper::getDataPayload($reqInputs["data"]) : $reqInputs;
+        
         $inputs = [];
 
-        foreach($reqInputs as $k => $v) {
+        foreach($requestPayload as $k => $v) {
 
             $k = str_replace('-', '_', $k);
             $inputs[$k] = $v;
