@@ -77,10 +77,18 @@ class QuoteController extends NodifiApiController
         ]);
 
         $response = json_decode($req->getBody()->getContents(), true);
-
-        $result = DataHelpers::sanitize_keys($response);
-
-        return $result;
+        
+        $result = DataHelpers::sanitize_keys($response['attributes']);
+        
+        return [
+            "data" => [
+                "id" => $response['id'],
+                "type" => $response['type'],
+                "attributes" => [
+                    "output" => $result
+                ]
+            ]  
+        ];
     }
 
 }
