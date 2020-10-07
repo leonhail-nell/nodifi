@@ -1,6 +1,6 @@
 <?php
 
-$resource = "references";
+$resource = "parts";
 
 return array(
     [
