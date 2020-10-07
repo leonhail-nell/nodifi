@@ -11,24 +11,6 @@ use App\Http\Helpers\DataHelpers;
 class ProxyHelpers
 {
 
-    public static function getDataPayload($payload)
-    {
-        switch($payload['type'])
-        {
-            case "quotes":
-            case "app-quotes":
-                return $payload['attributes'];
-            break;
-            
-            case "glasses-guides":
-                return $payload['attributes']['input'];
-            
-            default:
-                return null;
-            break;
-        }
-    }
-    
     public static function standardPayload($payloadData, $isRequest=true, $apiRoute=null)
     {
         if($isRequest){
