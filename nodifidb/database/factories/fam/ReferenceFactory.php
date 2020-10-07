@@ -9,6 +9,7 @@ use Faker\Generator as Faker;
 
 $factory->define(Reference::class, function (Faker $faker) {
     return [
+        'name'          => $faker->name,
         'business_name' => $faker->name,
         'email'         => $faker->email,
         'is_business'   => $faker->randomElement(['yes', 'no']),
