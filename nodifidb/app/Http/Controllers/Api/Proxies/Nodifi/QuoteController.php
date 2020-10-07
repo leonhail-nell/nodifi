@@ -24,7 +24,13 @@ class QuoteController extends NodifiApiController
     
     public function runFullApp(Request $request)
     {
-        $result = array();
+        $result = [
+            "data" => [
+                "type" => "app-quotes",
+                "attributes" => []
+            ]
+        ];
+        
         $map_columns = config('mapColumns');
         
         $application = Application::find($request->id);
@@ -51,7 +57,7 @@ class QuoteController extends NodifiApiController
                 break;
             }
             
-            $result[$key] = ProxyHelper::getFieldValue($field,$resource,$callFunction);            
+            $result["data"]["attributes"][$key] = ProxyHelper::getFieldValue($field,$resource,$callFunction);            
             
         }
         
