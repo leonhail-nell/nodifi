@@ -81,11 +81,13 @@ class QuoteController extends NodifiApiController
         $result = DataHelpers::sanitize_keys($response['attributes']);
         
         return [
-            "id" => $response['id'],
-            "type" => $response['type'],
-            "attributes" => [
-                "result" => $result
-            ]
+            "data" => [
+                "id" => $response['id'],
+                "type" => $response['type'],
+                "attributes" => [
+                    "output" => $result
+                ]
+            ]  
         ];
     }
 
