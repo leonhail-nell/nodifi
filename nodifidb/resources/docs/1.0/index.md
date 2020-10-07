@@ -6,4 +6,6 @@
     - [Validation Engine](/{{route}}/{{version}}/validation_engine)
     - [Postman](/{{route}}/{{version}}/postman)
     - [Reference Resources](/{{route}}/{{version}}/reference_resource)
-    - [JSON API](/{{route}}/{{version}}/json_api)
+- ## JSON API
+    - [Resources](/{{route}}/{{version}}/json-api/resources)
+    - [Relationships](/{{route}}/{{version}}/json-api/relationships)
