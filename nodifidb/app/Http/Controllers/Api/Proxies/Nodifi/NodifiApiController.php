@@ -25,7 +25,7 @@ class NodifiApiController extends Controller
 
     public function __construct(Request $request = null)
     {
-        $this->nodifi_api_url = env('NODIFI_API_URL');
+        $this->nodifi_api_url = config('dat.nodifi_api_url');
         $this->token          = $this->getAuthToken();
         $this->setConfig();
         
@@ -57,16 +57,18 @@ class NodifiApiController extends Controller
     {
         $client = new Client();
         $url    = $this->nodifi_api_url . '/login';
-
+        
+        $config = config('dat');
+        
         $request = $client->request('POST', $url, [
             'headers'     => $this->headers,
             'form_params' => [
-                'token'    => env('NODIFI_JWT_TOKEN'),
-                'email'    => env('NODIFI_USERNAME'),
-                'password' => env('NODIFI_PASSWORD')
+                'token'    => $config['nodifi_jwt_token'],
+                'email'    => $config['nodifi_username'],
+                'password' => $config['nodifi_password']
             ]
         ]);
-
+        
         $response = json_decode($request->getBody()->getContents());
 
         return $response->data->token;
