@@ -8,6 +8,7 @@ class Reference extends Model
 {
     protected $fillable = [
         'kind_id',
+        'name',
         'business_name',
         'email',
         'is_business',
@@ -33,6 +34,7 @@ class Reference extends Model
         'application_id' => 'integer',
         'kind_id'        => 'string',
         'address_id'     => 'integer',
+        'name'           => 'string',
         'business_name'  => 'string',
         'email'          => 'string',
         'is_business'    => 'string',
