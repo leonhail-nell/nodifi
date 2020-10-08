@@ -8,7 +8,7 @@ use App\Http\Helpers\DataHelpers;
 
 use App\Models\Application\Kind;
 
-class TestQuotesEndpointsDataSeeder extends Seeder
+class QuotesTestSeeder extends Seeder
 {
     /**
      * !! This seeder is ONLY TEST data for Quotes Endpoints (proxy service to NOD)

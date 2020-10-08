@@ -42,7 +42,7 @@
             }
 
             .content {
-                max-width: 1000px;
+                max-width: 1100px;
                 margin: 0 auto;
                 margin-bottom: 100px;
             }
@@ -100,7 +100,8 @@
 	            border: none;
 	            margin: 10px 0 20px;
 	        }
-	        button {
+	        button,
+	        .button {
 		        cursor: pointer;
 		        height: 36px;
 	            padding-left: 12px; 
@@ -109,18 +110,22 @@
 	            border-radius: 5px;
 	            font-weight: bold;
 	        }
-	        button.blue {
+	        button.blue,
+	        .button.blue {
 		        color: white;
 		        background: #3564ff;
 	        }
-	        button.blue:hover {
+	        button.blue:hover,
+	        .button.blue:hover {
 		        background: #4772ff;
 	        }
-	        button.red {
+	        button.red,
+	        .button.red {
 		        color: white;
 		        background: #ff394a;
 	        }
-	        button.red:hover {
+	        button.red:hover,
+	        .button.red:hover {
 		        background: #ff4a59;
 	        }
 	        span.warning {
@@ -152,10 +157,19 @@
 
             <div class="content">
                 <div class="heading">
-                    <h1>{{ config('app.name') }} 
-	                    <span class="base-domain">{{ config('tenancy.central_domain') }}</span>
-	                    <span class="badge">{{ config('app.env') }}</span>
-	                </h1>
+	                <table>
+		                <tr>
+			                <td>
+			                    <h1>{{ config('app.name') }} 
+				                    <span class="base-domain">{{ config('tenancy.central_domain') }}</span>
+				                    <span class="badge">{{ config('app.env') }}</span>
+				                </h1>
+			                </td>
+			                <td style="text-align: right;">
+				                <a style="font-size: 18px; font-weight:bold;" href="docs" >View Docs</a>
+			                </td>
+		                </tr>
+	                </table>
                 </div>
                 <div class="title m-b-md">
                     Tenant List
@@ -165,7 +179,7 @@
                   <thead>
                     <th>Site</th>
                     <th>UUID</th>
-                    <th colspan="3">Safe Actions</th>
+                    <th colspan="4">Safe Actions</th>
                     <th> <!-- spacer --> </th>
                     <th colspan="2">Irreversible Actions</th>
                   </thead>
@@ -194,6 +208,13 @@
                           @csrf
                           <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
                           <button type="submit" class="blue">Flex</button>
+                        </form>
+                      </td>
+                      <td>
+                        <form action="{{ url('tenant-admin/seed-quotable-app') }}" method="POST">
+                          @csrf
+                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                          <button type="submit" class="blue">Quotable</button>
                         </form>
                       </td>
                       <td style="width:60px;">
@@ -245,8 +266,12 @@
 		                <td>Seeds the base tables for Flex. Seeds the first flow and generates the config for this flow.</td>
 		            </td>
 	                <tr>
+		                <td>Quotable</td>
+		                <td>Runs seeder that creates and populates 2 new applications with enough attached resources to produce a quote.</td>
+		            </td>
+	                <tr>
 		                <td>Refresh</td>
-		                <td>Drops all tables for tenant then runs all of the above commands. <span class="warning">WARNING:</span> this will delete all of your tenants data.</td>
+		                <td>Drops all tables for tenant then runs all of the above commands (except for Quotable). <span class="warning">WARNING:</span> this will delete all of your tenants data.</td>
 		            </td>
 	                <tr>
 		                <td>Delete</td>

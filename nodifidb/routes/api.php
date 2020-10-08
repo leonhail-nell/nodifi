@@ -35,7 +35,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     // Proxies
     if (!Helpers::isCLI()) {
         Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run');
-        Route::get('/api/v1/app-quotes/{id}', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
         Route::get('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
     }
 
@@ -120,7 +119,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('expenses');
                 $relation->hasMany('validations');
             })->routes(function ($applications) {
-                $applications->get('{record}/validate', 'ValidationController@validateApplication');
+                //$applications->get('{record}/validate', 'ValidationController@validateApplication');
+                $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
             });
 
             $api->resource('loans')->relationships(function ($relation) {
