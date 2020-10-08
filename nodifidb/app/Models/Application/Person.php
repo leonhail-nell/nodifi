@@ -104,7 +104,6 @@ class Person extends Model
             'liabilities'      => null,
             'expenses'         => null,
             'occupancies'      => null,
-            'references'       => null,
             'validations'      => null,
             // ! [FLEX1-569]
             // 'parentBusinesses' => 'parent-businesses',
@@ -175,14 +174,6 @@ class Person extends Model
     public function occupancies()
     {
         return $this->hasMany('\App\Models\Application\Occupancy');
-    }
-
-    /**
-     * Return references attached
-     */
-    public function references()
-    {
-        return $this->hasMany('\App\Models\Application\Reference');
     }
 
     /**
