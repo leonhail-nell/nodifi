@@ -64,7 +64,6 @@ $factory->afterCreating(Person::class, function ($resource) {
 
     // hasMany
     $resource->occupancies()->save(Helper::makeResource('occupancies'));
-    $resource->references()->save(Helper::makeResource('references'));
 
     // morphedByMany
     // ! [FLEX1-569]

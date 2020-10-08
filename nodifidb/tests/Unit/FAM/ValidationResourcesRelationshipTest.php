@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Unit\FAM;
 
 use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;

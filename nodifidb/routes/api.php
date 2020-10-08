@@ -88,7 +88,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('flows');
             $relation->hasMany('validations');
         })->readOnly();
-        
+
         $api->resource('fields')->relationships(function ($relation) {
             $relation->hasMany('validations');
             $relation->hasMany('validation-rules');
@@ -141,7 +141,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('liabilities');
                 $relation->hasMany('expenses');
                 $relation->hasMany('occupancies');
-                $relation->hasMany('references');
                 // ! [FLEX1-569]
                 // $relation->hasMany('parent-businesses', 'businesses');
                 // $relation->hasMany('parent-loans', 'loans');
@@ -171,7 +170,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('references')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasOne('address');
-                $relation->hasOne('person');
                 $relation->hasOne('kind');
                 $relation->hasMany('parentParts');
                 $relation->hasMany('validations');
