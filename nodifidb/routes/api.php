@@ -136,7 +136,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
             $api->resource('people')->relationships(function ($relation) {
                 $relation->hasOne('application');
-                $relation->hasMany('addresses');
                 $relation->hasMany('incomes');
                 $relation->hasMany('assets');
                 $relation->hasMany('liabilities');

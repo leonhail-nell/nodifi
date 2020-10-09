@@ -1057,4 +1057,12 @@ return [
             "rule" => "max:255"
         ]
     ],
+    [
+        "id" => "88",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
 ];

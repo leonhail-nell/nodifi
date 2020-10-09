@@ -232,6 +232,7 @@ class CreateFamTables extends Migration
             $table->string('income_additional_comments')->nullable();
             $table->string('income_period', 255)->nullable();
             $table->string('income_situation', 255)->nullable();
+            $table->string('income_verification_method', 255)->nullable();
             $table->double('investment_income', 10)->nullable();
             $table->string('job_title', 120)->nullable();
             $table->string('nature_of_business', 128)->nullable();
@@ -252,7 +253,6 @@ class CreateFamTables extends Migration
             $table->integer('estimated_term_in_months')->nullable();
             $table->integer('estimated_gap_before_in_weeks')->nullable();
             $table->double('work_allowance_net_monthly', 7)->nullable();
-            $table->string('income_verification_method', 255)->nullable();
             $table->timestamps();
         });
 

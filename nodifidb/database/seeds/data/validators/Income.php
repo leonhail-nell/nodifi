@@ -1190,5 +1190,13 @@ return array(
             "rule" => "numeric"
         ]
     ],
+    [
+        "id" => "81",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
 
 );
