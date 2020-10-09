@@ -852,4 +852,12 @@ return array(
             "rule" => "numeric"
         ]
     ],
+    [
+        "id" => "63",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
 );

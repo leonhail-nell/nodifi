@@ -668,4 +668,12 @@ return array(
             "rule" => "integer"
         ]
     ],
+    [
+        "id" => "53",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
 );
