@@ -119,8 +119,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('expenses');
                 $relation->hasMany('validations');
             })->routes(function ($applications) {
+			    // Proxies
+			    if (!Helpers::isCLI()) {
+                	$applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
+                }
                 //$applications->get('{record}/validate', 'ValidationController@validateApplication');
-                $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
             });
 
             $api->resource('loans')->relationships(function ($relation) {
