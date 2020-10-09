@@ -30,7 +30,7 @@ class QuoteController extends NodifiApiController
             ]
         ];
         
-        $map_columns = config('mapColumns');
+        $map_columns = config('mapColumns.quotes');
         
         $application = Application::find($request->id);
         

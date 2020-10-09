@@ -39,16 +39,20 @@ class NodifiApiController extends Controller
 
     public function setPostParams($reqInputs)
     {
-        
-        $requestPayload = (isset($reqInputs["data"])) ? ProxyHelpers::standardPayload($reqInputs["data"]) : $reqInputs;
-        
         $inputs = [];
-
-        foreach($requestPayload as $k => $v) {
-
-            $k = str_replace('-', '_', $k);
-            $inputs[$k] = $v;
+        
+        if(isset($reqInputs["data"])){
+            
+            $inputs = ProxyHelpers::standardPayload($reqInputs["data"]);
+            
+        } else {
+            
+            foreach($reqInputs as $k => $v) {
+                $inputs[$k] = $v;
+            }
+            
         }
+
         $inputs['token'] = $this->token;
 
         $this->post_params = $inputs;

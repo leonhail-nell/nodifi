@@ -15,15 +15,32 @@ class ProxyHelpers
     {
         if($isRequest){
             
+            $inputs = [];
+            
             switch($payloadData['type'])
             {
                 case "quotes":
                 case "app-quotes":
-                    return $payloadData['attributes'];
+                    
+                    foreach($payloadData['attributes'] as $k => $v) {
+                        $k = str_replace('-', '_', $k);
+                        $inputs[$k] = $v;
+                    }
+                    
+                    return $inputs;
                 break;
                 
                 case "glasses-guides":
-                    return $payloadData['attributes']['input'];
+                    
+                    $config = config('mapColumns.glassesGuides');
+                    $endPoint = $payloadData['attributes']['input']['end-point'];
+                    
+                    $inputs = [
+                        "endPoint" => $endPoint,
+                        "params"   => self::sanitizeGGInputKeys($payloadData['attributes']['input']['params'], $config, $endPoint)
+                    ];
+                    
+                    return $inputs;
                 
                 default:
                     return null;
@@ -39,7 +56,7 @@ class ProxyHelpers
                         "data" => [
                             "type" => "glasses-guides",
                             "attributes" => [
-                                "output" => $payloadData
+                                "output" => DataHelpers::sanitizeKeys($payloadData)
                             ]
                         ]
                     ];
@@ -60,6 +77,20 @@ class ProxyHelpers
             
         }
     }
+    
+    public static function sanitizeGGInputKeys($array, $config, $endPoint)
+    {
+        $keys = array();
+
+        foreach ($array as $key => $value) {
+            
+            $newKey = (isset($config[$endPoint][$key])) ? $config[$endPoint][$key] : $key;
+            $keys[$newKey] = $value;
+            
+        }
+
+        return $keys;
+    } 
     
     public static function getFieldValue($field,$resource,$callFunction)
     {
