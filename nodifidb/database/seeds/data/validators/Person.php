@@ -1059,6 +1059,14 @@ return [
     ],
     [
         "id" => "88",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
+    [
+        "id" => "89",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1078,7 +1086,7 @@ return [
         ]
     ],
     [
-        "id" => "89",
+        "id" => "90",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1361,7 +1369,7 @@ return [
         ]
     ],
     [
-        "id" => "90",
+        "id" => "91",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1644,7 +1652,7 @@ return [
         ]
     ],
     [
-        "id" => "91",
+        "id" => "92",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1666,7 +1674,7 @@ return [
         ]
     ],
     [
-        "id" => "92",
+        "id" => "93",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",

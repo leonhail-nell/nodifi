@@ -13,10 +13,6 @@ class Validators extends BaseValidators
     protected function rules($record = null): array
     {
         return array_merge($this->rules, [
-            'person' => [
-                'required',
-                new HasOne('people'),
-            ],
             'address' => [
                 'required',
                 new HasOne('addresses'),

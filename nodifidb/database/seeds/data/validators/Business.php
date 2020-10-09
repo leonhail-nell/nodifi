@@ -409,6 +409,14 @@ return array(
     ],
     [
         "id" => "32",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
+    [
+        "id" => "33",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -419,7 +427,7 @@ return array(
         ]
     ],
     [
-        "id" => "33",
+        "id" => "34",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -430,7 +438,7 @@ return array(
         ]
     ],
     [
-        "id" => "34",
+        "id" => "35",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",

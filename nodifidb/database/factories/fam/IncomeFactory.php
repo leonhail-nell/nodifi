@@ -25,6 +25,7 @@ $factory->define(Income::class, function (Faker $faker) {
         'income_additional_comments'        => $faker->sentence(),
         'income_period'                     => $faker->name,
         'income_situation'                  => $faker->sentence(),
+        'income_verification_method'        => $faker->name,
         'investment_income'                 => $faker->randomFloat(),
         'job_title'                         => $faker->name,
         'nature_of_business'                => $faker->name,

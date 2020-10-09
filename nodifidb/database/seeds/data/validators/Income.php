@@ -1192,6 +1192,14 @@ return array(
     ],
     [
         "id" => "81",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
+    [
+        "id" => "82",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1212,7 +1220,7 @@ return array(
         ]
     ],
     [
-        "id" => "82",
+        "id" => "83",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1223,7 +1231,7 @@ return array(
         ]
     ],
     [
-        "id" => "83",
+        "id" => "84",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1239,7 +1247,7 @@ return array(
         ]
     ],
     [
-        "id" => "84",
+        "id" => "85",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1254,7 +1262,7 @@ return array(
         ]
     ],
     [
-        "id" => "85",
+        "id" => "86",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1269,7 +1277,7 @@ return array(
         ]
     ],
     [
-        "id" => "86",
+        "id" => "87",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1285,7 +1293,7 @@ return array(
         ]
     ],
     [
-        "id" => "87",
+        "id" => "88",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
@@ -1300,7 +1308,7 @@ return array(
         ]
     ],
     [
-        "id" => "88",
+        "id" => "89",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",

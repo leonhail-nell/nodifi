@@ -47,7 +47,11 @@ class ValidatorsHelpers
         foreach($rulesRecords as $rule) {
             $field = $rule->field()->first();
             $fieldName = str_replace('_', '-', $field->name);
-            $rules[$fieldName][] = $rule->data['rule'];
+            if ($rule->validator != "Laravel") {
+	            throw new \Exception('Error: Database misconfiguration. Validation rules that do not use the Laravel validator can not be strict (feature not supported yet).');
+            } else {
+            	$rules[$fieldName][] = $rule->data['rule'];
+            }
         }
 
         foreach($rules as $field => $rulesArr) {

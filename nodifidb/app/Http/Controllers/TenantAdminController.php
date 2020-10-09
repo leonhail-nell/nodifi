@@ -93,6 +93,23 @@ class TenantAdminController extends Controller
     }
 
     /**
+     * run seeders for a tenant
+     *
+     * @return Response
+     */
+    public function seedQuotableApp(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+
+        \Artisan::call('tenants:seed', [
+            '--tenants' => [$uuid],
+            '--class' => 'QuotesTestSeeder',
+        ]);
+
+        return \Redirect::action('TenantAdminController@index');
+    }
+
+    /**
      * Refresh a tenant - caution: clears tenant database and re-migrates and runs seeders
      *
      * @return Response

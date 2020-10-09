@@ -566,6 +566,14 @@ return array(
     ],
     [
         "id" => "43",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
+    [
+        "id" => "43",
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
