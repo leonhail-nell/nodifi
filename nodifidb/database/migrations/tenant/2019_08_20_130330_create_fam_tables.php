@@ -161,8 +161,8 @@ class CreateFamTables extends Migration
             $table->increments('id');
             $table->integer('application_id')->nullable();
             $table->string('kind_id', 30)->nullable();
-            $table->integer('person_id')->nullable();
             $table->integer('address_id')->nullable();
+            $table->string('name', 128)->nullable();
             $table->string('business_name', 128)->nullable();
             $table->string('email', 255)->nullable();
             $table->string('is_business', 20)->nullable();
@@ -202,6 +202,11 @@ class CreateFamTables extends Migration
             $table->string('colour', 10)->nullable();
             $table->integer('odometer')->nullable();
             $table->integer('hours')->nullable();
+            $table->double('trade_low', 7)->nullable();
+            $table->double('trade_value', 7)->nullable();
+            $table->double('retail_value', 7)->nullable();
+            $table->double('vehicle_rrp', 7)->nullable();
+            $table->double('dealer_retail', 7)->nullable();
             $table->timestamps();
         });
 
@@ -227,6 +232,7 @@ class CreateFamTables extends Migration
             $table->string('income_additional_comments')->nullable();
             $table->string('income_period', 255)->nullable();
             $table->string('income_situation', 255)->nullable();
+            $table->string('income_verification_method', 255)->nullable();
             $table->double('investment_income', 10)->nullable();
             $table->string('job_title', 120)->nullable();
             $table->string('nature_of_business', 128)->nullable();

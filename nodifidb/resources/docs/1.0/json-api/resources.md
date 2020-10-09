@@ -1,4 +1,5 @@
-# JSON API
+# Resources
+##### JSON API / Resources
 
 ## Creation of new Resource
 

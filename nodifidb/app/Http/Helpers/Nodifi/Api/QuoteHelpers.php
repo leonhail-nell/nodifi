@@ -1,0 +1,279 @@
+<?php
+
+namespace App\Http\Helpers\Nodifi\Api;
+
+use Carbon\Carbon;
+
+use App\Models\Application\Kind;
+use App\Models\Application\Application;
+
+class QuoteHelpers
+{
+
+    public static function getDataPayload($payload)
+    {
+        switch($payload['type'])
+        {
+            case "quotes":
+            case "app-quotes":
+                return $payload['attributes'];
+            break;
+            
+            default:
+                return null;
+            break;
+        }
+    }
+    
+    public static function getFieldValue($field,$resource,$callFunction)
+    {
+        $value = "";
+        if($callFunction){
+            
+            switch($callFunction)
+            {
+                case "getClientAge":
+                    $value = self::{$callFunction}($resource->$field);
+                break;
+                
+                case "getKindName":
+                    $value = self::{$callFunction}($resource,$field);
+                break;
+                
+                case "getCurrentIncome":
+                case "getCurrentOccupancy":
+                    $value = self::{$callFunction}($resource)->$field;
+                break;
+                
+                case "getAbnRegisteredTerm":
+                case "getGstRegisteredTerm":
+                    $income = self::getCurrentIncome($resource);
+                    $business = $income->businesses()->first();
+                    $value = self::{$callFunction}($income,$business);
+                break;
+                
+                default:
+                    $value = self::{$callFunction}($resource);
+                break;
+            }
+            
+        } else {
+            
+            $value = $resource->{$field};
+            
+            switch($field)
+            {
+                case "date_of_birth":
+                    $value = $value->format('Y-m-d');
+                break;
+                
+                case "requested_broker_fee":
+                    $value = ($value > 0) ? $value : 2500;
+                break;
+                
+                case "requested_writing_rate":
+                    $value = ($value > 0) ? $value : 30;
+                break;
+                
+                default:
+                    $value = $value;
+                break;
+            }
+            
+        }
+        
+        return $value;
+        
+    }
+    
+    
+    public static function getKindName($resource,$is_parent)
+    {
+        $children = Kind::find($resource->kind->id)->children()->pluck('id');
+        $parentKind = Kind::find($resource->kind->parent_kind_id);
+        $childKind = null;
+        
+        if($children->isEmpty() && ($parentKind->parent_kind_id!=null)){
+            $childKind = $resource->kind->name;
+        }
+        
+        $parentKind = ($childKind) ? $parentKind->name : $resource->kind->name;
+        
+        return ($is_parent == "parent") ? $parentKind : $childKind;
+        
+    }
+    
+    public static function getClientAge($date)
+    {
+        if (isset($date)) {
+            return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
+        }
+        return 0;
+
+    }
+
+    public static function getHowLongWasTheGapWeeks($incomes)
+    {
+
+        $current_income = self::getCurrentIncome($incomes);
+        $previous_income = self::getLatestPreviousIncome($incomes);
+
+        if (!empty($current_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+            $days = self::diff_in_days($previous_income->end_date->toDateString(), $current_income->start_date->toDateString());
+            if ($days > 0) {
+                return $weeks = floatval($days) / 7;
+            }
+        }
+        return 0;
+    }
+
+    public static function getCurrentIncome($incomes)
+    {
+        $current_income = $incomes->where('income_situation', 'Current')->first();
+        if (!empty($current_income)) {
+            return $current_income;
+        }
+        return null;
+    }
+    
+    public static function getCurrentOccupancy($occupancies)
+    {
+        $current_occupancy = $occupancies->where('occupancy_situation', 'Current')->first();
+        if (!empty($current_occupancy)) {
+            return $current_occupancy;
+        }
+        return null;
+    }
+
+    public static function getLatestPreviousIncome($incomes)
+    {
+
+        $latest_previous_income = $incomes->where('income_situation', 'Previous')->sortByDesc(function ($obj) {
+
+        })->first();
+
+        if (!empty($latest_previous_income)) {
+            return $latest_previous_income;
+        }
+        return null;
+    }
+
+    public static function getTimeInPreviousEmploymentMonths($incomes)  //get the time in previous employment month  (round one month to 30 days, return a float value)
+    {
+
+        $previous_income = self::getLatestPreviousIncome($incomes);
+        if (!empty($previous_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+            $days = self::diff_in_days($previous_income->start_date->toDateString(), $previous_income->end_date->toDateString());
+            return floatval($days) / 30;  //round one month to 30 days;
+        }
+        return 0;
+    }
+
+    public static function diff_in_days($start_date, $end_date)
+    {
+        $start_date = str_replace('/', '-', $start_date);
+        $end_date = str_replace('/', '-', $end_date);
+        $end_date = strtotime($end_date);
+        $start_date =  strtotime($start_date);
+        $datediff = $end_date - $start_date;
+        $days = floor($datediff / (60 * 60 * 24));
+        return $days;
+    }
+
+    public static function diff_in_days_from_now($start_date)
+    {
+        $now = date('d/m/Y');
+        return self::diff_in_days($start_date, $now);
+    }
+
+    public static function getGstRegisteredTerm($income, $business) //term in year
+    {
+        if (!empty($business->date_registered_gst)) {
+            return floatval(self::diff_in_days_from_now($business->date_registered_gst)) / 365;
+        }
+        if (!empty($income->self_employed_date_registered_gst)) {
+            return floatval(self::diff_in_days_from_now($income->self_employed_date_registered_gst)) / 365;
+        }
+        return 0;
+    }
+
+    public static function getAbnRegisteredTerm($income, $business)  //term in year
+    {
+        if (!empty($business->date_registered_abn)) {
+            return floatval(self::diff_in_days_from_now($business->date_registered_abn)) / 365;
+        }
+        if (!empty($income->self_employed_date_registered_abn)) {
+            return floatval(self::diff_in_days_from_now($income->self_employed_date_registered_abn)) / 365;
+        }
+        return 0;
+    }
+
+    public static function getTimeInEmploymentMonths($income)  //get the time in current employment month (round one month to 30 days, return a float value)
+    {
+        $current_income = self::getCurrentIncome($income);
+        if (!empty($current_income->start_date)) {
+            $now = date('d/m/Y');
+            $days = self::diff_in_days($current_income->start_date, $now);
+            return floatval($days) / 30;  //round one month to 30 days;
+        }
+        return 0;
+    }
+
+    public static function getLoanProduct($loans)
+    {
+        if (in_array($loans->kind->name,['Individual'])) {
+           return 'Consumer Asset';
+        }else{
+           return 'Commercial Asset';
+        }
+    }
+
+    public static function getTermCurrentResidential($occupancy)
+    {
+        $occupancies = self::getCurrentOccupancy($occupancy);
+
+        if (!empty($occupancies->estimated_term_in_months)) {
+           return $occupancies->estimated_term_in_months;
+        }
+
+        $start_date = Carbon::parse($occupancies->start_date);
+        $now = Carbon::now();
+
+        $diff = $start_date->diffInMonths($now);
+
+        return $diff;
+
+    }
+
+    public static function getTermPreviousResidential($occupancy)
+    {
+        $occupancies = $occupancy->where('occupancy_situation', 'Previous')->toArray();
+
+        if(is_array($occupancies)){
+
+            foreach ($occupancies as $key => $value) {
+
+                if (!empty($value['estimated_term_in_months'])) {
+
+                    $date_diff[] = $value['estimated_term_in_months'];
+
+                }else{
+
+                    $start_date = Carbon::parse($value['start_date']);
+                    $end_date = Carbon::parse($value['end_date']);
+
+                    $diff = $start_date->diffInMonths($end_date);
+
+                    $date_diff[] = $diff;
+
+                }
+
+            }
+
+            return array_sum($date_diff);
+        }
+
+        return 0;
+    }
+
+}
