@@ -684,11 +684,7 @@ return array(
         "field_id" => "9-9", // condition
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'New',
-                'Demo',
-                'Used',
-            ])
+            "rule" => "in:" . implode(',', config('values.conditions'))
         ]
     ],
     [
@@ -699,17 +695,7 @@ return array(
         "field_id" => "9-19", // registration_state
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Australian Capital Territory',
-                'New South Wales',
-                'Northern Territory',
-                'Queensland',
-                'South Australia',
-                'Tasmania',
-                'Victoria',
-                'Western Australia',
-                'Outside Australia',
-            ])
+            "rule" => "in:" . implode(',', config('values.states'))
         ]
     ],
 );

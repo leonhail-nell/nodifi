@@ -423,7 +423,7 @@ return array(
         "field_id" => "5-10", // deposit_available
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', ['Yes', 'No'])
+            "rule" => "in:" . implode(',', config('values.boolean'))
         ]
     ],
     [
@@ -434,7 +434,7 @@ return array(
         "field_id" => "5-11", // last_tax_return_available
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', ['Yes', 'No'])
+            "rule" => "in:" . implode(',', config('values.boolean'))
         ]
     ],
     [
@@ -445,7 +445,7 @@ return array(
         "field_id" => "5-12", // cash_flow_forecast_available
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', ['Yes', 'No'])
+            "rule" => "in:" . implode(',', config('values.boolean'))
         ]
     ],
 );

@@ -468,32 +468,7 @@ return array(
         "field_id" => "2-1", // lead_purpose
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Car Loan',
-                'Bike Loan',
-                'Agricultural Machinery Loan',
-                'Boat Loan',
-                'Business Funding',
-                'Caravan Loan',
-                'Equipment Loan',
-                'Heavy Vehicle Loan',
-                'Other Loan',
-                'Personal Loan',
-                'Property Loan',
-                'Yellow Goods Loan',
-                'Superannuation',
-                'Self-Managed Super',
-                'Risk Insurance',
-                'Share Trading',
-                'WorkCover',
-                'Age Care',
-                'Retirement Planning',
-                'Investment Strategies',
-                'Company Establishment/Structuring',
-                'Social Security (Centrelink)',
-                'Other',
-                'Manual Clone',
-            ])
+            "rule" => "in:" . implode(',', config('values.lead_purposes'))
         ]
     ],
     [
@@ -504,12 +479,7 @@ return array(
         "field_id" => "2-4", // requested_payment_frequency
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Monthly',
-                'Fortnightly',
-                'Weekly',
-                'Annual',
-            ])
+            "rule" => "in:" . implode(',', config('values.limited_frequencies'))
         ]
     ],
     [
@@ -520,16 +490,7 @@ return array(
         "field_id" => "2-18", // sale_type
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Dealer',
-                'Private Sale',
-                'Refinance',
-                'Sale & Buyback',
-                'Pre-Approval',
-                'Purchase',
-                'Top up',
-                'Variation',
-            ])
+            "rule" => "in:" . implode(',', config('values.sale_types'))
         ]
     ],
 );

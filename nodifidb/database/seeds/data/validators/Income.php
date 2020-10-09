@@ -1206,17 +1206,7 @@ return array(
         "field_id" => "12-11", // employment_job_status
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Full-Time',
-                'Part-Time',
-                'Casual',
-                'Contract',
-                'Self-Employed - Sole-Trader',
-                'Self-Employed - Company',
-                'Self-Employed - Other',
-                'Not Gainfully Employed',
-                'Other Income',
-            ])
+            "rule" => "in:" . implode(',', config('values.employment_job_statuses'))
         ]
     ],
     [
@@ -1227,7 +1217,7 @@ return array(
         "field_id" => "12-12", // employment_on_probation
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', ['Yes', 'No'])
+            "rule" => "in:" . implode(',', config('values.boolean'))
         ]
     ],
     [
@@ -1238,12 +1228,7 @@ return array(
         "field_id" => "12-16", // income_period
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Weekly',
-                'Fortnightly',
-                'Monthly',
-                'Annual',
-            ])
+            "rule" => "in:" . implode(',', config('values.limited_frequencies'))
         ]
     ],
     [
@@ -1254,11 +1239,7 @@ return array(
         "field_id" => "12-17", // income_situation
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Current Income',
-                'Secondary Income',
-                'Previous Income',
-            ])
+            "rule" => "in:" . implode(',', config('values.income_situations'))
         ]
     ],
     [
@@ -1269,11 +1250,7 @@ return array(
         "field_id" => "12-18", // income_verification_method
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Full Documentation',
-                'No Documentation',
-                'Self Declaration',
-            ])
+            "rule" => "in:" . implode(',', config('values.income_verification_methods'))
         ]
     ],
     [
@@ -1284,12 +1261,7 @@ return array(
         "field_id" => "12-25", // no_income_reason
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Student',
-                'Travel',
-                'Illness',
-                'Prison',
-            ])
+            "rule" => "in:" . implode(',', config('values.no_income_reasons'))
         ]
     ],
     [
@@ -1300,11 +1272,7 @@ return array(
         "field_id" => "12-29", // reporting_period
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Previous FY',
-                'Current FY YTD',
-                'Projected',
-            ])
+            "rule" => "in:" . implode(',', config('values.reporting_periods'))
         ]
     ],
     [
@@ -1315,7 +1283,7 @@ return array(
         "field_id" => "12-31", // same_industry
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', ['Yes', 'No'])
+            "rule" => "in:" . implode(',', config('values.boolean'))
         ]
     ],
 );

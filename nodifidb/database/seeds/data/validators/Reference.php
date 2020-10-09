@@ -336,15 +336,7 @@ return array(
         "field_id" => "6-6", // relationship
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Friend',
-                'Family Member',
-                'Accountant',
-                'Landlord - RE Agent',
-                'Landlord - Private',
-                'Trade',
-                'Work Colleague',
-            ])
+            "rule" => "in:" . implode(',', config('values.relationships'))
         ]
     ],
 );

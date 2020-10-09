@@ -853,44 +853,7 @@ return array(
         "field_id" => "13-6", // financial_institution
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'AdelaideBank',
-                'Afterpay',
-                'AMP',
-                'AMS',
-                'ANZ',
-                'AXA',
-                'Bank Of Melbourne',
-                'Bank Of Queensland',
-                'Bank Of South Australia',
-                'BankWest',
-                'Bluestone',
-                'Cash Converters',
-                'CBA',
-                'Challenge Bank',
-                'Citibank',
-                'Finance 1',
-                'Heritage',
-                'Homeloans Ltd',
-                'Homeside',
-                'HSBC',
-                'ING',
-                'Latitude',
-                'Liberty',
-                'Macquarie',
-                'Money 3',
-                'NAB',
-                'Non-bank Lender',
-                'Other',
-                'Pepper',
-                'Private Source',
-                'RAMS',
-                'Resimac',
-                'St. George',
-                'Suncorp Metway',
-                'The Rock',
-                'Westpac',
-            ])
+            "rule" => "in:" . implode(',', config('values.financial_institutions'))
         ]
     ],
     [
@@ -901,12 +864,7 @@ return array(
         "field_id" => "13-10", // mortgage_structure
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', [
-                'Variable',
-                'Fixed',
-                'Fixed/Variable',
-                'Total Term',
-            ])
+            "rule" => "in:" . implode(',', config('values.mortgage_structures'))
         ]
     ],
 );
