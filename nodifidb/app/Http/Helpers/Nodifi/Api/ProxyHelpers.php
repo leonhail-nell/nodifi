@@ -6,24 +6,91 @@ use Carbon\Carbon;
 
 use App\Models\Application\Kind;
 use App\Models\Application\Application;
+use App\Http\Helpers\DataHelpers;
 
-class QuoteHelpers
+class ProxyHelpers
 {
 
-    public static function getDataPayload($payload)
+    public static function standardPayload($payloadData, $isRequest=true, $apiRoute=null)
     {
-        switch($payload['type'])
-        {
-            case "quotes":
-            case "app-quotes":
-                return $payload['attributes'];
-            break;
+        if($isRequest){
             
-            default:
-                return null;
-            break;
+            $inputs = [];
+            
+            switch($payloadData['type'])
+            {
+                case "quotes":
+                case "app-quotes":
+                    
+                    foreach($payloadData['attributes'] as $k => $v) {
+                        $k = str_replace('-', '_', $k);
+                        $inputs[$k] = $v;
+                    }
+                    
+                    return $inputs;
+                break;
+                
+                case "glasses-guides":
+                    
+                    $config = config('mapColumns.glassesGuides');
+                    $endPoint = $payloadData['attributes']['input']['end-point'];
+                    
+                    $inputs = [
+                        "endPoint" => $endPoint,
+                        "params"   => self::sanitizeGGInputKeys($payloadData['attributes']['input']['params'], $config, $endPoint)
+                    ];
+                    
+                    return $inputs;
+                
+                default:
+                    return null;
+                break;
+            }
+            
+        } else {
+            
+            switch($apiRoute){
+                
+                case "glasses-guides":
+                    return [
+                        "data" => [
+                            "type" => "glasses-guides",
+                            "attributes" => [
+                                "output" => DataHelpers::sanitizeKeys($payloadData)
+                            ]
+                        ]
+                    ];
+                break;
+                
+                default:
+                    return [
+                        "data" => [
+                            "id" => $payloadData['id'],
+                            "type" => $payloadData['type'],
+                            "attributes" => [
+                                "output" => DataHelpers::sanitizeKeys($payloadData['attributes'])
+                            ]
+                        ]
+                    ];
+                break;
+            }
+            
         }
     }
+    
+    public static function sanitizeGGInputKeys($array, $config, $endPoint)
+    {
+        $keys = array();
+
+        foreach ($array as $key => $value) {
+            
+            $newKey = (isset($config[$endPoint][$key])) ? $config[$endPoint][$key] : $key;
+            $keys[$newKey] = $value;
+            
+        }
+
+        return $keys;
+    } 
     
     public static function getFieldValue($field,$resource,$callFunction)
     {

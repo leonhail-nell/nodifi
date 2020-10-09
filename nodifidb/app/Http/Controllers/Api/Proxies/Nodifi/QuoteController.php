@@ -5,15 +5,14 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
-use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\Nodifi\Api\QuoteHelpers as ProxyHelper;
+use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Models\Application\Application;
 
 class QuoteController extends NodifiApiController
 {
     public function __construct(Request $request = null)
     {
-
+        $this->apiRouteNOD = 'quotes/run';
         parent::__construct($request);
     }
 
@@ -31,7 +30,7 @@ class QuoteController extends NodifiApiController
             ]
         ];
         
-        $map_columns = config('mapColumns');
+        $map_columns = config('mapColumns.quotes');
         
         $application = Application::find($request->id);
         
@@ -57,7 +56,7 @@ class QuoteController extends NodifiApiController
                 break;
             }
             
-            $result["data"]["attributes"][$key] = ProxyHelper::getFieldValue($field,$resource,$callFunction);            
+            $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction);            
             
         }
         
@@ -66,29 +65,5 @@ class QuoteController extends NodifiApiController
         
     }
     
-    public function nodAPICall()
-    {       
-        $client = new Client();
-        $url    = $this->nodifi_api_url . '/v1/quotes/run';
-
-        $req = $client->request('POST', $url, [
-            'headers'     => $this->headers,
-            'form_params' => $this->post_params
-        ]);
-
-        $response = json_decode($req->getBody()->getContents(), true);
-        
-        $result = DataHelpers::sanitize_keys($response['attributes']);
-        
-        return [
-            "data" => [
-                "id" => $response['id'],
-                "type" => $response['type'],
-                "attributes" => [
-                    "output" => $result
-                ]
-            ]  
-        ];
-    }
 
 }
