@@ -253,7 +253,6 @@ class CreateFamTables extends Migration
             $table->integer('estimated_term_in_months')->nullable();
             $table->integer('estimated_gap_before_in_weeks')->nullable();
             $table->double('work_allowance_net_monthly', 7)->nullable();
-            $table->string('income_verification_method', 255)->nullable();
             $table->timestamps();
         });
 
