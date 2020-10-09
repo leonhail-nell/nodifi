@@ -33,7 +33,11 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "5-2", "5-3", "5-4" ]
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
+            
         ]
     ],
     [
@@ -44,7 +48,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "5-3", "5-4" ]
+            "kinds" => [
+                "required" => [ "5-3", "5-4" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -55,7 +62,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "5-2", "5-3", "5-4" ]
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -140,7 +150,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "5-2" ]
+            "kinds" => [
+                "required" => [ "5-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
