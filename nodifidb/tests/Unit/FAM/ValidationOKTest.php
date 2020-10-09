@@ -38,7 +38,7 @@ class ValidationOKTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -163,7 +163,7 @@ class ValidationOKTest extends TenancyTestCase
 
         $fullClassPath = 'App\\Models\\Application\\'.$resourceClass;
 
-        $kinds = Kind::where('record_type', $resourceName)->get();
+        $kinds = Kind::where('resource', $resourceName)->get();
 
         if (count($kinds)) {
 

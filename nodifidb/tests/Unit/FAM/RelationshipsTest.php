@@ -26,7 +26,7 @@ class RelationshipsTest extends TenancyTestCase
      * retain - retains data
      * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
     // Set this to true if you encouter it.
     protected $persistentConnection = false;
@@ -73,7 +73,7 @@ class RelationshipsTest extends TenancyTestCase
 
     public function testAssetKind()
     {
-        $kinds = Kind::find(1);
+        $kinds = Kind::find('10-3');
 
         $relation = self::$assets->kind()->associate($kinds);
         self::$assets->save();
@@ -87,9 +87,9 @@ class RelationshipsTest extends TenancyTestCase
 			Console::info("Kind:", false);
 			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
-		
+
         Console::assertion("Asset-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 /*
@@ -110,9 +110,9 @@ class RelationshipsTest extends TenancyTestCase
 			Console::info("Kind:", false);
 			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
-		
+
         Console::assertion("Business-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -125,16 +125,16 @@ class RelationshipsTest extends TenancyTestCase
         $inverse_relation = $kinds->with('expenses')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->expenses);
-		
+
 		if ($assertion) {
 			Console::info("Expense:", false);
 			Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
 			Console::info("Kind:", false);
 			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
-		
+
         Console::assertion("Expense-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -154,9 +154,9 @@ class RelationshipsTest extends TenancyTestCase
 			Console::info("Kind:", false);
 			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
-		
+
         Console::assertion("Income-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -178,7 +178,7 @@ class RelationshipsTest extends TenancyTestCase
 		}
 
         Console::assertion("Liability-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -198,9 +198,9 @@ class RelationshipsTest extends TenancyTestCase
 			Console::info("Kind:", false);
 			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
-		
+
         Console::assertion("Loan-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -220,9 +220,9 @@ class RelationshipsTest extends TenancyTestCase
 			Console::info("Kind:", false);
 			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
-		
+
         Console::assertion("Person-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -235,7 +235,7 @@ class RelationshipsTest extends TenancyTestCase
         $inverse_relation = $kinds->with('purchases')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->purchases);
-		
+
 		if ($assertion) {
 			Console::info("Purchase:", false);
 			Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
@@ -244,7 +244,7 @@ class RelationshipsTest extends TenancyTestCase
 		}
 
         Console::assertion("Purchase-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -257,16 +257,16 @@ class RelationshipsTest extends TenancyTestCase
         $inverse_relation = $kinds->with('references')->find($relation->kind_id);
 
         $assertion = isset($relation->kind) && isset($inverse_relation->references);
-		
+
 		if ($assertion) {
 			Console::info("Reference:", false);
 			Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
 			Console::info("Kind:", false);
 			Console::log(json_encode($inverse_relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
-		
+
         Console::assertion("Reference-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 
@@ -276,14 +276,14 @@ class RelationshipsTest extends TenancyTestCase
         $relation = $kinds->with('parent','children')->find($kinds->id);
 
         $assertion = isset($relation->parent) && isset($relation->children);
-		
+
 		if ($assertion) {
 			Console::info("Kind:", false);
 			Console::log(json_encode($relation->toArray(), JSON_PRETTY_PRINT), false);
 		}
-		
+
         Console::assertion("ParentChildren-Kind", $assertion, false);
-        
+
         $this->assertTrue($assertion);
     }
 */

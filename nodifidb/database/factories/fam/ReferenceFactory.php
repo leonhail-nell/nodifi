@@ -9,12 +9,13 @@ use Faker\Generator as Faker;
 
 $factory->define(Reference::class, function (Faker $faker) {
     return [
+        'name'          => $faker->name,
         'business_name' => $faker->name,
-        'email' => $faker->email,
-        'is_business' => $faker->randomElement(['yes', 'no']),
-        'phone' => $faker->phoneNumber,
-        'date' => $faker->date(),
-        'relationship' => $faker->word,
+        'email'         => $faker->email,
+        'is_business'   => $faker->randomElement(['yes', 'no']),
+        'phone'         => $faker->phoneNumber,
+        'date'          => $faker->date(),
+        'relationship'  => $faker->word,
     ];
 });
 
@@ -23,7 +24,6 @@ $factory->afterCreating(Reference::class, function ($resource) {
     // belongsTo
     $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
-    $resource->person()->associate(Helper::makeResource('people'));
     $resource->kind()->associate(Helper::makeResource('kinds'));
 
     // morphedByMany

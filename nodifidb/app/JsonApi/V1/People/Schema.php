@@ -53,13 +53,6 @@ class Schema extends BaseSchema
                     return $resource->occupancies;
                 },
             ],
-            'references' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->references;
-                },
-            ],
             // ! [FLEX1-569]
             // 'parent-loans' => [
             //     self::SHOW_SELF => true,

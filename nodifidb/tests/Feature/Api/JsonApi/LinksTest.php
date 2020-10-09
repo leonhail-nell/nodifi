@@ -16,14 +16,15 @@ class LinksTest extends TestCase
      * * retain - retains data
      * * delete - deletes tenant and database
      */
-    protected $databaseSetting = 'retain';
+    protected $databaseSetting;
     private $content;
 
     public function _tests($resource)
     {
-        factory(Resources::getClass($resource))->create();
+        $record = Resources::getRandomRecords($resource);
+        $record = empty($record) ? factory(Resources::getClass($resource))->create() : $record;
 
-        $response = $this->getRequest($resource, 1);
+        $response = $this->getRequest($resource, $record->id);
         $this->content = json_decode($response->content());
 
         // ! This does not test if the links are working.

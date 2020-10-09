@@ -13,33 +13,33 @@ class ValidationRulesTestSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('validation_rules')->insert(
+        DB::table('validation_rules')->insert([
             [
-                [
-                    'field_id' => 162,
-                    'resource' => 'assets',
-                    'strict' => 1,
-                    'level' => 'field',
-                    'name' => 'asset_description_required',
-                    'value' => 'validator',
-                    'validator' => 'Laravel',
-                    'data' => '{
-                        "rule": "required"
-                    }'
-                ],
-                [
-                    'field_id' => 164,
-                    'resource' => 'assets',
-                    'strict' => 1,
-                    'level' => 'field',
-                    'name' => 'bank_account_name_in',
-                    'value' => 'validator',
-                    'validator' => 'Laravel',
-                    'data' => '{
-                        "rule": "in:Banco De Oro,Security Bank"
-                    }'
-                ]
+                'id'        => 'test-19',
+                'field_id'  => '10-1',
+                'resource'  => 'assets',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'asset_description_required',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    "rule" => "required"
+                ]),
+            ],
+            [
+                'id'        => 'test-20',
+                'field_id'  => '10-3',
+                'resource'  => 'assets',
+                'strict'    => 1,
+                'level'     => 'field',
+                'name'      => 'bank_account_name_in',
+                'value'     => 'validator',
+                'validator' => 'Laravel',
+                'data'      => json_encode([
+                    "rule" => "in:Banco De Oro,Security Bank"
+                ]),
             ]
-        );
+        ]);
     }
 }

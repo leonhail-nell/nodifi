@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Unit\Validators;
 
 use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
@@ -29,7 +29,7 @@ class ChildKindRequiredTest extends TenancyTestCase
     
     private $validatorPath = '\\App\\Nodifi\\ValidationEngine\\Validators\\';
     private $validatorName = 'ChildKindRequired';
-    private $validatableKindId = 17;
+    private $validatableKindId = "10-17";
     private $kindIds = [];
     
     // This runs every for testFunction

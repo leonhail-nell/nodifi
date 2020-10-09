@@ -85,6 +85,11 @@ class BaseData {
 					'description' => "Dave's test flow 1.",
 					'config' => 'test/dave-test-1.json',
 					],
+					[
+					'slug' => 'appable-test-1',
+					'description' => "Test for Appable subscription.",
+					'config' => 'test/appable-test-1.json',
+					],
 				];
 
     public static function flows() {

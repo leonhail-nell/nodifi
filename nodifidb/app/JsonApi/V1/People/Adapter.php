@@ -39,11 +39,6 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function references()
-    {
-        return $this->hasMany();
-    }
-
     // ! [FLEX1-569]
     // protected function parentBusinesses()
     // {

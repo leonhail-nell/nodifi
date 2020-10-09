@@ -10,6 +10,7 @@ use Faker\Generator as Faker;
 
 $factory->define(ValidationRule::class, function (Faker $faker) {
     return [
+        'id' => $faker->unique()->word . '-' . strval(mt_rand(1, 29) + mt_rand(1, 29)),
         'resource' => $faker->randomElement(['applications', 'loans', 'addresses']),
         'strict' => $faker->randomElement([0, 1]),
         'level' => $faker->randomElement(['record', 'field']),
@@ -37,7 +38,7 @@ $factory->afterCreating(ValidationRule::class, function ($resource) {
     $resource->validations()->save($validation);
 
     // belongsTo
-    $resource->field()->associate(Helper::makeResource('fields'));
+    $resource->field()->associate(Helper::getRandomRecords('fields'));
 
     // belongsToMany
     $resource->flows()->save(Helper::makeResource('flows'));

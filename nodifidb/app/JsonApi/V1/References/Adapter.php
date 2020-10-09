@@ -19,11 +19,6 @@ class Adapter extends BaseAdapter
         return $this->belongsTo();
     }
 
-    protected function person()
-    {
-        return $this->belongsTo();
-    }
-
     // ! [FLEX1-569]
     // protected function parentLoans()
     // {

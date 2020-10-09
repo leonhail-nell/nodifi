@@ -8,6 +8,7 @@ class Reference extends Model
 {
     protected $fillable = [
         'kind_id',
+        'name',
         'business_name',
         'email',
         'is_business',
@@ -31,9 +32,9 @@ class Reference extends Model
     protected $casts = [
         'id'             => 'integer',
         'application_id' => 'integer',
-        'kind_id'        => 'integer',
-        'person_id'      => 'integer',
+        'kind_id'        => 'string',
         'address_id'     => 'integer',
+        'name'           => 'string',
         'business_name'  => 'string',
         'email'          => 'string',
         'is_business'    => 'string',
@@ -64,7 +65,6 @@ class Reference extends Model
             // ! [FLEX1-569]
             // 'parentLoans'  => 'parent-loans',
             'address'      => null,
-            'person'       => null,
             'kind'         => null,
             'validations'  => null,
             'parentParts'  => 'parent-parts',
@@ -98,11 +98,6 @@ class Reference extends Model
     public function address()
     {
         return $this->belongsTo('\App\Models\Application\Address');
-    }
-
-    public function person()
-    {
-        return $this->belongsTo('\App\Models\Application\Person');
     }
 
     /**

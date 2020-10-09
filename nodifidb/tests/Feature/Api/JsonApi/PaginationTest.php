@@ -30,7 +30,9 @@ class PaginationTest extends TestCase
     {
         $this->resource = $resource;
 
-        factory(Resources::getClass($resource), 10)->create();
+        if (empty(Resources::getRandomRecords($this->resource, [], 10))) {
+            factory(Resources::getClass($resource), 10)->create();
+        }
 
         $assertions = $this->defaultValues() && $this->pageArgs() && $this->pageLinks();
 

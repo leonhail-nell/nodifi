@@ -1,0 +1,418 @@
+<?php
+
+/**
+ * ! NOTE: If a column/field name is updated,
+ * ! CHANGE THE FIELD's VALUE HERE. or
+ * ! we parse this file in the artisan command and update it there.
+ */
+
+$resource = 'businesses';
+
+return array(
+    [
+        "id" => "1",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'RelatedKindsRequiredByKinds',
+        'data' => [
+            "validatable" => ["kinds" => [ "5-3" ]],
+            "related" => [
+                "relationship" => "childParts",
+                "min" => 1,
+                "max" => null,
+                "kinds" => [ "3-7" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "2",
+        'resource' => $resource,
+        "field_id" => "5-1", // business_legal_name',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [ "5-2", "5-3", "5-4" ]
+        ]
+    ],
+    [
+        "id" => "3",
+        'resource' => $resource,
+        "field_id" => "5-2", // abn_number',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [ "5-3", "5-4" ]
+        ]
+    ],
+    [
+        "id" => "4",
+        'resource' => $resource,
+        "field_id" => "5-6", // nature_of_business',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [ "5-2", "5-3", "5-4" ]
+        ]
+    ],
+    [
+        "id" => "5",
+        'resource' => $resource,
+        "field_id" => "5-7", // date_registered_abn',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "5-2" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "abn_number",
+                        "value" => "0",
+                        "operator" => "neq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "date_registered_abn",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "date_registered_abn",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Business of this kind require the 'date_registered_abn' field to be populated if 'abn_number' is set to 'null'. ".
+                        "Otherwise, 'date_registered_abn' must be left blank."
+        ]
+    ],
+    [
+        "id" => "6",
+        'resource' => $resource,
+        "field_id" => "5-8", // date_registered_gst',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'IfThenElseCondition',
+        'data' => [
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => [ "5-2","5-3","5-4" ],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "gst_registered",
+                        "value" => "1",
+                        "operator" => "eq"
+                    ]
+                ]
+            ],
+            "else" => [
+                "field" => "date_registered_gst",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "date_registered_gst",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Business of this kind require the 'date_registered_gst' field to be populated if 'gst_registered ' is set to 'null'. " .
+                        "Otherwise, 'date_registered_gst' must be left blank."
+        ]
+    ],
+    [
+        "id" => "7",
+        'resource' => $resource,
+        "field_id" => "5-3", // acn_number',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [ "5-2" ]
+        ]
+    ],
+    [
+        "id" => "8",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-1", // business_legal_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "9",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-1", // business_legal_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "10",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-1", // business_legal_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "11",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-2", // abn_number"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "12",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-2", // abn_number"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:30"
+        ]
+    ],
+    [
+        "id" => "13",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-3", // acn_number"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "14",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-3", // acn_number"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:30"
+        ]
+    ],
+    [
+        "id" => "15",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-4", // business_phone_number"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "16",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-4", // business_phone_number"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "17",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-5", // registered_business_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "18",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-5", // registered_business_name"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:255"
+        ]
+    ],
+    [
+        "id" => "19",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-6", // nature_of_business"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "20",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-6", // nature_of_business"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "21",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-6", // nature_of_business"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:80"
+        ]
+    ],
+    [
+        "id" => "22",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-7", // date_registered_abn"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date"
+        ]
+    ],
+    [
+        "id" => "23",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-8", // date_registered_gst"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date"
+        ]
+    ],
+    [
+        "id" => "24",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-9", // gst_registered"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "25",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-9", // gst_registered"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "26",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-10", // deposit_available"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "27",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-10", // deposit_available"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "28",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-11", // last_tax_return_available"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "29",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-11", // last_tax_return_available"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "30",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-12", // cash_flow_forecast_available"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "31",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-12", // cash_flow_forecast_available"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "32",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
+);

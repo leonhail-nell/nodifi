@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
+
+
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
     // Auth : Login
@@ -32,7 +34,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
     // Proxies
     if (!Helpers::isCLI()) {
-        Route::get('/proxies/nodifi/quotes/run', 'Api\Proxies\Nodifi\QuoteController@run');
+        Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run');
     }
 
     JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
@@ -68,7 +70,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('parts');
             $relation->hasOne('parent', 'kinds');
             $relation->hasMany('children', 'kinds');
-        });
+        })->readOnly();
 
         $api->resource('locations');
 
@@ -116,7 +118,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('expenses');
                 $relation->hasMany('validations');
             })->routes(function ($applications) {
-                $applications->get('{record}/validate', 'ValidationController@validateApplication');
+                //$applications->get('{record}/validate', 'ValidationController@validateApplication');
+                $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
             });
 
             $api->resource('loans')->relationships(function ($relation) {
@@ -137,7 +140,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('liabilities');
                 $relation->hasMany('expenses');
                 $relation->hasMany('occupancies');
-                $relation->hasMany('references');
                 // ! [FLEX1-569]
                 // $relation->hasMany('parent-businesses', 'businesses');
                 // $relation->hasMany('parent-loans', 'loans');
@@ -167,7 +169,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('references')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasOne('address');
-                $relation->hasOne('person');
                 $relation->hasOne('kind');
                 $relation->hasMany('parentParts');
                 $relation->hasMany('validations');
