@@ -202,6 +202,11 @@ class CreateFamTables extends Migration
             $table->string('colour', 10)->nullable();
             $table->integer('odometer')->nullable();
             $table->integer('hours')->nullable();
+            $table->double('trade_low', 7)->nullable();
+            $table->double('trade_value', 7)->nullable();
+            $table->double('retail_value', 7)->nullable();
+            $table->double('vehicle_rrp', 7)->nullable();
+            $table->double('dealer_retail', 7)->nullable();
             $table->timestamps();
         });
 
@@ -227,6 +232,7 @@ class CreateFamTables extends Migration
             $table->string('income_additional_comments')->nullable();
             $table->string('income_period', 255)->nullable();
             $table->string('income_situation', 255)->nullable();
+            $table->string('income_verification_method', 255)->nullable();
             $table->double('investment_income', 10)->nullable();
             $table->string('job_title', 120)->nullable();
             $table->string('nature_of_business', 128)->nullable();

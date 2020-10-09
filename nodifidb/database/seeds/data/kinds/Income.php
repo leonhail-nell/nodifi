@@ -28,7 +28,7 @@ return array(
     ['id' => '21',  'parent_kind_id' => '17', 	'name' => 'Rental Income'],
     ['id' => '22',  'parent_kind_id' => '17', 	'name' => 'Superannuation'],
     ['id' => '23',  'parent_kind_id' => '1', 	'name' => 'No Income'],
-    ['id' => '24',  'parent_kind_id' => '1',  	'name' => 'No Income'],
+    ['id' => '24',  'parent_kind_id' => '1',  	'name' => 'Other Income'],
     ['id' => '25',  'parent_kind_id' => '24', 	'name' => 'Income Protection Payment'],
     ['id' => '26',  'parent_kind_id' => '24', 	'name' => 'Other Income'],
     ['id' => '27',  'parent_kind_id' => '24', 	'name' => 'Workers Compensation'],
