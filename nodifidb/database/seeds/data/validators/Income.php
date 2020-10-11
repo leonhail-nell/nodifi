@@ -55,7 +55,7 @@ return array(
         'data' => [
             "kinds" => [
                 "required" => [ "12-29" ],
-                "optional" => []
+                "optional" => ["12-28"]
             ]
         ]
     ],
@@ -1229,6 +1229,48 @@ return array(
         'level' => 'record',
         'validator' => 'ChildKindRequired',
         'data' => []
+    ],
+    [
+        "id" => "82",
+        'resource' => $resource,
+        "field_id" => "12-15", // 'income_additional_comments',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-19"]
+            ]
+        ]
+    ],
+    [
+        "id" => "83",
+        'resource' => $resource,
+        "field_id" => "12-8", // 'depreciation',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-30"]
+            ]
+        ]
+    ],
+    [
+        "id" => "84",
+        'resource' => $resource,
+        "field_id" => "12-14", // 'gross_annual_income',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-28"]
+            ]
+        ]
     ],
 
 );

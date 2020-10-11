@@ -50,7 +50,7 @@ return array(
         'data' => [
             "kinds" => [
                 "required" => [ "5-3", "5-4" ],
-                "optional" => []
+                "optional" => ["5-2"]
             ]
         ]
     ],
@@ -427,5 +427,89 @@ return array(
         'level' => 'record',
         'validator' => 'ChildKindRequired',
         'data' => []
+    ],
+    [
+        "id" => "33",
+        'resource' => $resource,
+        "field_id" => "5-4", // business_phone_number',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
+        ]
+    ],
+    [
+        "id" => "34",
+        'resource' => $resource,
+        "field_id" => "5-5", // registered_business_name',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
+        ]
+    ],
+    [
+        "id" => "35",
+        'resource' => $resource,
+        "field_id" => "5-9", // gst_registered',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
+        ]
+    ],
+    [
+        "id" => "36",
+        'resource' => $resource,
+        "field_id" => "5-10", // deposit_available',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
+        ]
+    ],
+    [
+        "id" => "37",
+        'resource' => $resource,
+        "field_id" => "5-11", // last_tax_return_available',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
+        ]
+    ],
+    [
+        "id" => "38",
+        'resource' => $resource,
+        "field_id" => "5-12", // cash_flow_forecast_available',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
+        ]
     ],
 );
