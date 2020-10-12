@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Models\Application;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Theme extends Model
+{
+    public $incrementing = false;
+
+    // No mass assignment.
+    protected $fillable = [];
+
+    // The 'data' field is json data.
+    protected $casts = [
+        'id'              => 'integer',
+        'organisation_id' => 'integer',
+        'name'            => 'string',
+        'created_at'      => 'datetime',
+        'updated_at'      => 'datetime',
+    ];
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'active_theme_id';
+
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
+    public function getRelated()
+    {
+        return [];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
+    public static function foreignKeyName()
+    {
+        return Theme::FOREIGN_KEY_NAME;
+    }
+}
