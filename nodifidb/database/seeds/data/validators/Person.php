@@ -257,7 +257,7 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => ["4-2"]
         ]
     ],
     [
@@ -268,7 +268,7 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => ["4-2"]
         ]
     ],
     [
@@ -279,7 +279,7 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => ["4-2"]
         ]
     ],
     [
@@ -290,7 +290,7 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => ["4-2"]
         ]
     ],
     [
@@ -301,7 +301,7 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => ["4-2"]
         ]
     ],
     [
@@ -312,33 +312,33 @@ return [
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
         'data' => [
-                    "if" => [
-                                "function" => "and",
-                                "conditions" =>  [
-                                            [
-                                                "field" => "kind.id",
-                                                "value" => [ "4-1" ],
-                                                "operator" => "eq"
-                                            ],
-                                            [
-                                                "field" => "number_of_dependants",
-                                                "value" => "0",
-                                                "operator" => "gt"
-                                            ]
-                                        ]
-                            ],
-                    "else" => [
-                                "field" => "age_of_dependants",
-                                "value" => "",
-                                "operator" => "empty"
-                            ],
-                    "then" => [
-                                "field" => "age_of_dependants",
-                                "value" => "",
-                                "operator" => "required"
-                            ],
-                    "error" => "Person of this kind require the \'age_of_dependants\' field to be populated if \'number_of_dependants\' is set to \'null\'. Otherwise, \'age_of_dependants\' must be left blank."
+            "if" => [
+                "function" => "and",
+                "conditions" =>  [
+                    [
+                        "field" => "kind.id",
+                        "value" => ["4-1"],
+                        "operator" => "eq"
+                    ],
+                    [
+                        "field" => "number_of_dependants",
+                        "value" => "0",
+                        "operator" => "gt"
+                    ]
                 ]
+            ],
+            "else" => [
+                "field" => "age_of_dependants",
+                "value" => "",
+                "operator" => "empty"
+            ],
+            "then" => [
+                "field" => "age_of_dependants",
+                "value" => "",
+                "operator" => "required"
+            ],
+            "error" => "Person of this kind require the \'age_of_dependants\' field to be populated if \'number_of_dependants\' is set to \'null\'. Otherwise, \'age_of_dependants\' must be left blank."
+        ]
     ],
     [
         "id" => '21',
@@ -347,7 +347,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '22',
@@ -356,7 +356,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '23',
@@ -365,7 +365,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '24',
@@ -374,7 +374,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '25',
@@ -383,7 +383,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '26',
@@ -392,7 +392,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '27',
@@ -401,7 +401,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '28',
@@ -410,7 +410,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '29',
@@ -419,7 +419,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => '30',
@@ -428,7 +428,7 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => ["kinds" => ["4-2"]]
     ],
     [
         "id" => "31",
@@ -441,7 +441,7 @@ return [
             "rule" => "required"
         ]
     ],
-        [
+    [
         "id" => "32",
         "resource" => "$resource",
         "strict" => "1",
@@ -1064,5 +1064,291 @@ return [
         'level' => 'record',
         'validator' => 'ChildKindRequired',
         'data' => []
+    ],
+    [
+        "id" => "89",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-1", // first_name
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "90",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-2", // middle_name
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "91",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-3", // last_name
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "92",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-4", // date_of_birth
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "93",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-5", // marital_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "94",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-6", // number_of_dependants
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "95",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-7", // age_of_dependants
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "96",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-8", // mobile_phone
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "97",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-9", // other_phone
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "98",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-0", // mail
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "99",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-1", // rimary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "100",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-2", // econdary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "101",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-3", // isa_expiry_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "102",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-4", // revious_bankrupt
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "103",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-5", // ankruptcy_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "104",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-6", // ankruptcy_declared_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "105",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-7", // ankruptcy_discharge_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "106",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-8", // edicare_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "107",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "14-9", // rivers_licence_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "108",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "24-0", // rivers_licence_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "109",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "24-1", // rivers_licence_card_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "110",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "24-2", // rivers_licence_expiry
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "111",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "24-3", // assport_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "112",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "24-4", // assport_expiry
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "113",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "24-5", // ender
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "114",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "24-6", // redit_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
     ],
 ];
