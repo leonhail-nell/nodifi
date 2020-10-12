@@ -39,7 +39,7 @@ class GroupsTableSeeder extends Seeder
     private function insert(Array $data): void
     {
         foreach ($data as $record) {
-            $record['slug'] = str_replace(' ','-',$record['name']);
+            $record['slug'] = strtolower(str_replace(' ','-',$record['name']));
             $this->insertIfNotExisting($record);
 
         }
