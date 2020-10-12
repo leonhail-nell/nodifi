@@ -257,7 +257,10 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -268,7 +271,10 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -279,7 +285,10 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -290,7 +299,10 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -301,7 +313,10 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "4-2" ]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -347,7 +362,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '22',
@@ -356,7 +375,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '23',
@@ -365,7 +388,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '24',
@@ -374,7 +401,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '25',
@@ -383,7 +414,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '26',
@@ -392,7 +427,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '27',
@@ -401,7 +440,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '28',
@@ -410,7 +453,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '29',
@@ -419,7 +466,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '30',
@@ -428,7 +479,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => [ "kinds" => ["4-2"] ]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "31",
@@ -1064,5 +1119,31 @@ return [
         'level' => 'record',
         'validator' => 'ChildKindRequired',
         'data' => []
+    ],
+    [
+        "id" => '89',
+        'resource' => $resource,
+        "field_id" => "4-9", // other_phone
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [ "kinds" => [
+            "required" => [],
+            "optional" => [ "4-2" ]
+            ]
+        ]
+    ],
+    [
+        "id" => '90',
+        'resource' => $resource,
+        "field_id" => "4-12", // secondary_country_of_citizenship
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [ "kinds" => [
+            "required" => [],
+            "optional" => [ "4-2" ]
+            ]
+        ]
     ],
 ];

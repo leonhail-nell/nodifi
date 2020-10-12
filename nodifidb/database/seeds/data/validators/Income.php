@@ -53,7 +53,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "12-29" ]
+            "kinds" => [
+                "required" => [ "12-29" ],
+                "optional" => ["12-28"]
+            ]
         ]
     ],
     [
@@ -64,7 +67,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "12-23", "12-25", "12-26", "12-27" ]
+            "kinds" => [
+                "required" => [ "12-23", "12-25", "12-26", "12-27" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -76,8 +82,11 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-3", "12-4",  "12-5",  "12-6",  "12-7",  "12-8",
-                "12-9", "12-10", "12-11", "12-12", "12-13", "12-14"
+                "required" => [
+                    "12-3", "12-4",  "12-5",  "12-6",  "12-7",  "12-8",
+                    "12-9", "12-10", "12-11", "12-12", "12-13", "12-14"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -126,7 +135,10 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-16", "12-29"
+                "required" => [
+                    "12-16", "12-29"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -175,7 +187,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -188,7 +201,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -201,7 +215,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -214,7 +229,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28","12-29"
+                "required" => ["12-28","12-29"],
+                "optional" => []
             ]
         ]
     ],
@@ -227,7 +243,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -240,9 +257,12 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-3",  "12-4",  "12-5",  "12-6",  "12-7",  "12-8",  "12-9",
-                "12-10", "12-11", "12-12", "12-13", "12-14", "12-18", "12-19",
-                "12-20", "12-21", "12-22", "12-25", "12-26", "12-27", "12-28"
+                "required" => [
+                    "12-3",  "12-4",  "12-5",  "12-6",  "12-7",  "12-8",  "12-9",
+                    "12-10", "12-11", "12-12", "12-13", "12-14", "12-18", "12-19",
+                    "12-20", "12-21", "12-22", "12-25", "12-26", "12-27", "12-28"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -255,7 +275,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-18", "12-19", "12-20", "12-21", "12-22"
+                "required" => ["12-18", "12-19", "12-20", "12-21", "12-22"],
+                "optional" => []
             ]
         ]
     ],
@@ -268,7 +289,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -281,7 +303,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-29"
+                "required" => ["12-29"],
+                "optional" => []
             ]
         ]
     ],
@@ -294,7 +317,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-25", "12-26", "12-27", "12-28"
+                "required" => ["12-25", "12-26", "12-27", "12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -307,7 +331,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -320,7 +345,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-23"
+                "required" => ["12-23"],
+                "optional" => []
             ]
         ]
     ],
@@ -333,7 +359,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-11"
+                "required" => ["12-11"],
+                "optional" => []
             ]
         ]
     ],
@@ -346,7 +373,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-29"
+                "required" => ["12-29"],
+                "optional" => []
             ]
         ]
     ],
@@ -359,7 +387,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-29"
+                "required" => ["12-29"],
+                "optional" => []
             ]
         ]
     ],
@@ -407,7 +436,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => [ "12-29" ]
+            "kinds" => [
+                "required" => ["12-29"],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -1197,6 +1229,48 @@ return array(
         'level' => 'record',
         'validator' => 'ChildKindRequired',
         'data' => []
+    ],
+    [
+        "id" => "82",
+        'resource' => $resource,
+        "field_id" => "12-15", // 'income_additional_comments',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-19"]
+            ]
+        ]
+    ],
+    [
+        "id" => "83",
+        'resource' => $resource,
+        "field_id" => "12-8", // 'depreciation',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-30"]
+            ]
+        ]
+    ],
+    [
+        "id" => "84",
+        'resource' => $resource,
+        "field_id" => "12-14", // 'gross_annual_income',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-28"]
+            ]
+        ]
     ],
 
 );
