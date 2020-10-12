@@ -320,4 +320,12 @@ return array(
             "rule" => "max:255"
         ]
     ],
+    [
+        "id" => "20",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
 );

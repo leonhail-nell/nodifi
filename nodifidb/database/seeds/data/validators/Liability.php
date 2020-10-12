@@ -837,4 +837,12 @@ return array(
             "rule" => "max:20"
         ]
     ],
+    [
+        "id" => "57",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
 );
