@@ -1128,8 +1128,21 @@ return [
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [ "kinds" => [
-            "required" => [ "4-2" ],
-            "optional" => []
+            "required" => [],
+            "optional" => [ "4-2" ]
+            ]
+        ]
+    ],
+    [
+        "id" => '90',
+        'resource' => $resource,
+        "field_id" => "4-12", // secondary_country_of_citizenship
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [ "kinds" => [
+            "required" => [],
+            "optional" => [ "4-2" ]
             ]
         ]
     ],

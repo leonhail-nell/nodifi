@@ -62,13 +62,13 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
         }
 
 		Log::debug($validation_rule->field()->first()->name);
+        $this->message = 'Validation passed.';
         // If the resource has the kind, check to see if the field is set.
         if ($resourceKind) {
             $field = $validation_rule->field()->first()->name;
             
             if(in_array($resourceKind->id,$kindsRequired)){
                 
-                $this->message = 'Validation passed.';
                 $missingField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
                 
             } else if(in_array($resourceKind->id,$kindsOptional)){

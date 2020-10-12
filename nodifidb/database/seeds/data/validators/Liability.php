@@ -880,11 +880,11 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" =>  [
+                "required" =>  [],
+                "optional" => [
                     "13-9",  "13-10", "13-11", "13-13", "13-14", "13-15",
                     "13-16", "13-17", "13-19", "13-20", "13-21"
-                ],
-                "optional" => []
+                ]
             ]
         ]
     ],

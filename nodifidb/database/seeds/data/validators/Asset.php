@@ -600,4 +600,46 @@ return array(
         'validator' => 'ChildKindRequired',
         'data' => []
     ],
+    [
+        "id" => "44",
+        'resource' => $resource,
+        "field_id" => "10-3", // bank_account_name,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "10-3", "10-4", "10-5" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "45",
+        'resource' => $resource,
+        "field_id" => "10-4", // bank_account_number,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "10-3", "10-4", "10-5" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "46",
+        'resource' => $resource,
+        "field_id" => "10-5", // bsb_number,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "10-3", "10-4", "10-5" ]
+            ]
+        ]
+    ],
 );

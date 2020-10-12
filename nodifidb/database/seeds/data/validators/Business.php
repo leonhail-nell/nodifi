@@ -437,8 +437,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => [ "5-2", "5-3", "5-4" ],
-                "optional" => []
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
             ]
         ]
     ],
@@ -451,8 +451,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => [ "5-2", "5-3", "5-4" ],
-                "optional" => []
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
             ]
         ]
     ],
@@ -465,8 +465,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => [ "5-2", "5-3", "5-4" ],
-                "optional" => []
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
             ]
         ]
     ],
@@ -479,8 +479,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => [ "5-2", "5-3", "5-4" ],
-                "optional" => []
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
             ]
         ]
     ],
@@ -493,8 +493,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => [ "5-2", "5-3", "5-4" ],
-                "optional" => []
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
             ]
         ]
     ],
@@ -507,8 +507,8 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => [ "5-2", "5-3", "5-4" ],
-                "optional" => []
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
             ]
         ]
     ],
