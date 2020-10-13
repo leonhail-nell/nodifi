@@ -102,6 +102,9 @@ class CreateFamTables extends Migration
             $table->longText('submission_comments')->nullable();
             $table->string('sale_type', 255)->nullable();
             $table->double('sum_purchase_price', 16)->nullable();
+            $table->string('bank_bsb_number', 255)->nullable();
+            $table->string('bank_account_name', 255)->nullable();
+            $table->string('bank_account_number', 255)->nullable();
             $table->timestamps();
         });
 

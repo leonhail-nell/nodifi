@@ -77,5 +77,17 @@ return array(
     [
         'id'          => '19',
         'name'        => 'sum_purchase_price',
-    ]
+    ],
+    [
+        'id'          => '20',
+        'name'        => 'bank_bsb_number',
+    ],
+    [
+        'id'          => '21',
+        'name'        => 'bank_account_name',
+    ],
+    [
+        'id'          => '22',
+        'name'        => 'bank_account_number',
+    ],
 );
