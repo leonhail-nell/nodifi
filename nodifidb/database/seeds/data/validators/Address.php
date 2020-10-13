@@ -157,4 +157,18 @@ return array(
           "rule" => "max:255"
         ]
     ],
+    [
+        "id" => "15",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "applications",
+                "min" => 1,
+                "max" => 1
+            ]
+        ]
+    ],
 );

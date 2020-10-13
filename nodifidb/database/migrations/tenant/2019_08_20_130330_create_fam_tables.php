@@ -52,7 +52,7 @@ class CreateFamTables extends Migration
 
         Schema::create('liabilities', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->double('amount_financed', 10)->nullable();
             $table->double('amount_owing', 10)->nullable();
@@ -81,7 +81,7 @@ class CreateFamTables extends Migration
 
         Schema::create('loans', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('lead_purpose', 255)->nullable();
             $table->double('lead_loan_amount', 10)->nullable();
@@ -107,7 +107,7 @@ class CreateFamTables extends Migration
 
         Schema::create('people', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('first_name', 40)->nullable();
             $table->string('last_name', 40)->nullable();
@@ -140,7 +140,7 @@ class CreateFamTables extends Migration
 
         Schema::create('businesses', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('business_legal_name')->nullable();
             $table->string('abn_number', 30)->nullable();
@@ -159,7 +159,7 @@ class CreateFamTables extends Migration
 
         Schema::create('references', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->integer('address_id')->nullable();
             $table->string('name', 128)->nullable();
@@ -174,7 +174,7 @@ class CreateFamTables extends Migration
 
         Schema::create('purchases', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->double('purchase_price', 7)->nullable();
             $table->double('cash_deposit', 7)->nullable();
@@ -212,7 +212,7 @@ class CreateFamTables extends Migration
 
         Schema::create('incomes', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->integer('address_id')->nullable();
             $table->string('abn', 30)->nullable();
@@ -258,7 +258,7 @@ class CreateFamTables extends Migration
 
         Schema::create('expenses', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('expense_group', 255)->nullable();
             $table->double('payment_amount', 10)->nullable();
@@ -282,7 +282,7 @@ class CreateFamTables extends Migration
 
         Schema::create('assets', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->integer('address_id')->nullable();
             $table->string('asset_description')->nullable();
@@ -304,7 +304,7 @@ class CreateFamTables extends Migration
 
         Schema::create('boxes', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('folder_id', 20)->nullable();
             $table->timestamps();
         });
@@ -343,7 +343,7 @@ class CreateFamTables extends Migration
 
         Schema::create('addresses', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('street_number', 40)->nullable();
             $table->string('street_name')->nullable();
             $table->string('street_type', 50)->nullable();
@@ -357,7 +357,7 @@ class CreateFamTables extends Migration
 
         Schema::create('occupancies', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->integer('address_id')->nullable();
             $table->integer('person_id')->nullable();
             $table->date('start_date')->nullable();
