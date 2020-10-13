@@ -105,5 +105,9 @@ return array(
     [
         'id'          => '26',
         'name'        => 'credit_status',
+    ],
+    [
+        'id'          => '27',
+        'name'        => 'visa_sub_class_id',
     ]
 );
