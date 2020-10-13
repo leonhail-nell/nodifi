@@ -1169,7 +1169,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-0", // mail
+        "field_id" => "4-10", // mail
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1180,7 +1180,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-1", // rimary_country_of_citizenship
+        "field_id" => "4-11", // rimary_country_of_citizenship
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1191,7 +1191,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-2", // econdary_country_of_citizenship
+        "field_id" => "4-12", // econdary_country_of_citizenship
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1202,7 +1202,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-3", // isa_expiry_date
+        "field_id" => "4-13", // isa_expiry_date
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1213,7 +1213,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-4", // revious_bankrupt
+        "field_id" => "4-14", // revious_bankrupt
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1224,7 +1224,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-5", // ankruptcy_status
+        "field_id" => "4-15", // ankruptcy_status
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1235,7 +1235,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-6", // ankruptcy_declared_date
+        "field_id" => "4-16", // ankruptcy_declared_date
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1246,7 +1246,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-7", // ankruptcy_discharge_date
+        "field_id" => "4-17", // ankruptcy_discharge_date
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1257,7 +1257,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-8", // edicare_number
+        "field_id" => "4-18", // edicare_number
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1268,7 +1268,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "14-9", // rivers_licence_number
+        "field_id" => "4-19", // rivers_licence_number
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1279,7 +1279,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "24-0", // rivers_licence_state
+        "field_id" => "4-20", // rivers_licence_state
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1290,7 +1290,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "24-1", // rivers_licence_card_number
+        "field_id" => "4-21", // rivers_licence_card_number
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1301,7 +1301,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "24-2", // rivers_licence_expiry
+        "field_id" => "4-22", // rivers_licence_expiry
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1312,7 +1312,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "24-3", // assport_number
+        "field_id" => "4-23", // assport_number
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1323,7 +1323,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "24-4", // assport_expiry
+        "field_id" => "4-24", // assport_expiry
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1334,7 +1334,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "24-5", // ender
+        "field_id" => "4-25", // ender
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1345,7 +1345,7 @@ return [
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "24-6", // redit_status
+        "field_id" => "4-26", // redit_status
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
