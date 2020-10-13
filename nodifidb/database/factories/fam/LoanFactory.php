@@ -28,6 +28,9 @@ $factory->define(Loan::class, function (Faker $faker) {
         'submission_comments'              => $faker->sentence(),
         'sale_type'                        => $faker->name,
         'sum_purchase_price'               => $faker->randomFloat(),
+        'bank_bsb_number'                  => $faker->word,
+        'bank_account_name'                => $faker->word,
+        'bank_account_number'              => $faker->word,
     ];
 });
 
