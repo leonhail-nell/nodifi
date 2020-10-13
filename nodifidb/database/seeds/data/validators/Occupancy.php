@@ -91,4 +91,59 @@ return array(
             "rule" => "max:255"
         ]
     ],
+    [
+        "id" => "8",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-1", // start_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "9",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-2", // end_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "10",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-3", // residential_situation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "11",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-4", // occupancy_situation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "12",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-5", // estimated_term_in_months
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
 );

@@ -572,4 +572,158 @@ return array(
         'validator' => 'ChildKindRequired',
         'data' => []
     ],
+    [
+        "id" => "44",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-1", // asset_description
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "45",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-2", // asset_value
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "46",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-3", // bank_account_name
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "47",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-4", // bank_account_number
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "48",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-5", // bsb_number
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "49",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-6", // being_refinanced
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "50",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-7", // being_sold_traded
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "51",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-8", // covered_by_insurance
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "52",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-9", // description_other
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "53",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-10", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "54",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-11", // make
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "55",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-12", // model
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "56",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-13", // other_institution
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "57",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-14", // year_of_manufacture
+        "validator" => "Laravel",
+        "data" => [
+          "rule" => "nullable"
+        ]
+    ],
 );
