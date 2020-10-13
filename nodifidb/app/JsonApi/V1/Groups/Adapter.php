@@ -42,4 +42,19 @@ class Adapter extends BaseAdapter
     {
         return $this->hasOne();
     }
+
+    protected function organisation()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function themes()
+    {
+        return $this->hasMany();
+    }
+
+    protected function activeTheme()
+    {
+        return $this->hasOne();
+    }
 }

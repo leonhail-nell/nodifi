@@ -56,6 +56,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         $api->resource('groups')->relationships(function ($relation) {
             $relation->hasMany('users');
             $relation->hasMany('created-by', 'users');
+            $relation->hasOne('organisation');
+            $relation->hasMany('themes');
+            $relation->hasOne('active-theme', 'theme');
         });
 
         $api->resource('kinds')->relationships(function ($relation) {
@@ -93,6 +96,17 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('validations');
             $relation->hasMany('validation-rules');
             $relation->hasMany('flows');
+        })->readOnly();
+
+        $api->resource('organisations')->relationships(function ($relation) {
+            $relation->hasMany('themes');
+            $relation->hasMany('groups');
+            $relation->hasMany('users');
+        })->readOnly();
+
+        $api->resource('themes')->relationships(function ($relation) {
+            $relation->hasOne('organisation');
+            $relation->hasMany('groups');
         })->readOnly();
 
         // Primary Objects

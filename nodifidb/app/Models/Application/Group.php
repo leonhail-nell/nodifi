@@ -24,11 +24,12 @@ class Group extends Model
      * @var array
      */
     protected $casts = [
-        'id'         => 'integer',
-        'name'       => 'string',
-        'slug'       => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
+        'id'              => 'integer',
+        'name'            => 'string',
+        'slug'            => 'string',
+        'active_theme_id' => 'integer',
+        'created_at'      => 'datetime',
+        'updated_at'      => 'datetime',
     ];
 
     // default `type`
