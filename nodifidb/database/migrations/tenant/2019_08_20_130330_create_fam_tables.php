@@ -38,6 +38,14 @@ class CreateFamTables extends Migration
             $table->timestamps();
         });
 
+        Schema::create('organisation_user', function (Blueprint $table) {
+            $table->integer('organisation_id');
+            $table->integer('user_id')->unsigned();
+            // foreign keys
+            $table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+        });
+
         Schema::create('themes', function (Blueprint $table) {
             $table->integer('id')->primary();
             $table->integer('organisation_id');
@@ -57,6 +65,14 @@ class CreateFamTables extends Migration
             // foreign keys
             $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('active_theme_id')->references('id')->on('themes')->onDelete('cascade');
+        });
+
+        Schema::create('group_theme', function (Blueprint $table) {
+            $table->bigInteger('group_id')->unsigned();
+            $table->integer('theme_id');
+            // foreign keys
+            $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
+            $table->foreign('theme_id')->references('id')->on('themes')->onDelete('cascade');
         });
 
         Schema::create('group_user', function (Blueprint $table) {

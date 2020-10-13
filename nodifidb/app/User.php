@@ -58,6 +58,7 @@ class User extends Authenticatable
             'applications' => null,
             'groups' => null,
             'role' => null,
+            'organisations' => null
         ];
     }
 
@@ -84,6 +85,11 @@ class User extends Authenticatable
     public function groups()
     {
         return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
+    }
+
+    public function organisations()
+    {
+        return $this->belongsToMany('\App\Models\Application\Organisation', 'organisation_user');
     }
 
     public static function foreignKeyName()

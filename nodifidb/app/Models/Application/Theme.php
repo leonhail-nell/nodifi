@@ -31,7 +31,20 @@ class Theme extends Model
      */
     public function getRelated()
     {
-        return [];
+        return [
+            'organisation'    => null,
+            'groups'    => null
+        ];
+    }
+
+    public function organisation()
+    {
+        return $this->belongsTo('\App\Application\Organisation');
+    }
+
+    public function groups()
+    {
+        return $this->belongsToMany('\App\Models\Application\Group', 'group_theme');
     }
 
     public function getCasts()

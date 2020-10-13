@@ -50,6 +50,9 @@ class Group extends Model
             'users'        => null,
             'applications' => null,
             'createdBy'    => 'created-by',
+            'organisation' => null,
+            'themes'       => null,
+            'activeTheme'  => 'active-theme'
         ];
     }
 
@@ -71,6 +74,21 @@ class Group extends Model
     public function createdBy()
     {
         return $this->belongsTo('\App\User', 'created_by_user_id');
+    }
+
+    public function organisation()
+    {
+        return $this->belongsTo('\App\Application\Organisation');
+    }
+
+    public function themes()
+    {
+        return $this->belongsToMany('\App\Application\Theme', 'group_theme');
+    }
+
+    public function activeTheme()
+    {
+        return $this->hasOne('\App\Application\Theme');
     }
 
     public static function foreignKeyName()

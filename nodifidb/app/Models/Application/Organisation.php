@@ -30,7 +30,26 @@ class Organisation extends Model
      */
     public function getRelated()
     {
-        return [];
+        return [
+            'themes'    => null,
+            'groups'    => null,
+            'users'     => null
+        ];
+    }
+
+    public function themes()
+    {
+        return $this->hasMany('\App\Models\Application\Theme');
+    }
+
+    public function groups()
+    {
+        return $this->hasMany('\App\Models\Application\Group');
+    }
+
+    public function users()
+    {
+        return $this->belongsToMany('\App\User', 'organisation_user');
     }
 
     public function getCasts()
