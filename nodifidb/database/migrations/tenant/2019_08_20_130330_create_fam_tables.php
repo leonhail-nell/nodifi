@@ -113,6 +113,7 @@ class CreateFamTables extends Migration
             $table->integer('application_id')->nullable();
             $table->string('kind_id', 30)->nullable();
             $table->string('first_name', 40)->nullable();
+            $table->string('middle_name', 40)->nullable();
             $table->string('last_name', 40)->nullable();
             $table->date('date_of_birth')->nullable();
             $table->string('marital_status', 255)->nullable();

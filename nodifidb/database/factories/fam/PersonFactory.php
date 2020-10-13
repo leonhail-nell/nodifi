@@ -19,6 +19,7 @@ use Faker\Generator as Faker;
 $factory->define(Person::class, function (Faker $faker) {
     return [
         'first_name'                       => $faker->firstName,
+        'middle_name'                      => $faker->lastName,
         'last_name'                        => $faker->lastName,
         'date_of_birth'                    => $faker->date(),
         'marital_status'                   => $faker->randomElement(['single', 'married', 'divorced']),
