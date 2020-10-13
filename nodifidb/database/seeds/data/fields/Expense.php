@@ -4,66 +4,82 @@ return array(
     'resource' => 'expenses',
     [
         'id'          => '1',
+        'active'      => 1,
         'name'        => 'expense_group',
     ],
     [
         'id'          => '2',
+        'active'      => 1,
         'name'        => 'payment_amount',
     ],
     [
         'id'          => '3',
+        'active'      => 1,
         'name'        => 'payment_frequency',
     ],
     [
         'id'          => '4',
+        'active'      => 1,
         'name'        => 'financial_institution',
     ],
     [
         'id'          => '5',
+        'active'      => 1,
         'name'        => 'other_institution',
     ],
     [
         'id'          => '6',
+        'active'      => 1,
         'name'        => 'to_be_paid_out',
     ],
     [
         'id'          => '7',
+        'active'      => 1,
         'name'        => 'living_food_and_clothing',
     ],
     [
         'id'          => '8',
+        'active'      => 1,
         'name'        => 'living_transport',
     ],
     [
         'id'          => '9',
+        'active'      => 1,
         'name'        => 'living_utilities_and_rates',
     ],
     [
         'id'          => '10',
+        'active'      => 1,
         'name'        => 'living_lifestyle',
     ],
     [
         'id'          => '11',
+        'active'      => 1,
         'name'        => 'living_tv_and_communications',
     ],
     [
         'id'          => '12',
+        'active'      => 1,
         'name'        => 'living_child_care_fees',
     ],
     [
         'id'          => '13',
+        'active'      => 1,
         'name'        => 'living_family_maintenance',
     ],
     [
         'id'          => '14',
+        'active'      => 1,
         'name'        => 'living_insurance',
     ],
     [
         'id'          => '15',
+        'active'      => 1,
         'name'        => 'living_education',
     ],
     [
         'id'          => '16',
+        'active'      => 1,
         'name'        => 'living_other_living_expenses',
     ]
 );

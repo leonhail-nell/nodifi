@@ -320,6 +320,7 @@ class CreateFamTables extends Migration
 
         Schema::create('kinds', function (Blueprint $table) {
             $table->string('id', 30)->primary();
+            $table->tinyInteger('active');
             $table->string('resource', 30)->nullable();
             $table->string('name')->nullable();
             $table->string('parent_kind_id', 30)->nullable();
@@ -432,6 +433,7 @@ class CreateFamTables extends Migration
 
         Schema::create('fields', function (Blueprint $table) {
             $table->string('id', 30)->primary();
+            $table->tinyInteger('active');
             $table->string('resource');
             $table->string('name');
             $table->string('label');
@@ -463,6 +465,7 @@ class CreateFamTables extends Migration
         Schema::create('validation_rules', function (Blueprint $table) {
             $table->string('id', 30)->primary();
             $table->string('field_id', 30)->nullable();
+            $table->tinyInteger('active');
             $table->string('resource');
             $table->tinyInteger('strict');
             $table->string('level');

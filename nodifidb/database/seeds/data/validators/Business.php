@@ -12,6 +12,7 @@ return array(
     [
         "id" => "1",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -29,6 +30,7 @@ return array(
         "id" => "2",
         'resource' => $resource,
         "field_id" => "5-1", // business_legal_name',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -40,6 +42,7 @@ return array(
         "id" => "3",
         'resource' => $resource,
         "field_id" => "5-2", // abn_number',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -51,6 +54,7 @@ return array(
         "id" => "4",
         'resource' => $resource,
         "field_id" => "5-6", // nature_of_business',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -62,6 +66,7 @@ return array(
         "id" => "5",
         'resource' => $resource,
         "field_id" => "5-7", // date_registered_abn',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -99,6 +104,7 @@ return array(
         "id" => "6",
         'resource' => $resource,
         "field_id" => "5-8", // date_registered_gst',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -136,6 +142,7 @@ return array(
         "id" => "7",
         'resource' => $resource,
         "field_id" => "5-3", // acn_number',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -146,6 +153,7 @@ return array(
     [
         "id" => "8",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-1", // business_legal_name"
@@ -157,6 +165,7 @@ return array(
     [
         "id" => "9",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-1", // business_legal_name"
@@ -168,6 +177,7 @@ return array(
     [
         "id" => "10",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-1", // business_legal_name"
@@ -179,6 +189,7 @@ return array(
     [
         "id" => "11",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-2", // abn_number"
@@ -190,6 +201,7 @@ return array(
     [
         "id" => "12",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-2", // abn_number"
@@ -201,6 +213,7 @@ return array(
     [
         "id" => "13",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-3", // acn_number"
@@ -212,6 +225,7 @@ return array(
     [
         "id" => "14",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-3", // acn_number"
@@ -223,6 +237,7 @@ return array(
     [
         "id" => "15",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-4", // business_phone_number"
@@ -234,6 +249,7 @@ return array(
     [
         "id" => "16",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-4", // business_phone_number"
@@ -245,6 +261,7 @@ return array(
     [
         "id" => "17",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-5", // registered_business_name"
@@ -256,6 +273,7 @@ return array(
     [
         "id" => "18",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-5", // registered_business_name"
@@ -267,6 +285,7 @@ return array(
     [
         "id" => "19",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-6", // nature_of_business"
@@ -278,6 +297,7 @@ return array(
     [
         "id" => "20",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-6", // nature_of_business"
@@ -289,6 +309,7 @@ return array(
     [
         "id" => "21",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-6", // nature_of_business"
@@ -300,6 +321,7 @@ return array(
     [
         "id" => "22",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-7", // date_registered_abn"
@@ -311,6 +333,7 @@ return array(
     [
         "id" => "23",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-8", // date_registered_gst"
@@ -322,6 +345,7 @@ return array(
     [
         "id" => "24",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-9", // gst_registered"
@@ -333,6 +357,7 @@ return array(
     [
         "id" => "25",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-9", // gst_registered"
@@ -344,6 +369,7 @@ return array(
     [
         "id" => "26",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-10", // deposit_available"
@@ -355,6 +381,7 @@ return array(
     [
         "id" => "27",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-10", // deposit_available"
@@ -366,6 +393,7 @@ return array(
     [
         "id" => "28",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-11", // last_tax_return_available"
@@ -377,6 +405,7 @@ return array(
     [
         "id" => "29",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-11", // last_tax_return_available"
@@ -388,6 +417,7 @@ return array(
     [
         "id" => "30",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-12", // cash_flow_forecast_available"
@@ -399,6 +429,7 @@ return array(
     [
         "id" => "31",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-12", // cash_flow_forecast_available"
@@ -410,6 +441,7 @@ return array(
     [
         "id" => "32",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
@@ -418,6 +450,7 @@ return array(
     [
         "id" => "33",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-1", // business_legal_name
@@ -429,6 +462,7 @@ return array(
     [
         "id" => "34",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-2", // abn_number
@@ -440,6 +474,7 @@ return array(
     [
         "id" => "35",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-3", // acn_number
@@ -451,6 +486,7 @@ return array(
     [
         "id" => "36",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-4", // business_phone_number
@@ -462,6 +498,7 @@ return array(
     [
         "id" => "37",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-5", // registered_business_name
@@ -473,6 +510,7 @@ return array(
     [
         "id" => "38",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-6", // nature_of_business
@@ -484,6 +522,7 @@ return array(
     [
         "id" => "39",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-7", // date_registered_abn
@@ -495,6 +534,7 @@ return array(
     [
         "id" => "40",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-8", // date_registered_gst
@@ -506,6 +546,7 @@ return array(
     [
         "id" => "41",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-9", // gst_registered
@@ -517,6 +558,7 @@ return array(
     [
         "id" => "42",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-10", // deposit_available
@@ -528,6 +570,7 @@ return array(
     [
         "id" => "43",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-11", // last_tax_return_available
@@ -539,6 +582,7 @@ return array(
     [
         "id" => "44",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "5-12", // cash_flow_forecast_available

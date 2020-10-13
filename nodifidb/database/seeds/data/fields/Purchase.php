@@ -4,106 +4,132 @@ return array(
     'resource' => 'purchases',
     [
         'id'          => '1',
+        'active'      => 1,
         'name'        => 'purchase_price',
     ],
     [
         'id'          => '2',
+        'active'      => 1,
         'name'        => 'cash_deposit',
     ],
     [
         'id'          => '3',
+        'active'      => 1,
         'name'        => 'trade_in_amount',
     ],
     [
         'id'          => '4',
+        'active'      => 1,
         'name'        => 'trade_in_description',
     ],
     [
         'id'          => '5',
+        'active'      => 1,
         'name'        => 'payout_amount',
     ],
     [
         'id'          => '6',
+        'active'      => 1,
         'name'        => 'payout_to',
     ],
     [
         'id'          => '7',
+        'active'      => 1,
         'name'        => 'required_loan_amount',
     ],
     [
         'id'          => '8',
+        'active'      => 1,
         'name'        => 'description',
     ],
     [
         'id'          => '9',
+        'active'      => 1,
         'name'        => 'condition',
     ],
     [
         'id'          => '10',
+        'active'      => 1,
         'name'        => 'year_of_manufacture',
     ],
     [
         'id'          => '11',
+        'active'      => 1,
         'name'        => 'make',
     ],
     [
         'id'          => '12',
+        'active'      => 1,
         'name'        => 'model',
     ],
     [
         'id'          => '13',
+        'active'      => 1,
         'name'        => 'variant',
     ],
     [
         'id'          => '14',
+        'active'      => 1,
         'name'        => 'vin',
     ],
     [
         'id'          => '15',
+        'active'      => 1,
         'name'        => 'hin',
     ],
     [
         'id'          => '16',
+        'active'      => 1,
         'name'        => 'serial_number',
     ],
     [
         'id'          => '17',
+        'active'      => 1,
         'name'        => 'engine_number',
     ],
     [
         'id'          => '18',
+        'active'      => 1,
         'name'        => 'registration_number',
     ],
     [
         'id'          => '19',
+        'active'      => 1,
         'name'        => 'registration_state',
     ],
     [
         'id'          => '20',
+        'active'      => 1,
         'name'        => 'nvic',
     ],
     [
         'id'          => '21',
+        'active'      => 1,
         'name'        => 'transmission',
     ],
     [
         'id'          => '22',
+        'active'      => 1,
         'name'        => 'fuel_type',
     ],
     [
         'id'          => '23',
+        'active'      => 1,
         'name'        => 'body_type',
     ],
     [
         'id'          => '24',
+        'active'      => 1,
         'name'        => 'colour',
     ],
     [
         'id'          => '25',
+        'active'      => 1,
         'name'        => 'odometer',
     ],
     [
         'id'          => '26',
+        'active'      => 1,
         'name'        => 'hours',
     ]
 );

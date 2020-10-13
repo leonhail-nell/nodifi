@@ -12,6 +12,7 @@ return array(
     [
         'id' => '1',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'value' => 'validator',
@@ -28,6 +29,7 @@ return array(
     [
         "id" => "2",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-1", // start_date"
@@ -39,6 +41,7 @@ return array(
     [
         "id" => "3",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-2", // end_date"
@@ -50,6 +53,7 @@ return array(
     [
         "id" => "4",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-3", // residential_situation"
@@ -61,6 +65,7 @@ return array(
     [
         "id" => "5",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-3", // residential_situation"
@@ -72,6 +77,7 @@ return array(
     [
         "id" => "6",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-4", // occupancy_situation"
@@ -83,6 +89,7 @@ return array(
     [
         "id" => "7",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-4", // occupancy_situation"
@@ -94,6 +101,7 @@ return array(
     [
         "id" => "8",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-1", // start_date
@@ -105,6 +113,7 @@ return array(
     [
         "id" => "9",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-2", // end_date
@@ -116,6 +125,7 @@ return array(
     [
         "id" => "10",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-3", // residential_situation
@@ -127,6 +137,7 @@ return array(
     [
         "id" => "11",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-4", // occupancy_situation
@@ -138,6 +149,7 @@ return array(
     [
         "id" => "12",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "7-5", // estimated_term_in_months

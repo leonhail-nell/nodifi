@@ -12,6 +12,7 @@ return array(
     [
         "id" => "1",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-7", // 'being_sold_traded'
@@ -27,6 +28,7 @@ return array(
     [
         "id" => "2",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-8", // 'covered_by_insurance'
@@ -44,6 +46,7 @@ return array(
     [
         "id" => "3",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-9", // 'description_other'
@@ -57,6 +60,7 @@ return array(
     [
         "id" => "4",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-10", // 'financial_institution'
@@ -68,6 +72,7 @@ return array(
     [
         "id" => "5",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-11", // 'make'
@@ -84,6 +89,7 @@ return array(
     [
         "id" => "6",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-12", // 'model'
@@ -100,6 +106,7 @@ return array(
     [
         "id" => "7",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-14", // 'year_of_manufacture'
@@ -116,6 +123,7 @@ return array(
     [
         "id" => "8",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-13", // 'other_institution'
@@ -153,6 +161,7 @@ return array(
     [
         "id" => "9",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedRequiredByKinds',
@@ -170,6 +179,7 @@ return array(
     [
         "id" => "10",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -194,6 +204,7 @@ return array(
     [
         "id" => "11",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -213,6 +224,7 @@ return array(
         "id" => "12",
         'resource' => $resource,
         "field_id" => "10-1", // 'asset_description
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -231,6 +243,7 @@ return array(
         "id" => "13",
         'resource' => $resource,
         "field_id" => "10-2", // 'asset_value
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -248,6 +261,7 @@ return array(
     [
         "id" => "14",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-1", // asset_description"
@@ -259,6 +273,7 @@ return array(
     [
         "id" => "15",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-1", // asset_description"
@@ -270,6 +285,7 @@ return array(
     [
         "id" => "16",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-1", // asset_description"
@@ -281,6 +297,7 @@ return array(
     [
         "id" => "17",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-2", // asset_value"
@@ -292,6 +309,7 @@ return array(
     [
         "id" => "18",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-2", // asset_value"
@@ -303,6 +321,7 @@ return array(
     [
         "id" => "19",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-3", // bank_account_name"
@@ -314,6 +333,7 @@ return array(
     [
         "id" => "20",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-3", // bank_account_name"
@@ -325,6 +345,7 @@ return array(
     [
         "id" => "21",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-4", // bank_account_number"
@@ -336,6 +357,7 @@ return array(
     [
         "id" => "22",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-4", // bank_account_number"
@@ -347,6 +369,7 @@ return array(
     [
         "id" => "23",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-5", // bsb_number"
@@ -358,6 +381,7 @@ return array(
     [
         "id" => "24",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-5", // bsb_number"
@@ -369,6 +393,7 @@ return array(
     [
         "id" => "25",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-6", // being_refinanced"
@@ -380,6 +405,7 @@ return array(
     [
         "id" => "26",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-6", // being_refinanced"
@@ -391,6 +417,7 @@ return array(
     [
         "id" => "27",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-7", // being_sold_traded"
@@ -402,6 +429,7 @@ return array(
     [
         "id" => "28",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-7", // being_sold_traded"
@@ -413,6 +441,7 @@ return array(
     [
         "id" => "29",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-8", // covered_by_insurance"
@@ -424,6 +453,7 @@ return array(
     [
         "id" => "30",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-8", // covered_by_insurance"
@@ -435,6 +465,7 @@ return array(
     [
         "id" => "31",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-9", // description_other"
@@ -446,6 +477,7 @@ return array(
     [
         "id" => "32",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-9", // description_other"
@@ -457,6 +489,7 @@ return array(
     [
         "id" => "33",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-10", // financial_institution"
@@ -468,6 +501,7 @@ return array(
     [
         "id" => "34",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-10", // financial_institution"
@@ -479,6 +513,7 @@ return array(
     [
         "id" => "35",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-11", // make"
@@ -490,6 +525,7 @@ return array(
     [
         "id" => "36",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-11", // make"
@@ -501,6 +537,7 @@ return array(
     [
         "id" => "37",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-12", // model"
@@ -512,6 +549,7 @@ return array(
     [
         "id" => "38",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-12", // model"
@@ -523,6 +561,7 @@ return array(
     [
         "id" => "39",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-13", // other_institution"
@@ -534,6 +573,7 @@ return array(
     [
         "id" => "40",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-13", // other_institution"
@@ -545,6 +585,7 @@ return array(
     [
         "id" => "41",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-14", // year_of_manufacture"
@@ -556,6 +597,7 @@ return array(
     [
         "id" => "42",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-14", // year_of_manufacture"
@@ -567,6 +609,7 @@ return array(
     [
         "id" => "43",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
@@ -575,6 +618,7 @@ return array(
     [
         "id" => "44",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-1", // asset_description
@@ -586,6 +630,7 @@ return array(
     [
         "id" => "45",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-2", // asset_value
@@ -597,6 +642,7 @@ return array(
     [
         "id" => "46",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-3", // bank_account_name
@@ -608,6 +654,7 @@ return array(
     [
         "id" => "47",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-4", // bank_account_number
@@ -619,6 +666,7 @@ return array(
     [
         "id" => "48",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-5", // bsb_number
@@ -630,6 +678,7 @@ return array(
     [
         "id" => "49",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-6", // being_refinanced
@@ -641,6 +690,7 @@ return array(
     [
         "id" => "50",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-7", // being_sold_traded
@@ -652,6 +702,7 @@ return array(
     [
         "id" => "51",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-8", // covered_by_insurance
@@ -663,6 +714,7 @@ return array(
     [
         "id" => "52",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-9", // description_other
@@ -674,6 +726,7 @@ return array(
     [
         "id" => "53",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-10", // financial_institution
@@ -685,6 +738,7 @@ return array(
     [
         "id" => "54",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-11", // make
@@ -696,6 +750,7 @@ return array(
     [
         "id" => "55",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-12", // model
@@ -707,6 +762,7 @@ return array(
     [
         "id" => "56",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-13", // other_institution
@@ -718,6 +774,7 @@ return array(
     [
         "id" => "57",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-14", // year_of_manufacture
