@@ -35,14 +35,6 @@ class Schema extends BaseSchema
                 },
             ],
 
-            'organisation' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->organisation;
-                },
-            ],
-
             'themes' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,

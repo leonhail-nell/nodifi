@@ -19,7 +19,16 @@ class ThemesTableSeeder extends Seeder
         DB::table(Resources::getTable('themes'))->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-        $themeArr = array(
+        $themeArr = $this->data();
+
+        foreach ($themeArr as $record) {
+            Theme::create($record);
+        }
+    }
+
+    private function data()
+    {
+        return array(
             [
                 'id'              => 1,
                 'name'            => 'Nodifi Default',
@@ -56,9 +65,5 @@ class ThemesTableSeeder extends Seeder
                 'organisation_id' => 3
             ],
         );
-
-        foreach ($themeArr as $record) {
-            Theme::create($record);
-        }
     }
 }

@@ -18,8 +18,6 @@ $factory->define(Group::class, function (Faker $faker) {
 
 $factory->afterCreating(Group::class, function ($resource) {
 
-    $resource->organnisation()->associate(Helper::makeResource('organisations'));
-
     // hasMany
     $resource->applications()->save(Helper::makeResource('applications'));
     $resource->users()->save(Helper::makeResource('users'));

@@ -39,7 +39,7 @@ class Theme extends Model
 
     public function organisation()
     {
-        return $this->belongsTo('\App\Application\Organisation');
+        return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
     public function groups()

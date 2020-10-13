@@ -19,7 +19,16 @@ class OrganisationsTableSeeder extends Seeder
         DB::table(Resources::getTable('organisations'))->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-        $orgArr = array(
+        $orgArr = $this->data();
+
+        foreach($orgArr as $record) {
+            Organisation::create($record);
+        }
+    }
+
+    private function data()
+    {
+        return array(
             [
                 'id'   => 1,
                 'name' => 'Nodifi'
@@ -31,11 +40,7 @@ class OrganisationsTableSeeder extends Seeder
             [
                 'id'   => 3,
                 'name' => 'Test Org B'
-            ]
+            ],
         );
-
-        foreach($orgArr as $record) {
-            Organisation::create($record);
-        }
     }
 }

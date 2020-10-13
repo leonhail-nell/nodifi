@@ -39,8 +39,8 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('organisation_user', function (Blueprint $table) {
-            $table->integer('organisation_id');
-            $table->integer('user_id')->unsigned();
+            $table->integer('organisation_id')->nullable();
+            $table->integer('user_id')->unsigned()->nullable();
             // foreign keys
             $table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
@@ -48,28 +48,27 @@ class CreateFamTables extends Migration
 
         Schema::create('themes', function (Blueprint $table) {
             $table->integer('id')->primary();
-            $table->integer('organisation_id');
+            $table->integer('organisation_id')->nullable();
             $table->string('name');
             $table->timestamps();
             // foreign keys
-            $table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
+            //$table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
         });
 
         Schema::create('groups', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
-            $table->integer('active_theme_id');
+            $table->integer('active_theme_id')->nullable();
             $table->integer('created_by_user_id')->unsigned();
             $table->timestamps();
             // foreign keys
             $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('active_theme_id')->references('id')->on('themes')->onDelete('cascade');
         });
 
         Schema::create('group_theme', function (Blueprint $table) {
-            $table->bigInteger('group_id')->unsigned();
-            $table->integer('theme_id');
+            $table->bigInteger('group_id')->unsigned()->nullable();
+            $table->integer('theme_id')->nullable();
             // foreign keys
             $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
             $table->foreign('theme_id')->references('id')->on('themes')->onDelete('cascade');

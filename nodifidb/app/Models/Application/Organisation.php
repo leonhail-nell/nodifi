@@ -32,7 +32,6 @@ class Organisation extends Model
     {
         return [
             'themes'    => null,
-            'groups'    => null,
             'users'     => null
         ];
     }
@@ -40,11 +39,6 @@ class Organisation extends Model
     public function themes()
     {
         return $this->hasMany('\App\Models\Application\Theme');
-    }
-
-    public function groups()
-    {
-        return $this->hasMany('\App\Models\Application\Group');
     }
 
     public function users()
@@ -59,6 +53,6 @@ class Organisation extends Model
 
     public static function foreignKeyName()
     {
-        return Organisation::FOREIGN_KEY_NAME;
+        return self::FOREIGN_KEY_NAME;
     }
 }

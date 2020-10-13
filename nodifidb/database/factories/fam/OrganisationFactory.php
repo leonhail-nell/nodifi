@@ -17,7 +17,6 @@ $factory->afterCreating(Organisation::class, function ($resource) {
 
     // hasMany
     $resource->themes()->save(Helper::makeResource('themes'));
-    $resource->groups()->save(Helper::makeResource('groups'));
     $resource->users()->save(Helper::makeResource('users'));
 
     $resource->save();
