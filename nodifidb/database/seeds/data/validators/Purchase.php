@@ -64,7 +64,7 @@ return array(
                 "operator" => "required"
             ],
             "error" => "Purchase of this kind require the 'trade_in_description' field to be populated if 'trade_in_amount ' is greater than '0'. " .
-                        "Otherwise, 'trade_in_description' must be left blank."
+                "Otherwise, 'trade_in_description' must be left blank."
         ]
     ],
     [
@@ -106,7 +106,7 @@ return array(
                 "operator" => "required"
             ],
             "error" => "Reference of this kind require the 'payout_to' field to be populated if 'payout_amount ' is set to 'null'. " .
-                        "Otherwise, 'payout_to' must be left blank."
+                "Otherwise, 'payout_to' must be left blank."
         ]
     ],
     [
@@ -675,5 +675,291 @@ return array(
         'level' => 'record',
         'validator' => 'ChildKindRequired',
         'data' => []
+    ],
+    [
+        "id" => "54",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-1", // purchase_price
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "55",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-2", // cash_deposit
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "56",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-3", // trade_in_amount
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "57",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-4", // trade_in_description
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "58",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-5", // payout_amount
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "59",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-6", // payout_to
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "60",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-7", // required_loan_amount
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "61",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-8", // description
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "62",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-9", // condition
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "63",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-10", // year_of_manufacture
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "64",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-11", // make
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "65",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-12", // model
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "66",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-13", // variant
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "67",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-14", // vin
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "68",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-15", // hin
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "69",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-16", // serial_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "70",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-17", // engine_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "71",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-18", // registration_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "72",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-19", // registration_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "73",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-20", // nvic
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "74",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-21", // transmission
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "75",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-22", // fuel_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "76",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-23", // body_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "77",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-24", // colour
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "78",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-25", // odometer
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "79",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-26", // hours
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
     ],
 );
