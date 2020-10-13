@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
 use App\Models\Application\Group;
 use Illuminate\Support\Facades\DB;
@@ -20,16 +21,19 @@ class GroupsTableSeeder extends Seeder
                 'active_theme_id' => 1,
                 'created_by_user_id' => 1,
                 'name'            => 'Nodifi',
+                'themes' => [1, 2, 3],
             ],
             [
                 'active_theme_id' => 2,
                 'created_by_user_id' => 1,
                 'name'            => 'Nodifi Test Group A',
+                'themes' => [1, 2],
             ],
             [
                 'active_theme_id' => 3,
                 'created_by_user_id' => 1,
                 'name'            => 'Nodifi Test Group B',
+                'themes' => [1, 3],
             ]
         );
 
@@ -40,17 +44,23 @@ class GroupsTableSeeder extends Seeder
     {
         foreach ($data as $record) {
             $record['slug'] = strtolower(str_replace(' ','-',$record['name']));
-            $this->insertIfNotExisting($record);
+            $themes = $record['themes'];
+            unset($record['themes']);
+            $group = $this->insertIfNotExisting($record);
 
+            foreach($themes as $id) {
+                $group->themes()->save(Resources::getClass('themes')::find($id));
+            }
         }
     }
 
-    private function insertIfNotExisting(array $data): void {
-        if ($this->getRow($data)->isEmpty()) {
-            Group::create($data);
+    private function insertIfNotExisting(array $data) {
+        $group = $this->getRow($data);
+        if ($group->isEmpty()) {
+            $group = Group::create($data);
         }
 
-        return;
+        return $group;
     }
 
     private function getRow(array $data): Illuminate\Support\Collection {
