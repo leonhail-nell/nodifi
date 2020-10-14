@@ -63,7 +63,7 @@ return array(
                 "conditions" =>  [
                     [
                         "field" => "kind.id",
-                        "value" => ["6-2","6-3","6-4"],
+                        "value" => ["6-2", "6-3", "6-4"],
                         "operator" => "eq"
                     ],
                     [
@@ -99,7 +99,7 @@ return array(
                 "conditions" =>  [
                     [
                         "field" => "kind.id",
-                        "value" => ["6-2","6-3","6-4","6-5"],
+                        "value" => ["6-2", "6-3", "6-4", "6-5"],
                         "operator" => "eq"
                     ],
                     [
@@ -336,6 +336,83 @@ return array(
     ],
     [
         "id" => "21",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-1", // business_name
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "22",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-2", // email
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "23",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-3", // is_business
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "24",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-4", // phone
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "25",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-5", // date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "26",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "27",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-7", // name
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "28",
         'resource' => $resource,
         "field_id" => "6-2", // 'email',
         'strict' => '0',
@@ -349,7 +426,7 @@ return array(
         ]
     ],
     [
-        "id" => "22",
+        "id" => "29",
         'resource' => $resource,
         'strict' => '0',
         'level' => 'record',

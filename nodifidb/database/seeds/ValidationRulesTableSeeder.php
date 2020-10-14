@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\ValidationRule;
 use Illuminate\Database\Seeder;
@@ -52,19 +53,23 @@ class ValidationRulesTableSeeder extends Seeder
     {
         foreach ($data as $record) {
             $record['id'] = Resources::getReferencePrefix($record['resource']) .'-'. $record['id'];
+            $this->validateFieldId($record);
             ValidationRule::create($record);
         }
     }
 
-    private function getFieldId($resource, $name)
+    private function validateFieldId($record)
     {
-        $field = $this->fields::where('resource', $resource)
-            ->where('name', $name)->first();
+        $id = $record['field_id'] ?? false;
+
+        if (!$id) return;
+
+
+        $field = $this->fields::find($id);
 
         if (empty($field)) {
-            dd("Resource [$resource] field [$name] does not exist. Please check its validators data file.");
+            Console::alert("Field ID: $id does not exist for Resource: {$record['resource']}. Please check its validators data file.");
+            die();
         }
-
-        return $field->id;
     }
 }
