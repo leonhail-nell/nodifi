@@ -9,6 +9,7 @@ class Person extends Model
     protected $fillable = [
         'kind_id',
         'first_name',
+        'middle_name',
         'last_name',
         'date_of_birth',
         'marital_status',
@@ -52,6 +53,7 @@ class Person extends Model
         'id'                                    => 'integer',
         'kind_id'                               => 'string',
         'first_name'                            => 'string',
+        'middle_name'                           => 'string',
         'last_name'                             => 'string',
         'date_of_birth'                         => 'datetime:Y-m-d',
         'marital_status'                        => 'string',
