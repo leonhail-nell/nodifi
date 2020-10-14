@@ -37,63 +37,70 @@
 
 namespace Database\Seeds\Flex\V1\Flows\Bits;
 
-class BaseData {
+class BaseData
+{
 
 	const FLOWS = [
-					[
-					'slug' => 'phpunit-test-1',
-					'description' => "Do not remove. Is original test flow (used to be flex-1-test-1). Used in unit tests.",
-					'config' => 'test/phpunit-test-1.json',
-					],
-					[
-					'slug' => 'paul-test-1',
-					'description' => "Test import from Paul's my-flow-app-59 test flow.",
-					'config' => 'test/paul-test-1.json',
-					],
-					[
-					'slug' => 'paul-test-2',
-					'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
-					'config' => 'test/paul-test-2.json',
-					],
-					[
-					'slug' => 'paul-test-2',
-					'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
-					'config' => 'test/paul-test-2.json',
-					],
-					[
-					'slug' => 'paul-test-4',
-					'description' => "Test import from Paul's my-flow-app-59 test flow. Steps and layouts changed.",
-					'config' => 'test/paul-test-4.json',
-					],
-					[
-					'slug' => 'b2b-consumer-asset',
-					'description' => "B2B full application for consumer asset loans.",
-					'config' => 'b2b/b2b-consumer-asset.json',
-					],
-					[
-					'slug' => 'b2b-consumer-personal',
-					'description' => "B2B full application for consumer personal loans.",
-					'config' => 'b2b/b2b-consumer-personal.json',
-					],
-					[
-					'slug' => 'flow-1',
-					'description' => "B2C flow 1 application for consumer asset loans.",
-					'config' => 'b2c/flow-1.json',
-					],
-					[
-					'slug' => 'dave-test-1',
-					'description' => "Dave's test flow 1.",
-					'config' => 'test/dave-test-1.json',
-					],
-					[
-					'slug' => 'appable-test-1',
-					'description' => "Test for Appable subscription.",
-					'config' => 'test/appable-test-1.json',
-					],
-				];
+		[
+			'slug' => 'phpunit-test-1',
+			'description' => "Do not remove. Is original test flow (used to be flex-1-test-1). Used in unit tests.",
+			'config' => 'test/phpunit-test-1.json',
+		],
+		[
+			'slug' => 'paul-test-1',
+			'description' => "Test import from Paul's my-flow-app-59 test flow.",
+			'config' => 'test/paul-test-1.json',
+		],
+		[
+			'slug' => 'paul-test-2',
+			'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
+			'config' => 'test/paul-test-2.json',
+		],
+		[
+			'slug' => 'paul-test-2',
+			'description' => "Test import from Paul's my-flow-app-59 test flow. Steps re-arranged.",
+			'config' => 'test/paul-test-2.json',
+		],
+		[
+			'slug' => 'paul-test-4',
+			'description' => "Test import from Paul's my-flow-app-59 test flow. Steps and layouts changed.",
+			'config' => 'test/paul-test-4.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset',
+			'description' => "B2B full application for consumer asset loans.",
+			'config' => 'b2b/b2b-consumer-asset.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal',
+			'description' => "B2B full application for consumer personal loans.",
+			'config' => 'b2b/b2b-consumer-personal.json',
+		],
+		[
+			'slug' => 'flow-1',
+			'description' => "B2C flow 1 application for consumer asset loans.",
+			'config' => 'b2c/flow-1.json',
+		],
+		[
+			'slug' => 'dave-test-1',
+			'description' => "Dave's test flow 1.",
+			'config' => 'test/dave-test-1.json',
+		],
+		[
+			'slug' => 'appable-test-1',
+			'description' => "Test for Appable subscription.",
+			'config' => 'test/appable-test-1.json',
+		],
+		[
+			'slug' => 'paul-test-5',
+			'description' => "Duplicate of Paul Test 4 but all use FullWidth layout and each page has a StepIndicator1",
+			'config' => 'test/paul-test-5.json',
+		],
+	];
 
-    public static function flows() {
+	public static function flows()
+	{
 
-	    return self::FLOWS;
-    }
+		return self::FLOWS;
+	}
 }
