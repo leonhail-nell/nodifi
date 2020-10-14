@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use App\Http\Helpers\RouteHelpers;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\JsonResponse;
 
 class JsonApiController extends JAC
 {
@@ -38,6 +40,24 @@ class JsonApiController extends JAC
 
     // --- HOOKS -------------------------------------------------------------------
     // https://laravel-json-api.readthedocs.io/en/latest/basics/controllers/
+
+    // runs this before the record is created
+    protected function creating($request)
+    {
+        $errBag = ValidationEngine::validateRequest($request);
+
+        if ($errBag)
+        {
+            $content = $errBag;
+            $status = 400;
+            $headers = [
+                'Accept' => 'application/vnd.api+json',
+                'Content-Type' => 'application/vnd.api+json'
+            ];
+
+            return new JsonResponse($content, $status, $headers);
+        }
+    }
 
     // runs this after the record is created
     protected function created($record, $request) {

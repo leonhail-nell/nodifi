@@ -9,6 +9,8 @@ use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
+use App\Nodifi\ValidationEngine\Validators\Validator;
+use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
 use Illuminate\Support\Facades\Config;
 
 /**
@@ -47,8 +49,14 @@ abstract class ValidationEngine
 
     // public accessors for statuses
 
-    public static function status200() { return self::STATUS_200; }
-    public static function status400() { return self::STATUS_400; }
+    public static function status200()
+    {
+        return self::STATUS_200;
+    }
+    public static function status400()
+    {
+        return self::STATUS_400;
+    }
 
     /**
      * Validates an application in the Nodifi database by running all
@@ -97,9 +105,9 @@ abstract class ValidationEngine
 
         // Get the validation rules for the resources.
         $validationRules = ValidationRule::where('resource', $resource)
-                                            ->where('strict', '0')
-                                            ->whereNotNull('validator')
-                                            ->get();
+            ->where('strict', '0')
+            ->whereNotNull('validator')
+            ->get();
 
         // For each validation rule.
         foreach ($validationRules as $validationRule) {
@@ -125,7 +133,7 @@ abstract class ValidationEngine
             }
 
             // Validate each record.
-            foreach($records as $record) {
+            foreach ($records as $record) {
                 // Run validation logic, then generate a message based on
                 // it's result.
                 try {
@@ -166,11 +174,46 @@ abstract class ValidationEngine
         return $validations;
     }
 
+    public static function validateRequest($request)
+    {
+        $resource = new JsonApiRequestResource($request);
+
+        // Get the validation rules for the resources.
+        $rules = ValidationRule::where('resource', $resource->type())
+                                ->where('strict', '1')
+                                ->where('validator', '!=', 'Laravel')
+                                ->get();
+
+        $errBag = [];
+        // For each validation rule.
+        foreach ($rules as $rule) {
+            // Get the validator.
+            $validator = self::createValidatorFromRule($rule);
+
+            try {
+                $validator->validateRequest($resource, $rule);
+
+                if ( !$validator->passed() ) {
+                    $errBag[] = $validator->message();
+                }
+            } catch (\Throwable $ex) {
+                // If the validator throws an error, it means that something is broken
+                // or out of place. In this case, we fail the validation to raise its
+                // awareness, and provide an error message.
+                Log::error($ex);
+                $path = explode('/', $ex->getFile());
+                $errBag[] = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+            }
+        }
+
+        return $errBag;
+    }
+
     /**
      * Attempts to find a validator with the correct name for this
      * rule. If one does not exist, a default one will be returned.
      */
-    private static function createValidatorFromRule(ValidationRule $validationRule): ValidatorInterface
+    private static function createValidatorFromRule(ValidationRule $validationRule): Validator
     {
         $class = '\App\Nodifi\ValidationEngine\Validators\\' . $validationRule->validator . 'Validator';
         Log::debug('Attempting to create class: ' . $class);
@@ -223,10 +266,10 @@ abstract class ValidationEngine
             Log::debug('Eloquent class does not exist.');
             return '';
         }
-
     }
 
-    public static function getValidatableResources() {
+    public static function getValidatableResources()
+    {
         return self::$validatableResources;
     }
 }
