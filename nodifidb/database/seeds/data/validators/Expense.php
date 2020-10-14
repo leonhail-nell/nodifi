@@ -1183,6 +1183,7 @@ return array(
     [
         "id" => "80",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedRequired',

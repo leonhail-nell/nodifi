@@ -442,6 +442,7 @@ return array(
         "id" => "28",
         'resource' => $resource,
         "field_id" => "6-2", // 'email',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -455,6 +456,7 @@ return array(
     [
         "id" => "29",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedRequired',

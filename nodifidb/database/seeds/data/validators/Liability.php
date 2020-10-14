@@ -1075,6 +1075,7 @@ return array(
     [
         "id" => "70",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-9", // 'loan_account_number',
@@ -1092,6 +1093,7 @@ return array(
     [
         "id" => "71",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedRequired',

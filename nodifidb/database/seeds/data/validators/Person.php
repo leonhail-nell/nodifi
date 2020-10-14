@@ -1524,6 +1524,7 @@ return [
         "id" => '115',
         'resource' => $resource,
         "field_id" => "4-9", // other_phone
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -1537,6 +1538,7 @@ return [
         "id" => '116',
         'resource' => $resource,
         "field_id" => "4-12", // secondary_country_of_citizenship
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
@@ -1549,6 +1551,7 @@ return [
     [
         "id" => "117",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedRequired',
