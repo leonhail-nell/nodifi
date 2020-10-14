@@ -31,7 +31,10 @@ return array(
         "field_id" => "6-3", // 'is_business',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["6-2", "6-3", "6-4"]
+            "kinds" => [
+                "required" => ["6-2", "6-3", "6-4"],
+                "optional" => []
+            ] 
         ]
     ],
 
@@ -44,7 +47,10 @@ return array(
         "field_id" => "6-4", // 'phone',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["6-2", "6-3", "6-4", "6-5"]
+            "kinds" => [
+                "required" => ["6-2", "6-3", "6-4", "6-5"],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -430,6 +436,34 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "28",
+        'resource' => $resource,
+        "field_id" => "6-2", // 'email',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["6-2","6-4"]
+            ]
+        ]
+    ],
+    [
+        "id" => "29",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "applications",
+                "min" => 1,
+                "max" => 1
+            ]
         ]
     ],
 );

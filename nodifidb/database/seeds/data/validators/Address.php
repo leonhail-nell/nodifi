@@ -255,4 +255,18 @@ return array(
         "rule" => "nullable"
       ],
     ],
+    [
+      "id" => "22",
+      'resource' => $resource,
+      'strict' => '0',
+      'level' => 'record',
+      'validator' => 'RelatedRequired',
+      'data' => [
+          "related" => [
+              "relationship" => "applications",
+              "min" => 1,
+              "max" => 1
+          ]
+      ]
+  ],
 );

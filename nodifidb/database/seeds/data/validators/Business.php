@@ -35,7 +35,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["5-2", "5-3", "5-4"]
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -47,7 +50,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["5-3", "5-4"]
+            "kinds" => [
+                "required" => [ "5-3", "5-4" ],
+                "optional" => ["5-2"]
+            ]
         ]
     ],
     [
@@ -59,7 +65,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["5-2", "5-3", "5-4"]
+            "kinds" => [
+                "required" => [ "5-2", "5-3", "5-4" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -147,7 +156,10 @@ return array(
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["5-2"]
+            "kinds" => [
+                "required" => [ "5-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
@@ -589,6 +601,104 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "45",
+        'resource' => $resource,
+        "field_id" => "5-4", // business_phone_number',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "46",
+        'resource' => $resource,
+        "field_id" => "5-5", // registered_business_name',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "47",
+        'resource' => $resource,
+        "field_id" => "5-9", // gst_registered',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "48",
+        'resource' => $resource,
+        "field_id" => "5-10", // deposit_available',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "49",
+        'resource' => $resource,
+        "field_id" => "5-11", // last_tax_return_available',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "50",
+        'resource' => $resource,
+        "field_id" => "5-12", // cash_flow_forecast_available',
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "5-2", "5-3", "5-4" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "51",
+        'resource' => $resource,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "applications",
+                "min" => 1,
+                "max" => 1
+            ]
         ]
     ],
 );
