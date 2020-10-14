@@ -17,13 +17,13 @@ return array(
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => [
-                "kinds" => [ "11-6", "11-7" ]
+                "kinds" => ["11-6", "11-7"]
             ],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => [ "10-16" ]
+                "kinds" => ["10-16"]
             ]
         ]
     ],
@@ -39,7 +39,7 @@ return array(
                 "relationship" => "liabilities",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => ["13-19","13-21"]
+                "kinds" => ["13-19", "13-21"]
             ]
         ]
     ],
@@ -130,7 +130,7 @@ return array(
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-            "validatable" => ["kinds" => ["11-18","11-20"]],
+            "validatable" => ["kinds" => ["11-18", "11-20"]],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
@@ -328,7 +328,7 @@ return array(
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-          "validatable" => ["kinds" => ["11-30"]],
+            "validatable" => ["kinds" => ["11-30"]],
             "related" => [
                 "relationship" => "assets",
                 "min" => 1,
@@ -344,7 +344,7 @@ return array(
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
-          "validatable" => ["kinds" => ["11-30"]],
+            "validatable" => ["kinds" => ["11-30"]],
             "related" => [
                 "relationship" => "liabilities",
                 "min" => 1,
@@ -514,7 +514,7 @@ return array(
                 "operator" => "required"
             ],
             "error" => "Expense of this kind require the 'other_institution' field to be populated if 'number_of_dependants' is set to 'Other Institution'. " .
-                        "Otherwise, 'other_institution' must be left blank."
+                "Otherwise, 'other_institution' must be left blank."
         ]
     ],
     [
@@ -924,5 +924,181 @@ return array(
         'level' => 'record',
         'validator' => 'ChildKindRequired',
         'data' => []
+    ],
+    [
+        "id" => "64",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-1", // expense_group
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "65",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-2", // payment_amount
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "66",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-3", // payment_frequency
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "67",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-4", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "68",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-5", // other_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "69",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-6", // to_be_paid_out
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "70",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-7", // living_food_and_clothing
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "71",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-8", // living_transport
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "72",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-9", // living_utilities_and_rates
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "73",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-10", // iving_lifestyle
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "74",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-11", // iving_tv_and_communications
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "75",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-12", // iving_child_care_fees
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "76",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-13", // iving_family_maintenance
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "77",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-14", // iving_insurance
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "78",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-15", // iving_education
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "79",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-16", // iving_other_living_expenses
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
     ],
 );

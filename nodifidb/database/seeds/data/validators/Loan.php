@@ -17,13 +17,13 @@ return array(
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => [
-                "kinds" => [ "2-2", "2-3", "2-4", "2-6" ]
+                "kinds" => ["2-2", "2-3", "2-4", "2-6"]
             ],
             "related" => [
                 "relationship" => "childParts",
                 "min" => 1,
                 "max" => null,
-                "kinds" => [ "3-10" ]
+                "kinds" => ["3-10"]
             ]
         ]
     ],
@@ -480,5 +480,214 @@ return array(
         'level' => 'record',
         'validator' => 'ChildKindRequired',
         'data' => []
+    ],
+    [
+        "id" => "41",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-1", // lead_purpose
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "42",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-2", // lead_loan_amount
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "43",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-3", // client_ideal_repayment
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "44",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-4", // requested_payment_frequency
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "45",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-5", // quoted_lender_selected
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "46",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-6", // quoted_term_months
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "47",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-7", // quoted_monthly_payments
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "48",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-8", // quoted_payment_terms
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "49",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-9", // quoted_naf
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "50",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-10", // quoted_balloon
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "51",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-11", // quoted_base_rate
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "52",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-12", // quoted_customer_rate
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "53",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-13", // quoted_broker_commission_inc_gst
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "54",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-14", // quoted_bank_fees
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "55",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-15", // quoted_broker_fee
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "56",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-16", // quoted_account_fee
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "57",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-17", // submission_comments
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "58",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-18", // sale_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "59",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-19", // sum_purchase_price
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
     ],
 );

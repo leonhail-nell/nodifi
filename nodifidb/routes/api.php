@@ -34,7 +34,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
     // Proxies
     if (!Helpers::isCLI()) {
-        Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run');
+        Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run'); // note: the quote proxy is also used via applications resource. See {id}/quote route
+        Route::post('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
     }
 
     JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
@@ -118,8 +119,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('expenses');
                 $relation->hasMany('validations');
             })->routes(function ($applications) {
+			    // Proxies
+			    if (!Helpers::isCLI()) {
+                	$applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
+                }
                 //$applications->get('{record}/validate', 'ValidationController@validateApplication');
-                $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
             });
 
             $api->resource('loans')->relationships(function ($relation) {
