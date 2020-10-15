@@ -8,21 +8,4 @@ use Illuminate\Validation\Rule;
 class Validators extends BaseValidators
 {
     protected $resourceType = 'groups';
-
-    // overwrote rules function of Validator for custom rule
-    protected function rules($record = null): array
-    {
-        $id = ($record) ? $record->id : null;
-
-        return array_merge($this->rules, [
-            'slug' => [
-                'required',
-                Rule::unique('groups')->ignore($id),
-            ],
-            'name' => [
-                'required',
-                Rule::unique('groups')->ignore($id),
-            ]
-        ]);
-    }
 }

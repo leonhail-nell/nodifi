@@ -1,12 +1,13 @@
 <?php
 
-
 namespace App\Http\Controllers;
 
 use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use App\Http\Helpers\RouteHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use Neomerx\JsonApi\Exceptions\JsonApiException;
@@ -15,27 +16,10 @@ class JsonApiController extends JAC
 {
     public function __construct()
     {
-        $origin = request()->headers->get('origin');
-        $method = request()->method();
-        //
-        $routeName = Route::currentRouteName();
-        $noauths = Config::get('business.authscope.api.noauth');
-
-        if(isset($noauths[$origin])) {
-            $accessibleRoutes = $noauths[$origin][$method];
-            if(!in_array($routeName, $accessibleRoutes)) {
-                $this->authenticate();
-            }
-        } else {
-            $middleware = Config::get('business.authscope.api.default');
-            if(array_key_exists($routeName, $middleware)) {
-                $this->middleware($middleware[$routeName]);
-            } else {
-                if (!RouteHelpers::isCLI()) {
-                    $this->authenticate();
-                }
-            }
+        if (!RouteHelpers::isCLI()) {
+            $this->authenticate();
         }
+
     }
 
     // --- HOOKS -------------------------------------------------------------------
@@ -91,6 +75,8 @@ class JsonApiController extends JAC
     {
         $validate = config('models.validate');
         $resource = config('models.validate.resource');
+        $validateType = config('models.validate.type');
+
         $allowedResources = ValidationEngine::getValidatableResources();
 
         if (!isset($validate) && !in_array($resource, $allowedResources)) return;
@@ -99,10 +85,22 @@ class JsonApiController extends JAC
 
         $resourceId = $record->id;
 
-        if ($resource == 'applications') {
-            ValidationEngine::validateApplication($record);
-        } else {
-            $application = $record->application()->first();
+        if ($validateType == 'app') {
+            if ($record instanceof Application)
+            {
+                ValidationEngine::validateApplication($record);
+            }
+            // # if not instance of Application, get the related application instance and pass that as param to the validateApplication
+            ValidationEngine::validateApplication($record->getRelations()['application']);
+        } else if ($validateType == 'this') {
+            if ($resource == 'applications')
+            {
+                $application = $record;
+            }
+            else
+            {
+                $application = $record->application()->first();
+            }
             ValidationEngine::validateResource($application, $resource, $resourceId);
         }
     }

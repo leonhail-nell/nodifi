@@ -27,6 +27,7 @@ abstract class ValidationEngine
      * @var array
      */
     private static $validatableResources = [
+        'applications',
         'loans',
         'boxes',
         'purchases',
@@ -75,6 +76,9 @@ abstract class ValidationEngine
         // Foreach member of an application.
         foreach (self::$validatableResources as $resource) {
             // Validate the resource.
+            if ($resource == 'applications') {
+                self::validateResource($application, $resource, $application->id);
+            }
             self::validateResource($application, $resource);
         }
 
@@ -129,9 +133,23 @@ abstract class ValidationEngine
 
             // Get the records we want to validate.
             if (!$resourceId) {
-                $records = $eloquentClass::where('application_id', $application->id)->get();
+                if ($resource == 'applications')
+                {
+                    $records = $eloquentClass::where('id', $application->id)->get();
+                }
+                else
+                {
+                    $records = $eloquentClass::where('application_id', $application->id)->get();
+                }
             } else {
-                $records = $eloquentClass::where('application_id', $application->id)->where('id', $resourceId)->get();
+                if ($resource == 'applications')
+                {
+                    $records = $eloquentClass::where('id', $resourceId)->get();
+                }
+                else
+                {
+                    $records = $eloquentClass::where('application_id', $application->id)->where('id', $resourceId)->get();
+                }
             }
 
             // Validate each record.

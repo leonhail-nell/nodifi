@@ -13,23 +13,6 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'users';
 
-    // custom filter function
-    protected function filter($query, Collection $filters)
-    {
-        $resources = new Resources();
-        $query = $resources->groupedResult($query, new User());
-
-        parent::filter($query, $filters);
-    }
-
-    // process
-    protected function createRecord(ResourceObject $resource)
-    {
-        $resourceHelper = new Resources();
-        $resourceHelper->validateGroup($resource);
-
-        return parent::createRecord($resource);
-    }
 
     protected function creating(User $user, $resource)
     {
@@ -59,5 +42,10 @@ class Adapter extends BaseAdapter
     protected function groups()
     {
         return $this->hasMany();
+    }
+
+    protected function organisation()
+    {
+        return $this->belongsTo();
     }
 }

@@ -36,6 +36,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'id'=>'integer',
+        'organisation_id'=>'integer',
         'username'=>'string',
         'password'=>'string',
         'email'=>'string',
@@ -58,6 +59,7 @@ class User extends Authenticatable
             'applications' => null,
             'groups' => null,
             'role' => null,
+            'organisation' => null
         ];
     }
 
@@ -84,6 +86,11 @@ class User extends Authenticatable
     public function groups()
     {
         return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
+    }
+
+    public function organisation()
+    {
+        return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
     public static function foreignKeyName()

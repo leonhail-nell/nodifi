@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\Support\Facades\Route;
 
 class Validation
 {
@@ -24,13 +23,14 @@ class Validation
     private function checkForValidation($request)
     {
         $isAllowedMethod = in_array($request->method(), ['POST', 'PATCH', 'GET']);
-        $isValidate = $request->has('validate') && $request->input('validate') == 1;
+        $isValidate = $request->has('validate') && ($request->input('validate') == 'app' || $request->input('validate') == 'this');
 
         if ($isAllowedMethod && $isValidate)
         {
             config([
                 'models.validate' => true,
                 'models.validate.resource' => $this->getResourceFromUrl(),
+                'models.validate.type'  => $request->input('validate') // # sets type of validate (app/whole application or this/record)
             ]);
         }
 
