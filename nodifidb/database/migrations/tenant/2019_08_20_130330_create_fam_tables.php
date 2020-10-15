@@ -24,6 +24,7 @@ class CreateFamTables extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('role_id')->unsigned()->nullable();
+            $table->integer('organisation_id')->unsigned()->nullable();
             $table->string('username', 255)->unique();
             $table->string('email');
             $table->timestamp('email_verified_at')->nullable();
@@ -36,14 +37,6 @@ class CreateFamTables extends Migration
             $table->integer('id')->primary();
             $table->string('name');
             $table->timestamps();
-        });
-
-        Schema::create('organisation_user', function (Blueprint $table) {
-            $table->integer('organisation_id')->nullable();
-            $table->integer('user_id')->unsigned()->nullable();
-            // foreign keys
-            $table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
         Schema::create('themes', function (Blueprint $table) {

@@ -9,6 +9,9 @@ class Validators extends BaseValidators
 {
     protected $resourceType = 'groups';
 
+/*
+	// old code
+	
     // overwrote rules function of Validator for custom rule
     protected function rules($record = null): array
     {
@@ -25,4 +28,5 @@ class Validators extends BaseValidators
             ]
         ]);
     }
+*/
 }

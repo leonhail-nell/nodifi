@@ -14,7 +14,11 @@ class Validators extends BaseValidators
      *  Custom messages
      *
      * */
-
+	 
+	
+/*
+	// old code
+	
     protected $messages = [
         'groups.required' => 'Group resource relationship is required.'
     ];
@@ -39,4 +43,6 @@ class Validators extends BaseValidators
             ],
         ]);
     }
+*/
+
 }
