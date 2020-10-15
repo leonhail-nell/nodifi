@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use App\Http\Helpers\RouteHelpers;
 use App\Nodifi\ValidationEngine\ValidationEngine;
-use Symfony\Component\HttpFoundation\Response;
-use Illuminate\Http\JsonResponse;
+use CloudCreativity\LaravelJsonApi\Document\Error;
+use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 class JsonApiController extends JAC
 {
@@ -44,19 +44,18 @@ class JsonApiController extends JAC
     // runs this before the record is created
     protected function creating($request)
     {
-        $errBag = ValidationEngine::validateRequest($request);
+        $error = ValidationEngine::validateRequest($request);
 
-        if ($errBag)
-        {
-            $content = $errBag;
-            $status = 400;
-            $headers = [
-                'Accept' => 'application/vnd.api+json',
-                'Content-Type' => 'application/vnd.api+json'
-            ];
+        if (is_null($error)) return;
 
-            return new JsonResponse($content, $status, $headers);
-        }
+        list($title, $detail) = $error;
+        $error = Error::create([
+            'title' => "$title Failed",
+            'detail' => $detail,
+            'status' => '422',
+        ]);
+
+        throw new JsonApiException($error, 422);
     }
 
     // runs this after the record is created

@@ -4,7 +4,6 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Models\Application\Field;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
-use Illuminate\Support\Facades\Validator;
 
 class LaravelValidator extends Validator implements ValidatorInterface
 {

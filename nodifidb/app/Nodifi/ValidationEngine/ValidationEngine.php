@@ -12,6 +12,8 @@ use App\Nodifi\ValidationEngine\ValidatorInterface;
 use App\Nodifi\ValidationEngine\Validators\Validator;
 use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
 use Illuminate\Support\Facades\Config;
+use CloudCreativity\LaravelJsonApi\Document\Error;
+use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 /**
  * An abstract class containing static functions that allow
@@ -184,7 +186,6 @@ abstract class ValidationEngine
                                 ->where('validator', '!=', 'Laravel')
                                 ->get();
 
-        $errBag = [];
         // For each validation rule.
         foreach ($rules as $rule) {
             // Get the validator.
@@ -193,20 +194,29 @@ abstract class ValidationEngine
             try {
                 $validator->validateRequest($resource, $rule);
 
-                if ( !$validator->passed() ) {
-                    $errBag[] = $validator->message();
+                if ( !$validator->passed() )
+                {
+                    $title = $rule->validator;
+                    $detail = $validator->message();
+
+                    return [$title, $detail];
                 }
             } catch (\Throwable $ex) {
+
                 // If the validator throws an error, it means that something is broken
                 // or out of place. In this case, we fail the validation to raise its
                 // awareness, and provide an error message.
                 Log::error($ex);
                 $path = explode('/', $ex->getFile());
-                $errBag[] = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+
+                $title = "$rule->validator Exception";
+                $detail = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+
+                return [$title, $detail];
             }
         }
 
-        return $errBag;
+        return null;
     }
 
     /**

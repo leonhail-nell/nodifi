@@ -80,8 +80,6 @@ class StrictRelatedRequiredTest extends ApiTestCase
 
         $assertion = isset($content->exception);
 
-        dump($content);
-
         $this->assertTrue($assertion);
 
         // * PASSING
