@@ -31,7 +31,7 @@ These resources are static sets of seeded data. They are not user generated reco
    5. OrganisationsTableSeeder
    6. ThemesTableSeeder
 
-    > {info} These seeders are found in `database/seeds/data/[ResourceName].php`
+    > {info} The data for these seeders is found in either `database/seeds/data/[ResourceName].php` or in the seeder file itself.
 
 3. Seeder Data are arrays similar to this one:
 
@@ -67,9 +67,9 @@ These resources are static sets of seeded data. They are not user generated reco
 
 
 
-4. As evident in the above code example, the `id` values are hardcoded as strings in the seeder file. They are not auto incremented. When the seeder runs, it will prefix these `id` with the resources prefix, so the end result that is seeded into the database takes a hyphenated format of `{resource prefix}-{record id in seeder}`(e.g. 2-10, 8-1, etc.). These prefixes can be found in `Model.php` under the `$resources` variable, the 3rd item in the array.
+4. As evident in the above code example, the `id` values are hardcoded as strings or integers in the seeder file. They are not auto incremented. For string ids, when the seeder runs, it will prefix these `id` with the resources prefix, so the end result that is seeded into the database takes a hyphenated format of `{resource prefix}-{record id in seeder}`(e.g. 2-10, 8-1, etc.). These prefixes can be found in `Model.php` under the `$resources` variable, the 3rd item in the array.
 
-5. When adding new records, as mentioned above, append them as new elements to the end of the existing arrays and manually adjust the `id`. The `id`'s must be unique within their own resource (file), but due to the prefixing, they do not need to be unique against other resource seeders e.g. record `id` 1 in **assets** seeder will seed to id **10-1**, so it wont clash with record `id` 1 in **addresses** seeder which will seed to id **8-1**.
+5. When adding new records, as mentioned above, append them as new elements to the end of the existing arrays and manually adjust the `id`. For the prefixed string ids, the `id`'s must be unique within their own resource (file), but due to the prefixing, they do not need to be unique against other resource seeders e.g. record `id` 1 in **assets** seeder will seed to id **10-1**, so it wont clash with record `id` 1 in **addresses** seeder which will seed to id **8-1**.
 
 
 <a name="development"></a>
@@ -80,7 +80,7 @@ These resources are static sets of seeded data. They are not user generated reco
 #### Laravel/Eloquent Side
 
 1. Create a migration
-   > {warning} Set the ID field as string
+   > {warning} Set the ID field as string (if prefixes are required) or integer if not
 2. Create a seeder
    1. Add seeder data per resource if applicable or
    2. Add an array data (similar to `VisasTableSeeder`)
