@@ -113,7 +113,7 @@ return array(
     ],
     [
         "id" => "9",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-1", // lead_purpose"
@@ -124,7 +124,7 @@ return array(
     ],
     [
         "id" => "10",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-1", // lead_purpose"
@@ -135,7 +135,7 @@ return array(
     ],
     [
         "id" => "11",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-1", // lead_purpose"
@@ -146,7 +146,7 @@ return array(
     ],
     [
         "id" => "12",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-2", // lead_loan_amount"
@@ -157,7 +157,7 @@ return array(
     ],
     [
         "id" => "13",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-2", // lead_loan_amount"
@@ -168,7 +168,7 @@ return array(
     ],
     [
         "id" => "14",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-3", // client_ideal_repayment"
@@ -179,7 +179,7 @@ return array(
     ],
     [
         "id" => "15",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-3", // client_ideal_repayment"
@@ -190,7 +190,7 @@ return array(
     ],
     [
         "id" => "16",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-4", // requested_payment_frequency"
@@ -201,7 +201,7 @@ return array(
     ],
     [
         "id" => "17",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-4", // requested_payment_frequency"
@@ -212,7 +212,7 @@ return array(
     ],
     [
         "id" => "18",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-4", // requested_payment_frequency"
@@ -223,7 +223,7 @@ return array(
     ],
     [
         "id" => "19",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-5", // quoted_lender_selected"
@@ -234,7 +234,7 @@ return array(
     ],
     [
         "id" => "20",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-5", // quoted_lender_selected"
@@ -245,7 +245,7 @@ return array(
     ],
     [
         "id" => "21",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-6", // quoted_term_months"
@@ -256,7 +256,7 @@ return array(
     ],
     [
         "id" => "22",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-7", // quoted_monthly_payments"
@@ -267,7 +267,7 @@ return array(
     ],
     [
         "id" => "23",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-8", // quoted_payment_terms"
@@ -278,7 +278,7 @@ return array(
     ],
     [
         "id" => "24",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-8", // quoted_payment_terms"
@@ -289,7 +289,7 @@ return array(
     ],
     [
         "id" => "25",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-9", // quoted_naf"
@@ -300,7 +300,7 @@ return array(
     ],
     [
         "id" => "26",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-10", // quoted_balloon"
@@ -311,7 +311,7 @@ return array(
     ],
     [
         "id" => "27",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-11", // quoted_base_rate"
@@ -322,7 +322,7 @@ return array(
     ],
     [
         "id" => "28",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-12", // quoted_customer_rate"
@@ -333,7 +333,7 @@ return array(
     ],
     [
         "id" => "29",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-13", // quoted_broker_commission_inc_gst"
@@ -344,7 +344,7 @@ return array(
     ],
     [
         "id" => "30",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-14", // quoted_bank_fees"
@@ -355,7 +355,7 @@ return array(
     ],
     [
         "id" => "31",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-15", // quoted_broker_fee"
@@ -366,7 +366,7 @@ return array(
     ],
     [
         "id" => "32",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-16", // quoted_account_fee"
@@ -377,7 +377,7 @@ return array(
     ],
     [
         "id" => "33",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-17", // submission_comments"
@@ -388,7 +388,7 @@ return array(
     ],
     [
         "id" => "34",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-17", // submission_comments"
@@ -399,7 +399,7 @@ return array(
     ],
     [
         "id" => "35",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-18", // sale_type"
@@ -410,7 +410,7 @@ return array(
     ],
     [
         "id" => "36",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-18", // sale_type"
@@ -421,7 +421,7 @@ return array(
     ],
     [
         "id" => "37",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-18", // sale_type"
@@ -432,7 +432,7 @@ return array(
     ],
     [
         "id" => "38",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-19", // sum_purchase_price"
@@ -443,7 +443,7 @@ return array(
     ],
     [
         "id" => "39",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-19", // sum_purchase_price"
@@ -667,6 +667,39 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "60",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-1", // lead_purpose
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.lead_purposes'))
+        ]
+    ],
+    [
+        "id" => "61",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-4", // requested_payment_frequency
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.limited_frequencies'))
+        ]
+    ],
+    [
+        "id" => "62",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-18", // sale_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.sale_types'))
         ]
     ],
 );

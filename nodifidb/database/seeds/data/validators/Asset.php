@@ -726,4 +726,15 @@ return array(
           "rule" => "nullable"
         ]
     ],
+    [
+        "id" => "58",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-10", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.financial_institutions'))
+        ]
+    ],
 );

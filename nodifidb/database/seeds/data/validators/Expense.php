@@ -964,7 +964,7 @@ return array(
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "11-10", // iving_lifestyle
+        "field_id" => "11-10", // living_lifestyle
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -975,7 +975,7 @@ return array(
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "11-11", // iving_tv_and_communications
+        "field_id" => "11-11", // living_tv_and_communications
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -986,7 +986,7 @@ return array(
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "11-12", // iving_child_care_fees
+        "field_id" => "11-12", // living_child_care_fees
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -997,7 +997,7 @@ return array(
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "11-13", // iving_family_maintenance
+        "field_id" => "11-13", // living_family_maintenance
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1008,7 +1008,7 @@ return array(
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "11-14", // iving_insurance
+        "field_id" => "11-14", // living_insurance
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1019,7 +1019,7 @@ return array(
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "11-15", // iving_education
+        "field_id" => "11-15", // living_education
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1030,10 +1030,43 @@ return array(
         "resource" => $resource,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "11-16", // iving_other_living_expenses
+        "field_id" => "11-16", // living_other_living_expenses
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "80",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-1", // expense_group
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.expense_groups'))
+        ]
+    ],
+    [
+        "id" => "81",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-3", // payment_frequency
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.frequencies'))
+        ]
+    ],
+    [
+        "id" => "82",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-4", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.financial_institutions'))
         ]
     ],
 );
