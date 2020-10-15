@@ -166,7 +166,7 @@ return array(
       "validator" => "Laravel",
       "data" => [
         "rule" => "nullable"
-      ],
+      ]
     ],
     [
       "id" => "16",
@@ -177,7 +177,7 @@ return array(
       "validator" => "Laravel",
       "data" => [
         "rule" => "nullable"
-      ],
+      ]
     ],
     [
       "id" => "17",
@@ -188,7 +188,7 @@ return array(
       "validator" => "Laravel",
       "data" => [
         "rule" => "nullable"
-      ],
+      ]
     ],
     [
       "id" => "18",
@@ -199,7 +199,7 @@ return array(
       "validator" => "Laravel",
       "data" => [
         "rule" => "nullable"
-      ],
+      ]
     ],
     [
       "id" => "19",
@@ -210,7 +210,7 @@ return array(
       "validator" => "Laravel",
       "data" => [
         "rule" => "nullable"
-      ],
+      ]
     ],
     [
       "id" => "20",
@@ -221,7 +221,7 @@ return array(
       "validator" => "Laravel",
       "data" => [
         "rule" => "nullable"
-      ],
+      ]
     ],
     [
       "id" => "21",
@@ -232,6 +232,28 @@ return array(
       "validator" => "Laravel",
       "data" => [
         "rule" => "nullable"
-      ],
+      ]
     ],
+    [
+      "id" => "22",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-5", // state
+      "validator" => "Laravel",
+      "data" => [
+          "rule" => "in:" . implode(',', config('values.states'))
+      ]
+	],
+	[
+      "id" => "23",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-7", // country
+      "validator" => "Laravel",
+      "data" => [
+          "rule" => "in:" . implode(',', config('values.countries'))
+      ]
+	],
 );

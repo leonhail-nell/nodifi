@@ -186,7 +186,7 @@ return array(
     ],
     [
         "id" => "9",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-1", // purchase_price"
@@ -197,7 +197,7 @@ return array(
     ],
     [
         "id" => "10",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-2", // cash_deposit"
@@ -208,7 +208,7 @@ return array(
     ],
     [
         "id" => "11",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-3", // trade_in_amount"
@@ -219,7 +219,7 @@ return array(
     ],
     [
         "id" => "12",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-4", // trade_in_description"
@@ -230,7 +230,7 @@ return array(
     ],
     [
         "id" => "13",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-4", // trade_in_description"
@@ -241,7 +241,7 @@ return array(
     ],
     [
         "id" => "14",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-5", // payout_amount"
@@ -252,7 +252,7 @@ return array(
     ],
     [
         "id" => "15",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-6", // payout_to"
@@ -263,7 +263,7 @@ return array(
     ],
     [
         "id" => "16",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-6", // payout_to"
@@ -274,7 +274,7 @@ return array(
     ],
     [
         "id" => "17",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-7", // required_loan_amount"
@@ -285,7 +285,7 @@ return array(
     ],
     [
         "id" => "18",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-8", // description"
@@ -296,7 +296,7 @@ return array(
     ],
     [
         "id" => "19",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-8", // description"
@@ -307,7 +307,7 @@ return array(
     ],
     [
         "id" => "20",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-9", // condition"
@@ -318,7 +318,7 @@ return array(
     ],
     [
         "id" => "21",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-9", // condition"
@@ -329,7 +329,7 @@ return array(
     ],
     [
         "id" => "22",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-10", // year_of_manufacture"
@@ -340,7 +340,7 @@ return array(
     ],
     [
         "id" => "23",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-11", // make"
@@ -351,7 +351,7 @@ return array(
     ],
     [
         "id" => "24",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-11", // make"
@@ -362,7 +362,7 @@ return array(
     ],
     [
         "id" => "25",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-12", // model"
@@ -373,7 +373,7 @@ return array(
     ],
     [
         "id" => "26",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-12", // model"
@@ -384,7 +384,7 @@ return array(
     ],
     [
         "id" => "27",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-13", // variant"
@@ -395,7 +395,7 @@ return array(
     ],
     [
         "id" => "28",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-13", // variant"
@@ -406,7 +406,7 @@ return array(
     ],
     [
         "id" => "29",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-14", // vin"
@@ -417,7 +417,7 @@ return array(
     ],
     [
         "id" => "30",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-14", // vin"
@@ -428,7 +428,7 @@ return array(
     ],
     [
         "id" => "31",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-15", // hin"
@@ -439,7 +439,7 @@ return array(
     ],
     [
         "id" => "32",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-15", // hin"
@@ -450,7 +450,7 @@ return array(
     ],
     [
         "id" => "33",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-16", // serial_number"
@@ -461,7 +461,7 @@ return array(
     ],
     [
         "id" => "34",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-16", // serial_number"
@@ -472,7 +472,7 @@ return array(
     ],
     [
         "id" => "35",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-17", // engine_number"
@@ -483,7 +483,7 @@ return array(
     ],
     [
         "id" => "36",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-17", // engine_number"
@@ -494,7 +494,7 @@ return array(
     ],
     [
         "id" => "37",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-18", // registration_number"
@@ -505,7 +505,7 @@ return array(
     ],
     [
         "id" => "38",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-18", // registration_number"
@@ -516,7 +516,7 @@ return array(
     ],
     [
         "id" => "39",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-19", // registration_state"
@@ -527,7 +527,7 @@ return array(
     ],
     [
         "id" => "40",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-19", // registration_state"
@@ -538,7 +538,7 @@ return array(
     ],
     [
         "id" => "41",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-20", // nvic"
@@ -549,7 +549,7 @@ return array(
     ],
     [
         "id" => "42",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-20", // nvic"
@@ -560,7 +560,7 @@ return array(
     ],
     [
         "id" => "43",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-21", // transmission"
@@ -571,7 +571,7 @@ return array(
     ],
     [
         "id" => "44",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-21", // transmission"
@@ -582,7 +582,7 @@ return array(
     ],
     [
         "id" => "45",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-22", // fuel_type"
@@ -593,7 +593,7 @@ return array(
     ],
     [
         "id" => "46",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-22", // fuel_type"
@@ -604,7 +604,7 @@ return array(
     ],
     [
         "id" => "47",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-23", // body_type"
@@ -615,7 +615,7 @@ return array(
     ],
     [
         "id" => "48",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-23", // body_type"
@@ -626,7 +626,7 @@ return array(
     ],
     [
         "id" => "49",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-24", // colour"
@@ -637,7 +637,7 @@ return array(
     ],
     [
         "id" => "50",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-24", // colour"
@@ -648,7 +648,7 @@ return array(
     ],
     [
         "id" => "51",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-25", // odometer"
@@ -659,7 +659,7 @@ return array(
     ],
     [
         "id" => "52",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-26", // hours"
@@ -960,6 +960,28 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "80",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-9", // condition
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.conditions'))
+        ]
+    ],
+    [
+        "id" => "81",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-19", // registration_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.states'))
         ]
     ],
 );
