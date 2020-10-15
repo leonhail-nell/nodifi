@@ -1,12 +1,13 @@
 <?php
 
-
 namespace App\Http\Controllers;
 
 use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use App\Http\Helpers\RouteHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 
 class JsonApiController extends JAC
@@ -52,7 +53,12 @@ class JsonApiController extends JAC
         $resourceId = $record->id;
 
         if ($validateType == 'app') {
-            ValidationEngine::validateApplication($record);
+            if ($record instanceof Application)
+            {
+                ValidationEngine::validateApplication($record);
+            }
+            // # if not instance of Application, get the related application instance and pass that as param to the validateApplication
+            ValidationEngine::validateApplication($record->getRelations()['application']);
         } else if ($validateType == 'this') {
             if ($resource == 'applications')
             {
