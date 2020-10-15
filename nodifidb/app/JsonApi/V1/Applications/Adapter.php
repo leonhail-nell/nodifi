@@ -13,13 +13,6 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'applications';
 
-    // overwrote filter function
-    protected function filter($query, Collection $filters)
-    {
-        $resources = new Resources();
-        $query = $resources->groupedResult($query, new Application());
-        $this->filterWithScopes($query, $filters);
-    }
 
     protected function user()
     {

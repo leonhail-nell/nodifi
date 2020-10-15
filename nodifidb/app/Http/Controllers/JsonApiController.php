@@ -13,27 +13,10 @@ class JsonApiController extends JAC
 {
     public function __construct()
     {
-        $origin = request()->headers->get('origin');
-        $method = request()->method();
-        //
-        $routeName = Route::currentRouteName();
-        $noauths = Config::get('business.authscope.api.noauth');
-
-        if(isset($noauths[$origin])) {
-            $accessibleRoutes = $noauths[$origin][$method];
-            if(!in_array($routeName, $accessibleRoutes)) {
-                $this->authenticate();
-            }
-        } else {
-            $middleware = Config::get('business.authscope.api.default');
-            if(array_key_exists($routeName, $middleware)) {
-                $this->middleware($middleware[$routeName]);
-            } else {
-                if (!RouteHelpers::isCLI()) {
-                    $this->authenticate();
-                }
-            }
+        if (!RouteHelpers::isCLI()) {
+            $this->authenticate();
         }
+
     }
 
     // --- HOOKS -------------------------------------------------------------------
