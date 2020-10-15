@@ -24,6 +24,7 @@ class CreateFamTables extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('role_id')->unsigned()->nullable();
+            $table->integer('organisation_id')->unsigned()->nullable();
             $table->string('username', 255)->unique();
             $table->string('email');
             $table->timestamp('email_verified_at')->nullable();
@@ -32,14 +33,38 @@ class CreateFamTables extends Migration
             $table->timestamps();
         });
 
+        Schema::create('organisations', function (Blueprint $table) {
+            $table->integer('id')->primary();
+            $table->string('name');
+            $table->timestamps();
+        });
+
+        Schema::create('themes', function (Blueprint $table) {
+            $table->integer('id')->primary();
+            $table->integer('organisation_id')->nullable();
+            $table->string('name');
+            $table->timestamps();
+            // foreign keys
+            //$table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
+        });
+
         Schema::create('groups', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
+            $table->integer('active_theme_id')->nullable();
             $table->integer('created_by_user_id')->unsigned();
             $table->timestamps();
             // foreign keys
             $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
+        });
+
+        Schema::create('group_theme', function (Blueprint $table) {
+            $table->bigInteger('group_id')->unsigned()->nullable();
+            $table->integer('theme_id')->nullable();
+            // foreign keys
+            $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
+            $table->foreign('theme_id')->references('id')->on('themes')->onDelete('cascade');
         });
 
         Schema::create('group_user', function (Blueprint $table) {
@@ -102,6 +127,9 @@ class CreateFamTables extends Migration
             $table->longText('submission_comments')->nullable();
             $table->string('sale_type', 255)->nullable();
             $table->double('sum_purchase_price', 16)->nullable();
+            $table->string('bank_bsb_number', 255)->nullable();
+            $table->string('bank_account_name', 255)->nullable();
+            $table->string('bank_account_number', 255)->nullable();
             $table->timestamps();
         });
 
@@ -110,6 +138,7 @@ class CreateFamTables extends Migration
             $table->integer('application_id')->nullable();
             $table->string('kind_id', 30)->nullable();
             $table->string('first_name', 40)->nullable();
+            $table->string('middle_name', 40)->nullable();
             $table->string('last_name', 40)->nullable();
             $table->date('date_of_birth')->nullable();
             $table->string('marital_status', 255)->nullable();
@@ -528,6 +557,10 @@ class CreateFamTables extends Migration
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_resets');
         // Schema::dropIfExists('approles'); // ! [FLEX1-569]
+
+        Schema::dropIfExists('organisations');
+        Schema::dropIfExists('themes');
+
         Schema::dropIfExists('group_user');
         Schema::dropIfExists('groups');
 
@@ -537,6 +570,10 @@ class CreateFamTables extends Migration
 
     private function dropForeignKeys()
     {
+        Schema::table('themes', function (Blueprint $table) {
+            $table->dropForeign(['organisation_id']);
+        });
+
         Schema::table('group_user', function (Blueprint $table) {
             $table->dropForeign(['group_id']);
             $table->dropForeign(['user_id']);
@@ -544,6 +581,7 @@ class CreateFamTables extends Migration
 
         Schema::table('groups', function (Blueprint $table) {
             $table->dropForeign(['created_by_user_id']);
+            $table->dropForeign(['active_theme_id']);
         });
 
         Schema::table('applications', function (Blueprint $table) {

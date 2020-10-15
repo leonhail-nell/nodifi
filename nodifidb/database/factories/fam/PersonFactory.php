@@ -19,6 +19,7 @@ use Faker\Generator as Faker;
 $factory->define(Person::class, function (Faker $faker) {
     return [
         'first_name'                       => $faker->firstName,
+        'middle_name'                      => $faker->lastName,
         'last_name'                        => $faker->lastName,
         'date_of_birth'                    => $faker->date(),
         'marital_status'                   => $faker->randomElement(['single', 'married', 'divorced']),
@@ -56,7 +57,6 @@ $factory->afterCreating(Person::class, function ($resource) {
     ]));
 
     // morphToMany
-    $resource->addresses()->save(Helper::makeResource('addresses'));
     $resource->incomes()->save(Helper::makeResource('incomes'));
     $resource->assets()->save(Helper::makeResource('assets'));
     $resource->liabilities()->save(Helper::makeResource('liabilities'));

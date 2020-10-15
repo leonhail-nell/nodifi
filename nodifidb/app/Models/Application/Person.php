@@ -9,6 +9,7 @@ class Person extends Model
     protected $fillable = [
         'kind_id',
         'first_name',
+        'middle_name',
         'last_name',
         'date_of_birth',
         'marital_status',
@@ -52,6 +53,7 @@ class Person extends Model
         'id'                                    => 'integer',
         'kind_id'                               => 'string',
         'first_name'                            => 'string',
+        'middle_name'                           => 'string',
         'last_name'                             => 'string',
         'date_of_birth'                         => 'datetime:Y-m-d',
         'marital_status'                        => 'string',
@@ -98,7 +100,6 @@ class Person extends Model
     {
         return [
             'application'      => null,
-            'addresses'        => null,
             'incomes'          => null,
             'assets'           => null,
             'liabilities'      => null,
@@ -124,15 +125,6 @@ class Person extends Model
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
-    }
-
-    /**
-     * Return addresses attached
-     */
-    public function addresses()
-    {
-        return $this->morphToMany('\App\Models\Application\Address', 'addressable');
-//            ->withPivot('start_date', 'end_date', 'residential_situation'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
     }
 
     /**

@@ -162,21 +162,98 @@ return array(
       "resource" => $resource,
       "strict" => "1",
       "level" => "field",
-      "field_id" => "8-5", // State
+      "field_id" => "8-1", // street_number
       "validator" => "Laravel",
       "data" => [
-          "rule" => "in:" . implode(',', config('values.states'))
+        "rule" => "nullable"
       ]
-  ],
-  [
+    ],
+    [
       "id" => "16",
       "resource" => $resource,
       "strict" => "1",
       "level" => "field",
-      "field_id" => "8-7", // Country
+      "field_id" => "8-2", // street_name
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ]
+    ],
+    [
+      "id" => "17",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-3", // street_type
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ]
+    ],
+    [
+      "id" => "18",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-4", // suburb
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ]
+    ],
+    [
+      "id" => "19",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-5", // state
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ]
+    ],
+    [
+      "id" => "20",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-6", // postcode
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ]
+    ],
+    [
+      "id" => "21",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-7", // country
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ]
+    ],
+    [
+      "id" => "22",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-5", // state
+      "validator" => "Laravel",
+      "data" => [
+          "rule" => "in:" . implode(',', config('values.states'))
+      ]
+	],
+	[
+      "id" => "23",
+      "resource" => $resource,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-7", // country
       "validator" => "Laravel",
       "data" => [
           "rule" => "in:" . implode(',', config('values.countries'))
       ]
-  ],
+	],
 );

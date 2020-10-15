@@ -34,7 +34,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
     // Proxies
     if (!Helpers::isCLI()) {
-        Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run');
+        Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run'); // note: the quote proxy is also used via applications resource. See {id}/quote route
+        Route::post('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
     }
 
     JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
@@ -43,6 +44,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('applications');
             $relation->hasMany('groups');
             $relation->hasOne('role');
+            $relation->hasOne('organisation');
         });
 
         // Reference Objects
@@ -55,6 +57,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         $api->resource('groups')->relationships(function ($relation) {
             $relation->hasMany('users');
             $relation->hasMany('created-by', 'users');
+            $relation->hasMany('themes');
+            $relation->hasOne('active-theme', 'theme');
         });
 
         $api->resource('kinds')->relationships(function ($relation) {
@@ -94,6 +98,16 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('flows');
         })->readOnly();
 
+        $api->resource('organisations')->relationships(function ($relation) {
+            $relation->hasMany('themes');
+            $relation->hasMany('users');
+        })->readOnly();
+
+        $api->resource('themes')->relationships(function ($relation) {
+            $relation->hasOne('organisation');
+            $relation->hasMany('groups');
+        })->readOnly();
+
         // Primary Objects
         // Only allow validation for FAM resources
         // NOTE: Unsure of how this will  affect the relationship routes
@@ -118,8 +132,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('expenses');
                 $relation->hasMany('validations');
             })->routes(function ($applications) {
+			    // Proxies
+			    if (!Helpers::isCLI()) {
+                	$applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
+                }
                 //$applications->get('{record}/validate', 'ValidationController@validateApplication');
-                $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
             });
 
             $api->resource('loans')->relationships(function ($relation) {
@@ -135,7 +152,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
             $api->resource('people')->relationships(function ($relation) {
                 $relation->hasOne('application');
-                $relation->hasMany('addresses');
                 $relation->hasMany('incomes');
                 $relation->hasMany('assets');
                 $relation->hasMany('liabilities');
