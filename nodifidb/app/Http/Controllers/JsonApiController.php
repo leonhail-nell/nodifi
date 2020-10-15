@@ -58,6 +58,8 @@ class JsonApiController extends JAC
     {
         $validate = config('models.validate');
         $resource = config('models.validate.resource');
+        $validateType = config('models.validate.type');
+
         $allowedResources = ValidationEngine::getValidatableResources();
 
         if (!isset($validate) && !in_array($resource, $allowedResources)) return;
@@ -66,10 +68,17 @@ class JsonApiController extends JAC
 
         $resourceId = $record->id;
 
-        if ($resource == 'applications') {
+        if ($validateType == 'app') {
             ValidationEngine::validateApplication($record);
-        } else {
-            $application = $record->application()->first();
+        } else if ($validateType == 'this') {
+            if ($resource == 'applications')
+            {
+                $application = $record;
+            }
+            else
+            {
+                $application = $record->application()->first();
+            }
             ValidationEngine::validateResource($application, $resource, $resourceId);
         }
     }
