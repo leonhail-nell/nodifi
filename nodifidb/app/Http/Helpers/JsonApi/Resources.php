@@ -26,15 +26,6 @@ class Resources
         }
     }
 
-    public function groupedResult($query, $model)
-    {
-        if(count($this->groupIds) > 0) {
-            $query = $this->query($query, $model, $this->groupIds);
-        }
-
-        return $query;
-    }
-
     private function query($query, $model, $groupIds)
     {
         if($model instanceof Application)
@@ -45,41 +36,6 @@ class Resources
             $query = $query->whereIn('id', $groupIds);
 
         return $query;
-    }
-
-    /*
-     *  For Validations of POST, PATCH and DELETE
-     * */
-
-    public function validateGroup(ResourceObject $resource)
-    {
-        $relGroups = collect($resource->getRelationships()['groups']['data'])->map(function ($group) {
-            return (integer) $group['id'];
-        });
-
-        // Make sure a role exists before we retrieve it. This may not be
-        // needed once the API validation component is complete.
-        $role = '';
-        if (request() &&
-            request()->user() &&
-            request()->user()->role &&
-            request()->user()->role->name) {
-                $role = request()->user()->role->name;
-        }
-
-        if($role !== 'tenant_manager') {
-            foreach($relGroups as $rg) {
-                if(!in_array($rg, $this->groupIds)) {
-                    $error = Error::create([
-                        'title' => 'Unprocessable Entity',
-                        'detail' => 'Invalid group resource relationship(s).',
-                        'status' => 422
-                    ]);
-
-                    throw new JsonApiException($error, 422);
-                }
-            }
-        }
     }
 
     static function getConfig($name)
