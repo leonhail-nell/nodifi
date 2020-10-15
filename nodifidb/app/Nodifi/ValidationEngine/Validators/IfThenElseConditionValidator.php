@@ -131,7 +131,7 @@ use Illuminate\Support\Facades\Config;
  */
 class IfThenElseConditionValidator extends Validator implements ValidatorInterface
 {
-    private $message = '';
+    protected $message = '';
 
     private $booleanFunctions = [
         'and' => 'and',

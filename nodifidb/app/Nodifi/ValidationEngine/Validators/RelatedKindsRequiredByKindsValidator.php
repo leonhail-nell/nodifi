@@ -13,7 +13,7 @@ use App\Models\Application\Kind;
  */
 class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidator implements ValidatorInterface
 {
-    private $message = '';
+    protected $message = '';
 
     public function validate($record, $validation_rule): bool
     {
@@ -22,7 +22,7 @@ class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidat
 
         $related_record_kinds = implode(',', $this->data['related']['kinds']);
         $this->message = $this->makeMessage($passed, "{$this->resource} of kind '{$record->kind()->first()->name}' must have {$this->descMinMax()} {$this->relationship} with 1 of these kinds: {$this->getRelatedKindsNames()}.");
-         
+
         return $passed;
     }
 
@@ -30,22 +30,22 @@ class RelatedKindsRequiredByKindsValidator extends RelatedRequiredByKindsValidat
     {
         return $this->message;
     }
-	
+
     // from parent class (RelatedRequiredValidator). Called in parent class.
-    
+
     protected function getRelatedRecords($record)
     {
         $related_record_kinds = $this->data['related']['kinds'];
 
         return $record->{$this->relationship}()->whereIn('kind_id', $related_record_kinds)->get();
     }
-    
+
     protected function getRelatedKindsNames() {
-	    
+
 	    $kinds = Kind::whereIn('id', $this->data['related']['kinds'])->pluck('name')->toArray();
-	    
+
 	    $wrappedKinds = array_map(function ($kind) { return "'".$kind."'"; }, $kinds);
-	    
+
 	    return implode(', ', $wrappedKinds);
     }
 }

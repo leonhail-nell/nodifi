@@ -7,7 +7,7 @@ use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 class LaravelValidator extends Validator implements ValidatorInterface
 {
-    private $message = '';
+    protected $message = '';
 
     protected $data;
     protected $resource;
