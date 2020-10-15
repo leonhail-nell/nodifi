@@ -41,6 +41,6 @@ class Adapter extends BaseAdapter
 
     protected function activeTheme()
     {
-        return $this->hasOne();
+        return $this->belongsTo();
     }
 }
