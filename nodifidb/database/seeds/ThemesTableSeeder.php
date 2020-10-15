@@ -28,6 +28,13 @@ class ThemesTableSeeder extends Seeder
 
     private function data()
     {
+
+    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE ARRAY.
+    //
+    // Existing ids must not shift 
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+	    
         return array(
             [
                 'id'              => 1,
