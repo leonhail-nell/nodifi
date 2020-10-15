@@ -405,4 +405,15 @@ return array(
             "rule" => "nullable"
         ]
     ],
+	[
+        "id" => "28",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.relationships'))
+        ]
+    ],
 );

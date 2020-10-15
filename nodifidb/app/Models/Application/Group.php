@@ -24,11 +24,12 @@ class Group extends Model
      * @var array
      */
     protected $casts = [
-        'id'         => 'integer',
-        'name'       => 'string',
-        'slug'       => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
+        'id'              => 'integer',
+        'name'            => 'string',
+        'slug'            => 'string',
+        'active_theme_id' => 'integer',
+        'created_at'      => 'datetime',
+        'updated_at'      => 'datetime',
     ];
 
     // default `type`
@@ -50,6 +51,8 @@ class Group extends Model
             'users'        => null,
             'applications' => null,
             'createdBy'    => 'created-by',
+            'themes'       => null,
+            'activeTheme'  => 'active-theme'
         ];
     }
 
@@ -71,6 +74,16 @@ class Group extends Model
     public function createdBy()
     {
         return $this->belongsTo('\App\User', 'created_by_user_id');
+    }
+
+    public function themes()
+    {
+        return $this->belongsToMany('\App\Models\Application\Theme', 'group_theme');
+    }
+
+    public function activeTheme()
+    {
+        return $this->belongsTo('\App\Models\Application\Theme');
     }
 
     public static function foreignKeyName()

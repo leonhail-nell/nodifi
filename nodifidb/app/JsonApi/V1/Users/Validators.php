@@ -10,33 +10,4 @@ class Validators extends BaseValidators
 {
     protected $resourceType = 'users';
 
-    /*
-     *  Custom messages
-     *
-     * */
-
-    protected $messages = [
-        'groups.required' => 'Group resource relationship is required.'
-    ];
-
-    protected $blacklistedFilteringParameters = [
-        'password',
-    ];
-
-    // Overwrote rules becuase of Custom rules
-    protected function rules($record = null): array
-    {
-        $id = ($record) ? $record->id : null;
-
-        return array_merge($this->rules, [
-            'username' => [
-                'required',
-                Rule::unique('users')->ignore($id),
-            ],
-            'groups' => [
-                'required',
-                new HasMany('groups'),
-            ],
-        ]);
-    }
 }

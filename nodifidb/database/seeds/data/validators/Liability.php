@@ -597,7 +597,7 @@ return array(
     ],
     [
         "id" => "35",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-1", // amount_financed"
@@ -608,7 +608,7 @@ return array(
     ],
     [
         "id" => "36",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-2", // amount_owing"
@@ -619,7 +619,7 @@ return array(
     ],
     [
         "id" => "37",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-2", // amount_owing"
@@ -630,7 +630,7 @@ return array(
     ],
     [
         "id" => "38",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-3", // credit_limit"
@@ -641,7 +641,7 @@ return array(
     ],
     [
         "id" => "39",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-4", // description_other"
@@ -652,7 +652,7 @@ return array(
     ],
     [
         "id" => "40",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-4", // description_other"
@@ -663,7 +663,7 @@ return array(
     ],
     [
         "id" => "41",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-5", // end_date"
@@ -674,7 +674,7 @@ return array(
     ],
     [
         "id" => "42",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-6", // financial_institution"
@@ -685,7 +685,7 @@ return array(
     ],
     [
         "id" => "43",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-6", // financial_institution"
@@ -696,7 +696,7 @@ return array(
     ],
     [
         "id" => "44",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-7", // interest_rate"
@@ -707,7 +707,7 @@ return array(
     ],
     [
         "id" => "45",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-8", // liability_description"
@@ -718,7 +718,7 @@ return array(
     ],
     [
         "id" => "46",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-8", // liability_description"
@@ -729,7 +729,7 @@ return array(
     ],
     [
         "id" => "47",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-8", // liability_description"
@@ -740,7 +740,7 @@ return array(
     ],
     [
         "id" => "48",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-9", // loan_account_number"
@@ -751,7 +751,7 @@ return array(
     ],
     [
         "id" => "49",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-9", // loan_account_number"
@@ -762,7 +762,7 @@ return array(
     ],
     [
         "id" => "50",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-10", // mortgage_structure"
@@ -773,7 +773,7 @@ return array(
     ],
     [
         "id" => "51",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-10", // mortgage_structure"
@@ -784,7 +784,7 @@ return array(
     ],
     [
         "id" => "52",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-11", // other_institution"
@@ -795,7 +795,7 @@ return array(
     ],
     [
         "id" => "53",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-11", // other_institution"
@@ -806,7 +806,7 @@ return array(
     ],
     [
         "id" => "54",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-12", // to_be_paid_out"
@@ -817,7 +817,7 @@ return array(
     ],
     [
         "id" => "55",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-12", // to_be_paid_out"
@@ -828,7 +828,7 @@ return array(
     ],
     [
         "id" => "56",
-        "resource" => "$resource",
+        "resource" => $resource,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-12", // to_be_paid_out"
@@ -975,6 +975,28 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "70",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.financial_institutions'))
+        ]
+    ],
+    [
+        "id" => "71",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.mortgage_structures'))
         ]
     ],
 );
