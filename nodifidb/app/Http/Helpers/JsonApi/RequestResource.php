@@ -2,13 +2,13 @@
 
 namespace App\Http\Helpers\JsonApi;
 
-use CloudCreativity\LaravelJsonApi\Http\Requests\CreateResource;
+use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
 
 class RequestResource
 {
     private $data = [];
 
-    public function __construct(CreateResource $request)
+    public function __construct(ValidatedRequest $request)
     {
         $body = $request->all();
         $this->data = $body['data'];

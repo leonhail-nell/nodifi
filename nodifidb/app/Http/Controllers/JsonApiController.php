@@ -42,7 +42,21 @@ class JsonApiController extends JAC
     // https://laravel-json-api.readthedocs.io/en/latest/basics/controllers/
 
     // runs this before the record is created
-    protected function creating($request)
+    protected function creating($request) {
+        $this->runRequestValidations($request);
+    }
+
+    // runs this before the record is updated
+    protected function updating($record, $request) {
+        $this->runRequestValidations($request);
+    }
+
+    // runs this before the record is deleted
+    // protected function deleting($record, $request) {
+    //     $this->runRequestValidations($record);
+    // }
+
+    private function runRequestValidations($request)
     {
         $error = ValidationEngine::validateRequest($request);
 
@@ -64,7 +78,7 @@ class JsonApiController extends JAC
     }
 
     // runs this before the record is updated
-    protected function updating($record, $request) {
+    protected function updated($record, $request) {
         $this->runValidations($record);
     }
 

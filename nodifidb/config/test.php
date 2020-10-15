@@ -130,6 +130,10 @@ return [
 			'command' => 'phpunit tests\Feature\Api\StrictRulesTest.php',
 			'settings' => []
 		],
+		'api-strict-related-required' => [
+			'command' => 'phpunit tests\Feature\Api\StrictRelatedRequiredTest.php',
+			'settings' => []
+		],
 
 	],
 
