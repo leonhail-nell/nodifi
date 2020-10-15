@@ -4,8 +4,10 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Models\Application\Field;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
+use App\Nodifi\ValidationEngine\Validators\Validator as BaseValidator;
+use Illuminate\Support\Facades\Validator;
 
-class LaravelValidator extends Validator implements ValidatorInterface
+class LaravelValidator extends BaseValidator implements ValidatorInterface
 {
     protected $message = '';
 
