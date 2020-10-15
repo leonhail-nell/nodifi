@@ -44,6 +44,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('applications');
             $relation->hasMany('groups');
             $relation->hasOne('role');
+            $relation->hasOne('organisation');
         });
 
         // Reference Objects

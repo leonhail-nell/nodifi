@@ -43,7 +43,7 @@ class Organisation extends Model
 
     public function users()
     {
-        return $this->belongsToMany('\App\User', 'organisation_user');
+        return $this->hasMany('\App\User');
     }
 
     public function getCasts()
