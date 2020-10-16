@@ -3,7 +3,6 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Group;
-use App\User;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
@@ -21,9 +20,9 @@ $factory->afterCreating(Group::class, function ($resource) {
     // hasMany
     $resource->applications()->save(Helper::makeResource('applications'));
     $resource->users()->save(Helper::makeResource('users'));
-    $resource->themes()->save(Helper::makeResource('themes'));
+    $resource->themes()->save(Helper::getRandomRecords('themes'));
 
-    $resource->activeTheme()->save(Helper::makeResource('themes'));
+    $resource->activeTheme()->associate(Helper::getRandomRecords('themes'));
 
     $resource->save();
 });
