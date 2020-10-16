@@ -12,7 +12,8 @@ $factory->define(Application::class, function (Faker $faker) {
 $factory->afterCreating(Application::class, function($resource) {
 
     // belongsTo
-    $resource->user()->associate(Helper::makeResource('users'));
+    $resource->creator()->associate(Helper::makeResource('users'));
+    $resource->users()->associate(Helper::makeResource('users'));
     $resource->group()->associate(Helper::makeResource('groups'));
 
     // hasOne

@@ -75,7 +75,7 @@ class User extends Authenticatable
 
     public function applications()
     {
-        return $this->hasMany('\App\Models\Application\Application', 'user_id', 'id');
+        return $this->hasMany('\App\Models\Application\Application', 'created_by_user_id', 'id');
     }
 
     public function role()

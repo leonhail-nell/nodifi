@@ -16,7 +16,7 @@ class Adapter extends BaseAdapter
     {
         $user = (config('app.env') == 'production') ? Auth::user() : Resources::getModel('users')::first();
 
-        $group->createdBy()->associate($user);
+        $group->creator()->associate($user);
     }
 
     protected function users()
@@ -29,7 +29,7 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function createdBy()
+    protected function creator()
     {
         return $this->hasOne();
     }

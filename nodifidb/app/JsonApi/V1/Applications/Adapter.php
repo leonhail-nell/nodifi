@@ -8,15 +8,29 @@ use App\Models\Application\Application;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'applications';
 
-
-    protected function user()
+    protected function creating(Application $application)
     {
-        return $this->belongsTo('user');
+        $user = (config('app.env') == 'production') ? Auth::user() : Resources::getModel('users')::first();
+
+        $application->creator()->associate($user);
+        $application->users()->save($user);
+    }
+
+    protected function creator()
+    {
+        //return $this->belongsTo('user');
+        return $this->belongsTo();
+    }
+
+    protected function users()
+    {
+        return $this->hasMany();
     }
 
     protected function group()

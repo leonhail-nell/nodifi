@@ -56,7 +56,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('groups')->relationships(function ($relation) {
             $relation->hasMany('users');
-            $relation->hasMany('created-by', 'users');
+            $relation->hasMany('creator', 'users');
             $relation->hasMany('themes');
             $relation->hasOne('active-theme', 'theme');
         });
