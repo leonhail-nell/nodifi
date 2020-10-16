@@ -74,12 +74,11 @@ abstract class ValidationEngine
         Log::debug('in ValidationEngine::validateApplication(' . $application->id . ')');
 
         // Foreach member of an application.
-        foreach (self::$validatableResources as $resource) {
-            // Validate the resource.
-            if ($resource == 'applications') {
-                self::validateResource($application, $resource, $application->id);
-            }
-            self::validateResource($application, $resource);
+        foreach (self::$validatableResources as $resource)
+        {
+            $resourceId = ($resource == 'applications') ? $application->id : 0;
+
+            self::validateResource($application, $resource, $resourceId);
         }
 
         // Get all validation data for the application.
@@ -116,7 +115,8 @@ abstract class ValidationEngine
             ->get();
 
         // For each validation rule.
-        foreach ($validationRules as $validationRule) {
+        foreach ($validationRules as $validationRule)
+        {
             // Get the validator.
             $validator = self::createValidatorFromRule($validationRule);
 
@@ -132,22 +132,21 @@ abstract class ValidationEngine
             }
 
             // Get the records we want to validate.
-            if (!$resourceId) {
-                if ($resource == 'applications')
-                {
-                    $records = $eloquentClass::where('id', $application->id)->get();
+            if (!$resourceId) // validates all resource records
+            {
+                if ($resource == 'applications') {
+                    $records = $eloquentClass::get();
                 }
-                else
-                {
+                else {
                     $records = $eloquentClass::where('application_id', $application->id)->get();
                 }
-            } else {
-                if ($resource == 'applications')
-                {
+            }
+            else // validates specific record
+            {
+                if ($resource == 'applications') {
                     $records = $eloquentClass::where('id', $resourceId)->get();
                 }
-                else
-                {
+                else {
                     $records = $eloquentClass::where('application_id', $application->id)->where('id', $resourceId)->get();
                 }
             }
