@@ -702,4 +702,37 @@ return array(
             "rule" => "in:" . implode(',', config('values.sale_types'))
         ]
     ],
+    [
+        "id" => "63",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-1", // lead_purpose
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes"
+        ]
+    ],
+    [
+        "id" => "64",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-4", // requested_payment_frequency
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes"
+        ]
+    ],
+    [
+        "id" => "65",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-18", // sale_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes"
+        ]
+    ],
 );
