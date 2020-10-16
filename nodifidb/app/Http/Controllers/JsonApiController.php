@@ -84,12 +84,10 @@ class JsonApiController extends JAC
             $application = $record;
         }
         else {
-            $relations = $record->getRelations();
+            $application = $record->application()->first();
 
             // check if record has related application
-            if (!isset($relations['application'])) abort(400, "Resource does not contain required application relationship. Cannot validate.");
-
-            $application = $relations['application'];
+            if (is_null($application)) abort(400, "Resource does not contain required application relationship. Cannot validate.");
         }
 
 
