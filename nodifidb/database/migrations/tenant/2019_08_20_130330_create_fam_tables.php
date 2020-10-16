@@ -97,19 +97,11 @@ class CreateFamTables extends Migration
         Schema::create('applications', function (Blueprint $table) {
             $table->increments('id');
             $table->string('guid', 64)->nullable();
-            $table->bigInteger('group_id')->unsigned();
-            $table->bigInteger('created_by_user_id')->nullable();
+            $table->bigInteger('group_id')->unsigned()->nullable();
+            $table->bigInteger('user_id')->nullable();
             $table->timestamps();
 
             $table->foreign('group_id')->references('id')->on('groups');
-        });
-
-        Schema::create('application_user', function (Blueprint $table) {
-            $table->integer('application_id')->unsigned();
-            $table->integer('user_id')->unsigned();
-            // foreign keys
-            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
         Schema::create('loans', function (Blueprint $table) {
