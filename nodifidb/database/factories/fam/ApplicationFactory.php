@@ -6,9 +6,7 @@ use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Application::class, function (Faker $faker) {
-    return [
-        'guid' => $faker->uuid,
-    ];
+    return [];
 });
 
 $factory->afterCreating(Application::class, function($resource) {

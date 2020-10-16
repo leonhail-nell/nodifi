@@ -5,6 +5,7 @@ namespace Tests\Feature\Api;
 use Tests\ApiTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\DB;
 
@@ -12,7 +13,7 @@ class NonStrictRulesTest extends ApiTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
@@ -32,14 +33,18 @@ class NonStrictRulesTest extends ApiTestCase
     private $_scenarioExpectation;
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
@@ -47,10 +52,10 @@ class NonStrictRulesTest extends ApiTestCase
 
     public function testValidate()
     {
-            $this->_scenario = 1;
-                $this->createRule();
+        $this->_scenario = 1;
+        $this->createRule();
 
-        $this->description("Tests the validate=1 API query parameter using Sample Validator: \n" . json_encode($this->rule, JSON_PRETTY_PRINT));
+        $this->description("Tests the validate=this API query parameter using Sample Validator: \n" . json_encode($this->rule, JSON_PRETTY_PRINT));
 
         $this->runFirstScenario('get');
         $this->runFirstScenario('patch');
@@ -59,8 +64,8 @@ class NonStrictRulesTest extends ApiTestCase
 
     public function testWithoutValidate()
     {
-            $this->_scenario = 2;
-                $this->createRule();
+        $this->_scenario = 2;
+        $this->createRule();
 
         $this->description("Tests that non-strict rules aren't run without the validate=1 query parameter");
 
@@ -71,10 +76,10 @@ class NonStrictRulesTest extends ApiTestCase
 
     public function testValidateIncludeValidations()
     {
-            $this->_scenario = 3;
+        $this->_scenario = 3;
         $this->createRule();
 
-        $this->description("Tests if both validate=1 and include=validations query parameters in a single request will work.");
+        $this->description("Tests if both validate=this and include=validations query parameters in a single request will work.");
 
         $this->runThirdScenario('get');
         $this->runThirdScenario('patch');
@@ -85,9 +90,7 @@ class NonStrictRulesTest extends ApiTestCase
     {
         $this->_scenario = 4;
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table('validation_rules')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        CommonHelpers::truncateTable('validation-rules');
 
         $this->artisan('tenants:seed', [
             '--tenants' => $this->tenant['id'],
@@ -113,7 +116,8 @@ class NonStrictRulesTest extends ApiTestCase
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -150,9 +154,11 @@ class NonStrictRulesTest extends ApiTestCase
         // we expect that it'll only have one validations
         $recordValidation = $record->validations()->first();
         $includedValidations = isset($content->included) ?
-            array_filter($content->included, function($resource) { return $resource->type == 'validations'; }) :
+            array_filter($content->included, function ($resource) {
+                return $resource->type == 'validations';
+            }) :
             null;
-        $includedValidations = array_map(function($validation) {
+        $includedValidations = array_map(function ($validation) {
             return ['id' => $validation->id, 'attributes' => $validation->attributes];
         }, $includedValidations);
         $includedValidation = array_pop($includedValidations);
@@ -190,9 +196,11 @@ class NonStrictRulesTest extends ApiTestCase
         $recordValidations = $record->validations()->select('id', 'passed', 'message')->get();
 
         $includedValidations = isset($content->included) ?
-            array_filter($content->included, function($resource) { return $resource->type == 'validations'; }) :
+            array_filter($content->included, function ($resource) {
+                return $resource->type == 'validations';
+            }) :
             null;
-        $includedValidations = array_map(function($validation) {
+        $includedValidations = array_map(function ($validation) {
             return ['id' => $validation->id];
         }, $includedValidations);
 
@@ -232,7 +240,7 @@ class NonStrictRulesTest extends ApiTestCase
     {
         switch ($this->_scenario) {
             case 1:
-                $params = 'validate=1';
+                $params = 'validate=this';
                 break;
 
             case 2:
@@ -241,7 +249,7 @@ class NonStrictRulesTest extends ApiTestCase
 
             case 3:
             case 4:
-                $params = 'validate=1&include=validations';
+                $params = 'validate=this&include=validations';
                 break;
 
             default:
@@ -279,7 +287,9 @@ class NonStrictRulesTest extends ApiTestCase
         $this->scenario("[$method] Request on Asset Resource");
 
         $validations = isset($content->data) ? $content->data->relationships->validations->data : null;
-        $validations = array_map(function($validation) { return $validation->id; }, $validations);
+        $validations = array_map(function ($validation) {
+            return $validation->id;
+        }, $validations);
         $defaultDebug = [
             'endpoint' => "[$method] " . $this->endpoint(),
             // 'request_body' => $this->body,
@@ -306,19 +316,17 @@ class NonStrictRulesTest extends ApiTestCase
     private function createRule()
     {
         // NOTE - Clean validation_rules so we'll only have one rule
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table('validation_rules')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        CommonHelpers::truncateTable('validation-rules');
 
         $validationRules = Resources::getModel('validation-rules');
         $rule = new $validationRules();
 
         $rule->id        = 'test-29';
-        $rule->resource     = 'assets';
-        $rule->strict       = 0;
-        $rule->level        = 'record';
-        $rule->validator    = 'Sample';
-        $rule->data         = [];
+        $rule->resource  = 'assets';
+        $rule->strict    = 0;
+        $rule->level     = 'record';
+        $rule->validator = 'Sample';
+        $rule->data      = [];
 
         $rule->save();
 
@@ -344,9 +352,8 @@ class NonStrictRulesTest extends ApiTestCase
         $record = FactoryHelpers::makeResource('assets');
         $record->application()->associate($application)->save();
 
-        if ($updateData)
-        {
-            foreach($updateData as $field => $value) {
+        if ($updateData) {
+            foreach ($updateData as $field => $value) {
                 $record->$field = $value;
             }
 
