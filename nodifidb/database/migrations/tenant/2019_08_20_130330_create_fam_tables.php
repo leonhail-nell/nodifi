@@ -49,7 +49,7 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('groups', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->increments('id');
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
             $table->integer('active_theme_id')->nullable();
@@ -60,7 +60,7 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('group_theme', function (Blueprint $table) {
-            $table->bigInteger('group_id')->unsigned()->nullable();
+            $table->integer('group_id')->unsigned()->nullable();
             $table->integer('theme_id')->nullable();
             // foreign keys
             $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
@@ -68,7 +68,7 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('group_user', function (Blueprint $table) {
-            $table->bigInteger('group_id')->unsigned();
+            $table->integer('group_id')->unsigned();
             $table->integer('user_id')->unsigned();
             // foreign keys
             $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
@@ -97,7 +97,7 @@ class CreateFamTables extends Migration
         Schema::create('applications', function (Blueprint $table) {
             $table->increments('id');
             $table->string('guid', 64)->nullable();
-            $table->bigInteger('group_id')->unsigned();
+            $table->integer('group_id')->unsigned();
             $table->integer('created_by_user_id')->unsigned()->nullable();
             $table->timestamps();
 

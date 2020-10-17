@@ -1,12 +1,13 @@
 <?php
 
 use Illuminate\Database\Seeder;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 
 class FlowStepStatusSeeder extends Seeder
 {
     public function run()
     {
-        $application = (new App\Models\Application\Application())->save();
+        $application = (new App\Models\Application\Application())->group()->associate(Helper::makeResource('groups'))->save();
 
         $flow = App\Models\Flex\Flow::find(1);
         $flow_status = new App\Models\Flex\FlowStatus();

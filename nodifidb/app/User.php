@@ -56,6 +56,7 @@ class User extends Authenticatable
     public function getRelated()
     {
         return [
+            'createdApplications' => 'created-applications',
             'applications' => null,
             'groups' => null,
             'role' => null,
@@ -73,9 +74,14 @@ class User extends Authenticatable
         return $this->where('username', $username)->first();
     }
 
-    public function applications()
+    public function createdApplications()
     {
         return $this->hasMany('\App\Models\Application\Application', 'created_by_user_id', 'id');
+    }
+
+    public function applications()
+    {
+        return $this->belongsToMany('\App\Models\Application\Application', 'application_user');
     }
 
     public function role()

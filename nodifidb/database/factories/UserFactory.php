@@ -17,7 +17,7 @@ $factory->define(User::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(User::class, function ($resource) {
-
+    $resource->createdApplications()->save(Helper::makeResource('applications'));
     $resource->applications()->save(Helper::makeResource('applications'));
     $resource->role()->associate(Helper::makeResource('roles'));
     $resource->groups()->save(Helper::makeResource('groups'));
