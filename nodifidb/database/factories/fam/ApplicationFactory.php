@@ -9,11 +9,15 @@ $factory->define(Application::class, function (Faker $faker) {
     return [];
 });
 
+$factory->afterMaking(Application::class, function($resource) {
+    $resource->group()->associate(Helper::makeResource('groups'));
+});
+
 $factory->afterCreating(Application::class, function($resource) {
 
     // belongsTo
-    $resource->user()->associate(Helper::makeResource('users'));
-    $resource->group()->associate(Helper::makeResource('groups'));
+    $resource->creator()->associate(Helper::makeResource('users'));
+    $resource->users()->save(Helper::makeResource('users'));
 
     // hasOne
     $resource->loan()->save(Helper::makeResource('loans'));

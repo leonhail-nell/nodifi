@@ -5,7 +5,7 @@ namespace Tests\Unit\FAM;
 use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\FactoryHelpers;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
@@ -133,7 +133,7 @@ class ValidationOKTest extends TenancyTestCase
     public function testValidations()
     {
         $app = new Application();
-        $app->save();
+        $app->group()->associate(Helper::makeResource('groups'))->save();
 
         foreach($this->resources as $resourceConfig) {
         	$result = self::runResourceValidations($app, $resourceConfig, $this->debug);
