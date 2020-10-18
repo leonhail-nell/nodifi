@@ -16,16 +16,20 @@ class Adapter extends BaseAdapter
 
     protected function creating(Application $application)
     {
-        $user = (config('app.env') == 'production') ? Auth::user() : Resources::getModel('users')::first();
-
-        $application->creator()->associate($user);
+        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user(); // phpunit tests omi
+        
+        if ($user) {
+        	$application->creator()->associate($user);
+        }
     }
 
     protected function created(Application $application)
     {
-        $user = (config('app.env') == 'production') ? Auth::user() : Resources::getModel('users')::first();
+        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
 
-        $application->users()->save($user);
+        if ($user) {
+        	$application->users()->save($user);
+        }
     }
 
     protected function creator()
