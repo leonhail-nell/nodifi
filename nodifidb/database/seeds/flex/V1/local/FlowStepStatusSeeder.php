@@ -7,7 +7,8 @@ class FlowStepStatusSeeder extends Seeder
 {
     public function run()
     {
-        $application = (new App\Models\Application\Application())->group()->associate(Helper::makeResource('groups'))->save();
+        $application = new App\Models\Application\Application();
+        $application->group()->associate(Helper::makeResource('groups'))->save();
 
         $flow = App\Models\Flex\Flow::find(1);
         $flow_status = new App\Models\Flex\FlowStatus();

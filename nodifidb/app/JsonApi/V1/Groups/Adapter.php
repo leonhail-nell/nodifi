@@ -17,6 +17,7 @@ class Adapter extends BaseAdapter
         $user = (config('app.env') == 'production') ? Auth::user() : Resources::getModel('users')::first();
 
         $group->creator()->associate($user);
+        $group->save();
     }
 
     protected function users()
