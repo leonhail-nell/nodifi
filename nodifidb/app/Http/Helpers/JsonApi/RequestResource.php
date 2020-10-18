@@ -47,6 +47,6 @@ class RequestResource
             }
         }
 
-        return ($output && $name) ? $output[$name] : $output;
+        return ($output && $name) ? ($output[$name] ?? []) : $output;
     }
 }
