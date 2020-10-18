@@ -132,6 +132,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('liabilities');
                 $relation->hasMany('expenses');
                 $relation->hasMany('validations');
+                $relation->hasOne('creator');
+                $relation->hasMany('users');
             })->routes(function ($applications) {
 			    // Proxies
 			    if (!Helpers::isCLI()) {
