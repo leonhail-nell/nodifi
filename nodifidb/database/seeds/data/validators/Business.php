@@ -146,7 +146,7 @@ return array(
     [
         "id" => "8",
         "resource" => $resource,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "5-1", // business_legal_name"
         "validator" => "Laravel",
@@ -267,7 +267,7 @@ return array(
     [
         "id" => "19",
         "resource" => $resource,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "5-6", // nature_of_business"
         "validator" => "Laravel",
@@ -578,6 +578,39 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ],
+    [
+        "id" => "48",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-10", // deposit_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "49",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-11", // last_tax_return_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "50",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-12", // cash_flow_forecast_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
         ]
     ],
 );

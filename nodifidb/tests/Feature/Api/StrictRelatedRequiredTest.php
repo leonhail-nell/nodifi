@@ -103,7 +103,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
             'request_body' => $this->body,
             'exception' => $content->exception ?? 'none',
             'message' => $content->message ?? 'none',
-            'content' => mb_strimwidth(json_encode($content, JSON_PRETTY_PRINT), 0, 200, "..."),
+            'content' => CommonHelpers::limitStrLen(json_encode($content, JSON_PRETTY_PRINT)),
         ]);
 
         $this->log();
@@ -135,7 +135,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
             'request_body' => $this->body,
             'exception' => $content->exception ?? 'none',
             'message' => $content->message ?? 'none',
-            'content' => mb_strimwidth(json_encode($content, JSON_PRETTY_PRINT), 0, 200, "..."),
+            'content' => CommonHelpers::limitStrLen(json_encode($content, JSON_PRETTY_PRINT)),
         ]);
 
         $this->log();
@@ -180,7 +180,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
             'request_body' => $this->body,
             'exception' => $content->exception ?? 'none',
             'message' => $content->message ?? 'none',
-            'content' => mb_strimwidth(json_encode($content, JSON_PRETTY_PRINT), 0, 200, "..."),
+            'content' => CommonHelpers::limitStrLen(json_encode($content, JSON_PRETTY_PRINT)),
         ]);
 
         $this->log();
@@ -210,7 +210,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
             'request_body' => $this->body,
             'exception' => $content->exception ?? 'none',
             'message' => $content->message ?? 'none',
-            'content' => mb_strimwidth(json_encode($content, JSON_PRETTY_PRINT), 0, 200, "..."),
+            'content' => CommonHelpers::limitStrLen(json_encode($content, JSON_PRETTY_PRINT)),
         ]);
 
         $this->log();
@@ -242,7 +242,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
             'request_body' => $this->body,
             'exception' => $content->exception ?? 'none',
             'message' => $content->message ?? 'none',
-            'content' => mb_strimwidth(json_encode($content, JSON_PRETTY_PRINT), 0, 200, "..."),
+            'content' => CommonHelpers::limitStrLen(json_encode($content, JSON_PRETTY_PRINT)),
         ]);
 
         $this->log();

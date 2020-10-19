@@ -984,4 +984,26 @@ return array(
             "rule" => "in:" . implode(',', config('values.states'))
         ]
     ],
+    [
+        "id" => "82",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-9", // condition
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "83",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-19", // registration_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
 );
