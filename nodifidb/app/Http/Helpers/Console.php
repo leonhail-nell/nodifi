@@ -69,7 +69,7 @@ class Console
     public static function h2($string, $alwaysOutput=true) {
 
 		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
-		Console::log($string, $alwaysOutput);
+		Console::info($string, $alwaysOutput);
 		Console::log("--------------------------------------------------------------------------------", $alwaysOutput);
 
     }
@@ -128,7 +128,7 @@ class Console
         self::info("Expected Result: $expectedResult", $debug);
         self::assertion("Unit Test Result", ($result == $expectedResult), $debug);
 	}
-	
+
 	public static function logValidationsPassedResult($result, $expectedResult, $debug = false)
 	{
 		if (!$result) {
@@ -148,7 +148,7 @@ class Console
         self::info(" - Validator Result: $result", $debug);
         self::assertion(" - Unit Test Result: ", ($result == $expectedResult), $debug);
 	}
-	
+
 	public static function logValidationsMessageResult($resultMessage, $expectedMessage, $debug = false)
 	{
         self::info("validations.message", $debug);

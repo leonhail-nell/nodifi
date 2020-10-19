@@ -29,6 +29,11 @@ class Adapter extends BaseAdapter
     }
 
     // relationships
+    protected function createdApplications()
+    {
+        return $this->hasMany();
+    }
+
     protected function applications()
     {
         return $this->hasMany();

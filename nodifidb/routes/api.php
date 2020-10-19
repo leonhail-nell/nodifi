@@ -41,6 +41,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
 
         $api->resource('users')->relationships(function ($relation) {
+            $relation->hasMany('created-applications');
             $relation->hasMany('applications');
             $relation->hasMany('groups');
             $relation->hasOne('role');
@@ -56,7 +57,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('groups')->relationships(function ($relation) {
             $relation->hasMany('users');
-            $relation->hasMany('created-by', 'users');
+            $relation->hasMany('creator', 'users');
             $relation->hasMany('themes');
             $relation->hasOne('active-theme', 'theme');
         });
@@ -131,6 +132,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('liabilities');
                 $relation->hasMany('expenses');
                 $relation->hasMany('validations');
+                $relation->hasOne('creator');
+                $relation->hasMany('users');
             })->routes(function ($applications) {
 			    // Proxies
 			    if (!Helpers::isCLI()) {

@@ -16,6 +16,7 @@ abstract class ApiTestCase extends TenancyTestCase
     protected $useActingAs = false;
 
     protected $api = '';
+    protected $method = '';
     protected $body = [];
 
     public function setUp(): void
@@ -37,17 +38,18 @@ abstract class ApiTestCase extends TenancyTestCase
         return $this->request('post', [$resource, $id, $parameters, $namespace]);
     }
 
-    protected function patchRequest(String $resource, Int $id, String $parameters = null, String $namespace = '') {
+    protected function patchRequest(String $resource, $id, String $parameters = null, String $namespace = '') {
         return $this->request('patch', [$resource, $id, $parameters, $namespace]);
     }
 
-    protected function deleteRequest(String $resource, Int $id, String $namespace = '') {
+    protected function deleteRequest(String $resource, $id, String $namespace = '') {
         $parameters = null;
-        return $this->request('patch', [$resource, $id, $parameters, $namespace]);
+        return $this->request('delete', [$resource, $id, $parameters, $namespace]);
     }
 
     protected function request($method, $data): \Illuminate\Foundation\Testing\TestResponse
     {
+        $this->method = $method;
         list($resource, $id, $parameters, $namespace) = $data;
 
         $this->api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
@@ -75,11 +77,18 @@ abstract class ApiTestCase extends TenancyTestCase
         $id = $id ? "/$id" : '';
         $parameters = $parameters ? "?$parameters" : '';
 
-        return "$namespace/$resource" . $id . $parameters;
+        $paths = $this->getOtherPaths();
+
+        return "$namespace/$resource" . $id . $paths . $parameters;
+    }
+
+    // Note: Override this function if you want to append additional path to api
+    protected function getOtherPaths(): string {
+        return '';
     }
 
     protected function endpoint() {
-        return url()->current() .  $this->api;
+        return "[$this->method] " . url()->current() .  $this->api;
     }
 
     /**
@@ -89,27 +98,33 @@ abstract class ApiTestCase extends TenancyTestCase
      *
      * @return Array
      */
-    protected function generateRequestBody(String $type, String $resource, Int $id = null): Array
+    protected function generateRequestBody(String $type, String $resource, String $id = null): Array
     {
-        // exclude these methods
-        if (in_array($type, ['get', 'delete'])) return [];
+        switch($type)
+        {
+            case 'post':
+            case 'patch':
+                $body = array(
+                    'data' => [
+                        'type' => $resource
+                    ],
+                );
 
-        $body = array(
-            'data' => [
-                'type' => $resource
-            ],
-        );
+                if ($attributes = $this->generateAttributes($resource)) {
+                    $body['data']['attributes'] = $attributes;
+                }
 
-        if ($attributes = $this->generateAttributes($resource)) {
-            $body['data']['attributes'] = $attributes;
-        }
+                if ($relationships = $this->generateRelationships($resource)) {
+                    $body['data']['relationships'] = $relationships;
+                }
 
-        if ($relationships = $this->generateRelationships($resource)) {
-            $body['data']['relationships'] = $relationships;
-        }
-
-        if ($type == 'patch') {
-            $body['data']['id'] = (string) $id;
+                if ($type == 'patch') {
+                    $body['data']['id'] = (string) $id;
+                }
+            break;
+            default:
+                $body = [];
+            break;
         }
 
         $this->modifyRequestBody($body);
