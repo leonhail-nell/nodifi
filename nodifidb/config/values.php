@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'boolean' => ['yes', 'no'],
+    'boolean' => ['Yes', 'No'],
     'countries' => [
         "Australia",
         "New Zealand",
