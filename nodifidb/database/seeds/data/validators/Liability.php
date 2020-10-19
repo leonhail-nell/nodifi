@@ -609,7 +609,7 @@ return array(
     [
         "id" => "36",
         "resource" => $resource,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "13-2", // amount_owing"
         "validator" => "Laravel",
@@ -708,7 +708,7 @@ return array(
     [
         "id" => "45",
         "resource" => $resource,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "13-8", // liability_description"
         "validator" => "Laravel",
@@ -807,7 +807,7 @@ return array(
     [
         "id" => "54",
         "resource" => $resource,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "13-12", // to_be_paid_out"
         "validator" => "Laravel",

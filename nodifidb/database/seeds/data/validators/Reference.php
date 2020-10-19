@@ -257,7 +257,7 @@ return array(
     [
         "id" => "14",
         "resource" => "$resource",
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "6-4", // phone"
         "validator" => "Laravel",

@@ -248,7 +248,7 @@ return array(
     [
         "id" => "14",
         "resource" => $resource,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "10-1", // asset_description"
         "validator" => "Laravel",
@@ -281,7 +281,7 @@ return array(
     [
         "id" => "17",
         "resource" => $resource,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "10-2", // asset_value"
         "validator" => "Laravel",

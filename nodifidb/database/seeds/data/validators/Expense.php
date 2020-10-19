@@ -613,7 +613,7 @@ return array(
     [
         "id" => "41",
         "resource" => $resource,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "11-1", // expense_group"
         "validator" => "Laravel",
