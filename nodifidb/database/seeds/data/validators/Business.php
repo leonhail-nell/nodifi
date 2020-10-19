@@ -580,4 +580,37 @@ return array(
             "rule" => "in:" . implode(',', config('values.boolean'))
         ]
     ],
+    [
+        "id" => "48",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-10", // deposit_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "49",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-11", // last_tax_return_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "50",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-12", // cash_flow_forecast_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
 );

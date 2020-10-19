@@ -999,4 +999,26 @@ return array(
             "rule" => "in:" . implode(',', config('values.mortgage_structures'))
         ]
     ],
+    [
+        "id" => "72",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "73",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
 );

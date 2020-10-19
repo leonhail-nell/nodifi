@@ -1069,4 +1069,37 @@ return array(
             "rule" => "in:" . implode(',', config('values.financial_institutions'))
         ]
     ],
+    [
+        "id" => "83",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-1", // expense_group
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "84",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-3", // payment_frequency
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "85",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "11-4", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
 );

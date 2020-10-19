@@ -416,4 +416,15 @@ return array(
             "rule" => "in:" . implode(',', config('values.relationships'))
         ]
     ],
+    [
+        "id" => "29",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
 );

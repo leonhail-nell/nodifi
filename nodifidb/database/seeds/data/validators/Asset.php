@@ -737,4 +737,15 @@ return array(
             "rule" => "in:" . implode(',', config('values.financial_institutions'))
         ]
     ],
+    [
+        "id" => "59",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-10", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
 );

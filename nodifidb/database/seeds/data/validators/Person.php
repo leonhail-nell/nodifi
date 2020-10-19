@@ -1406,4 +1406,59 @@ return [
             "rule" => "in:" . implode(',', config('values.credit_statuses'))
         ]
     ],
+    [
+        "id" => "120",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-5", // marital_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "121",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-11", // primary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "122",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-12", // secondary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "123",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-20", // drivers_licence_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "124",
+        "resource" => $resource,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-26", // credit_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
 ];
