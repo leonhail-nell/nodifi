@@ -72,6 +72,13 @@ class BaseData {
         ['name' => 'TestEditor3'],
         ['name' => 'TestAppable1'],
         ['name' => 'StepIndicator1'],
+        ['name' => 'ReferenceEditor1'],
+        ['name' => 'DirectDebitEditor1'],
+        ['name' => 'ResidentialHistoryEditor2'],
+        ['name' => 'RoleEditor1'],
+        ['name' => 'FinancialObjectsEditor1'],
+        ['name' => 'AssetLoanEditor1'],
+        ['name' => 'QuoteTool1'],
     ];
 
     // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
