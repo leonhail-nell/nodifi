@@ -19,7 +19,11 @@ class LocalUserSeeder extends Seeder
 
         $username 	= "user1";
         $email 		= "a@a.com";
-        $password 	= "secret";
+		$password 	= "secret";
+
+		$username2  = "guestuser";
+		$email2 	= "b@b.com";
+		$password2	= "password";
 
 	    if (config('app.env') === "production") {
 
@@ -36,11 +40,35 @@ class LocalUserSeeder extends Seeder
 					$user_admin->email      = $email;
 					$user_admin->email_verified_at = date('Y-m-d H:i:s');
 					$user_admin->remember_token = 'yes';
-		            $user_admin->password   = bcrypt($password);
+					$user_admin->password   = bcrypt($password);
+					$user_admin->role_id = 1;
+					$user_admin->organisation_id = 2; // dom't use nodifi org as per Dave
 		            $user_admin->save();
 
-		            echo "created new user\n";
-		            echo "email: ".$email."\n\n";
+		            echo "created new admin user\n";
+					echo "email: ".$email."\n\n";
+
+					$user2 = User::where('email', $email2)->first();
+
+					if (!$user2) {
+
+						$guest_user = new User();
+						$guest_user->username   = $username2;
+						$guest_user->email      = $email2;
+						$guest_user->email_verified_at = date('Y-m-d H:i:s');
+						$guest_user->remember_token = 'yes';
+						$guest_user->password   = bcrypt($password);
+						$guest_user->role_id = 2;
+						$guest_user->organisation_id = 2; // dom't use nodifi org as per Dave
+						$guest_user->save();
+
+						echo "created new guest user\n";
+						echo "email: ".$email2."\n\n";
+
+					} else {
+
+						echo "user with email '".$email2."' already exists\n";
+					}
 
 	        } else {
 
