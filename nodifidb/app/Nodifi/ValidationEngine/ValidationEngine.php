@@ -288,7 +288,6 @@ abstract class ValidationEngine
         $eloquentClass = Config::get('json-api-v1.resources.' . $resource);
 
         if (class_exists($eloquentClass)) {
-            echo $resource;
             Log::debug('Eloquent class exists.');
             return $eloquentClass;
         } else {
