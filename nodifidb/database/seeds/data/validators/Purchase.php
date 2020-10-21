@@ -1190,9 +1190,9 @@ return array(
             "kinds" => [
                 "required" => [],
                 "optional" => [
-                    "9-22", "9-24", "9-28", 
+                    "9-22", "9-24", "9-28",
                     "9-29", "9-30", "9-32", "9-33"
-                    
+
                 ]
             ]
         ]
@@ -1387,6 +1387,42 @@ return array(
                 "min" => 1,
                 "max" => 1
             ]
+        ]
+    ],
+     [
+        "id" => "98",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-9", // condition
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.conditions'))
+        ]
+    ],
+    [
+        "id" => "99",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-19", // registration_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.states'))
+        ]
+    ],
+    [
+        "id" => "100",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-9", // condition
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
         ]
     ],
 );

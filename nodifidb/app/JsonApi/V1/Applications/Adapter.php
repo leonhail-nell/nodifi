@@ -8,22 +8,39 @@ use App\Models\Application\Application;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'applications';
 
-    // overwrote filter function
-    protected function filter($query, Collection $filters)
+    protected function creating(Application $application)
     {
-        $resources = new Resources();
-        $query = $resources->groupedResult($query, new Application());
-        $this->filterWithScopes($query, $filters);
+        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user(); // phpunit tests omi
+        
+        if ($user) {
+        	$application->creator()->associate($user);
+        }
     }
 
-    protected function user()
+    protected function created(Application $application)
     {
-        return $this->belongsTo('user');
+        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
+
+        if ($user) {
+        	$application->users()->save($user);
+        }
+    }
+
+    protected function creator()
+    {
+        //return $this->belongsTo('user');
+        return $this->belongsTo();
+    }
+
+    protected function users()
+    {
+        return $this->hasMany();
     }
 
     protected function group()

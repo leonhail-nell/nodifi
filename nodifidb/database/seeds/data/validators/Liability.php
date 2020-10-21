@@ -576,7 +576,7 @@ return array(
                     "13-25"
                 ],
                 "optional" => []
-            ] 
+            ]
         ]
     ],
     [
@@ -1103,6 +1103,54 @@ return array(
                 "min" => 1,
                 "max" => 1
             ]
+        ]
+    ],
+    [
+        "id" => "72",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.mortgage_structures'))
+        ]
+    ],
+    [
+        "id" => "73",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.financial_institutions'))
+        ]
+    ],
+    [
+        "id" => "74",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "75",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
         ]
     ],
 );

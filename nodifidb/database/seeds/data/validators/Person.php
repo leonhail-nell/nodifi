@@ -1334,7 +1334,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-11", // rimary_country_of_citizenship
+        "field_id" => "4-11", // primary_country_of_citizenship
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1346,7 +1346,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-12", // econdary_country_of_citizenship
+        "field_id" => "4-12", // secondary_country_of_citizenship
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1358,7 +1358,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-13", // isa_expiry_date
+        "field_id" => "4-13", // visa_expiry_date
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1370,7 +1370,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-14", // revious_bankrupt
+        "field_id" => "4-14", // previous_bankrupt
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1382,7 +1382,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-15", // ankruptcy_status
+        "field_id" => "4-15", // bankruptcy_status
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1394,7 +1394,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-16", // ankruptcy_declared_date
+        "field_id" => "4-16", // bankruptcy_declared_date
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1406,7 +1406,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-17", // ankruptcy_discharge_date
+        "field_id" => "4-17", // bankruptcy_discharge_date
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1418,7 +1418,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-18", // edicare_number
+        "field_id" => "4-18", // medicare_number
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1430,7 +1430,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-19", // rivers_licence_number
+        "field_id" => "4-19", // drivers_licence_number
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1442,7 +1442,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-20", // rivers_licence_state
+        "field_id" => "4-20", // drivers_licence_state
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1454,7 +1454,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-21", // rivers_licence_card_number
+        "field_id" => "4-21", // drivers_licence_card_number
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1466,7 +1466,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-22", // rivers_licence_expiry
+        "field_id" => "4-22", // drivers_licence_expiry
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1478,7 +1478,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-23", // assport_number
+        "field_id" => "4-23", // passport_number
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1490,7 +1490,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-24", // assport_expiry
+        "field_id" => "4-24", // passport_expiry
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1502,7 +1502,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-25", // ender
+        "field_id" => "4-25", // lender
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1514,7 +1514,7 @@ return [
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "4-26", // redit_status
+        "field_id" => "4-26", // credit_status
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
@@ -1563,4 +1563,125 @@ return [
             ]
         ]
     ],
+    [
+        "id" => "118",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-12", // secondary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.countries'))
+        ]
+    ],
+    [
+        "id" => "119",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-20", // drivers_licence_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.states'))
+        ]
+    ],
+    [
+        "id" => "120",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-26", // credit_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.credit_statuses'))
+        ]
+    ],
+    [
+        "id" => "121",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-5", // marital_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.marital_statuses'))
+        ]
+    ],
+    [
+        "id" => "122",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-11", // primary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.countries'))
+        ]
+    ],
+    [
+        "id" => "123",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-5", // marital_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "124",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-11", // primary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "125",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-12", // secondary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "126",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-20", // drivers_licence_state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "127",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-26", // credit_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+
 ];

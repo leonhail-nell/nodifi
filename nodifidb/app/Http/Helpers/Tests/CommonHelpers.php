@@ -161,4 +161,8 @@ class CommonHelpers
         DB::table(Resources::getTable($name))->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
     }
+
+    static function limitStrLen($str, $startIdx = 0, $length = 200) {
+        return mb_strimwidth($str, $startIdx, $length, "...");
+    }
 }

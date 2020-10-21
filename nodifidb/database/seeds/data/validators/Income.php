@@ -1784,6 +1784,18 @@ return array(
     ],
     [
         "id" => "121",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-11", // employment_job_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.employment_job_statuses'))
+        ]
+    ],
+    [
+        "id" => "122",
         'resource' => $resource,
         "field_id" => "12-8", // 'depreciation',
         'active' => 1,
@@ -1795,10 +1807,22 @@ return array(
                 "required" => [],
                 "optional" => ["12-30"]
             ]
+        ],
+    ],
+    [
+        "id" => "123",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-12", // employment_on_probation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
         ]
     ],
     [
-        "id" => "122",
+        "id" => "124",
         'resource' => $resource,
         "field_id" => "12-14", // 'gross_annual_income',
         'active' => 1,
@@ -1813,7 +1837,19 @@ return array(
         ]
     ],
     [
-        "id" => "123",
+        "id" => "125",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-16", // income_period
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.limited_frequencies'))
+        ]
+    ],
+    [
+        "id" => "126",
         'resource' => $resource,
         'active' => 1,
         'strict' => '0',
@@ -1827,5 +1863,160 @@ return array(
             ]
         ]
     ],
-
+    [
+        "id" => "127",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-17", // income_situation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.income_situations'))
+        ]
+    ],
+    [
+        "id" => "128",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-18", // income_verification_method
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.income_verification_methods'))
+        ]
+    ],
+    [
+        "id" => "129",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-25", // no_income_reason
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.no_income_reasons'))
+        ]
+    ],
+    [
+        "id" => "130",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-29", // reporting_period
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.reporting_periods'))
+        ]
+    ],
+    [
+        "id" => "131",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-31", // same_industry
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ],
+    [
+        "id" => "132",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-11", // employment_job_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "133",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-12", // employment_on_probation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "134",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-16", // income_period
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "135",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-17", // income_situation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "136",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-18", // income_verification_method
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "137",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-25", // no_income_reason
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "138",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-29", // reporting_period
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "139",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-31", // same_industry
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ]
 );

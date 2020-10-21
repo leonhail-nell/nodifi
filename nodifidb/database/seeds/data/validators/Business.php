@@ -631,7 +631,7 @@ return array(
                 "required" => [],
                 "optional" => [ "5-2", "5-3", "5-4" ]
             ]
-        ]
+        ],
     ],
     [
         "id" => "47",
@@ -661,10 +661,22 @@ return array(
                 "required" => [],
                 "optional" => [ "5-2", "5-3", "5-4" ]
             ]
-        ]
+        ],
     ],
     [
         "id" => "49",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-10", // deposit_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "50",
         'resource' => $resource,
         "field_id" => "5-11", // last_tax_return_available',
         'active' => 1,
@@ -679,8 +691,21 @@ return array(
         ]
     ],
     [
-        "id" => "50",
+        "id" => "51",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-11", // last_tax_return_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "52",
         'resource' => $resource,
+        'active' => 1,
         "field_id" => "5-12", // cash_flow_forecast_available',
         'active' => 1,
         'strict' => '0',
@@ -694,8 +719,9 @@ return array(
         ]
     ],
     [
-        "id" => "51",
+        "id" => "53",
         'resource' => $resource,
+        'active' => 1,
         'active' => 1,
         'strict' => '0',
         'level' => 'record',
@@ -708,4 +734,53 @@ return array(
             ]
         ]
     ],
+    [
+        "id" => "54",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        'active' => 1,
+        "level" => "field",
+        "field_id" => "5-10", // deposit_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ],
+    [
+        "id" => "55",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-11", // last_tax_return_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ],
+    [
+        "id" => "56",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-12", // cash_flow_forecast_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ],
+    [
+        "id" => "57",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-12", // cash_flow_forecast_available
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ]
 );

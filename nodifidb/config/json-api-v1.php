@@ -77,6 +77,8 @@ return [
         'validations'      => \App\Models\Application\Validation::class,
         'validation-rules' => \App\Models\Application\ValidationRule::class,
         'visas'            => \App\Models\Application\Visa::class,
+        'organisations'    => \App\Models\Application\Organisation::class,
+        'themes'           => \App\Models\Application\Theme::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

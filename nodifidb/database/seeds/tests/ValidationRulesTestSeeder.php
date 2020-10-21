@@ -39,6 +39,23 @@ class ValidationRulesTestSeeder extends Seeder
                 'data'      => json_encode([
                     "rule" => "in:Banco De Oro,Security Bank"
                 ]),
+            ],
+            [
+                'id'        => 'test-21',
+                'field_id'  => null,
+                'resource'  => 'applications',
+                'strict'    => '0',
+                'level'     => 'record',
+                'name'      => null,
+                'value'     => null,
+                'validator' => 'RelatedRequired',
+                'data'      => json_encode([
+                    'related' => [
+                        'relationship' => 'loan',
+                        'min' => 1,
+                        'max' => 1
+                    ]
+                ]),
             ]
         ]);
     }

@@ -9,7 +9,11 @@ use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
+use App\Nodifi\ValidationEngine\Validators\Validator;
+use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
 use Illuminate\Support\Facades\Config;
+use CloudCreativity\LaravelJsonApi\Document\Error;
+use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 /**
  * An abstract class containing static functions that allow
@@ -23,6 +27,7 @@ abstract class ValidationEngine
      * @var array
      */
     private static $validatableResources = [
+        'applications',
         'loans',
         'boxes',
         'purchases',
@@ -47,8 +52,14 @@ abstract class ValidationEngine
 
     // public accessors for statuses
 
-    public static function status200() { return self::STATUS_200; }
-    public static function status400() { return self::STATUS_400; }
+    public static function status200()
+    {
+        return self::STATUS_200;
+    }
+    public static function status400()
+    {
+        return self::STATUS_400;
+    }
 
     /**
      * Validates an application in the Nodifi database by running all
@@ -63,9 +74,11 @@ abstract class ValidationEngine
         Log::debug('in ValidationEngine::validateApplication(' . $application->id . ')');
 
         // Foreach member of an application.
-        foreach (self::$validatableResources as $resource) {
-            // Validate the resource.
-            self::validateResource($application, $resource);
+        foreach (self::$validatableResources as $resource)
+        {
+            $resourceId = ($resource == 'applications') ? $application->id : 0;
+
+            self::validateResource($application, $resource, $resourceId);
         }
 
         // Get all validation data for the application.
@@ -103,7 +116,8 @@ abstract class ValidationEngine
                                             ->get();
 
         // For each validation rule.
-        foreach ($validationRules as $validationRule) {
+        foreach ($validationRules as $validationRule)
+        {
             // Get the validator.
             $validator = self::createValidatorFromRule($validationRule);
 
@@ -119,14 +133,27 @@ abstract class ValidationEngine
             }
 
             // Get the records we want to validate.
-            if (!$resourceId) {
-                $records = $eloquentClass::where('application_id', $application->id)->get();
-            } else {
-                $records = $eloquentClass::where('application_id', $application->id)->where('id', $resourceId)->get();
+            if (!$resourceId) // validates all resource records
+            {
+                if ($resource == 'applications') {
+                    $records = $eloquentClass::get();
+                }
+                else {
+                    $records = $eloquentClass::where('application_id', $application->id)->get();
+                }
+            }
+            else // validates specific record
+            {
+                if ($resource == 'applications') {
+                    $records = $eloquentClass::where('id', $resourceId)->get();
+                }
+                else {
+                    $records = $eloquentClass::where('application_id', $application->id)->where('id', $resourceId)->get();
+                }
             }
 
             // Validate each record.
-            foreach($records as $record) {
+            foreach ($records as $record) {
                 // Run validation logic, then generate a message based on
                 // it's result.
                 try {
@@ -167,11 +194,54 @@ abstract class ValidationEngine
         return $validations;
     }
 
+    public static function validateRequest($request)
+    {
+        $resource = new JsonApiRequestResource($request);
+
+        // Get the validation rules for the resources.
+        $rules = ValidationRule::where('resource', $resource->type())
+                                ->where('strict', '1')
+                                ->where('validator', '!=', 'Laravel')
+                                ->get();
+
+        // For each validation rule.
+        foreach ($rules as $rule) {
+            // Get the validator.
+            $validator = self::createValidatorFromRule($rule);
+
+            try {
+                $validator->validateRequest($resource, $rule);
+
+                if ( !$validator->passed() )
+                {
+                    $title = $rule->validator;
+                    $detail = $validator->message();
+
+                    return [$title, $detail];
+                }
+            } catch (\Throwable $ex) {
+
+                // If the validator throws an error, it means that something is broken
+                // or out of place. In this case, we fail the validation to raise its
+                // awareness, and provide an error message.
+                Log::error($ex);
+                $path = explode('/', $ex->getFile());
+
+                $title = "$rule->validator Exception";
+                $detail = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+
+                return [$title, $detail];
+            }
+        }
+
+        return null;
+    }
+
     /**
      * Attempts to find a validator with the correct name for this
      * rule. If one does not exist, a default one will be returned.
      */
-    private static function createValidatorFromRule(ValidationRule $validationRule): ValidatorInterface
+    private static function createValidatorFromRule(ValidationRule $validationRule): Validator
     {
         $class = '\App\Nodifi\ValidationEngine\Validators\\' . $validationRule->validator . 'Validator';
         Log::debug('Attempting to create class: ' . $class);
@@ -218,16 +288,17 @@ abstract class ValidationEngine
         $eloquentClass = Config::get('json-api-v1.resources.' . $resource);
 
         if (class_exists($eloquentClass)) {
+            echo $resource;
             Log::debug('Eloquent class exists.');
             return $eloquentClass;
         } else {
             Log::debug('Eloquent class does not exist.');
             return '';
         }
-
     }
 
-    public static function getValidatableResources() {
+    public static function getValidatableResources()
+    {
         return self::$validatableResources;
     }
 }

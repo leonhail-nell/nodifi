@@ -12,7 +12,7 @@ return array(
         "field_id" => "8-1", // street_number"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "string"
+            "rule" => "string"
         ]
     ],
     [
@@ -24,7 +24,7 @@ return array(
         "field_id" => "8-1", // street_number"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "max:40"
+            "rule" => "max:40"
         ]
     ],
     [
@@ -36,7 +36,7 @@ return array(
         "field_id" => "8-2", // street_name"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "string"
+            "rule" => "string"
         ]
     ],
     [
@@ -48,7 +48,7 @@ return array(
         "field_id" => "8-2", // street_name"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "max:255"
+            "rule" => "max:255"
         ]
     ],
     [
@@ -60,7 +60,7 @@ return array(
         "field_id" => "8-3", // street_type"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "string"
+            "rule" => "string"
         ]
     ],
     [
@@ -72,7 +72,7 @@ return array(
         "field_id" => "8-3", // street_type"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "max:50"
+            "rule" => "max:50"
         ]
     ],
     [
@@ -84,7 +84,7 @@ return array(
         "field_id" => "8-4", // suburb"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "string"
+            "rule" => "string"
         ]
     ],
     [
@@ -96,7 +96,7 @@ return array(
         "field_id" => "8-4", // suburb"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "max:80"
+            "rule" => "max:80"
         ]
     ],
     [
@@ -108,7 +108,7 @@ return array(
         "field_id" => "8-5", // state"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "string"
+            "rule" => "string"
         ]
     ],
     [
@@ -120,7 +120,7 @@ return array(
         "field_id" => "8-5", // state"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "max:255"
+            "rule" => "max:255"
         ]
     ],
     [
@@ -132,7 +132,7 @@ return array(
         "field_id" => "8-6", // postcode"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "string"
+            "rule" => "string"
         ]
     ],
     [
@@ -144,7 +144,7 @@ return array(
         "field_id" => "8-6", // postcode"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "max:20"
+            "rule" => "max:20"
         ]
     ],
     [
@@ -156,7 +156,7 @@ return array(
         "field_id" => "8-7", // country"
         "validator" => "Laravel",
         "data" => [
-          "rule" => "string"
+            "rule" => "string"
         ]
     ],
     [
@@ -268,6 +268,138 @@ return array(
               "min" => 1,
               "max" => 1
           ]
-      ]
-  ],
+        ]
+    ],
+    [
+        "id" => "23",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-1", // street_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "24",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-2", // street_name
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "25",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-3", // street_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "26",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-4", // suburb
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "27",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-5", // state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "28",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-6", // postcode
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "29",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-7", // country
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "30",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-5", // state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.states'))
+        ]
+    ],
+    [
+        "id" => "31",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-7", // country
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.countries'))
+        ]
+    ],
+    [
+        "id" => "32",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-5", // state
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "33",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "8-7", // country
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
 );

@@ -764,4 +764,76 @@ return array(
             ]
         ]
     ],
+    [
+        "id" => "61",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-1", // lead_purpose
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.lead_purposes'))
+        ]
+    ],
+    [
+        "id" => "62",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-4", // requested_payment_frequency
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.limited_frequencies'))
+        ]
+    ],
+    [
+        "id" => "63",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-18", // sale_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.sale_types'))
+        ]
+    ],
+    [
+        "id" => "64",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-1", // lead_purpose
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes"
+        ]
+    ],
+    [
+        "id" => "65",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-4", // requested_payment_frequency
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes"
+        ]
+    ],
+    [
+        "id" => "66",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-18", // sale_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes"
+        ]
+    ],
 );

@@ -23,7 +23,7 @@ return array(
                                "10-33","10-35","10-36","10-37","10-39","10-40","10-41","10-42","10-43",
                                "10-44","10-45","10-46","10-47","10-48","10-49"],
                 "optional" => []
-                
+
             ],
         ],
     ],
@@ -138,7 +138,7 @@ return array(
                 ],
                 "optional" => ["10-22,10-23,10-24,10-25,10-26"]
             ]
-            
+
         ]
     ],
     [
@@ -283,7 +283,7 @@ return array(
                 ],
                 "optional" => []
             ]
-            
+
         ]
     ],
     [
@@ -869,6 +869,30 @@ return array(
                 "min" => 1,
                 "max" => 1
             ]
+        ]
+    ],
+    [
+        "id" => "62",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-10", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "63",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-10", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.financial_institutions'))
         ]
     ],
 );

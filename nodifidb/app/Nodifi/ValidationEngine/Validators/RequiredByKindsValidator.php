@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\Config;
  */
 class RequiredByKindsValidator extends Validator implements ValidatorInterface
 {
-    private $message = '';
+    protected $message = '';
 
     public function validate($resource, $validation_rule): bool
     {

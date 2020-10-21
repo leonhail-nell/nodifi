@@ -8,6 +8,9 @@ use Illuminate\Support\Collection;
 
 class Application extends Model
 {
+    protected $fillable = [
+        'group_id',
+    ];
 
     /**
      * Primary key type.
@@ -36,7 +39,8 @@ class Application extends Model
     protected $casts = [
         'id'=>'integer',
         'guid'=>'string',
-        'user_id'=>'integer',
+        'group_id' => 'integer',
+        'created_by_user_id'=>'integer',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
     ];
@@ -58,7 +62,8 @@ class Application extends Model
     public function getRelated()
     {
         return [
-            'user'         => null,
+            'creator'      => null,
+            'users'        => null,
             'loan'         => null,
             'box'          => null,
             'purchases'    => null,
@@ -88,9 +93,15 @@ class Application extends Model
      * Return user attached
      */
 
-    public function user()
+
+    public function creator()
     {
-        return $this->belongsTo('\App\User');
+        return $this->belongsTo('\App\User', 'created_by_user_id', 'id');
+    }
+
+    public function users()
+    {
+        return $this->belongsToMany('\App\User', 'application_user');
     }
 
     /**

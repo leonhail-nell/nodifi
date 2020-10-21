@@ -8,15 +8,4 @@ use CloudCreativity\LaravelJsonApi\Rules\HasOne;
 class Validators extends BaseValidators
 {
     protected $resourceType = 'references';
-
-    // overwrote rules because of custom rules
-    protected function rules($record = null): array
-    {
-        return array_merge($this->rules, [
-            'address' => [
-                'required',
-                new HasOne('addresses'),
-            ],
-        ]);
-    }
 }

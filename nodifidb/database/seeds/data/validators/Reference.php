@@ -34,7 +34,7 @@ return array(
             "kinds" => [
                 "required" => ["6-2", "6-3", "6-4"],
                 "optional" => []
-            ] 
+            ]
         ]
     ],
 
@@ -468,4 +468,29 @@ return array(
             ]
         ]
     ],
+    [
+        "id" => "30",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.relationships'))
+        ]
+    ],
+    [
+        "id" => "31",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ]
+
 );

@@ -10,10 +10,8 @@ use App\Nodifi\ValidationEngine\ValidatorInterface;
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
  */
 
-class RelatedRequiredValidator extends Validator implements ValidatorInterface
+class RelatedRequiredValidator extends Validator
 {
-    private $message = '';
-
     protected $data;
     protected $resource;
     protected $related;
@@ -23,14 +21,7 @@ class RelatedRequiredValidator extends Validator implements ValidatorInterface
 
     public function validate($record, $validation_rule): bool
     {
-        $this->resource = $validation_rule->resource;
-        $this->data = $validation_rule->data;
-
-        $this->related = $this->data['related'];
-
-        $this->relationship = $this->related['relationship'];
-        $this->min = $this->min();
-        $this->max = $this->max();
+        $this->setData($validation_rule);
 
         // validation
 
@@ -47,9 +38,29 @@ class RelatedRequiredValidator extends Validator implements ValidatorInterface
         return $passed;
     }
 
-    public function message(): string
+    public function validateRequest($resource, $rule): void
     {
-        return $this->message;
+        $this->setData($rule);
+
+        $relatedRecord = $this->getRelatedRecords($resource);
+
+        if ($this->isValidatable($resource)) {
+            $this->passed = $this->withinMinCount($relatedRecord) && $this->withinMaxCount($relatedRecord);
+        }
+
+        $this->message = $this->makeMessage($this->passed, "{$this->resource} must have {$this->descMinMax()} {$this->relationship}(s)");
+    }
+
+    private function setData($rule)
+    {
+        $this->resource = $rule->resource;
+        $this->data = $rule->data;
+
+        $this->related = $this->data['related'];
+
+        $this->relationship = $this->related['relationship'];
+        $this->min = $this->min();
+        $this->max = $this->max();
     }
 
     private function withinMinCount($record)
@@ -72,7 +83,10 @@ class RelatedRequiredValidator extends Validator implements ValidatorInterface
     // depends on the related {resource e.g. kinds} property
     // if validator rule data has related {resource}, we will filter relationship.
     protected function getRelatedRecords($record) {
-        return $record->{$this->relationship}()->get();
+        $isRequestResource = $record instanceof \App\Http\Helpers\JsonApi\RequestResource;
+        $records = $isRequestResource ? $record->relationships($this->relationship) : $record->{$this->relationship}()->get();
+
+        return $records;
     }
 
     // overwritable - defaults to true

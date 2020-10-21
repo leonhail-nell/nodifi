@@ -3,13 +3,27 @@
 namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Nodifi\ValidationEngine\ValidatorInterface;
-use Illuminate\Support\Facades\Log;
-use App\Models\Application\Kind;
-use Illuminate\Support\Facades\Config;
 use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\JsonApi\RequestResource;
+use App\Models\Application\ValidationRule;
 
-class Validator
+abstract class Validator implements ValidatorInterface
 {
+	protected $message = '';
+	protected $passed = true;
+
+	public function message(): string {
+        return $this->message;
+	}
+
+	abstract function validate($resource, $rule): bool;
+
+	public function validateRequest(RequestResource $resource, ValidationRule $rule): void {}
+
+	public function passed(): bool {
+		return $this->passed;
+	}
+
 	// helper to make (and standardise) the fail/pass message
 
 	protected function makeMessage($passed, $failMessage, $passMessage='Validation passed.') {
