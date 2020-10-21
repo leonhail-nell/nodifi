@@ -96,6 +96,11 @@ class BaseData
 			'description' => "Duplicate of Paul Test 4 but all use FullWidth layout and each page has a StepIndicator1",
 			'config' => 'test/paul-test-5.json',
 		],
+		[
+			'slug' => 'flow-2',
+			'description' => "B2C flow 2 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1",
+			'config' => 'b2c/flow-2.json',
+		],
 	];
 
 	public static function flows()
