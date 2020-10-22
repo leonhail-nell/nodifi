@@ -24,12 +24,16 @@ $factory->define(Business::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Business::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Business::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'businesses'
+        ['resource', 'businesses'],
+        ['parent_kind_id', '<>', null]
     ]));
 
     // morphedByMany

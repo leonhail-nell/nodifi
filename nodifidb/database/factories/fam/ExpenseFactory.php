@@ -27,13 +27,17 @@ $factory->define(Expense::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Expense::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Expense::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'expenses'
+        ['resource', 'expenses'],
+        ['parent_kind_id', '<>', null]
     ]));
 
     // morphedByMany
