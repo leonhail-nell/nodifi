@@ -166,7 +166,7 @@ return array(
         "id" => "8",
         "resource" => $resource,
         'active' => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "5-1", // business_legal_name"
         "validator" => "Laravel",
@@ -298,7 +298,7 @@ return array(
         "id" => "19",
         "resource" => $resource,
         'active' => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "5-6", // nature_of_business"
         "validator" => "Laravel",

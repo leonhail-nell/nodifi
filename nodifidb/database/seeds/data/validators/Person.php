@@ -519,7 +519,7 @@ return [
         "id" => "31",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-1", // first_name"
         "validator" => "Laravel",
@@ -555,7 +555,7 @@ return [
         "id" => "34",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-3", // last_name"
         "validator" => "Laravel",
@@ -591,7 +591,7 @@ return [
         "id" => "37",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-4", // date_of_birth"
         "validator" => "Laravel",
@@ -615,7 +615,7 @@ return [
         "id" => "39",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-5", // marital_status"
         "validator" => "Laravel",
@@ -651,7 +651,7 @@ return [
         "id" => "42",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-6", // number_of_dependants"
         "validator" => "Laravel",
@@ -711,7 +711,7 @@ return [
         "id" => "47",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-8", // mobile_phone"
         "validator" => "Laravel",
@@ -771,7 +771,7 @@ return [
         "id" => "52",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-10", // email"
         "validator" => "Laravel",
@@ -807,7 +807,7 @@ return [
         "id" => "55",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-11", // primary_country_of_citizenship"
         "validator" => "Laravel",
@@ -879,7 +879,7 @@ return [
         "id" => "61",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-14", // previous_bankrupt"
         "validator" => "Laravel",
@@ -963,7 +963,7 @@ return [
         "id" => "68",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-18", // medicare_number"
         "validator" => "Laravel",
@@ -999,7 +999,7 @@ return [
         "id" => "71",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-19", // drivers_licence_number"
         "validator" => "Laravel",
@@ -1035,7 +1035,7 @@ return [
         "id" => "74",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-20", // drivers_licence_state"
         "validator" => "Laravel",
@@ -1143,7 +1143,7 @@ return [
         "id" => "83",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-25", // gender"
         "validator" => "Laravel",
@@ -1166,8 +1166,8 @@ return [
     [
         "id" => "85",
         "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
+        "active" => 0,
+        "strict" => "0",
         "level" => "field",
         "field_id" => "4-26", // credit_status"
         "validator" => "Laravel",

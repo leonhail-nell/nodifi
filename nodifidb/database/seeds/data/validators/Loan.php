@@ -144,7 +144,7 @@ return array(
         "id" => "9",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "2-1", // lead_purpose"
         "validator" => "Laravel",
@@ -180,7 +180,7 @@ return array(
         "id" => "12",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "2-2", // lead_loan_amount"
         "validator" => "Laravel",
@@ -204,7 +204,7 @@ return array(
         "id" => "14",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "2-3", // client_ideal_repayment"
         "validator" => "Laravel",
@@ -228,7 +228,7 @@ return array(
         "id" => "16",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "2-4", // requested_payment_frequency"
         "validator" => "Laravel",
@@ -432,7 +432,7 @@ return array(
         "id" => "33",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "2-17", // submission_comments"
         "validator" => "Laravel",
@@ -456,7 +456,7 @@ return array(
         "id" => "35",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "2-18", // sale_type"
         "validator" => "Laravel",
@@ -492,7 +492,7 @@ return array(
         "id" => "38",
         "resource" => "$resource",
         "active" => 1,
-        "strict" => "1",
+        "strict" => "0",
         "level" => "field",
         "field_id" => "2-19", // sum_purchase_price"
         "validator" => "Laravel",
