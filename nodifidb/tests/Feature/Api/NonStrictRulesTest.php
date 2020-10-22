@@ -322,6 +322,7 @@ class NonStrictRulesTest extends ApiTestCase
         $rule = new $validationRules();
 
         $rule->id        = 'test-29';
+        $rule->active    = 1;
         $rule->resource  = 'assets';
         $rule->strict    = 0;
         $rule->level     = 'record';
