@@ -3,7 +3,6 @@
 namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Nodifi\ValidationEngine\ValidatorInterface;
-use App\Http\Helpers\DataHelpers;
 
 /**
  * This validator checks if resource has a particular related record based on the the resource, min and max constraints
@@ -15,6 +14,7 @@ class RelatedRequiredValidator extends Validator
 {
     protected $data;
     protected $resource;
+    protected $related;
     protected $relationship;
     protected $min;
     protected $max;
@@ -56,11 +56,11 @@ class RelatedRequiredValidator extends Validator
         $this->resource = $rule->resource;
         $this->data = $rule->data;
 
-        $related = $this->data['related'];
+        $this->related = $this->data['related'];
 
-        $this->relationship = $related['relationship'];
-        $this->min = $related['min'];
-        $this->max = $related['max'];
+        $this->relationship = $this->related['relationship'];
+        $this->min = $this->min();
+        $this->max = $this->max();
     }
 
     private function withinMinCount($record)
@@ -96,4 +96,21 @@ class RelatedRequiredValidator extends Validator
         return true;
     }
 
+    /**
+     * By default, it gets the min and max values from the
+     * related property of the validation rule data.
+     *
+     * This can be override in a child class if the values are found
+     * in a different location
+     *
+     * return type is int or null
+     */
+
+    protected function min(): ?int {
+        return $this->related['min'];
+    }
+
+    protected function max(): ?int {
+        return $this->related['max'];
+    }
 }

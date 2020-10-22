@@ -48,6 +48,7 @@ class FieldsTableSeeder extends Seeder
             $data = [
                 'id' => $id,
                 'resource' => $resource,
+                'active' => $value['active'],
                 'name' => $value['name'],
                 'label' => ucwords(preg_replace('/_+/', ' ', $value['name'])),
             ];
