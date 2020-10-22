@@ -16,6 +16,7 @@ class ValidationRulesTestSeeder extends Seeder
         DB::table('validation_rules')->insert([
             [
                 'id'        => 'test-19',
+                'active'    => 1,
                 'field_id'  => '10-1',
                 'resource'  => 'assets',
                 'strict'    => 1,
@@ -29,6 +30,7 @@ class ValidationRulesTestSeeder extends Seeder
             ],
             [
                 'id'        => 'test-20',
+                'active'    => 1,
                 'field_id'  => '10-3',
                 'resource'  => 'assets',
                 'strict'    => 1,
@@ -42,6 +44,7 @@ class ValidationRulesTestSeeder extends Seeder
             ],
             [
                 'id'        => 'test-21',
+                'active'    => 1,
                 'field_id'  => null,
                 'resource'  => 'applications',
                 'strict'    => '0',
