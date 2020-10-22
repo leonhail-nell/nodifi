@@ -1552,7 +1552,7 @@ return [
         "id" => "117",
         'resource' => $resource,
         'active' => 1,
-        'strict' => '0',
+        'strict' => '1',
         'level' => 'record',
         'validator' => 'RelatedRequired',
         'data' => [
