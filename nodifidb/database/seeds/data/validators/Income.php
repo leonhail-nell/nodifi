@@ -12,6 +12,7 @@ return array(
     [
         "id" => "1",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -30,6 +31,7 @@ return array(
     [
         "id" => "2",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -49,35 +51,47 @@ return array(
         "id" => "3",
         'resource' => $resource,
         "field_id" => "12-1", // 'abn',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["12-29"]
+            "kinds" => [
+                "required" => [ "12-29" ],
+                "optional" => ["12-28"]
+            ]
         ]
     ],
     [
         "id" => "4",
         'resource' => $resource,
         "field_id" => "12-2", // 'additional_notes',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["12-23", "12-25", "12-26", "12-27"]
+            "kinds" => [
+                "required" => [ "12-23", "12-25", "12-26", "12-27" ],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => "5",
         'resource' => $resource,
         "field_id" => "12-3", // 'benefit_amount',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-3", "12-4",  "12-5",  "12-6",  "12-7",  "12-8",
-                "12-9", "12-10", "12-11", "12-12", "12-13", "12-14"
+                "required" => [
+                    "12-3", "12-4",  "12-5",  "12-6",  "12-7",  "12-8",
+                    "12-9", "12-10", "12-11", "12-12", "12-13", "12-14"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -85,6 +99,7 @@ return array(
         "id" => "6",
         'resource' => $resource,
         "field_id" => "12-4", // 'bonus_monthly_net',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -121,12 +136,16 @@ return array(
         "id" => "7",
         'resource' => $resource,
         "field_id" => "12-5", // 'business_name',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-16", "12-29"
+                "required" => [
+                    "12-16", "12-29"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -134,6 +153,7 @@ return array(
         "id" => "8",
         'resource' => $resource,
         "field_id" => "12-6", // 'commission_monthly_net',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -170,12 +190,14 @@ return array(
         "id" => "9",
         'resource' => $resource,
         "field_id" => "12-7", // 'contact_person_direct_mobile',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -183,12 +205,14 @@ return array(
         "id" => "10",
         'resource' => $resource,
         "field_id" => "12-9", // 'employer_name',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -196,12 +220,14 @@ return array(
         "id" => "11",
         'resource' => $resource,
         "field_id" => "12-10", // 'employment_contact_person',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -209,12 +235,14 @@ return array(
         "id" => "12",
         'resource' => $resource,
         "field_id" => "12-11", // 'employment_job_status',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28", "12-29"
+                "required" => ["12-28","12-29"],
+                "optional" => []
             ]
         ]
     ],
@@ -222,12 +250,14 @@ return array(
         "id" => "13",
         'resource' => $resource,
         "field_id" => "12-12", // 'employment_on_probation',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -235,14 +265,18 @@ return array(
         "id" => "14",
         'resource' => $resource,
         "field_id" => "12-16", // 'income_period',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-3",  "12-4",  "12-5",  "12-6",  "12-7",  "12-8",  "12-9",
-                "12-10", "12-11", "12-12", "12-13", "12-14", "12-18", "12-19",
-                "12-20", "12-21", "12-22", "12-25", "12-26", "12-27", "12-28"
+                "required" => [
+                    "12-3",  "12-4",  "12-5",  "12-6",  "12-7",  "12-8",  "12-9",
+                    "12-10", "12-11", "12-12", "12-13", "12-14", "12-18", "12-19",
+                    "12-20", "12-21", "12-22", "12-25", "12-26", "12-27", "12-28"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -250,12 +284,14 @@ return array(
         "id" => "15",
         'resource' => $resource,
         "field_id" => "12-19", // 'investment_income',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-18", "12-19", "12-20", "12-21", "12-22"
+                "required" => ["12-18", "12-19", "12-20", "12-21", "12-22"],
+                "optional" => []
             ]
         ]
     ],
@@ -263,12 +299,14 @@ return array(
         "id" => "16",
         'resource' => $resource,
         "field_id" => "12-20", // 'job_title',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -276,12 +314,14 @@ return array(
         "id" => "17",
         'resource' => $resource,
         "field_id" => "12-21", // 'nature_of_business',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-29"
+                "required" => ["12-29"],
+                "optional" => []
             ]
         ]
     ],
@@ -289,12 +329,14 @@ return array(
         "id" => "18",
         'resource' => $resource,
         "field_id" => "12-22", // 'net_income',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-25", "12-26", "12-27", "12-28"
+                "required" => ["12-25", "12-26", "12-27", "12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -302,12 +344,14 @@ return array(
         "id" => "19",
         'resource' => $resource,
         "field_id" => "12-24", // 'net_standard_pay',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-28"
+                "required" => ["12-28"],
+                "optional" => []
             ]
         ]
     ],
@@ -315,12 +359,14 @@ return array(
         "id" => "20",
         'resource' => $resource,
         "field_id" => "12-25", // 'no_income_reason',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-23"
+                "required" => ["12-23"],
+                "optional" => []
             ]
         ]
     ],
@@ -328,12 +374,14 @@ return array(
         "id" => "21",
         'resource' => $resource,
         "field_id" => "12-26", // 'other_benefit_description',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-11"
+                "required" => ["12-11"],
+                "optional" => []
             ]
         ]
     ],
@@ -341,12 +389,14 @@ return array(
         "id" => "22",
         'resource' => $resource,
         "field_id" => "12-29", // 'reporting_period',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-29"
+                "required" => ["12-29"],
+                "optional" => []
             ]
         ]
     ],
@@ -354,12 +404,14 @@ return array(
         "id" => "23",
         'resource' => $resource,
         "field_id" => "12-32", // 'self_employed_date_registered_abn',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "12-29"
+                "required" => ["12-29"],
+                "optional" => []
             ]
         ]
     ],
@@ -367,6 +419,7 @@ return array(
         "id" => "24",
         'resource' => $resource,
         "field_id" => "12-33", // 'self_employed_date_registered_gst',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -403,17 +456,22 @@ return array(
         "id" => "25",
         'resource' => $resource,
         "field_id" => "12-34", // 'self_employed_gst_registered',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["12-29"]
+            "kinds" => [
+                "required" => ["12-29"],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => "26",
         'resource' => $resource,
         "field_id" => "12-27", // 'overtime_pay_monthly_net',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -450,6 +508,7 @@ return array(
         "id" => "27",
         'resource' => $resource,
         "field_id" => "12-38", // 'work_allowance_net_monthly',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -486,6 +545,7 @@ return array(
         "id" => "28",
         'resource' => $resource,
         "field_id" => "12-8", // 'depreciation',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -522,6 +582,7 @@ return array(
         "id" => "29",
         'resource' => $resource,
         "field_id" => "12-14", // 'gross_annual_income',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -558,6 +619,7 @@ return array(
         "id" => "30",
         'resource' => $resource,
         "field_id" => "12-23", // 'net_monthly_amount',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -594,6 +656,7 @@ return array(
         "id" => "31",
         'resource' => $resource,
         "field_id" => "12-28", // 'profit_before_tax_annual',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -630,6 +693,7 @@ return array(
         "id" => "32",
         'resource' => $resource,
         "field_id" => "12-30", // 'revenue',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -664,7 +728,8 @@ return array(
     ],
     [
         "id" => "33",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-1", // abn"
@@ -675,7 +740,8 @@ return array(
     ],
     [
         "id" => "34",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-1", // abn"
@@ -686,7 +752,8 @@ return array(
     ],
     [
         "id" => "35",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-2", // additional_notes"
@@ -697,7 +764,8 @@ return array(
     ],
     [
         "id" => "36",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-3", // benefit_amount"
@@ -708,7 +776,8 @@ return array(
     ],
     [
         "id" => "37",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-4", // bonus_monthly_net"
@@ -719,7 +788,8 @@ return array(
     ],
     [
         "id" => "38",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-5", // business_name"
@@ -730,7 +800,8 @@ return array(
     ],
     [
         "id" => "39",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-5", // business_name"
@@ -741,7 +812,8 @@ return array(
     ],
     [
         "id" => "40",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-6", // commission_monthly_net"
@@ -752,7 +824,8 @@ return array(
     ],
     [
         "id" => "41",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-7", // contact_person_direct_mobile"
@@ -763,7 +836,8 @@ return array(
     ],
     [
         "id" => "42",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-7", // contact_person_direct_mobile"
@@ -774,7 +848,8 @@ return array(
     ],
     [
         "id" => "43",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-8", // depreciation"
@@ -785,7 +860,8 @@ return array(
     ],
     [
         "id" => "44",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-9", // employer_name"
@@ -796,7 +872,8 @@ return array(
     ],
     [
         "id" => "45",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-9", // employer_name"
@@ -807,7 +884,8 @@ return array(
     ],
     [
         "id" => "46",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-10", // employment_contact_person"
@@ -818,7 +896,8 @@ return array(
     ],
     [
         "id" => "47",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-10", // employment_contact_person"
@@ -829,7 +908,8 @@ return array(
     ],
     [
         "id" => "48",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-11", // employment_job_status"
@@ -840,7 +920,8 @@ return array(
     ],
     [
         "id" => "49",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-11", // employment_job_status"
@@ -851,7 +932,8 @@ return array(
     ],
     [
         "id" => "50",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-12", // employment_on_probation"
@@ -862,7 +944,8 @@ return array(
     ],
     [
         "id" => "51",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-12", // employment_on_probation"
@@ -873,7 +956,8 @@ return array(
     ],
     [
         "id" => "52",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-14", // gross_annual_income"
@@ -884,7 +968,8 @@ return array(
     ],
     [
         "id" => "53",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-15", // income_additional_comments"
@@ -895,7 +980,8 @@ return array(
     ],
     [
         "id" => "54",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-15", // income_additional_comments"
@@ -906,7 +992,8 @@ return array(
     ],
     [
         "id" => "55",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-16", // income_period"
@@ -917,7 +1004,8 @@ return array(
     ],
     [
         "id" => "56",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-16", // income_period"
@@ -928,7 +1016,8 @@ return array(
     ],
     [
         "id" => "57",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-19", // investment_income"
@@ -939,7 +1028,8 @@ return array(
     ],
     [
         "id" => "58",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-20", // job_title"
@@ -950,7 +1040,8 @@ return array(
     ],
     [
         "id" => "59",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-20", // job_title"
@@ -961,7 +1052,8 @@ return array(
     ],
     [
         "id" => "60",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-21", // nature_of_business"
@@ -972,7 +1064,8 @@ return array(
     ],
     [
         "id" => "61",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-21", // nature_of_business"
@@ -983,7 +1076,8 @@ return array(
     ],
     [
         "id" => "62",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-22", // net_income"
@@ -994,7 +1088,8 @@ return array(
     ],
     [
         "id" => "63",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-23", // net_monthly_amount"
@@ -1005,7 +1100,8 @@ return array(
     ],
     [
         "id" => "64",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-24", // net_standard_pay"
@@ -1016,7 +1112,8 @@ return array(
     ],
     [
         "id" => "65",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-25", // no_income_reason"
@@ -1027,7 +1124,8 @@ return array(
     ],
     [
         "id" => "66",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-25", // no_income_reason"
@@ -1038,7 +1136,8 @@ return array(
     ],
     [
         "id" => "67",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-26", // other_benefit_description"
@@ -1049,7 +1148,8 @@ return array(
     ],
     [
         "id" => "68",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-26", // other_benefit_description"
@@ -1060,7 +1160,8 @@ return array(
     ],
     [
         "id" => "69",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-27", // overtime_pay_monthly_net"
@@ -1071,7 +1172,8 @@ return array(
     ],
     [
         "id" => "70",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-28", // profit_before_tax_annual"
@@ -1082,7 +1184,8 @@ return array(
     ],
     [
         "id" => "71",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-29", // reporting_period"
@@ -1093,7 +1196,8 @@ return array(
     ],
     [
         "id" => "72",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-29", // reporting_period"
@@ -1104,7 +1208,8 @@ return array(
     ],
     [
         "id" => "73",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-30", // revenue"
@@ -1115,7 +1220,8 @@ return array(
     ],
     [
         "id" => "74",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-31", // same_industry"
@@ -1126,7 +1232,8 @@ return array(
     ],
     [
         "id" => "75",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-31", // same_industry"
@@ -1137,7 +1244,8 @@ return array(
     ],
     [
         "id" => "76",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-32", // self_employed_date_registered_abn"
@@ -1148,7 +1256,8 @@ return array(
     ],
     [
         "id" => "77",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-33", // self_employed_date_registered_gst"
@@ -1159,7 +1268,8 @@ return array(
     ],
     [
         "id" => "78",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-34", // self_employed_gst_registered"
@@ -1170,7 +1280,8 @@ return array(
     ],
     [
         "id" => "79",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-34", // self_employed_gst_registered"
@@ -1181,7 +1292,8 @@ return array(
     ],
     [
         "id" => "80",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-38", // work_allowance_net_monthly"
@@ -1193,6 +1305,7 @@ return array(
     [
         "id" => "81",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
@@ -1201,6 +1314,7 @@ return array(
     [
         "id" => "82",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-1", // abn
@@ -1212,6 +1326,7 @@ return array(
     [
         "id" => "83",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-2", // additional_notes
@@ -1223,6 +1338,7 @@ return array(
     [
         "id" => "84",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-3", // benefit_amount
@@ -1234,6 +1350,7 @@ return array(
     [
         "id" => "85",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-4", // bonus_monthly_net
@@ -1245,6 +1362,7 @@ return array(
     [
         "id" => "86",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-5", // business_name
@@ -1256,6 +1374,7 @@ return array(
     [
         "id" => "87",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-6", // commission_monthly_net
@@ -1267,6 +1386,7 @@ return array(
     [
         "id" => "88",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-7", // contact_person_direct_mobile
@@ -1278,6 +1398,7 @@ return array(
     [
         "id" => "89",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-8", // depreciation
@@ -1289,6 +1410,7 @@ return array(
     [
         "id" => "90",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-9", // employer_name
@@ -1300,6 +1422,7 @@ return array(
     [
         "id" => "91",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-10", // employment_contact_person
@@ -1311,6 +1434,7 @@ return array(
     [
         "id" => "92",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-11", // employment_job_status
@@ -1322,6 +1446,7 @@ return array(
     [
         "id" => "93",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-12", // employment_on_probation
@@ -1333,6 +1458,7 @@ return array(
     [
         "id" => "94",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-13", // end_date
@@ -1344,6 +1470,7 @@ return array(
     [
         "id" => "95",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-14", // gross_annual_income
@@ -1355,6 +1482,7 @@ return array(
     [
         "id" => "96",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-15", // income_additional_comments
@@ -1366,6 +1494,7 @@ return array(
     [
         "id" => "97",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-16", // income_period
@@ -1377,6 +1506,7 @@ return array(
     [
         "id" => "98",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-17", // income_situation
@@ -1388,6 +1518,7 @@ return array(
     [
         "id" => "99",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-18", // income_verification_method
@@ -1399,6 +1530,7 @@ return array(
     [
         "id" => "100",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-19", // investment_income
@@ -1410,6 +1542,7 @@ return array(
     [
         "id" => "101",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-20", // job_title
@@ -1421,6 +1554,7 @@ return array(
     [
         "id" => "102",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-21", // nature_of_business
@@ -1432,6 +1566,7 @@ return array(
     [
         "id" => "103",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-22", // net_income
@@ -1443,6 +1578,7 @@ return array(
     [
         "id" => "104",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-23", // net_monthly_amount
@@ -1454,6 +1590,7 @@ return array(
     [
         "id" => "105",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-24", // net_standard_pay
@@ -1465,6 +1602,7 @@ return array(
     [
         "id" => "106",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-25", // no_income_reason
@@ -1476,6 +1614,7 @@ return array(
     [
         "id" => "107",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-26", // other_benefit_description
@@ -1487,6 +1626,7 @@ return array(
     [
         "id" => "108",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-27", // overtime_pay_monthly_net
@@ -1498,6 +1638,7 @@ return array(
     [
         "id" => "109",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-28", // profit_before_tax_annual
@@ -1509,6 +1650,7 @@ return array(
     [
         "id" => "110",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-29", // reporting_period
@@ -1520,6 +1662,7 @@ return array(
     [
         "id" => "111",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-30", // revenue
@@ -1531,6 +1674,7 @@ return array(
     [
         "id" => "112",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-31", // same_industry
@@ -1542,6 +1686,7 @@ return array(
     [
         "id" => "113",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-32", // self_employed_date_registered_abn
@@ -1553,6 +1698,7 @@ return array(
     [
         "id" => "114",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-33", // self_employed_date_registered_gst
@@ -1564,6 +1710,7 @@ return array(
     [
         "id" => "115",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-34", // self_employed_gst_registered
@@ -1575,6 +1722,7 @@ return array(
     [
         "id" => "116",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-35", // start_date
@@ -1586,6 +1734,7 @@ return array(
     [
         "id" => "117",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-36", // estimated_term_in_months
@@ -1597,6 +1746,7 @@ return array(
     [
         "id" => "118",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-37", // estimated_gap_before_in_weeks
@@ -1608,6 +1758,7 @@ return array(
     [
         "id" => "119",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-38", // work_allowance_net_monthly
@@ -1618,7 +1769,23 @@ return array(
     ],
     [
         "id" => "120",
+        'resource' => $resource,
+        "field_id" => "12-15", // 'income_additional_comments',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-19"]
+            ]
+        ]
+    ],
+    [
+        "id" => "121",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-11", // employment_job_status
@@ -1628,8 +1795,24 @@ return array(
         ]
     ],
     [
-        "id" => "121",
+        "id" => "122",
+        'resource' => $resource,
+        "field_id" => "12-8", // 'depreciation',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-30"]
+            ]
+        ],
+    ],
+    [
+        "id" => "123",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-12", // employment_on_probation
@@ -1639,8 +1822,24 @@ return array(
         ]
     ],
     [
-        "id" => "122",
+        "id" => "124",
+        'resource' => $resource,
+        "field_id" => "12-14", // 'gross_annual_income',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["12-28"]
+            ]
+        ]
+    ],
+    [
+        "id" => "125",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-16", // income_period
@@ -1650,8 +1849,24 @@ return array(
         ]
     ],
     [
-        "id" => "123",
+        "id" => "126",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "application",
+                "min" => 1,
+                "max" => 1
+            ]
+        ]
+    ],
+    [
+        "id" => "127",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-17", // income_situation
@@ -1661,8 +1876,9 @@ return array(
         ]
     ],
     [
-        "id" => "124",
+        "id" => "128",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-18", // income_verification_method
@@ -1672,8 +1888,9 @@ return array(
         ]
     ],
     [
-        "id" => "125",
+        "id" => "129",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-25", // no_income_reason
@@ -1683,8 +1900,9 @@ return array(
         ]
     ],
     [
-        "id" => "126",
+        "id" => "130",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-29", // reporting_period
@@ -1694,8 +1912,9 @@ return array(
         ]
     ],
     [
-        "id" => "127",
+        "id" => "131",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-31", // same_industry
@@ -1705,8 +1924,9 @@ return array(
         ]
     ],
     [
-        "id" => "128",
+        "id" => "132",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-11", // employment_job_status
@@ -1716,8 +1936,9 @@ return array(
         ]
     ],
     [
-        "id" => "129",
+        "id" => "133",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-12", // employment_on_probation
@@ -1727,8 +1948,9 @@ return array(
         ]
     ],
     [
-        "id" => "130",
+        "id" => "134",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-16", // income_period
@@ -1738,8 +1960,9 @@ return array(
         ]
     ],
     [
-        "id" => "131",
+        "id" => "135",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-17", // income_situation
@@ -1749,8 +1972,9 @@ return array(
         ]
     ],
     [
-        "id" => "132",
+        "id" => "136",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-18", // income_verification_method
@@ -1760,8 +1984,9 @@ return array(
         ]
     ],
     [
-        "id" => "133",
+        "id" => "137",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-25", // no_income_reason
@@ -1771,8 +1996,9 @@ return array(
         ]
     ],
     [
-        "id" => "134",
+        "id" => "138",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-29", // reporting_period
@@ -1782,8 +2008,9 @@ return array(
         ]
     ],
     [
-        "id" => "135",
+        "id" => "139",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "12-31", // same_industry
@@ -1791,5 +2018,5 @@ return array(
         "data" => [
             "rule" => "sometimes",
         ]
-    ],
+    ]
 );

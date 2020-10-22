@@ -119,6 +119,10 @@ return [
 			'command' => 'phpunit tests\Unit\Validators\ChildKindRequiredTest.php',
 			'settings' => []
 		],
+		'val-part-kind' => [
+			'command' => 'phpunit tests\Unit\PartKindValidatorTest.php',
+			'settings' => []
+		],
 
 		// api
 

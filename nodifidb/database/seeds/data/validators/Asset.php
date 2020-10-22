@@ -12,110 +12,139 @@ return array(
     [
         "id" => "1",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-7", // 'being_sold_traded'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "10-14","10-16","10-19","10-20","10-21","10-22","10-26","10-28","10-29",
-                "10-33","10-35","10-36","10-37","10-39","10-40","10-41","10-42","10-43",
-                "10-44","10-45","10-46","10-47","10-48","10-49"
+                "required" => ["10-14","10-16","10-19","10-20","10-21","10-22","10-26","10-28","10-29",
+                               "10-33","10-35","10-36","10-37","10-39","10-40","10-41","10-42","10-43",
+                               "10-44","10-45","10-46","10-47","10-48","10-49"],
+                "optional" => []
+
             ],
         ],
     ],
     [
         "id" => "2",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-8", // 'covered_by_insurance'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "10-14","10-16","10-19","10-20","10-21","10-22",
-                "10-23","10-24","10-25","10-26","10-28","10-29",
-                "10-30","10-31","10-33","10-35","10-36","10-37",
-                "10-39","10-40","10-41","10-42","10-43","10-44",
-                "10-45","10-46","10-47","10-48","10-49"
+                "required" => [
+                    "10-14","10-16","10-19","10-20","10-21","10-22",
+                    "10-23","10-24","10-25","10-26","10-28","10-29",
+                    "10-30","10-31","10-33","10-35","10-36","10-37",
+                    "10-39","10-40","10-41","10-42","10-43","10-44",
+                    "10-45","10-46","10-47","10-48","10-49"
+                ],
+                "optional" => ["10-6"]
             ]
         ],
     ],
     [
         "id" => "3",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-9", // 'description_other'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "10-8", "10-9", "10-10", "10-11", "10-12", "10-26", "10-45"
+                "required" => [
+                    "10-8", "10-9", "10-10", "10-11", "10-12", "10-26", "10-45"
+                ],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "4",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-10", // 'financial_institution'
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["10-3", "10-4", "10-5"]
+            "kinds" => [
+                "required" => ["10-3", "10-4", "10-5"],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => "5",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-11", // 'make'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "10-19", "10-20", "10-21", "10-28", "10-29",
-                "10-33", "10-35", "10-36", "10-37", "10-39",
-                "10-40", "10-41", "10-42", "10-43", "10-44",
-                "10-45", "10-46", "10-47", "10-48", "10-49"
+                "required" => [
+                    "10-19", "10-20", "10-21", "10-28", "10-29",
+                    "10-33", "10-35", "10-36", "10-37", "10-39",
+                    "10-40", "10-41", "10-42", "10-43", "10-44",
+                    "10-45", "10-46", "10-47", "10-48", "10-49"
+                ],
+                "optional" => ["10-22,10-23,10-24,10-25,10-26"]
             ]
         ]
     ],
     [
         "id" => "6",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-12", // 'model'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "10-19", "10-20", "10-21", "10-28", "10-29",
-                "10-33", "10-35", "10-36", "10-37", "10-39",
-                "10-40", "10-41", "10-42", "10-43", "10-44",
-                "10-45", "10-46", "10-47", "10-48", "10-49"
+                "required" => [
+                    "10-19", "10-20", "10-21", "10-28", "10-29",
+                    "10-33", "10-35", "10-36", "10-37", "10-39",
+                    "10-40", "10-41", "10-42", "10-43", "10-44",
+                    "10-45", "10-46", "10-47", "10-48", "10-49"
+                ],
+                "optional" => ["10-22,10-23,10-24,10-25,10-26"]
             ]
         ]
     ],
     [
         "id" => "7",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-14", // 'year_of_manufacture'
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "10-19", "10-20", "10-21", "10-28", "10-29",
-                "10-33", "10-35", "10-36", "10-37", "10-39",
-                "10-40", "10-41", "10-42", "10-43", "10-44",
-                "10-45", "10-46", "10-47", "10-48", "10-49"
+                "required" => [
+                    "10-19", "10-20", "10-21", "10-28", "10-29",
+                    "10-33", "10-35", "10-36", "10-37", "10-39",
+                    "10-40", "10-41", "10-42", "10-43", "10-44",
+                    "10-45", "10-46", "10-47", "10-48", "10-49"
+                ],
+                "optional" => ["10-22,10-23,10-24,10-25,10-26"]
             ]
+
         ]
     ],
     [
         "id" => "8",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "10-13", // 'other_institution'
@@ -153,6 +182,7 @@ return array(
     [
         "id" => "9",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedRequiredByKinds',
@@ -170,6 +200,7 @@ return array(
     [
         "id" => "10",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -194,6 +225,7 @@ return array(
     [
         "id" => "11",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -213,17 +245,21 @@ return array(
         "id" => "12",
         'resource' => $resource,
         "field_id" => "10-1", // 'asset_description
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "10-3",  "10-4",  "10-5",  "10-6",  "10-8",  "10-9",  "10-10",
-                "10-11", "10-12", "10-14", "10-16", "10-19", "10-20", "10-21",
-                "10-22", "10-23", "10-24", "10-25", "10-26", "10-28", "10-29",
-                "10-30", "10-31", "10-33", "10-35", "10-36", "10-37", "10-39",
-                "10-40", "10-41", "10-42", "10-43", "10-44", "10-45", "10-46",
-                "10-47", "10-48", "10-49"
+                "required" => [
+                    "10-3",  "10-4",  "10-5",  "10-6",  "10-8",  "10-9",  "10-10",
+                    "10-11", "10-12", "10-14", "10-16", "10-19", "10-20", "10-21",
+                    "10-22", "10-23", "10-24", "10-25", "10-26", "10-28", "10-29",
+                    "10-30", "10-31", "10-33", "10-35", "10-36", "10-37", "10-39",
+                    "10-40", "10-41", "10-42", "10-43", "10-44", "10-45", "10-46",
+                    "10-47", "10-48", "10-49"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -231,24 +267,30 @@ return array(
         "id" => "13",
         'resource' => $resource,
         "field_id" => "10-2", // 'asset_value
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "10-3",  "10-4",  "10-5",  "10-6",  "10-8",  "10-9",  "10-10",
-                "10-11", "10-12", "10-14", "10-16", "10-19", "10-20", "10-21",
-                "10-22", "10-23", "10-24", "10-25", "10-26", "10-28", "10-29",
-                "10-30", "10-31", "10-33", "10-35", "10-36", "10-37", "10-39",
-                "10-40", "10-41", "10-42", "10-43", "10-44", "10-45", "10-46",
-                "10-47", "10-48","10-49"
+                "required" => [
+                    "10-3",  "10-4",  "10-5",  "10-6",  "10-8",  "10-9",  "10-10",
+                    "10-11", "10-12", "10-14", "10-16", "10-19", "10-20", "10-21",
+                    "10-22", "10-23", "10-24", "10-25", "10-26", "10-28", "10-29",
+                    "10-30", "10-31", "10-33", "10-35", "10-36", "10-37", "10-39",
+                    "10-40", "10-41", "10-42", "10-43", "10-44", "10-45", "10-46",
+                    "10-47", "10-48","10-49"
+                ],
+                "optional" => []
             ]
+
         ]
     ],
     [
         "id" => "14",
         "resource" => $resource,
-        "strict" => "0",
+        'active' => 1,
+        "strict" => "1",
         "level" => "field",
         "field_id" => "10-1", // asset_description"
         "validator" => "Laravel",
@@ -259,6 +301,7 @@ return array(
     [
         "id" => "15",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-1", // asset_description"
@@ -270,6 +313,7 @@ return array(
     [
         "id" => "16",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-1", // asset_description"
@@ -281,7 +325,8 @@ return array(
     [
         "id" => "17",
         "resource" => $resource,
-        "strict" => "0",
+        'active' => 1,
+        "strict" => "1",
         "level" => "field",
         "field_id" => "10-2", // asset_value"
         "validator" => "Laravel",
@@ -292,6 +337,7 @@ return array(
     [
         "id" => "18",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-2", // asset_value"
@@ -303,6 +349,7 @@ return array(
     [
         "id" => "19",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-3", // bank_account_name"
@@ -314,6 +361,7 @@ return array(
     [
         "id" => "20",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-3", // bank_account_name"
@@ -325,6 +373,7 @@ return array(
     [
         "id" => "21",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-4", // bank_account_number"
@@ -336,6 +385,7 @@ return array(
     [
         "id" => "22",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-4", // bank_account_number"
@@ -347,6 +397,7 @@ return array(
     [
         "id" => "23",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-5", // bsb_number"
@@ -358,6 +409,7 @@ return array(
     [
         "id" => "24",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-5", // bsb_number"
@@ -369,6 +421,7 @@ return array(
     [
         "id" => "25",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-6", // being_refinanced"
@@ -380,6 +433,7 @@ return array(
     [
         "id" => "26",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-6", // being_refinanced"
@@ -391,6 +445,7 @@ return array(
     [
         "id" => "27",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-7", // being_sold_traded"
@@ -402,6 +457,7 @@ return array(
     [
         "id" => "28",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-7", // being_sold_traded"
@@ -413,6 +469,7 @@ return array(
     [
         "id" => "29",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-8", // covered_by_insurance"
@@ -424,6 +481,7 @@ return array(
     [
         "id" => "30",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-8", // covered_by_insurance"
@@ -435,6 +493,7 @@ return array(
     [
         "id" => "31",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-9", // description_other"
@@ -446,6 +505,7 @@ return array(
     [
         "id" => "32",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-9", // description_other"
@@ -457,6 +517,7 @@ return array(
     [
         "id" => "33",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-10", // financial_institution"
@@ -468,6 +529,7 @@ return array(
     [
         "id" => "34",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-10", // financial_institution"
@@ -479,6 +541,7 @@ return array(
     [
         "id" => "35",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-11", // make"
@@ -490,6 +553,7 @@ return array(
     [
         "id" => "36",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-11", // make"
@@ -501,6 +565,7 @@ return array(
     [
         "id" => "37",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-12", // model"
@@ -512,6 +577,7 @@ return array(
     [
         "id" => "38",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-12", // model"
@@ -523,6 +589,7 @@ return array(
     [
         "id" => "39",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-13", // other_institution"
@@ -534,6 +601,7 @@ return array(
     [
         "id" => "40",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-13", // other_institution"
@@ -545,6 +613,7 @@ return array(
     [
         "id" => "41",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-14", // year_of_manufacture"
@@ -556,6 +625,7 @@ return array(
     [
         "id" => "42",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-14", // year_of_manufacture"
@@ -567,6 +637,7 @@ return array(
     [
         "id" => "43",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
@@ -575,6 +646,7 @@ return array(
     [
         "id" => "44",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-1", // asset_description
@@ -586,6 +658,7 @@ return array(
     [
         "id" => "45",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-2", // asset_value
@@ -597,6 +670,7 @@ return array(
     [
         "id" => "46",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-3", // bank_account_name
@@ -608,6 +682,7 @@ return array(
     [
         "id" => "47",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-4", // bank_account_number
@@ -619,6 +694,7 @@ return array(
     [
         "id" => "48",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-5", // bsb_number
@@ -630,6 +706,7 @@ return array(
     [
         "id" => "49",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-6", // being_refinanced
@@ -641,6 +718,7 @@ return array(
     [
         "id" => "50",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-7", // being_sold_traded
@@ -652,6 +730,7 @@ return array(
     [
         "id" => "51",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-8", // covered_by_insurance
@@ -663,6 +742,7 @@ return array(
     [
         "id" => "52",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-9", // description_other
@@ -674,6 +754,7 @@ return array(
     [
         "id" => "53",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-10", // financial_institution
@@ -685,6 +766,7 @@ return array(
     [
         "id" => "54",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-11", // make
@@ -696,6 +778,7 @@ return array(
     [
         "id" => "55",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-12", // model
@@ -707,6 +790,7 @@ return array(
     [
         "id" => "56",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-13", // other_institution
@@ -718,6 +802,7 @@ return array(
     [
         "id" => "57",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-14", // year_of_manufacture
@@ -728,24 +813,86 @@ return array(
     ],
     [
         "id" => "58",
-        "resource" => $resource,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "10-10", // financial_institution
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.financial_institutions'))
+        'resource' => $resource,
+        "field_id" => "10-3", // bank_account_name,
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "10-3", "10-4", "10-5" ]
+            ]
         ]
     ],
     [
         "id" => "59",
+        'resource' => $resource,
+        "field_id" => "10-4", // bank_account_number,
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "10-3", "10-4", "10-5" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "60",
+        'resource' => $resource,
+        "field_id" => "10-5", // bsb_number,
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [ "10-3", "10-4", "10-5" ]
+            ]
+        ]
+    ],
+    [
+        "id" => "61",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "application",
+                "min" => 1,
+                "max" => 1
+            ]
+        ]
+    ],
+    [
+        "id" => "62",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "10-10", // financial_institution
         "validator" => "Laravel",
         "data" => [
             "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "63",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "10-10", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.financial_institutions'))
         ]
     ],
 );
