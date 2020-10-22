@@ -10,21 +10,6 @@ use Illuminate\Support\Facades\Config;
 /**
  * This validator allows you to make a field required if the resource
  * record is related to a specific type/kind resource.
- *
- * This validator takes the following data as a parameter:
- *
- * ```
- * {
- *   "fields" : [      <-- an array of fields on the resource that are required.
- *     "address_id"
- *   ],
- *   "kinds" : [       <-- ids of the kinds on this resource that the above fields are required.
- *     "14",
- *     "16"
- *   ]
- * }
- * ```
- *
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder`.
  */
 class RequiredByKindsValidator extends Validator implements ValidatorInterface
@@ -63,28 +48,23 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
 
 		Log::debug($validation_rule->field()->first()->name);
         $this->message = 'Validation passed.';
+        $field = $validation_rule->field()->first()->name;
         // If the resource has the kind, check to see if the field is set.
         if ($resourceKind) {
-            $field = $validation_rule->field()->first()->name;
-            
             if(in_array($resourceKind->id,$kindsRequired)){
-                
-                $missingField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
-                
-            } else if(in_array($resourceKind->id,$kindsOptional)){
-                
-                $this->message = "{$validation_rule->resource} of kind '{$resourceKind->name}' MAY or MAY NOT have a value for the field '{$field}'.";
-                $missingField = false;
-                
-            } else {
-                $missingField = false;
+                $assertField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
+                if ($assertField) {
+                    $this->message = $this->makeMessage(false, "{$validation_rule->resource} of kind '{$resourceKind->name}' require the field '{$field}'.");
+                    return false;
+                }
             }
-            
-            if ($missingField) {
-                $this->message = $this->makeMessage(false, "{$validation_rule->resource} of kind '{$resourceKind->name}' require the field '{$field}'.");
+        } else {
+            $kind = Kind::find($resource->kind_id);
+            $assertField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
+            if (!$assertField) {
+                $this->message = $this->makeMessage(false, "The field '{$field}' must be null {$validation_rule->resource} of kind '{$kind->name}'");
                 return false;
             }
-
         }
 
         // If we get to here, everything is fine.
