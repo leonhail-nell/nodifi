@@ -457,7 +457,7 @@ return array(
         "id" => "29",
         'resource' => $resource,
         'active' => 1,
-        'strict' => '0',
+        'strict' => '1',
         'level' => 'record',
         'validator' => 'RelatedRequired',
         'data' => [
