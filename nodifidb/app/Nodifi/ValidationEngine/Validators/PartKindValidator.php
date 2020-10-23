@@ -14,7 +14,7 @@ use App\Models\Application\Kind;
  */
 class PartKindValidator extends RelatedRequiredValidator implements ValidatorInterface
 {
-    private $message = '';
+    protected $message = '';
 
     // by default we don't allow other resources to be filled by kinds of parts hence the min and max 0
     // since, at the moment of writing, only loans, businesses, people, and references can be related to parts
