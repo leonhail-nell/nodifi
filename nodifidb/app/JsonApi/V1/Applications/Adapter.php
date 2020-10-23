@@ -117,4 +117,16 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+    protected function flowStatuses()
+    {
+        return $this->hasMany();
+    }
+
+    protected function stepStatuses()
+    {
+        return $this->HasManyThrough();
+    }
+    
+    
 }
