@@ -42,7 +42,7 @@ class CreateFamTables extends Migration
         Schema::create('themes', function (Blueprint $table) {
             $table->integer('id')->primary();
             $table->integer('organisation_id')->nullable();
-            $table->string('name');
+            $table->string('name')->unique();
             $table->timestamps();
             // foreign keys
             //$table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');

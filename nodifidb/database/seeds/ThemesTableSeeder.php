@@ -4,9 +4,11 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Theme;
+use App\Http\Helpers\DataHelpers;
 
 class ThemesTableSeeder extends Seeder
 {
+	private $errors='';
     /**
      * Run the database seeds.
      *
@@ -20,6 +22,10 @@ class ThemesTableSeeder extends Seeder
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $themeArr = $this->data();
+        
+        if (!$this->integrityCheck($themeArr)) {
+	        throw new \Exception($this->error);
+        } 
 
         foreach ($themeArr as $record) {
             Theme::create($record);
@@ -31,46 +37,68 @@ class ThemesTableSeeder extends Seeder
 
     // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE ARRAY.
     //
-    // Existing ids must not shift 
+    // Existing ids MUST NOT shift 
     // DO NOT insert before or inbetween existing records.
     // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+    // Theme names MUST be kebab-case (the integrityCheck will catch this)
 	    
         return array(
             [
                 'id'              => 1,
-                'name'            => 'Nodifi Default',
+                'name'            => 'nodifi-default',
                 'organisation_id' => 1
             ],
             [
                 'id'              => 2,
-                'name'            => 'Nodifi Test Theme A',
+                'name'            => 'nodifi-test-theme-a',
                 'organisation_id' => 1
             ],
             [
                 'id'              => 3,
-                'name'            => 'Nodifi Test Theme B',
+                'name'            => 'nodifi-test-theme-b',
                 'organisation_id' => 1
             ],
             [
                 'id'              => 4,
-                'name'            => 'Test Org A Test Theme A',
+                'name'            => 'test-org-a-test-theme-a',
                 'organisation_id' => 2
             ],
             [
                 'id'              => 5,
-                'name'            => 'Test Org A Test Theme B',
+                'name'            => 'test-org-a-test-theme-b',
                 'organisation_id' => 2
             ],
             [
                 'id'              => 6,
-                'name'            => 'Test Org B Test Theme A',
+                'name'            => 'test-org-b-test-theme-a',
                 'organisation_id' => 3
             ],
             [
                 'id'              => 7,
-                'name'            => 'Test Org B Test Theme B',
+                'name'            => 'test-org-a-test-theme-b',
                 'organisation_id' => 3
             ],
         );
+        
     }
+    
+    // integrityCheck - theme names must be kebab-case (aside from consistency concerns, they are used as directory names by the Flex App client)
+         
+    private function integrityCheck($themesData) {
+	    
+	  	foreach($themesData as $themeData) {
+		  	
+		  	if (DataHelpers::toKebabCase($themeData['name']) !== $themeData['name']) {
+			  	
+			  	$this->error =  "Error: Theme name '".$themeData['name']."' failed integrity check. All theme names must be kebab-case. Suggested correction: '".DataHelpers::toKebabCase($themeData['name'])."'. See ThemesTableSeeder.";
+			  	
+			  	return false;
+		  	}
+	  	}
+	  	
+	  	return true;
+	    
+    }
+    
+    
 }
