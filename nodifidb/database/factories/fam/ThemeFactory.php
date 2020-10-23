@@ -9,7 +9,8 @@ use Faker\Generator as Faker;
 $factory->define(Theme::class, function (Faker $faker) {
     return [
         'id' => $faker->unique()->numberBetween(1,100),
-        'name' => $faker->name
+        'name' => $faker->name,
+        'slug' => $faker->name
     ];
 });
 
