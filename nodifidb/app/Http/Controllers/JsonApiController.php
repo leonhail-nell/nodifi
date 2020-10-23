@@ -14,15 +14,6 @@ use Illuminate\Support\Facades\Auth;
 
 class JsonApiController extends JAC
 {
-    public function __construct()
-    {
-        if (!RouteHelpers::isCLI()) {
-            // $this->authenticate();
-            // dd(Auth::user()->hasRole('admin'));
-        }
-
-    }
-
     // --- HOOKS -------------------------------------------------------------------
     // https://laravel-json-api.readthedocs.io/en/latest/basics/controllers/
 
@@ -40,6 +31,7 @@ class JsonApiController extends JAC
 
     // runs this before the record is deleted
     protected function deleting($record, $request) {
+        $this->canAccess($request, $record);
         // $this->runRequestValidations($record);
     }
 
@@ -108,6 +100,10 @@ class JsonApiController extends JAC
 
     private function canAccess($request, $record = null)
     {
+        if (RouteHelpers::isCLI()) {
+            return true;
+        }
+
         $resource = $request->getResourceType();
         $isApplicationResource = $resource == 'applications';
 
@@ -123,9 +119,7 @@ class JsonApiController extends JAC
         else
         {
             $application = $isApplicationResource ? $record : $record->application()->first();
-
             if ($application->users()->doesntExist()) {
-                //
                 return Auth::guest();
             }
             else {
