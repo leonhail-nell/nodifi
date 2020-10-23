@@ -40,42 +40,49 @@ class ThemesTableSeeder extends Seeder
     // Existing ids MUST NOT shift 
     // DO NOT insert before or inbetween existing records.
     // DO NOT remove any records (we may add soft deletes / deactivation flags later)
-    // Theme names MUST be kebab-case (the integrityCheck will catch this)
+    // Theme slugs MUST be kebab-case (the integrityCheck will catch this)
 	    
         return array(
             [
                 'id'              => 1,
-                'name'            => 'nodifi-default',
+                'name'            => 'Nodifi Default',
+                'slug'            => 'nodifi-default',
                 'organisation_id' => 1
             ],
             [
                 'id'              => 2,
-                'name'            => 'nodifi-test-theme-a',
+                'name'            => 'Nodifi Test Theme A',
+                'slug'            => 'nodifi-test-theme-a',
                 'organisation_id' => 1
             ],
             [
                 'id'              => 3,
-                'name'            => 'nodifi-test-theme-b',
+                'name'            => 'Nodifi Test Theme A',
+                'slug'            => 'nodifi-test-theme-b',
                 'organisation_id' => 1
             ],
             [
                 'id'              => 4,
-                'name'            => 'test-org-a-test-theme-a',
+                'name'            => 'Test Org A Test Theme A',
+                'slug'            => 'test-org-a-test-theme-a',
                 'organisation_id' => 2
             ],
             [
                 'id'              => 5,
-                'name'            => 'test-org-a-test-theme-b',
+                'name'            => 'Test Org A Test Theme B',
+                'slug'            => 'test-org-a-test-theme-b',
                 'organisation_id' => 2
             ],
             [
                 'id'              => 6,
-                'name'            => 'test-org-b-test-theme-a',
+                'name'            => 'Test Org B Test Theme A',
+                'slug'            => 'test-org-b-test-theme-a',
                 'organisation_id' => 3
             ],
             [
                 'id'              => 7,
-                'name'            => 'test-org-a-test-theme-b',
+                'name'            => 'Test Org B Test Theme B',
+                'slug'            => 'test-org-b-test-theme-b',
                 'organisation_id' => 3
             ],
         );
@@ -88,9 +95,9 @@ class ThemesTableSeeder extends Seeder
 	    
 	  	foreach($themesData as $themeData) {
 		  	
-		  	if (DataHelpers::toKebabCase($themeData['name']) !== $themeData['name']) {
+		  	if (DataHelpers::toKebabCase($themeData['slug']) !== $themeData['slug']) {
 			  	
-			  	$this->error =  "Error: Theme name '".$themeData['name']."' failed integrity check. All theme names must be kebab-case. Suggested correction: '".DataHelpers::toKebabCase($themeData['name'])."'. See ThemesTableSeeder.";
+			  	$this->error =  "Error: Theme slug '".$themeData['slug']."' failed integrity check. All theme slugs must be kebab-case. Suggested correction: '".DataHelpers::toKebabCase($themeData['slug'])."'. See ThemesTableSeeder.";
 			  	
 			  	return false;
 		  	}
