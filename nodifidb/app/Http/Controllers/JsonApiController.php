@@ -28,18 +28,20 @@ class JsonApiController extends JAC
 
     // runs this before the record is created
     protected function creating($request) {
+        $this->canAccess($request);
         $this->runRequestValidations($request);
     }
 
     // runs this before the record is updated
     protected function updating($record, $request) {
+        $this->canAccess($request, $record);
         $this->runRequestValidations($request);
     }
 
     // runs this before the record is deleted
-    // protected function deleting($record, $request) {
-    //     $this->runRequestValidations($record);
-    // }
+    protected function deleting($record, $request) {
+        // $this->runRequestValidations($record);
+    }
 
     private function runRequestValidations($request)
     {
@@ -111,7 +113,12 @@ class JsonApiController extends JAC
 
         if ($request instanceof CreateResource && $isApplicationResource) {
             // auto allow creation of application
-            return Auth::guest();
+            try {
+                $this->authenticate();
+            }
+            catch(\Illuminate\Auth\AuthenticationException $ex) {
+                return Auth::guest();
+            }
         }
         else
         {
