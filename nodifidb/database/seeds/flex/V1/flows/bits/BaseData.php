@@ -106,6 +106,11 @@ class BaseData
 			'description' => "B2C flow 2 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names.",
 			'config' => 'b2c/flow-2-1.json',
 		],
+		[
+			'slug' => 'flow-3',
+			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components.",
+			'config' => 'b2c/flow-2-1.json',
+		],
 	];
 
 	public static function flows()
