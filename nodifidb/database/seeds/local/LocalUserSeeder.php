@@ -57,7 +57,7 @@ class LocalUserSeeder extends Seeder
 						$guest_user->email      = $email2;
 						$guest_user->email_verified_at = date('Y-m-d H:i:s');
 						$guest_user->remember_token = 'yes';
-						$guest_user->password   = bcrypt($password);
+						$guest_user->password   = bcrypt($password2);
 						$guest_user->role_id = 2;
 						$guest_user->organisation_id = 2; // dom't use nodifi org as per Dave
 						$guest_user->save();

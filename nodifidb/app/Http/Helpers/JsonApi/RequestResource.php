@@ -18,7 +18,7 @@ class RequestResource
     {
         $this->request = $request;
         $body = $request->all();
-        $this->data = $body['data'];
+        $this->data = $body['data'] ?? null;
     }
 
     public function id() {
@@ -27,7 +27,7 @@ class RequestResource
 
     public function type(): string
     {
-        return $this->data['type'] ?? '';
+        return $this->request->getResourceType();
     }
 
     public function attributes(): array
