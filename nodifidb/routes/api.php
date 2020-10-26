@@ -60,7 +60,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('creator', 'users');
             $relation->hasMany('themes');
             $relation->hasOne('active-theme', 'theme');
-        });
+        })->except('delete');;
 
         $api->resource('kinds')->relationships(function ($relation) {
             $relation->hasMany('loans');
@@ -134,6 +134,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('validations');
                 $relation->hasOne('creator');
                 $relation->hasMany('users');
+                $relation->hasOne('group');
             })->routes(function ($applications) {
 			    // Proxies
 			    if (!Helpers::isCLI()) {

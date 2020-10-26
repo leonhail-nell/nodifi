@@ -8,12 +8,18 @@ use Illuminate\Support\Facades\DB;
 
 class CommonHelpers
 {
-    static function randomize($data, $limit = null, $customFormatFn = null)
+    static function randomize($data, $limit = null, $customFormatFn = null, $min = 1)
     {
         if (count($data) === 0) return [];
 
         $limit = is_null($limit) ? count($data) : min(count($data), $limit);
-        $count = mt_rand(1, $limit);
+
+        if ($min > $limit) {
+            Console::alert("Min - $min cannot be greater than limit - $limit (CommonHelpers::randomize())");
+            die();
+        }
+
+        $count = mt_rand($min, $limit);
 
         $randomData = [];
         while($count > 0)

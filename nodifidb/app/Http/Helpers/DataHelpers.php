@@ -49,4 +49,17 @@ class DataHelpers
         return implode('-', $str);
     }
     
+    public static function toKebabCase(string $string)
+    {
+	    $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
+	    
+	    //Clean up multiple dashes or whitespaces
+	    $string = preg_replace("/[\s-]+/", " ", $string);
+	    
+	    //Convert whitespaces and underscore to dash
+	    $string = preg_replace("/[\s_]/", "-", $string);
+	    
+	    return $string;
+    }
+    
 }

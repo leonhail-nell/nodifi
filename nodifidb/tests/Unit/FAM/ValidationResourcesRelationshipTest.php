@@ -4,6 +4,7 @@ namespace Tests\Unit\FAM;
 
 use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Validation;
 use App\Nodifi\ValidationEngine\ValidationEngine;
@@ -95,9 +96,9 @@ class ValidationResourcesRelationshipTest extends TenancyTestCase
 
     private function createValidation($resource, $record)
     {
-        $validationRule = FactoryHelpers::makeResource('validation-rules');
-        $validationRule->resource = $resource;
-        $validationRule->save();
+        $validationRule = Resources::getRandomRecords('validation-rules', [
+            'resource' => $resource
+        ]);
 
         $validation = new Validation();
         $validation->rule_resource = $validationRule->resource;

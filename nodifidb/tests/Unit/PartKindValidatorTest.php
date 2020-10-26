@@ -176,6 +176,7 @@ class PartKindValidatorTest extends TenancyTestCase
 
         $rule = Resources::getModel('validation-rules');
         $rule->id        = 'test-29';
+        $rule->active    = 1;
         $rule->field_id  = null;
         $rule->resource  = 'loans';
         $rule->strict    = '0';

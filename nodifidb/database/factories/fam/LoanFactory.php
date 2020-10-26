@@ -34,12 +34,16 @@ $factory->define(Loan::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Loan::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Loan::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'loans'
+        ['resource', 'loans'],
+        ['parent_kind_id', '<>', null]
     ]));
 
     // morphedToMany

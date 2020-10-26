@@ -260,8 +260,22 @@ class TestCommand extends Command
 				$min = $ranges[0];
 				$max = $ranges[1];
 
-				if (!is_numeric($min) || !is_numeric($max)) {
+				if (!is_numeric($min)) {
 					$output[] = $key;
+				}
+				else if (!is_numeric($max))
+				{
+					if ($max == 'end')
+					{
+						$min = intval($min);
+						$max = count($this->getCommandNames());
+						while($min <= $max) {
+							$output[] = strval($min);
+							$min++;
+						}
+					} else {
+						$output[] = $key;
+					}
 				}
 				else
 				{

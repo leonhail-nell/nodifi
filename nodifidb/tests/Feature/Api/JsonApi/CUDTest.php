@@ -111,7 +111,7 @@ class CUDTest extends TestCase
 
     private function deleteResource()
     {
-        $record = FactoryHelpers::makeResource($this->resource);
+        $record = FactoryHelpers::getRandomRecords($this->resource) ?: factory(Resources::getClass($this->resource))->create();
 
         $response = $this->deleteRequest($this->resource, $record->id);
 
