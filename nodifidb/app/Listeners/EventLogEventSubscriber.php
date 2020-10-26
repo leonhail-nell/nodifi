@@ -2,6 +2,13 @@
 
 namespace App\Listeners;
 
+use App\Events\Application\Created as ApplicationCreated;
+use App\Events\Application\Submitted as ApplicationSubmitted;
+use App\Events\User\Login as UserLoggedIn;
+
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\EventLogController;
 
 class EventLogEventSubscriber
 {
@@ -10,17 +17,18 @@ class EventLogEventSubscriber
      */
     public function create($event)
     {
-        $eventData = $event->data;
-        $elc = new EventLogController();
-
-        $eventLogData =    [
-            'user_id'    => $eventData->user,
-            'event'      => $eventData->id,
-            'ip'         => $eventData->ip(),
-            'url'        => $eventData->url()
+       $eventLogData =    [
+            'user_id'    => $event->user->id,
+            'event'      => $event->event_name,
+            'ip'         => \Request::ip()
         ];
+        $elc = new EventLogController();
+        $isSave = $elc->create($eventLogData);
 
-        $elc->create($eventLogData);
+        if ($isSave) {
+            Session::flash('flash-status', 'Success');
+            Log::info('LISTEN '.$event->event_name, ['data' => $eventLogData]);
+        }
     }
 
     /**
@@ -31,37 +39,17 @@ class EventLogEventSubscriber
     public function subscribe($events)
     {
         $events->listen(
-            'log.application.created',
+            ApplicationCreated::class,
             'App\Listeners\EventLogEventSubscriber@create'
         );
 
         $events->listen(
-            'log.application.updated',
+            ApplicationSubmitted::class,
             'App\Listeners\EventLogEventSubscriber@create'
         );
 
         $events->listen(
-            'log.application.submitted',
-            'App\Listeners\EventLogEventSubscriber@create'
-        );
-
-        $events->listen(
-            'log.scenario.submitted',
-            'App\Listeners\EventLogEventSubscriber@create'
-        );
-
-        $events->listen(
-            'log.user.registered',
-            'App\Listeners\EventLogEventSubscriber@create'
-        );
-
-        $events->listen(
-            'log.user.login',
-            'App\Listeners\EventLogEventSubscriber@create'
-        );
-
-        $events->listen(
-            'log.user.logout',
+            UserLoggedIn::class,
             'App\Listeners\EventLogEventSubscriber@create'
         );
     }

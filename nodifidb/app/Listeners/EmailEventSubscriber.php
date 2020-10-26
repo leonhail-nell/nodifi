@@ -5,6 +5,13 @@ namespace App\Listeners;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
+use App\Events\Application\Created as ApplicationCreated;
+use App\Events\Application\Submitted as ApplicationSubmitted;
+use App\Events\User\Registered as UserRegistered;
+use App\Events\User\Login as NewUserLoggedIn;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+
 class EmailEventSubscriber implements ShouldQueue
 {
     /**
@@ -12,21 +19,8 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function applicationCreated($event)
     {
-
-        echo "email.application.created";
-        echo "\n";
-        // 'App\Listeners\Email\SendApplicationLinkEmail'
-
-        // e.g. call controller function here: EmailController@SendApplicationLinkEmail
-    }
-
-    /**
-     * Handle application updated events.
-     */
-    public function applicationUpdated($event)
-    {
-
-        // ... no action needed for emails
+        Log::info('LISTEN ' . $event->event_name, ['data' => [$event->user->id, $event->application]]);
+        Session::flash('flash-status', 'Success');
     }
 
     /**
@@ -34,7 +28,6 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function applicationSubmitted($event)
     {
-
         // 'App\Listeners\Email\SendScenarioReceivedEmail',
 
         // e.g. call controller function here: EmailController@SendApplicationReceivedEmail
@@ -44,26 +37,19 @@ class EmailEventSubscriber implements ShouldQueue
     /**
      * Handle application submitted events.
      */
-    public function scenarioSubmitted($event)
+    public function userRegistered($event)
     {
-
-        // 'App\Listeners\Email\SendScenarioReceivedEmail',
-
-        // e.g. call controller function here: EmailController@sendScenarioReceivedEmail
 
     }
 
     /**
      * Handle application submitted events.
      */
-    public function userRegistered($event)
+    public function userLogin($event)
     {
 
-        // 'App\Listeners\Email\SendScenarioReceivedEmail',
-
-        // e.g. call controller function here: EmailController@sendRegistrationEmail
-
     }
+
 
     /**
      * Register the listeners for the subscriber.
@@ -72,32 +58,26 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function subscribe($events)
     {
+
         $events->listen(
-            'email.application.created',
+            ApplicationCreated::class,
             'App\Listeners\EmailEventSubscriber@applicationCreated'
         );
 
         $events->listen(
-            'email.application.updated',
-            'App\Listeners\EmailEventSubscriber@applicationUpdated'
-        );
-
-        $events->listen(
-            'email.application.submitted',
+            ApplicationSubmitted::class,
             'App\Listeners\EmailEventSubscriber@applicationSubmitted'
         );
 
         $events->listen(
-            'email.scenario.submitted',
-            'App\Listeners\EmailEventSubscriber@scenarioSubmitted'
-        );
-
-        $events->listen(
-            'email.user.registered',
+            UserRegistered::class,
             'App\Listeners\EmailEventSubscriber@userRegistered'
         );
 
-        // ... etc
+        $events->listen(
+            NewUserLoggedIn::class,
+            'App\Listeners\EmailEventSubscriber@userRegistered'
+        );
     }
 }
 

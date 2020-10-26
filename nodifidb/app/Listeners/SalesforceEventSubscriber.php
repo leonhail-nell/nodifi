@@ -2,40 +2,23 @@
 
 namespace App\Listeners;
 
-use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use App\Events\Application\Submitted as ApplicationSubmitted;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
 
 class SalesforceEventSubscriber implements ShouldQueue
 {
-    /**
-     * Handle application created events.
-     */
-    public function applicationCreated($event) //$event is the id you pass from the controller
-    {
-        echo "salesforce.application.created"; echo "\n";
-        // dd($event, "other event");
-        // ... no Salesforce action required here
-    }
-
-    /**
-     * Handle application updated events.
-     */
-    public function applicationUpdated($event)
-    {
-        // 'App\Listeners\Salesforce\SendFetchRequestForApplication',
-
-        // e.g. call controller function here: SalesforceController@SendFetchRequestForApplication
-    }
 
     /**
      * Handle application submitted events.
      */
     public function applicationSubmitted($event)
     {
-
         // 'App\Listeners\Salesforce\SendFetchRequestForApplication',
-
         // e.g. call controller function here: SalesforceController@SendFetchRequestForApplication
+        Log::info('LISTEN ' . $event->event_name, ['data' => [$event->user->id, $event->application]]);
+        Session::flash('flash-status', 'Success');
     }
 
     /**
@@ -45,17 +28,9 @@ class SalesforceEventSubscriber implements ShouldQueue
      */
     public function subscribe($events)
     {
-        $events->listen(
-            'salesforce.application.created',
-            'App\Listeners\SalesforceEventSubscriber@applicationCreated');
 
         $events->listen(
-            'salesforce.application.updated',
-            'App\Listeners\SalesforceEventSubscriber@applicationUpdated'
-        );
-
-        $events->listen(
-            'salesforce.application.submitted',
+            ApplicationSubmitted::class,
             'App\Listeners\SalesforceEventSubscriber@applicationSubmitted'
         );
 

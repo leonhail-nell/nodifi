@@ -7,7 +7,7 @@ use Faker\Generator as Faker;
 
 $factory->define(Application::class, function (Faker $faker) {
     return [
-        'guid' => $faker->uuid,
+        //'guid' => $faker->uuid,
     ];
 });
 

@@ -131,6 +131,12 @@ return [
 			'settings' => []
 		],
 
+		//events
+		'events-listeners' => [
+			'command' => 'phpunit Tests\Feature\Events\EventTest.php',
+			'settings' => []
+		],
+
 	],
 
 	// API REQUESTS
