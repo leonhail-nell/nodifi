@@ -108,8 +108,8 @@ class JsonApiController extends JAC
         $isApplicationResource = $resource == 'applications';
 
         $famResources = [
-            'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies', 'incomes',
-            'expenses', 'assets', 'liabilities', 'boxes', 'parts'
+            'applications', 'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
+            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
         ];
 
         if (in_array($resource, $famResources)) {
@@ -129,7 +129,8 @@ class JsonApiController extends JAC
                 if ($application->users()->doesntExist()) {
                     return Auth::guest();
                 }
-                else {
+                else
+                {
                     $this->authenticate();
 
                     $authUser = Auth::user();
