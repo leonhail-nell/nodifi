@@ -107,34 +107,45 @@ class JsonApiController extends JAC
         $resource = $request->getResourceType();
         $isApplicationResource = $resource == 'applications';
 
-        if ($request instanceof CreateResource && $isApplicationResource) {
-            // auto allow creation of application
-            try {
-                $this->authenticate();
-            }
-            catch(\Illuminate\Auth\AuthenticationException $ex) {
-                return Auth::guest();
-            }
-        }
-        else
-        {
-            $application = $isApplicationResource ? $record : $record->application()->first();
-            if ($application->users()->doesntExist()) {
-                return Auth::guest();
-            }
-            else {
-                $this->authenticate();
+        $famResources = [
+            'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies', 'incomes',
+            'expenses', 'assets', 'liabilities', 'boxes', 'parts'
+        ];
 
-                $authUser = Auth::user();
+        if (in_array($resource, $famResources)) {
 
-                $isAppUser = $application->users()->where('users.id', $authUser->id)->exists();
+            if ($request instanceof CreateResource) {
+                // auto allow creation of application
+                try {
+                    $this->authenticate();
+                }
+                catch(\Illuminate\Auth\AuthenticationException $ex) {
+                    return Auth::guest();
+                }
+            }
+            else
+            {
+                $application = $isApplicationResource ? $record : ($record->application()->exists() ? $record->application()->first() : $record->applications()->first());
+                if ($application->users()->doesntExist()) {
+                    return Auth::guest();
+                }
+                else {
+                    $this->authenticate();
 
-                if ($isAppUser || $authUser->hasRole('Admin')) {
-                    return true;
-                } else {
-                    throw new AuthorizationException('Forbidden Access', 403);
+                    $authUser = Auth::user();
+
+                    $isAppUser = $application->users()->where('users.id', $authUser->id)->exists();
+
+                    if ($isAppUser || $authUser->hasRole('Admin')) {
+                        return true;
+                    } else {
+                        throw new AuthorizationException('Forbidden Access', 403);
+                    }
                 }
             }
         }
+        // need to authenticate if not fam resources
+        $this->authenticate();
+        return true;
     }
 }
