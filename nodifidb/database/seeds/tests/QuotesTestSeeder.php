@@ -37,8 +37,8 @@ class QuotesTestSeeder extends Seeder
         $residential_status = ['Renter Agent', 'Mortgage', 'Own Outright'];
 
         $application = FactoryHelpers::makeResource('applications');
-
-        $loans = FactoryHelpers::makeResource('loans');
+        
+        $loans = new App\Models\Application\Loan();
         $loans->kind_id = ($loanProduct == "Consumer") ? '2-5' : $commercial_kinds[$this->getRandomIndex($commercial_kinds)];
         $loans->quoted_term_months = $term_months[$this->getRandomIndex($term_months)];
         $loans->sale_type = $term_months[$this->getRandomIndex($sale_type)];
@@ -48,14 +48,15 @@ class QuotesTestSeeder extends Seeder
         $loans->application()->associate($application);
         $loans->save();
 
-        $business = FactoryHelpers::makeResource('businesses');
+        $business = new App\Models\Application\Business();
         $business->application()->associate($application)->save();
 
-        $person = FactoryHelpers::makeResource('people');
+        $person = new App\Models\Application\Person();
         $person->credit_status = $credit_history[$this->getRandomIndex($credit_history)];
+        $person->date_of_birth = "1980-12-25";
         $person->application()->associate($application)->save();
 
-        $purchase = FactoryHelpers::makeResource('purchases');
+        $purchase = new App\Models\Application\Purchase();
         $purchase->kind_id = $purchases_kinds[$this->getRandomIndex($purchases_kinds)];
         $purchase->nvic = null;
         $purchase->purchase_price = 45000;
@@ -69,7 +70,7 @@ class QuotesTestSeeder extends Seeder
 
             $situation = ($ctr == 1) ? "Current" : "Previous";
 
-            $income = FactoryHelpers::makeResource('incomes');
+			$income = new App\Models\Application\Income();
             $income->income_situation = $situation;
             $income->employment_job_status = $employment_type[$this->getRandomIndex($employment_type)];
             $income->income_verification_method = $income_verification_method[$this->getRandomIndex($income_verification_method)];
@@ -80,7 +81,7 @@ class QuotesTestSeeder extends Seeder
             $income->people()->attach($person);
             $income->businesses()->attach($business);
 
-            $occupancy = FactoryHelpers::makeResource('occupancies');
+			$occupancy = new App\Models\Application\Occupancy();
             $occupancy->occupancy_situation = $situation;
             $occupancy->residential_situation = $residential_status[$this->getRandomIndex($residential_status)];
             $occupancy->start_date = '2010-08-05';
@@ -100,7 +101,7 @@ class QuotesTestSeeder extends Seeder
 
     public function makePart($application,$parent,$child)
     {
-        $part = FactoryHelpers::makeResource('parts');
+        $part = new App\Models\Application\Part();
         $part->application()->associate($application);
         $part->priority = 1;
         $part->kind_id = '3-2';

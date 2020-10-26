@@ -25,6 +25,7 @@ class Income extends Model
         'income_additional_comments',
         'income_period',
         'income_verification_method',
+        'income_situation',
         'investment_income',
         'job_title',
         'nature_of_business',

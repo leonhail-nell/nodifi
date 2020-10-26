@@ -12,6 +12,7 @@ use App\Http\Helpers\Tests\FactoryHelpers;
 // TODO Apply new ApiTestCase (the one in Tests\) to TestCase and JsonApi Tests
 abstract class ApiTestCase extends TenancyTestCase
 {
+    public $bodyOut;
     protected $namespace = 'api/v1';
     private $headers = [
         'Accept' => 'application/vnd.api+json',
@@ -138,6 +139,8 @@ abstract class ApiTestCase extends TenancyTestCase
             $body['data']['id'] = (string) $id;
         }
 
+        $this->bodyOut = $body;
+
         return $body;
     }
 
@@ -148,6 +151,7 @@ abstract class ApiTestCase extends TenancyTestCase
     {
         //  Make a eloquent record from factory. This doesn't save it to database.
         $dummyRecord = factory(Resources::getClass($resource))->make();
+        $relationships = array_keys(Resources::getRelated($resource));
 
         // Get attributes and values (array)
         $attributes = json_decode($dummyRecord, true);
@@ -155,6 +159,8 @@ abstract class ApiTestCase extends TenancyTestCase
         $formattedAttr = [];
         foreach($attributes as $field => $value)
         {
+            if (str_contains($field, 'id') || in_array($field, $relationships)) continue;
+
             $field = str_replace('_', '-', $field);
             $formattedAttr[$field] = $value;
         }
