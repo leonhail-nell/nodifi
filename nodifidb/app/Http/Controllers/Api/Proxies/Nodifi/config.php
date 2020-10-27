@@ -6,7 +6,7 @@
  */
 
 $quotes = [
-            
+
     // loan
     "loan_product" => [
         "resource" => "loan",
@@ -196,28 +196,28 @@ $quotes = [
         "field" => "previous_bankrupt",
         "function" => null
     ]
-    
+
 ];
 
 $glassesGuides = [
-            
+
     "GetListOfYears" => [
         "model-type-code"     => "ModelTypeCode",
     ],
-    
+
     "GetListOfMakesYearFromTo" => [
         "model-type-code"     => "ModelTypeCode",
         "year-from"           => "YearFrom",
         "year-to"             => "YearTo"
     ],
-    
+
     "GetListOfModelsYearFromTo" => [
         "model-type-code"     => "ModelTypeCode",
         "year-from"           => "YearFrom",
         "year-to"             => "YearTo",
         "manufacturer-code"   => "ManufacturerCode"
     ],
-    
+
     "GetListOfSeriesYearFromTo" => [
         "model-type-code"     => "ModelTypeCode",
         "year-from"           => "YearFrom",
@@ -226,14 +226,14 @@ $glassesGuides = [
         "familycode"          => "Familycode",
         "variant-name"        => "VariantName"
     ],
-    
+
     "GetListOfVariants" => [
         "model-type-code"     => "ModelTypeCode",
         "manufacturer-code"   => "ManufacturerCode",
         "family-code"          => "FamilyCode",
         "year-create"         => "YearCreate"
     ],
-    
+
     "GetAutoDetailsSpeByMake" => [
         "model-type-code"     => "ModelTypeCode",
         "keyword"             => "Keyword",
@@ -243,23 +243,33 @@ $glassesGuides = [
         "variant-name"         => "variantName",
         "year-create"          => "yearCreate"
     ],
-    
+
     "GetAutoDetailsSpecification" => [
         "nvic" => "NVIC"
     ],
-    
+
     "GetKilometerAdjustment" => [
         "model-type-code"     => "ModelTypeCode",
         "actual-km"           => "ActualKM",
         "average-km"          => "AverageKM",
         "nvic"                => "NVIC"
     ]
-    
+
+];
+
+$dropdown = [
+
+        "employment-type" => [
+            "Full-Time" => "Full Time",
+            "Part-Time" => "Part Time",
+            "Casual" => "Casual"
+        ],
 ];
 
 return [
     "mapColumns" => [
         "quotes"        => $quotes,
-        "glassesGuides" => $glassesGuides
+        "glassesGuides" => $glassesGuides,
+        "dropdown"      => $dropdown
     ]
 ];

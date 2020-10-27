@@ -21,8 +21,15 @@ class ProxyHelpers
             {
                 case "quotes":
                 case "app-quotes":
+
+                    $dropdown = config('mapColumns.dropdown');
                     
                     foreach($payloadData['attributes'] as $k => $v) {
+
+                        if (array_key_exists($k, $dropdown)) {
+                            $v = $dropdown[$k][$v];
+                        }
+                        
                         $k = str_replace('-', '_', $k);
                         $inputs[$k] = $v;
                     }
@@ -182,15 +189,16 @@ class ProxyHelpers
     public static function getHowLongWasTheGapWeeks($incomes)
     {
 
-        $current_income = self::getCurrentIncome($incomes);
         $previous_income = self::getLatestPreviousIncome($incomes);
 
-        if (!empty($current_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+        return $previous_income->estimated_gap_before_in_weeks;
+
+        /*if (!empty($current_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
             $days = self::diff_in_days($previous_income->end_date->toDateString(), $current_income->start_date->toDateString());
             if ($days > 0) {
                 return $weeks = floatval($days) / 7;
             }
-        }
+        }*/
         return 0;
     }
 
@@ -227,12 +235,15 @@ class ProxyHelpers
 
     public static function getTimeInPreviousEmploymentMonths($incomes)  //get the time in previous employment month  (round one month to 30 days, return a float value)
     {
-
         $previous_income = self::getLatestPreviousIncome($incomes);
-        if (!empty($previous_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+
+        if (!empty($previous_income->estimated_term_in_months)) {
+            return $previous_income->estimated_term_in_months;
+        }
+       /* if (!empty($previous_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
             $days = self::diff_in_days($previous_income->start_date->toDateString(), $previous_income->end_date->toDateString());
             return floatval($days) / 30;  //round one month to 30 days;
-        }
+        }*/
         return 0;
     }
 
@@ -278,11 +289,15 @@ class ProxyHelpers
     public static function getTimeInEmploymentMonths($income)  //get the time in current employment month (round one month to 30 days, return a float value)
     {
         $current_income = self::getCurrentIncome($income);
-        if (!empty($current_income->start_date)) {
+
+        if (!empty($current_income->estimated_term_in_months)) {
+            return $current_income->estimated_term_in_months;
+        }
+        /*if (!empty($current_income->start_date)) {
             $now = date('d/m/Y');
             $days = self::diff_in_days($current_income->start_date, $now);
             return floatval($days) / 30;  //round one month to 30 days;
-        }
+        }*/
         return 0;
     }
 
@@ -315,6 +330,10 @@ class ProxyHelpers
     public static function getTermPreviousResidential($occupancy)
     {
         $occupancies = $occupancy->where('occupancy_situation', 'Previous')->toArray();
+
+        if (!empty($occupancies->estimated_term_in_months)) {
+            return $occupancies->estimated_term_in_months;
+        }
 
         if(is_array($occupancies)){
 
