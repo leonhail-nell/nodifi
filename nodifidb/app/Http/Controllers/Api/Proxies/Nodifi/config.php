@@ -6,7 +6,7 @@
  */
 
 $quotes = [
-            
+
     // loan
     "loan_product" => [
         "resource" => "loan",
@@ -196,28 +196,28 @@ $quotes = [
         "field" => "previous_bankrupt",
         "function" => null
     ]
-    
+
 ];
 
 $glassesGuides = [
-            
+
     "GetListOfYears" => [
         "model-type-code"     => "ModelTypeCode",
     ],
-    
+
     "GetListOfMakesYearFromTo" => [
         "model-type-code"     => "ModelTypeCode",
         "year-from"           => "YearFrom",
         "year-to"             => "YearTo"
     ],
-    
+
     "GetListOfModelsYearFromTo" => [
         "model-type-code"     => "ModelTypeCode",
         "year-from"           => "YearFrom",
         "year-to"             => "YearTo",
         "manufacturer-code"   => "ManufacturerCode"
     ],
-    
+
     "GetListOfSeriesYearFromTo" => [
         "model-type-code"     => "ModelTypeCode",
         "year-from"           => "YearFrom",
@@ -226,14 +226,14 @@ $glassesGuides = [
         "familycode"          => "Familycode",
         "variant-name"        => "VariantName"
     ],
-    
+
     "GetListOfVariants" => [
         "model-type-code"     => "ModelTypeCode",
         "manufacturer-code"   => "ManufacturerCode",
         "family-code"          => "FamilyCode",
         "year-create"         => "YearCreate"
     ],
-    
+
     "GetAutoDetailsSpeByMake" => [
         "model-type-code"     => "ModelTypeCode",
         "keyword"             => "Keyword",
@@ -243,23 +243,56 @@ $glassesGuides = [
         "variant-name"         => "variantName",
         "year-create"          => "yearCreate"
     ],
-    
+
     "GetAutoDetailsSpecification" => [
         "nvic" => "NVIC"
     ],
-    
+
     "GetKilometerAdjustment" => [
         "model-type-code"     => "ModelTypeCode",
         "actual-km"           => "ActualKM",
         "average-km"          => "AverageKM",
         "nvic"                => "NVIC"
     ]
-    
+
+];
+
+// LIST DOWN ONLY THE FIELDS AND VALUES THAT NEEDS MAPPING TO NOD : DAT (KEY) | NOD (VALUE)
+
+$dropdown = [
+
+        "employment_type" => [
+            "Full-Time" => "Full Time",
+            "Part-Time" => "Part Time",
+            "Self-Employed - Sole-Trader" => "Self Employed - Sole Trader",
+            "Self-Employed - Company" => "Self Employed - Company",
+        ],
+        "sale_type" => [
+            "Sale & Buyback" => "Sale & Buy Back",
+            "Refinance" => "Refinance",
+            "Private Sale" => "Private Sale",
+        ],
+        "sub_asset_type" => [
+            "Trailer (Truck)" => "Trailer (truck)",
+            "Industrial Plant (Lathes etc)" => "Industrial Plant - Lathes, Presses, etc",
+            "Material Handling (Fork Lifts etc)" => "Material Handling - Fork Lifts, Scissor Lifts, etc",
+            "Office Equipment (Copiers etc)" => "Office Equipment - Copiers, Printers, etc",
+            "Other (Not Listed)" => "Other - Not Listed",
+            "Boat (Moared)" => "Boat - Moared",
+            "Boat (Trailered)" => "Boat - Trailered",
+            "Camper Trailer" => "Camper Trailer",
+        ],
+        "residential_status" => [
+            "Living With Parents" => "Living with Parents",
+            "Mortgage - Owner Occupied" => "Mortgage",
+            "Renter - Agent" => "Renter Agent"
+        ]
 ];
 
 return [
     "mapColumns" => [
         "quotes"        => $quotes,
-        "glassesGuides" => $glassesGuides
+        "glassesGuides" => $glassesGuides,
+        "dropdown"      => $dropdown
     ]
 ];
