@@ -67,6 +67,7 @@ class Kernel extends HttpKernel
         // 'group.tenants' => \App\Http\Middleware\GroupTenants::class,
         'resource.validate' => \App\Http\Middleware\Validation::class,
         'env.not.prod' => \App\Http\Middleware\EnvNotProd::class,
+        'internal.only' => \App\Http\Middleware\InternalOnly::class,
     ];
 
     /**
