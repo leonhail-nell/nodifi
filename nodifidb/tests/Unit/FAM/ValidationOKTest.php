@@ -178,9 +178,12 @@ class ValidationOKTest extends TenancyTestCase
 	        	Console::log($kind->id." \t ".$kind->name, $debug);
 
 	        	$resource = new $fullClassPath();
-	        	$resource->kind()->associate($kind);
-				$resource->save();
-				$app->{$appRelationship}()->save($resource);
+	        	$resource->kind()->associate(Helper::getRandomRecords('kinds', [
+					['resource', $resourceName],
+        			['parent_kind_id', '<>', null]
+				]));
+
+				$resource->application()->associate($app)->save();
 			}
 
 	        Console::log("--------------------", $debug);
@@ -188,8 +191,7 @@ class ValidationOKTest extends TenancyTestCase
         } else {
 	        Console::log("Running validation (no kinds exist for $resourceName)", $debug);
         	$resource = new $fullClassPath();
-			$resource->save();
-			$app->{$appRelationship}()->save($resource);
+			$resource->application()->associate($app)->save();
         }
 
   		ValidationEngine::validateResource($app, $resourceName);

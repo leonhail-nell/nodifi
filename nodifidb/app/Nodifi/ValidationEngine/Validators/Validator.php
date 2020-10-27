@@ -35,10 +35,21 @@ abstract class Validator implements ValidatorInterface
 
 	// helper for message construction (used by extended classes also)
 
-    protected function descMinMax() {
-		$min = $this->min ? "at least {$this->min}" : "";
-		$and = ($this->min && $this->max) ? " and " : "";
-		$max = $this->max ? "no more than {$this->max}" : "";
-		return $min.$and.$max;
+	protected function descMinMax()
+	{
+		if ($this->min == 0 && $this->max == 0) {
+			$message = '0';
+		}
+		else
+		{
+			$min = $this->min ? "at least {$this->min}" : "";
+			$and = ($this->min && $this->max) ? " and " : "";
+			$max = $this->max ? "no more than {$this->max}" : "";
+
+			$message = $min.$and.$max;
+		}
+
+		return $message;
 	}
+
 }

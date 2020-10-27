@@ -23,12 +23,16 @@ $factory->define(Liability::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Liability::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Liability::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'liabilities'
+        ['resource', 'liabilities'],
+        ['parent_kind_id', '<>', null]
     ]));
 
     // morphedByMany

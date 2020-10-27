@@ -15,15 +15,8 @@ class RolesTableSeeder extends Seeder
     {
         DB::table('roles')->truncate();
         DB::table('roles')->insert([
-            ['name' => 'admin'],
-            ['name' => 'guest'],
-            ['name' => 'broker'],
-            ['name' => 'applicant'],
-            ['name' => 'group_manager'],
-            ['name' => 'tenant_manager'],
-            ['name' => 'staff']
+            ['name' => 'admin']
+            // will add more roles later
         ]);
-
-        //factory(\App\Role::class, 3)->create();
     }
 }

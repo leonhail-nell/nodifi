@@ -12,6 +12,7 @@ return [
     [
         "id" => '1',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'Timespan',
@@ -31,6 +32,7 @@ return [
     [
         "id" => '2',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'Timespan',
@@ -50,6 +52,7 @@ return [
     [
         "id" => '3',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'NoGaps',
@@ -69,6 +72,7 @@ return [
     [
         "id" => '4',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'NoGaps',
@@ -88,6 +92,7 @@ return [
     [
         "id" => '5',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChronologicalDates',
@@ -104,6 +109,7 @@ return [
     [
         "id" => '6',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChronologicalDates',
@@ -120,6 +126,7 @@ return [
     [
         "id" => '7',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'NoOverlap',
@@ -136,6 +143,7 @@ return [
     [
         "id" => '8',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'CompleteDates',
@@ -152,6 +160,7 @@ return [
     [
         "id" => '9',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'HasOneCurrent',
@@ -170,6 +179,7 @@ return [
     [
         "id" => '10',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'HasOneCurrent',
@@ -188,6 +198,7 @@ return [
     [
         "id" => '11',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'MostRecent',
@@ -205,6 +216,7 @@ return [
     [
         "id" => '12',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'SameNumber',
@@ -220,6 +232,7 @@ return [
     [
         "id" => '13',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'HasMedicare',
@@ -236,6 +249,7 @@ return [
     [
         "id" => '14',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'NonAustralian',
@@ -253,61 +267,82 @@ return [
         "id" => '15',
         'resource' => $resource,
         "field_id" => "4-1", // first_name
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["4-2"]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => '16',
         'resource' => $resource,
         "field_id" => "4-3", // last_name
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["4-2"]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => '17',
         'resource' => $resource,
         "field_id" => "4-4", // date_of_birth
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["4-2"]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => '18',
         'resource' => $resource,
         "field_id" => "4-5", // marital_status
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["4-2"]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => '19',
         'resource' => $resource,
         "field_id" => "4-6", // number_of_dependants
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["4-2"]
+            "kinds" => [
+                "required" => [ "4-2" ],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => '20',
         'resource' => $resource,
         "field_id" => "4-7", // age_of_dependants
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -344,95 +379,146 @@ return [
         "id" => '21',
         'resource' => $resource,
         "field_id" => "4-8", // mobile_phone
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '22',
         'resource' => $resource,
         "field_id" => "4-10", // email
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '23',
         'resource' => $resource,
         "field_id" => "4-11", // primary_country_of_citizenship
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '24',
         'resource' => $resource,
         "field_id" => "4-14", // previous_bankrupt
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '25',
         'resource' => $resource,
         "field_id" => "4-18", // medicare_number
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '26',
         'resource' => $resource,
         "field_id" => "4-19", // drivers_licence_number
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '27',
         'resource' => $resource,
         "field_id" => "4-20", // drivers_licence_state
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '28',
         'resource' => $resource,
         "field_id" => "4-22", // drivers_licence_expiry
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '29',
         'resource' => $resource,
         "field_id" => "4-25", // gender
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => '30',
         'resource' => $resource,
         "field_id" => "4-26", // credit_status
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["4-2"]]
+        'data' => [ "kinds" => [
+            "required" => [ "4-2" ],
+            "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "31",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-1", // first_name"
@@ -443,7 +529,8 @@ return [
     ],
     [
         "id" => "32",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-1", // first_name"
@@ -454,7 +541,8 @@ return [
     ],
     [
         "id" => "33",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-1", // first_name"
@@ -465,7 +553,8 @@ return [
     ],
     [
         "id" => "34",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-3", // last_name"
@@ -476,7 +565,8 @@ return [
     ],
     [
         "id" => "35",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-3", // last_name"
@@ -487,7 +577,8 @@ return [
     ],
     [
         "id" => "36",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-3", // last_name"
@@ -498,7 +589,8 @@ return [
     ],
     [
         "id" => "37",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-4", // date_of_birth"
@@ -509,7 +601,8 @@ return [
     ],
     [
         "id" => "38",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-4", // date_of_birth"
@@ -520,7 +613,8 @@ return [
     ],
     [
         "id" => "39",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-5", // marital_status"
@@ -531,7 +625,8 @@ return [
     ],
     [
         "id" => "40",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-5", // marital_status"
@@ -542,7 +637,8 @@ return [
     ],
     [
         "id" => "41",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-5", // marital_status"
@@ -553,7 +649,8 @@ return [
     ],
     [
         "id" => "42",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-6", // number_of_dependants"
@@ -564,7 +661,8 @@ return [
     ],
     [
         "id" => "43",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-6", // number_of_dependants"
@@ -575,7 +673,8 @@ return [
     ],
     [
         "id" => "44",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-6", // number_of_dependants"
@@ -586,7 +685,8 @@ return [
     ],
     [
         "id" => "45",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-7", // age_of_dependants"
@@ -597,7 +697,8 @@ return [
     ],
     [
         "id" => "46",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-7", // age_of_dependants"
@@ -608,7 +709,8 @@ return [
     ],
     [
         "id" => "47",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-8", // mobile_phone"
@@ -619,7 +721,8 @@ return [
     ],
     [
         "id" => "48",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-8", // mobile_phone"
@@ -630,7 +733,8 @@ return [
     ],
     [
         "id" => "49",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-8", // mobile_phone"
@@ -641,7 +745,8 @@ return [
     ],
     [
         "id" => "50",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-9", // other_phone"
@@ -652,7 +757,8 @@ return [
     ],
     [
         "id" => "51",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-9", // other_phone"
@@ -663,7 +769,8 @@ return [
     ],
     [
         "id" => "52",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-10", // email"
@@ -674,7 +781,8 @@ return [
     ],
     [
         "id" => "53",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-10", // email"
@@ -685,7 +793,8 @@ return [
     ],
     [
         "id" => "54",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-10", // email"
@@ -696,7 +805,8 @@ return [
     ],
     [
         "id" => "55",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-11", // primary_country_of_citizenship"
@@ -707,7 +817,8 @@ return [
     ],
     [
         "id" => "56",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-11", // primary_country_of_citizenship"
@@ -718,7 +829,8 @@ return [
     ],
     [
         "id" => "57",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-11", // primary_country_of_citizenship"
@@ -729,7 +841,8 @@ return [
     ],
     [
         "id" => "58",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-12", // secondary_country_of_citizenship"
@@ -740,7 +853,8 @@ return [
     ],
     [
         "id" => "59",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-12", // secondary_country_of_citizenship"
@@ -751,7 +865,8 @@ return [
     ],
     [
         "id" => "60",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-13", // visa_expiry_date"
@@ -762,7 +877,8 @@ return [
     ],
     [
         "id" => "61",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-14", // previous_bankrupt"
@@ -773,7 +889,8 @@ return [
     ],
     [
         "id" => "62",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-14", // previous_bankrupt"
@@ -784,7 +901,8 @@ return [
     ],
     [
         "id" => "63",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-14", // previous_bankrupt"
@@ -795,7 +913,8 @@ return [
     ],
     [
         "id" => "64",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-15", // bankruptcy_status"
@@ -806,7 +925,8 @@ return [
     ],
     [
         "id" => "65",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-15", // bankruptcy_status"
@@ -817,7 +937,8 @@ return [
     ],
     [
         "id" => "66",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-16", // bankruptcy_declared_date"
@@ -828,7 +949,8 @@ return [
     ],
     [
         "id" => "67",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-17", // bankruptcy_discharge_date"
@@ -839,7 +961,8 @@ return [
     ],
     [
         "id" => "68",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-18", // medicare_number"
@@ -850,7 +973,8 @@ return [
     ],
     [
         "id" => "69",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-18", // medicare_number"
@@ -861,7 +985,8 @@ return [
     ],
     [
         "id" => "70",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-18", // medicare_number"
@@ -872,7 +997,8 @@ return [
     ],
     [
         "id" => "71",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-19", // drivers_licence_number"
@@ -883,7 +1009,8 @@ return [
     ],
     [
         "id" => "72",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-19", // drivers_licence_number"
@@ -894,7 +1021,8 @@ return [
     ],
     [
         "id" => "73",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-19", // drivers_licence_number"
@@ -905,7 +1033,8 @@ return [
     ],
     [
         "id" => "74",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-20", // drivers_licence_state"
@@ -916,7 +1045,8 @@ return [
     ],
     [
         "id" => "75",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-20", // drivers_licence_state"
@@ -927,7 +1057,8 @@ return [
     ],
     [
         "id" => "76",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-20", // drivers_licence_state"
@@ -938,7 +1069,8 @@ return [
     ],
     [
         "id" => "77",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-21", // drivers_licence_card_number"
@@ -949,7 +1081,8 @@ return [
     ],
     [
         "id" => "78",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-21", // drivers_licence_card_number"
@@ -960,7 +1093,8 @@ return [
     ],
     [
         "id" => "79",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-22", // drivers_licence_expiry"
@@ -971,7 +1105,8 @@ return [
     ],
     [
         "id" => "80",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-23", // passport_number"
@@ -982,7 +1117,8 @@ return [
     ],
     [
         "id" => "81",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-23", // passport_number"
@@ -993,7 +1129,8 @@ return [
     ],
     [
         "id" => "82",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-24", // passport_expiry"
@@ -1004,7 +1141,8 @@ return [
     ],
     [
         "id" => "83",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-25", // gender"
@@ -1015,7 +1153,8 @@ return [
     ],
     [
         "id" => "84",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-25", // gender"
@@ -1026,7 +1165,8 @@ return [
     ],
     [
         "id" => "85",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "4-26", // credit_status"
@@ -1037,7 +1177,8 @@ return [
     ],
     [
         "id" => "86",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-26", // credit_status"
@@ -1048,7 +1189,8 @@ return [
     ],
     [
         "id" => "87",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-26", // credit_status"
@@ -1060,6 +1202,7 @@ return [
     [
         "id" => "88",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
@@ -1068,6 +1211,7 @@ return [
     [
         "id" => "89",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-1", // first_name
@@ -1079,6 +1223,7 @@ return [
     [
         "id" => "90",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-2", // middle_name
@@ -1090,6 +1235,7 @@ return [
     [
         "id" => "91",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-3", // last_name
@@ -1101,6 +1247,7 @@ return [
     [
         "id" => "92",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-4", // date_of_birth
@@ -1112,6 +1259,7 @@ return [
     [
         "id" => "93",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-5", // marital_status
@@ -1123,6 +1271,7 @@ return [
     [
         "id" => "94",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-6", // number_of_dependants
@@ -1134,6 +1283,7 @@ return [
     [
         "id" => "95",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-7", // age_of_dependants
@@ -1145,6 +1295,7 @@ return [
     [
         "id" => "96",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-8", // mobile_phone
@@ -1156,6 +1307,7 @@ return [
     [
         "id" => "97",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-9", // other_phone
@@ -1167,6 +1319,7 @@ return [
     [
         "id" => "98",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-10", // mail
@@ -1178,6 +1331,7 @@ return [
     [
         "id" => "99",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-11", // primary_country_of_citizenship
@@ -1189,6 +1343,7 @@ return [
     [
         "id" => "100",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-12", // secondary_country_of_citizenship
@@ -1200,6 +1355,7 @@ return [
     [
         "id" => "101",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-13", // visa_expiry_date
@@ -1211,6 +1367,7 @@ return [
     [
         "id" => "102",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-14", // previous_bankrupt
@@ -1222,6 +1379,7 @@ return [
     [
         "id" => "103",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-15", // bankruptcy_status
@@ -1233,6 +1391,7 @@ return [
     [
         "id" => "104",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-16", // bankruptcy_declared_date
@@ -1244,6 +1403,7 @@ return [
     [
         "id" => "105",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-17", // bankruptcy_discharge_date
@@ -1255,6 +1415,7 @@ return [
     [
         "id" => "106",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-18", // medicare_number
@@ -1266,6 +1427,7 @@ return [
     [
         "id" => "107",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-19", // drivers_licence_number
@@ -1277,6 +1439,7 @@ return [
     [
         "id" => "108",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-20", // drivers_licence_state
@@ -1288,6 +1451,7 @@ return [
     [
         "id" => "109",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-21", // drivers_licence_card_number
@@ -1299,6 +1463,7 @@ return [
     [
         "id" => "110",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-22", // drivers_licence_expiry
@@ -1310,6 +1475,7 @@ return [
     [
         "id" => "111",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-23", // passport_number
@@ -1321,6 +1487,7 @@ return [
     [
         "id" => "112",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-24", // passport_expiry
@@ -1332,6 +1499,7 @@ return [
     [
         "id" => "113",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-25", // lender
@@ -1343,6 +1511,7 @@ return [
     [
         "id" => "114",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-26", // credit_status
@@ -1352,30 +1521,52 @@ return [
         ]
     ],
     [
-        "id" => "115",
-        "resource" => $resource,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-5", // marital_status
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.marital_statuses'))
+        "id" => '115',
+        'resource' => $resource,
+        "field_id" => "4-9", // other_phone
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [ "kinds" => [
+            "required" => [],
+            "optional" => [ "4-2" ]
+            ]
         ]
     ],
     [
-        "id" => "116",
-        "resource" => $resource,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "4-11", // primary_country_of_citizenship
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "in:" . implode(',', config('values.countries'))
+        "id" => '116',
+        'resource' => $resource,
+        "field_id" => "4-12", // secondary_country_of_citizenship
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [ "kinds" => [
+            "required" => [],
+            "optional" => [ "4-2" ]
+            ]
         ]
     ],
     [
         "id" => "117",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "application",
+                "min" => 1,
+                "max" => 1
+            ]
+        ]
+    ],
+    [
+        "id" => "118",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-12", // secondary_country_of_citizenship
@@ -1385,8 +1576,9 @@ return [
         ]
     ],
     [
-        "id" => "118",
+        "id" => "119",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-20", // drivers_licence_state
@@ -1396,8 +1588,9 @@ return [
         ]
     ],
     [
-        "id" => "119",
+        "id" => "120",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-26", // credit_status
@@ -1407,8 +1600,33 @@ return [
         ]
     ],
     [
-        "id" => "120",
+        "id" => "121",
         "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-5", // marital_status
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.marital_statuses'))
+        ]
+    ],
+    [
+        "id" => "122",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-11", // primary_country_of_citizenship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.countries'))
+        ]
+    ],
+    [
+        "id" => "123",
+        "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-5", // marital_status
@@ -1418,8 +1636,9 @@ return [
         ]
     ],
     [
-        "id" => "121",
+        "id" => "124",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-11", // primary_country_of_citizenship
@@ -1429,8 +1648,9 @@ return [
         ]
     ],
     [
-        "id" => "122",
+        "id" => "125",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-12", // secondary_country_of_citizenship
@@ -1440,8 +1660,9 @@ return [
         ]
     ],
     [
-        "id" => "123",
+        "id" => "126",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-20", // drivers_licence_state
@@ -1451,8 +1672,9 @@ return [
         ]
     ],
     [
-        "id" => "124",
+        "id" => "127",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "4-26", // credit_status
@@ -1461,4 +1683,5 @@ return [
             "rule" => "sometimes",
         ]
     ],
+
 ];

@@ -12,6 +12,7 @@ return array(
     [
         "id" => "1",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -30,6 +31,7 @@ return array(
     [
         "id" => "2",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -46,6 +48,7 @@ return array(
     [
         "id" => "3",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -62,6 +65,7 @@ return array(
     [
         "id" => "4",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -78,6 +82,7 @@ return array(
     [
         "id" => "5",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -94,6 +99,7 @@ return array(
     [
         "id" => "6",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -110,6 +116,7 @@ return array(
     [
         "id" => "7",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -126,6 +133,7 @@ return array(
     [
         "id" => "8",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -142,6 +150,7 @@ return array(
     [
         "id" => "9",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -158,6 +167,7 @@ return array(
     [
         "id" => "10",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -174,6 +184,7 @@ return array(
     [
         "id" => "11",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -196,6 +207,7 @@ return array(
     [
         "id" => "12",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -212,6 +224,7 @@ return array(
     [
         "id" => "13",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -228,6 +241,7 @@ return array(
     [
         "id" => "14",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -244,6 +258,7 @@ return array(
     [
         "id" => "15",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -260,6 +275,7 @@ return array(
     [
         "id" => "16",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -276,6 +292,7 @@ return array(
     [
         "id" => "17",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -292,6 +309,7 @@ return array(
     [
         "id" => "18",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -308,6 +326,7 @@ return array(
     [
         "id" => "19",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -324,6 +343,7 @@ return array(
     [
         "id" => "20",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -340,6 +360,7 @@ return array(
     [
         "id" => "21",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -356,6 +377,7 @@ return array(
     [
         "id" => "22",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -372,6 +394,7 @@ return array(
     [
         "id" => "23",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -388,6 +411,7 @@ return array(
     [
         "id" => "24",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -405,15 +429,19 @@ return array(
         "id" => "25",
         'resource' => $resource,
         "field_id" => "11-1", // 'expense_group',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
-                "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-18",
-                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
-                "11-29", "11-30", "11-32", "11-33", "11-34"
+                "required" => [
+                    "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
+                    "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-18",
+                    "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
+                    "11-29", "11-30", "11-32", "11-33", "11-34"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -421,15 +449,19 @@ return array(
         "id" => "26",
         'resource' => $resource,
         "field_id" => "11-2", // 'payment_amount',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
-                "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
-                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
-                "11-29", "11-30", "11-32", "11-33", "11-34"
+                "required" => [
+                    "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
+                    "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
+                    "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
+                    "11-29", "11-30", "11-32", "11-33", "11-34"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -437,15 +469,19 @@ return array(
         "id" => "27",
         'resource' => $resource,
         "field_id" => "11-3", // 'payment_frequency',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
-                "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
-                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
-                "11-29", "11-30", "11-32", "11-33", "11-34"
+                "required" => [
+                    "11-3",  "11-4",  "11-5",  "11-6",  "11-7",  "11-8",  "11-9",
+                    "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
+                    "11-20", "11-21", "11-23", "11-24", "11-25", "11-26", "11-27",
+                    "11-29", "11-30", "11-32", "11-33", "11-34"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -453,14 +489,18 @@ return array(
         "id" => "28",
         'resource' => $resource,
         "field_id" => "11-4", // 'financial_institution',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "11-6",  "11-11", "11-12", "11-13", "11-14", "11-15",
-                "11-18", "11-20", "11-21", "11-23", "11-24", "11-25",
-                "11-26", "11-27", "11-29", "11-30"
+                "required" => [
+                    "11-6",  "11-11", "11-12", "11-13", "11-14", "11-15",
+                    "11-18", "11-20", "11-21", "11-23", "11-24", "11-25",
+                    "11-26", "11-27", "11-29", "11-30"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -468,6 +508,7 @@ return array(
         "id" => "29",
         'resource' => $resource,
         "field_id" => "11-5", // 'other_institution',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -509,14 +550,18 @@ return array(
         "id" => "30",
         'resource' => $resource,
         "field_id" => "11-6", // 'to_be_paid_out',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
-                "11-20", "11-21", "11-23", "11-24", "11-25", "11-26",
-                "11-27", "11-29", "11-30", "11-32", "11-33", "11-34"
+                "required" => [
+                    "11-11", "11-12", "11-13", "11-14", "11-15", "11-18",
+                    "11-20", "11-21", "11-23", "11-24", "11-25", "11-26",
+                    "11-27", "11-29", "11-30", "11-32", "11-33", "11-34"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -524,95 +569,156 @@ return array(
         "id" => "31",
         'resource' => $resource,
         "field_id" => "11-7", // 'living_food_and_clothing',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "32",
         'resource' => $resource,
         "field_id" => "11-8", // 'living_transport',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "33",
         'resource' => $resource,
         "field_id" => "11-9", // 'living_utilities_and_rates',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "34",
         'resource' => $resource,
         "field_id" => "11-10", // 'living_lifestyle',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "35",
         'resource' => $resource,
         "field_id" => "11-11", // 'living_tv_and_communications',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "36",
         'resource' => $resource,
         "field_id" => "11-12", // 'living_child_care_fees',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "37",
         'resource' => $resource,
         "field_id" => "11-13", // 'living_family_maintenance',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "38",
         'resource' => $resource,
         "field_id" => "11-14", // 'living_insurance',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "39",
         'resource' => $resource,
         "field_id" => "11-15", // 'living_education',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "40",
         'resource' => $resource,
         "field_id" => "11-16", // 'living_other_living_expenses',
+        'active' => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ["kinds" => ["11-16"]]
+        'data' => [
+            "kinds" => [
+                "required" => [ "11-16" ],
+                "optional" => []
+            ]
+        ]
     ],
     [
         "id" => "41",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "0",
         "level" => "field",
         "field_id" => "11-1", // expense_group"
@@ -624,6 +730,7 @@ return array(
     [
         "id" => "42",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-1", // expense_group"
@@ -635,6 +742,7 @@ return array(
     [
         "id" => "43",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-1", // expense_group"
@@ -646,6 +754,7 @@ return array(
     [
         "id" => "44",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-2", // payment_amount"
@@ -657,6 +766,7 @@ return array(
     [
         "id" => "45",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-3", // payment_frequency"
@@ -668,6 +778,7 @@ return array(
     [
         "id" => "46",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-3", // payment_frequency"
@@ -679,6 +790,7 @@ return array(
     [
         "id" => "47",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-4", // financial_institution
@@ -690,6 +802,7 @@ return array(
     [
         "id" => "48",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-4", // financial_institution"
@@ -701,6 +814,7 @@ return array(
     [
         "id" => "49",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-5", // other_institution"
@@ -712,6 +826,7 @@ return array(
     [
         "id" => "50",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-5", // other_institution"
@@ -723,6 +838,7 @@ return array(
     [
         "id" => "51",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-6", // to_be_paid_out"
@@ -734,6 +850,7 @@ return array(
     [
         "id" => "52",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-6", // to_be_paid_out"
@@ -745,6 +862,7 @@ return array(
     [
         "id" => "53",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-7", // living_food_and_clothing"
@@ -756,6 +874,7 @@ return array(
     [
         "id" => "54",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-8", // living_transport"
@@ -767,6 +886,7 @@ return array(
     [
         "id" => "55",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-9", // living_utilities_and_rates"
@@ -778,6 +898,7 @@ return array(
     [
         "id" => "56",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-10", // living_lifestyle"
@@ -789,6 +910,7 @@ return array(
     [
         "id" => "57",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-11", // living_tv_and_communications"
@@ -800,6 +922,7 @@ return array(
     [
         "id" => "58",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-12", // living_child_care_fees"
@@ -811,6 +934,7 @@ return array(
     [
         "id" => "59",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-13", // living_family_maintenance"
@@ -822,6 +946,7 @@ return array(
     [
         "id" => "60",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-14", // living_insurance"
@@ -833,6 +958,7 @@ return array(
     [
         "id" => "61",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-15", // living_education"
@@ -844,6 +970,7 @@ return array(
     [
         "id" => "62",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-16", // living_other_living_expenses"
@@ -855,6 +982,7 @@ return array(
     [
         "id" => "63",
         'resource' => $resource,
+        'active' => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
@@ -863,6 +991,7 @@ return array(
     [
         "id" => "64",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-1", // expense_group
@@ -874,6 +1003,7 @@ return array(
     [
         "id" => "65",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-2", // payment_amount
@@ -885,6 +1015,7 @@ return array(
     [
         "id" => "66",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-3", // payment_frequency
@@ -896,6 +1027,7 @@ return array(
     [
         "id" => "67",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-4", // financial_institution
@@ -907,6 +1039,7 @@ return array(
     [
         "id" => "68",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-5", // other_institution
@@ -918,6 +1051,7 @@ return array(
     [
         "id" => "69",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-6", // to_be_paid_out
@@ -929,6 +1063,7 @@ return array(
     [
         "id" => "70",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-7", // living_food_and_clothing
@@ -940,6 +1075,7 @@ return array(
     [
         "id" => "71",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-8", // living_transport
@@ -951,6 +1087,7 @@ return array(
     [
         "id" => "72",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-9", // living_utilities_and_rates
@@ -962,6 +1099,7 @@ return array(
     [
         "id" => "73",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-10", // living_lifestyle
@@ -973,6 +1111,7 @@ return array(
     [
         "id" => "74",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-11", // living_tv_and_communications
@@ -984,6 +1123,7 @@ return array(
     [
         "id" => "75",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-12", // living_child_care_fees
@@ -995,6 +1135,7 @@ return array(
     [
         "id" => "76",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-13", // living_family_maintenance
@@ -1006,6 +1147,7 @@ return array(
     [
         "id" => "77",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-14", // living_insurance
@@ -1017,6 +1159,7 @@ return array(
     [
         "id" => "78",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-15", // living_education
@@ -1028,6 +1171,7 @@ return array(
     [
         "id" => "79",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-16", // living_other_living_expenses
@@ -1038,7 +1182,23 @@ return array(
     ],
     [
         "id" => "80",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "application",
+                "min" => 1,
+                "max" => 1
+            ]
+        ]
+    ],
+    [
+        "id" => "81",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-1", // expense_group
@@ -1048,8 +1208,9 @@ return array(
         ]
     ],
     [
-        "id" => "81",
+        "id" => "82",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-3", // payment_frequency
@@ -1059,8 +1220,9 @@ return array(
         ]
     ],
     [
-        "id" => "82",
+        "id" => "83",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-4", // financial_institution
@@ -1070,8 +1232,9 @@ return array(
         ]
     ],
     [
-        "id" => "83",
+        "id" => "84",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-1", // expense_group
@@ -1081,8 +1244,9 @@ return array(
         ]
     ],
     [
-        "id" => "84",
+        "id" => "85",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-3", // payment_frequency
@@ -1092,8 +1256,9 @@ return array(
         ]
     ],
     [
-        "id" => "85",
+        "id" => "86",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "11-4", // financial_institution

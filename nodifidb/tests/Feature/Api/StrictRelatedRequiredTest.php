@@ -60,6 +60,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
         $max = 1;
 
         $rule->id        = 'test-29';
+        $rule->active    = 1;
         $rule->resource  = $resource;
         $rule->strict    = '1';
         $rule->level     = 'record';
@@ -283,6 +284,9 @@ class StrictRelatedRequiredTest extends ApiTestCase
                     $relationships['loan']['data'][] = ['type' => 'loans', 'id' => strval($loan->id)];
                 }
             }
+
+            $group = FactoryHelpers::makeResource('groups');
+            $relationships['group']['data'] = ['type' => 'groups', 'id' => strval($group->id)];
 
             $body['data']['relationships'] = $relationships;
         } else {

@@ -174,14 +174,14 @@ class Resources
         });
     }
 
-    static function getRandomRecords($resource, $filter = [], $count = 1)
+    static function getRandomRecords($resource, $filter = [], $count = 1, $min = 1)
     {
         $resourceClass = self::getClass($resource);
 
-        $records = $resourceClass::where($filter)->get();
+        $randomIds = CommonHelpers::randomize($resourceClass::pluck('id')->toArray(), $count, null, $min);
 
-        $randomRecords = CommonHelpers::randomize($records, $count);
+        $records = $resourceClass::whereIn('id', $randomIds)->get()->all();
 
-        return $count == 1 ? array_pop($randomRecords) : $randomRecords;
+        return $count == 1 ? array_pop($records) : $records;
     }
 }

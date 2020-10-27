@@ -7,6 +7,7 @@ use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\Tests\FactoryHelpers;
 use CloudCreativity\LaravelJsonApi\Pagination\Page;
 
 class FilteringTest extends TestCase
@@ -29,6 +30,10 @@ class FilteringTest extends TestCase
 
     public function _tests($resource)
     {
+        if (empty(Resources::getRandomRecords($resource, [], 5))) {
+            factory(Resources::getClass($resource), 5)->create();
+        }
+
         $this->resource = $resource;
 
         $this->filteringResponse();
@@ -37,8 +42,6 @@ class FilteringTest extends TestCase
 
     private function filteringResponse()
     {
-        factory(Resources::getClass($this->resource), 5)->create();
-
         // GET Random Fields for filtering
         $blacklist = config("test.tests.flex-api-filtering.settings.blacklist.{$this->resource}") ?: [];
         $filteringParams = ValidatorsHelpers::getAllowedFilteringParameters($this->resource, array_merge(['id'], $blacklist));

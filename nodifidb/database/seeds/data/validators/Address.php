@@ -6,6 +6,7 @@ return array(
     [
         "id" => "1",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-1", // street_number"
@@ -17,6 +18,7 @@ return array(
     [
         "id" => "2",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-1", // street_number"
@@ -28,6 +30,7 @@ return array(
     [
         "id" => "3",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-2", // street_name"
@@ -39,6 +42,7 @@ return array(
     [
         "id" => "4",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-2", // street_name"
@@ -50,6 +54,7 @@ return array(
     [
         "id" => "5",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-3", // street_type"
@@ -61,6 +66,7 @@ return array(
     [
         "id" => "6",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-3", // street_type"
@@ -72,6 +78,7 @@ return array(
     [
         "id" => "7",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-4", // suburb"
@@ -83,6 +90,7 @@ return array(
     [
         "id" => "8",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-4", // suburb"
@@ -94,6 +102,7 @@ return array(
     [
         "id" => "9",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-5", // state"
@@ -105,6 +114,7 @@ return array(
     [
         "id" => "10",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-5", // state"
@@ -116,6 +126,7 @@ return array(
     [
         "id" => "11",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-6", // postcode"
@@ -127,6 +138,7 @@ return array(
     [
         "id" => "12",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-6", // postcode"
@@ -138,6 +150,7 @@ return array(
     [
         "id" => "13",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-7", // country"
@@ -149,17 +162,118 @@ return array(
     [
         "id" => "14",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-7", // country"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "max:255"
+          "rule" => "max:255"
         ]
     ],
     [
-        "id" => "15",
+      "id" => "15",
+      "resource" => $resource,
+      'active' => 1,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-1", // street_number
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ],
+    ],
+    [
+      "id" => "16",
+      "resource" => $resource,
+      'active' => 1,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-2", // street_name
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ],
+    ],
+    [
+      "id" => "17",
+      "resource" => $resource,
+      'active' => 1,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-3", // street_type
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ],
+    ],
+    [
+      "id" => "18",
+      "resource" => $resource,
+      'active' => 1,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-4", // suburb
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ],
+    ],
+    [
+      "id" => "19",
+      "resource" => $resource,
+      'active' => 1,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-5", // state
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ],
+    ],
+    [
+      "id" => "20",
+      "resource" => $resource,
+      'active' => 1,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-6", // postcode
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ],
+    ],
+    [
+      "id" => "21",
+      "resource" => $resource,
+      'active' => 1,
+      "strict" => "1",
+      "level" => "field",
+      "field_id" => "8-7", // country
+      "validator" => "Laravel",
+      "data" => [
+        "rule" => "nullable"
+      ],
+    ],
+    [
+      "id" => "22",
+      'resource' => $resource,
+      'active' => 1,
+      'strict' => '1',
+      'level' => 'record',
+      'validator' => 'RelatedRequired',
+      'data' => [
+          "related" => [
+              "relationship" => "application",
+              "min" => 1,
+              "max" => 1
+          ]
+        ]
+    ],
+    [
+        "id" => "23",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-1", // street_number
@@ -169,8 +283,9 @@ return array(
         ]
     ],
     [
-        "id" => "16",
+        "id" => "24",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-2", // street_name
@@ -180,8 +295,9 @@ return array(
         ]
     ],
     [
-        "id" => "17",
+        "id" => "25",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-3", // street_type
@@ -191,8 +307,9 @@ return array(
         ]
     ],
     [
-        "id" => "18",
+        "id" => "26",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-4", // suburb
@@ -202,8 +319,9 @@ return array(
         ]
     ],
     [
-        "id" => "19",
+        "id" => "27",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-5", // state
@@ -213,8 +331,9 @@ return array(
         ]
     ],
     [
-        "id" => "20",
+        "id" => "28",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-6", // postcode
@@ -224,8 +343,9 @@ return array(
         ]
     ],
     [
-        "id" => "21",
+        "id" => "29",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-7", // country
@@ -235,8 +355,9 @@ return array(
         ]
     ],
     [
-        "id" => "22",
+        "id" => "30",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-5", // state
@@ -246,8 +367,9 @@ return array(
         ]
     ],
     [
-        "id" => "23",
+        "id" => "31",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-7", // country
@@ -257,8 +379,9 @@ return array(
         ]
     ],
     [
-        "id" => "24",
+        "id" => "32",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-5", // state
@@ -268,8 +391,9 @@ return array(
         ]
     ],
     [
-        "id" => "25",
+        "id" => "33",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "8-7", // country

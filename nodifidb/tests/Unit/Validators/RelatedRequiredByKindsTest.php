@@ -57,6 +57,7 @@ class RelatedRequiredByKindsTest extends TenancyTestCase
 
         $rule->id        = 'test-29';
         $rule->resource  = $resource;
+        $rule->active    = '1';
         $rule->strict    = '0';
         $rule->level     = 'record';
         $rule->value     = 'validator';

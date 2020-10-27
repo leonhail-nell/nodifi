@@ -119,6 +119,10 @@ return [
 			'command' => 'phpunit tests\Unit\Validators\ChildKindRequiredTest.php',
 			'settings' => []
 		],
+		'val-part-kind' => [
+			'command' => 'phpunit tests\Unit\PartKindValidatorTest.php',
+			'settings' => []
+		],
 
 		// api
 
@@ -138,7 +142,7 @@ return [
 			'command' => 'phpunit tests\Feature\Api\NullFieldsTest.php',
 			'settings' => []
 		],
-		
+
 
 	],
 
@@ -146,11 +150,23 @@ return [
 
 	'api' => [
 		'relationships' => [
+			'applications'=> ['group'       => 'groups'],
+			'addresses'   => ['application' => 'applications'],
+			'boxes'       => ['application' => 'applications'],
+			'businesses'  => ['application' => 'applications'],
+			'expenses'    => ['application' => 'applications'],
+			'incomes'     => ['application' => 'applications'],
+			'liabilities' => ['application' => 'applications'],
+			'loans'       => ['application' => 'applications'],
+			'occupancies' => ['application' => 'applications'],
+			'people'      => ['application' => 'applications'],
+			'purchases'   => ['application' => 'applications'],
 			'assets' => [
 				'application' => 'applications',
 				'kind' => 'kinds',
 			],
 			'references' => [
+				'application' => 'applications',
 				'person' => 'people',
 				'address' => 'addresses',
 			],

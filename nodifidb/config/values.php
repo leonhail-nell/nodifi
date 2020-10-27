@@ -355,10 +355,10 @@ return [
         'Not Gainfully Employed',
         'Other Income',
     ],
-    'income_situations' => [
-        'Current Income',
-        'Secondary Income',
-        'Previous Income',
+    'income_situations' => [ // dave note: Salesforce field values are suffixed with ' Income' but I find this redundant and less user-friendly, so leaving it out. It can be mapped.
+        'Current',
+        'Secondary',
+        'Previous',
     ],
     'reporting_periods' => [
         'Previous FY',

@@ -13,15 +13,19 @@ return array(
         "id" => "1",
         'resource' => $resource,
         "field_id" => "9-1", // 'purchase_price',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
-                "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
-                "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
-                "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                "required" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -29,6 +33,7 @@ return array(
         "id" => "2",
         'resource' => $resource,
         "field_id" => "9-4", // 'trade_in_description',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -71,6 +76,7 @@ return array(
         "id" => "3",
         'resource' => $resource,
         "field_id" => "9-6", // 'payout_to',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'IfThenElseCondition',
@@ -113,15 +119,19 @@ return array(
         "id" => "4",
         'resource' => $resource,
         "field_id" => "9-9", // 'condition',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
-                "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
-                "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
-                "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                "required" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -129,15 +139,19 @@ return array(
         "id" => "5",
         'resource' => $resource,
         "field_id" => "9-10", // 'year_of_manufacture',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
-                "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
-                "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
-                "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                "required" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ],
+                "optional" => ["9-26","9-27","9-31"]
             ]
         ]
     ],
@@ -145,15 +159,19 @@ return array(
         "id" => "6",
         'resource' => $resource,
         "field_id" => "9-11", // 'make',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
-                "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
-                "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
-                "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                "required" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -161,15 +179,19 @@ return array(
         "id" => "7",
         'resource' => $resource,
         "field_id" => "9-12", // 'model',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
-                "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
-                "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
-                "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                "required" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ],
+                "optional" => []
             ]
         ]
     ],
@@ -177,16 +199,21 @@ return array(
         "id" => "8",
         'resource' => $resource,
         "field_id" => "9-8", // 'description',
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["9-31"]
+            "kinds" => [
+                "required" => ["9-31"],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => "9",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-1", // purchase_price"
@@ -197,7 +224,8 @@ return array(
     ],
     [
         "id" => "10",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-2", // cash_deposit"
@@ -208,7 +236,8 @@ return array(
     ],
     [
         "id" => "11",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-3", // trade_in_amount"
@@ -219,7 +248,8 @@ return array(
     ],
     [
         "id" => "12",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-4", // trade_in_description"
@@ -230,7 +260,8 @@ return array(
     ],
     [
         "id" => "13",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-4", // trade_in_description"
@@ -241,7 +272,8 @@ return array(
     ],
     [
         "id" => "14",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-5", // payout_amount"
@@ -252,7 +284,8 @@ return array(
     ],
     [
         "id" => "15",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-6", // payout_to"
@@ -263,7 +296,8 @@ return array(
     ],
     [
         "id" => "16",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-6", // payout_to"
@@ -274,7 +308,8 @@ return array(
     ],
     [
         "id" => "17",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-7", // required_loan_amount"
@@ -285,7 +320,8 @@ return array(
     ],
     [
         "id" => "18",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-8", // description"
@@ -296,7 +332,8 @@ return array(
     ],
     [
         "id" => "19",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-8", // description"
@@ -307,7 +344,8 @@ return array(
     ],
     [
         "id" => "20",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-9", // condition"
@@ -318,7 +356,8 @@ return array(
     ],
     [
         "id" => "21",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-9", // condition"
@@ -329,7 +368,8 @@ return array(
     ],
     [
         "id" => "22",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-10", // year_of_manufacture"
@@ -340,7 +380,8 @@ return array(
     ],
     [
         "id" => "23",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-11", // make"
@@ -351,7 +392,8 @@ return array(
     ],
     [
         "id" => "24",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-11", // make"
@@ -362,7 +404,8 @@ return array(
     ],
     [
         "id" => "25",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-12", // model"
@@ -373,7 +416,8 @@ return array(
     ],
     [
         "id" => "26",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-12", // model"
@@ -384,7 +428,8 @@ return array(
     ],
     [
         "id" => "27",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-13", // variant"
@@ -395,7 +440,8 @@ return array(
     ],
     [
         "id" => "28",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-13", // variant"
@@ -406,7 +452,8 @@ return array(
     ],
     [
         "id" => "29",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-14", // vin"
@@ -417,7 +464,8 @@ return array(
     ],
     [
         "id" => "30",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-14", // vin"
@@ -428,7 +476,8 @@ return array(
     ],
     [
         "id" => "31",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-15", // hin"
@@ -439,7 +488,8 @@ return array(
     ],
     [
         "id" => "32",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-15", // hin"
@@ -450,7 +500,8 @@ return array(
     ],
     [
         "id" => "33",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-16", // serial_number"
@@ -461,7 +512,8 @@ return array(
     ],
     [
         "id" => "34",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-16", // serial_number"
@@ -472,7 +524,8 @@ return array(
     ],
     [
         "id" => "35",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-17", // engine_number"
@@ -483,7 +536,8 @@ return array(
     ],
     [
         "id" => "36",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-17", // engine_number"
@@ -494,7 +548,8 @@ return array(
     ],
     [
         "id" => "37",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-18", // registration_number"
@@ -505,7 +560,8 @@ return array(
     ],
     [
         "id" => "38",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-18", // registration_number"
@@ -516,7 +572,8 @@ return array(
     ],
     [
         "id" => "39",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-19", // registration_state"
@@ -527,7 +584,8 @@ return array(
     ],
     [
         "id" => "40",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-19", // registration_state"
@@ -538,7 +596,8 @@ return array(
     ],
     [
         "id" => "41",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-20", // nvic"
@@ -549,7 +608,8 @@ return array(
     ],
     [
         "id" => "42",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-20", // nvic"
@@ -560,7 +620,8 @@ return array(
     ],
     [
         "id" => "43",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-21", // transmission"
@@ -571,7 +632,8 @@ return array(
     ],
     [
         "id" => "44",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-21", // transmission"
@@ -582,7 +644,8 @@ return array(
     ],
     [
         "id" => "45",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-22", // fuel_type"
@@ -593,7 +656,8 @@ return array(
     ],
     [
         "id" => "46",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-22", // fuel_type"
@@ -604,7 +668,8 @@ return array(
     ],
     [
         "id" => "47",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-23", // body_type"
@@ -615,7 +680,8 @@ return array(
     ],
     [
         "id" => "48",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-23", // body_type"
@@ -626,7 +692,8 @@ return array(
     ],
     [
         "id" => "49",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-24", // colour"
@@ -637,7 +704,8 @@ return array(
     ],
     [
         "id" => "50",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-24", // colour"
@@ -648,7 +716,8 @@ return array(
     ],
     [
         "id" => "51",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-25", // odometer"
@@ -659,7 +728,8 @@ return array(
     ],
     [
         "id" => "52",
-        "resource" => $resource,
+        "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-26", // hours"
@@ -671,6 +741,7 @@ return array(
     [
         "id" => "53",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'ChildKindRequired',
@@ -679,6 +750,7 @@ return array(
     [
         "id" => "54",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-1", // purchase_price
@@ -690,6 +762,7 @@ return array(
     [
         "id" => "55",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-2", // cash_deposit
@@ -701,6 +774,7 @@ return array(
     [
         "id" => "56",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-3", // trade_in_amount
@@ -712,6 +786,7 @@ return array(
     [
         "id" => "57",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-4", // trade_in_description
@@ -723,6 +798,7 @@ return array(
     [
         "id" => "58",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-5", // payout_amount
@@ -734,6 +810,7 @@ return array(
     [
         "id" => "59",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-6", // payout_to
@@ -745,6 +822,7 @@ return array(
     [
         "id" => "60",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-7", // required_loan_amount
@@ -756,6 +834,7 @@ return array(
     [
         "id" => "61",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-8", // description
@@ -767,6 +846,7 @@ return array(
     [
         "id" => "62",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-9", // condition
@@ -778,6 +858,7 @@ return array(
     [
         "id" => "63",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-10", // year_of_manufacture
@@ -789,6 +870,7 @@ return array(
     [
         "id" => "64",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-11", // make
@@ -800,6 +882,7 @@ return array(
     [
         "id" => "65",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-12", // model
@@ -811,6 +894,7 @@ return array(
     [
         "id" => "66",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-13", // variant
@@ -822,6 +906,7 @@ return array(
     [
         "id" => "67",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-14", // vin
@@ -833,6 +918,7 @@ return array(
     [
         "id" => "68",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-15", // hin
@@ -844,6 +930,7 @@ return array(
     [
         "id" => "69",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-16", // serial_number
@@ -855,6 +942,7 @@ return array(
     [
         "id" => "70",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-17", // engine_number
@@ -866,6 +954,7 @@ return array(
     [
         "id" => "71",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-18", // registration_number
@@ -877,6 +966,7 @@ return array(
     [
         "id" => "72",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-19", // registration_state
@@ -888,6 +978,7 @@ return array(
     [
         "id" => "73",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-20", // nvic
@@ -899,6 +990,7 @@ return array(
     [
         "id" => "74",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-21", // transmission
@@ -910,6 +1002,7 @@ return array(
     [
         "id" => "75",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-22", // fuel_type
@@ -921,6 +1014,7 @@ return array(
     [
         "id" => "76",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-23", // body_type
@@ -932,6 +1026,7 @@ return array(
     [
         "id" => "77",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-24", // colour
@@ -943,6 +1038,7 @@ return array(
     [
         "id" => "78",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-25", // odometer
@@ -954,6 +1050,7 @@ return array(
     [
         "id" => "79",
         "resource" => $resource,
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-26", // hours
@@ -964,7 +1061,338 @@ return array(
     ],
     [
         "id" => "80",
+        'resource' => $resource,
+        "field_id" => "9-2", // 'cash_deposit',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "81",
+        'resource' => $resource,
+        "field_id" => "9-3", // 'trade_in_amount',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "82",
+        'resource' => $resource,
+        "field_id" => "9-5", // 'payout_amount',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "83",
+        'resource' => $resource,
+        "field_id" => "9-13", // 'variant',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-11", "9-12", "9-13", "9-14",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24", "9-28", "9-29", "9-30", "9-32", "9-33"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "84",
+        'resource' => $resource,
+        "field_id" => "9-14", // 'vin',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-6",  "9-7",  "9-8", "9-10",
+                    "9-12", "9-13", "9-14", "9-16", "9-17",
+                    "9-18", "9-19", "9-20", "9-22", "9-24",
+                    "9-28", "9-29", "9-30", "9-32", "9-33"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "85",
+        'resource' => $resource,
+        "field_id" => "9-15", // 'hin',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-4",  "9-5", "9-9", "9-16", "9-17",
+                    "9-18", "9-19", "9-20", "9-22", "9-24",
+                    "9-28", "9-29", "9-30", "9-32", "9-33"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "86",
+        'resource' => $resource,
+        "field_id" => "9-16", // 'serial_number',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-22", "9-24", "9-28",
+                    "9-29", "9-30", "9-32", "9-33"
+
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "87",
+        'resource' => $resource,
+        "field_id" => "9-17", // 'engine_number',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-4",  "9-5", "9-9",  "9-11",
+                    "9-12", "9-13", "9-14", "9-16", "9-17",
+                    "9-18", "9-19", "9-22", "9-24",
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "88",
+        'resource' => $resource,
+        "field_id" => "9-18", // 'registration_number',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-12", "9-13",
+                    "9-16", "9-17", "9-18", "9-19", "9-20",
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "89",
+        'resource' => $resource,
+        "field_id" => "9-19", // 'registration_state',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",  "9-8",
+                    "9-9",  "9-10", "9-12", "9-13",
+                    "9-16", "9-17", "9-18", "9-19", "9-20",
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "90",
+        'resource' => $resource,
+        "field_id" => "9-20", // 'nvic',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["9-2"]
+            ]
+        ]
+    ],
+    [
+        "id" => "91",
+        'resource' => $resource,
+        "field_id" => "9-21", // 'transmission',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-13",
+                    "9-16", "9-18", "9-19"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "92",
+        'resource' => $resource,
+        "field_id" => "9-22", // 'fuel_type',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["9-2"]
+            ]
+        ]
+    ],
+    [
+        "id" => "93",
+        'resource' => $resource,
+        "field_id" => "9-23", // 'body_type',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["9-2"]
+            ]
+        ]
+    ],
+    [
+        "id" => "94",
+        'resource' => $resource,
+        "field_id" => "9-24", // 'colour',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2",  "9-4",  "9-5",  "9-6",  "9-7",
+                    "9-9",  "9-12", "9-13",
+                    "9-16", "9-17", "9-18", "9-19", "9-20", "9-22",
+                    "9-24",
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "95",
+        'resource' => $resource,
+        "field_id" => "9-25", // 'odometer',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-2", "9-12", "9-13",
+                    "9-16", "9-17", "9-18", "9-19", "9-20"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "96",
+        'resource' => $resource,
+        "field_id" => "9-26", // 'hours',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => [
+                    "9-4",  "9-5",  "9-6",  "9-7",
+                    "9-9", "9-22",
+                    "9-24",
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "97",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "application",
+                "min" => 1,
+                "max" => 1
+            ]
+        ]
+    ],
+     [
+        "id" => "98",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-9", // condition
@@ -974,8 +1402,9 @@ return array(
         ]
     ],
     [
-        "id" => "81",
+        "id" => "99",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-19", // registration_state
@@ -985,22 +1414,12 @@ return array(
         ]
     ],
     [
-        "id" => "82",
+        "id" => "100",
         "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "9-9", // condition
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "sometimes",
-        ]
-    ],
-    [
-        "id" => "83",
-        "resource" => $resource,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "9-19", // registration_state
         "validator" => "Laravel",
         "data" => [
             "rule" => "sometimes",

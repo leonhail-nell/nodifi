@@ -261,12 +261,16 @@ class PartsStructureTest extends TenancyTestCase
     {
         //  Make a eloquent record from factory. This doesn't save it to database.
         $dummyRecord = factory(Resources::getClass($resource))->make();
+        $relationships = array_keys(Resources::getRelated($resource));
 
         // Get attributes and values (array)
         $attributes = json_decode($dummyRecord, true);
 
         $formattedAttr = [];
-        foreach($attributes as $field => $value) {
+        foreach($attributes as $field => $value)
+        {
+            if (str_contains($field, 'id') || in_array($field, $relationships)) continue;
+
             $field = str_replace('_', '-', $field);
             $formattedAttr[$field] = $value;
         }

@@ -8,34 +8,32 @@ use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
 use App\Http\Helpers\RouteHelpers;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use CloudCreativity\LaravelJsonApi\Http\Requests\CreateResource;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Facades\Auth;
 
 class JsonApiController extends JAC
 {
-    public function __construct()
-    {
-        if (!RouteHelpers::isCLI()) {
-            $this->authenticate();
-        }
-
-    }
-
     // --- HOOKS -------------------------------------------------------------------
     // https://laravel-json-api.readthedocs.io/en/latest/basics/controllers/
 
     // runs this before the record is created
     protected function creating($request) {
+        $this->canAccess($request);
         $this->runRequestValidations($request);
     }
 
     // runs this before the record is updated
     protected function updating($record, $request) {
+        $this->canAccess($request, $record);
         $this->runRequestValidations($request);
     }
 
     // runs this before the record is deleted
-    // protected function deleting($record, $request) {
-    //     $this->runRequestValidations($record);
-    // }
+    protected function deleting($record, $request) {
+        $this->canAccess($request, $record);
+        // $this->runRequestValidations($record);
+    }
 
     private function runRequestValidations($request)
     {
@@ -58,13 +56,14 @@ class JsonApiController extends JAC
         $this->runValidations($record, $request);
     }
 
-    // runs this before the record is updated
+    // runs this after the record is updated
     protected function updated($record, $request) {
         $this->runValidations($record, $request);
     }
 
     // for fetching of specific resource
     protected function reading($record, $request) {
+        $this->canAccess($request, $record);
         $this->runValidations($record, $request);
     }
 
@@ -97,5 +96,57 @@ class JsonApiController extends JAC
         else if ($validate == 'this') {
             ValidationEngine::validateResource($application, $resource, $record->id);
         }
+    }
+
+    private function canAccess($request, $record = null)
+    {
+        if (RouteHelpers::isCLI()) {
+            return true;
+        }
+
+        $resource = $request->getResourceType();
+        $isApplicationResource = $resource == 'applications';
+
+        $famResources = [
+            'applications', 'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
+            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
+        ];
+
+        if (in_array($resource, $famResources)) {
+
+            if ($request instanceof CreateResource) {
+                // auto allow creation of application
+                try {
+                    $this->authenticate();
+                }
+                catch(\Illuminate\Auth\AuthenticationException $ex) {
+                    return Auth::guest();
+                }
+            }
+            else
+            {
+                $application = $isApplicationResource ? $record : ($record->application()->exists() ? $record->application()->first() : $record->applications()->first());
+                if ($application->users()->doesntExist()) {
+                    return Auth::guest();
+                }
+                else
+                {
+                    $this->authenticate();
+
+                    $authUser = Auth::user();
+
+                    $isAppUser = $application->users()->where('users.id', $authUser->id)->exists();
+
+                    if ($isAppUser || $authUser->hasRole('Admin')) {
+                        return true;
+                    } else {
+                        throw new AuthorizationException('Forbidden Access', 403);
+                    }
+                }
+            }
+        }
+        // need to authenticate if not fam resources
+        $this->authenticate();
+        return true;
     }
 }

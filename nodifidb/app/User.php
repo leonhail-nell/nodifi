@@ -99,6 +99,11 @@ class User extends Authenticatable
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
+    public function hasRole($name)
+    {
+        return $this->role()->where('name', $name)->exists();
+    }
+
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;

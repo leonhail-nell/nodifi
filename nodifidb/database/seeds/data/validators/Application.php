@@ -6,6 +6,7 @@ return array(
     [
         'id' => '1',
         'resource' => $resource,
+        "active" => 1,
         'strict' => '1',
         'level' => 'record',
         'value' => null,

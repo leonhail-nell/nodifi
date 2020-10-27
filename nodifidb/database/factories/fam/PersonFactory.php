@@ -48,12 +48,16 @@ $factory->define(Person::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Person::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Person::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'people'
+        ['resource', 'people'],
+        ['parent_kind_id', '<>', null]
     ]));
 
     // morphToMany
