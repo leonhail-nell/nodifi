@@ -5,6 +5,8 @@ namespace App\Models\Application;
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
+use App\Events\Application\Created;
+use App\Events\Application\Updated;
 
 class Application extends Model
 {
@@ -437,4 +439,9 @@ class Application extends Model
 
         return $primaryApplicant;
     }
+
+    protected $dispatchesEvents  = [
+        'created' => Created::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
+        'updated' => Updated::class,
+    ];
 }

@@ -45,12 +45,6 @@ class JsonApiController extends JAC
     protected function created($record, $request) {
         $this->runValidations($record);
 
-        if ($request->getResourceType()== 'applications') {
-            event(new Created(\Auth::User(), $record, 'application.created'));
-
-            //temporaily calling this event for testing purposes, not yet sure where to put this
-            event(new Submitted(\Auth::User(), $record, 'application.submitted'));
-        }
     }
 
     // runs this before the record is updated

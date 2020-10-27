@@ -17,9 +17,9 @@ class EmailEventSubscriber implements ShouldQueue
     /**
      * Handle application created events.
      */
-    public function applicationCreated($event)
+    public function sendAppEmail($event)
     {
-        Log::info('LISTEN ' . $event->event_name, ['data' => [$event->user->id, $event->application]]);
+        // Log::info('LISTEN sendAppEmail' . ['id ' => $event->user->id, 'email' => $event->user->email]);
         Session::flash('flash-status', 'Success');
     }
 
@@ -28,26 +28,17 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function applicationSubmitted($event)
     {
-        // 'App\Listeners\Email\SendScenarioReceivedEmail',
-
-        // e.g. call controller function here: EmailController@SendApplicationReceivedEmail
+        //WE'LL DISCUSS WITH DAVE WHEN THIS BEING CALLED
 
     }
 
     /**
      * Handle application submitted events.
      */
-    public function userRegistered($event)
+    public function sendUserWelcomeEmail($event)
     {
-
-    }
-
-    /**
-     * Handle application submitted events.
-     */
-    public function userLogin($event)
-    {
-
+        // Log::info('LISTEN sendUserWelcomeEmail'. ['user ' => $event->user->id, 'email' => $event->user->email]);
+        Session::flash('flash-status', 'Success');
     }
 
 
@@ -58,10 +49,9 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function subscribe($events)
     {
-
         $events->listen(
             ApplicationCreated::class,
-            'App\Listeners\EmailEventSubscriber@applicationCreated'
+            'App\Listeners\EmailEventSubscriber@sendAppEmail'
         );
 
         $events->listen(
@@ -71,12 +61,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $events->listen(
             UserRegistered::class,
-            'App\Listeners\EmailEventSubscriber@userRegistered'
-        );
-
-        $events->listen(
-            NewUserLoggedIn::class,
-            'App\Listeners\EmailEventSubscriber@userRegistered'
+            'App\Listeners\EmailEventSubscriber@sendUserWelcomeEmail'
         );
     }
 }

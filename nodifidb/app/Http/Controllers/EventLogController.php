@@ -16,8 +16,9 @@ class EventLogController extends Controller
     public function create($eventLogData)
     {
         $eventLog = new EventLog($eventLogData);
-        $isSave = $eventLog->save();
-
-        return $isSave;
+        $eventLog->user_id = 1;//(isset($eventLogData['user_id'])) ? $eventLogData['user_id'] : \Auth::User()->id;
+        $eventLog->ip = \Request::ip();
+        $saved = $eventLog->save();
+        return $saved;
     }
 }

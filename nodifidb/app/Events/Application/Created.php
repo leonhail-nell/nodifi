@@ -14,12 +14,10 @@ class Created
      *
      * @return void
      */
-    public function __construct($user, $application, $event_name)
+    public function __construct($application)
     {
-        Log::info('EVENT application created', ['user' => $user]);
-        $this->user = $user;
+        Log::info('EVENT application created', ['application' => $application]);
         $this->application = $application;
-        $this->event_name = $event_name;
     }
 
 }
