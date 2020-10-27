@@ -43,6 +43,7 @@ class CreateFamTables extends Migration
             $table->integer('id')->primary();
             $table->integer('organisation_id')->nullable();
             $table->string('name');
+            $table->string('slug')->unique();
             $table->timestamps();
             // foreign keys
             //$table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');

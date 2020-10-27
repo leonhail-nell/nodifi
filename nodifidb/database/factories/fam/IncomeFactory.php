@@ -49,13 +49,17 @@ $factory->define(Income::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Income::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Income::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'incomes'
+        ['resource', 'incomes'],
+        ['parent_kind_id', '<>', null]
     ]));
 
     // morphedByMany

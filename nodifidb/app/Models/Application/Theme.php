@@ -16,6 +16,7 @@ class Theme extends Model
         'id'              => 'integer',
         'organisation_id' => 'integer',
         'name'            => 'string',
+        'slug'            => 'string',
         'created_at'      => 'datetime',
         'updated_at'      => 'datetime',
     ];

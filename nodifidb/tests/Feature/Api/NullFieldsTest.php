@@ -45,7 +45,7 @@ class NullFieldsTest extends ApiTestCase
     public function testScenario()
     {
         $resources = ['addresses', 'assets', 'businesses', 'expenses', 'incomes', 'liabilities', 'people', 'purchases', 'references'];
-        $this->description("Running POST/PATCH Requests with null fields in attributes. No relationships.");
+        $this->description("Running POST/PATCH Requests with null fields in attributes.");
 
         foreach($resources as $resource)
         {
@@ -107,7 +107,5 @@ class NullFieldsTest extends ApiTestCase
         foreach($body['data']['attributes'] as $field => $value) {
             $body['data']['attributes'][$field] = null;
         }
-
-        unset($body['data']['relationships']);
     }
 }

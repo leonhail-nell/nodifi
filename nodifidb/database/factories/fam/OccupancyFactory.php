@@ -16,10 +16,13 @@ $factory->define(Occupancy::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Occupancy::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Occupancy::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
     $resource->person()->associate(Helper::makeResource('people'));
 
