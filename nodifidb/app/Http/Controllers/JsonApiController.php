@@ -73,7 +73,7 @@ class JsonApiController extends JAC
     // for fetching of a resource of a specific record
     protected function readingRelationship($record, $request) {
         $this->canAccess($request, $record);
-        $this->runValidations($record, $request);
+        // $this->runValidations($record, $request); // removed this for now, not part of ticket FLEX1-1668. might encounter problems
     }
 
     private function runValidations($record, ValidatedRequest $request)

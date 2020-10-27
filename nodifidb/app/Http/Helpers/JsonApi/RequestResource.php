@@ -77,7 +77,9 @@ class RequestResource
         if ($this->request instanceof CreateResource) {
             $method = 'create';
         }
-        else if ($this->request instanceof FetchResource || $this->request instanceof FetchResources) {
+        else if (   $this->request instanceof FetchResource ||
+                    $this->request instanceof FetchResources ||
+                    $this->request instanceof FetchRelated) {
             $method = 'read';
         }
         else if ($this->request instanceof UpdateResource) {
@@ -85,9 +87,6 @@ class RequestResource
         }
         else if ($this->request instanceof DeleteResource) {
             $method = 'delete';
-        }
-        else if ($this->request instanceof FetchRelated) {
-            $method = 'retrieve';
         }
 
         return $method;
