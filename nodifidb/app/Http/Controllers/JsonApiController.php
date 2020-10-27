@@ -64,8 +64,14 @@ class JsonApiController extends JAC
         $this->runValidations($record, $request);
     }
 
-    // for fetching of specific resource
+    // for fetching of specific record in a resource
     protected function reading($record, $request) {
+        $this->canAccess($request, $record);
+        $this->runValidations($record, $request);
+    }
+
+    // for fetching of a resource of a specific record
+    protected function readingRelationship($record, $request) {
         $this->canAccess($request, $record);
         $this->runValidations($record, $request);
     }

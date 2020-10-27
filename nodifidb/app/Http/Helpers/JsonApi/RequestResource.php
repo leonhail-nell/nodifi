@@ -4,6 +4,7 @@ namespace App\Http\Helpers\JsonApi;
 
 use CloudCreativity\LaravelJsonApi\Http\Requests\CreateResource;
 use CloudCreativity\LaravelJsonApi\Http\Requests\DeleteResource;
+use CloudCreativity\LaravelJsonApi\Http\Requests\FetchRelated;
 use CloudCreativity\LaravelJsonApi\Http\Requests\FetchResource;
 use CloudCreativity\LaravelJsonApi\Http\Requests\FetchResources;
 use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
@@ -84,6 +85,9 @@ class RequestResource
         }
         else if ($this->request instanceof DeleteResource) {
             $method = 'delete';
+        }
+        else if ($this->request instanceof FetchRelated) {
+            $method = 'retrieve';
         }
 
         return $method;
