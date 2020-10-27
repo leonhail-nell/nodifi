@@ -444,4 +444,17 @@ class Application extends Model
         'created' => Created::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
         'updated' => Updated::class,
     ];
+
+    public static function createdEvent()
+    {
+        return 'applications.created';
+    }
+
+    public static function updatedEvent()
+    {
+        return 'applications.updated';
+    }
+
+
+
 }

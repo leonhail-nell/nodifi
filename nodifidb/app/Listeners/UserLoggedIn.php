@@ -4,13 +4,14 @@ namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
-use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\EventHelpers;
 use Illuminate\Support\Facades\Session;
+use App\User;
 
 
 class UserLoggedIn
 {
-    const USER_LOGGEDIN = 'user.loggedIn';
+    // const USER_LOGGEDIN = 'user.loggedIn';
 
     /**
      * Handle the event.
@@ -20,14 +21,11 @@ class UserLoggedIn
      */
     public function handle($event)
     {
-        $eventLogData =    [
-            'event'      => self::USER_LOGGEDIN,
-            'user_id'    => $event->userId
+        $eventName = User::loggedInEvent();
+        $eventLog = [
+            'event' => $eventName, 
+            'user_id' => $event->userId
         ];
-        $saved = DataHelpers::eventLog($eventLogData);
-        if($saved){
-            Session::flash('flash-status', 'Success');
-        }
-        \Log::info('LISTEN User LoggedIn '. $event->userId);
+        EventHelpers::eventLog($eventLog);
     }
 }

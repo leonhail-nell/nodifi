@@ -95,4 +95,15 @@ class User extends Authenticatable
         'created' => Registered::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
     ];
 
+    public static function loggedInEvent()
+    {
+        return 'users.loggedIn';
+    }
+
+    public static function registeredEvent()
+    {
+        return 'users.registered';
+    }
+
+
 }
