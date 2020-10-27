@@ -26,11 +26,17 @@ class ProxyHelpers
                     
                     foreach($payloadData['attributes'] as $k => $v) {
 
-                        if (array_key_exists($k, $dropdown)) {
-                            $v = $dropdown[$k][$v];
-                        }
-                        
                         $k = str_replace('-', '_', $k);
+
+                        if (array_key_exists($k, $dropdown)) {
+
+                            if (array_key_exists($v, $dropdown[$k])) {
+                                $v = $dropdown[$k][$v];
+                            }else{
+                                $v = $v;
+                            }
+                        }
+    
                         $inputs[$k] = $v;
                     }
                     
