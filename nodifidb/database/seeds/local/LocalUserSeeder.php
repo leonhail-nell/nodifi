@@ -16,15 +16,15 @@ class LocalUserSeeder extends Seeder
 		// run for tenant like this:
 
 		// php artisan tenants:seed --class=LocalUserSeeder --tenants={tenant guid}
-		
+
 		// admin user
-		
+
         $username 	= "user1";
         $email 		= "a@a.com";
 		$password 	= "secret";
-		
+
 		// non-admin users
-		
+
 		$username2  = "user2";
 		$email2 	= "b@b.com";
 		$password2	= "password2";
@@ -32,7 +32,7 @@ class LocalUserSeeder extends Seeder
 		$username3  = "user3";
 		$email3 	= "c@c.com";
 		$password3	= "password3";
-		
+
 		//
 
 	    if (config('app.env') === "production") {
@@ -45,8 +45,8 @@ class LocalUserSeeder extends Seeder
 
 	        if (!$user) {
 
-					// admin user 
-					
+					// admin user
+
 		            $user_admin = new User();
 		            $user_admin->username   = $username;
 					$user_admin->email      = $email;
@@ -61,8 +61,8 @@ class LocalUserSeeder extends Seeder
 					echo "username: ".$username."\n\n";
 					echo "email: ".$email."\n\n";
 
-					// non-admin user 
-					
+					// non-admin user
+
 					$user2 = User::where('email', $email2)->first();
 
 					if (!$user2) {
@@ -85,9 +85,9 @@ class LocalUserSeeder extends Seeder
 
 						echo "user with email '".$email2."' already exists\n";
 					}
-					
-					// non-admin user 
-					
+
+					// non-admin user
+
 					$user3 = User::where('email', $email3)->first();
 
 					if (!$user3) {
