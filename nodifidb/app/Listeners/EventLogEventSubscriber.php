@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Events\Application\Created as ApplicationCreated;
+use App\Events\Application\Updated as ApplicationUpdated;
 use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\User\Registered as UserRegistered;
 
