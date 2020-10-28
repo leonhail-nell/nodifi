@@ -141,14 +141,7 @@ return [
 		'api-null-fields' => [
 			'command' => 'phpunit tests\Feature\Api\NullFieldsTest.php',
 			'settings' => []
-		],
-
-
-		//events
-		'events-listeners' => [
-			'command' => 'phpunit Tests\Feature\Events\EventTest.php',
-			'settings' => []
-		],
+		]
 
 	],
 
