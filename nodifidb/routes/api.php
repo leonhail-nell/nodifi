@@ -38,7 +38,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         Route::post('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
     }
 
-    JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->authorizer('origin')->routes(function ($api, $router){
+    JsonApi::register('v1')->middleware('resource.validate')->authorizer('origin')->defaultController('JsonApiController')->routes(function ($api, $router){
 
         $api->resource('users')->relationships(function ($relation) {
             $relation->hasMany('created-applications');
@@ -53,14 +53,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         // $api->resource('approles');
         $api->resource('roles')->relationships(function ($relation) {
             $relation->hasOne('user');
-        });
+        })->readOnly();
 
         $api->resource('groups')->relationships(function ($relation) {
             $relation->hasMany('users');
             $relation->hasMany('creator', 'users');
             $relation->hasMany('themes');
             $relation->hasOne('active-theme', 'theme');
-        })->except('delete');;
+        })->except('delete');
 
         $api->resource('kinds')->relationships(function ($relation) {
             $relation->hasMany('loans');
