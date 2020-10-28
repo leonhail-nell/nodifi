@@ -18,13 +18,6 @@ class Schema extends BaseSchema
                     return $resource->application;
                 },
             ],
-            'addresses' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->addresses;
-                },
-            ],
             'incomes' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -60,13 +53,6 @@ class Schema extends BaseSchema
                     return $resource->occupancies;
                 },
             ],
-            'references' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->references;
-                },
-            ],
             // ! [FLEX1-569]
             // 'parent-loans' => [
             //     self::SHOW_SELF => true,
@@ -100,7 +86,7 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->validations;
+                    return $resource->validations()->get();
                 },
             ],
         ];

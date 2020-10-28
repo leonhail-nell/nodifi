@@ -30,7 +30,6 @@ trait TestLogging
         $this->require('description');
 
         $this->require('scenario');
-        Console::log("\n================================================================================\n", $this->show);
         Console::h2("SCENARIO " . SELF::$scenarioCount++ .": $this->scenario", $this->show);
 
         $this->require('result');
@@ -44,21 +43,22 @@ trait TestLogging
         Console::log("--------------------------------------------------------------------------------\n", $this->show);
 
         $this->require('debug');
-        Console::info("DEBUG DATA:", $this->show);
+        Console::info("DEBUG DATA: -----------------------------------------------------", $this->show);
         $this->logFormattedData($this->debug);
+        Console::info("-----------------------------------------------------------------", $this->show);
 
-        Console::log("================================================================================", $this->show);
+        Console::log("", $this->show);
     }
 
     /**
      * FUNCTIONS FOR EACH TEST SCENARIO -----------------------------------------------
      */
 
-    public function scenario($data = '') {
+    public function scenario($data = null) {
         return $this->getOrSet('scenario', $data);
     }
 
-    public function debug($data = []) {
+    public function debug($data = null) {
         return $this->getOrSet('debug', $data);
     }
 
@@ -70,13 +70,13 @@ trait TestLogging
         return $this->getOrSet('actual', $data);
     }
 
-    public function result($passing = null) {
+    public function result($data = null) {
         // must be boolean
-        if (!is_null($passing) && !is_bool($passing)) {
-            Console::alert("Result value MUST be boolean (true or false). Value passed => $passing. Please check code."); die();
+        if (!is_null($data) && !is_bool($data)) {
+            Console::alert("Result value MUST be boolean (true or false). Value passed => $data. Please check code."); die();
         }
 
-        return $this->getOrSet('result', $passing);
+        return $this->getOrSet('result', $data);
     }
 
     // ---------------------------------------------------
@@ -87,7 +87,7 @@ trait TestLogging
 
     private function getOrSet($name, $data)
     {
-        $value = empty($data) ? $this->_get($name) : $this->_set($name, $data);
+        $value = is_null($data) ? $this->_get($name) : $this->_set($name, $data);
 
         return $value;
     }
@@ -108,13 +108,10 @@ trait TestLogging
         foreach($data as $name => $value)
         {
             $name = str_replace('_', ' ', ucwords($name, '_'));
+            $value = is_array($value) ? json_encode($value, JSON_PRETTY_PRINT) : $value;
 
-            if (is_array($value)) {
-                Console::info($name, $this->show);
-                Console::log(json_encode($value, JSON_PRETTY_PRINT), $this->show);
-            } else {
-                Console::log("$name: $value", $this->show);
-            }
+            Console::info("$name: ", $this->show);
+            Console::log($value, $this->show);
 
             Console::log('', $this->show);
         }

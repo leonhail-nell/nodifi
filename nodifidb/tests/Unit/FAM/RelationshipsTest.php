@@ -4,7 +4,7 @@ namespace Tests\Unit\FAM;
 
 use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
-
+use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Models\Application\Kind;
 use App\Models\Application\Asset;
 use App\Models\Application\Business;
@@ -52,15 +52,15 @@ class RelationshipsTest extends TenancyTestCase
     // Add any one time initializations here
     protected function init() {
 
-        self::$assets = new Asset();
-        self::$businesses = new Business();
-        self::$expenses = new Expense();
-        self::$incomes = new Income();
-        self::$liabilities = new Liability();
-        self::$loans = new Loan();
-        self::$people = new Person();
-        self::$purchases = new Purchase();
-        self::$references = new Reference();
+        self::$assets      = FactoryHelpers::makeResource('assets');
+        self::$businesses  = FactoryHelpers::makeResource('businesses');
+        self::$expenses    = FactoryHelpers::makeResource('expenses');
+        self::$incomes     = FactoryHelpers::makeResource('incomes');
+        self::$liabilities = FactoryHelpers::makeResource('liabilities');
+        self::$loans       = FactoryHelpers::makeResource('loans');
+        self::$people      = FactoryHelpers::makeResource('people');
+        self::$purchases   = FactoryHelpers::makeResource('purchases');
+        self::$references  = FactoryHelpers::makeResource('references');
 
 
     }

@@ -90,6 +90,7 @@ class CUDTest extends TestCase
 
     private function updateResource()
     {
+
         $record = FactoryHelpers::getRandomRecords($this->resource) ?: factory(Resources::getClass($this->resource))->create();
 
         $response = $this->patchRequest($this->resource, $record->id);
@@ -110,7 +111,7 @@ class CUDTest extends TestCase
 
     private function deleteResource()
     {
-        $record = FactoryHelpers::makeResource($this->resource);
+        $record = FactoryHelpers::getRandomRecords($this->resource) ?: factory(Resources::getClass($this->resource))->create();
 
         $response = $this->deleteRequest($this->resource, $record->id);
 
@@ -187,7 +188,6 @@ class CUDTest extends TestCase
     private function getAttributesFromResponse($response)
     {
         $content = json_decode($response->content());
-
         $attributes = null;
         if (CommonHelpers::hasAttributes($content)) {
             $attributes = CommonHelpers::jsonToArray($content->data->attributes);

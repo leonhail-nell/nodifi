@@ -19,6 +19,7 @@ use Faker\Generator as Faker;
 $factory->define(Person::class, function (Faker $faker) {
     return [
         'first_name'                       => $faker->firstName,
+        'middle_name'                      => $faker->lastName,
         'last_name'                        => $faker->lastName,
         'date_of_birth'                    => $faker->date(),
         'marital_status'                   => $faker->randomElement(['single', 'married', 'divorced']),
@@ -47,16 +48,19 @@ $factory->define(Person::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Person::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Person::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'people'
+        ['resource', 'people'],
+        ['parent_kind_id', '<>', null]
     ]));
 
     // morphToMany
-    $resource->addresses()->save(Helper::makeResource('addresses'));
     $resource->incomes()->save(Helper::makeResource('incomes'));
     $resource->assets()->save(Helper::makeResource('assets'));
     $resource->liabilities()->save(Helper::makeResource('liabilities'));
@@ -64,7 +68,6 @@ $factory->afterCreating(Person::class, function ($resource) {
 
     // hasMany
     $resource->occupancies()->save(Helper::makeResource('occupancies'));
-    $resource->references()->save(Helper::makeResource('references'));
 
     // morphedByMany
     // ! [FLEX1-569]

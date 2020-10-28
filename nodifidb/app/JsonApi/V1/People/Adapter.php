@@ -14,11 +14,6 @@ class Adapter extends BaseAdapter
         return $this->belongsTo();
     }
 
-    protected function addresses()
-    {
-        return $this->hasMany();
-    }
-
     protected function incomes()
     {
         return $this->hasMany();
@@ -40,11 +35,6 @@ class Adapter extends BaseAdapter
     }
 
     protected function occupancies()
-    {
-        return $this->hasMany();
-    }
-
-    protected function references()
     {
         return $this->hasMany();
     }

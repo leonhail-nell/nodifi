@@ -42,7 +42,7 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "ResidentialHistoryEditor1"
+										"name": "LoanEditor1"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -118,7 +118,7 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "EmploymentHistoryEditor1"
+										"name": "RoleEditor1"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -194,7 +194,7 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "PurchaseEditor1"
+										"name": "ResidentialHistoryEditor2"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -270,7 +270,7 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "EmploymentHistoryEditor1"
+										"name": "FinancialObjectsEditor1"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -346,7 +346,7 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "PurchaseEditor1"
+										"name": "ReferenceEditor1"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -422,7 +422,7 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "EmploymentHistoryEditor1"
+										"name": "DirectDebitEditor1"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -498,7 +498,7 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "PurchaseEditor1"
+										"name": "ReferenceEditor1"
 									},
 									"subscriptions": [
 										"Stepable"

@@ -12,9 +12,11 @@ $factory->define(Box::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterCreating(Box::class, function ($resource, $faker) {
-
+$factory->afterMaking(Box::class, function ($resource) {
     $resource->application()->associate(Helper::makeResource('applications'));
+});
+
+$factory->afterCreating(Box::class, function ($resource, $faker) {
 
     // morphMany
     $resource->validations()->save(Helper::makeResource('validations'));

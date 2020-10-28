@@ -6,6 +6,7 @@ use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 
 class PartsStructureTest extends TenancyTestCase
@@ -42,7 +43,12 @@ class PartsStructureTest extends TenancyTestCase
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init() {
+          // note: we shouldn't check for strict rules for json api tests
+          DB::table('validation_rules')->where('strict', 1)->update([
+            'strict' => 0,
+        ]);
+    }
 
     public function testStart() {
         $this->start();
@@ -255,12 +261,16 @@ class PartsStructureTest extends TenancyTestCase
     {
         //  Make a eloquent record from factory. This doesn't save it to database.
         $dummyRecord = factory(Resources::getClass($resource))->make();
+        $relationships = array_keys(Resources::getRelated($resource));
 
         // Get attributes and values (array)
         $attributes = json_decode($dummyRecord, true);
 
         $formattedAttr = [];
-        foreach($attributes as $field => $value) {
+        foreach($attributes as $field => $value)
+        {
+            if (str_contains($field, 'id') || in_array($field, $relationships)) continue;
+
             $field = str_replace('_', '-', $field);
             $formattedAttr[$field] = $value;
         }

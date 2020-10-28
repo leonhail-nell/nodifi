@@ -2,11 +2,9 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-use App\Nodifi\ValidationEngine\ValidatorInterface;
-
-class SampleValidator extends Validator implements ValidatorInterface
+class SampleValidator extends Validator
 {
-    private $message = '';
+    protected $message = '';
 
     public function validate($record, $validation_rule): bool
     {

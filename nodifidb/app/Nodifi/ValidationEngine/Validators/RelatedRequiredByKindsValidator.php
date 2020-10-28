@@ -13,7 +13,7 @@ use App\Models\Application\Kind;
  */
 class RelatedRequiredByKindsValidator extends RelatedRequiredValidator implements ValidatorInterface
 {
-    private $message = '';
+    protected $message = '';
 
     protected $validatable_kind_ids;
 
@@ -34,7 +34,7 @@ class RelatedRequiredByKindsValidator extends RelatedRequiredValidator implement
     }
 
     // from parent class. Called in parent class.
-    
+
     protected function isValidatable($record)
     {
         $record_kind = $record->kind()->first();

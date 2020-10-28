@@ -25,6 +25,7 @@ $factory->define(Income::class, function (Faker $faker) {
         'income_additional_comments'        => $faker->sentence(),
         'income_period'                     => $faker->name,
         'income_situation'                  => $faker->sentence(),
+        'income_verification_method'        => $faker->name,
         'investment_income'                 => $faker->randomFloat(),
         'job_title'                         => $faker->name,
         'nature_of_business'                => $faker->name,
@@ -48,13 +49,17 @@ $factory->define(Income::class, function (Faker $faker) {
     ];
 });
 
+$factory->afterMaking(Income::class, function ($resource) {
+    $resource->application()->associate(Helper::makeResource('applications'));
+});
+
 $factory->afterCreating(Income::class, function ($resource) {
 
     // belongsTo
-    $resource->application()->associate(Helper::makeResource('applications'));
     $resource->address()->associate(Helper::makeResource('addresses'));
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
-        'resource' => 'incomes'
+        ['resource', 'incomes'],
+        ['parent_kind_id', '<>', null]
     ]));
 
     // morphedByMany

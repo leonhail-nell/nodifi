@@ -24,6 +24,7 @@ class CreateFamTables extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('role_id')->unsigned()->nullable();
+            $table->integer('organisation_id')->unsigned()->nullable();
             $table->string('username', 255)->unique();
             $table->string('email');
             $table->timestamp('email_verified_at')->nullable();
@@ -32,18 +33,43 @@ class CreateFamTables extends Migration
             $table->timestamps();
         });
 
+        Schema::create('organisations', function (Blueprint $table) {
+            $table->integer('id')->primary();
+            $table->string('name');
+            $table->timestamps();
+        });
+
+        Schema::create('themes', function (Blueprint $table) {
+            $table->integer('id')->primary();
+            $table->integer('organisation_id')->nullable();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->timestamps();
+            // foreign keys
+            //$table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
+        });
+
         Schema::create('groups', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->increments('id');
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
+            $table->integer('active_theme_id')->nullable();
             $table->integer('created_by_user_id')->unsigned();
             $table->timestamps();
             // foreign keys
             $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
+        Schema::create('group_theme', function (Blueprint $table) {
+            $table->integer('group_id')->unsigned()->nullable();
+            $table->integer('theme_id')->nullable();
+            // foreign keys
+            $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
+            $table->foreign('theme_id')->references('id')->on('themes')->onDelete('cascade');
+        });
+
         Schema::create('group_user', function (Blueprint $table) {
-            $table->bigInteger('group_id')->unsigned();
+            $table->integer('group_id')->unsigned();
             $table->integer('user_id')->unsigned();
             // foreign keys
             $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
@@ -52,7 +78,7 @@ class CreateFamTables extends Migration
 
         Schema::create('liabilities', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->double('amount_financed', 10)->nullable();
             $table->double('amount_owing', 10)->nullable();
@@ -72,16 +98,25 @@ class CreateFamTables extends Migration
         Schema::create('applications', function (Blueprint $table) {
             $table->increments('id');
             $table->string('guid', 64)->nullable();
-            $table->bigInteger('group_id')->unsigned()->nullable();
-            $table->bigInteger('user_id')->nullable();
+            $table->integer('group_id')->unsigned();
+            $table->integer('created_by_user_id')->unsigned()->nullable();
             $table->timestamps();
 
             $table->foreign('group_id')->references('id')->on('groups');
+            $table->foreign('created_by_user_id')->references('id')->on('users');
+        });
+
+        Schema::create('application_user', function (Blueprint $table) {
+            $table->integer('application_id')->unsigned();
+            $table->integer('user_id')->unsigned();
+            // foreign keys
+            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
         Schema::create('loans', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('lead_purpose', 255)->nullable();
             $table->double('lead_loan_amount', 10)->nullable();
@@ -102,14 +137,18 @@ class CreateFamTables extends Migration
             $table->longText('submission_comments')->nullable();
             $table->string('sale_type', 255)->nullable();
             $table->double('sum_purchase_price', 16)->nullable();
+            $table->string('bank_bsb_number', 255)->nullable();
+            $table->string('bank_account_name', 255)->nullable();
+            $table->string('bank_account_number', 255)->nullable();
             $table->timestamps();
         });
 
         Schema::create('people', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('first_name', 40)->nullable();
+            $table->string('middle_name', 40)->nullable();
             $table->string('last_name', 40)->nullable();
             $table->date('date_of_birth')->nullable();
             $table->string('marital_status', 255)->nullable();
@@ -140,7 +179,7 @@ class CreateFamTables extends Migration
 
         Schema::create('businesses', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('business_legal_name')->nullable();
             $table->string('abn_number', 30)->nullable();
@@ -159,10 +198,10 @@ class CreateFamTables extends Migration
 
         Schema::create('references', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
-            $table->integer('person_id')->nullable();
             $table->integer('address_id')->nullable();
+            $table->string('name', 128)->nullable();
             $table->string('business_name', 128)->nullable();
             $table->string('email', 255)->nullable();
             $table->string('is_business', 20)->nullable();
@@ -174,7 +213,7 @@ class CreateFamTables extends Migration
 
         Schema::create('purchases', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->double('purchase_price', 7)->nullable();
             $table->double('cash_deposit', 7)->nullable();
@@ -202,12 +241,17 @@ class CreateFamTables extends Migration
             $table->string('colour', 10)->nullable();
             $table->integer('odometer')->nullable();
             $table->integer('hours')->nullable();
+            $table->double('trade_low', 7)->nullable();
+            $table->double('trade_value', 7)->nullable();
+            $table->double('retail_value', 7)->nullable();
+            $table->double('vehicle_rrp', 7)->nullable();
+            $table->double('dealer_retail', 7)->nullable();
             $table->timestamps();
         });
 
         Schema::create('incomes', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->integer('address_id')->nullable();
             $table->string('abn', 30)->nullable();
@@ -227,6 +271,7 @@ class CreateFamTables extends Migration
             $table->string('income_additional_comments')->nullable();
             $table->string('income_period', 255)->nullable();
             $table->string('income_situation', 255)->nullable();
+            $table->string('income_verification_method', 255)->nullable();
             $table->double('investment_income', 10)->nullable();
             $table->string('job_title', 120)->nullable();
             $table->string('nature_of_business', 128)->nullable();
@@ -252,7 +297,7 @@ class CreateFamTables extends Migration
 
         Schema::create('expenses', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('expense_group', 255)->nullable();
             $table->double('payment_amount', 10)->nullable();
@@ -276,7 +321,7 @@ class CreateFamTables extends Migration
 
         Schema::create('assets', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->integer('address_id')->nullable();
             $table->string('asset_description')->nullable();
@@ -298,7 +343,7 @@ class CreateFamTables extends Migration
 
         Schema::create('boxes', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('folder_id', 20)->nullable();
             $table->timestamps();
         });
@@ -310,6 +355,7 @@ class CreateFamTables extends Migration
 
         Schema::create('kinds', function (Blueprint $table) {
             $table->string('id', 30)->primary();
+            $table->tinyInteger('active');
             $table->string('resource', 30)->nullable();
             $table->string('name')->nullable();
             $table->string('parent_kind_id', 30)->nullable();
@@ -337,7 +383,7 @@ class CreateFamTables extends Migration
 
         Schema::create('addresses', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->string('street_number', 40)->nullable();
             $table->string('street_name')->nullable();
             $table->string('street_type', 50)->nullable();
@@ -351,7 +397,7 @@ class CreateFamTables extends Migration
 
         Schema::create('occupancies', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('application_id')->nullable();
+            $table->integer('application_id');
             $table->integer('address_id')->nullable();
             $table->integer('person_id')->nullable();
             $table->date('start_date')->nullable();
@@ -422,6 +468,7 @@ class CreateFamTables extends Migration
 
         Schema::create('fields', function (Blueprint $table) {
             $table->string('id', 30)->primary();
+            $table->tinyInteger('active');
             $table->string('resource');
             $table->string('name');
             $table->string('label');
@@ -453,6 +500,7 @@ class CreateFamTables extends Migration
         Schema::create('validation_rules', function (Blueprint $table) {
             $table->string('id', 30)->primary();
             $table->string('field_id', 30)->nullable();
+            $table->tinyInteger('active');
             $table->string('resource');
             $table->tinyInteger('strict');
             $table->string('level');
@@ -528,8 +576,13 @@ class CreateFamTables extends Migration
         Schema::dropIfExists('application_permissions');
         Schema::dropIfExists('applications');
         Schema::dropIfExists('users');
+        Schema::dropIfExists('application_user');
         Schema::dropIfExists('password_resets');
         // Schema::dropIfExists('approles'); // ! [FLEX1-569]
+
+        Schema::dropIfExists('organisations');
+        Schema::dropIfExists('themes');
+
         Schema::dropIfExists('group_user');
         Schema::dropIfExists('groups');
 
@@ -541,6 +594,10 @@ class CreateFamTables extends Migration
 
     private function dropForeignKeys()
     {
+        Schema::table('themes', function (Blueprint $table) {
+            $table->dropForeign(['organisation_id']);
+        });
+
         Schema::table('group_user', function (Blueprint $table) {
             $table->dropForeign(['group_id']);
             $table->dropForeign(['user_id']);
@@ -548,10 +605,12 @@ class CreateFamTables extends Migration
 
         Schema::table('groups', function (Blueprint $table) {
             $table->dropForeign(['created_by_user_id']);
+            $table->dropForeign(['active_theme_id']);
         });
 
         Schema::table('applications', function (Blueprint $table) {
             $table->dropForeign(['group_id']);
+            $table->dropForeign(['created_by_user_id']);
         });
 
         // Schema::table('parts', function (Blueprint $table) {

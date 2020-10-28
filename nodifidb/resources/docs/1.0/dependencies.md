@@ -1,0 +1,19 @@
+# Dependencies
+##### Getting Started / Dependencies
+
+## Links
+
+Below are links for the primary dependencies for this project. 
+
+### Laravel 6.x
+[Docs](https://laravel.com/docs/6.x) | [Github](https://github.com/laravel/laravel)
+
+### Tenancy For Laravel 2.x
+[Docs](https://tenancyforlaravel.com/docs/v2/getting-started/) | [Github](https://github.com/stancl/tenancy)
+
+### Laravel JSON API 1.x
+[Docs for latest (not this version)](https://laravel-json-api.readthedocs.io/en/latest/) | [Docs and Github (1.x)](https://github.com/cloudcreativity/laravel-json-api/tree/1.x)
+
+### JSON API
+[Specification](https://jsonapi.org/)
+

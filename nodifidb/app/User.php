@@ -36,6 +36,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'id'=>'integer',
+        'organisation_id'=>'integer',
         'username'=>'string',
         'password'=>'string',
         'email'=>'string',
@@ -55,9 +56,11 @@ class User extends Authenticatable
     public function getRelated()
     {
         return [
+            'createdApplications' => 'created-applications',
             'applications' => null,
             'groups' => null,
             'role' => null,
+            'organisation' => null
         ];
     }
 
@@ -71,9 +74,14 @@ class User extends Authenticatable
         return $this->where('username', $username)->first();
     }
 
+    public function createdApplications()
+    {
+        return $this->hasMany('\App\Models\Application\Application', 'created_by_user_id', 'id');
+    }
+
     public function applications()
     {
-        return $this->hasMany('\App\Models\Application\Application', 'user_id', 'id');
+        return $this->belongsToMany('\App\Models\Application\Application', 'application_user');
     }
 
     public function role()
@@ -84,6 +92,11 @@ class User extends Authenticatable
     public function groups()
     {
         return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
+    }
+
+    public function organisation()
+    {
+        return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
     public static function foreignKeyName()

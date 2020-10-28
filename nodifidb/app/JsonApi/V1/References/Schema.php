@@ -25,13 +25,6 @@ class Schema extends BaseSchema
                     return $resource->address;
                 },
             ],
-            'person' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->person;
-                },
-            ],
             // ! [FLEX1-569]
             // 'parent-loans' => [
             //     self::SHOW_SELF => true,
@@ -58,7 +51,7 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->validations;
+                    return $resource->validations()->get();
                 },
             ],
         ];

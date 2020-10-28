@@ -29,7 +29,7 @@ class IncludedResourcesTest extends TestCase
     {
         $this->resource = $resource;
         $this->resourceClass = Resources::getClass($resource);
-        $this->resourceRecord = factory($this->resourceClass)->create();
+        $this->resourceRecord = Resources::getRandomRecords($resource) ?: factory($this->resourceClass)->create();
 
         $this->mustNotHaveIncludedByDefault();
         $this->includedParam();

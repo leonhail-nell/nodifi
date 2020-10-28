@@ -6,6 +6,7 @@ return array(
     [
         "id" => "1",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedRequiredByKinds',
@@ -24,29 +25,38 @@ return array(
     [
         "id" => "2",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "6-3", // 'is_business',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["6-2", "6-3", "6-4"]
+            "kinds" => [
+                "required" => ["6-2", "6-3", "6-4"],
+                "optional" => []
+            ]
         ]
     ],
 
     [
         "id" => "3",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "6-4", // 'phone',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["6-2", "6-3", "6-4", "6-5"]
+            "kinds" => [
+                "required" => ["6-2", "6-3", "6-4", "6-5"],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => "4",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "6-1", // 'business_name',
@@ -57,7 +67,7 @@ return array(
                 "conditions" =>  [
                     [
                         "field" => "kind.id",
-                        "value" => ["6-2","6-3","6-4"],
+                        "value" => ["6-2", "6-3", "6-4"],
                         "operator" => "eq"
                     ],
                     [
@@ -83,6 +93,7 @@ return array(
     [
         "id" => "5",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "6-5", // 'date',
@@ -93,7 +104,7 @@ return array(
                 "conditions" =>  [
                     [
                         "field" => "kind.id",
-                        "value" => ["6-2","6-3","6-4","6-5"],
+                        "value" => ["6-2", "6-3", "6-4", "6-5"],
                         "operator" => "eq"
                     ],
                     [
@@ -119,6 +130,7 @@ return array(
     [
         "id" => "6",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "6-6", // 'relationship',
@@ -155,6 +167,7 @@ return array(
     [
         "id" => "7",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "6-6", // 'relationship',
@@ -191,6 +204,7 @@ return array(
     [
         "id" => "8",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-1", // business_name"
@@ -202,6 +216,7 @@ return array(
     [
         "id" => "9",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-1", // business_name"
@@ -213,6 +228,7 @@ return array(
     [
         "id" => "10",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-2", // email"
@@ -224,6 +240,7 @@ return array(
     [
         "id" => "11",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-2", // email"
@@ -235,6 +252,7 @@ return array(
     [
         "id" => "12",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-3", // is_business"
@@ -246,6 +264,7 @@ return array(
     [
         "id" => "13",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-3", // is_business"
@@ -257,7 +276,8 @@ return array(
     [
         "id" => "14",
         "resource" => "$resource",
-        "strict" => "1",
+        "active" => 1,
+        "strict" => "0",
         "level" => "field",
         "field_id" => "6-4", // phone"
         "validator" => "Laravel",
@@ -268,6 +288,7 @@ return array(
     [
         "id" => "15",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-4", // phone"
@@ -279,6 +300,7 @@ return array(
     [
         "id" => "16",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-4", // phone"
@@ -290,6 +312,7 @@ return array(
     [
         "id" => "17",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-5", // date"
@@ -301,6 +324,7 @@ return array(
     [
         "id" => "18",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-6", // relationship"
@@ -312,6 +336,7 @@ return array(
     [
         "id" => "19",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "6-6", // relationship"
@@ -320,4 +345,152 @@ return array(
             "rule" => "max:255"
         ]
     ],
+    [
+        "id" => "20",
+        'resource' => $resource,
+        "active" => 1,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
+    [
+        "id" => "21",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-1", // business_name
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "22",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-2", // email
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "23",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-3", // is_business
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "24",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-4", // phone
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "25",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-5", // date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "26",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "27",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-7", // name
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "28",
+        'resource' => $resource,
+        "field_id" => "6-2", // 'email',
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" => [],
+                "optional" => ["6-2","6-4"]
+            ]
+        ]
+    ],
+    [
+        "id" => "29",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "application",
+                "min" => 1,
+                "max" => 1
+            ]
+        ]
+    ],
+    [
+        "id" => "30",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.relationships'))
+        ]
+    ],
+    [
+        "id" => "31",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-6", // relationship
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ]
+
 );

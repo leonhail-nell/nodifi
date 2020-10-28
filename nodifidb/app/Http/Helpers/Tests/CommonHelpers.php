@@ -2,14 +2,24 @@
 
 namespace App\Http\Helpers\Tests;
 
+use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Support\Facades\DB;
+
 class CommonHelpers
 {
-    static function randomize($data, $limit = null, $customFormatFn = null)
+    static function randomize($data, $limit = null, $customFormatFn = null, $min = 1)
     {
         if (count($data) === 0) return [];
 
         $limit = is_null($limit) ? count($data) : min(count($data), $limit);
-        $count = mt_rand(1, $limit);
+
+        if ($min > $limit) {
+            Console::alert("Min - $min cannot be greater than limit - $limit (CommonHelpers::randomize())");
+            die();
+        }
+
+        $count = mt_rand($min, $limit);
 
         $randomData = [];
         while($count > 0)
@@ -143,5 +153,22 @@ class CommonHelpers
     */
     static function hasAttributes($content) {
         return isset($content->data->attributes);
+    }
+
+    static function truncateTable($name)
+    {
+        if (config('app.env') === 'production') {
+            Console::alert("Cannot truncate in production!!");
+            die();
+        }
+
+        // Truncate validation tables.
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::table(Resources::getTable($name))->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+    }
+
+    static function limitStrLen($str, $startIdx = 0, $length = 200) {
+        return mb_strimwidth($str, $startIdx, $length, "...");
     }
 }

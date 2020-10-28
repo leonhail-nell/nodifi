@@ -27,13 +27,29 @@ class Schema extends BaseSchema
                 },
             ],
 
-            'created-by' => [
+            'creator' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->createdBy;
+                    return $resource->creator;
                 },
-            ]
+            ],
+
+            'themes' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->themes;
+                },
+            ],
+
+            'active-theme' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->activeTheme;
+                },
+            ],
         ];
     }
 }

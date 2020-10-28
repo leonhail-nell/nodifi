@@ -17,7 +17,7 @@ return [
         'route'   => '/docs',
         'path'    => '/resources/docs',
         'landing' => 'setup',
-        'middleware' => ['web'],
+        'middleware' => ['web', 'internal.only'],
     ],
 
     /*

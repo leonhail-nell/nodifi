@@ -6,24 +6,26 @@ return array(
     [
         "id" => "1",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
         'data' => [
             "validatable" => [
-                "kinds" => [ "13-3" ]
+                "kinds" => ["13-3"]
             ],
             "related" => [
                 "relationship" => "expenses",
                 "min" => 1,
                 "max" => 1,
-                "kinds" => [ "11-11" ]
+                "kinds" => ["11-11"]
             ]
         ]
     ],
     [
         "id" => "2",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -40,6 +42,7 @@ return array(
     [
         "id" => "3",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -56,6 +59,7 @@ return array(
     [
         "id" => "4",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -72,6 +76,7 @@ return array(
     [
         "id" => "5",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -88,6 +93,7 @@ return array(
     [
         "id" => "6",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -104,6 +110,7 @@ return array(
     [
         "id" => "7",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -120,6 +127,7 @@ return array(
     [
         "id" => "8",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -144,6 +152,7 @@ return array(
     [
         "id" => "9",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -162,6 +171,7 @@ return array(
     [
         "id" => "10",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -180,6 +190,7 @@ return array(
     [
         "id" => "11",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -198,6 +209,7 @@ return array(
     [
         "id" => "12",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -216,6 +228,7 @@ return array(
     [
         "id" => "13",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -234,6 +247,7 @@ return array(
     [
         "id" => "14",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -252,6 +266,7 @@ return array(
     [
         "id" => "15",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -270,6 +285,7 @@ return array(
     [
         "id" => "16",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -288,6 +304,7 @@ return array(
     [
         "id" => "17",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -306,6 +323,7 @@ return array(
     [
         "id" => "18",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -324,6 +342,7 @@ return array(
     [
         "id" => "19",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -342,6 +361,7 @@ return array(
     [
         "id" => "20",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -360,6 +380,7 @@ return array(
     [
         "id" => "21",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -378,6 +399,7 @@ return array(
     [
         "id" => "22",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -396,6 +418,7 @@ return array(
     [
         "id" => "23",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'record',
         'validator' => 'RelatedKindsRequiredByKinds',
@@ -414,134 +437,167 @@ return array(
     [
         "id" => "24",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-1", // 'amount_financed',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-9",  "13-10", "13-11", "13-13", "13-14",
-                "13-15", "13-16", "13-17", "13-19", "13-20",
-                "13-21"
+                "required" => [
+                    "13-9",  "13-10", "13-11", "13-13", "13-14",
+                    "13-15", "13-16", "13-17", "13-19", "13-20",
+                    "13-21"
+                ],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "25",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-2", // 'amount_owing',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-9",
-                "13-10", "13-11", "13-13", "13-14", "13-15", "13-16",
-                "13-17", "13-19", "13-20", "13-21", "13-23", "13-24",
-                "13-25"
+                "required" => [
+                    "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-9",
+                    "13-10", "13-11", "13-13", "13-14", "13-15", "13-16",
+                    "13-17", "13-19", "13-20", "13-21", "13-23", "13-24",
+                    "13-25"
+                ],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "26",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-3", // 'credit_limit',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-3", "13-4", "13-5", "13-6", "13-7"
+                "required" => ["13-3", "13-4", "13-5", "13-6", "13-7"],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "27",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-4", // 'description_other',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-11", "13-15", "13-24"
+                "required" => ["13-11", "13-15", "13-24"],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "28",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-5", // 'end_date',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-9",  "13-10", "13-11", "13-13", "13-14",
-                "13-15", "13-16", "13-17", "13-19", "13-20",
-                "13-21", "13-23", "13-24", "13-25"
+                "required" => [
+                    "13-9",  "13-10", "13-11", "13-13", "13-14",
+                    "13-15", "13-16", "13-17", "13-19", "13-20",
+                    "13-21", "13-23", "13-24", "13-25"
+                ],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "29",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-6", // 'financial_institution',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-9",
-                "13-10", "13-11", "13-13", "13-14", "13-15", "13-16",
-                "13-17", "13-19", "13-20", "13-21"
+                "required" => [
+                    "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-9",
+                    "13-10", "13-11", "13-13", "13-14", "13-15", "13-16",
+                    "13-17", "13-19", "13-20", "13-21"
+                ],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "30",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-7", // 'interest_rate',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-9",  "13-10", "13-11", "13-13", "13-14", "13-15",
-                "13-16", "13-17", "13-19", "13-20", "13-21"
+                "required" =>  [
+                    "13-9",  "13-10", "13-11", "13-13", "13-14", "13-15",
+                    "13-16", "13-17", "13-19", "13-20", "13-21"
+                ],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "31",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-8", // 'liability_description',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-9",
-                "13-10", "13-11", "13-13", "13-14", "13-15", "13-16",
-                "13-17", "13-19", "13-20", "13-21", "13-23", "13-24",
-                "13-25"
+                "required" =>  [
+                    "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-9",
+                    "13-10", "13-11", "13-13", "13-14", "13-15", "13-16",
+                    "13-17", "13-19", "13-20", "13-21", "13-23", "13-24",
+                    "13-25"
+                ],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "32",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-10", // 'mortgage_structure',
         'validator' => 'RequiredByKinds',
         'data' => [
-            "kinds" => ["13-19", "13-20", "13-21"]
+            "kinds" => [
+                "required" =>  ["13-19", "13-20", "13-21"],
+                "optional" => []
+            ]
         ]
     ],
     [
         "id" => "33",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-11", // 'other_institution',
@@ -582,22 +638,27 @@ return array(
     [
         "id" => "34",
         'resource' => $resource,
+        "active" => 1,
         'strict' => '0',
         'level' => 'field',
         "field_id" => "13-12", // 'to_be_paid_out',
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-9",
-                "13-10", "13-11", "13-13", "13-14", "13-15", "13-16",
-                "13-17", "13-19", "13-20", "13-21", "13-23", "13-24",
-                "13-25"
+                "required" =>  [
+                    "13-3",  "13-4",  "13-5",  "13-6",  "13-7",  "13-9",
+                    "13-10", "13-11", "13-13", "13-14", "13-15", "13-16",
+                    "13-17", "13-19", "13-20", "13-21", "13-23", "13-24",
+                    "13-25"
+                ],
+                "optional" => []
             ]
         ]
     ],
     [
         "id" => "35",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-1", // amount_financed"
@@ -609,7 +670,8 @@ return array(
     [
         "id" => "36",
         "resource" => "$resource",
-        "strict" => "1",
+        "active" => 1,
+        "strict" => "0",
         "level" => "field",
         "field_id" => "13-2", // amount_owing"
         "validator" => "Laravel",
@@ -620,6 +682,7 @@ return array(
     [
         "id" => "37",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-2", // amount_owing"
@@ -631,6 +694,7 @@ return array(
     [
         "id" => "38",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-3", // credit_limit"
@@ -642,6 +706,7 @@ return array(
     [
         "id" => "39",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-4", // description_other"
@@ -653,6 +718,7 @@ return array(
     [
         "id" => "40",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-4", // description_other"
@@ -664,6 +730,7 @@ return array(
     [
         "id" => "41",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-5", // end_date"
@@ -675,6 +742,7 @@ return array(
     [
         "id" => "42",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-6", // financial_institution"
@@ -686,6 +754,7 @@ return array(
     [
         "id" => "43",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-6", // financial_institution"
@@ -697,6 +766,7 @@ return array(
     [
         "id" => "44",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-7", // interest_rate"
@@ -708,7 +778,8 @@ return array(
     [
         "id" => "45",
         "resource" => "$resource",
-        "strict" => "1",
+        "active" => 1,
+        "strict" => "0",
         "level" => "field",
         "field_id" => "13-8", // liability_description"
         "validator" => "Laravel",
@@ -719,6 +790,7 @@ return array(
     [
         "id" => "46",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-8", // liability_description"
@@ -730,6 +802,7 @@ return array(
     [
         "id" => "47",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-8", // liability_description"
@@ -741,6 +814,7 @@ return array(
     [
         "id" => "48",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-9", // loan_account_number"
@@ -752,6 +826,7 @@ return array(
     [
         "id" => "49",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-9", // loan_account_number"
@@ -763,6 +838,7 @@ return array(
     [
         "id" => "50",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-10", // mortgage_structure"
@@ -774,6 +850,7 @@ return array(
     [
         "id" => "51",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-10", // mortgage_structure"
@@ -785,6 +862,7 @@ return array(
     [
         "id" => "52",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-11", // other_institution"
@@ -796,6 +874,7 @@ return array(
     [
         "id" => "53",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-11", // other_institution"
@@ -807,7 +886,8 @@ return array(
     [
         "id" => "54",
         "resource" => "$resource",
-        "strict" => "1",
+        "active" => 1,
+        "strict" => "0",
         "level" => "field",
         "field_id" => "13-12", // to_be_paid_out"
         "validator" => "Laravel",
@@ -818,6 +898,7 @@ return array(
     [
         "id" => "55",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-12", // to_be_paid_out"
@@ -829,12 +910,247 @@ return array(
     [
         "id" => "56",
         "resource" => "$resource",
+        "active" => 1,
         "strict" => "1",
         "level" => "field",
         "field_id" => "13-12", // to_be_paid_out"
         "validator" => "Laravel",
         "data" => [
             "rule" => "max:20"
+        ]
+    ],
+    [
+        "id" => "57",
+        'resource' => $resource,
+        "active" => 1,
+        'strict' => '0',
+        'level' => 'record',
+        'validator' => 'ChildKindRequired',
+        'data' => []
+    ],
+    [
+        "id" => "58",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-1", // amount_financed
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "59",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-2", // amount_owing
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "60",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-3", // credit_limit
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "61",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-4", // description_other
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "62",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-5", // end_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "63",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "64",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-7", // interest_rate
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "65",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-8", // liability_description
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "66",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-9", // loan_account_number
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "67",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "68",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-11", // other_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "69",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-12", // to_be_paid_out
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
+    [
+        "id" => "70",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '0',
+        'level' => 'field',
+        "field_id" => "13-9", // 'loan_account_number',
+        'validator' => 'RequiredByKinds',
+        'data' => [
+            "kinds" => [
+                "required" =>  [],
+                "optional" => [
+                    "13-9",  "13-10", "13-11", "13-13", "13-14", "13-15",
+                    "13-16", "13-17", "13-19", "13-20", "13-21"
+                ]
+            ]
+        ]
+    ],
+    [
+        "id" => "71",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'RelatedRequired',
+        'data' => [
+            "related" => [
+                "relationship" => "application",
+                "min" => 1,
+                "max" => 1
+            ]
+        ]
+    ],
+    [
+        "id" => "72",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.mortgage_structures'))
+        ]
+    ],
+    [
+        "id" => "73",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.financial_institutions'))
+        ]
+    ],
+    [
+        "id" => "74",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-6", // financial_institution
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "75",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-10", // mortgage_structure
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
         ]
     ],
 );
