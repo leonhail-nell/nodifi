@@ -10,25 +10,25 @@ use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\User\Registered as UserRegistered;
 use App\Events\User\Login as NewUserLoggedIn;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Session;
 
 class EmailEventSubscriber implements ShouldQueue
 {
+
     /**
-     * Handle application created events.
+     * Handle application submitted events.
      */
-    public function sendAppEmail($event)
+    public function sendCreatedAppEmail($event)
     {
-        // Log::info('LISTEN sendAppEmail' . ['id ' => $event->user->id, 'email' => $event->user->email]);
-        Session::flash('flash-status', 'Success');
+        Log::info('LISTEN sendCreatedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
     }
 
     /**
      * Handle application submitted events.
      */
-    public function applicationSubmitted($event)
+    public function sendSubmittedAppEmail($event)
     {
         //WE'LL DISCUSS WITH DAVE WHEN THIS BEING CALLED
+        Log::info('LISTEN sendSubmittedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
 
     }
 
@@ -37,8 +37,8 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function sendUserWelcomeEmail($event)
     {
-        // Log::info('LISTEN sendUserWelcomeEmail'. ['user ' => $event->user->id, 'email' => $event->user->email]);
-        Session::flash('flash-status', 'Success');
+        Log::info('LISTEN sendUserWelcomeEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
+
     }
 
 
@@ -51,12 +51,12 @@ class EmailEventSubscriber implements ShouldQueue
     {
         $events->listen(
             ApplicationCreated::class,
-            'App\Listeners\EmailEventSubscriber@sendAppEmail'
+            'App\Listeners\EmailEventSubscriber@sendCreatedAppEmail'
         );
 
         $events->listen(
             ApplicationSubmitted::class,
-            'App\Listeners\EmailEventSubscriber@applicationSubmitted'
+            'App\Listeners\EmailEventSubscriber@sendSubmittedAppEmail'
         );
 
         $events->listen(

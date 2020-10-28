@@ -55,6 +55,12 @@ class Application extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
 
+    //events
+    protected $dispatchesEvents  = [
+        'created' => Created::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
+        'updated' => Updated::class,
+    ];
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -450,11 +456,6 @@ class Application extends Model
 
         return $primaryApplicant;
     }
-
-    protected $dispatchesEvents  = [
-        'created' => Created::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
-        'updated' => Updated::class,
-    ];
 
     public static function createdEvent()
     {

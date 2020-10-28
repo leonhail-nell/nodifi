@@ -3,11 +3,12 @@
 namespace App\Events\Application;
 
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 
 class Created
 {
 
-    public $user, $application, $event_name;
+    public $user, $application;
 
     /**
      * Create a new event instance.
@@ -18,6 +19,7 @@ class Created
     {
         Log::info('EVENT application created', ['application' => $application]);
         $this->application = $application;
+        $this->user = Auth::User();
     }
 
 }

@@ -53,6 +53,10 @@ class User extends Authenticatable
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_id';
 
+    protected $dispatchesEvents  = [
+        'created' => Registered::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
+    ];
+
     public function getRelated()
     {
         return [
@@ -104,9 +108,7 @@ class User extends Authenticatable
         return User::FOREIGN_KEY_NAME;
     }
 
-    protected $dispatchesEvents  = [
-        'created' => Registered::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
-    ];
+   
 
     public static function loggedInEvent()
     {
