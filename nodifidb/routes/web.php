@@ -15,7 +15,7 @@ Route::get('/', function () {
     return redirect('/tenant-admin');
 });
 
-Route::middleware('env.not.prod')->group(function () {
+Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
 	
 	Route::get('/tenant-admin', 'TenantAdminController@index');
 	Route::post('/tenant-admin/add', 'TenantAdminController@add');
