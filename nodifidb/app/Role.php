@@ -47,7 +47,7 @@ class Role extends Model
     public function getRelated()
     {
         return [
-            'user' => null,
+            'users' => null,
         ];
     }
 
@@ -56,9 +56,9 @@ class Role extends Model
         return $this->casts;
     }
 
-    public function user()
+    public function users()
     {
-        return $this->hasOne('\App\User');
+        return $this->belongsToMany('\App\User');
     }
 
     public static function foreignKeyName()
