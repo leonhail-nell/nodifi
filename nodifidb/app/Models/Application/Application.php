@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class Application extends Model
 {
@@ -243,6 +244,25 @@ class Application extends Model
     public function parts()
     {
         return $this->hasMany('App\Models\Application\Part');
+    }
+
+    public function myApps()
+    {
+        $user = Auth::user() ?? null;
+
+        if (is_null($user)) {
+            $apps = $this->whereNull('created_by_user_id');
+        }
+        else
+        {
+            $apps = $user->hasRole('admin') ? $this->get() :
+                    $this->select('applications.*')
+                    ->join('application_user', 'id', '=', 'application_id')
+                    ->where('user_id', $user->id)
+                    ->get();
+        }
+
+        return $apps;
     }
 
     /**
