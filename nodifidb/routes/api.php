@@ -44,7 +44,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('created-applications');
             $relation->hasMany('applications');
             $relation->hasMany('groups');
-            $relation->hasOne('role');
+            $relation->hasMany('roles');
             $relation->hasOne('organisation');
         });
 
@@ -52,7 +52,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         // $api->resource('approles');
         $api->resource('roles')->relationships(function ($relation) {
-            $relation->hasOne('user');
+            $relation->hasMany('users');
         })->readOnly();
 
         $api->resource('groups')->relationships(function ($relation) {

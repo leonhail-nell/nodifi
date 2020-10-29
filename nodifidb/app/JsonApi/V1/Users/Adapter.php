@@ -39,9 +39,9 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function role()
+    protected function roles()
     {
-        return $this->belongsTo();
+        return $this->hasMany();
     }
 
     protected function groups()
