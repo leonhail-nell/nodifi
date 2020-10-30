@@ -51,7 +51,17 @@
 	            <a class="nav-link" href="/api/docs/v1/authentication">
 	              Authentication
 	            </a>
-	          </li> 
+	          </li>   
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/resources">
+	              Resources
+	            </a>
+	          </li>   
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/relationships">
+	              Relationships
+	            </a>
+	          </li>
 	          <li class="nav-item">
 	            <a class="nav-link" href="/api/docs/v1/filtering">
 	              Filtering
@@ -65,16 +75,6 @@
 	          <li class="nav-item">
 	            <a class="nav-link" href="/api/docs/v1/pagination">
 	              Pagination
-	            </a>
-	          </li>  
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resources">
-	              Resources
-	            </a>
-	          </li>   
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/relationships">
-	              Relationships
 	            </a>
 	          </li>       
 	        </ul>
