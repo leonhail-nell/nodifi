@@ -257,9 +257,10 @@ class Application extends Model
         {
             $apps = $user->hasRole('admin') ? $this->get() :
                     $this->select('applications.*')
-                    ->join('application_user', 'id', '=', 'application_id')
-                    ->where('user_id', $user->id)
-                    ->get();
+                        ->leftJoin('application_user', 'id', '=', 'application_id')
+                        ->where('user_id', $user->id)
+                        ->orwhereNull('created_by_user_id')
+                        ->get();
         }
 
         return $apps;
