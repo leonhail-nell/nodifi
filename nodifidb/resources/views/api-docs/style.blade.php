@@ -1,0 +1,183 @@
+	
+<style>
+	
+	/*
+	
+	nodifi color pallette:
+	
+	light blue: #15bef0
+	dark blue: #132639
+	
+	info : #15bef0
+	success : #26de91
+	warning: #fecc45
+	danger : #ff5252
+	
+	text: #132639
+	
+	bg-light: #f6f8fb
+		
+	*/
+	
+	body, html {
+		font-family: 'Hind Madurai', sans-serif;
+		font-size: 16px;
+		line-height: 1.8;
+		color: #132639;
+	}
+	.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+		font-family: 'Hind Madurai', sans-serif;
+		letter-spacing: 0;
+		font-weight: 300;
+		line-height: 1.1;
+	}
+	h1 {
+		font-weight: bold;
+	}
+	h2 {
+		font-weight: bold;
+	}
+	h3 {
+		font-weight: 200;
+	}
+	h4 {
+		font-weight: bold;
+	}
+	h6 {
+		margin-bottom: 20px;
+	}
+	.btn {
+		font-weight: bold;
+	}
+	.btn.btn-primary {
+		border-color: #15bef0;
+		background-color: #15bef0;
+	}
+	.btn.btn-tertiary {
+		border-color: #e7ebf1;
+		background-color: #e7ebf1;
+	}
+	.version {
+		display: inline-block;
+		font-size: 14px;
+		background: #f6f8fb;
+		margin-left: 15px;
+		padding: 7px 10px 4px 10px;
+	    position:relative;
+	    top:-8px;
+	    border-radius:4px;
+	    letter-spacing: 0.1em;
+		
+	}
+	.bg-light {
+		background-color: #f6f8fb !important;
+	}
+	.bg-dark {
+		background-color: #132639 !important;
+	}
+	.bg-light a {
+		color: #132639;
+	}
+	.bg-dark a {
+		color: white;
+	}
+	a {
+		color: #15bef0;
+	}
+	a:hover {
+		color: #15bef0;
+	}
+	.text-muted {
+	    color: #6c757d!important;
+	}
+	.bg-dark .text-muted {
+		color: white !important;
+	}
+	.logo {
+	    background-image: url(https://nodifi.com.au/assets/svg/logo.svg);
+	    width: 100px;
+	    height: 40px;
+	    background-repeat: no-repeat;
+	    background-position: 50%;
+	    background-size: contain;
+	    margin: 0;
+	    margin-left: 15px
+	}
+	.navbar {
+		height: 70px;
+		background: white;
+		z-index: 2;
+	}
+	.sidebar {
+		margin-top: -60px;
+		z-index: 1;
+	}
+	.sidebar .sidebar-content {
+		padding-top: 60px;
+		padding-bottom: 60px;
+	}
+	.sidebar .sidebar-content .sidebar-heading {
+		font-weight: 700;
+		padding-bottom: 20px;
+	}
+	pre {
+		padding: 0 20px;
+		background:  #f6f8fb;
+		font-size: 0.7em;
+		border-radius: 5px;
+		margin-bottom: 40px;
+	}
+	
+	.nav-link {
+	    display: block;
+	    padding: .25rem 1rem .25rem 2rem;
+	}
+	main {
+		padding-top: 40px;
+		min-height: 100vh;
+	}
+	main h1 {
+		margin-bottom: 40px;	
+	}
+	.table-striped tbody tr:nth-of-type(odd) {
+	    background-color: white;
+	}
+	.table-striped tbody tr:nth-of-type(even) {
+	    background-color: #f6f8fb;
+	}
+	.table td, .table th {
+		border: none;
+		padding: 10px 10px 10px 20px;
+	}
+	.section {
+		
+	}
+	.section .section-title {
+		margin-bottom: 40px;
+	}
+	.section h4 {
+		margin-bottom: 15px;
+	}
+	.section p {
+		margin-bottom: 40px;
+	}
+	.section .item {
+		margin-bottom: 40px;
+	}
+	.section .item .item-title {
+		margin-bottom: 40px;
+	}
+	.section .item .item-content {
+	
+	}
+	.example h6 {
+		margin-bottom: 10px;
+	}
+	.example p {
+		margin-bottom: 20px;
+	}
+	.example .example-method {
+		font-weight: bold;
+	}
+	
+</style>

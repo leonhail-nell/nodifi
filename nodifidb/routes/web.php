@@ -28,3 +28,10 @@ Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
 	
 
 });
+
+Route::middleware(['env.not.prod', 'integrators.only'])->group(function () {
+	
+	Route::get('/api/docs/v1/', 'ApiDocsController@index');
+	Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');
+	
+});
