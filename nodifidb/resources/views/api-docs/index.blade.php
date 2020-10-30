@@ -18,6 +18,7 @@
     
   </head>
   <body>
+	  
 	<nav class="navbar navbar-light sticky-top flex-md-nowrap p-0 shadow-sm">
 		<a class="navbar-brand col-md-3 col-lg-2 mr-0 px-3" href="#" alt="Nodifi">
 		  <div class="logo"></div>
@@ -29,8 +30,11 @@
     <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse">
       <div class="sidebar-sticky sticky-top pt-3">
 	    
+	    {{-- <div class="logo"></div> --}}
+	    	
 	    <div class="sidebar-content">
-	    
+		    
+	    	
 		    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
 	          <span>Getting Started</span>
 	          <a class="d-flex align-items-center text-muted" href="#" aria-label="Add a new report">
@@ -46,6 +50,31 @@
 	          <li class="nav-item">
 	            <a class="nav-link" href="/api/docs/v1/authentication">
 	              Authentication
+	            </a>
+	          </li> 
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/filtering">
+	              Filtering
+	            </a>
+	          </li>  
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/sorting">
+	              Sorting
+	            </a>
+	          </li>  
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/pagination">
+	              Pagination
+	            </a>
+	          </li>  
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/resources">
+	              Resources
+	            </a>
+	          </li>   
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/relationships">
+	              Relationships
 	            </a>
 	          </li>       
 	        </ul>
@@ -71,6 +100,21 @@
 	          <li class="nav-item">
 	            <a class="nav-link" href="/api/docs/v1/resource-assets">
 	              Assets
+	            </a>
+	          </li>
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/resource-loans">
+	              Loans
+	            </a>
+	          </li>
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/resource-parts">
+	              Parts
+	            </a>
+	          </li>
+	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/resource-people">
+	              People
 	            </a>
 	          </li>
 	        </ul>

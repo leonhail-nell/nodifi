@@ -7,6 +7,7 @@
 	
 	light blue: #15bef0
 	dark blue: #132639
+	yellow: #fecc45;
 	
 	info : #15bef0
 	success : #26de91
@@ -127,6 +128,12 @@
 		border-radius: 5px;
 		margin-bottom: 40px;
 	}
+	code {
+/*
+		background-color: #fecc45;
+		color: #132639;
+*/
+	}
 	
 	.nav-link {
 	    display: block;
@@ -149,8 +156,8 @@
 		border: none;
 		padding: 10px 10px 10px 20px;
 	}
-	.section {
-		
+	.section li {
+		margin-bottom: 20px;
 	}
 	.section .section-title {
 		margin-bottom: 40px;
@@ -164,7 +171,8 @@
 	.section .item {
 		margin-bottom: 40px;
 	}
-	.section .item .item-title {
+	.section .item h3.item-title,
+	.section .item h3 {
 		margin-bottom: 40px;
 	}
 	.section .item .item-content {

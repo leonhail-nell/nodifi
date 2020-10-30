@@ -1,0 +1,74 @@
+{
+    "data": {
+        "type": "parts",
+        "id": "1",
+        "attributes": {
+            "priority": 1
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/application",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/9/application"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/kind",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/9/kind"
+                }
+            },
+            "parent": {
+                "data": [
+                    {
+                        "type": "loans",
+                        "id": "1"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/parent",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/9/parent"
+                }
+            },
+            "child": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/child",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/9/child"
+                }
+            },
+            "validations": {
+                "data": [
+                    {
+                        "type": "validations",
+                        "id": "1"
+                    },
+                    {
+                        "type": "validations",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/validations",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/9/validations"
+                }
+            }
+        },
+        "links": {
+            "self": "https://tenant.domain.com.au/api/v1/parts/9"
+        }
+    }
+}

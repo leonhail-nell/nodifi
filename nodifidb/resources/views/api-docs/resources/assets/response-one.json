@@ -1,0 +1,153 @@
+{
+    "data": {
+        "type": "assets",
+        "id": "1",
+        "attributes": {
+            "asset-description": "This is a description.",
+            "asset-value": 50000,
+            "bank-account-name": "Mr Man Guy",
+            "bank-account-number": "1234 5678",
+            "bsb-number": "123-456",
+            "being-refinanced": "Yes",
+            "being-sold-traded": "No",
+            "covered-by-insurance": "Yes",
+            "description-other": "This is another description.",
+            "financial-institution": "ANZ",
+            "make": "A Make.",
+            "model": "A Model",
+            "other-institution": "CBA",
+            "year-of-manufacture": "2010"
+        },
+        "relationships": {
+            "address": {
+                "data":{
+                    "type": "addresses",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/address",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/address"
+                }
+            },
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/application",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/application"
+                }
+            },
+            "businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "businesses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/businesses",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/businesses"
+                }
+            },
+            "expenses": {
+                "data": [
+                    {
+                        "type": "expenses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "expenses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/expenses",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/expenses"
+                }
+            },
+            "incomes": {
+                "data": [
+                    {
+                        "type": "incomes",
+                        "id": "1"
+                    },
+                    {
+                        "type": "incomes",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/incomes",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/incomes"
+                }
+            },
+            "liabilities": {
+                "data": [
+                    {
+                        "type": "liabilities",
+                        "id": "1"
+                    },
+                    {
+                        "type": "liabilities",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/liabilities",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/liabilities"
+                }
+            },
+            "people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    },
+                    {
+                        "type": "people",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/people",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/people"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/kind",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/kind"
+                }
+            },
+            "validations": {
+                "data": [
+                    {
+                        "type": "validations",
+                        "id": "1"
+                    },
+                    {
+                        "type": "validations",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/validations",
+                    "related": "https://tenant.domain.com.au/api/v1/assets/1/validations"
+                }
+            }
+        },
+        "links": {
+            "self": "https://tenant.domain.com.au/api/v1/assets/1"
+        }
+    }
+}

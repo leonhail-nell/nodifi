@@ -1,0 +1,119 @@
+{
+    "data": {
+        "type": "people",
+        "attributes": {
+            "first-name": "John",
+            "middle-name": "Wayne",
+            "last-name": "Smith",
+            "date-of-birth": "1969-05-05",
+            "marital-status": "DeFacto",
+            "number-of-dependants": 3,
+            "age-of-dependants": "12, 13, 16",
+            "mobile-phone": "0400111222",
+            "other-phone": "0811112222",
+            "email": "johnsmith125435@gmail.com",
+            "primary-country-of-citizenship": "Australia",
+            "secondary-country-of-citizenship": "New Zealand",
+            "visa-expiry-date": "2025-04-07",
+            "previous-bankrupt": "Yes",
+            "bankruptcy-status": "No",
+            "bankruptcy-declared-date": "2019-05-01",
+            "bankruptcy-discharge-date": "2019-07-01",
+            "medicare-number": "1234 5678 1",
+            "drivers-licence-number": "C1001",
+            "drivers-licence-state": "South Australia",
+            "drivers-licence-card-number": "3",
+            "drivers-licence-expiry": "2027-05-01",
+            "passport-number": "PT89172346",
+            "passport-expiry": "2022-02-15",
+            "gender": "Male",
+            "credit-status": "No Infringements"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "incomes": {
+                "data": [
+                    {
+                        "type": "incomes",
+                        "id": "1"
+                    },
+                    {
+                        "type": "incomes",
+                        "id": "2"
+                    }
+                ]
+            },
+            "assets": {
+                "data": [
+                    {
+                        "type": "assets",
+                        "id": "1"
+                    },
+                    {
+                        "type": "assets",
+                        "id": "2"
+                    }
+                ]
+            },
+            "liabilities": {
+                "data": [
+                    {
+                        "type": "liabilities",
+                        "id": "1"
+                    },
+                    {
+                        "type": "liabilities",
+                        "id": "2"
+                    }
+                ]
+            },
+            "expenses": {
+                "data": [
+                    {
+                        "type": "expenses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "expenses",
+                        "id": "2"
+                    }
+                ]
+            },
+            "occupancies": {
+                "data": [
+                    {
+                        "type": "occupancies",
+                        "id": "1"
+                    },
+                    {
+                        "type": "occupancies",
+                        "id": "2"
+                    }
+                ]
+            },
+            "parent-parts": {
+                "data": [
+                    {
+                        "type": "parts",
+                        "id": "1"
+                    },
+                    {
+                        "type": "parts",
+                        "id": "2"
+                    }
+                ]
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

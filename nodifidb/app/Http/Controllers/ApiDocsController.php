@@ -10,29 +10,8 @@ class ApiDocsController extends Controller
 	const DATA_PATH_WINDOWS = 'resources\views\api-docs\resources';
 	const DATA_PATH_LINUX 	= 'resources/views/api-docs/resources';
 	
-	
-     /**
-     * Show the docs
-     *
-     * @return Response
-     */
-    public function index()
-    {
-        return view('api-docs.index');
-    }
-    public function page($page)
-    {
-	    $data = [
-		    'path' => "/api/docs/v1",
-		    'page' => 'api-docs.pages.'.$page,
-		    'examples' => $this->getExamples($page)
-	    ];
-	    
-        return view("api-docs.index", compact(['data']));
-    }
-    protected function getResourceForPage($page) {
-	    
-	    $resources = [
+	const RESOURCES =[
+		
 		    [
 			    'page' => 'resource-addresses',
 		    	'plural' 	=> "addresses",
@@ -48,7 +27,52 @@ class ApiDocsController extends Controller
 		    	'plural' 	=> "assets",
 				'singular' 	=> "asset",
 			],
+		    [
+			    'page' => 'resource-loans',
+		    	'plural' 	=> "loans",
+				'singular' 	=> "loan",
+			],
+		    [
+			    'page' => 'resource-parts',
+		    	'plural' 	=> "parts",
+				'singular' 	=> "part",
+			],
+		    [
+			    'page' => 'resource-people',
+		    	'plural' 	=> "people",
+				'singular' 	=> "person",
+			],
 	    ];
+	
+     /**
+     * Show the docs
+     *
+     * @return Response
+     */
+    public function index()
+    {
+        //return view('api-docs.index');
+        
+         return redirect('/api/docs/v1/introduction');
+    }
+    public function page($page)
+    {
+	    $data = [
+		    'path' => "/api/docs/v1",
+		    'page' => 'api-docs.pages.'.$page,
+	    ];
+	    
+	    if (substr($page, 0, 9) == 'resource-') {
+		    
+		    $data['examples'] = $this->getExamples($page);
+		    $data['resource'] = $this->getResourceForPage($page);
+	    }
+	    
+        return view("api-docs.index", compact(['data']));
+    }
+    protected function getResourceForPage($page) {
+	    
+	    $resources = self::RESOURCES;
 	    
 	    foreach($resources as $resource) {
 		    if ($resource['page'] == $page) {
@@ -68,9 +92,10 @@ class ApiDocsController extends Controller
 				'method' 			=> 'Post',
 			    'endpoint-dynamic' 	=> $resource['plural'],
 			    'endpoint' 			=> $resource['plural'],
-			    'description' 		=> 'Creates an '.$resource['singular'].' record.',
+			    'description' 		=> 'Creates a '.$resource['singular'].' record.',
 		    	'request' 			=> $resource['plural'].'/post-request.json',
 		    	'response' 			=> $resource['plural'].'/response-one.json',
+		    	'status'			=> '201 Created',
 	    	],
 		    'get-all' =>
 		    [
@@ -81,6 +106,7 @@ class ApiDocsController extends Controller
 			    'description' 		=> 'Gets all '.$resource['singular'].' records.',
 		    	'request' 			=> null,
 		    	'response' 			=> $resource['plural'].'/response-many.json',
+		    	'status'			=> '200 OK',
 	    	],
 		    'get-one' =>
 		    [
@@ -88,9 +114,10 @@ class ApiDocsController extends Controller
 				'method' 			=> 'Get',
 			    'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
 			    'endpoint' 			=> $resource['plural'].'/1',
-			    'description' 		=> 'Gets an '.$resource['singular'].' record specified by {id}.',
+			    'description' 		=> 'Gets a '.$resource['singular'].' record specified by {id}.',
 		    	'request' 			=> null,
 		    	'response' 			=> $resource['plural'].'/response-one.json',
+		    	'status'			=> '200 OK',
 	    	],
 		    'patch' =>
 		    [
@@ -98,9 +125,10 @@ class ApiDocsController extends Controller
 				'method' 			=> 'Patch',
 			    'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
 			    'endpoint' 			=> $resource['plural'].'/1',
-			    'description' 		=> 'Updates an '.$resource['singular'].' record specified by {id}.',
+			    'description' 		=> 'Updates a '.$resource['singular'].' record specified by {id}.',
 		    	'request' 			=> $resource['plural'].'/patch-request.json',
 		    	'response' 			=> $resource['plural'].'/response-one.json',
+		    	'status'			=> '200 OK',
 	    	],
 		    'delete' =>
 		    [
@@ -108,9 +136,10 @@ class ApiDocsController extends Controller
 				'method' 			=> 'Delete',
 			    'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
 			    'endpoint' 			=> $resource['plural'].'/1',
-			    'description' 		=> 'Deletes an '.$resource['singular'].' record specified by {id}.',
+			    'description' 		=> 'Deletes a '.$resource['singular'].' record specified by {id}.',
 		    	'request' 			=> null,
-		    	'response' 			=> $resource['plural'].'/response-one.json',
+		    	'response' 			=> null,
+		    	'status'			=> '204 No Content',
 	    	],
 	    ];
 	    
