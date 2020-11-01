@@ -28,6 +28,11 @@ class ApiDocsController extends Controller
 				'singular' 	=> "asset",
 			],
 		    [
+			    'page' => 'resource-businesses',
+		    	'plural' 	=> "businesses",
+				'singular' 	=> "business",
+			],
+		    [
 			    'page' => 'resource-loans',
 		    	'plural' 	=> "loans",
 				'singular' 	=> "loan",

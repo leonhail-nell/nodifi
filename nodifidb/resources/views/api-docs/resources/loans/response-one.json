@@ -30,8 +30,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/loans/7/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/loans/7/application"
+                    "self": "https://tenant.domain.com.au/api/v1/loans/1/relationships/application",
+                    "related": "https://tenant.domain.com.au/api/v1/loans/1/application"
                 }
             },
             "child-parts": {
@@ -46,8 +46,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/loans/7/relationships/child-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/loans/7/child-parts"
+                    "self": "https://tenant.domain.com.au/api/v1/loans/1/relationships/child-parts",
+                    "related": "https://tenant.domain.com.au/api/v1/loans/1/child-parts"
                 }
             },
             "kind": {
@@ -56,13 +56,13 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/loans/7/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/loans/7/kind"
+                    "self": "https://tenant.domain.com.au/api/v1/loans/1/relationships/kind",
+                    "related": "https://tenant.domain.com.au/api/v1/loans/1/kind"
                 }
             }
         },
         "links": {
-            "self": "https://tenant.domain.com.au/api/v1/loans/7"
+            "self": "https://tenant.domain.com.au/api/v1/loans/1"
         }
     }
 }

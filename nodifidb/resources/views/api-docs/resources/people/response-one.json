@@ -37,8 +37,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/8/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/people/8/application"
+                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/application",
+                    "related": "https://tenant.domain.com.au/api/v1/people/1/application"
                 }
             },
             "incomes": {
@@ -53,8 +53,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/8/relationships/incomes",
-                    "related": "https://tenant.domain.com.au/api/v1/people/8/incomes"
+                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/incomes",
+                    "related": "https://tenant.domain.com.au/api/v1/people/1/incomes"
                 }
             },
             "assets": {
@@ -69,8 +69,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/8/relationships/assets",
-                    "related": "https://tenant.domain.com.au/api/v1/people/8/assets"
+                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/assets",
+                    "related": "https://tenant.domain.com.au/api/v1/people/1/assets"
                 }
             },
             "liabilities": {
@@ -85,8 +85,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/8/relationships/liabilities",
-                    "related": "https://tenant.domain.com.au/api/v1/people/8/liabilities"
+                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/liabilities",
+                    "related": "https://tenant.domain.com.au/api/v1/people/1/liabilities"
                 }
             },
             "expenses": {
@@ -101,8 +101,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/8/relationships/expenses",
-                    "related": "https://tenant.domain.com.au/api/v1/people/8/expenses"
+                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/expenses",
+                    "related": "https://tenant.domain.com.au/api/v1/people/1/expenses"
                 }
             },
             "occupancies": {
@@ -117,8 +117,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/8/relationships/occupancies",
-                    "related": "https://tenant.domain.com.au/api/v1/people/8/occupancies"
+                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/occupancies",
+                    "related": "https://tenant.domain.com.au/api/v1/people/1/occupancies"
                 }
             },
             "parent-parts": {
@@ -133,8 +133,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/8/relationships/parent-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/people/8/parent-parts"
+                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/parent-parts",
+                    "related": "https://tenant.domain.com.au/api/v1/people/1/parent-parts"
                 }
             },
             "kind": {
@@ -143,13 +143,13 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/8/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/people/8/kind"
+                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/kind",
+                    "related": "https://tenant.domain.com.au/api/v1/people/1/kind"
                 }
             }
         },
         "links": {
-            "self": "https://tenant.domain.com.au/api/v1/people/8"
+            "self": "https://tenant.domain.com.au/api/v1/people/1"
         }
     }
 }

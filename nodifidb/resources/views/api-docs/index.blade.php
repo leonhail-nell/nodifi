@@ -103,6 +103,11 @@
 	            </a>
 	          </li>
 	          <li class="nav-item">
+	            <a class="nav-link" href="/api/docs/v1/resource-businesses">
+	              Businesses
+	            </a>
+	          </li>
+	          <li class="nav-item">
 	            <a class="nav-link" href="/api/docs/v1/resource-loans">
 	              Loans
 	            </a>
