@@ -49,22 +49,6 @@
                     "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/child",
                     "related": "https://tenant.domain.com.au/api/v1/parts/9/child"
                 }
-            },
-            "validations": {
-                "data": [
-                    {
-                        "type": "validations",
-                        "id": "1"
-                    },
-                    {
-                        "type": "validations",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/validations",
-                    "related": "https://tenant.domain.com.au/api/v1/parts/9/validations"
-                }
             }
         },
         "links": {
