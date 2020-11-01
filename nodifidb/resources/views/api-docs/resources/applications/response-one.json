@@ -237,22 +237,6 @@
                     "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/parts",
                     "related": "https://tenant.domain.com.au/api/v1/applications/1/parts"
                 }
-            },
-            "validations": {
-                "data": [
-                    {
-                        "type": "validations",
-                        "id": "1"
-                    },
-                    {
-                        "type": "validations",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/validations",
-                    "related": "https://tenant.domain.com.au/api/v1/applications/1/validations"
-                }
             }
         },
         "links": {

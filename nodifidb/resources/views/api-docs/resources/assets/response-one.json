@@ -128,22 +128,6 @@
                     "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/kind",
                     "related": "https://tenant.domain.com.au/api/v1/assets/1/kind"
                 }
-            },
-            "validations": {
-                "data": [
-                    {
-                        "type": "validations",
-                        "id": "1"
-                    },
-                    {
-                        "type": "validations",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/validations",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/validations"
-                }
             }
         },
         "links": {

@@ -59,22 +59,6 @@
                     "self": "https://tenant.domain.com.au/api/v1/loans/7/relationships/kind",
                     "related": "https://tenant.domain.com.au/api/v1/loans/7/kind"
                 }
-            },
-            "validations": {
-                "data": [
-                    {
-                        "type": "validations",
-                        "id": "1"
-                    },
-                    {
-                        "type": "validations",
-                        "id": "2"
-                    }
-                ]
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/loans/7/relationships/validations",
-                    "related": "https://tenant.domain.com.au/api/v1/loans/7/validations"
-                }
             }
         },
         "links": {
