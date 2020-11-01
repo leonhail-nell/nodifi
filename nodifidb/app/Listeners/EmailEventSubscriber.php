@@ -10,9 +10,12 @@ use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\User\Registered as UserRegistered;
 use App\Events\User\Login as NewUserLoggedIn;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\EmailController;
+use App\Traits\EmailContent;
 
 class EmailEventSubscriber implements ShouldQueue
 {
+    use EmailContent;
 
     /**
      * Handle application submitted events.
@@ -30,6 +33,7 @@ class EmailEventSubscriber implements ShouldQueue
         //WE'LL DISCUSS WITH DAVE WHEN THIS BEING CALLED
         Log::info('LISTEN sendSubmittedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
 
+
     }
 
     /**
@@ -37,6 +41,19 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function sendUserWelcomeEmail($event)
     {
+        $emailData = [
+            'to' => $event->user->email,//'mary.tapar@positivelendingsolutions.com.au',
+            'subject' => "Welcome to Nodifi", //should I get the Partner Name?
+            'body' => $event->user,
+            'template' => "welcome",
+            // 'attachment' => [],
+            // "cc" => "mjatapar@gmail.com",
+            // "sender" => "mjatapar896@gmail.com"
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
         Log::info('LISTEN sendUserWelcomeEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
 
     }
