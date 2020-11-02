@@ -22,6 +22,19 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function sendCreatedAppEmail($event)
     {
+        $emailData = [
+            'to' => 'vianca.aquino@positivegroup.com.au',//$event->user->email,
+            'subject' => "Welcome to Nodifi (Created App)", //should I get the Partner Name?
+            'body' => $this->completedApp($event),
+            'template' => "welcome",
+            // 'attachment' => [],
+            // "cc" => "mjatapar@gmail.com",
+            // "sender" => "mjatapar896@gmail.com"
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+        
         Log::info('LISTEN sendCreatedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
     }
 
@@ -42,9 +55,9 @@ class EmailEventSubscriber implements ShouldQueue
     public function sendUserWelcomeEmail($event)
     {
         $emailData = [
-            'to' => $event->user->email,//'mary.tapar@positivelendingsolutions.com.au',
-            'subject' => "Welcome to Nodifi", //should I get the Partner Name?
-            'body' => $event->user,
+            'to' => 'vianca.aquino@positivegroup.com.au',//$event->user->email,
+            'subject' => "Welcome to Nodifi (Registered User)", //should I get the Partner Name?
+            'body' => $this->registeredUser($event),
             'template' => "welcome",
             // 'attachment' => [],
             // "cc" => "mjatapar@gmail.com",
