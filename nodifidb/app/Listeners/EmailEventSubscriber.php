@@ -11,11 +11,11 @@ use App\Events\User\Registered as UserRegistered;
 use App\Events\User\Login as NewUserLoggedIn;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\EmailController;
-use App\Traits\EmailContent;
+use App\Traits\EmailData;
 
 class EmailEventSubscriber implements ShouldQueue
 {
-    use EmailContent;
+    use EmailData;
 
     /**
      * Handle application submitted events.
@@ -56,7 +56,7 @@ class EmailEventSubscriber implements ShouldQueue
     {
 
         $user = $event->user;
-        $organisation = $user->organisation->name;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
         $emailData = [
             'to' =>'mary.tapar@positivelendingsolutions.com.au',

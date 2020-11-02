@@ -2,12 +2,12 @@
 
 namespace App\Traits;
 
-trait EmailContent
+trait EmailData
 {
 
     public function getWelcomeEmailTemplate($user)
     {
-        $role = $user->role->name;
+        $role = isset($user->role) ? $user->role->name : "staff";
 
         switch ($role) {
             case 'staff':
