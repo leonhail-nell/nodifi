@@ -153,6 +153,13 @@
 	main h1 {
 		margin-bottom: 40px;	
 	}
+	.page-incrementer {
+		text-align: right;
+	}
+	.page-incrementer a {
+		margin-left: 6px;
+		min-width: 100px;
+	}
 	.table-striped tbody tr:nth-of-type(odd) {
 	    background-color: white;
 	}

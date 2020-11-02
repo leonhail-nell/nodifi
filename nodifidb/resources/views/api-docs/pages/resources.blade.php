@@ -12,7 +12,7 @@
 		
 		<div class="item-content">
 			
-			<p>Nodifi API utilises resources inline with the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification. CRUD operations are performed on the resources via Get Post, Patch and Delete methods. Post and Patch methods require a payload to describe the data you wish to write. This is detailed per resource and you can find links to each resource in the left sidebar.</p>
+			<p>Nodifi API utilises resources inline with the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification. CRUD operations are performed on the resources via Get, Post, Patch and Delete methods. Post and Patch methods require a payload to describe the data you wish to write. This is detailed per resource and you can find links to each resource in the left sidebar.</p>
 			
 		</div>
 	

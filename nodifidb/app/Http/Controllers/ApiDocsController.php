@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 class ApiDocsController extends Controller
 {
+	const PATH = '/api/docs/v1';
 	
 	const DATA_PATH_WINDOWS = 'resources\views\api-docs\resources';
 	const DATA_PATH_LINUX 	= 'resources/views/api-docs/resources';
@@ -47,7 +48,75 @@ class ApiDocsController extends Controller
 		    	'plural' 	=> "people",
 				'singular' 	=> "person",
 			],
-	    ];
+	];
+	
+	const MENU = [
+		
+		// Getting Started
+		
+		[
+		    'heading' 	=> "Getting Started",
+		    'items' 	=> 	[
+				[
+			    	'label'		=> "Introduction",
+			    	'url'		=> "introduction",
+				],
+			    [
+			    	'label'		=> "Resources",
+			    	'url'		=> "resources",
+				],
+			    [
+			    	'label'		=> "Relationships",
+			    	'url'		=> "relationships",
+				],
+			    [
+			    	'label'		=> "Filtering",
+			    	'url'		=> "filtering",
+				],
+			    [
+			    	'label'		=> "Sorting",
+			    	'url'		=> "sorting",
+				],
+			    [
+			    	'label'		=> "Pagination",
+			    	'url'		=> "pagination",
+				]
+			]
+		],
+		[
+		    'heading' 	=> "Resources",
+		    'items' 	=> 	[
+			    [
+			    	'label' 	=> "Addresses",
+			    	'url' 	=> "resource-addresses",
+				],
+			    [
+			    	'label' 	=> "Applications",
+			    	'url' 		=> "resource-applications"
+				],
+			    [
+			    	'label' 	=> "Assets",
+			    	'url' 		=> "resource-assets"
+				],
+			    [
+			    	'label' 	=> "Businesses",
+			    	'url' 		=> "resource-businesses"
+				],
+			    [
+			    	'label' 	=> "Loans",
+			    	'url' 		=> "resource-loans"
+				],
+			    [
+			    	'label' 	=> "Parts",
+			    	'url' 		=> "resource-parts"
+				],
+			    [
+			    	'label' 	=> "People",
+			    	'url' 		=> "resource-people"
+				],
+			]
+		]
+	];
 	
      /**
      * Show the docs
@@ -63,8 +132,11 @@ class ApiDocsController extends Controller
     public function page($page)
     {
 	    $data = [
-		    'path' => "/api/docs/v1",
-		    'page' => 'api-docs.pages.'.$page,
+		    'menu' 			=> self::MENU,
+		    'path' 			=> self::PATH,
+		    'page' 			=> 'api-docs.pages.'.$page,
+		    'next-page'		=> self::getNextPage($page),
+		    'prev-page'		=> self::getPrevPage($page),
 	    ];
 	    
 	    if (substr($page, 0, 9) == 'resource-') {
@@ -74,17 +146,6 @@ class ApiDocsController extends Controller
 	    }
 	    
         return view("api-docs.index", compact(['data']));
-    }
-    protected function getResourceForPage($page) {
-	    
-	    $resources = self::RESOURCES;
-	    
-	    foreach($resources as $resource) {
-		    if ($resource['page'] == $page) {
-			    return $resource;
-		    }
-	    }
-	    
     }
     protected function getExamples($page) {
 	    
@@ -175,5 +236,144 @@ class ApiDocsController extends Controller
 		
 		return $examples;
 	}
-    
+	
+    protected function getResourceForPage($page) {
+	    
+	    $resources = self::RESOURCES;
+	    
+	    foreach($resources as $resource) {
+		    if ($resource['page'] == $page) {
+			    return $resource;
+		    }
+	    }
+	    
+    }
+	
+    /*
+	*
+	* helpers - menu items and pages
+	*
+	*/
+	
+    public static function getMenuItemForPage($page) {
+	    
+	    $blockIndex = 0;
+	    
+	    $menu = self::MENU;
+	    
+	    foreach($menu as $menuBlock) {
+		    
+	    	$itemIndex = 0;
+	    
+		    foreach($menuBlock['items'] as $menuItem) {
+			    
+			    if ($page == $menuItem['url']) {
+				    
+					return [
+							'block-index' => $blockIndex,
+							'item-index' => $itemIndex,
+							];
+				    
+			    }
+			    
+				$itemIndex++;
+		    }
+		    
+		    $blockIndex++;
+	    }
+	    
+    }
+/*
+    public static function getMenuItem($blockIndex, $itemIndex) {
+	    
+    }
+*/
+    public static function getNextPage($page) {
+	    
+	    $menu = self::MENU;
+	    
+	    $menuItem = self::getMenuItemForPage($page);
+	    
+	    $blockIndex = $menuItem['block-index'];
+	    $itemIndex = $menuItem['item-index'];
+	    
+	    if ($menuItem['item-index'] == count($menu[$blockIndex]['items'])-1) {
+		    
+		    // is last item in block
+		    
+			if ($menuItem['block-index'] == count($menu)-1) {
+		    	
+		    	// is last item in last block
+		    
+		    	return [
+			    		'url' => null,
+		    			'btn-class' => 'disabled'
+		    			];
+		    	
+		    } else {
+			    
+			    // get first item in next block
+			    
+			    return [
+			    	'url' => $menu[$blockIndex+1]['items'][0]['url'], 
+			    	'btn-class' => ''
+			    ];
+		    }
+		    
+	    } else {
+		    
+		    // get next item in block
+		    
+			return [
+				'url' => $menu[$blockIndex]['items'][$itemIndex+1]['url'], 
+				'btn-class' => ''
+			];
+		    
+	    }
+	    
+    }
+    public static function getPrevPage($page) {
+	    
+	    $menu = self::MENU;
+	    
+	    $menuItem = self::getMenuItemForPage($page);
+	    
+	    $blockIndex = $menuItem['block-index'];
+	    $itemIndex = $menuItem['item-index'];
+	    
+	    if ($menuItem['item-index'] == 0) {
+		    
+		    // is first item in block
+		    
+			if ($menuItem['block-index'] == 0) {
+		    	
+		    	// is first item in first block
+		    
+		    	return [
+			    		'url' => null,
+		    			'btn-class' => 'disabled'
+		    			];
+		    	
+		    } else {
+			    
+			    // get last item in previous block
+			    
+			    return [
+			    	'url' => $menu[$blockIndex-1]['items'][ count($menu[$blockIndex-1]['items'])-1 ]['url'], 
+			    	'btn-class' => ''
+			    ];
+		    }
+		    
+	    } else {
+		    
+		    // get previous item in block
+		    
+			return [
+				'url' => $menu[$blockIndex]['items'][$itemIndex-1]['url'], 
+				'btn-class' => ''
+			];
+		    
+	    }
+	    
+    }
 }
