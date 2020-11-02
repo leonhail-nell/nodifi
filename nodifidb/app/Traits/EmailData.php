@@ -7,47 +7,31 @@ use App\Models\Flex\Step;
 trait EmailData
 {
 
-    public function getWelcomeEmailTemplate($user)
+    public function getEmailTempalate($eventRole)
     {
-        $role = isset($user->role) ? $user->role->name : "staff";
-
-        switch ($role) {
-            case 'applicant':
+        switch ($eventRole) {
+            case 'welcome.applicant':
                 return 'emails/templates/users/applicant/welcome';
                 break;
-            default:
+            case 'welcome.staff':
                 return 'emails/templates/users/staff/welcome';
                 break;
-        }
-
-    }
-    
-    public function getCompletedFlowEmailTemplate($supportType)
-    {
-        switch ($role) {
-            case 'Sales Support':
+            case 'submitted.app.sales':
                 return 'emails/templates/internal/sales-support/completed-flow';
                 break;
-            default:
+            case 'submitted.app.sf':
                 return 'emails/templates/internal/salesforce-support/completed-flow';
+                break;
+            case 'created.app.applicant':
+                return 'emails/templates/users/applicant/invite-to-edit';
+                break;
+            default:
                 break;
         }
 
     }
 
-    public function getFlowLastStep($application)
-    {
-        $flowStatus = $application->flowStatuses->first();
-        $flow = $flowStatus->flow;
-
-        $step = Step::where('name', 'Submit')->where('flow_id', $flow->id)->first();
-
-        if ($step) {
-            return $step->index;
-        }
-    }
-
-    public function registeredUser($data)
+    public function getregisteredUserEmailBody($data)
     {
         $title = 'User Registered';
         $user = $data->user;
@@ -65,10 +49,11 @@ trait EmailData
         return $data;
     }
     
-    public function completedApp($data)
+    public function getsubmittedAppEmailBody($data, $supportType)
     {
-        $title = 'Application Form Received';
-        // $application = $data->application;
+        $title = 'Completed Flow '.$supportType;
+
+        $application = $data->application;
 
         // $applicant_details = [
         //     'name' => $application->name,
@@ -76,18 +61,11 @@ trait EmailData
         //     'email' => $application->email
         // ];
 
-        $data = [
-            'title' => $title,
-        //     'applicant_details' => $applicant_details
-        ];
-        
-        return $data;
-    }
-    
-    public function completedFlow($data, $supportType)
-    {
-        $title = 'Completed Flow '.$supportType;
-        
+        //loanapp details
+        //we dont have loanapp review yet
+        //GUID
+
+
         $data = [
             'title' => $title
         ];

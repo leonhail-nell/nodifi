@@ -29,8 +29,8 @@ class EmailEventSubscriber implements ShouldQueue
         $emailData = [
             'to' => 'mary.tapar@positivelendingsolutions.com.au', //$event->user->email,
             'subject' => 'Welcome to your '. $organisation .'finance application',
-            'body' => $this->completedApp($event),
-            'template' => "welcome",
+            'body' => $event->application,
+            'template' => $this->getEmailTempalate('created.app.applicant')
         ];
 
         $email = new EmailController((object) $emailData);
@@ -48,10 +48,10 @@ class EmailEventSubscriber implements ShouldQueue
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
         $emailData = [
-            'to' => 'mary.tapar@positivelendingsolutions.com.au', //$event->user->email,
-            'subject' => $organisation . "Application Form Completed Support", //should I get the Partner Name?
-            'body' => $this->completedFlow($event, "Sales Support"),
-            'template' => $this->getCompletedFlowEmailTemplate("Sales Support")
+            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'subject' => $organisation . "Application Form Completed",
+            'body' => $this->getsubmittedAppEmailBody($event, "Salesforce Support"),
+            'template' => $this->getEmailTempalate('submitted.app.sales')
         ];
 
         $email = new EmailController((object) $emailData);
@@ -70,10 +70,10 @@ class EmailEventSubscriber implements ShouldQueue
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
         $emailData = [
-            'to' => 'mary.tapar@positivelendingsolutions.com.au', //$event->user->email,
-            'subject' => $organisation . "Application Form Completed SF",
-            'body' => $this->completedFlow($event, "Salesforce Support"),
-            'template' => $this->getCompletedFlowEmailTemplate("Salesforce Support")
+            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'subject' => $organisation . "Application Form Completed",
+            'body' => $this->getsubmittedAppEmailBody($event, "Salesforce Support"),
+            'template' => $this->getEmailTempalate('submitted.app.sf')
         ];
 
         $email = new EmailController((object) $emailData);
@@ -91,12 +91,20 @@ class EmailEventSubscriber implements ShouldQueue
         $user = $event->user;
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
+        $eventRole = 'welcome.staff';
+
+        if (isset($user->role)) {
+
+            if ($user->role->name == 'Applicant') {
+                $eventRole = 'welcome.applicant';
+            }
+        }
+
         $emailData = [
-            'to' => 'vianca.aquino@positivegroup.com.au',
-            'cc' => 'mary.tapar@positivelendingsolutions.com.au',
+            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
             'subject' => "Welcome to " . $organisation,
-            'body' =>  $this->registeredUser($event),
-            'template' => $this->getWelcomeEmailTemplate($user)
+            'body' =>  $this->getregisteredUserEmailBody($event),
+            'template' => $this->getEmailTempalate($eventRole)
         ];
 
         $email = new EmailController((object) $emailData);

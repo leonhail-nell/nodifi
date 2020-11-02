@@ -55,6 +55,10 @@ return [
     |
     */
 
+    'test' => [
+        'address' => env('MAIL_TEST_ADDRESS', 'dev.positivegroup@gmail.com'),
+    ],
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
@@ -75,7 +79,7 @@ return [
         ],
         'web_support' => [
             [
-                'address' => 'joy.tapar@positive.group.com.au',
+                'address' => 'mary.tapar@positivelendingsolutions.com.au',
                 'name' => 'Joy',
             ],
             [
