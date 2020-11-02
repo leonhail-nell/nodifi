@@ -169,6 +169,7 @@
 	.table td, .table th {
 		border: none;
 		padding: 10px 10px 10px 20px;
+		vertical-align: middle;
 	}
 	.section li {
 		margin-bottom: 20px;

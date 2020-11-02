@@ -14,39 +14,52 @@ class ApiDocsController extends Controller
 	const RESOURCES =[
 		
 		    [
-			    'page' => 'resource-addresses',
-		    	'plural' 	=> "addresses",
-				'singular' 	=> "address",
+			    'page' 				=> 'resource-addresses',
+		    	'plural' 			=> "addresses",
+				'singular' 			=> "address",
+				'build-examples' 	=> true,
 			],
 		    [
-			    'page' => 'resource-applications',
-		    	'plural' 	=> "applications",
-				'singular' 	=> "application",
+			    'page' 				=> 'resource-applications',
+		    	'plural' 			=> "applications",
+				'singular' 			=> "application",
+				'build-examples' 	=> true,
 			],
 		    [
-			    'page' => 'resource-assets',
-		    	'plural' 	=> "assets",
-				'singular' 	=> "asset",
+			    'page' 				=> 'resource-assets',
+		    	'plural' 			=> "assets",
+				'singular' 			=> "asset",
+				'build-examples' 	=> true,
 			],
 		    [
-			    'page' => 'resource-businesses',
-		    	'plural' 	=> "businesses",
-				'singular' 	=> "business",
+			    'page' 				=> 'resource-businesses',
+		    	'plural' 			=> "businesses",
+				'singular' 			=> "business",
+				'build-examples' 	=> true,
 			],
 		    [
-			    'page' => 'resource-loans',
-		    	'plural' 	=> "loans",
-				'singular' 	=> "loan",
+			    'page' 				=> 'resource-loans',
+		    	'plural' 			=> "loans",
+				'singular' 			=> "loan",
+				'build-examples' 	=> true,
 			],
 		    [
-			    'page' => 'resource-parts',
-		    	'plural' 	=> "parts",
-				'singular' 	=> "part",
+			    'page'				=> 'resource-parts',
+		    	'plural' 			=> "parts",
+				'singular' 			=> "part",
+				'build-examples' 	=> true,
 			],
 		    [
-			    'page' => 'resource-people',
-		    	'plural' 	=> "people",
-				'singular' 	=> "person",
+			    'page' 				=> 'resource-people',
+		    	'plural' 			=> "people",
+				'singular' 			=> "person",
+				'build-examples' 	=> true,
+			],
+		    [
+			    'page' 				=> 'resource-quote',
+		    	'plural' 			=> "quotes",
+				'singular' 			=> "quote",
+				'build-examples' 	=> false,
 			],
 	];
 	
@@ -92,7 +105,7 @@ class ApiDocsController extends Controller
 		    'items' 	=> 	[
 			    [
 			    	'label' 	=> "Addresses",
-			    	'url' 	=> "resource-addresses",
+			    	'url' 		=> "resource-addresses",
 				],
 			    [
 			    	'label' 	=> "Applications",
@@ -117,6 +130,10 @@ class ApiDocsController extends Controller
 			    [
 			    	'label' 	=> "People",
 			    	'url' 		=> "resource-people"
+				],
+			    [
+			    	'label' 	=> "Quotes",
+			    	'url' 		=> "resource-quote"
 				],
 			]
 		]
@@ -143,10 +160,10 @@ class ApiDocsController extends Controller
 		    'prev-page'		=> self::getPrevPage($page),
 	    ];
 	    
-	    if (substr($page, 0, 9) == 'resource-') {
-		    
+	    $data['resource'] = $this->getResourceForPage($page);
+	    
+	    if ($data['resource']['build-examples']) {
 		    $data['examples'] = $this->getExamples($page);
-		    $data['resource'] = $this->getResourceForPage($page);
 	    }
 	    
         return view("api-docs.index", compact(['data']));

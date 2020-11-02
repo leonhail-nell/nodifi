@@ -1,0 +1,43 @@
+{
+    "data": {
+        "type": "quotes",
+        "attributes": {
+	        "loan-product" : "Consumer Asset",
+	        "term-requested" : 72,
+	        "balloon-requested" : null,
+	        "vendor-type" : "24",
+	        "payment-terms" : "In Arrears",
+	        "requested-broker-fee" : 2500.0,
+	        "requested-writing-rate" : 30.0,
+	        "asset-type" : "Leisure Goods",
+	        "sub-asset-type" : "Trail Bike (Unregistered)",
+	        "vehicle-purchase-price" : 45000.0,
+	        "deposit" : null,
+	        "trade-in-amount" : null,
+	        "payout-amount" : null,
+	        "amount-required" : 45000.0,
+	        "vehicle-condition" : "New",
+	        "vehicle-year" : 2015,
+	        "nvic" : null,
+	        "trade-low" : null,
+	        "trade-value" : null,
+	        "retail-value" : null,
+	        "vehicle-rrp" : null,
+	        "dealer-retail" : null,
+	        "business-income-verification-method" : "Self Declaration",
+	        "employment-type" : "Self Employed - Company",
+	        "term-current-employment" : 0,
+	        "abn-registered-term" : 0,
+	        "gst-registered-term" : 0,
+	        "term-previous-employment" : 0,
+	        "gap-between-jobs" : null,
+	        "residential-status" : "Renter Agent",
+	        "term-current-residential" : 122,
+	        "term-previous-residential" : 242,
+	        "client-age" : 40,
+	        "date-of-birth" : "1980-12-25",
+	        "credit-history" : "Paid Infringements",
+	        "previous-bankrupt" : null
+        }
+    }
+}
