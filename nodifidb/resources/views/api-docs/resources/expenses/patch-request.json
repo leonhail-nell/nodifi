@@ -1,37 +1,58 @@
 {
     "data": {
-        "type": "businesses",
+        "type": "expenses",
         "id": "1",
         "attributes": {
-            "business-legal-name": "Business Name",
-            "abn-number": "845313211",
-            "acn-number": "26545612",
-            "business-phone-number": "0811112222",
-            "registered-business-name": "Yes",
-            "nature-of-business": "Nature Business 3",
-            "date-registered-abn": "2008-07-23",
-            "date-registered-gst": "2009-09-26",
-            "gst-registered": "Yes",
-            "deposit-available": "Yes",
-            "last-tax-return-available": "Yes",
-            "cash-flow-forecast-available": "Yes"
+            "expense-group": "Other Expense",
+            "payment-amount": 451840.0665019,
+            "payment-frequency": "Fortnightly",
+            "financial-institution": "The Rock",
+            "other-institution": "Must be filled if Financial Institution is 'Other'",
+            "living-food-and-clothing": 105487866.329,
+            "living-transport": 3009863.5144664655,
+            "living-utilities-and-rates": 1.965546423,
+            "living-lifestyle": 38027.32494238,
+            "living-tv-and-communications": 367241808,
+            "living-child-care-fees": 361962.041479,
+            "living-family-maintenance": 3.36,
+            "living-insurance": 6.26907128,
+            "living-education": 1254.582599,
+            "living-other-living-expenses": 1687.11729
         },
         "relationships": {
-            "addresses": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "businesses": {
                 "data": [
                     {
-                        "type": "addresses",
+                        "type": "businesses",
                         "id": "1"
                     },
                     {
-                        "type": "addresses",
+                        "type": "businesses",
                         "id": "2"
                     }
                 ]
             },
-            "application": {
+            "people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    },
+                    {
+                        "type": "people",
+                        "id": "2"
+                    }
+                ]
+            },
+            "address": {
                 "data": {
-                    "type": "applications",
+                    "type": "addresses",
                     "id": "1"
                 }
             },
@@ -43,30 +64,6 @@
                     },
                     {
                         "type": "assets",
-                        "id": "2"
-                    }
-                ]
-            },
-            "expenses": {
-                "data": [
-                    {
-                        "type": "expenses",
-                        "id": "1"
-                    },
-                    {
-                        "type": "expenses",
-                        "id": "2"
-                    }
-                ]
-            },
-            "incomes": {
-                "data": [
-                    {
-                        "type": "incomes",
-                        "id": "1"
-                    },
-                    {
-                        "type": "incomes",
                         "id": "2"
                     }
                 ]
@@ -83,39 +80,12 @@
                     }
                 ]
             },
-            "parent-parts": {
-                "data": [
-                    {
-                        "type": "parts",
-                        "id": "1"
-                    },
-                    {
-                        "type": "parts",
-                        "id": "2"
-                    }
-                ]
-            },
-            "child-parts": {
-                "data": [
-                    {
-                        "type": "parts",
-                        "id": "1"
-                    },
-                    {
-                        "type": "parts",
-                        "id": "2"
-                    }
-                ]
-            },
             "kind": {
                 "data": {
                     "type": "kinds",
-                    "id": "1"
+                    "id": "3-2"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/businesses/1"
         }
     }
 }

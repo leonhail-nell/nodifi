@@ -1,46 +1,78 @@
 {
     "data": {
-        "type": "businesses",
+        "type": "expenses",
         "id": "1",
         "attributes": {
-            "business-legal-name": "Business Name",
-            "abn-number": "845313211",
-            "acn-number": "26545612",
-            "business-phone-number": "0811112222",
-            "registered-business-name": "Yes",
-            "nature-of-business": "Nature Business 3",
-            "date-registered-abn": "2008-07-23",
-            "date-registered-gst": "2009-09-26",
-            "gst-registered": "Yes",
-            "deposit-available": "Yes",
-            "last-tax-return-available": "Yes",
-            "cash-flow-forecast-available": "Yes"
+            "expense-group": "Other Loans",
+            "payment-amount": 15769.106897694,
+            "payment-frequency": "Monthly",
+            "financial-institution": "Private Source",
+            "other-institution": "Must be filled if Financial Institution is 'Other'",
+            "to-be-paid-out": null,
+            "living-food-and-clothing": 29741.40119,
+            "living-transport": 6873.35,
+            "living-utilities-and-rates": 39222512.93,
+            "living-lifestyle": 157999003.17164,
+            "living-tv-and-communications": 655091.2019434,
+            "living-child-care-fees": 19917916.77308,
+            "living-family-maintenance": 5122.4755,
+            "living-insurance": 79335466.6,
+            "living-education": 6.00275,
+            "living-other-living-expenses": 1672035.4104016,
+            "created-at": "2020-11-02 05:48:30",
+            "updated-at": "2020-11-02 05:48:30"
         },
         "relationships": {
-            "addresses": {
-                "data": [
-                    {
-                        "type": "addresses",
-                        "id": "1"
-                    },
-                    {
-                        "type": "addresses",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/addresses",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/addresses"
-                }
-            },
             "application": {
                 "data": {
                     "type": "applications",
                     "id": "1"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/application"
+                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/application",
+                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/application"
+                }
+            },
+            "businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "businesses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/businesses",
+                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/businesses"
+                }
+            },
+            "people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    },
+                    {
+                        "type": "people",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/people",
+                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/people"
+                }
+            },
+            "address": {
+                "data": {
+                    "type": "addresses",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/address",
+                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/address"
                 }
             },
             "assets": {
@@ -55,40 +87,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/assets",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/assets"
-                }
-            },
-            "expenses": {
-                "data": [
-                    {
-                        "type": "expenses",
-                        "id": "1"
-                    },
-                    {
-                        "type": "expenses",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/expenses",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/expenses"
-                }
-            },
-            "incomes": {
-                "data": [
-                    {
-                        "type": "incomes",
-                        "id": "1"
-                    },
-                    {
-                        "type": "incomes",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/incomes",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/incomes"
+                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/assets",
+                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/assets"
                 }
             },
             "liabilities": {
@@ -103,55 +103,30 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/liabilities",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/liabilities"
-                }
-            },
-            "parent-parts": {
-                "data": [
-                    {
-                        "type": "parts",
-                        "id": "1"
-                    },
-                    {
-                        "type": "parts",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/parent-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/parent-parts"
-                }
-            },
-            "child-parts": {
-                "data": [
-                    {
-                        "type": "parts",
-                        "id": "1"
-                    },
-                    {
-                        "type": "parts",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/child-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/child-parts"
+                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/liabilities",
+                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/liabilities"
                 }
             },
             "kind": {
                 "data": {
                     "type": "kinds",
-                    "id": "1"
+                    "id": "3-2"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/kind"
+                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/kind",
+                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/kind"
+                }
+            },
+            "validations": {
+                "data": [],
+                "links": {
+                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/validations",
+                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/validations"
                 }
             }
         },
         "links": {
-            "self": "https://tenant.domain.com.au/api/v1/businesses/1"
+            "self": "http://phpunit.nodifidb.test/api/v1/expenses/1"
         }
     }
 }

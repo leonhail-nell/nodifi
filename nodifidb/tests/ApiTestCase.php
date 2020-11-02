@@ -5,6 +5,7 @@ namespace Tests;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 
 abstract class ApiTestCase extends TenancyTestCase
 {
@@ -166,21 +167,36 @@ abstract class ApiTestCase extends TenancyTestCase
      *
      * @return
      */
-    protected function generateRelationships(String $resource): Array
+    protected function generateRelationships(String $resource, $relationships = null): Array
     {
-        $relationships = config("test.api.relationships.$resource");
+        $relationships = $relationships ?? config("test.api.relationships.$resource");
 
         if (is_null($relationships)) return [];
 
         $output = [];
         foreach($relationships as $relationship => $resourceType)
         {
-            $resource = FactoryHelpers::getRandomRecords($resourceType);
+            $isManyRelationship = Str::plural($relationship) == $relationship;
+            $count = $isManyRelationship ? 2 : 1;
 
-            $output[$relationship]['data'] = [
-              'type' => $resourceType,
-              'id' =>  (string) $resource->id,
-            ];
+            $resourceType = $resourceType ? Str::plural($resourceType) : Str::plural($relationship);
+            $relResource = FactoryHelpers::getRandomRecords($resourceType, $count);
+            $relResource = $relResource ?: FactoryHelpers::makeResource($resourceType, $count);
+
+            if ($isManyRelationship) {
+                foreach($relResource as $resource) {
+                    $output[$relationship]['data'][] = [
+                        'type' => $resourceType,
+                        'id' =>  (string) $resource->id,
+                    ];
+                }
+            } else {
+                $output[$relationship]['data'] = [
+                    'type' => $resourceType,
+                    'id' =>  (string) $relResource->id,
+                ];
+            }
+
         }
 
         return $output;

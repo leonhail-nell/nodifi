@@ -152,17 +152,53 @@ class ApiDocsController extends Controller
 			    	'label' 	=> "Businesses",
 			    	'url' 		=> "resource-businesses"
 				],
-			    [
-			    	'label' 	=> "Loans",
-			    	'url' 		=> "resource-loans"
+				[
+			    	'label' 	=> "Expenses",
+			    	'url' 		=> "resource-expenses"
+				],
+				[
+			    	'label' 	=> "Groups",
+			    	'url' 		=> "resource-groups"
+				],
+				[
+			    	'label' 	=> "Incomes",
+			    	'url' 		=> "resource-incomes"
+				],
+				[
+			    	'label' 	=> "Kinds",
+			    	'url' 		=> "resource-kinds"
+				],
+				[
+			    	'label' 	=> "Liabilities",
+			    	'url' 		=> "resource-liabilities"
 				],
 			    [
-			    	'label' 	=> "Parts",
+					'label' 	=> "Loans",
+			    	'url' 		=> "resource-loans"
+				],
+				[
+					'label' 	=> "Occupancies",
+					'url' 		=> "resource-occupancies"
+				],
+			    [
+					'label' 	=> "Parts",
 			    	'url' 		=> "resource-parts"
 				],
 			    [
 			    	'label' 	=> "People",
 			    	'url' 		=> "resource-people"
+				],
+				[
+			    	'label' 	=> "Purchases",
+			    	'url' 		=> "resource-purchases"
+				],
+				[
+			    	'label' 	=> "References",
+			    	'url' 		=> "resource-references"
+				],
+				[
+			    	'label' 	=> "Users",
+			    	'url' 		=> "resource-users"
 				],
 			]
 		]

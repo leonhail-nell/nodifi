@@ -1,157 +1,73 @@
 {
     "data": {
-        "type": "businesses",
+        "type": "groups",
         "id": "1",
         "attributes": {
-            "business-legal-name": "Business Name",
-            "abn-number": "845313211",
-            "acn-number": "26545612",
-            "business-phone-number": "0811112222",
-            "registered-business-name": "Yes",
-            "nature-of-business": "Nature Business 3",
-            "date-registered-abn": "2008-07-23",
-            "date-registered-gst": "2009-09-26",
-            "gst-registered": "Yes",
-            "deposit-available": "Yes",
-            "last-tax-return-available": "Yes",
-            "cash-flow-forecast-available": "Yes"
+            "name": "Prof. Royce Schaefer DDS",
+            "slug": "quis-quas-veniam-voluptas-qui-qui-dignissimos-et",
+            "created-at": "2020-11-02 06:17:25",
+            "updated-at": "2020-11-02 06:17:25"
         },
         "relationships": {
-            "addresses": {
+            "users": {
                 "data": [
                     {
-                        "type": "addresses",
-                        "id": "1"
-                    },
-                    {
-                        "type": "addresses",
-                        "id": "2"
+                        "type": "users",
+                        "id": "7"
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/addresses",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/addresses"
+                    "self": "http://phpunit.nodifidb.test/api/v1/groups/1/relationships/users",
+                    "related": "http://phpunit.nodifidb.test/api/v1/groups/1/users"
                 }
             },
-            "application": {
+            "applications": {
+                "data": [
+                    {
+                        "type": "applications",
+                        "id": "1"
+                    }
+                ],
+                "links": {
+                    "self": "http://phpunit.nodifidb.test/api/v1/groups/1/relationships/applications",
+                    "related": "http://phpunit.nodifidb.test/api/v1/groups/1/applications"
+                }
+            },
+            "creator": {
                 "data": {
-                    "type": "applications",
-                    "id": "1"
+                    "type": "users",
+                    "id": "5"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/application"
+                    "self": "http://phpunit.nodifidb.test/api/v1/groups/1/relationships/creator",
+                    "related": "http://phpunit.nodifidb.test/api/v1/groups/1/creator"
                 }
             },
-            "assets": {
+            "themes": {
                 "data": [
                     {
-                        "type": "assets",
-                        "id": "1"
-                    },
-                    {
-                        "type": "assets",
-                        "id": "2"
+                        "type": "themes",
+                        "id": "6"
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/assets",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/assets"
+                    "self": "http://phpunit.nodifidb.test/api/v1/groups/1/relationships/themes",
+                    "related": "http://phpunit.nodifidb.test/api/v1/groups/1/themes"
                 }
             },
-            "expenses": {
-                "data": [
-                    {
-                        "type": "expenses",
-                        "id": "1"
-                    },
-                    {
-                        "type": "expenses",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/expenses",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/expenses"
-                }
-            },
-            "incomes": {
-                "data": [
-                    {
-                        "type": "incomes",
-                        "id": "1"
-                    },
-                    {
-                        "type": "incomes",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/incomes",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/incomes"
-                }
-            },
-            "liabilities": {
-                "data": [
-                    {
-                        "type": "liabilities",
-                        "id": "1"
-                    },
-                    {
-                        "type": "liabilities",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/liabilities",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/liabilities"
-                }
-            },
-            "parent-parts": {
-                "data": [
-                    {
-                        "type": "parts",
-                        "id": "1"
-                    },
-                    {
-                        "type": "parts",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/parent-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/parent-parts"
-                }
-            },
-            "child-parts": {
-                "data": [
-                    {
-                        "type": "parts",
-                        "id": "1"
-                    },
-                    {
-                        "type": "parts",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/child-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/child-parts"
-                }
-            },
-            "kind": {
+            "active-theme": {
                 "data": {
-                    "type": "kinds",
-                    "id": "1"
+                    "type": "themes",
+                    "id": "3"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/kind"
+                    "self": "http://phpunit.nodifidb.test/api/v1/groups/1/relationships/active-theme",
+                    "related": "http://phpunit.nodifidb.test/api/v1/groups/1/active-theme"
                 }
             }
         },
         "links": {
-            "self": "https://tenant.domain.com.au/api/v1/businesses/1"
+            "self": "http://phpunit.nodifidb.test/api/v1/groups/1"
         }
     }
 }
