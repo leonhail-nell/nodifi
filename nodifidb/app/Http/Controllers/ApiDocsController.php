@@ -101,7 +101,7 @@ class ApiDocsController extends Controller
 			    'page' 				=> 'resource-quotes',
 		    	'plural' 			=> "quotes",
 				'singular' 			=> "quote",
-				'build-examples' 	=> [],
+				'build-examples' 	=> null,
 			],
 			[
 			    'page' 				=> 'resource-references',
@@ -216,7 +216,7 @@ class ApiDocsController extends Controller
 				],
 			    [
 			    	'label' 	=> "Quotes",
-			    	'url' 		=> "resource-quote"
+			    	'url' 		=> "resource-quotes"
 				],
 				[
 			    	'label' 	=> "References",
@@ -243,22 +243,45 @@ class ApiDocsController extends Controller
     }
     public function page($page)
     {
+	    
 	    $data = [
-		    'menu' 			=> self::MENU,
+		    'menu' 			=> self::getMenuWithClass(self::MENU, $page),
 		    'path' 			=> self::PATH,
 		    'page' 			=> 'api-docs.pages.'.$page,
 		    'next-page'		=> self::getNextPage($page),
 		    'prev-page'		=> self::getPrevPage($page),
 	    ];
-
+		
 	    $data['resource'] = $this->getResourceForPage($page);
 	    
-	    if (count($data['resource']['build-examples'])) {
+	    if ($data['resource']['build-examples']) {
 		    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
 	    }
 
         return view("api-docs.index", compact(['data']));
     }
+    
+    protected function getMenuWithClass($menu, $page) {
+	    
+	    foreach($menu as &$menuBlock) {
+
+		    foreach($menuBlock['items'] as &$menuItem) {
+			    
+			    if ($menuItem['url'] == $page) {
+				    
+				    $menuItem['class'] = 'active';
+				    
+			    } else {
+				    
+				    $menuItem['class'] = '';
+			    }
+			}
+			
+		}
+	    
+	    return $menu;
+    }
+    
     protected function getExamples($page, $keys) {
 
 	    $resource = $this->getResourceForPage($page);

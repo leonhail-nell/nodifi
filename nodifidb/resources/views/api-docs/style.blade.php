@@ -141,10 +141,12 @@
 		color: #132639;
 */
 	}
-	
 	.nav-link {
 	    display: block;
 	    padding: .25rem 1rem .25rem 2rem;
+	}
+	.nav-item.active .nav-link {
+		color: #15bef0;
 	}
 	main {
 		padding-top: 40px;

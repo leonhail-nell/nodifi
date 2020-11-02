@@ -43,8 +43,8 @@
 
 		        <ul class="nav flex-column">
 					@foreach($menuBlock['items'] as $menuItem)
-						<li class="nav-item">
-							<a class="nav-link active" href="{{ $menuItem['url'] }}">
+						<li class="nav-item {{ $menuItem['class'] }}">
+							<a class="nav-link" href="{{ $menuItem['url'] }}">
 							{{ $menuItem['label'] }}
 							</a>
 						</li>
