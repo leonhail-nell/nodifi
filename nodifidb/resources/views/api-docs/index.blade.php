@@ -30,95 +30,28 @@
     <nav id="sidebarMenu" class="col-md-3 col-lg-3 d-md-block bg-dark sidebar collapse min-vh-100 position-fixed">
       <div class="py-3">
 	    <div class="sidebar-content overflow-auto vh-100 no-gutters px-3">
-		    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
-	          <span>Getting Started</span>
-	          <a class="d-flex align-items-center text-muted" href="#" aria-label="Add a new report">
-	            <span data-feather="plus-circle"></span>
-	          </a>
-	        </h6>
-	        <ul class="nav flex-column">
-	          <li class="nav-item">
-	            <a class="nav-link active" href="{{ $data['path'] }}/introduction">
-	              Introduction 
-	            </a>
-	          </li>
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/authentication">
-	              Authentication
-	            </a>
-	          </li>   
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resources">
-	              Resources
-	            </a>
-	          </li>   
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/relationships">
-	              Relationships
-	            </a>
-	          </li>
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/filtering">
-	              Filtering
-	            </a>
-	          </li>  
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/sorting">
-	              Sorting
-	            </a>
-	          </li>  
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/pagination">
-	              Pagination
-	            </a>
-	          </li>       
-	        </ul>
-	
-	        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
-	          <span>Resources</span>
-	          <a class="d-flex align-items-center text-muted" href="#" aria-label="Add a new report">
-	            <span data-feather="plus-circle"></span>
-	          </a>
-	        </h6>
+		    
+		    @foreach($data['menu'] as $menuBlock) 
+		    
+			    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+		          <span>{{ $menuBlock['heading'] }}</span>
+		          <a class="d-flex align-items-center text-muted" href="#" aria-label="Add a new report">
+		            <span data-feather="plus-circle"></span>
+		          </a>
+		        </h6>
 	        
-	        <ul class="nav flex-column mb-2">
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resource-addresses">
-	              Addresses
-	            </a>
-	          </li>
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resource-applications">
-	              Applications
-	            </a>
-	          </li>
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resource-assets">
-	              Assets
-	            </a>
-	          </li>
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resource-businesses">
-	              Businesses
-	            </a>
-	          </li>
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resource-loans">
-	              Loans
-	            </a>
-	          </li>
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resource-parts">
-	              Parts
-	            </a>
-	          </li>
-	          <li class="nav-item">
-	            <a class="nav-link" href="/api/docs/v1/resource-people">
-	              People
-	            </a>
-	          </li>
-	        </ul>
-        
+		        <ul class="nav flex-column">
+					@foreach($menuBlock['items'] as $menuItem) 
+						<li class="nav-item">
+							<a class="nav-link active" href="{{ $menuItem['url'] }}">
+							{{ $menuItem['label'] }}
+							</a>
+						</li>   
+				    @endforeach 
+		        </ul>  
+		        
+		    @endforeach
+		    
 	    </div>
 	    
       </div>
@@ -129,6 +62,11 @@
 		<h1>Nodifi API<span class="version">1.0.0</span></h1>
 		  
 		@include($data['page'], ['data' => $data])
+		
+		<div class="page-incrementer mb-5">
+			<a class="btn btn-tertiary {{ $data['prev-page']['btn-class'] }}" href="{{ $data['prev-page']['url'] }}">Back</a>
+			<a class="btn btn-primary {{ $data['next-page']['btn-class'] }}" href="{{ $data['next-page']['url'] }}">Next</a>
+		</div>
 		
     </main>
   </div>
