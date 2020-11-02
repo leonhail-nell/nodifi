@@ -77,7 +77,7 @@ class Person extends Model
         'drivers_licence_expiry'                => 'datetime:Y-m-d',
         'passport_number'                       => 'string',
         'passport_expiry'                       => 'datetime:Y-m-d',
-        'gender'                                => 'integer',
+        'gender'                                => 'string',
         'credit_status'                         => 'string',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
