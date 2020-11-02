@@ -88,6 +88,13 @@
 	a:hover {
 		color: #15bef0;
 	}
+	strong {
+		font-weight: 700 !important;
+	}
+	.no-gutters {
+		margin-left: -15px; 
+		margin-right: -15px;
+	}
 	.text-muted {
 	    color: #6c757d!important;
 	}
