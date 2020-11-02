@@ -41,14 +41,18 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function sendUserWelcomeEmail($event)
     {
+
+        $user = $event->user;
+        $organisation = $user->organisation->name;
+
         $emailData = [
-            'to' => $event->user->email,//'mary.tapar@positivelendingsolutions.com.au',
-            'subject' => "Welcome to Nodifi", //should I get the Partner Name?
-            'body' => $event->user,
-            'template' => "welcome",
-            // 'attachment' => [],
-            // "cc" => "mjatapar@gmail.com",
-            // "sender" => "mjatapar896@gmail.com"
+            'to' =>'mary.tapar@positivelendingsolutions.com.au',
+            'subject' => "Welcome to " . $organisation,
+            'body' => $user,
+            'template' => $this->getWelcomeEmailTemplate($user)
+        //     // 'attachment' => [],
+        //     // "cc" => "mjatapar@gmail.com",
+        //     // "sender" => "mjatapar896@gmail.com"
         ];
 
         $email = new EmailController((object) $emailData);
