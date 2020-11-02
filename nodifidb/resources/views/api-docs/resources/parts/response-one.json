@@ -12,8 +12,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/parts/9/application"
+                    "self": "https://tenant.domain.com.au/api/v1/parts/1/relationships/application",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/1/application"
                 }
             },
             "kind": {
@@ -22,8 +22,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/parts/9/kind"
+                    "self": "https://tenant.domain.com.au/api/v1/parts/1/relationships/kind",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/1/kind"
                 }
             },
             "parent": {
@@ -34,8 +34,8 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/parent",
-                    "related": "https://tenant.domain.com.au/api/v1/parts/9/parent"
+                    "self": "https://tenant.domain.com.au/api/v1/parts/1/relationships/parent",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/1/parent"
                 }
             },
             "child": {
@@ -46,13 +46,13 @@
                     }
                 ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/parts/9/relationships/child",
-                    "related": "https://tenant.domain.com.au/api/v1/parts/9/child"
+                    "self": "https://tenant.domain.com.au/api/v1/parts/1/relationships/child",
+                    "related": "https://tenant.domain.com.au/api/v1/parts/1/child"
                 }
             }
         },
         "links": {
-            "self": "https://tenant.domain.com.au/api/v1/parts/9"
+            "self": "https://tenant.domain.com.au/api/v1/parts/1"
         }
     }
 }
