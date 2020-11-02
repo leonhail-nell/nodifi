@@ -12,6 +12,7 @@ use App\Events\User\Login as NewUserLoggedIn;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\EmailController;
 use App\Traits\EmailData;
+use App\Models\Application\Application;
 
 class EmailEventSubscriber implements ShouldQueue
 {
@@ -22,14 +23,14 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function sendCreatedAppEmail($event)
     {
+        $user = $event->user;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
         $emailData = [
-            'to' => 'vianca.aquino@positivegroup.com.au',//$event->user->email,
-            'subject' => "Welcome to Nodifi (Created App)", //should I get the Partner Name?
+            'to' => 'mary.tapar@positivelendingsolutions.com.au', //$event->user->email,
+            'subject' => 'Welcome to your '. $organisation .'finance application',
             'body' => $this->completedApp($event),
             'template' => "welcome",
-            // 'attachment' => [],
-            // "cc" => "mjatapar@gmail.com",
-            // "sender" => "mjatapar896@gmail.com"
         ];
 
         $email = new EmailController((object) $emailData);
@@ -41,12 +42,44 @@ class EmailEventSubscriber implements ShouldQueue
     /**
      * Handle application submitted events.
      */
-    public function sendSubmittedAppEmail($event)
+    public function sendCompletedFlowSalesSupportEmail($event)
     {
-        //WE'LL DISCUSS WITH DAVE WHEN THIS BEING CALLED
+        $user = $event->user;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+        $emailData = [
+            'to' => 'mary.tapar@positivelendingsolutions.com.au', //$event->user->email,
+            'subject' => $organisation . "Application Form Completed Support", //should I get the Partner Name?
+            'body' => $this->completedApp($event),
+            'template' => "welcome",
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
         Log::info('LISTEN sendSubmittedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
+    }
 
+    /**
+     * Handle application submitted events.
+     */
+    public function sendCompletedFlowSalesforceSupportEmail($event)
+    {
 
+        $user = $event->user;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+        $emailData = [
+            'to' => 'mary.tapar@positivelendingsolutions.com.au', //$event->user->email,
+            'subject' => $organisation . "Application Form Completed SF",
+            'body' => $this->completedApp($event),
+            'template' => "welcome",
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
+        Log::info('LISTEN sendSubmittedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
     }
 
     /**
@@ -63,9 +96,6 @@ class EmailEventSubscriber implements ShouldQueue
             'subject' => "Welcome to " . $organisation,
             'body' =>  $this->registeredUser($event),
             'template' => $this->getWelcomeEmailTemplate($user)
-            // 'attachment' => [],
-            // "cc" => "mjatapar@gmail.com",
-            // "sender" => "mjatapar896@gmail.com"
         ];
 
         $email = new EmailController((object) $emailData);
@@ -90,7 +120,12 @@ class EmailEventSubscriber implements ShouldQueue
 
         $events->listen(
             ApplicationSubmitted::class,
-            'App\Listeners\EmailEventSubscriber@sendSubmittedAppEmail'
+            'App\Listeners\EmailEventSubscriber@sendCompletedFlowSalesforceSupportEmail'
+        );
+
+        $events->listen(
+            ApplicationSubmitted::class,
+            'App\Listeners\EmailEventSubscriber@sendCompletedFlowSalesforceSupportEmail'
         );
 
         $events->listen(

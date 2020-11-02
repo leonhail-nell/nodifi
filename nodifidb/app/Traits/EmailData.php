@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Traits;
+use App\Models\Flex\Step;
+
 
 trait EmailData
 {
@@ -18,6 +20,18 @@ trait EmailData
                 break;
         }
 
+    }
+
+    public function getFlowLastStep($application)
+    {
+        $flowStatus = $application->flowStatuses->first();
+        $flow = $flowStatus->flow;
+
+        $step = Step::where('name', 'Submit')->where('flow_id', $flow->id)->first();
+
+        if ($step) {
+            return $step->index;
+        }
     }
 
     public function registeredUser($data)

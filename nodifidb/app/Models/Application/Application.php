@@ -7,6 +7,7 @@ use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
 use App\Events\Application\Created;
 use App\Events\Application\Updated;
+use App\Models\Flex\Step;
 
 class Application extends Model
 {
@@ -467,6 +468,17 @@ class Application extends Model
         return 'applications.updated';
     }
 
+    public function getlastFlowStep()
+    {
+        $flowStatus = $this->flowStatuses->first();
+        $flow = $flowStatus->flow;
 
+        $last_step = Step::where('flow_id',$flow->id)->max('index');
+
+        if ($last_step) {
+            return $last_step;
+        }
+
+    }
 
 }
