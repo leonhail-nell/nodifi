@@ -16,7 +16,8 @@
 			
 			<h3>Reading these Docs</h3>
 			<h4>Endpoints</h4>
-			<p>All endpoints listed throughout these docs are relative to the base url: <code>{{ URL::to('/api/v1') }}/</code></p>
+			<p>All endpoints listed throughout these docs are relative to the base url: <code>{tenant}.{domain}/api/v1/</code>
+			<br>The values of <code>{tenant}</code> and <code>{domain}</code> will be supplied by Nodifi.</p>
 			
 		</div>
 	
