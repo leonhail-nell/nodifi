@@ -6,12 +6,12 @@ use Illuminate\Http\Request;
 
 class ApiDocsController extends Controller
 {
-	
-	const DATA_PATH_WINDOWS = 'resources\views\api-docs\resources';
+
+	const DATA_PATH_WINDOWS = 'Resources\Views\Api-Docs\Resources';
 	const DATA_PATH_LINUX 	= 'resources/views/api-docs/resources';
-	
+
 	const RESOURCES =[
-		
+
 		    [
 			    'page' => 'resource-addresses',
 		    	'plural' 	=> "addresses",
@@ -32,10 +32,40 @@ class ApiDocsController extends Controller
 		    	'plural' 	=> "businesses",
 				'singular' 	=> "business",
 			],
+			[
+			    'page' => 'resource-expenses',
+		    	'plural' 	=> "expenses",
+				'singular' 	=> "expense",
+			],
+			[
+			    'page' => 'resource-groups',
+		    	'plural' 	=> "groups",
+				'singular' 	=> "group",
+			],
+			[
+			    'page' => 'resource-incomes',
+		    	'plural' 	=> "incomes",
+				'singular' 	=> "income",
+			],
+			[
+			    'page' => 'resource-kinds',
+		    	'plural' 	=> "kinds",
+				'singular' 	=> "kind",
+			],
+			[
+			    'page' => 'resource-liabilities',
+		    	'plural' 	=> "liabilities",
+				'singular' 	=> "liability",
+			],
 		    [
 			    'page' => 'resource-loans',
 		    	'plural' 	=> "loans",
 				'singular' 	=> "loan",
+			],
+			[
+			    'page' => 'resource-occupancies',
+		    	'plural' 	=> "occupancies",
+				'singular' 	=> "occupancy",
 			],
 		    [
 			    'page' => 'resource-parts',
@@ -47,8 +77,23 @@ class ApiDocsController extends Controller
 		    	'plural' 	=> "people",
 				'singular' 	=> "person",
 			],
+			[
+			    'page' => 'resource-purchases',
+		    	'plural' 	=> "purchases",
+				'singular' 	=> "purchase",
+			],
+			[
+			    'page' => 'resource-references',
+		    	'plural' 	=> "references",
+				'singular' 	=> "reference",
+			],
+			[
+			    'page' => 'resource-users',
+		    	'plural' 	=> "users",
+				'singular' 	=> "user",
+			],
 	    ];
-	
+
      /**
      * Show the docs
      *
@@ -57,7 +102,7 @@ class ApiDocsController extends Controller
     public function index()
     {
         //return view('api-docs.index');
-        
+
          return redirect('/api/docs/v1/introduction');
     }
     public function page($page)
@@ -66,30 +111,30 @@ class ApiDocsController extends Controller
 		    'path' => "/api/docs/v1",
 		    'page' => 'api-docs.pages.'.$page,
 	    ];
-	    
+
 	    if (substr($page, 0, 9) == 'resource-') {
-		    
+
 		    $data['examples'] = $this->getExamples($page);
 		    $data['resource'] = $this->getResourceForPage($page);
 	    }
-	    
+
         return view("api-docs.index", compact(['data']));
     }
     protected function getResourceForPage($page) {
-	    
+
 	    $resources = self::RESOURCES;
-	    
+
 	    foreach($resources as $resource) {
 		    if ($resource['page'] == $page) {
 			    return $resource;
 		    }
 	    }
-	    
+
     }
     protected function getExamples($page) {
-	    
+
 	    $resource = $this->getResourceForPage($page);
-	    
+
 	    $examples = [
 		    'post' =>
 		    [
@@ -147,33 +192,33 @@ class ApiDocsController extends Controller
 		    	'status'			=> '204 No Content',
 	    	],
 	    ];
-	    
-	    
+
+
 		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
-		
+
 		foreach($examples as &$example) {
-			
+
 			// get request json
-			
-	        $fullPath = base_path($path)."/".$example['request'];
-	        
-		    $example['request'] = file_get_contents($fullPath);
-		    
+		    if ($example['request']) {
+
+				$fullPath = base_path($path) . "/" . $example['request'];
+
+				$example['request'] = file_get_contents($fullPath);
+			}
+
 		    // get response json
-		    
+
 		    if ($example['response']) {
-		    
+
 		        $fullPath = base_path($path)."/".$example['response'];
-		        
+
 			    $example['response'] = file_get_contents($fullPath);
-		    
 		    }
-		    
 	    }
-	    
+
 		//$json = json_decode($jsonContents, true);
-		
+
 		return $examples;
 	}
-    
+
 }
