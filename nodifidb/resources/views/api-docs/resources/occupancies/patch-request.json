@@ -1,0 +1,33 @@
+{
+    "data": {
+        "type": "occupancies",
+        "id": "1",
+        "attributes": {
+            "start-date": "2014-01-03",
+            "end-date": "1977-06-05",
+            "residential-situation": "Consectetur et dolorum sequi qui exercitationem eos est.",
+            "occupancy-situation": "Current",
+            "estimated-term-in-months": 4
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "address": {
+                "data": {
+                    "type": "addresses",
+                    "id": "1"
+                }
+            },
+            "person": {
+                "data": {
+                    "type": "people",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

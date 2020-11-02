@@ -1,0 +1,83 @@
+{
+    "data": {
+        "type": "groups",
+        "id": "1",
+        "attributes": {
+            "name": "Prof. Royce Schaefer DDS",
+            "slug": "quis-quas-veniam-voluptas-qui-qui-dignissimos-et"
+        },
+        "relationships": {
+            "users": {
+                "data": [
+                    {
+                        "type": "users",
+                        "id": "1"
+                    },
+                    {
+                        "type": "users",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/users",
+                    "related": "http://tenant.domain.com/api/v1/groups/1/users"
+                }
+            },
+            "applications": {
+                "data": [
+                    {
+                        "type": "applications",
+                        "id": "1"
+                    },
+                    {
+                        "type": "applications",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/applications",
+                    "related": "http://tenant.domain.com/api/v1/groups/1/applications"
+                }
+            },
+            "creator": {
+                "data": {
+                    "type": "users",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/creator",
+                    "related": "http://tenant.domain.com/api/v1/groups/1/creator"
+                }
+            },
+            "themes": {
+                "data": [
+                    {
+                        "type": "themes",
+                        "id": "1"
+                    },
+                    {
+                        "type": "themes",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/themes",
+                    "related": "http://tenant.domain.com/api/v1/groups/1/themes"
+                }
+            },
+            "active-theme": {
+                "data": {
+                    "type": "themes",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/active-theme",
+                    "related": "http://tenant.domain.com/api/v1/groups/1/active-theme"
+                }
+            }
+        },
+        "links": {
+            "self": "http://tenant.domain.com/api/v1/groups/1"
+        }
+    }
+}

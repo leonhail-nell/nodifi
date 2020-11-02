@@ -1,0 +1,116 @@
+{
+    "data": {
+        "type": "liabilities",
+        "id": "1",
+        "attributes": {
+            "amount-financed": 1728760.9233,
+            "amount-owing": 53464.173,
+            "credit-limit": 194089.78952,
+            "description-other": "Eos amet consequatur et vero libero qui.",
+            "end-date": "2014-04-10",
+            "financial-institution": "AMP",
+            "interest-rate": 247539773.34391,
+            "liability-description": "Laborum voluptatem tempora qui aliquid necessitatibus necessitatibus.",
+            "loan-account-number": "45025204",
+            "mortgage-structure": "Total Term",
+            "other-institution": "Lilly Torphy",
+            "to-be-paid-out": null
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/liabilities/1/relationships/application",
+                    "related": "http://tenant.domain.com/api/v1/liabilities/1/application"
+                }
+            },
+            "businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "businesses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/liabilities/1/relationships/businesses",
+                    "related": "http://tenant.domain.com/api/v1/liabilities/1/businesses"
+                }
+            },
+            "people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    },
+                    {
+                        "type": "people",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/liabilities/1/relationships/people",
+                    "related": "http://tenant.domain.com/api/v1/liabilities/1/people"
+                }
+            },
+            "assets": {
+                "data": [
+                    {
+                        "type": "assets",
+                        "id": "1"
+                    },
+                    {
+                        "type": "assets",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/liabilities/1/relationships/assets",
+                    "related": "http://tenant.domain.com/api/v1/liabilities/1/assets"
+                }
+            },
+            "expenses": {
+                "data": [
+                    {
+                        "type": "expenses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "expenses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/liabilities/1/relationships/expenses",
+                    "related": "http://tenant.domain.com/api/v1/liabilities/1/expenses"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "9-45"
+                },
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/liabilities/1/relationships/kind",
+                    "related": "http://tenant.domain.com/api/v1/liabilities/1/kind"
+                }
+            },
+            "validations": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/liabilities/1/relationships/validations",
+                    "related": "http://tenant.domain.com/api/v1/liabilities/1/validations"
+                }
+            }
+        },
+        "links": {
+            "self": "http://tenant.domain.com/api/v1/liabilities/1"
+        }
+    }
+}

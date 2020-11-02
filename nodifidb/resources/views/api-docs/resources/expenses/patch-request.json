@@ -1,0 +1,92 @@
+{
+    "data": {
+        "type": "expenses",
+        "id": "1",
+        "attributes": {
+            "expense-group": "Other Loans",
+            "payment-amount": 453463393.85228,
+            "payment-frequency": "Fortnightly",
+            "financial-institution": "Pepper",
+            "other-institution": "Must be filled if Financial Institution is 'Other'",
+            "to-be-paid-out": "Yes",
+            "living-food-and-clothing": 81272.166005,
+            "living-transport": 3161634.52,
+            "living-utilities-and-rates": 3.966,
+            "living-lifestyle": 118633,
+            "living-tv-and-communications": 99.89,
+            "living-child-care-fees": 26777189.029,
+            "living-family-maintenance": 0.853445433,
+            "living-insurance": 4483853.7,
+            "living-education": 35917.506526,
+            "living-other-living-expenses": 7.76
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "businesses",
+                        "id": "2"
+                    }
+                ]
+            },
+            "people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    },
+                    {
+                        "type": "people",
+                        "id": "2"
+                    }
+                ]
+            },
+            "address": {
+                "data": {
+                    "type": "addresses",
+                    "id": "1"
+                }
+            },
+            "assets": {
+                "data": [
+                    {
+                        "type": "assets",
+                        "id": "1"
+                    },
+                    {
+                        "type": "assets",
+                        "id": "2"
+                    }
+                ]
+            },
+            "liabilities": {
+                "data": [
+                    {
+                        "type": "liabilities",
+                        "id": "1"
+                    },
+                    {
+                        "type": "liabilities",
+                        "id": "2"
+                    }
+                ]
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "13-4"
+                }
+            }
+        }
+    }
+}

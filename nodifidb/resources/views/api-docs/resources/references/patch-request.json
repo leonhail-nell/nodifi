@@ -1,0 +1,47 @@
+{
+    "data": {
+        "type": "references",
+        "id": "1",
+        "attributes": {
+            "name": "Damon Langosh",
+            "business-name": "Brianne Koelpin",
+            "email": "satterfield.graham@hotmail.com",
+            "is-business": "yes",
+            "phone": "757-317-9526 x34848",
+            "date": "1979-12-16",
+            "relationship": "Family Member"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "address": {
+                "data": {
+                    "type": "addresses",
+                    "id": "1"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "11-31"
+                }
+            },
+            "parentParts": {
+                "data": [
+                    {
+                        "type": "parts",
+                        "id": "1"
+                    },
+                    {
+                        "type": "parts",
+                        "id": "2"
+                    }
+                ]
+            }
+        }
+    }
+}

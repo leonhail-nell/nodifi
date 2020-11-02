@@ -1,0 +1,48 @@
+{
+    "data": {
+        "type": "purchases",
+        "id": "1",
+        "attributes": {
+            "purchase-price": 48.01021,
+            "cash-deposit": 205.72,
+            "trade-in-amount": 3.155919513,
+            "trade-in-description": "Voluptatum vitae autem est eum velit non eius.",
+            "payout-amount": 1571,
+            "payout-to": "some",
+            "required-loan-amount": 85.0004315,
+            "description": "Quas mollitia et error nisi aspernatur.",
+            "condition": "New",
+            "year-of-manufacture": 1994,
+            "make": "esse",
+            "model": "qui",
+            "variant": "fugiat",
+            "vin": "quas",
+            "hin": "deleniti",
+            "serial-number": "0902269338491",
+            "engine-number": "77975867",
+            "registration-number": "9053592576423",
+            "registration-state": "Outside Australia",
+            "nvic": "61915961",
+            "transmission": "consequatur",
+            "fuel-type": "corporis",
+            "body-type": "earum",
+            "colour": "red",
+            "odometer": 4,
+            "hours": 5
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "13-18"
+                }
+            }
+        }
+    }
+}

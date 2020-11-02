@@ -5,6 +5,8 @@ namespace Tests;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
+use League\OAuth2\Server\ResourceServer;
 
 abstract class ApiTestCase extends TenancyTestCase
 {
@@ -152,7 +154,7 @@ abstract class ApiTestCase extends TenancyTestCase
         $formattedAttr = [];
         foreach($attributes as $field => $value)
         {
-            if (str_contains($field, 'id') || in_array($field, $relationships)) continue;
+            if (str_contains($field, '_id') || in_array($field, $relationships)) continue;
 
             $field = str_replace('_', '-', $field);
             $formattedAttr[$field] = $value;
@@ -166,21 +168,36 @@ abstract class ApiTestCase extends TenancyTestCase
      *
      * @return
      */
-    protected function generateRelationships(String $resource): Array
+    protected function generateRelationships(String $resource, $relationships = null): Array
     {
-        $relationships = config("test.api.relationships.$resource");
+        $relationships = $relationships ?? config("test.api.relationships.$resource");
 
         if (is_null($relationships)) return [];
 
         $output = [];
         foreach($relationships as $relationship => $resourceType)
         {
-            $resource = FactoryHelpers::getRandomRecords($resourceType);
+            $isManyRelationship = Str::plural($relationship) == $relationship;
+            $count = $isManyRelationship ? 2 : 1;
 
-            $output[$relationship]['data'] = [
-              'type' => $resourceType,
-              'id' =>  (string) $resource->id,
-            ];
+            $relatedResource = Resources::getResourceFromRelationship($resource, $relationship);
+            $relatedRecords = FactoryHelpers::getRandomRecords($relatedResource, $count);
+            $relatedRecords = $relatedRecords ?: FactoryHelpers::makeResource($relatedResource, $count);
+
+            if ($isManyRelationship) {
+                foreach($relatedRecords as $record) {
+                    $output[$relationship]['data'][] = [
+                        'type' => $relatedResource,
+                        'id' =>  (string) $record->id,
+                    ];
+                }
+            } else {
+                $output[$relationship]['data'] = [
+                    'type' => $relatedResource,
+                    'id' =>  (string) $relatedRecords->id,
+                ];
+            }
+
         }
 
         return $output;

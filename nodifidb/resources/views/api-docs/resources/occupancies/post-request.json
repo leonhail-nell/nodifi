@@ -1,0 +1,32 @@
+{
+    "data": {
+        "type": "occupancies",
+        "attributes": {
+            "start-date": "2019-08-07",
+            "end-date": "2007-11-24",
+            "residential-situation": "Asperiores a veritatis sit.",
+            "occupancy-situation": "Previous",
+            "estimated-term-in-months": 10
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "address": {
+                "data": {
+                    "type": "addresses",
+                    "id": "1"
+                }
+            },
+            "person": {
+                "data": {
+                    "type": "people",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+{
+    "data": {
+        "type": "purchases",
+        "attributes": {
+            "purchase-price": 296800.61335,
+            "cash-deposit": 164.253,
+            "trade-in-amount": 1628911.315326,
+            "trade-in-description": "Ipsum quia iste doloremque voluptas cum nostrum corporis.",
+            "payout-amount": 5205,
+            "payout-to": "some",
+            "required-loan-amount": 7604.922,
+            "description": "Modi blanditiis aut possimus.",
+            "condition": "New",
+            "year-of-manufacture": 1990,
+            "make": "nulla",
+            "model": "mollitia",
+            "variant": "labore",
+            "vin": "ut",
+            "hin": "nam",
+            "serial-number": "5449121404574",
+            "engine-number": "32002782",
+            "registration-number": "7628038438027",
+            "registration-state": "Northern Territory",
+            "nvic": "52018435",
+            "transmission": "eum",
+            "fuel-type": "et",
+            "body-type": "nostrum",
+            "colour": "red",
+            "odometer": 5,
+            "hours": 7
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "13-18"
+                }
+            }
+        }
+    }
+}

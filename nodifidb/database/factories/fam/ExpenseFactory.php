@@ -2,18 +2,19 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
+use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Expense;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use Faker\Generator as Faker;
 
 $factory->define(Expense::class, function (Faker $faker) {
     return [
-        'expense_group'                => $faker->name,
+        'expense_group'                => $faker->randomElement(config('values.expense_groups')),
         'payment_amount'               => $faker->randomFloat(),
-        'payment_frequency'            => $faker->randomElement(['yearly', 'bi-annual', 'quarterly', 'monthly']),
-        'financial_institution'        => $faker->name,
-        'other_institution'            => $faker->name,
-        'to_be_paid_out'               => $faker->randomElement(['yes', 'no']),
+        'payment_frequency'            => $faker->randomElement(config('values.frequencies')),
+        'financial_institution'        => $faker->randomElement(config('values.financial_institutions')),
+        'other_institution'            => "Must be filled if Financial Institution is 'Other'",
+        'to_be_paid_out'               => $faker->randomElement(config('values.boolean')),
         'living_food_and_clothing'     => $faker->randomFloat(),
         'living_transport'             => $faker->randomFloat(),
         'living_utilities_and_rates'   => $faker->randomFloat(),

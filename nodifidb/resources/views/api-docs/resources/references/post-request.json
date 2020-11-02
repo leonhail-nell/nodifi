@@ -1,0 +1,46 @@
+{
+    "data": {
+        "type": "references",
+        "attributes": {
+            "name": "Velma Goyette",
+            "business-name": "Katelynn McLaughlin",
+            "email": "yhintz@labadie.net",
+            "is-business": "Yes",
+            "phone": "875-581-2845 x24527",
+            "date": "2020-10-19",
+            "relationship": "Landlord - Private"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "address": {
+                "data": {
+                    "type": "addresses",
+                    "id": "1"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "11-31"
+                }
+            },
+            "parentParts": {
+                "data": [
+                    {
+                        "type": "parts",
+                        "id": "1"
+                    },
+                    {
+                        "type": "parts",
+                        "id": "2"
+                    }
+                ]
+            }
+        }
+    }
+}
