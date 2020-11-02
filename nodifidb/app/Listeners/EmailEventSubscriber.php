@@ -75,6 +75,52 @@ class EmailEventSubscriber implements ShouldQueue
         Log::info('LISTEN sendUserWelcomeEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
 
     }
+    
+    /**
+     * Handle application submitted events.
+     */
+    public function sendCompletedFlowSalesSupportEmail($event)
+    {
+
+        $emailData = [
+            'to' => 'vianca.aquino@positivegroup.com.au', //config('mail.to.sales_support'),
+            'cc' => 'mary.tapar@positivelendingsolutions.com.au',
+            'subject' => "Completed Flow Sales Support",
+            'body' =>  $this->completedFlow($event,"Sales Support"),
+            'template' => $this->getCompletedFlowEmailTemplate("Sales Support")
+            // 'attachment' => [],
+            // "sender" => "mjatapar896@gmail.com"
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
+        Log::info('LISTEN sendCompletedFlowSalesSupportEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
+
+    }
+    
+    /**
+     * Handle application submitted events.
+     */
+    public function sendCompletedFlowSalesforceSupportEmail($event)
+    {
+
+        $emailData = [
+            'to' => 'vianca.aquino@positivegroup.com.au', //config('mail.to.salesforce_support'),
+            'cc' => 'mary.tapar@positivelendingsolutions.com.au',
+            'subject' => "Completed Flow Salesforce Support",
+            'body' =>  $this->completedFlow($event,"Salesforce Support"),
+            'template' => $this->getCompletedFlowEmailTemplate("Salesforce Support")
+            // 'attachment' => [],
+            // "sender" => "mjatapar896@gmail.com"
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
+        Log::info('LISTEN sendCompletedFlowSalesforceSupportEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
+
+    }
 
 
     /**

@@ -19,6 +19,19 @@ trait EmailData
         }
 
     }
+    
+    public function getCompletedFlowEmailTemplate($supportType)
+    {
+        switch ($role) {
+            case 'Sales Support':
+                return 'emails/templates/internal/sales-support/completed-flow';
+                break;
+            default:
+                return 'emails/templates/internal/salesforce-support/completed-flow';
+                break;
+        }
+
+    }
 
     public function registeredUser($data)
     {
@@ -52,6 +65,17 @@ trait EmailData
         $data = [
             'title' => $title,
         //     'applicant_details' => $applicant_details
+        ];
+        
+        return $data;
+    }
+    
+    public function completedFlow($data, $supportType)
+    {
+        $title = 'Completed Flow '.$supportType;
+        
+        $data = [
+            'title' => $title
         ];
         
         return $data;
