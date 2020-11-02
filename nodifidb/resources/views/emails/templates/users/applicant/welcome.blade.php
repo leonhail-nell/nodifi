@@ -1,5 +1,5 @@
 
-<h2> {{ $body['title'] }} (Applicant)</h2>
+<h2> EVENT: {{ $body['title'] }} - Applicant</h2>
 <div>
     <p><b>NAME: </b> {{ $body['user-details']['username'] }} </p>
     <p><b>EMAIL: </b> {{ $body['user-details']['email'] }} </p>

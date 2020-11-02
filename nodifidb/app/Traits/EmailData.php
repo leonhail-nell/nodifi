@@ -52,22 +52,19 @@ trait EmailData
     public function getsubmittedAppEmailBody($data, $supportType)
     {
         $title = 'Completed Flow '.$supportType;
-
-        $application = $data->application;
-
-        // $applicant_details = [
-        //     'name' => $application->name,
-        //     'phone' => $application->phone,
-        //     'email' => $application->email
-        // ];
-
-        //loanapp details
-        //we dont have loanapp review yet
-        //GUID
-
+        $application = $data->application->primaryApplicant();
+        
+        $name = $application->first_name." ".$application->last_name;
+        
+        $applicant_details = [
+            'name' => $name,
+            'phone' => $application->mobile_phone,
+            'email' => $application->email
+        ];
 
         $data = [
-            'title' => $title
+            'title' => $title,
+            'applicant-details' => $applicant_details
         ];
         
         return $data;
