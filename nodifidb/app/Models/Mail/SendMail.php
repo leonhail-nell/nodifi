@@ -36,10 +36,12 @@ class SendMail extends Mailable
                 $this->attach(storage_path($filePath));
             }
         }
+        
+        $body = $data->body;
 
         //NOTE: We cannot use "from" property because its being used in Mailable
-        ((isset($data->sender)) ? $data->cc($data->sender) : "");
-        ((isset($data->cc)) ? $data->cc($data->cc) : "");
+        ((isset($data->sender)) ? $this->cc($data->sender) : "");
+        ((isset($data->cc)) ? $this->cc($data->cc) : "");
 
         return $this->view($data->template, compact("body"))
         ->subject($data->subject);

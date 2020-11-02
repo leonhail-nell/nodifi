@@ -50,8 +50,8 @@ class EmailEventSubscriber implements ShouldQueue
         $emailData = [
             'to' => 'mary.tapar@positivelendingsolutions.com.au', //$event->user->email,
             'subject' => $organisation . "Application Form Completed Support", //should I get the Partner Name?
-            'body' => $this->completedApp($event),
-            'template' => "welcome",
+            'body' => $this->completedFlow($event, "Sales Support"),
+            'template' => $this->getCompletedFlowEmailTemplate("Sales Support")
         ];
 
         $email = new EmailController((object) $emailData);
@@ -72,8 +72,8 @@ class EmailEventSubscriber implements ShouldQueue
         $emailData = [
             'to' => 'mary.tapar@positivelendingsolutions.com.au', //$event->user->email,
             'subject' => $organisation . "Application Form Completed SF",
-            'body' => $this->completedApp($event),
-            'template' => "welcome",
+            'body' => $this->completedFlow($event, "Salesforce Support"),
+            'template' => $this->getCompletedFlowEmailTemplate("Salesforce Support")
         ];
 
         $email = new EmailController((object) $emailData);
@@ -92,7 +92,8 @@ class EmailEventSubscriber implements ShouldQueue
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
         $emailData = [
-            'to' =>'mary.tapar@positivelendingsolutions.com.au',
+            'to' => 'vianca.aquino@positivegroup.com.au',
+            'cc' => 'mary.tapar@positivelendingsolutions.com.au',
             'subject' => "Welcome to " . $organisation,
             'body' =>  $this->registeredUser($event),
             'template' => $this->getWelcomeEmailTemplate($user)
@@ -104,7 +105,7 @@ class EmailEventSubscriber implements ShouldQueue
         Log::info('LISTEN sendUserWelcomeEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
 
     }
-
+    
 
     /**
      * Register the listeners for the subscriber.
