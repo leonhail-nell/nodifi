@@ -3,11 +3,11 @@
         "type": "references",
         "id": "1",
         "attributes": {
-            "name": "Velma Goyette",
-            "business-name": "Katelynn McLaughlin",
-            "email": "yhintz@labadie.net",
-            "is-business": "yes",
-            "phone": "875-581-2845 x24527",
+            "name": "John Smith",
+            "business-name": "John's Landlording",
+            "email": "john@landlordforlife.net",
+            "is-business": "Yes",
+            "phone": "0811112222",
             "date": "2020-10-19",
             "relationship": "Landlord - Private"
         },
@@ -56,13 +56,6 @@
                 "links": {
                     "self": "http://tenant.domain.com/api/v1/references/1/relationships/kind",
                     "related": "http://tenant.domain.com/api/v1/references/1/kind"
-                }
-            },
-            "validations": {
-                "data": [],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/references/1/relationships/validations",
-                    "related": "http://tenant.domain.com/api/v1/references/1/validations"
                 }
             }
         },

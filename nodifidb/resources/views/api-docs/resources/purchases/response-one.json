@@ -3,19 +3,19 @@
         "type": "purchases",
         "id": "1",
         "attributes": {
-            "purchase-price": 296800.61335,
+            "purchase-price": 296800.61,
             "cash-deposit": 164.253,
-            "trade-in-amount": 1628911.315326,
+            "trade-in-amount": 1628911.31,
             "trade-in-description": "Ipsum quia iste doloremque voluptas cum nostrum corporis.",
             "payout-amount": 5205,
             "payout-to": "some",
-            "required-loan-amount": 7604.922,
+            "required-loan-amount": 7604.92,
             "description": "Modi blanditiis aut possimus.",
             "condition": "New",
             "year-of-manufacture": 1990,
-            "make": "nulla",
-            "model": "mollitia",
-            "variant": "labore",
+            "make": "Ford",
+            "model": "Falcon",
+            "variant": "Variant",
             "vin": "ut",
             "hin": "nam",
             "serial-number": "5449121404574",
@@ -49,13 +49,6 @@
                 "links": {
                     "self": "http://tenant.domain.com/api/v1/purchases/1/relationships/kind",
                     "related": "http://tenant.domain.com/api/v1/purchases/1/kind"
-                }
-            },
-            "validations": {
-                "data": [],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/purchases/1/relationships/validations",
-                    "related": "http://tenant.domain.com/api/v1/purchases/1/validations"
                 }
             }
         },

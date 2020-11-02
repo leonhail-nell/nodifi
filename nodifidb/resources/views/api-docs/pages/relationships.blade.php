@@ -1,6 +1,6 @@
 
 	  
-<div class="section">
+<div id="resource-relationships" class="section">
 	
 <!-- 	<h2 class="section-title">Getting Started</h2> -->
   
@@ -14,7 +14,7 @@
 			
 			<h4 class="mb-5">Applications, Groups and FAM Resources</h4>
 			<strong>An Application MUST belong to a Group</strong>
-			<p>An application MUST be related to a group on its creation. So before you create an application, you will need to have a group to reference. If there are no groups available, you can create one via the Groups > Create Group request.</p>
+			<p>An application MUST be related to a group on its creation. So before you create an application, you will need to have a group to reference. Nodifi will set up a group. You should be able to fetch it via the the groups resource.</p>
 			
 			<strong>A FAM Resource MUST belong to an Application</strong>
 			<p>A FAM (Finance Application Model) resource is any resource that houses data needed for a finance application e.g. loans, assets, addresses, people, businesses etc. These resources MUST be related to an application on their creation.</p>

@@ -3,21 +3,21 @@
         "type": "expenses",
         "attributes": {
             "expense-group": "Property Investment",
-            "payment-amount": 6850642.32843,
+            "payment-amount": 6850642.32,
             "payment-frequency": "Fortnightly",
             "financial-institution": "Liberty",
             "other-institution": "Must be filled if Financial Institution is 'Other'",
             "to-be-paid-out": "No",
             "living-food-and-clothing": 121.6,
-            "living-transport": 2342.2891,
+            "living-transport": 2342.28,
             "living-utilities-and-rates": 5,
-            "living-lifestyle": 131667009.9767,
-            "living-tv-and-communications": 222055011.134,
+            "living-lifestyle": 131667009.97,
+            "living-tv-and-communications": 222055011.13,
             "living-child-care-fees": 3.33,
-            "living-family-maintenance": 595.35123835,
-            "living-insurance": 5886268.08862,
+            "living-family-maintenance": 595.35,
+            "living-insurance": 5886268.08,
             "living-education": 94.63,
-            "living-other-living-expenses": 3686396.2855676
+            "living-other-living-expenses": 3686396.28
         },
         "relationships": {
             "application": {

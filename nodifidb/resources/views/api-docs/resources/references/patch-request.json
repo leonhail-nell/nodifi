@@ -3,13 +3,13 @@
         "type": "references",
         "id": "1",
         "attributes": {
-            "name": "Damon Langosh",
-            "business-name": "Brianne Koelpin",
-            "email": "satterfield.graham@hotmail.com",
-            "is-business": "yes",
-            "phone": "757-317-9526 x34848",
-            "date": "1979-12-16",
-            "relationship": "Family Member"
+            "name": "John Smith",
+            "business-name": "John's Landlording",
+            "email": "john@landlordforlife.net",
+            "is-business": "Yes",
+            "phone": "0811112222",
+            "date": "2020-10-19",
+            "relationship": "Landlord - Private"
         },
         "relationships": {
             "application": {

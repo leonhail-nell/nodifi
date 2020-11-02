@@ -3,8 +3,8 @@
         "type": "groups",
         "id": "1",
         "attributes": {
-            "name": "Prof. Royce Schaefer DDS",
-            "slug": "quis-quas-veniam-voluptas-qui-qui-dignissimos-et"
+            "name": "My Group",
+            "slug": "my-group"
         },
         "relationships": {
             "users": {
@@ -47,32 +47,6 @@
                 "links": {
                     "self": "http://tenant.domain.com/api/v1/groups/1/relationships/creator",
                     "related": "http://tenant.domain.com/api/v1/groups/1/creator"
-                }
-            },
-            "themes": {
-                "data": [
-                    {
-                        "type": "themes",
-                        "id": "1"
-                    },
-                    {
-                        "type": "themes",
-                        "id": "2"
-                    }
-                ],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/themes",
-                    "related": "http://tenant.domain.com/api/v1/groups/1/themes"
-                }
-            },
-            "active-theme": {
-                "data": {
-                    "type": "themes",
-                    "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/active-theme",
-                    "related": "http://tenant.domain.com/api/v1/groups/1/active-theme"
                 }
             }
         },

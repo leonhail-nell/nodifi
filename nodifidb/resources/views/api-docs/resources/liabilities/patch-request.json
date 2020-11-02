@@ -3,17 +3,18 @@
         "type": "liabilities",
         "id": "1",
         "attributes": {
-            "amount-financed": 643288.185,
-            "amount-owing": 501.963755,
-            "credit-limit": 2.10139215,
-            "description-other": "Architecto consequatur eius id architecto et voluptatibus veniam corrupti.",
-            "end-date": "2014-05-01",
-            "financial-institution": "CBA",
-            "interest-rate": 3712.293117,
-            "liability-description": "Fuga consequatur accusantium harum quia molestias odit.",
-            "loan-account-number": "90121555",
-            "mortgage-structure": "Fixed\/Variable",
-            "other-institution": "Vicente Halvorson"
+            "amount-financed": 1728760.92,
+            "amount-owing": 53464.13,
+            "credit-limit": 194089.78,
+            "description-other": "Eos amet consequatur et vero libero qui.",
+            "end-date": "2014-04-10",
+            "financial-institution": "AMP",
+            "interest-rate": 247539773.34,
+            "liability-description": "Laborum voluptatem tempora qui aliquid necessitatibus necessitatibus.",
+            "loan-account-number": "45025204",
+            "mortgage-structure": "Total Term",
+            "other-institution": "Lilly Torphy",
+            "to-be-paid-out": "Yes"
         },
         "relationships": {
             "application": {

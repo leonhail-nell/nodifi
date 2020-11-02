@@ -3,11 +3,11 @@
         "type": "occupancies",
         "id": "1",
         "attributes": {
-            "start-date": "2014-01-03",
-            "end-date": "1977-06-05",
-            "residential-situation": "Consectetur et dolorum sequi qui exercitationem eos est.",
-            "occupancy-situation": "Current",
-            "estimated-term-in-months": 4
+            "start-date": "2019-08-07",
+            "end-date": "2007-11-24",
+            "residential-situation": "Renting",
+            "occupancy-situation": "Previous",
+            "estimated-term-in-months": 10
         },
         "relationships": {
             "application": {

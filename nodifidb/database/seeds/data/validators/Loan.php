@@ -365,7 +365,7 @@ return array(
         "field_id" => "2-11", // quoted_base_rate"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "integer"
+            "rule" => "numeric"
         ]
     ],
     [
@@ -377,7 +377,7 @@ return array(
         "field_id" => "2-12", // quoted_customer_rate"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "integer"
+            "rule" => "numeric"
         ]
     ],
     [

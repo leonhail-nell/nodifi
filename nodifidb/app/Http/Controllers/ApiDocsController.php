@@ -14,84 +14,106 @@ class ApiDocsController extends Controller
 	const RESOURCES =[
 
 		    [
-			    'page' => 'resource-addresses',
-		    	'plural' 	=> "addresses",
-				'singular' 	=> "address",
+			    'page' 				=> 'resource-addresses',
+		    	'plural' 			=> "addresses",
+				'singular' 			=> "address",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 		    [
-			    'page' => 'resource-applications',
-		    	'plural' 	=> "applications",
-				'singular' 	=> "application",
+			    'page' 				=> 'resource-applications',
+		    	'plural' 			=> "applications",
+				'singular' 			=> "application",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 		    [
-			    'page' => 'resource-assets',
-		    	'plural' 	=> "assets",
-				'singular' 	=> "asset",
+			    'page' 				=> 'resource-assets',
+		    	'plural' 			=> "assets",
+				'singular' 			=> "asset",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 		    [
-			    'page' => 'resource-businesses',
-		    	'plural' 	=> "businesses",
-				'singular' 	=> "business",
+			    'page' 				=> 'resource-businesses',
+		    	'plural' 			=> "businesses",
+				'singular' 			=> "business",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
-			    'page' => 'resource-expenses',
-		    	'plural' 	=> "expenses",
-				'singular' 	=> "expense",
+			    'page' 				=> 'resource-expenses',
+		    	'plural' 			=> "expenses",
+				'singular' 			=> "expense",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
-			    'page' => 'resource-groups',
-		    	'plural' 	=> "groups",
-				'singular' 	=> "group",
+			    'page' 				=> 'resource-groups',
+		    	'plural' 			=> "groups",
+				'singular' 			=> "group",
+				'build-examples' 	=> ['get-all', 'get-one'],
 			],
 			[
-			    'page' => 'resource-incomes',
-		    	'plural' 	=> "incomes",
-				'singular' 	=> "income",
+			    'page' 				=> 'resource-incomes',
+		    	'plural' 			=> "incomes",
+				'singular' 			=> "income",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
-			    'page' => 'resource-kinds',
-		    	'plural' 	=> "kinds",
-				'singular' 	=> "kind",
+			    'page' 				=> 'resource-kinds',
+		    	'plural' 			=> "kinds",
+				'singular' 			=> "kind",
+				'build-examples' 	=> ['get-all', 'get-one'],
 			],
 			[
-			    'page' => 'resource-liabilities',
-		    	'plural' 	=> "liabilities",
-				'singular' 	=> "liability",
+			    'page' 				=> 'resource-liabilities',
+		    	'plural' 			=> "liabilities",
+				'singular' 			=> "liability",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 		    [
-			    'page' => 'resource-loans',
-		    	'plural' 	=> "loans",
-				'singular' 	=> "loan",
+			    'page' 				=> 'resource-loans',
+		    	'plural' 			=> "loans",
+				'singular' 			=> "loan",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
-			    'page' => 'resource-occupancies',
-		    	'plural' 	=> "occupancies",
-				'singular' 	=> "occupancy",
+			    'page' 				=> 'resource-occupancies',
+		    	'plural' 			=> "occupancies",
+				'singular' 			=> "occupancy",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 		    [
-			    'page' => 'resource-parts',
-		    	'plural' 	=> "parts",
-				'singular' 	=> "part",
+			    'page'				=> 'resource-parts',
+		    	'plural' 			=> "parts",
+				'singular' 			=> "part",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 		    [
-			    'page' => 'resource-people',
-		    	'plural' 	=> "people",
-				'singular' 	=> "person",
+			    'page' 				=> 'resource-people',
+		    	'plural' 			=> "people",
+				'singular' 			=> "person",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
-			    'page' => 'resource-purchases',
-		    	'plural' 	=> "purchases",
-				'singular' 	=> "purchase",
+			    'page' 				=> 'resource-purchases',
+		    	'plural' 			=> "purchases",
+				'singular' 			=> "purchase",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+		    [
+			    'page' 				=> 'resource-quotes',
+		    	'plural' 			=> "quotes",
+				'singular' 			=> "quote",
+				'build-examples' 	=> [],
 			],
 			[
-			    'page' => 'resource-references',
-		    	'plural' 	=> "references",
-				'singular' 	=> "reference",
+			    'page' 				=> 'resource-references',
+		    	'plural' 			=> "references",
+				'singular' 			=> "reference",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
-			    'page' => 'resource-users',
-		    	'plural' 	=> "users",
-				'singular' 	=> "user",
+			    'page' 				=> 'resource-users',
+		    	'plural' 			=> "users",
+				'singular' 			=> "user",
+				'build-examples' 	=> ['get-all', 'get-one'],
 			],
 
 	];
@@ -138,7 +160,7 @@ class ApiDocsController extends Controller
 		    'items' 	=> 	[
 			    [
 			    	'label' 	=> "Addresses",
-			    	'url' 	=> "resource-addresses",
+			    	'url' 		=> "resource-addresses",
 				],
 			    [
 			    	'label' 	=> "Applications",
@@ -192,6 +214,10 @@ class ApiDocsController extends Controller
 			    	'label' 	=> "Purchases",
 			    	'url' 		=> "resource-purchases"
 				],
+			    [
+			    	'label' 	=> "Quotes",
+			    	'url' 		=> "resource-quote"
+				],
 				[
 			    	'label' 	=> "References",
 			    	'url' 		=> "resource-references"
@@ -199,7 +225,7 @@ class ApiDocsController extends Controller
 				[
 			    	'label' 	=> "Users",
 			    	'url' 		=> "resource-users"
-				],
+			    ],
 			]
 		]
 	];
@@ -225,21 +251,23 @@ class ApiDocsController extends Controller
 		    'prev-page'		=> self::getPrevPage($page),
 	    ];
 
-	    if (substr($page, 0, 9) == 'resource-') {
-
-		    $data['examples'] = $this->getExamples($page);
-		    $data['resource'] = $this->getResourceForPage($page);
+	    $data['resource'] = $this->getResourceForPage($page);
+	    
+	    if (count($data['resource']['build-examples'])) {
+		    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
 	    }
 
         return view("api-docs.index", compact(['data']));
     }
-    protected function getExamples($page) {
+    protected function getExamples($page, $keys) {
 
 	    $resource = $this->getResourceForPage($page);
 
-	    $examples = [
-		    'post' =>
-		    [
+	    $examples = [];
+	    
+	    if (in_array('post', $keys)) {
+		    
+		    $examples['post'] = [
 			    'id'				=> 'example-post',
 				'method' 			=> 'Post',
 			    'endpoint-dynamic' 	=> $resource['plural'],
@@ -248,9 +276,13 @@ class ApiDocsController extends Controller
 		    	'request' 			=> $resource['plural'].'/post-request.json',
 		    	'response' 			=> $resource['plural'].'/response-one.json',
 		    	'status'			=> '201 Created',
-	    	],
-		    'get-all' =>
-		    [
+	    	];
+		
+		}
+		
+	    if (in_array('get-all', $keys)) {
+		    
+		    $examples['get-all'] = [
 			    'id'				=> 'example-get-all',
 				'method' 			=> 'Get',
 			    'endpoint-dynamic' 	=> $resource['plural'],
@@ -259,9 +291,12 @@ class ApiDocsController extends Controller
 		    	'request' 			=> null,
 		    	'response' 			=> $resource['plural'].'/response-many.json',
 		    	'status'			=> '200 OK',
-	    	],
-		    'get-one' =>
-		    [
+	    	];
+		}
+		
+	    if (in_array('get-one', $keys)) {
+		    
+		    $examples['get-one'] = [
 			    'id'				=> 'example-get-one',
 				'method' 			=> 'Get',
 			    'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
@@ -270,9 +305,12 @@ class ApiDocsController extends Controller
 		    	'request' 			=> null,
 		    	'response' 			=> $resource['plural'].'/response-one.json',
 		    	'status'			=> '200 OK',
-	    	],
-		    'patch' =>
-		    [
+			];
+		}    		
+
+	    if (in_array('patch', $keys)) {
+		    
+		    $examples['patch'] = [
 			    'id'				=> 'example-patch',
 				'method' 			=> 'Patch',
 			    'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
@@ -281,9 +319,12 @@ class ApiDocsController extends Controller
 		    	'request' 			=> $resource['plural'].'/patch-request.json',
 		    	'response' 			=> $resource['plural'].'/response-one.json',
 		    	'status'			=> '200 OK',
-	    	],
-		    'delete' =>
-		    [
+	    	];
+	    }
+
+	    if (in_array('delete', $keys)) {
+		    
+		    $examples['delete'] = [
 			    'id'				=> 'example-delete',
 				'method' 			=> 'Delete',
 			    'endpoint-dynamic' 	=> $resource['plural'].'/{id}',
@@ -292,9 +333,8 @@ class ApiDocsController extends Controller
 		    	'request' 			=> null,
 		    	'response' 			=> null,
 		    	'status'			=> '204 No Content',
-	    	],
-	    ];
-
+	    	];
+	    }
 
 		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 

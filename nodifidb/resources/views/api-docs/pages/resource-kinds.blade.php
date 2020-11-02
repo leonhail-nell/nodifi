@@ -8,7 +8,7 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>CRUD operations for the {{ $data['resource']['plural'] }} resource.</p>
+			<p>Read operations for the {{ $data['resource']['plural'] }} resource.</p>
 
 			@include('api-docs.bits.resource', ['data' => $data])
 

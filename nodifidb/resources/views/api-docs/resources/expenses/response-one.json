@@ -4,21 +4,21 @@
         "id": "1",
         "attributes": {
             "expense-group": "Property Investment",
-            "payment-amount": 6850642.32843,
+            "payment-amount": 6850642.32,
             "payment-frequency": "Fortnightly",
             "financial-institution": "Liberty",
             "other-institution": "Must be filled if Financial Institution is 'Other'",
             "to-be-paid-out": "No",
             "living-food-and-clothing": 121.6,
-            "living-transport": 2342.2891,
+            "living-transport": 2342.28,
             "living-utilities-and-rates": 5,
-            "living-lifestyle": 131667009.9767,
-            "living-tv-and-communications": 222055011.134,
+            "living-lifestyle": 131667009.97,
+            "living-tv-and-communications": 222055011.13,
             "living-child-care-fees": 3.33,
-            "living-family-maintenance": 595.35123835,
-            "living-insurance": 5886268.08862,
+            "living-family-maintenance": 595.35,
+            "living-insurance": 5886268.08,
             "living-education": 94.63,
-            "living-other-living-expenses": 3686396.2855676
+            "living-other-living-expenses": 3686396.28
         },
         "relationships": {
             "application": {
@@ -27,8 +27,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/application",
-                    "related": "http://tenant.domain.com/api/v1/expenses/1/application"
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/application",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/application"
                 }
             },
             "businesses": {
@@ -43,8 +43,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/businesses",
-                    "related": "http://tenant.domain.com/api/v1/expenses/1/businesses"
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/businesses",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/businesses"
                 }
             },
             "people": {
@@ -59,8 +59,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/people",
-                    "related": "http://tenant.domain.com/api/v1/expenses/1/people"
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/people",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/people"
                 }
             },
             "address": {
@@ -69,8 +69,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/address",
-                    "related": "http://tenant.domain.com/api/v1/expenses/1/address"
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/address",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/address"
                 }
             },
             "assets": {
@@ -85,8 +85,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/assets",
-                    "related": "http://tenant.domain.com/api/v1/expenses/1/assets"
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/assets",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/assets"
                 }
             },
             "liabilities": {
@@ -101,8 +101,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/liabilities",
-                    "related": "http://tenant.domain.com/api/v1/expenses/1/liabilities"
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/liabilities",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/liabilities"
                 }
             },
             "kind": {
@@ -111,20 +111,13 @@
                     "id": "13-4"
                 },
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/kind",
-                    "related": "http://tenant.domain.com/api/v1/expenses/1/kind"
-                }
-            },
-            "validations": {
-                "data": [],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/validations",
-                    "related": "http://tenant.domain.com/api/v1/expenses/1/validations"
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/kind",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/kind"
                 }
             }
         },
         "links": {
-            "self": "http://tenant.domain.com/api/v1/expenses/1"
+            "self": "https://tenant.domain.com/api/v1/expenses/1"
         }
     }
 }

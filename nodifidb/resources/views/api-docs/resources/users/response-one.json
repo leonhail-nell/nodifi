@@ -4,10 +4,7 @@
         "id": "1",
         "attributes": {
             "username": "hickle.fletcher19",
-            "password": "@V2>DHC!#o",
-            "email": "augustine80@smitham.biz",
-            "email-verified-at": "1986-12-26 02:15:26",
-            "remember-token": "yes"
+            "email": "augustine80@smitham.biz"
         },
         "relationships": {
             "created-applications": {
@@ -22,8 +19,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/users/1/relationships/created-applications",
-                    "related": "http://tenant.domain.com/api/v1/users/1/created-applications"
+                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/created-applications",
+                    "related": "https://tenant.domain.com/api/v1/users/1/created-applications"
                 }
             },
             "applications": {
@@ -38,8 +35,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/users/1/relationships/applications",
-                    "related": "http://tenant.domain.com/api/v1/users/1/applications"
+                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/applications",
+                    "related": "https://tenant.domain.com/api/v1/users/1/applications"
                 }
             },
             "role": {
@@ -48,8 +45,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/users/1/relationships/role",
-                    "related": "http://tenant.domain.com/api/v1/users/1/role"
+                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/role",
+                    "related": "https://tenant.domain.com/api/v1/users/1/role"
                 }
             },
             "groups": {
@@ -64,8 +61,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/users/1/relationships/groups",
-                    "related": "http://tenant.domain.com/api/v1/users/1/groups"
+                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/groups",
+                    "related": "https://tenant.domain.com/api/v1/users/1/groups"
                 }
             },
             "organisation": {
@@ -74,13 +71,13 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "http://tenant.domain.com/api/v1/users/1/relationships/organisation",
-                    "related": "http://tenant.domain.com/api/v1/users/1/organisation"
+                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/organisation",
+                    "related": "https://tenant.domain.com/api/v1/users/1/organisation"
                 }
             }
         },
         "links": {
-            "self": "http://tenant.domain.com/api/v1/users/1"
+            "self": "https://tenant.domain.com/api/v1/users/1"
         }
     }
 }
