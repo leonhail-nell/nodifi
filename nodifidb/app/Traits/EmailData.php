@@ -10,11 +10,11 @@ trait EmailData
         $role = isset($user->role) ? $user->role->name : "staff";
 
         switch ($role) {
-            case 'staff':
+            case 'applicant':
                 return 'emails/templates/users/applicant/welcome';
                 break;
             default:
-                return 'emails/templates/users/applicant/welcome';
+                return 'emails/templates/users/staff/welcome';
                 break;
         }
 
@@ -26,14 +26,13 @@ trait EmailData
         $user = $data->user;
 
         $user_details = [
-            'name' => $user->name,
-            'phone' => $user->phone,
+            'username' => $user->username,
             'email' => $user->email
         ];
 
         $data = [
             'title' => $title,
-            'user_details' => $user_details
+            'user-details' => $user_details
         ];
         
         return $data;
@@ -41,7 +40,7 @@ trait EmailData
     
     public function completedApp($data)
     {
-        // $title = 'Application Form Received';
+        $title = 'Application Form Received';
         // $application = $data->application;
 
         // $applicant_details = [
@@ -50,10 +49,10 @@ trait EmailData
         //     'email' => $application->email
         // ];
 
-        // $data = [
-        //     'title' => $title,
+        $data = [
+            'title' => $title,
         //     'applicant_details' => $applicant_details
-        // ];
+        ];
         
         return $data;
     }

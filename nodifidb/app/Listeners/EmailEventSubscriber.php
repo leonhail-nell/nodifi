@@ -24,6 +24,7 @@ class EmailEventSubscriber implements ShouldQueue
     {
         $emailData = [
             'to' => 'vianca.aquino@positivegroup.com.au',//$event->user->email,
+            'cc' => 'mary.tapar@positivelendingsolutions.com.au',
             'subject' => "Welcome to Nodifi (Created App)", //should I get the Partner Name?
             'body' => $this->completedApp($event),
             'template' => "welcome",
@@ -59,12 +60,12 @@ class EmailEventSubscriber implements ShouldQueue
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
         $emailData = [
-            'to' =>'mary.tapar@positivelendingsolutions.com.au',
+            'to' => 'vianca.aquino@positivegroup.com.au',
+            'cc' => 'mary.tapar@positivelendingsolutions.com.au',
             'subject' => "Welcome to " . $organisation,
             'body' =>  $this->registeredUser($event),
             'template' => $this->getWelcomeEmailTemplate($user)
             // 'attachment' => [],
-            // "cc" => "mjatapar@gmail.com",
             // "sender" => "mjatapar896@gmail.com"
         ];
 
