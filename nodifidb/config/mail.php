@@ -59,6 +59,41 @@ return [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
+    
+    'to' => [
+        'admin' => [
+            [
+                'address' => 'chris.sims@positive.group.com.au',
+                'name' => 'Chris Sims',
+            ],
+        ],
+        'sales_support' => [
+            [
+                'address' => 'tim.wells@positive.group.com.au',
+                'name' => 'Tim Wells',
+            ],
+        ],
+        'web_support' => [
+            [
+                'address' => 'joy.tapar@positive.group.com.au',
+                'name' => 'Joy',
+            ],
+            [
+                'address' => 'vianca.aquino@positivegroup.com.au',
+                'name' => 'Vianca',
+            ],
+        ],
+        'salesforce_support' => [
+            [
+                'address' => 'jesfer.baculod@positive.group.com.au',
+                'name' => 'Jesfer',
+            ],
+            [
+                'address' => 'rex.david@positive.group.com.au',
+                'name' => 'Rex',
+            ],
+        ],
+    ],
 
     /*
     |--------------------------------------------------------------------------
