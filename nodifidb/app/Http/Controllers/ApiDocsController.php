@@ -62,6 +62,10 @@ class ApiDocsController extends Controller
 			    	'url'		=> "introduction",
 				],
 			    [
+			    	'label'		=> "Authentication",
+			    	'url'		=> "authentication",
+				],
+			    [
 			    	'label'		=> "Resources",
 			    	'url'		=> "resources",
 				],
