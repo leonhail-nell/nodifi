@@ -27,14 +27,9 @@
 
 <div class="container-fluid">
   <div class="row">
-    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse">
-      <div class="sidebar-sticky sticky-top pt-3">
-	    
-	    {{-- <div class="logo"></div> --}}
-	    	
-	    <div class="sidebar-content">
-		    
-	    	
+    <nav id="sidebarMenu" class="col-md-3 col-lg-3 d-md-block bg-dark sidebar collapse min-vh-100 position-fixed">
+      <div class="py-3">
+	    <div class="sidebar-content overflow-auto vh-100 no-gutters px-3">
 		    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
 	          <span>Getting Started</span>
 	          <a class="d-flex align-items-center text-muted" href="#" aria-label="Add a new report">
@@ -129,7 +124,7 @@
       </div>
     </nav>
 
-    <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-md-5">
+    <main role="main" class="col-md-9 ml-sm-auto col-lg-9 px-md-5">
 	  
 		<h1>Nodifi API<span class="version">1.0.0</span></h1>
 		  
