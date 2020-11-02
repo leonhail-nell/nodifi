@@ -2,21 +2,22 @@
     "data": {
         "type": "expenses",
         "attributes": {
-            "expense-group": "Other Loans",
-            "payment-amount": 15769.106897694,
-            "payment-frequency": "Monthly",
-            "financial-institution": "Private Source",
+            "expense-group": "Property Investment",
+            "payment-amount": 6850642.32843,
+            "payment-frequency": "Fortnightly",
+            "financial-institution": "Liberty",
             "other-institution": "Must be filled if Financial Institution is 'Other'",
-            "living-food-and-clothing": 29741.40119,
-            "living-transport": 6873.35,
-            "living-utilities-and-rates": 39222512.93,
-            "living-lifestyle": 157999003.171637,
-            "living-tv-and-communications": 655091.2019434,
-            "living-child-care-fees": 19917916.77308,
-            "living-family-maintenance": 5122.4755,
-            "living-insurance": 79335466.6,
-            "living-education": 6.00275,
-            "living-other-living-expenses": 1672035.4104015802
+            "to-be-paid-out": "No",
+            "living-food-and-clothing": 121.6,
+            "living-transport": 2342.2891,
+            "living-utilities-and-rates": 5,
+            "living-lifestyle": 131667009.9767,
+            "living-tv-and-communications": 222055011.134,
+            "living-child-care-fees": 3.33,
+            "living-family-maintenance": 595.35123835,
+            "living-insurance": 5886268.08862,
+            "living-education": 94.63,
+            "living-other-living-expenses": 3686396.2855676
         },
         "relationships": {
             "application": {
@@ -82,7 +83,7 @@
             "kind": {
                 "data": {
                     "type": "kinds",
-                    "id": "3-2"
+                    "id": "13-4"
                 }
             }
         }

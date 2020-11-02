@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * * THIS WAS ONLY USED TO GENERATED API REQUEST AND RESPONSE PAYLOAD (POST/PATCH) FOR THE API DOCS
+ * * Maybe modified to an actual test in the future
+ */
+
 namespace Tests\Feature\Api;
 
 use Tests\ApiTestCase;
@@ -47,7 +52,7 @@ class CRUDTest extends ApiTestCase
 
     public function testScenario()
     {
-        $resources = ['incomes']; // * Change this to the FAM resource
+        $resources = ['expenses']; // * Change this to the FAM resource
         $this->description("Generates request body and response body");
 
         foreach($resources as $resource)
@@ -132,6 +137,7 @@ class CRUDTest extends ApiTestCase
         }, $relatedBlacklist);
 
         $relatedBlacklist = array_merge($relatedBlacklist, $pluralized);
+
 
         $related = Resources::getRelated($this->resource);
         $related = array_filter($related, function($value, $key) use ($relatedBlacklist) {

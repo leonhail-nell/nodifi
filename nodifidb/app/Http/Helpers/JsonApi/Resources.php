@@ -12,6 +12,7 @@ use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Neomerx\JsonApi\Exceptions\JsonApiException;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 class Resources
 {
@@ -116,6 +117,15 @@ class Resources
 
     static function getTable($name) {
         return self::getModel($name)->getTable();
+    }
+
+    static function getResourceFromRelationship($resource, $relationship)
+    {
+        $resourceInstance = self::getModel($resource);
+        $classBasename = class_basename($resourceInstance->{$relationship}()->getRelated());
+        $relatedResource = strtolower(Str::plural($classBasename));
+
+        return $relatedResource;
     }
 
     static function getFieldName($name, $field)

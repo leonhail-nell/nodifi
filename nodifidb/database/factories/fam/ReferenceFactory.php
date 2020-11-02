@@ -11,7 +11,7 @@ $factory->define(Reference::class, function (Faker $faker) {
         'name'          => $faker->name,
         'business_name' => $faker->name,
         'email'         => $faker->email,
-        'is_business'   => $faker->randomElement(['yes', 'no']),
+        'is_business'   => $faker->randomElement(config('values.boolean')),
         'phone'         => $faker->phoneNumber,
         'date'          => $faker->date(),
         'relationship'  => $faker->randomElement(config('values.relationships')),

@@ -3,24 +3,24 @@
         "type": "expenses",
         "id": "1",
         "attributes": {
-            "expense-group": "Other Loans",
-            "payment-amount": 15769.106897694,
-            "payment-frequency": "Monthly",
-            "financial-institution": "Private Source",
+            "expense-group": "Property Investment",
+            "payment-amount": 6850642.32843,
+            "payment-frequency": "Fortnightly",
+            "financial-institution": "Liberty",
             "other-institution": "Must be filled if Financial Institution is 'Other'",
-            "to-be-paid-out": null,
-            "living-food-and-clothing": 29741.40119,
-            "living-transport": 6873.35,
-            "living-utilities-and-rates": 39222512.93,
-            "living-lifestyle": 157999003.17164,
-            "living-tv-and-communications": 655091.2019434,
-            "living-child-care-fees": 19917916.77308,
-            "living-family-maintenance": 5122.4755,
-            "living-insurance": 79335466.6,
-            "living-education": 6.00275,
-            "living-other-living-expenses": 1672035.4104016,
-            "created-at": "2020-11-02 05:48:30",
-            "updated-at": "2020-11-02 05:48:30"
+            "to-be-paid-out": "No",
+            "living-food-and-clothing": 121.6,
+            "living-transport": 2342.2891,
+            "living-utilities-and-rates": 5,
+            "living-lifestyle": 131667009.9767,
+            "living-tv-and-communications": 222055011.134,
+            "living-child-care-fees": 3.33,
+            "living-family-maintenance": 595.35123835,
+            "living-insurance": 5886268.08862,
+            "living-education": 94.63,
+            "living-other-living-expenses": 3686396.2855676,
+            "created-at": "2020-11-02 14:12:59",
+            "updated-at": "2020-11-02 14:12:59"
         },
         "relationships": {
             "application": {
@@ -29,8 +29,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/application",
-                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/application"
+                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/application",
+                    "related": "http://tenant.domain.com/api/v1/expenses/1/application"
                 }
             },
             "businesses": {
@@ -45,8 +45,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/businesses",
-                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/businesses"
+                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/businesses",
+                    "related": "http://tenant.domain.com/api/v1/expenses/1/businesses"
                 }
             },
             "people": {
@@ -61,8 +61,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/people",
-                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/people"
+                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/people",
+                    "related": "http://tenant.domain.com/api/v1/expenses/1/people"
                 }
             },
             "address": {
@@ -71,8 +71,8 @@
                     "id": "1"
                 },
                 "links": {
-                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/address",
-                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/address"
+                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/address",
+                    "related": "http://tenant.domain.com/api/v1/expenses/1/address"
                 }
             },
             "assets": {
@@ -87,8 +87,8 @@
                     }
                 ],
                 "links": {
-                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/assets",
-                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/assets"
+                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/assets",
+                    "related": "http://tenant.domain.com/api/v1/expenses/1/assets"
                 }
             },
             "liabilities": {
@@ -103,30 +103,30 @@
                     }
                 ],
                 "links": {
-                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/liabilities",
-                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/liabilities"
+                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/liabilities",
+                    "related": "http://tenant.domain.com/api/v1/expenses/1/liabilities"
                 }
             },
             "kind": {
                 "data": {
                     "type": "kinds",
-                    "id": "3-2"
+                    "id": "13-4"
                 },
                 "links": {
-                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/kind",
-                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/kind"
+                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/kind",
+                    "related": "http://tenant.domain.com/api/v1/expenses/1/kind"
                 }
             },
             "validations": {
                 "data": [],
                 "links": {
-                    "self": "http://phpunit.nodifidb.test/api/v1/expenses/1/relationships/validations",
-                    "related": "http://phpunit.nodifidb.test/api/v1/expenses/1/validations"
+                    "self": "http://tenant.domain.com/api/v1/expenses/1/relationships/validations",
+                    "related": "http://tenant.domain.com/api/v1/expenses/1/validations"
                 }
             }
         },
         "links": {
-            "self": "http://phpunit.nodifidb.test/api/v1/expenses/1"
+            "self": "http://tenant.domain.com/api/v1/expenses/1"
         }
     }
 }

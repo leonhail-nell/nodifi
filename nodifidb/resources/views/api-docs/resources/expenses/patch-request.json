@@ -3,21 +3,22 @@
         "type": "expenses",
         "id": "1",
         "attributes": {
-            "expense-group": "Other Expense",
-            "payment-amount": 451840.0665019,
+            "expense-group": "Other Loans",
+            "payment-amount": 453463393.85228,
             "payment-frequency": "Fortnightly",
-            "financial-institution": "The Rock",
+            "financial-institution": "Pepper",
             "other-institution": "Must be filled if Financial Institution is 'Other'",
-            "living-food-and-clothing": 105487866.329,
-            "living-transport": 3009863.5144664655,
-            "living-utilities-and-rates": 1.965546423,
-            "living-lifestyle": 38027.32494238,
-            "living-tv-and-communications": 367241808,
-            "living-child-care-fees": 361962.041479,
-            "living-family-maintenance": 3.36,
-            "living-insurance": 6.26907128,
-            "living-education": 1254.582599,
-            "living-other-living-expenses": 1687.11729
+            "to-be-paid-out": "Yes",
+            "living-food-and-clothing": 81272.166005,
+            "living-transport": 3161634.52,
+            "living-utilities-and-rates": 3.966,
+            "living-lifestyle": 118633,
+            "living-tv-and-communications": 99.89,
+            "living-child-care-fees": 26777189.029,
+            "living-family-maintenance": 0.853445433,
+            "living-insurance": 4483853.7,
+            "living-education": 35917.506526,
+            "living-other-living-expenses": 7.76
         },
         "relationships": {
             "application": {
@@ -83,7 +84,7 @@
             "kind": {
                 "data": {
                     "type": "kinds",
-                    "id": "3-2"
+                    "id": "13-4"
                 }
             }
         }
