@@ -43,7 +43,7 @@ $factory->define(Person::class, function (Faker $faker) {
         'drivers_licence_expiry'           => $faker->date(),
         'passport_number'                  => $faker->isbn13,
         'passport_expiry'                  => $faker->date(),
-        'gender'                           => $faker->randomDigit, // why is diz integer lol
+        'gender'                           => $faker->randomElement(['Male', 'Female']),
         'credit_status'                    => $faker->word,
     ];
 });
