@@ -18,9 +18,7 @@
             "living-family-maintenance": 595.35123835,
             "living-insurance": 5886268.08862,
             "living-education": 94.63,
-            "living-other-living-expenses": 3686396.2855676,
-            "created-at": "2020-11-02 14:12:59",
-            "updated-at": "2020-11-02 14:12:59"
+            "living-other-living-expenses": 3686396.2855676
         },
         "relationships": {
             "application": {

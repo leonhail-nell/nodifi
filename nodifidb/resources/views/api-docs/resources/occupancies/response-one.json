@@ -7,9 +7,7 @@
             "end-date": "2007-11-24",
             "residential-situation": "Asperiores a veritatis sit.",
             "occupancy-situation": "Previous",
-            "estimated-term-in-months": 10,
-            "created-at": "2020-11-02 13:24:07",
-            "updated-at": "2020-11-02 13:24:07"
+            "estimated-term-in-months": 10
         },
         "relationships": {
             "application": {

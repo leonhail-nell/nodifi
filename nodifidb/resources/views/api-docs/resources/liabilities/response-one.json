@@ -14,9 +14,7 @@
             "loan-account-number": "45025204",
             "mortgage-structure": "Total Term",
             "other-institution": "Lilly Torphy",
-            "to-be-paid-out": null,
-            "created-at": "2020-11-02 13:15:52",
-            "updated-at": "2020-11-02 13:15:52"
+            "to-be-paid-out": null
         },
         "relationships": {
             "application": {

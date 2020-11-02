@@ -4,9 +4,7 @@
         "id": "1",
         "attributes": {
             "name": "Prof. Royce Schaefer DDS",
-            "slug": "quis-quas-veniam-voluptas-qui-qui-dignissimos-et",
-            "created-at": "2020-11-02 06:17:25",
-            "updated-at": "2020-11-02 06:17:25"
+            "slug": "quis-quas-veniam-voluptas-qui-qui-dignissimos-et"
         },
         "relationships": {
             "users": {

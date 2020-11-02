@@ -7,9 +7,7 @@
             "password": "@V2>DHC!#o",
             "email": "augustine80@smitham.biz",
             "email-verified-at": "1986-12-26 02:15:26",
-            "remember-token": "yes",
-            "created-at": "2020-11-02 13:56:11",
-            "updated-at": "2020-11-02 13:56:11"
+            "remember-token": "yes"
         },
         "relationships": {
             "created-applications": {

@@ -5,9 +5,7 @@
         "attributes": {
             "name": "Company",
             "resource": "loans",
-            "deactivated-at": null,
-            "created-at": "2020-11-02 13:58:47",
-            "updated-at": "2020-11-02 13:58:47"
+            "deactivated-at": null
         },
         "relationships": {
             "loans": {

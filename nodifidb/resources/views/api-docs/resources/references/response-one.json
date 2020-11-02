@@ -9,9 +9,7 @@
             "is-business": "yes",
             "phone": "875-581-2845 x24527",
             "date": "2020-10-19",
-            "relationship": "Landlord - Private",
-            "created-at": "2020-11-02 13:43:18",
-            "updated-at": "2020-11-02 13:43:18"
+            "relationship": "Landlord - Private"
         },
         "relationships": {
             "application": {

@@ -28,9 +28,7 @@
             "body-type": "nostrum",
             "colour": "red",
             "odometer": 5,
-            "hours": 7,
-            "created-at": "2020-11-02 13:26:00",
-            "updated-at": "2020-11-02 13:26:00"
+            "hours": 7
         },
         "relationships": {
             "application": {

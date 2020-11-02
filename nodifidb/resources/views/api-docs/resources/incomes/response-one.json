@@ -40,9 +40,7 @@
             "start-date": "2020-06-29",
             "estimated-term-in-months": 5,
             "estimated-gap-before-in-weeks": 23,
-            "work-allowance-net-monthly": 0.93,
-            "created-at": "2020-11-02 13:13:03",
-            "updated-at": "2020-11-02 13:13:03"
+            "work-allowance-net-monthly": 0.93
         },
         "relationships": {
             "application": {
