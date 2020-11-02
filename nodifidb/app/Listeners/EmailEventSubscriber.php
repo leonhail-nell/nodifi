@@ -129,7 +129,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $events->listen(
             ApplicationSubmitted::class,
-            'App\Listeners\EmailEventSubscriber@sendCompletedFlowSalesforceSupportEmail'
+            'App\Listeners\EmailEventSubscriber@sendCompletedFlowSalesSupportEmail'
         );
 
         $events->listen(
