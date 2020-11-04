@@ -121,7 +121,7 @@ class JsonApiController extends JAC
 
         $famResources = [
             'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
-            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
+            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts', 'validations'
         ];
 
         if ($isApplicationResource || in_array($resource->type(), $famResources))
@@ -173,9 +173,10 @@ class JsonApiController extends JAC
 
         $authUser = Auth::user();
 
+        $isCreator = $application->creator()->first()->id == $authUser->id;
         $isAppUser = $application->users()->where('users.id', $authUser->id)->exists();
 
-        if ($isAppUser || $authUser->hasRole('Admin')) {
+        if ($isCreator || $isAppUser || $authUser->hasRole('Admin')) {
             return true;
         } else {
             throw new AuthorizationException('Forbidden Access', 403);
