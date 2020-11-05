@@ -41,6 +41,14 @@ return [
             'retry_after' => 90,
             'connection' => 'central'
         ],
+        
+        'central' => [
+            'driver' => 'database',
+            'table' => 'jobs',
+            'queue' => 'default',
+            'retry_after' => 90,
+            'central' => true,
+        ],
 
         'beanstalkd' => [
             'driver' => 'beanstalkd',
@@ -81,8 +89,9 @@ return [
     */
 
     'failed' => [
-        'database' => env('DB_CONNECTION', 'mysql'),
-        'table' => 'failed_jobs',
+        // 'database' => env('QUEUE_CONNECTION', 'mysql'),
+        'database' => 'central',
+        'table' => 'failed_jobs'
     ],
 
 ];
