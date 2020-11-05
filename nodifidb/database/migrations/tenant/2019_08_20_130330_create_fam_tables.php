@@ -128,8 +128,8 @@ class CreateFamTables extends Migration
             $table->string('quoted_payment_terms', 50)->nullable();
             $table->double('quoted_naf', 10)->nullable();
             $table->double('quoted_balloon', 10)->nullable();
-            $table->integer('quoted_base_rate')->nullable();
-            $table->integer('quoted_customer_rate')->nullable();
+            $table->double('quoted_base_rate')->nullable();
+            $table->double('quoted_customer_rate')->nullable();
             $table->double('quoted_broker_commission_inc_gst', 10)->nullable();
             $table->double('quoted_bank_fees', 10)->nullable();
             $table->double('quoted_broker_fee', 10)->nullable();
@@ -172,7 +172,7 @@ class CreateFamTables extends Migration
             $table->date('drivers_licence_expiry')->nullable();
             $table->string('passport_number', 100)->nullable();
             $table->date('passport_expiry')->nullable();
-            $table->integer('gender')->nullable();
+            $table->string('gender')->nullable();
             $table->string('credit_status', 255)->nullable();
             $table->timestamps();
         });

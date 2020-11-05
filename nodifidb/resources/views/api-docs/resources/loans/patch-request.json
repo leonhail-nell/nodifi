@@ -1,0 +1,65 @@
+{
+    "data": {
+        "type": "loans",
+        "id": "1",
+        "attributes": {
+            "lead-purpose": "Car Loan",
+            "lead-loan-amount": 50000,
+            "client-ideal-repayment": 300,
+            "requested-payment-frequency": "Weekly",
+            "quoted-lender-selection": "ANZ",
+            "quoted-term-months": 12,
+            "quoted-monthly-payments": 3,
+            "quoted-payment-terms": "Value",
+            "quoted-naf": 1000,
+            "quoted-balloon": 1000,
+            "quoted-base-rate": 3,
+            "quoted-customer-rate": 3,
+            "quoted-broker-commission-inc-gst": 333.44,
+            "quoted-bank-fees": 1200,
+            "quoted-broker-fee": 300,
+            "quoted-account-fee": 300,
+            "submission-comments": "This is a submission.",
+            "sale-type": "Private Sale",
+            "sum-purchase-price": 45000
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "child-parts": {
+                "data": [
+                    {
+                        "type": "parts",
+                        "id": "1"
+                    },
+                    {
+                        "type": "parts",
+                        "id": "2"
+                    }
+                ]
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "1"
+                }
+            },
+            "validations": {
+                "data": [
+                    {
+                        "type": "validations",
+                        "id": "1"
+                    },
+                    {
+                        "type": "validations",
+                        "id": "2"
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -13,11 +13,11 @@ $factory->define(Liability::class, function (Faker $faker) {
         'credit_limit'          => $faker->randomFloat(),
         'description_other'     => $faker->sentence(),
         'end_date'              => $faker->date(),
-        'financial_institution' => $faker->name,
+        'financial_institution' => $faker->randomElement(config('values.financial_institutions')),
         'interest_rate'         => $faker->randomFloat(),
         'liability_description' => $faker->sentence(),
         'loan_account_number'   => $faker->ean8,
-        'mortgage_structure'    => $faker->sentence(),
+        'mortgage_structure'    => $faker->randomElement(config('values.mortgage_structures')),
         'other_institution'     => $faker->name,
         'to_be_paid_out'        => $faker->randomElement(['yes', 'no']),
     ];

@@ -1,0 +1,126 @@
+{
+    "data": {
+        "type": "addresses",
+        "id": "1",
+        "attributes": {
+            "street-number": "45",
+            "street-name": "Richmond",
+            "street-type": "Road",
+            "suburb": "Westbourne Park",
+            "state": "South Australia",
+            "postcode": "5041",
+            "country": "Australia"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/application",
+                    "related": "https://tenant.domain.com/api/v1/addresses/1/application"
+                }
+            },
+            "assets": {
+                "data": [
+                    {
+                        "type": "assets",
+                        "id": "1"
+                    },
+                    {
+                        "type": "assets",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/assets",
+                    "related": "https://tenant.domain.com/api/v1/addresses/1/assets"
+                }
+            },
+            "businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "businesses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/businesses",
+                    "related": "https://tenant.domain.com/api/v1/addresses/1/businesses"
+                }
+            },
+            "expenses": {
+                "data": [
+                    {
+                        "type": "expenses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "expenses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/expenses",
+                    "related": "https://tenant.domain.com/api/v1/addresses/1/expenses"
+                }
+            },
+            "incomes": {
+                "data": [
+                    {
+                        "type": "incomes",
+                        "id": "1"
+                    },
+                    {
+                        "type": "incomes",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/incomes",
+                    "related": "https://tenant.domain.com/api/v1/addresses/1/incomes"
+                }
+            }
+            "occupancies": {
+                "data": [
+                    {
+                        "type": "occupancies",
+                        "id": "1"
+                    },
+                    {
+                        "type": "occupancies",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/occupancies",
+                    "related": "https://tenant.domain.com/api/v1/addresses/1/occupancies"
+                }
+            },
+            "references": {
+                "data": [
+                    {
+                        "type": "references",
+                        "id": "1"
+                    },
+                    {
+                        "type": "references",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/references",
+                    "related": "https://tenant.domain.com/api/v1/addresses/1/references"
+                }
+            }
+        },
+        "links": {
+            "self": "https://tenant.domain.com/api/v1/addresses/1"
+        }
+    }
+}
