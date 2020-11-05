@@ -3,22 +3,22 @@
 namespace App\Events\Application;
 
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 
 class Submitted
 {
-    public $user, $application, $event_name;
+    public $user, $application;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($user, $application, $event_name)
+    public function __construct($application)
     {
-        Log::info('EVENT application created', ['user' => $user]);
-        $this->user = $user;
+        Log::info('EVENT application submitted', ['application' => $application]);
         $this->application = $application;
-        $this->event_name = $event_name;
+        $this->user = Auth::User();
     }
 
 }

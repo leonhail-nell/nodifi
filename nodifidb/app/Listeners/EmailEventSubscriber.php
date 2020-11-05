@@ -11,29 +11,75 @@ use App\Events\User\Registered as UserRegistered;
 use App\Events\User\Login as NewUserLoggedIn;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\EmailController;
-use App\Traits\EmailContent;
+use App\Traits\EmailData;
+use App\Models\Application\Application;
 
 class EmailEventSubscriber implements ShouldQueue
 {
-    use EmailContent;
+    use EmailData;
 
     /**
      * Handle application submitted events.
      */
     public function sendCreatedAppEmail($event)
     {
+        $user = $event->user;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+        $emailData = [
+            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'subject' => 'Welcome to your '. $organisation .' finance application',
+            'body' => $event->application,
+            'template' => $this->getEmailTempalate('created.app.applicant')
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+        
         Log::info('LISTEN sendCreatedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
     }
 
     /**
      * Handle application submitted events.
      */
-    public function sendSubmittedAppEmail($event)
+    public function sendCompletedFlowSalesSupportEmail($event)
     {
-        //WE'LL DISCUSS WITH DAVE WHEN THIS BEING CALLED
+        $user = $event->user;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+        $emailData = [
+            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'subject' => $organisation . " Application Form Completed",
+            'body' => $this->getsubmittedAppEmailBody($event, "Salesforce Support"),
+            'template' => $this->getEmailTempalate('submitted.app.sales')
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
         Log::info('LISTEN sendSubmittedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
+    }
 
+    /**
+     * Handle application submitted events.
+     */
+    public function sendCompletedFlowSalesforceSupportEmail($event)
+    {
 
+        $user = $event->user;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+        $emailData = [
+            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'subject' => $organisation . " Application Form Completed",
+            'body' => $this->getsubmittedAppEmailBody($event, "Salesforce Support"),
+            'template' => $this->getEmailTempalate('submitted.app.sf')
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
+        Log::info('LISTEN sendSubmittedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
     }
 
     /**
@@ -41,14 +87,24 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function sendUserWelcomeEmail($event)
     {
+
+        $user = $event->user;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+        $eventRole = 'welcome.staff';
+
+        if (isset($user->role)) {
+
+            if ($user->role->name == 'Applicant') {
+                $eventRole = 'welcome.applicant';
+            }
+        }
+
         $emailData = [
-            'to' => $event->user->email,//'mary.tapar@positivelendingsolutions.com.au',
-            'subject' => "Welcome to Nodifi", //should I get the Partner Name?
-            'body' => $event->user,
-            'template' => "welcome",
-            // 'attachment' => [],
-            // "cc" => "mjatapar@gmail.com",
-            // "sender" => "mjatapar896@gmail.com"
+            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'subject' => "Welcome to " . $organisation,
+            'body' =>  $this->getregisteredUserEmailBody($event),
+            'template' => $this->getEmailTempalate($eventRole)
         ];
 
         $email = new EmailController((object) $emailData);
@@ -57,7 +113,7 @@ class EmailEventSubscriber implements ShouldQueue
         Log::info('LISTEN sendUserWelcomeEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
 
     }
-
+    
 
     /**
      * Register the listeners for the subscriber.
@@ -73,7 +129,12 @@ class EmailEventSubscriber implements ShouldQueue
 
         $events->listen(
             ApplicationSubmitted::class,
-            'App\Listeners\EmailEventSubscriber@sendSubmittedAppEmail'
+            'App\Listeners\EmailEventSubscriber@sendCompletedFlowSalesSupportEmail'
+        );
+
+        $events->listen(
+            ApplicationSubmitted::class,
+            'App\Listeners\EmailEventSubscriber@sendCompletedFlowSalesforceSupportEmail'
         );
 
         $events->listen(
