@@ -12,6 +12,6 @@ class JobsTestController extends Controller
 {
     public function index()
     {
-        dispatch(new QueueJob())->onConnection('central');
+        dispatch(new QueueJob());
     }
 }
