@@ -109,73 +109,77 @@ class JsonApiController extends JAC
 
     private function canAccess($request, $record = null)
     {
-        $accessible = true;
-
         if (RouteHelpers::isCLI()) {
-            return $accessible;
+            return true;
         }
 
         $resource = new RequestResource($request);
-
-        $isApplicationResource = $resource->type() == 'applications';
 
         $famResources = [
             'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
             'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
         ];
 
-        if ($isApplicationResource || in_array($resource->type(), $famResources))
+        if ($resource->type() == 'applications')
         {
-            if ($resource->resourceMethod() == 'create')
+            if ($resource->requestMethod() == 'create')
             {
-                if ($isApplicationResource)
-                {
-                    // auto allow creation of application
-                    try {
-                        $this->authenticate(); return;
-                    }
-                    catch(\Illuminate\Auth\AuthenticationException $ex) {
-                        return Auth::guest();
-                    }
+                // auto allow creation of application
+                try {
+                    $this->authenticate(); return;
                 }
-                else {
-                    $application = $resource->relationships('application');
+                catch(\Illuminate\Auth\AuthenticationException $ex) {
+                    return Auth::guest();
+                }
+            }
 
-                    if (empty($application)) {
-                        abort(400, 'Must be related to an application.');
-                    } else {
-                        list($applicationType, $id) = array_pop($application);
-                        $application = Resources::getClass($applicationType)::find($id);
-                    }
+            $application = $record;
+
+            $this->authenticateApp($application);
+        }
+        else if (in_array($resource->type(), $famResources))
+        {
+            if ($resource->requestMethod() == 'create')
+            {
+                $application = $resource->relationships('application');
+
+                if (empty($application)) {
+                    abort(400, 'Must be related to an application.');
+                } else {
+                    list($applicationType, $id) = array_pop($application);
+                    $application = Resources::getClass('applications')::find($id);
                 }
             }
             else {
-                $application = $isApplicationResource ? $record : $record->application()->first();
+                $application = $record->application()->first();
             }
 
-            if ($application && $application->users()->exists()) {
-                $this->authenticateApp($application);
-            }
+            $this->authenticateApp($application);
         }
         else {
             // need to authenticate if not fam resources
             $this->authenticate();
         }
 
-        return $accessible;
+        return true;
     }
 
-    private function authenticateApp($application = null)
+    private function authenticateApp($application)
     {
-        $this->authenticate();
+        // if application DOESNT have BOTH creator and users.
+        // it is a guest application. it and it's resources are publicly accessible
+        if ($application->creator()->doesntExist() && $application->users()->doesntExist()) {
+            return true;
+        }
 
-        if (is_null($application)) return;
+        $this->authenticate();
 
         $authUser = Auth::user();
 
+        $isAppCreator = $application->creator()->first()->id == $authUser->id;
         $isAppUser = $application->users()->where('users.id', $authUser->id)->exists();
 
-        if ($isAppUser || $authUser->hasRole('Admin')) {
+        if ($isAppCreator || $isAppUser || $authUser->hasRole('Admin')) {
             return true;
         } else {
             throw new AuthorizationException('Forbidden Access', 403);
