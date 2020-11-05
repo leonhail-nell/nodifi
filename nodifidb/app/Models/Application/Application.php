@@ -5,6 +5,9 @@ namespace App\Models\Application;
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
+use App\Events\Application\Created;
+use App\Events\Application\Updated;
+use App\Models\Flex\Step;
 
 class Application extends Model
 {
@@ -52,6 +55,12 @@ class Application extends Model
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
+
+    //events
+    protected $dispatchesEvents  = [
+        'created' => Created::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
+        'updated' => Updated::class,
+    ];
 
     /*
      * ****************************************
@@ -448,4 +457,28 @@ class Application extends Model
 
         return $primaryApplicant;
     }
+
+    public static function createdEvent()
+    {
+        return 'applications.created';
+    }
+
+    public static function updatedEvent()
+    {
+        return 'applications.updated';
+    }
+
+    public function getlastFlowStep()
+    {
+        $flowStatus = $this->flowStatuses->first();
+        $flow = $flowStatus->flow;
+
+        $last_step = Step::where('flow_id',$flow->id)->max('index');
+
+        if ($last_step) {
+            return $last_step;
+        }
+
+    }
+
 }
