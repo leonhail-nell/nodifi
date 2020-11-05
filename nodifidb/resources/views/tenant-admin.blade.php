@@ -166,7 +166,9 @@
 				                </h1>
 			                </td>
 			                <td style="text-align: right;">
-				                <a style="font-size: 18px; font-weight:bold;" href="docs" >View Docs</a>
+				                <a style="font-size: 18px; font-weight:bold;" href="docs" >Docs</a>
+				                &nbsp;&nbsp;|&nbsp;&nbsp;
+				                <a style="font-size: 18px; font-weight:bold;" href="api/docs/v1" >API Docs</a>
 			                </td>
 		                </tr>
 	                </table>

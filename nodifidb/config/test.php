@@ -166,7 +166,6 @@ return [
 			],
 			'references' => [
 				'application' => 'applications',
-				'person' => 'people',
 				'address' => 'addresses',
 			],
 			'users' => [

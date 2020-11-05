@@ -1,0 +1,103 @@
+{
+    "data": {
+        "type": "kinds",
+        "id": "2-2",
+        "attributes": {
+            "name": "Company",
+            "resource": "loans",
+            "deactivated-at": null
+        },
+        "relationships": {
+            "loans": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/loans",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/loans"
+                }
+            },
+            "people": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/people",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/people"
+                }
+            },
+            "businesses": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/businesses",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/businesses"
+                }
+            },
+            "purchases": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/purchases",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/purchases"
+                }
+            },
+            "assets": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/assets",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/assets"
+                }
+            },
+            "liabilities": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/liabilities",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/liabilities"
+                }
+            },
+            "incomes": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/incomes",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/incomes"
+                }
+            },
+            "expenses": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/expenses",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/expenses"
+                }
+            },
+            "references": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/references",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/references"
+                }
+            },
+            "parts": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/parts",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/parts"
+                }
+            },
+            "children": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/children",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/children"
+                }
+            },
+            "parent": {
+                "data": {
+                    "type": "kinds",
+                    "id": "2-1"
+                },
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/parent",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/parent"
+                }
+            }
+        },
+        "links": {
+            "self": "http://tenant.domain.com/api/v1/kinds/2-2"
+        }
+    }
+}

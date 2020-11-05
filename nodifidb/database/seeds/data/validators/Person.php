@@ -1160,7 +1160,7 @@ return [
         "field_id" => "4-25", // gender"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "integer"
+            "rule" => "in:" . implode(',', config('values.genders'))
         ]
     ],
     [

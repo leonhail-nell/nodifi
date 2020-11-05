@@ -577,4 +577,8 @@ return [
         '977',
         '988',
     ],
+    'genders' => [
+        'Male',
+        'Female'
+    ]
 ];
