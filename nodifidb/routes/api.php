@@ -32,6 +32,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     // Auth : Logout
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
+    // Auth : Forgot Password
+    Route::post('/api/v1/password/forgot-password', 'Auth\ForgotPasswordController@forgotPassword');
+    Route::get('/api/v1/password/reset-form', 'Auth\ResetPasswordController@showForm')->name('password.reset');
+    Route::post('/api/v1/password/reset', 'Auth\ResetPasswordController@resetPassword');
+    
     // Proxies
     if (!Helpers::isCLI()) {
         Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run'); // note: the quote proxy is also used via applications resource. See {id}/quote route
