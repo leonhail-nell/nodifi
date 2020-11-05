@@ -20,6 +20,18 @@ class JsonApiController extends JAC
     // --- HOOKS -------------------------------------------------------------------
     // https://laravel-json-api.readthedocs.io/en/latest/basics/controllers/
 
+    // runs this before the fetching all resource records
+    protected function searching($request)
+    {
+        // auto allow searching of resources, authenticate if applicable
+        try {
+            $this->authenticate(); return;
+        }
+        catch(\Illuminate\Auth\AuthenticationException $ex) {
+            return Auth::guest();
+        }
+    }
+
     // runs this before the record is created
     protected function creating($request) {
         $this->canAccess($request);

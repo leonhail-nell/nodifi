@@ -54,6 +54,25 @@ class BaseAdapter extends AbstractAdapter
      */
     protected function filter($query, Collection $filters)
     {
+        $this->queryByAuth($query);
+
         Helper::filterFields($this->resourceType, $query, $filters);
+    }
+
+    private function queryByAuth($query)
+    {
+        $related = Resources::getRelated($this->resourceType);
+        $isApplication = $this->resourceType == 'applications';
+
+        if ($isApplication || in_array('application', array_keys($related)))
+        {
+            $application = Resources::getModel('applications');
+
+            $myApps = $application->myApps();
+
+            $applicationIdField = $isApplication ? 'id' : 'application_id';
+
+            $query->whereIn($applicationIdField, $myApps->pluck('id')->toArray());
+        }
     }
 }
