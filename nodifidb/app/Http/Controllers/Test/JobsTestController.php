@@ -10,8 +10,9 @@ use App\Jobs\QueueJob;
 
 class JobsTestController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        dispatch(new QueueJob());
+        $resource = ucfirst($request->route('resource'));
+        dispatch(new QueueJob($resource));
     }
 }
