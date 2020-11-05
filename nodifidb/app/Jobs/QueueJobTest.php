@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 use App\Models\Application\Application;
 
-class QueueJob implements ShouldQueue
+class QueueJobTest implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
     

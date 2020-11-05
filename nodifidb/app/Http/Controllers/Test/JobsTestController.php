@@ -6,13 +6,13 @@ use App\Tenant;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-use App\Jobs\QueueJob;
+use App\Jobs\QueueJobTest;
 
 class JobsTestController extends Controller
 {
     public function index(Request $request)
     {
         $resource = ucfirst($request->route('resource'));
-        dispatch(new QueueJob($resource));
+        dispatch(new QueueJobTest($resource));
     }
 }
