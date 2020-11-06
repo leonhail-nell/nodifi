@@ -6,7 +6,9 @@
     - [Console Commands](/{{route}}/{{version}}/commands)
     - [Validation Engine](/{{route}}/{{version}}/validation_engine)
     - [Postman](/{{route}}/{{version}}/postman)
-    - [Reference Resources](/{{route}}/{{version}}/reference_resource)
+- ## Resources
+    - [New Resource Setup](/{{route}}/{{version}}/resources/new)
+    - [Reference Resources](/{{route}}/{{version}}/resources/reference)
 - ## JSON API
     - [Resources](/{{route}}/{{version}}/json-api/resources)
     - [Relationships](/{{route}}/{{version}}/json-api/relationships)
