@@ -6,6 +6,7 @@ use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Application\Updated as ApplicationUpdated;
 use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\User\Registered as UserRegistered;
+use App\Events\User\ForgotPassword as UserForgotPassword;
 
 use App\Http\Helpers\EventHelpers;
 
@@ -38,6 +39,11 @@ class EventLogEventSubscriber
 
         $events->listen(
             UserRegistered::class,
+            'App\Listeners\EventLogEventSubscriber@log'
+        );
+        
+        $events->listen(
+            UserForgotPassword::class,
             'App\Listeners\EventLogEventSubscriber@log'
         );
     }

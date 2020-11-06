@@ -124,6 +124,11 @@ class User extends Authenticatable
     {
         return 'users.registered';
     }
+    
+    public static function forgotPasswordEvent()
+    {
+        return 'users.forgotPassword';
+    }
 
 
 }

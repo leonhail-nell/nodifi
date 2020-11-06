@@ -62,4 +62,18 @@ class DataHelpers
 	    return $string;
     }
     
+    public static function sanitiseConfirmPasswordPayload($payload)
+    {
+        $dataArray = array();
+        
+        foreach($payload['data']['attributes'] as $key => $data){
+            if($key == "password-confirmation")
+                $key = str_replace("-","_",$key);
+            
+            $dataArray['data']['attributes'][$key] = $data;
+        }
+        
+        return $dataArray;
+    } 
+    
 }

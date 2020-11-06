@@ -16,6 +16,12 @@ trait EmailData
             case 'welcome.staff':
                 return 'emails/templates/users/staff/welcome';
                 break;
+            case 'forgot.password.applicant':
+                return 'emails/templates/users/applicant/forgot-password';
+                break;
+            case 'forgot.password.staff':
+                return 'emails/templates/users/staff/forgot-password';
+                break;
             case 'submitted.app.sales':
                 return 'emails/templates/internal/sales-support/completed-flow';
                 break;
@@ -44,6 +50,26 @@ trait EmailData
         $data = [
             'title' => $title,
             'user-details' => $user_details
+        ];
+        
+        return $data;
+    }
+    
+    public function getForgotPasswordUserEmailBody($data)
+    {
+        $title = 'Reset Your Password';
+        $user = $data->user;
+
+        $user_details = [
+            'username' => $user->username,
+            'email' => $user->email,
+        ];
+
+        $data = [
+            'title' => $title,
+            'user-details' => $user_details,
+            'token' => $data->token,
+            'url' => $data->url
         ];
         
         return $data;

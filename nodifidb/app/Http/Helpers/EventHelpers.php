@@ -29,6 +29,9 @@ class EventHelpers
             case 'App\Events\User\Registered':
                 return ['event' => $event->user::registeredEvent(), 'user_id' => $event->user->id];
                 break;
+            case 'App\Events\User\ForgotPassword':
+                return ['event' => $event->user::forgotPasswordEvent(), 'user_id' => $event->user->id];
+                break;
             default:
                 # code...
                 break;

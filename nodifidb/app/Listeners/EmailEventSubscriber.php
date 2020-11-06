@@ -9,6 +9,7 @@ use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\User\Registered as UserRegistered;
 use App\Events\User\Login as NewUserLoggedIn;
+use App\Events\User\ForgotPassword as UserForgotPassword;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\EmailController;
 use App\Traits\EmailData;
@@ -114,6 +115,38 @@ class EmailEventSubscriber implements ShouldQueue
 
     }
     
+    /**
+     * Handle user reset password events.
+     */
+    public function sendUserForgotPasswordEmail($event)
+    {
+
+        $user = $event->user;
+        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+        $eventRole = 'forgot.password.staff';
+
+        if (isset($user->role)) {
+
+            if ($user->role->name == 'Applicant') {
+                $eventRole = 'forgot.password.applicant';
+            }
+        }
+
+        $emailData = [
+            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'subject' => $organisation." Password Setup",
+            'body' =>  $this->getForgotPasswordUserEmailBody($event),
+            'template' => $this->getEmailTempalate($eventRole)
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
+        Log::info('LISTEN sendUserForgotPasswordEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
+
+    }
+    
 
     /**
      * Register the listeners for the subscriber.
@@ -140,6 +173,11 @@ class EmailEventSubscriber implements ShouldQueue
         $events->listen(
             UserRegistered::class,
             'App\Listeners\EmailEventSubscriber@sendUserWelcomeEmail'
+        );
+        
+        $events->listen(
+            UserForgotPassword::class,
+            'App\Listeners\EmailEventSubscriber@sendUserForgotPasswordEmail'
         );
     }
 }
