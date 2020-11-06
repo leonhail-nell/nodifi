@@ -294,11 +294,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasOne('space');
             $relation->hasMany('settings');
             $relation->hasMany('subscriptions');
-        });
+        })->readOnly();
 
         $api->resource('components')->relationships(function ($relation) {
             $relation->hasMany('blocks');
-        });
+        })->readOnly();
 
 
         $api->resource('flows')->relationships(function ($relation) {
@@ -307,7 +307,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('step-statuses');
             $relation->hasMany('validation-rules');
             $relation->hasMany('fields');
-        });
+        })->readOnly();
 
         $api->resource('flow-statuses')->relationships(function ($relation) {
             $relation->hasOne('application');
@@ -318,23 +318,23 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         $api->resource('layouts')->relationships(function ($relation) {
             $relation->hasMany('steps');
             $relation->hasMany('spaces');
-        });
+        })->readOnly();
 
         $api->resource('settings')->relationships(function ($relation) {
             $relation->hasOne('block');
-        });
+        })->readOnly();
 
         $api->resource('spaces')->relationships(function ($relation) {
             $relation->hasMany('blocks');
             $relation->hasMany('layouts');
-        });
+        })->readOnly();
 
         $api->resource('steps')->relationships(function ($relation) {
             $relation->hasOne('flow');
             $relation->hasOne('layout');
             $relation->hasMany('blocks');
             $relation->hasMany('statuses', 'step-statuses');
-        });
+        })->readOnly();
 
         $api->resource('step-statuses')->relationships(function ($relation) {
             $relation->hasOne('flow-status');
@@ -346,6 +346,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('subscriptions')->relationships(function ($relation) {
             $relation->hasMany('blocks');
-        });
+        })->readOnly();
     });
 });
