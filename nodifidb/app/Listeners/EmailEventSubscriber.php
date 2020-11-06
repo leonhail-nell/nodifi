@@ -123,21 +123,12 @@ class EmailEventSubscriber implements ShouldQueue
 
         $user = $event->user;
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
-
-        $eventRole = 'forgot.password.staff';
-
-        if (isset($user->role)) {
-
-            if ($user->role->name == 'Applicant') {
-                $eventRole = 'forgot.password.applicant';
-            }
-        }
-
+        
         $emailData = [
             'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
             'subject' => $organisation." Password Setup",
             'body' =>  $this->getForgotPasswordUserEmailBody($event),
-            'template' => $this->getEmailTempalate($eventRole)
+            'template' => $this->getEmailTempalate('forgot.password')
         ];
 
         $email = new EmailController((object) $emailData);

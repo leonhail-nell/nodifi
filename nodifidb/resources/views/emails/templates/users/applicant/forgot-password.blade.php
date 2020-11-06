@@ -4,6 +4,6 @@
     <p><b>EMAIL: </b> {{ $body['user-details']['email'] }} </p>
     <p><b>TOKEN: </b> {{ $body['token'] }} </p>
     
-    <a href={{ $body['url'] }}>RESET PASSWORD</a>
+    <a href={{ $body['url']."/".$body['token']."/".$body['user-details']['email'] }}>RESET PASSWORD</a>
     
 </div>

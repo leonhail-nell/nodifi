@@ -45,9 +45,18 @@ class ResetPasswordController extends Controller
         $this->middleware('guest');
     }
     
-    public function showForm()
+    public function showForm(Request $request)
     {
-        echo "Reset Form!";
+        $token = $request->route("token");
+        $email = $request->route("email");
+        
+        $user = User::where("email",$email)->first();
+        
+        return [
+            'token' => $token,
+            'email' => $email,
+            'user'  => $user
+        ];
     }
     
     public function resetPassword(Request $request)

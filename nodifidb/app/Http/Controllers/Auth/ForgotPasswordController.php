@@ -60,7 +60,7 @@ class ForgotPasswordController extends Controller
                 event(new ForgotPasswordEvent([
                     "token" => $this->generatePasswordResetToken($user),
                     "user" => $user,
-                    "url" => URL::to('password/reset-form')
+                    "url" => URL::to('password/reset')
                 ]));
                 
                 $arr = array("status" => 200, "message" => "We have emailed your pasword reset link!");

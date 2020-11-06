@@ -16,11 +16,8 @@ trait EmailData
             case 'welcome.staff':
                 return 'emails/templates/users/staff/welcome';
                 break;
-            case 'forgot.password.applicant':
-                return 'emails/templates/users/applicant/forgot-password';
-                break;
-            case 'forgot.password.staff':
-                return 'emails/templates/users/staff/forgot-password';
+            case 'forgot.password':
+                return 'emails/templates/bits/forgot-password';
                 break;
             case 'submitted.app.sales':
                 return 'emails/templates/internal/sales-support/completed-flow';

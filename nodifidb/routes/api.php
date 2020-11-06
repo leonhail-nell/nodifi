@@ -35,7 +35,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     // Auth : Forgot Password
     Route::post('/api/v1/password/forgot-password', 'Auth\ForgotPasswordController@forgotPassword');
     Route::post('/api/v1/password/reset', 'Auth\ResetPasswordController@resetPassword');
-    Route::get('/password/reset-form', 'Auth\ResetPasswordController@showForm')->name('password.reset');
+    Route::get('/password/reset/{token}/{email}', 'Auth\ResetPasswordController@showForm')->name('password.reset');
     
     // Proxies
     if (!Helpers::isCLI()) {
