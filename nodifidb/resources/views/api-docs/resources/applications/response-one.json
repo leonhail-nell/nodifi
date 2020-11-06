@@ -1,0 +1,246 @@
+{
+    "data": {
+        "type": "applications",
+        "id": "1",
+        "attributes": {
+            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d"
+        },
+        "relationships": {
+            "addresses": {
+                "data": [
+                    {
+                        "type": "addresses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "addresses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/addresses",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/addresses"
+                }
+            },
+            "assets": {
+                "data": [
+                    {
+                        "type": "assets",
+                        "id": "1"
+                    },
+                    {
+                        "type": "assets",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/assets",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/assets"
+                }
+            },
+            "box": {
+                "data": {
+                    "type": "boxes",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/box",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/box"
+                }
+            },
+            "businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "businesses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/businesses",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/businesses"
+                }
+            },
+            "expenses": {
+                "data": [
+                    {
+                        "type": "expenses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "expenses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/expenses",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/expenses"
+                }
+            },
+            "group": {
+                "data": {
+                    "type": "groups",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/group",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/group"
+                }
+            },
+            "incomes": {
+                "data": [
+                    {
+                        "type": "incomes",
+                        "id": "1"
+                    },
+                    {
+                        "type": "incomes",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/incomes",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/incomes"
+                }
+            },
+            "liabilities": {
+                "data": [
+                    {
+                        "type": "liabilities",
+                        "id": "1"
+                    },
+                    {
+                        "type": "liabilities",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/liabilities",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/liabilities"
+                }
+            },
+            "loan": {
+                "data": {
+                    "type": "loans",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/loan",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/loan"
+                }
+            },
+            "occupancies": {
+                "data": [
+                    {
+                        "type": "occupancies",
+                        "id": "1"
+                    },
+                    {
+                        "type": "occupancies",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/occupancies",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/occupancies"
+                }
+            },
+            "people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    },
+                    {
+                        "type": "people",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/people",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/people"
+                }
+            },
+            "purchases": {
+                "data": [
+                    {
+                        "type": "purchases",
+                        "id": "1"
+                    },
+                    {
+                        "type": "purchases",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/purchases",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/purchases"
+                }
+            },
+            "references": {
+               	"data": [
+                    {
+                        "type": "references",
+                        "id": "1"
+                    },
+                    {
+                        "type": "references",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/references",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/references"
+                }
+            },
+            "creator": {
+                "data": {
+                    "type": "users",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/creator",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/creator"
+                }
+            },
+            "users": {
+                "data": [
+                    {
+                        "type": "users",
+                        "id": "1"
+                    },
+                    {
+                        "type": "users",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/users",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/users"
+                }
+            },
+            "parts": {
+                "data": [
+                    {
+                        "type": "parts",
+                        "id": "1"
+                    },
+                    {
+                        "type": "parts",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/parts",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/parts"
+                }
+            }
+        },
+        "links": {
+            "self": "https://tenant.domain.com.au/api/v1/applications/1"
+        }
+    }
+}

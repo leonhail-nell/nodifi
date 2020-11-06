@@ -1,0 +1,47 @@
+{
+    "data": {
+        "type": "purchases",
+        "attributes": {
+            "purchase-price": 296800.61,
+            "cash-deposit": 164.253,
+            "trade-in-amount": 1628911.31,
+            "trade-in-description": "Ipsum quia iste doloremque voluptas cum nostrum corporis.",
+            "payout-amount": 5205,
+            "payout-to": "some",
+            "required-loan-amount": 7604.92,
+            "description": "Modi blanditiis aut possimus.",
+            "condition": "New",
+            "year-of-manufacture": 1990,
+            "make": "Ford",
+            "model": "Falcon",
+            "variant": "Variant",
+            "vin": "ut",
+            "hin": "nam",
+            "serial-number": "5449121404574",
+            "engine-number": "32002782",
+            "registration-number": "7628038438027",
+            "registration-state": "Northern Territory",
+            "nvic": "52018435",
+            "transmission": "eum",
+            "fuel-type": "et",
+            "body-type": "nostrum",
+            "colour": "red",
+            "odometer": 5,
+            "hours": 7
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "13-18"
+                }
+            }
+        }
+    }
+}
