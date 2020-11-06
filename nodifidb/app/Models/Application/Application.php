@@ -255,11 +255,14 @@ class Application extends Model
         }
         else
         {
+            $userGroupIds = $user->groups()->get()->pluck('id');
+
             $apps = $user->hasRole('admin') ? $this->get() :
                     $this->select('applications.*')
                         ->leftJoin('application_user', 'id', '=', 'application_id')
                         ->where('user_id', $user->id)
                         ->orwhereNull('created_by_user_id')
+                        ->whereIn('group_id', $userGroupIds)
                         ->get();
         }
 
