@@ -4,7 +4,7 @@ namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
-use App\Http\Helpers\EventHelpers;
+use App\Traits\EventData;
 use Illuminate\Support\Facades\Session;
 use App\User;
 
@@ -21,11 +21,12 @@ class UserLoggedIn
      */
     public function handle($event)
     {
-        $eventName = User::loggedInEvent();
+        $user = new User;
+        $eventName = $user->loggedInEvent();
         $eventLog = [
             'event' => $eventName, 
             'user_id' => $event->userId
         ];
-        EventHelpers::eventLog($eventLog);
+        EventData::eventLog($eventLog);
     }
 }

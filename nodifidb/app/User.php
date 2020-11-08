@@ -115,17 +115,17 @@ class User extends Authenticatable
 
    
 
-    public static function loggedInEvent()
+    public function loggedInEvent()
     {
         return 'users.loggedIn';
     }
 
-    public static function registeredEvent()
+    public function registeredEvent()
     {
         return 'users.registered';
     }
     
-    public static function forgotPasswordEvent()
+    public function forgotPasswordEvent()
     {
         return 'users.forgotPassword';
     }
