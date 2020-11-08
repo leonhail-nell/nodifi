@@ -34,6 +34,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     // Auth : Logout
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
+    
+
     // Proxies
     if (!Helpers::isCLI()) {
         Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run'); // note: the quote proxy is also used via applications resource. See {id}/quote route

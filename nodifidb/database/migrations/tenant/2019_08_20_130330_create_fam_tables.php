@@ -529,6 +529,14 @@ class CreateFamTables extends Migration
             $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
             $table->foreign('validation_rule_id')->references('id')->on('validation_rules')->onDelete('cascade');
         });
+
+        Schema::create('event_logs', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->integer('user_id');
+            $table->string('event');
+            $table->string('ip');
+            $table->timestamps();
+        });
     }
 
     /**
@@ -580,6 +588,8 @@ class CreateFamTables extends Migration
 
         Schema::dropIfExists('validation_rules');
         Schema::dropIfExists('validations');
+
+        Schema::dropIfExists('event_logs');
     }
 
     private function dropForeignKeys()
