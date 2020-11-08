@@ -7,24 +7,40 @@ use App\Models\Flex\Step;
 trait EmailData
 {
 
-    public function getEmailTempalate($eventRole)
+    public function getEmailTemplate($eventRole)
     {
         switch ($eventRole) {
-            case 'welcome.applicant':
+	        
+	        // applicant
+	        
+            case 'applicant.welcome':
                 return 'emails/templates/users/applicant/welcome';
                 break;
-            case 'welcome.staff':
-                return 'emails/templates/users/staff/welcome';
-                break;
-            case 'submitted.app.sales':
-                return 'emails/templates/internal/sales-support/completed-flow';
-                break;
-            case 'submitted.app.sf':
-                return 'emails/templates/internal/salesforce-support/completed-flow';
-                break;
-            case 'created.app.applicant':
+                
+            case 'applicant.invite-to-edit':
                 return 'emails/templates/users/applicant/invite-to-edit';
                 break;
+            
+            // staff    
+            
+            case 'staff.welcome':
+                return 'emails/templates/users/staff/welcome';
+                break;
+                
+            // sales-support
+                
+            case 'sales-support.completed-flow':
+                return 'emails/templates/internal/sales-support/completed-flow';
+                break;
+            
+            // salesforce-support
+                
+            case 'salesforce-support.completed-flow':
+                return 'emails/templates/internal/salesforce-support/completed-flow';
+                break;
+                
+            // default
+            
             default:
                 break;
         }

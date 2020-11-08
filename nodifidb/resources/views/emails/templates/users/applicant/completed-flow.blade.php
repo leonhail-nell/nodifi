@@ -1,4 +1,4 @@
-<h2> EVENT: {{ $body['title'] }} - Sales Support</h2>
+<h2>{{ $body['title'] }} - Sales Support</h2>
 <div>
     <p><b>NAME: </b> {{ $body['applicant-details']['name'] }} </p>
     <p><b>PHONE: </b> {{ $body['applicant-details']['phone'] }} </p>

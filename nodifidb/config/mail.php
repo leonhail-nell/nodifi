@@ -67,17 +67,22 @@ return [
     'to' => [
         'admin' => [
             [
-                'address' => 'chris.sims@positive.group.com.au',
-                'name' => 'Chris Sims',
+                'address' => 'dave.longbottom+test.admin@positive.group.com.au',
+                'name' => 'Test Admin',
             ],
         ],
         'sales_support' => [
             [
-                'address' => 'tim.wells@positive.group.com.au',
-                'name' => 'Tim Wells',
+                'address' => 'dave.longbottom+test.sales@positive.group.com.au',
+                'name' => 'Test Sales',
             ],
         ],
         'web_support' => [
+            [
+                'address' => 'dave.longbottom+test.web@positive.group.com.au',
+                'name' => 'Test Web',
+            ],
+/*
             [
                 'address' => 'mary.tapar@positivelendingsolutions.com.au',
                 'name' => 'Joy',
@@ -86,8 +91,14 @@ return [
                 'address' => 'vianca.aquino@positivegroup.com.au',
                 'name' => 'Vianca',
             ],
+*/
         ],
         'salesforce_support' => [
+            [
+                'address' => 'dave.longbottom+test.salesforce@positive.group.com.au',
+                'name' => 'Test Salesforce',
+            ],
+/*
             [
                 'address' => 'jesfer.baculod@positive.group.com.au',
                 'name' => 'Jesfer',
@@ -96,6 +107,7 @@ return [
                 'address' => 'rex.david@positive.group.com.au',
                 'name' => 'Rex',
             ],
+*/
         ],
     ],
 
