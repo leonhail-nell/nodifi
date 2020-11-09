@@ -69,6 +69,7 @@ class Kernel extends HttpKernel
         'env.not.prod' => \App\Http\Middleware\EnvNotProd::class,
         'internal.only' => \App\Http\Middleware\InternalOnly::class,
         'integrators.only' => \App\Http\Middleware\IntegratorsOnly::class,
+        'app.template' => \App\Http\Middleware\AppTemplate::class,
     ];
 
     /**

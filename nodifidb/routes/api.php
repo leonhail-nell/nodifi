@@ -34,7 +34,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     // Auth : Logout
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
-    
+
 
     // Proxies
     if (!Helpers::isCLI()) {
@@ -145,7 +145,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 	$applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                 }
                 //$applications->get('{record}/validate', 'ValidationController@validateApplication');
-            });
+            })->middleware('app.template');
 
             $api->resource('loans')->relationships(function ($relation) {
                 $relation->hasOne('application');
