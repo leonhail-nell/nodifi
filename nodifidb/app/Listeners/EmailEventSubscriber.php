@@ -122,6 +122,9 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function subscribe($events)
     {
+/*
+		// disabling these temprarilly until we get all the nbugs resolved (mails going our while seeding, or hitting config errors, auth user not found on guest application events causing errors etc)
+	
         $events->listen(
             ApplicationCreated::class,
             'App\Listeners\EmailEventSubscriber@sendCreatedAppEmail'
@@ -141,6 +144,7 @@ class EmailEventSubscriber implements ShouldQueue
             UserRegistered::class,
             'App\Listeners\EmailEventSubscriber@sendUserWelcomeEmail'
         );
+*/
     }
 }
 

@@ -28,10 +28,12 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         //ApplicationCreated EVENT IS TEMPORARY - FOR TESTING PURPOSES, WE WILL MOVE THIS EVENT TO ApplicationSubmitted EVENT UNTIL WE DECIDE WHERE TO PUT THIS
 
+/*
         $events->listen(
             ApplicationCreated::class,
             'App\Listeners\SalesforceEventSubscriber@sendApplicationToSalesforce'
         );
+*/
 
     }
 }
