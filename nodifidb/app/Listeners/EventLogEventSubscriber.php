@@ -26,6 +26,7 @@ class EventLogEventSubscriber
      */
     public function subscribe($events)
     {
+/*
         $events->listen(
             ApplicationCreated::class,
             'App\Listeners\EventLogEventSubscriber@log'
@@ -40,5 +41,6 @@ class EventLogEventSubscriber
             UserRegistered::class,
             'App\Listeners\EventLogEventSubscriber@log'
         );
+*/
     }
 }
