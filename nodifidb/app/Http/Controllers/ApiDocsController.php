@@ -152,6 +152,10 @@ class ApiDocsController extends Controller
 			    [
 			    	'label'		=> "Pagination",
 			    	'url'		=> "pagination",
+				],
+			    [
+			    	'label'		=> "Templates",
+			    	'url'		=> "templates",
 				]
 			]
 		],

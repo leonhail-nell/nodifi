@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Http\Helpers\Business;
+
+use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Support\Str;
+
+class TemplateHelpers
+{
+    static function attachLoan($app, $kindId, $attributes = [])
+    {
+        $loan = $app->loan()->where($attributes);
+        return self::attachToOne($app, $loan, 'loans', $kindId, $attributes);
+    }
+
+    static function attachBusiness($app, $kindId, $attributes = [])
+    {
+        $businesses = $app->businesses();
+        $business = $businesses->where('kind_id', $kindId)->where($attributes);
+        return self::attachToMany($app, $business, 'businesses', $kindId, $attributes);
+    }
+
+    static function attachPerson($app, $kindId, $attributes = [])
+    {
+        $people = $app->people();
+        $person = $people->where('kind_id', $kindId);
+        return self::attachToMany($app, $person, 'people', $kindId, $attributes);
+    }
+
+    static function attachToOne($app, $appResource, $appResourceType, $kindId, $attributes = [])
+    {
+        $kind = Resources::getClass('kinds')::find($kindId);
+
+        if ($appResource->exists())
+        {
+            $appResource = $appResource->first();
+            $appResourceKind = $appResource->kind()->first();
+
+            if ($appResourceKind->id != $kind->id) {
+                $appResourceType = ucwords(Str::plural($appResourceType));
+                abort(400, "Cannot build template. Incorrect $appResourceType - Kind ($appResourceKind->name).");
+            }
+            else {
+                return $appResource;
+            }
+        }
+        else {
+            return self::attachApplicationResource($app, $appResourceType, $kind, $attributes);
+        }
+    }
+
+    static function attachToMany($app, $appResource, $appResourceType, $kindId, $attributes)
+    {
+        $kind = Resources::getClass('kinds')::find($kindId);
+
+        if ($appResource->exists()) {
+            return $appResource->first();
+        }
+        else {
+            return self::attachApplicationResource($app, $appResourceType, $kind, $attributes);
+        }
+    }
+
+    static function attachApplicationResource($app, $appResourceType, $kind, $attributes)
+    {
+        $resource = Resources::getModel($appResourceType);
+
+        $resource->kind()->associate($kind);
+
+        $resource->application()->associate($app);
+
+        if ($attributes) {
+            foreach($attributes as $field => $value) {
+                $resource->$field = $value;
+            }
+        }
+
+        $resource->save();
+
+        return $resource;
+    }
+
+    static function relateParts($app, $partKind, $parentPart, $childPart, $attributes = [])
+    {
+        $part = $app->parts()->where('kind_id', $partKind)->where($attributes);
+
+        if ($part->doesntExist())
+        {
+            $part = Resources::getModel('parts');
+
+            if ($attributes) {
+                foreach($attributes as $field => $value) {
+                    $part->$field = $value;
+                }
+            }
+
+            $part->kind()->associate(Resources::getClass('kinds')::find($partKind));
+
+            $part->application()->associate($app);
+            $part->parent()->associate($parentPart);
+            $part->child()->associate($childPart);
+
+            $part->save();
+        }
+        else
+        {
+            $part = $part->first();
+
+            if ($part->parent()->doesntExist()) {
+                $part->parent()->associate($parentPart);
+            }
+
+            if ($part->child()->doesntExist()) {
+                $part->child()->associate($childPart);
+            }
+
+            $part->save();
+        }
+    }
+}
