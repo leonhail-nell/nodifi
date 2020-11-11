@@ -11,7 +11,7 @@ return function($application)
     $applicationPartKind = '3-2';
     TemplateHelpers::relateParts($application, $applicationPartKind, $loanIndividual, $personIndividual, ['priority' => 1]);
 
-    $personIndividual = TemplateHelpers::attachPerson($application, '4-2');
+    $personIndividual = TemplateHelpers::attachApplicationResource($application, 'people', '4-2', []);
 
     $applicationPartKind = '3-2';
     TemplateHelpers::relateParts($application, $applicationPartKind, $loanIndividual, $personIndividual, ['priority' => 2]);
