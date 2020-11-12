@@ -140,6 +140,7 @@ class CreateFamTables extends Migration
             $table->string('bank_bsb_number', 255)->nullable();
             $table->string('bank_account_name', 255)->nullable();
             $table->string('bank_account_number', 255)->nullable();
+            $table->string('personal_loan_reason', 255)->nullable();
             $table->timestamps();
         });
 
