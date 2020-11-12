@@ -156,6 +156,10 @@ class ApiDocsController extends Controller
 			    [
 			    	'label'		=> "Templates",
 			    	'url'		=> "templates",
+				],
+			    [
+			    	'label'		=> "Values",
+			    	'url'		=> "values",
 				]
 			]
 		],
@@ -254,6 +258,7 @@ class ApiDocsController extends Controller
 		    'page' 			=> 'api-docs.pages.'.$page,
 		    'next-page'		=> self::getNextPage($page),
 		    'prev-page'		=> self::getPrevPage($page),
+		    'values'		=> self::getValues(),
 	    ];
 		
 	    $data['resource'] = $this->getResourceForPage($page);
@@ -529,4 +534,12 @@ class ApiDocsController extends Controller
 	    }
 
     }
+    
+    public static function getValues() {
+	    
+	    // notes we should include some sort of mapping as to what fields use these values
+	    
+	    return config('values');
+	}
+    
 }

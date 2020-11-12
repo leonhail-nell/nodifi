@@ -204,5 +204,11 @@
 	.example .example-method {
 		font-weight: bold;
 	}
+	ul.values-list {
+		list-style: none;
+	}
+	ul.values-list li {
+		margin-bottom: 0;
+	}
 	
 </style>
