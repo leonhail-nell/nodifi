@@ -581,7 +581,7 @@ return [
         'Male',
         'Female'
     ],
-    'person_loan_reasons' => [
+    'personal_loan_reasons' => [
         'Debt Consolidation',
         'Education',
         'Funeral Expenses',
