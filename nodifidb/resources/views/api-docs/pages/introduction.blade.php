@@ -12,11 +12,12 @@
 		
 		<div class="item-content">
 			
-			<p>Nodifi API is designed to facilitate finance applications. It conforms to the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification. This documentation is currently a work in progress.</p>
+			<p>Nodifi API is designed to facilitate finance applications. It conforms to the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification.</p>
 			
 			<h3>Reading these Docs</h3>
 			<h4>Endpoints</h4>
-			<p>All endpoints listed throughout these docs are relative to the base url: <code>{{ URL::to('/api/v1') }}/</code></p>
+			<p>All endpoints listed throughout these docs are relative to the base url: <code>{tenant}.{domain}/api/v1/</code>
+			<br>The values of <code>{tenant}</code> and <code>{domain}</code> will be supplied by Nodifi.</p>
 			
 		</div>
 	

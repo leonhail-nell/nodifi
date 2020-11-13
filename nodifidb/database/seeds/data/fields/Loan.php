@@ -112,4 +112,9 @@ return array(
         'active'      => 1,
         'name'        => 'bank_account_number',
     ],
+    [
+        'id'          => '23',
+        'active'      => 1,
+        'name'        => 'personal_loan_reason',
+    ],
 );

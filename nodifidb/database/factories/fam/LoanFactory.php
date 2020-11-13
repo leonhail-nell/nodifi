@@ -19,8 +19,8 @@ $factory->define(Loan::class, function (Faker $faker) {
         'quoted_payment_terms'             => $faker->word,
         'quoted_naf'                       => $faker->randomFloat(),
         'quoted_balloon'                   => $faker->randomFloat(),
-        'quoted_base_rate'                 => $faker->randomDigit,
-        'quoted_customer_rate'             => $faker->randomDigit,
+        'quoted_base_rate'                 => $faker->randomFloat(),
+        'quoted_customer_rate'             => $faker->randomFloat(),
         'quoted_broker_commission_inc_gst' => $faker->randomFloat(),
         'quoted_bank_fees'                 => $faker->randomFloat(),
         'quoted_broker_fee'                => $faker->randomFloat(),
@@ -31,6 +31,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'bank_bsb_number'                  => $faker->word,
         'bank_account_name'                => $faker->word,
         'bank_account_number'              => $faker->word,
+        'personal_loan_reason'             => $faker->randomElement(config('values.person_loan_reasons')),
     ];
 });
 

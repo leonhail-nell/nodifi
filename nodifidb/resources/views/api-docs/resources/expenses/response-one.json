@@ -1,0 +1,123 @@
+{
+    "data": {
+        "type": "expenses",
+        "id": "1",
+        "attributes": {
+            "expense-group": "Property Investment",
+            "payment-amount": 6850642.32,
+            "payment-frequency": "Fortnightly",
+            "financial-institution": "Liberty",
+            "other-institution": "Must be filled if Financial Institution is 'Other'",
+            "to-be-paid-out": "No",
+            "living-food-and-clothing": 121.6,
+            "living-transport": 2342.28,
+            "living-utilities-and-rates": 5,
+            "living-lifestyle": 131667009.97,
+            "living-tv-and-communications": 222055011.13,
+            "living-child-care-fees": 3.33,
+            "living-family-maintenance": 595.35,
+            "living-insurance": 5886268.08,
+            "living-education": 94.63,
+            "living-other-living-expenses": 3686396.28
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/application",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/application"
+                }
+            },
+            "businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    },
+                    {
+                        "type": "businesses",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/businesses",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/businesses"
+                }
+            },
+            "people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    },
+                    {
+                        "type": "people",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/people",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/people"
+                }
+            },
+            "address": {
+                "data": {
+                    "type": "addresses",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/address",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/address"
+                }
+            },
+            "assets": {
+                "data": [
+                    {
+                        "type": "assets",
+                        "id": "1"
+                    },
+                    {
+                        "type": "assets",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/assets",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/assets"
+                }
+            },
+            "liabilities": {
+                "data": [
+                    {
+                        "type": "liabilities",
+                        "id": "1"
+                    },
+                    {
+                        "type": "liabilities",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/liabilities",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/liabilities"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "13-4"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com/api/v1/expenses/1/relationships/kind",
+                    "related": "https://tenant.domain.com/api/v1/expenses/1/kind"
+                }
+            }
+        },
+        "links": {
+            "self": "https://tenant.domain.com/api/v1/expenses/1"
+        }
+    }
+}

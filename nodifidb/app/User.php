@@ -2,10 +2,10 @@
 
 namespace App;
 
+use App\Events\User\Registered;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Passport\HasApiTokens;
-
 
 class User extends Authenticatable
 {
@@ -52,6 +52,10 @@ class User extends Authenticatable
     public $baseRoute = 'users';
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_id';
+
+    protected $dispatchesEvents  = [
+        'created' => Registered::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
+    ];
 
     public function getRelated()
     {
@@ -108,4 +112,18 @@ class User extends Authenticatable
     {
         return User::FOREIGN_KEY_NAME;
     }
+
+   
+
+    public static function loggedInEvent()
+    {
+        return 'users.loggedIn';
+    }
+
+    public static function registeredEvent()
+    {
+        return 'users.registered';
+    }
+
+
 }

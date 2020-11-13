@@ -141,8 +141,7 @@ return [
 		'api-null-fields' => [
 			'command' => 'phpunit tests\Feature\Api\NullFieldsTest.php',
 			'settings' => []
-		],
-
+		]
 
 	],
 
@@ -167,7 +166,6 @@ return [
 			],
 			'references' => [
 				'application' => 'applications',
-				'person' => 'people',
 				'address' => 'addresses',
 			],
 			'users' => [

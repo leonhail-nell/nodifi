@@ -35,6 +35,13 @@ class CommonHelpers
         return is_null($customFormatFn) ? array_values($randomData) : $customFormatFn($randomData);
     }
 
+    static function oneRandomValue($data)
+    {
+        $randomData = self::randomize($data, 1);
+
+        return array_pop($randomData);
+    }
+
     /*
         Sample data:
         [

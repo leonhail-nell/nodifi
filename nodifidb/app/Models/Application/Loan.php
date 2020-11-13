@@ -29,6 +29,7 @@ class Loan extends Model
         'bank_bsb_number',
         'bank_account_name',
         'bank_account_number',
+        'personal_loan_reason',
     ];
 
     /**
@@ -56,8 +57,8 @@ class Loan extends Model
         'quoted_payment_terms'             => 'string',
         'quoted_naf'                       => 'double',
         'quoted_balloon'                   => 'double',
-        'quoted_base_rate'                 => 'integer',
-        'quoted_customer_rate'             => 'integer',
+        'quoted_base_rate'                 => 'double',
+        'quoted_customer_rate'             => 'double',
         'quoted_broker_commission_inc_gst' => 'double',
         'quoted_bank_fees'                 => 'double',
         'quoted_broker_fee'                => 'double',
@@ -68,6 +69,7 @@ class Loan extends Model
         'bank_bsb_number'                  => 'string',
         'bank_account_name'                => 'string',
         'bank_account_number'              => 'string',
+        'personal_loan_reason'             => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];

@@ -47,6 +47,12 @@
 	h6 {
 		margin-bottom: 20px;
 	}
+	hr {
+		border: none;
+		height: 2px;
+		color: #dee2e6;
+		background-color: #dee2e6;
+	}
 	.btn {
 		font-weight: bold;
 	}
@@ -141,10 +147,12 @@
 		color: #132639;
 */
 	}
-	
 	.nav-link {
 	    display: block;
 	    padding: .25rem 1rem .25rem 2rem;
+	}
+	.nav-item.active .nav-link {
+		color: #15bef0;
 	}
 	main {
 		padding-top: 40px;
@@ -169,6 +177,7 @@
 	.table td, .table th {
 		border: none;
 		padding: 10px 10px 10px 20px;
+		vertical-align: middle;
 	}
 	.section li {
 		margin-bottom: 20px;
@@ -200,6 +209,12 @@
 	}
 	.example .example-method {
 		font-weight: bold;
+	}
+	ul.values-list {
+		list-style: none;
+	}
+	ul.values-list li {
+		margin-bottom: 0;
 	}
 	
 </style>
