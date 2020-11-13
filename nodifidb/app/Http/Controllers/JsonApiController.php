@@ -19,6 +19,8 @@ use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
 
 class JsonApiController extends JAC
 {
+    private $readingRelationship = [];
+
     const NON_REFERENCE_FAM_RESOURCES = [
         'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
             'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
@@ -34,13 +36,21 @@ class JsonApiController extends JAC
     // runs this before the fetching all resource records
     protected function searching($request)
     {
-        // auto allow searching of resources, authenticate if applicable
-        try {
-            $this->authenticate(); return;
+        $resource = new RequestResource($request);
+
+        if ($this->hasRoleSpecificAccess($resource->type())) {
+            $this->checkRoleSpecificAccess($resource->type());
         }
-        catch(\Illuminate\Auth\AuthenticationException $ex) {
-            return Auth::guest();
+        else {
+            // auto allow searching of resources, authenticate if applicable
+            try {
+                $this->authenticate(); return;
+            }
+            catch(\Illuminate\Auth\AuthenticationException $ex) {
+                return Auth::guest();
+            }
         }
+
     }
 
     // runs this before the record is created
@@ -94,9 +104,47 @@ class JsonApiController extends JAC
     }
 
     // for fetching of a resource of a specific record
-    protected function readingRelationship($record, $request) {
+    protected function readingRelationship($record, $request)
+    {
+        $resource = new RequestResource($request);
+        $this->readingRelationship = [
+            'type' => $resource->type(),
+            'id' => $resource->id(),
+        ];
+
         $this->canAccess($request, $record);
         // $this->runValidations($record, $request); // removed this for now, not part of ticket FLEX1-1668. might encounter problems
+    }
+
+    protected function readingUsers($record, $request)
+    {
+        $whitelist = ['applications'];
+
+        if (in_array($this->readingRelationship['type'], $whitelist)) return;
+        else
+        {
+            $this->authenticate();
+
+            $readingType = $this->readingRelationship['type'];
+            $readingId = $this->readingRelationship['id'];
+
+            switch ($readingType)
+            {
+                case 'groups':
+                    $authUser = Auth::user();
+
+                    $group = Resources::getClass('groups')::find($readingId);
+                    $groupUser = $group->users()->where('user_id', $authUser->id);
+
+                    if (!$authUser->hasRole('admin') && $groupUser->doesntExist()) {
+                        throw new AuthorizationException('Forbidden Access', 403);
+                    }
+
+                    break;
+
+                default: break;
+            }
+        }
     }
 
     private function runValidations($record, ValidatedRequest $request)
@@ -132,11 +180,7 @@ class JsonApiController extends JAC
 
     private function canAccess($request, $record = null)
     {
-        $accessible = true;
-
-        if (RouteHelpers::isCLI()) {
-            return $accessible;
-        }
+        if (RouteHelpers::isCLI()) return;
 
         $resource = new RequestResource($request);
 
@@ -179,12 +223,10 @@ class JsonApiController extends JAC
         else if (in_array($resource->type(), self::FLEX_RESOURCES)) {
             return Auth::guest();
         }
+        // DEFAULT: Check for Resource Role Specific Access
         else {
-            // need to authenticate if not fam resources
-            $this->authenticate();
+            $this->checkRoleSpecificAccess($resource->type());
         }
-
-        return $accessible;
     }
 
     private function authenticateApp($application = null)
@@ -201,6 +243,33 @@ class JsonApiController extends JAC
             return true;
         } else {
             throw new AuthorizationException('Forbidden Access', 403);
+        }
+    }
+
+    private function hasRoleSpecificAccess($resource)
+    {
+        $restrictedResources = ['users'];
+
+        return in_array($resource, $restrictedResources);
+    }
+
+    private function checkRoleSpecificAccess($resource)
+    {
+        $this->authenticate();
+
+        $authUser = Auth::user();
+
+        switch ($resource)
+        {
+            case 'users':
+                if (!$authUser->hasRole('Admin')) {
+                    throw new AuthorizationException('Forbidden Access', 403);
+                }
+                break;
+
+            default:
+                # code...
+                break;
         }
     }
 }
