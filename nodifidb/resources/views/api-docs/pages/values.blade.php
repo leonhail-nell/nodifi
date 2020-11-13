@@ -53,8 +53,8 @@
 
 			@foreach($data['values']['picklist'] as $name => $items)
 
+				<hr class="my-5">
 				<h4 id="value-list-{{ $name }}">{{ DataHelpers::toTitleCase($name) }}</h4>
-				<hr>
 				<ul class="values-list">
 				@foreach($items as $item)
 					<li><code>{{ $item }}</code></li>

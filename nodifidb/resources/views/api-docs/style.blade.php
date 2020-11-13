@@ -47,6 +47,12 @@
 	h6 {
 		margin-bottom: 20px;
 	}
+	hr {
+		border: none;
+		height: 2px;
+		color: #dee2e6;
+		background-color: #dee2e6;
+	}
 	.btn {
 		font-weight: bold;
 	}
