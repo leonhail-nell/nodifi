@@ -14,7 +14,7 @@ $factory->define(Role::class, function (Faker $faker) {
 
 $factory->afterCreating(Role::class, function ($resource) {
 
-    $resource->user()->save(Helper::makeResource('users'));
+    $resource->users()->save(Helper::makeResource('users'));
 
     $resource->save();
 });
