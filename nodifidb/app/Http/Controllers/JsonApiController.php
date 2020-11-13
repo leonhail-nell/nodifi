@@ -56,12 +56,14 @@ class JsonApiController extends JAC
     // runs this before the record is created
     protected function creating($request) {
         $this->canAccess($request);
+        $this->canSetPassword($request);
         $this->runRequestValidations($request);
     }
 
     // runs this before the record is updated
     protected function updating($record, $request) {
         $this->canAccess($request, $record);
+        $this->canSetPassword($request);
         $this->runRequestValidations($request);
     }
 
@@ -270,6 +272,17 @@ class JsonApiController extends JAC
             default:
                 # code...
                 break;
+        }
+    }
+
+    private function canSetPassword($request)
+    {
+        $resource = new RequestResource($request);
+
+        if (isset($resource->attributes()['password'])) {
+            if ($resource->type() == 'users' && !Auth::user()->hasRole('Admin')) {
+                abort(403, 'Forbidden Access');
+            }
         }
     }
 }
