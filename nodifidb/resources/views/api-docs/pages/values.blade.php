@@ -36,7 +36,7 @@
 							@foreach ($mapping as $field => $picklist)
 								@php
 									$field = DataHelpers::toKebabCase($field);
-									$mappingList = Str::plural(DataHelpers::toTitleCase($field));
+									$mappingList = DataHelpers::toTitleCase($picklist);
 								@endphp
 								<tr>
 									<td><span class="values-mapping-field"><code>{{ $field }}</code></span></td>
