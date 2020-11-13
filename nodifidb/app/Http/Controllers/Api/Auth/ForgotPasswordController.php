@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Auth;
+namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Hash;
 
 use App\User;
-use App\Events\User\ForgotPassword as ForgotPasswordEvent;
+use App\Traits\EmailData;
+use App\Http\Controllers\EmailController;
 
 class ForgotPasswordController extends Controller
 {
@@ -29,7 +30,7 @@ class ForgotPasswordController extends Controller
     |
     */
 
-    use SendsPasswordResetEmails;
+    use EmailData , SendsPasswordResetEmails;
 
     /**
      * Create a new controller instance.
@@ -56,12 +57,24 @@ class ForgotPasswordController extends Controller
             $user = User::where('email', $input['email'])->first();
             
             if (!empty($user)) {
-                
-                event(new ForgotPasswordEvent([
+
+                $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+                $resetPwdData = [
                     "token" => $this->generatePasswordResetToken($user),
                     "user" => $user,
                     "url" => URL::to('password/reset')
-                ]));
+                ];
+
+                $emailData = [
+                        'to' => $user->email,
+                        'subject' => $organisation . " Password Setup",
+                        'body' =>  $this->getForgotPasswordUserEmailBody((object) $resetPwdData),
+                        'template' => $this->getEmailTemplate('forgot.password')
+                ];
+
+                $email = new EmailController((object) $emailData);
+                $email->sendMail();
                 
                 $arr = array("status" => 200, "message" => "We have emailed your pasword reset link!");
                 

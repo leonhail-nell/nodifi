@@ -118,7 +118,7 @@ class EmailEventSubscriber implements ShouldQueue
     /**
      * Handle user reset password events.
      */
-    public function sendUserForgotPasswordEmail($event)
+   /* public function sendUserForgotPasswordEmail($event)
     {
 
         $user = $event->user;
@@ -136,7 +136,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         Log::info('LISTEN sendUserForgotPasswordEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
 
-    }
+    }*/
     
 
     /**
