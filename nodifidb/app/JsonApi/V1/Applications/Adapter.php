@@ -4,6 +4,7 @@ namespace App\JsonApi\V1\Applications;
 
 use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
 
 use Illuminate\Database\Eloquent\Builder;
@@ -12,18 +13,38 @@ use Illuminate\Support\Facades\Auth;
 
 class Adapter extends BaseAdapter
 {
+    CONST TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
+    CONST TEMPLATE_PATH_LINUX 	= 'app/http/templates';
+
     protected $resourceType = 'applications';
 
     protected function creating(Application $application)
     {
+        $this->attachCreator($application);
+    }
+
+    protected function created(Application $application)
+    {
+        $this->attachUser($application);
+        $this->makeTemplate($application);
+    }
+
+    // We will not use template generation for update for now
+    // protected function updated(Application $application)
+    // {
+    //     $this->makeTemplate($application);
+    // }
+
+    private function attachCreator($application)
+    {
         $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user(); // phpunit tests omi
-        
+
         if ($user) {
         	$application->creator()->associate($user);
         }
     }
 
-    protected function created(Application $application)
+    private function attachUser($application)
     {
         $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
 
@@ -31,6 +52,26 @@ class Adapter extends BaseAdapter
         	$application->users()->save($user);
         }
     }
+
+    private function makeTemplate($application)
+    {
+        $template = config('app.template');
+
+        if (!isset($template)) return;
+
+        $template = str_replace('-', '', ucwords($template, '-'));
+        $path = CommonHelpers::isWindows() ? SELF::TEMPLATE_PATH_WINDOWS : SELF::TEMPLATE_PATH_LINUX;
+        $delimiter = CommonHelpers::isWindows() ? '\\' : '/';
+
+        // absolute path is important so we can run this from processes initated from the browser
+        $filename = base_path(). $delimiter . $path . $delimiter . "$template.php";
+
+        $build = require $filename;
+
+        $build($application);
+    }
+
+    // Relationships --------------------------------------------------------------
 
     protected function creator()
     {
@@ -127,6 +168,4 @@ class Adapter extends BaseAdapter
     {
         return $this->HasManyThrough();
     }
-    
-    
 }

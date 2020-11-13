@@ -96,18 +96,6 @@
                     "type": "kinds",
                     "id": "1"
                 }
-            },
-            "validations": {
-                "data": [
-                    {
-                        "type": "validations",
-                        "id": "1"
-                    },
-                    {
-                        "type": "validations",
-                        "id": "2"
-                    }
-                ]
             }
         }
     }

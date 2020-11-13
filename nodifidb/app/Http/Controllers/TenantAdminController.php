@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use Stancl\Tenancy\Tenant;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use App\Models\Flex\Flow;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Redirect;
 
 class TenantAdminController extends Controller
 {
@@ -17,7 +18,7 @@ class TenantAdminController extends Controller
     public function index()
     {
         $tenants = tenancy()->all();
-        
+
         //dd($tenants);
 
         return view('tenant-admin', compact('tenants'));
@@ -34,10 +35,10 @@ class TenantAdminController extends Controller
             ->withDomains([$request->input('tenant_name').'.'.$_SERVER['SERVER_NAME']])
             //->withData(['plan' => 'free'])
             ->save();
-      
+
         //tenant()->create($request->input('tenant_name'));
 
-        return \Redirect::action('TenantAdminController@index');
+        return Redirect::action('TenantAdminController@index');
     }
 
     /**
@@ -49,11 +50,11 @@ class TenantAdminController extends Controller
     {
         $uuid = $request->input('tenant_uuid');
 
-        \Artisan::call('tenants:migrate', [
+        Artisan::call('tenants:migrate', [
             '--tenants' => [$uuid],
         ]);
 
-        return \Redirect::action('TenantAdminController@index');
+        return Redirect::action('TenantAdminController@index');
     }
 
     /**
@@ -64,18 +65,18 @@ class TenantAdminController extends Controller
     public function seed(Request $request)
     {
         $uuid = $request->input('tenant_uuid');
-        
-        \Artisan::call('tenants:seed', [
+
+        Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'DatabaseSeeder',
         ]);
-        
-        \Artisan::call('tenants:seed', [
+
+        Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'LocalUserSeeder',
         ]);
 
-        return \Redirect::action('TenantAdminController@index');
+        return Redirect::action('TenantAdminController@index');
     }
 
     /**
@@ -86,10 +87,10 @@ class TenantAdminController extends Controller
     public function setupFlex(Request $request)
     {
         $uuid = $request->input('tenant_uuid');
-        
+
 		$this->goSetupFlex($uuid);
-        
-        return \Redirect::action('TenantAdminController@index');
+
+        return Redirect::action('TenantAdminController@index');
     }
 
     /**
@@ -101,12 +102,12 @@ class TenantAdminController extends Controller
     {
         $uuid = $request->input('tenant_uuid');
 
-        \Artisan::call('tenants:seed', [
+        Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'QuotesTestSeeder',
         ]);
 
-        return \Redirect::action('TenantAdminController@index');
+        return Redirect::action('TenantAdminController@index');
     }
 
     /**
@@ -117,28 +118,19 @@ class TenantAdminController extends Controller
     public function refresh(Request $request)
     {
         $uuid = $request->input('tenant_uuid');
-		
-		// migrate refresh
-		
-        \Artisan::call('tenants:migrate-fresh', [
-            '--tenants' => [$uuid],
-        ]);
-        
-        // seed
-        
-        \Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'DatabaseSeeder',
-        ]);
-        
-        \Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'LocalUserSeeder',
-        ]);
-        
-		$this->goSetupFlex($uuid);
 
-        return \Redirect::action('TenantAdminController@index');
+		$this->refreshAndSeed($uuid);
+
+        return Redirect::action('TenantAdminController@index');
+    }
+
+    public function apiRefresh(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+
+        $this->refreshAndSeed($uuid);
+
+        return;
     }
 
     /**
@@ -149,49 +141,71 @@ class TenantAdminController extends Controller
     public function delete(Request $request)
     {
         $uuid = $request->input('tenant_uuid');
-        
-        \Artisan::call('tenants:delete', [
+
+        Artisan::call('tenants:delete', [
             '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
             '--database' => true,
             '--no-interaction' => true,
             '--force' => true,
         ]);
-        
-        return \Redirect::action('TenantAdminController@index');
+
+        return Redirect::action('TenantAdminController@index');
     }
-    
+
     protected function goSetupFlex($uuid) {
-	    
+
 	    // setup flex (seed and generate config)
-        
-        \Artisan::call('tenants:seed', [
+
+        Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'FlexSeeder',
         ]);
-        
-        \Artisan::call('tenants:seed', [
+
+        Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'FlowSeeder',
         ]);
-        
+
         // generate flow configs
-        
+
         $tenant = tenancy()->find($uuid);
-        
+
         $flowIds = $tenant->run(function ($tenant) {
-	        
+
 	        return Flow::all()->pluck('id')->toArray();
-		    
+
 		});
-		
+
 		foreach($flowIds as $flowId) {
-		
-	        \Artisan::call('flow:config', [
+
+	        Artisan::call('flow:config', [
 	            '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
 	            '--id' => $flowId,
-	        ]);  
-        
+	        ]);
+
         }
-             
+    }
+
+    private function refreshAndSeed($id)
+    {
+        // migrate refresh
+
+        Artisan::call('tenants:migrate-fresh', [
+            '--tenants' => [$id],
+        ]);
+
+        // seed
+
+        Artisan::call('tenants:seed', [
+            '--tenants' => [$id],
+            '--class' => 'DatabaseSeeder',
+        ]);
+
+        Artisan::call('tenants:seed', [
+            '--tenants' => [$id],
+            '--class' => 'LocalUserSeeder',
+        ]);
+
+		$this->goSetupFlex($id);
     }
 }

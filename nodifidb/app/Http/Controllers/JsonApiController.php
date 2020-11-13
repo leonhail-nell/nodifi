@@ -19,8 +19,29 @@ use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
 
 class JsonApiController extends JAC
 {
+    const NON_REFERENCE_FAM_RESOURCES = [
+        'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
+            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
+    ];
+
+    const FLEX_RESOURCES = [
+        'blocks', 'components', 'flows', 'flow-statuses', 'layouts', 'settings',
+        'spaces', 'steps', 'step-statuses', 'subscriptions'
+    ];
     // --- HOOKS -------------------------------------------------------------------
     // https://laravel-json-api.readthedocs.io/en/latest/basics/controllers/
+
+    // runs this before the fetching all resource records
+    protected function searching($request)
+    {
+        // auto allow searching of resources, authenticate if applicable
+        try {
+            $this->authenticate(); return;
+        }
+        catch(\Illuminate\Auth\AuthenticationException $ex) {
+            return Auth::guest();
+        }
+    }
 
     // runs this before the record is created
     protected function creating($request) {
@@ -121,12 +142,7 @@ class JsonApiController extends JAC
 
         $isApplicationResource = $resource->type() == 'applications';
 
-        $famResources = [
-            'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
-            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
-        ];
-
-        if ($isApplicationResource || in_array($resource->type(), $famResources))
+        if ($isApplicationResource || in_array($resource->type(), self::NON_REFERENCE_FAM_RESOURCES))
         {
             if ($resource->resourceMethod() == 'create')
             {
@@ -158,6 +174,10 @@ class JsonApiController extends JAC
             if ($application && $application->users()->exists()) {
                 $this->authenticateApp($application);
             }
+        }
+        // ALLOW PUBLIC ACCESS for FLEX RESOURCES
+        else if (in_array($resource->type(), self::FLEX_RESOURCES)) {
+            return Auth::guest();
         }
         else {
             // need to authenticate if not fam resources

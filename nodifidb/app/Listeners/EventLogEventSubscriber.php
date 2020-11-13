@@ -27,6 +27,7 @@ class EventLogEventSubscriber
      */
     public function subscribe($events)
     {
+/*
         $events->listen(
             ApplicationCreated::class,
             'App\Listeners\EventLogEventSubscriber@log'
@@ -45,6 +46,6 @@ class EventLogEventSubscriber
         $events->listen(
             UserForgotPassword::class,
             'App\Listeners\EventLogEventSubscriber@log'
-        );
+        );*/
     }
 }

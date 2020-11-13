@@ -31,7 +31,7 @@ class EmailEventSubscriber implements ShouldQueue
             'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
             'subject' => 'Welcome to your '. $organisation .' finance application',
             'body' => $event->application,
-            'template' => $this->getEmailTempalate('created.app.applicant')
+            'template' => $this->getEmailTemplate('applicant.invite-to-edit')
         ];
 
         $email = new EmailController((object) $emailData);
@@ -52,7 +52,7 @@ class EmailEventSubscriber implements ShouldQueue
             'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
             'subject' => $organisation . " Application Form Completed",
             'body' => $this->getsubmittedAppEmailBody($event, "Salesforce Support"),
-            'template' => $this->getEmailTempalate('submitted.app.sales')
+            'template' => $this->getEmailTemplate('sales-support.completed-flow')
         ];
 
         $email = new EmailController((object) $emailData);
@@ -74,7 +74,7 @@ class EmailEventSubscriber implements ShouldQueue
             'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
             'subject' => $organisation . " Application Form Completed",
             'body' => $this->getsubmittedAppEmailBody($event, "Salesforce Support"),
-            'template' => $this->getEmailTempalate('submitted.app.sf')
+            'template' => $this->getEmailTemplate('salesforce-support.completed-flow')
         ];
 
         $email = new EmailController((object) $emailData);
@@ -92,12 +92,12 @@ class EmailEventSubscriber implements ShouldQueue
         $user = $event->user;
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
-        $eventRole = 'welcome.staff';
+        $eventRole = 'staff.welcome';
 
         if (isset($user->role)) {
 
             if ($user->role->name == 'Applicant') {
-                $eventRole = 'welcome.applicant';
+                $eventRole = 'applicant.welcome';
             }
         }
 
@@ -105,7 +105,7 @@ class EmailEventSubscriber implements ShouldQueue
             'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
             'subject' => "Welcome to " . $organisation,
             'body' =>  $this->getregisteredUserEmailBody($event),
-            'template' => $this->getEmailTempalate($eventRole)
+            'template' => $this->getEmailTemplate($eventRole)
         ];
 
         $email = new EmailController((object) $emailData);
@@ -146,6 +146,9 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function subscribe($events)
     {
+/*
+		// disabling these temprarilly until we get all the nbugs resolved (mails going our while seeding, or hitting config errors, auth user not found on guest application events causing errors etc)
+	
         $events->listen(
             ApplicationCreated::class,
             'App\Listeners\EmailEventSubscriber@sendCreatedAppEmail'
@@ -169,7 +172,7 @@ class EmailEventSubscriber implements ShouldQueue
         $events->listen(
             UserForgotPassword::class,
             'App\Listeners\EmailEventSubscriber@sendUserForgotPasswordEmail'
-        );
+        ); */
     }
 }
 

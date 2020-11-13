@@ -22,7 +22,9 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
-
+Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
+    Route::post('/tenant-api/refresh', 'TenantAdminController@apiRefresh');
+});
 
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
@@ -37,6 +39,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     Route::post('/api/v1/password/reset', 'Auth\ResetPasswordController@resetPassword');
     Route::get('/password/reset/{token}/{email}', 'Auth\ResetPasswordController@showForm')->name('password.reset');
     
+
+
     // Proxies
     if (!Helpers::isCLI()) {
         Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run'); // note: the quote proxy is also used via applications resource. See {id}/quote route
@@ -146,7 +150,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 	$applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                 }
                 //$applications->get('{record}/validate', 'ValidationController@validateApplication');
-            });
+            })->middleware('app.template');
 
             $api->resource('loans')->relationships(function ($relation) {
                 $relation->hasOne('application');
