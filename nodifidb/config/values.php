@@ -577,4 +577,23 @@ return [
         '977',
         '988',
     ],
+    'genders' => [
+        'Male',
+        'Female'
+    ],
+    'personal_loan_reasons' => [
+        'Debt Consolidation',
+        'Education',
+        'Funeral Expenses',
+        'Furniture and Appliances',
+        'Home Improvements',
+        'Medical Expenses',
+        'Motor or Leisure Vehicle',
+        'Other',
+        'Solar Energy',
+        'Tax Debt',
+        'Travel Vehicle',
+        'Repairs',
+        'Wedding',
+    ],
 ];

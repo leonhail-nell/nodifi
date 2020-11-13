@@ -2,7 +2,10 @@
 
 namespace App\JsonApi\V1\FlowStatuses;
 
+use App\Events\Application\Submitted;
 use App\JsonApi\V1\BaseAdapter;
+use App\Models\Flex\FlowStatus;
+
 
 class Adapter extends BaseAdapter
 {
@@ -18,5 +21,15 @@ class Adapter extends BaseAdapter
 
     protected function stepStatuses() {
         return $this->hasMany();
+    }
+
+    protected function updated(FlowStatus $flowstatus)
+    {
+        $application = $flowstatus->application->first();
+        $last_step = $application->getlastFlowStep();
+
+        if($flowstatus->current_step == $last_step) {
+            event(new Submitted($application));
+        }
     }
 }

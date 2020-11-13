@@ -55,9 +55,60 @@ return [
     |
     */
 
+    'test' => [
+        'address' => env('MAIL_TEST_ADDRESS', 'dev.positivegroup@gmail.com'),
+    ],
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
+    ],
+    
+    'to' => [
+        'admin' => [
+            [
+                'address' => 'dave.longbottom+test.admin@positive.group.com.au',
+                'name' => 'Test Admin',
+            ],
+        ],
+        'sales_support' => [
+            [
+                'address' => 'dave.longbottom+test.sales@positive.group.com.au',
+                'name' => 'Test Sales',
+            ],
+        ],
+        'web_support' => [
+            [
+                'address' => 'dave.longbottom+test.web@positive.group.com.au',
+                'name' => 'Test Web',
+            ],
+/*
+            [
+                'address' => 'mary.tapar@positivelendingsolutions.com.au',
+                'name' => 'Joy',
+            ],
+            [
+                'address' => 'vianca.aquino@positivegroup.com.au',
+                'name' => 'Vianca',
+            ],
+*/
+        ],
+        'salesforce_support' => [
+            [
+                'address' => 'dave.longbottom+test.salesforce@positive.group.com.au',
+                'name' => 'Test Salesforce',
+            ],
+/*
+            [
+                'address' => 'jesfer.baculod@positive.group.com.au',
+                'name' => 'Jesfer',
+            ],
+            [
+                'address' => 'rex.david@positive.group.com.au',
+                'name' => 'Rex',
+            ],
+*/
+        ],
     ],
 
     /*

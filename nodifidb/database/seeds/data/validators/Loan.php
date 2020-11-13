@@ -365,7 +365,7 @@ return array(
         "field_id" => "2-11", // quoted_base_rate"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "integer"
+            "rule" => "numeric"
         ]
     ],
     [
@@ -377,7 +377,7 @@ return array(
         "field_id" => "2-12", // quoted_customer_rate"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "integer"
+            "rule" => "numeric"
         ]
     ],
     [
@@ -831,6 +831,30 @@ return array(
         "strict" => "1",
         "level" => "field",
         "field_id" => "2-18", // sale_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes"
+        ]
+    ],
+    [
+        "id" => "67",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-23", // personal_loan_reason
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.personal_loan_reasons'))
+        ]
+    ],
+    [
+        "id" => "68",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-23", // personal_loan_reason
         "validator" => "Laravel",
         "data" => [
             "rule" => "sometimes"
