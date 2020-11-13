@@ -120,13 +120,6 @@
                     "self": "http://tenant.domain.com/api/v1/incomes/1/relationships/kind",
                     "related": "http://tenant.domain.com/api/v1/incomes/1/kind"
                 }
-            },
-            "validations": {
-                "data": [],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/incomes/1/relationships/validations",
-                    "related": "http://tenant.domain.com/api/v1/incomes/1/validations"
-                }
             }
         },
         "links": {
