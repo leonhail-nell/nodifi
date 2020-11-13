@@ -157,10 +157,15 @@ class ApiDocsController extends Controller
 			    	'label'		=> "Templates",
 			    	'url'		=> "templates",
 				],
+			]
+		],
+		[
+		    'heading' 	=> "Validation",
+		    'items' 	=> 	[
 			    [
 			    	'label'		=> "Values",
 			    	'url'		=> "values",
-				]
+				],
 			]
 		],
 		[
