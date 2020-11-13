@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
 use App\User;
 
@@ -53,9 +54,12 @@ class LocalUserSeeder extends Seeder
 					$user_admin->email_verified_at = date('Y-m-d H:i:s');
 					$user_admin->remember_token = 'yes';
 					$user_admin->password   = bcrypt($password);
-					$user_admin->role_id = 1;
 					$user_admin->organisation_id = 2; // dom't use nodifi org as per Dave
-		            $user_admin->save();
+
+					$user_admin->save();
+
+					$adminRole = Resources::getClass('roles')::find(1);
+					$user_admin->roles()->save($adminRole);
 
 		            echo "created new admin user\n";
 					echo "username: ".$username."\n\n";
@@ -73,7 +77,6 @@ class LocalUserSeeder extends Seeder
 						$user_non_admin->email_verified_at = date('Y-m-d H:i:s');
 						$user_non_admin->remember_token = 'yes';
 						$user_non_admin->password   = bcrypt($password2);
-						//$user_non_admin->role_id = 2;
 						$user_non_admin->organisation_id = 2; // dom't use nodifi org as per Dave
 						$user_non_admin->save();
 
@@ -98,7 +101,6 @@ class LocalUserSeeder extends Seeder
 						$user_non_admin->email_verified_at = date('Y-m-d H:i:s');
 						$user_non_admin->remember_token = 'yes';
 						$user_non_admin->password   = bcrypt($$password3);
-						//$user_non_admin->role_id = 2;
 						$user_non_admin->organisation_id = 2; // dom't use nodifi org as per Dave
 						$user_non_admin->save();
 
