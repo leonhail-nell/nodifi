@@ -12,7 +12,7 @@
 		
 		<div class="item-content">
 			
-			<p>Nodifi API is designed to facilitate finance applications. It conforms to the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification. This documentation is currently a work in progress.</p>
+			<p>Nodifi API is designed to facilitate finance applications. It conforms to the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification.</p>
 			
 			<h3>Reading these Docs</h3>
 			<h4>Endpoints</h4>
