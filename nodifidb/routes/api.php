@@ -144,6 +144,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 			    if (!Helpers::isCLI()) {
                 	$applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                 }
+                
+                //BoxAPI
+                $applications->get('{id}/boxes/create-folder', 'BoxController@testBoxAPI');
+                
                 //$applications->get('{record}/validate', 'ValidationController@validateApplication');
             })->middleware('app.template');
 
