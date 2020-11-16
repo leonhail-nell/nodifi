@@ -2,7 +2,7 @@
 
 namespace App\Http\Helpers;
 
-class EventHelpers
+class BoxHelpers
 {
 
     public static function createFolderHierarchy($boxAPI,$folders,$folder_items,$folder_id)
