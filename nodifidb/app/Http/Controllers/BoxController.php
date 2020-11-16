@@ -35,7 +35,7 @@ class BoxController extends Controller
         $iframe_url = url("/api/v1/box/".$folder_id."/".$box_token);
         
         return [
-            "folder_id" => $folder_id,
+            "folder" => $folder_id,
             "token" => $box_token,
             "iframe_url" => $iframe_url
         ];
@@ -44,7 +44,7 @@ class BoxController extends Controller
     
     public function upload(Request $request)
     {
-        // $boxAPI = new BoxAppUser();
+        $boxAPI = new BoxAppUser();
         $upload_files = $request->upload_files;
         $box_id = $request->folder_id;
         

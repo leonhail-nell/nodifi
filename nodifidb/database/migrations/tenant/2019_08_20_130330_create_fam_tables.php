@@ -357,7 +357,7 @@ class CreateFamTables extends Migration
         Schema::create('boxes', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('application_id');
-            $table->bigInteger('folder_id')->nullable();
+            $table->bigInteger('folder')->nullable();
             $table->string('token', 255)->nullable();
             $table->string('iframe_url', 255)->nullable();
             $table->timestamps();
