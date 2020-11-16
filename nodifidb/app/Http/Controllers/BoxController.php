@@ -5,62 +5,49 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Http\Helpers\Boxapi\BoxAppUser;
+use App\Models\Application\Application;
+
+use App\Http\Helpers\BoxHelpers;
+
 
 class BoxController extends Controller
 {
-    public function upload(Request $request){
+    public function createFolder($application_id)
+    {
         
         $boxAPI = new BoxAppUser();
-        $parentFolderId = 40302946110;
-        $tenant = "phpunit.nodifidb.test";
-        $org = "Nodifi";
-        $resource = "applications";
-        $guid = "708883ce-here-4d48-bcbd-c4d8sas59sa7";
+        $parentFolderId = config('boxapi.folder_id');
+        $host = request()->getHost();
+        $tenant = tenancy()->findByDomain($host);
+        $domain = $tenant->domains[0];
         
+        $app = Application::find($application_id);
+        $org = (!empty($app->users()->first()->organisation()->first())) ? $app->users()->first()->organisation()->first()->name : "Nodifi";
+        $guid = $app->guid;
         
-        $box_path = "nodifi-cloud/".$tenant."/".$org."/".$resource."/".$guid;
+        $box_path = "nodifi-cloud/".$domain."/".$org."/applications/".$guid;
         $box_folders = explode("/",$box_path);
         $parent_folder_items = $boxAPI->getFolderItems($parentFolderId);
+        $folder_id = BoxHelpers::createFolderHierarchy($boxAPI,$box_folders,$parent_folder_items,$parentFolderId);
+        $box_token = $boxAPI->get_token();
+        // $folder_id = $parentFolderId;
+        // $box_token = "sampletoken";
+        $iframe_url = url("/api/v1/box/".$folder_id."/".$box_token);
         
-        $last_folder = $this->createFolderHierarchy($boxAPI,$box_folders,$parent_folder_items,$parentFolderId);
-        
-        return [ "folder_id" => $last_folder,
-                 "token" => $boxAPI->get_token()];
-                 
+        return [
+            "folder_id" => $folder_id,
+            "token" => $box_token,
+            "iframe_url" => $iframe_url
+        ];
+       
     } 
     
-    public function createFolderHierarchy($boxAPI,$folders,$folder_items,$folder_id)
-    {   
-        foreach ($folders as $folder_name) {
-            
-            if(empty($folder_items['entries'])){
-                $new_folder = $boxAPI->createFolder($folder_name,$folder_id);
-                $folder = json_decode($new_folder);
-                $folder_id = $folder->id;
-            } else {
-                $result = $this->searchFolder($folder_name,$folder_items['entries'],$folder_id);
-                if(is_array($result)){
-                    $new_folder = $boxAPI->createFolder($folder_name,$result[1]);
-                    $folder = json_decode($new_folder);
-                    $folder_id = $folder->id;
-                } else {
-                    $folder_id = $result;
-                }
-            }
-            
-            $folder_items = $boxAPI->getFolderItems($folder_id);
-        }
+    public function upload(Request $request)
+    {
+        // $boxAPI = new BoxAppUser();
+        $upload_files = $request->upload_files;
+        $box_id = $request->folder_id;
         
-        return $folder_id;
-        
+        $boxAPI->uploadMultipleFile($upload_files,$box_id);
     }
-    
-    public function searchFolder($name, $folders,$folder_id) {
-        foreach ($folders as $key => $data) {
-            if ($data['name'] === $name) {
-                return $data['id'];
-            }
-        }
-        return array("not found",$folder_id);
-     }
 }
