@@ -191,7 +191,7 @@ class Developer extends Model
 
 ## Step 3 - Config
 
-Add the new resource to the model config which can be found in `App\Http\Helpers\Console\models.php`.
+Add the new resource to the model config which can be found in `App\models.php`.
 Add it under the `$resources` variable. It follows this format:
 
 ```php
