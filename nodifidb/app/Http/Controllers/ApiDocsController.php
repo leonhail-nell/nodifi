@@ -156,7 +156,16 @@ class ApiDocsController extends Controller
 			    [
 			    	'label'		=> "Templates",
 			    	'url'		=> "templates",
-				]
+				],
+			]
+		],
+		[
+		    'heading' 	=> "Validation",
+		    'items' 	=> 	[
+			    [
+			    	'label'		=> "Values",
+			    	'url'		=> "values",
+				],
 			]
 		],
 		[
@@ -234,6 +243,64 @@ class ApiDocsController extends Controller
 		]
 	];
 
+	/**
+	 * Resource => [ field => picklist ]
+	 */
+	const PICKLIST_MAPPING = array(
+		'Addresses' => [
+			'state'   => 'states',
+			'country' => 'countries',
+		],
+		'Assets' => [
+			'financial_institution' => 'financial_institutions',
+		],
+		'Businesses' => [
+			'deposit_available'            => 'boolean',
+			'last_tax_return_available'    => 'boolean',
+			'cash_flow_forecast_available' => 'boolean',
+		],
+		'Expenses' => [
+			'expense_group'         => 'expense_groups',
+			'payment_frequency'     => 'frequencies',
+			'financial_institution' => 'financial_institutions',
+		],
+		'Incomes' => [
+			'employment_job_status'      => 'employment_job_statuses',
+			'employment_on_probation'    => 'boolean',
+			'income_period'              => 'limited_frequencies',
+			'income_situation'           => 'income_situations',
+			'income_verification_method' => 'income_verification_methods',
+			'no_income_reason'           => 'no_income_reasons',
+			'reporting_period'           => 'reporting_periods',
+			'same_industry'              => 'boolean',
+		],
+		'Liabilities' => [
+			'mortgage_structure'    => 'mortgage_structures',
+			'financial_institution' => 'financial_institutions',
+		],
+		'Loan' => [
+			'lead_purpose'                => 'lead_purposes',
+			'requested_payment_frequency' => 'limited_frequencies',
+			'sale_type'                   => 'sale_types',
+			'personal_loan_reason'        => 'personal_loan_reasons',
+		],
+		'Person' => [
+			'gender'                           => 'genders',
+			'secondary_country_of_citizenship' => 'countries',
+			'drivers_licence_state'            => 'states',
+			'credit_status'                    => 'credit_statuses',
+			'marital_status'                   => 'marital_statuses',
+			'primary_country_of_citizenship'   => 'countries',
+		],
+		'Purchase' => [
+			'condition'          => 'conditions',
+			'registration_state' => 'states',
+		],
+		'Reference' => [
+			'relationship' => 'relationships',
+		],
+	);
+
      /**
      * Show the docs
      *
@@ -247,53 +314,54 @@ class ApiDocsController extends Controller
     }
     public function page($page)
     {
-	    
+
 	    $data = [
 		    'menu' 			=> self::getMenuWithClass(self::MENU, $page),
 		    'path' 			=> self::PATH,
 		    'page' 			=> 'api-docs.pages.'.$page,
 		    'next-page'		=> self::getNextPage($page),
 		    'prev-page'		=> self::getPrevPage($page),
+		    'values'		=> self::getValues(),
 	    ];
-		
+
 	    $data['resource'] = $this->getResourceForPage($page);
-	    
+
 	    if ($data['resource']['build-examples']) {
 		    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
 	    }
 
         return view("api-docs.index", compact(['data']));
     }
-    
+
     protected function getMenuWithClass($menu, $page) {
-	    
+
 	    foreach($menu as &$menuBlock) {
 
 		    foreach($menuBlock['items'] as &$menuItem) {
-			    
+
 			    if ($menuItem['url'] == $page) {
-				    
+
 				    $menuItem['class'] = 'active';
-				    
+
 			    } else {
-				    
+
 				    $menuItem['class'] = '';
 			    }
 			}
-			
+
 		}
-	    
+
 	    return $menu;
     }
-    
+
     protected function getExamples($page, $keys) {
 
 	    $resource = $this->getResourceForPage($page);
 
 	    $examples = [];
-	    
+
 	    if (in_array('post', $keys)) {
-		    
+
 		    $examples['post'] = [
 			    'id'				=> 'example-post',
 				'method' 			=> 'Post',
@@ -304,11 +372,11 @@ class ApiDocsController extends Controller
 		    	'response' 			=> $resource['plural'].'/response-one.json',
 		    	'status'			=> '201 Created',
 	    	];
-		
+
 		}
-		
+
 	    if (in_array('get-all', $keys)) {
-		    
+
 		    $examples['get-all'] = [
 			    'id'				=> 'example-get-all',
 				'method' 			=> 'Get',
@@ -320,9 +388,9 @@ class ApiDocsController extends Controller
 		    	'status'			=> '200 OK',
 	    	];
 		}
-		
+
 	    if (in_array('get-one', $keys)) {
-		    
+
 		    $examples['get-one'] = [
 			    'id'				=> 'example-get-one',
 				'method' 			=> 'Get',
@@ -333,10 +401,10 @@ class ApiDocsController extends Controller
 		    	'response' 			=> $resource['plural'].'/response-one.json',
 		    	'status'			=> '200 OK',
 			];
-		}    		
+		}
 
 	    if (in_array('patch', $keys)) {
-		    
+
 		    $examples['patch'] = [
 			    'id'				=> 'example-patch',
 				'method' 			=> 'Patch',
@@ -350,7 +418,7 @@ class ApiDocsController extends Controller
 	    }
 
 	    if (in_array('delete', $keys)) {
-		    
+
 		    $examples['delete'] = [
 			    'id'				=> 'example-delete',
 				'method' 			=> 'Delete',
@@ -529,4 +597,15 @@ class ApiDocsController extends Controller
 	    }
 
     }
+
+    public static function getValues() {
+
+	    // notes we should include some sort of mapping as to what fields use these values
+
+	    return [
+			'mapping' => self::PICKLIST_MAPPING,
+			'picklist' => config('values')
+		];
+	}
+
 }

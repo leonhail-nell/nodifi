@@ -31,6 +31,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'bank_bsb_number'                  => $faker->word,
         'bank_account_name'                => $faker->word,
         'bank_account_number'              => $faker->word,
+        'personal_loan_reason'             => $faker->randomElement(config('values.person_loan_reasons')),
     ];
 });
 

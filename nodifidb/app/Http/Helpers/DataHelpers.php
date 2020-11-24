@@ -62,4 +62,13 @@ class DataHelpers
 	    return $string;
     }
     
+    public static function toTitleCase(string $string)
+    {
+	    $string = self::toKebabCase($string);
+	    $string = str_replace("-", " ", $string);
+		$string = ucwords($string);
+	    
+	    return $string;
+    }
+    
 }

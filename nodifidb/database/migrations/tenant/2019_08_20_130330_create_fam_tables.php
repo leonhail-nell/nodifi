@@ -21,9 +21,13 @@ class CreateFamTables extends Migration
             $table->timestamp('created_at')->nullable();
         });
 
+        Schema::create('roles', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('name')->nullable();
+        });
+
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('role_id')->unsigned()->nullable();
             $table->integer('organisation_id')->unsigned()->nullable();
             $table->string('username', 255)->unique();
             $table->string('email');
@@ -31,6 +35,14 @@ class CreateFamTables extends Migration
             $table->string('password', 255)->nullable();
             $table->rememberToken();
             $table->timestamps();
+        });
+
+        Schema::create('role_user', function( Blueprint $table) {
+            $table->integer('role_id')->unsigned();
+            $table->integer('user_id')->unsigned();
+            // foreign keys
+            $table->foreign('role_id')->references('id')->on('roles')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
         Schema::create('organisations', function (Blueprint $table) {
@@ -140,6 +152,7 @@ class CreateFamTables extends Migration
             $table->string('bank_bsb_number', 255)->nullable();
             $table->string('bank_account_name', 255)->nullable();
             $table->string('bank_account_number', 255)->nullable();
+            $table->string('personal_loan_reason', 255)->nullable();
             $table->timestamps();
         });
 
@@ -348,11 +361,6 @@ class CreateFamTables extends Migration
             $table->timestamps();
         });
 
-        Schema::create('roles', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('name')->nullable();
-        });
-
         Schema::create('kinds', function (Blueprint $table) {
             $table->string('id', 30)->primary();
             $table->tinyInteger('active');
@@ -548,24 +556,31 @@ class CreateFamTables extends Migration
     {
         $this->dropForeignKeys();
 
+        // many to many tables
+        Schema::dropIfExists('application_permissions');
+        Schema::dropIfExists('application_user');
+        Schema::dropIfExists('group_user');
+        Schema::dropIfExists('role_user');
+
+        // polymorphic tables
         Schema::dropIfExists('addressables');
+        Schema::dropIfExists('assetables');
+        Schema::dropIfExists('liabilityables');
+        Schema::dropIfExists('expenseables');
+        Schema::dropIfExists('incomeables');
+        Schema::dropIfExists('referenceables');
+
         Schema::dropIfExists('addresses');
         Schema::dropIfExists('occupancies');
         Schema::dropIfExists('visas');
         Schema::dropIfExists('locations');
         Schema::dropIfExists('kinds');
-        Schema::dropIfExists('roles');
         Schema::dropIfExists('boxes');
-        Schema::dropIfExists('assetables');
         Schema::dropIfExists('assets');
-        Schema::dropIfExists('liabilityables');
         Schema::dropIfExists('liabilities');
-        Schema::dropIfExists('expenseables');
         Schema::dropIfExists('expenses');
-        Schema::dropIfExists('incomeables');
         Schema::dropIfExists('incomes');
         Schema::dropIfExists('purchases');
-        Schema::dropIfExists('referenceables');
         Schema::dropIfExists('references');
         // ! [FLEX1-569]
         // Schema::dropIfExists('businessables');
@@ -573,17 +588,16 @@ class CreateFamTables extends Migration
         // Schema::dropIfExists('personables');
         Schema::dropIfExists('people');
         Schema::dropIfExists('loans');
-        Schema::dropIfExists('application_permissions');
-        Schema::dropIfExists('applications');
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('application_user');
         Schema::dropIfExists('password_resets');
         // Schema::dropIfExists('approles'); // ! [FLEX1-569]
 
         Schema::dropIfExists('organisations');
         Schema::dropIfExists('themes');
 
-        Schema::dropIfExists('group_user');
+        Schema::dropIfExists('applications');
+        Schema::dropIfExists('roles');
+        Schema::dropIfExists('users');
+
         Schema::dropIfExists('groups');
 
         Schema::dropIfExists('validation_rules');
@@ -594,9 +608,14 @@ class CreateFamTables extends Migration
 
     private function dropForeignKeys()
     {
-        Schema::table('themes', function (Blueprint $table) {
-            $table->dropForeign(['organisation_id']);
+        Schema::table('role_user', function (Blueprint $table) {
+            $table->dropForeign(['role_id']);
+            $table->dropForeign(['user_id']);
         });
+
+        // Schema::table('themes', function (Blueprint $table) {
+        //     $table->dropForeign(['organisation_id']);
+        // });
 
         Schema::table('group_user', function (Blueprint $table) {
             $table->dropForeign(['group_id']);
