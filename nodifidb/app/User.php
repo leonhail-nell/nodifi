@@ -46,6 +46,10 @@ class User extends Authenticatable
         'updated_at'=>'datetime',
     ];
 
+    static $excludeFromSchemaAttributes = [
+        'password'
+    ];
+
     // default `type`
     public $type = 'users';
     // base `route`
