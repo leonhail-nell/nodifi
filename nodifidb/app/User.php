@@ -107,17 +107,17 @@ class User extends Authenticatable
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
-    public function hasRole($name)
+    public function hasRole($names)
     {
-        return $this->roles()->where('name', $name)->exists();
+        $names = is_array($names) ? $names : array($names);
+
+        return $this->role()->whereIn('name', $names)->exists();
     }
 
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
     }
-
-   
 
     public static function loggedInEvent()
     {

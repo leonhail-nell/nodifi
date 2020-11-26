@@ -266,7 +266,7 @@ class Application extends Model
         {
             $userGroupIds = $user->groups()->get()->pluck('id');
 
-            $apps = $user->hasRole('admin') ? $this->get() :
+            $apps = $user->hasRole(['admin', 'tenant-manager']) ? $this->get() :
                     $this->select('applications.*')
                         ->leftJoin('application_user', 'id', '=', 'application_id')
                         ->where('user_id', $user->id)

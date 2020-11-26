@@ -242,7 +242,7 @@ class JsonApiController extends JAC
         $isCreator = $application->creator()->first()->id == $authUser->id;
         $isAppUser = $application->users()->where('users.id', $authUser->id)->exists();
 
-        if ($isCreator || $isAppUser || $authUser->hasRole('Admin')) {
+        if ($isCreator || $isAppUser || $authUser->hasRole(['admin', 'tenant-manager'])) {
             return true;
         } else {
             throw new AuthorizationException('Forbidden Access', 403);

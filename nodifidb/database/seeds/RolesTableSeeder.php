@@ -19,7 +19,8 @@ class RolesTableSeeder extends Seeder
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         DB::table('roles')->insert([
-            ['name' => 'admin']
+            ['name' => 'admin'],
+            ['name' => 'tenant-manager'],
             // will add more roles later
         ]);
     }
