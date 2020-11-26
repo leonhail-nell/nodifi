@@ -60,6 +60,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         })->readOnly();
 
         $api->resource('groups')->relationships(function ($relation) {
+            $relation->hasMany('applications');
             $relation->hasMany('users');
             $relation->hasMany('creator', 'users');
             $relation->hasMany('themes');

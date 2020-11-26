@@ -72,7 +72,7 @@ class RequestResource
         return $id ? $resource::find($id) : null;
     }
 
-    public function resourceMethod()
+    public function requestMethod()
     {
         if ($this->request instanceof CreateResource) {
             $method = 'create';
