@@ -111,7 +111,7 @@ class User extends Authenticatable
     {
         $names = is_array($names) ? $names : array($names);
 
-        return $this->role()->whereIn('name', $names)->exists();
+        return $this->roles()->whereIn('name', $names)->exists();
     }
 
     public static function foreignKeyName()
