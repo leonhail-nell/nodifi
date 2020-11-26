@@ -2,10 +2,10 @@
 
 namespace App;
 
+use App\Events\User\Registered;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Passport\HasApiTokens;
-
 
 class User extends Authenticatable
 {
@@ -46,6 +46,10 @@ class User extends Authenticatable
         'updated_at'=>'datetime',
     ];
 
+    static $excludeFromSchemaAttributes = [
+        'password'
+    ];
+
     // default `type`
     public $type = 'users';
     // base `route`
@@ -53,13 +57,17 @@ class User extends Authenticatable
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_id';
 
+    protected $dispatchesEvents  = [
+        'created' => Registered::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
+    ];
+
     public function getRelated()
     {
         return [
             'createdApplications' => 'created-applications',
             'applications' => null,
             'groups' => null,
-            'role' => null,
+            'roles' => null,
             'organisation' => null
         ];
     }
@@ -84,9 +92,9 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Models\Application\Application', 'application_user');
     }
 
-    public function role()
+    public function roles()
     {
-        return $this->belongsTo('\App\Role');
+        return $this->belongsToMany('\App\Role');
     }
 
     public function groups()
@@ -99,13 +107,27 @@ class User extends Authenticatable
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
-    public function hasRole($name)
+    public function hasRole($names)
     {
-        return $this->role()->where('name', $name)->exists();
+        $names = is_array($names) ? $names : array($names);
+
+        return $this->roles()->whereIn('name', $names)->exists();
     }
 
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
     }
+
+    public static function loggedInEvent()
+    {
+        return 'users.loggedIn';
+    }
+
+    public static function registeredEvent()
+    {
+        return 'users.registered';
+    }
+
+
 }

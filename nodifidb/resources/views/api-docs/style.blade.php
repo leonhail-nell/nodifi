@@ -47,6 +47,12 @@
 	h6 {
 		margin-bottom: 20px;
 	}
+	hr {
+		border: none;
+		height: 2px;
+		color: #dee2e6;
+		background-color: #dee2e6;
+	}
 	.btn {
 		font-weight: bold;
 	}
@@ -203,6 +209,12 @@
 	}
 	.example .example-method {
 		font-weight: bold;
+	}
+	ul.values-list {
+		list-style: none;
+	}
+	ul.values-list li {
+		margin-bottom: 0;
 	}
 	
 </style>
