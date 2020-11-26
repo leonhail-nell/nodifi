@@ -203,7 +203,7 @@ class JsonApiController extends JAC
 
             $this->authenticateApp($application);
         }
-        else if (in_array($resource->type(), $famResources))
+        else if (in_array($resource->type(), self::NON_REFERENCE_FAM_RESOURCES))
         {
             if ($resource->requestMethod() == 'create')
             {
