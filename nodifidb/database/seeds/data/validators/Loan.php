@@ -836,4 +836,28 @@ return array(
             "rule" => "sometimes"
         ]
     ],
+    [
+        "id" => "67",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-23", // personal_loan_reason
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.personal_loan_reasons'))
+        ]
+    ],
+    [
+        "id" => "68",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-23", // personal_loan_reason
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes"
+        ]
+    ],
 );

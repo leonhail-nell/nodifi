@@ -22,7 +22,9 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
-
+Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
+    Route::post('/tenant-api/refresh', 'TenantAdminController@apiRefresh');
+});
 
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
@@ -31,6 +33,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
     // Auth : Logout
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
+
+
 
     // Proxies
     if (!Helpers::isCLI()) {
@@ -44,7 +48,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $relation->hasMany('created-applications');
             $relation->hasMany('applications');
             $relation->hasMany('groups');
-            $relation->hasOne('role');
+            $relation->hasMany('roles');
             $relation->hasOne('organisation');
         });
 
@@ -52,7 +56,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         // $api->resource('approles');
         $api->resource('roles')->relationships(function ($relation) {
-            $relation->hasOne('user');
+            $relation->hasMany('users');
         })->readOnly();
 
         $api->resource('groups')->relationships(function ($relation) {
@@ -141,7 +145,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 	$applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                 }
                 //$applications->get('{record}/validate', 'ValidationController@validateApplication');
-            });
+            })->middleware('app.template');
 
             $api->resource('loans')->relationships(function ($relation) {
                 $relation->hasOne('application');

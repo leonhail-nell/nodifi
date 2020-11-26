@@ -29,6 +29,7 @@ class Loan extends Model
         'bank_bsb_number',
         'bank_account_name',
         'bank_account_number',
+        'personal_loan_reason',
     ];
 
     /**
@@ -68,6 +69,7 @@ class Loan extends Model
         'bank_bsb_number'                  => 'string',
         'bank_account_name'                => 'string',
         'bank_account_number'              => 'string',
+        'personal_loan_reason'             => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];
