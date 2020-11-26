@@ -186,7 +186,7 @@ class JsonApiController extends JAC
 
         $isApplicationResource = $resource->type() == 'applications';
 
-        if ($isApplicationResource || in_array($resource->type(), self::NON_REFERENCE_FAM_RESOURCES))
+        if ($isApplicationResource)
         {
             if ($resource->requestMethod() == 'create')
             {

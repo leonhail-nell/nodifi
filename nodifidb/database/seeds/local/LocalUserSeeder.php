@@ -3,7 +3,6 @@
 use App\Role;
 use Illuminate\Database\Seeder;
 use App\User;
-use Log;
 
 class LocalUserSeeder extends Seeder
 {
@@ -61,9 +60,9 @@ class LocalUserSeeder extends Seeder
 						'organisation_id'   => 2, // dom't use nodifi org as per Dave
 					]
 				);
-				
+
 				$user->save();
-				
+
 				// Log::debug('user: '.print_r($user->toArray(), true));
 
 				if (isset($data['role_id']))
