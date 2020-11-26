@@ -67,7 +67,7 @@ class User extends Authenticatable
             'createdApplications' => 'created-applications',
             'applications' => null,
             'groups' => null,
-            'role' => null,
+            'roles' => null,
             'organisation' => null
         ];
     }
@@ -92,9 +92,9 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Models\Application\Application', 'application_user');
     }
 
-    public function role()
+    public function roles()
     {
-        return $this->belongsTo('\App\Role');
+        return $this->belongsToMany('\App\Role');
     }
 
     public function groups()
@@ -107,17 +107,17 @@ class User extends Authenticatable
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
-    public function hasRole($name)
+    public function hasRole($names)
     {
-        return $this->role()->where('name', $name)->exists();
+        $names = is_array($names) ? $names : array($names);
+
+        return $this->roles()->whereIn('name', $names)->exists();
     }
 
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
     }
-
-   
 
     public static function loggedInEvent()
     {
