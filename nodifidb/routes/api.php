@@ -154,7 +154,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 // $relation->hasMany('businesses');
                 // $relation->hasMany('people');
                 // $relation->hasMany('references');
-                $relation->hasMany('childParts');
+                $relation->hasMany('child-parts', 'childParts');
                 $relation->hasOne('kind');
                 $relation->hasMany('validations');
             });
@@ -169,7 +169,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 // ! [FLEX1-569]
                 // $relation->hasMany('parent-businesses', 'businesses');
                 // $relation->hasMany('parent-loans', 'loans');
-                $relation->hasMany('parentParts');
+                $relation->hasMany('parent-parts', 'parentParts');
                 $relation->hasOne('kind');
                 $relation->hasMany('validations');
             });
@@ -186,8 +186,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 // $relation->hasMany('businesses');
                 // $relation->hasMany('parent-businesses', 'businesses');
                 // $relation->hasMany('parent-loans', 'loans');
-                $relation->hasMany('parentParts');
-                $relation->hasMany('childParts');
+                $relation->hasMany('parent-parts', 'parentParts');
+                $relation->hasMany('child-parts', 'childParts');
                 $relation->hasOne('kind');
                 $relation->hasMany('validations');
             });
@@ -196,7 +196,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('application');
                 $relation->hasOne('address');
                 $relation->hasOne('kind');
-                $relation->hasMany('parentParts');
+                $relation->hasMany('parent-parts', 'parentParts');
                 $relation->hasMany('validations');
             });
 
