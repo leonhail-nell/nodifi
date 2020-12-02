@@ -36,8 +36,7 @@ class HasMany extends JsonApiHasMany
      */
     public function update($record, array $relationship, EncodingParametersInterface $parameters)
     {
-        $meta = $this->meta($relationship);
-        $strategy = $this->strategy($meta);
+        $strategy = $this->meta($relationship, 'strategy');
 
         $related = $this->findRelated($record, $relationship);
         $relation = $this->getRelation($record, $this->key);
@@ -71,7 +70,7 @@ class HasMany extends JsonApiHasMany
         }
     }
 
-    private function meta(&$relationship)
+    private function meta(&$relationship, $property = null)
     {
         $meta = $relationship['meta'] ?? [];
 
@@ -79,7 +78,7 @@ class HasMany extends JsonApiHasMany
             unset($relationship['meta']);
         }
 
-        return $meta;
+        return is_null($property) ? $meta : $this->$property($meta);
     }
 
     private function strategy($meta)
