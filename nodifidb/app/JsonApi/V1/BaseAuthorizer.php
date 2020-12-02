@@ -1,0 +1,153 @@
+<?php
+
+namespace App\JsonApi\V1;
+
+use CloudCreativity\LaravelJsonApi\Auth\AbstractAuthorizer;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Http\Request;
+
+class BaseAuthorizer extends AbstractAuthorizer
+{
+
+    // * PARENT ATTRIBUTES / HELPERS
+
+    protected function accessible() {
+        return;
+    }
+
+    protected function forbidden() {
+        abort(403, 'Forbidden Access');
+    }
+
+    /**
+     * NOTE:
+     * * BELOW ARE REQUIRED ABSTRACT CLASSES
+     *
+     * * BY DEFAULT: WE DO NOT ALLOW ACCESS (FOR SECURITY)
+     *
+     * * CAN BE OVERWRITTEN IN CHILD AUTHORIZERS
+     * */
+
+    /**
+     * Authorize a resource index request.
+     *
+     * @param string $type
+     *      the domain record type.
+     * @param Request $request
+     *      the inbound request.
+     * @return void
+     * @throws AuthenticationException|AuthorizationException
+     *      if the request is not authorized.
+     */
+    public function index($type, $request) {
+        $this->forbidden();
+    }
+
+    /**
+     * Authorize a resource create request.
+     *
+     * @param string $type
+     *      the domain record type.
+     * @param Request $request
+     *      the inbound request.
+     * @return void
+     * @throws AuthenticationException|AuthorizationException
+     *      if the request is not authorized.
+     */
+    public function create($type, $request) {
+        $this->forbidden();
+    }
+
+    /**
+     * Authorize a resource read request.
+     *
+     * @param object $record
+     *      the domain record.
+     * @param Request $request
+     *      the inbound request.
+     * @return void
+     * @throws AuthenticationException|AuthorizationException
+     *      if the request is not authorized.
+     */
+    public function read($record, $request) {
+        $this->forbidden();
+    }
+
+    /**
+     * Authorize a resource update request.
+     *
+     * @param object $record
+     *      the domain record.
+     * @param Request $request
+     *      the inbound request.
+     * @return void
+     * @throws AuthenticationException|AuthorizationException
+     *      if the request is not authorized.
+     */
+    public function update($record, $request) {
+        $this->forbidden();
+    }
+
+    /**
+     * Authorize a resource read request.
+     *
+     * @param object $record
+     *      the domain record.
+     * @param Request $request
+     *      the inbound request.
+     * @return void
+     * @throws AuthenticationException|AuthorizationException
+     *      if the request is not authorized.
+     */
+    public function delete($record, $request) {
+        $this->forbidden();
+    }
+
+    /**
+     * @param object $record
+     * @param string $field
+     * @param \Illuminate\Http\Request $request
+     */
+    public function readRelationship($record, $field, $request)
+    {
+        /**
+         * NOTE:
+         * * Must define a relationship method in the resource authorizer.
+         * * The name of the method should be read + {the relationship name as defined in the api route; minus hyphens and uppercased words}
+         *
+         * e.g.
+         *
+         * * 1) resource/{id}/relationships/users or resource/{id}/users
+         *  public function readUsers($record, $request) {
+         *      do something
+         *  }
+         *
+         * * 2) resource/{id}/relationships/parent-parts or resource/{id}/parent-parts
+         *  public function readParentParts($record, $request) {
+         *      do something
+         *  }
+         */
+        $readRelationship = 'read' . str_replace('-', '', ucwords($field, '-'));
+
+        /**
+         * NOTE:
+         * * if the relationship method does not exist, it defaults to forbidden access
+         */
+        if (method_exists($this, $readRelationship)) {
+            $this->{$readRelationship}($record, $request);
+        } else {
+            $this->forbidden();
+        }
+    }
+
+    /**
+     * @param object $record
+     * @param string $field
+     * @param \Illuminate\Http\Request $request
+     */
+    public function modifyRelationship($record, $field, $request) {
+        $this->forbidden();
+    }
+}

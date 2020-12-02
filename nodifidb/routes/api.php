@@ -42,7 +42,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         Route::post('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
     }
 
-    JsonApi::register('v1')->middleware('resource.validate')->authorizer('origin')->defaultController('JsonApiController')->routes(function ($api, $router){
+    JsonApi::register('v1')->middleware('resource.validate')->defaultController('JsonApiController')->routes(function ($api, $router){
 
         $api->resource('users')->relationships(function ($relation) {
             $relation->hasMany('created-applications');
