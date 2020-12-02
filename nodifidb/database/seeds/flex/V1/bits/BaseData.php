@@ -80,6 +80,7 @@ class BaseData {
         ['name' => 'AssetLoanEditor1'],
         ['name' => 'QuoteTool1'],
         ['name' => 'StepHeader1'],
+        ['name' => 'LoanEditor2'],
     ];
 
     // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
