@@ -66,15 +66,18 @@ class CreateFamTables extends Migration
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
             $table->integer('active_theme_id')->nullable();
-            $table->integer('created_by_user_id')->unsigned();
+            // note: made this nullable since groups can't be created via API for now (FLEX1-2161)
+            $table->integer('created_by_user_id')->unsigned()->nullable();
             $table->timestamps();
+
             // foreign keys
-            $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
+            // note: commented this since groups can't be created via API for now (FLEX1-2161)
+            // $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
         Schema::create('group_theme', function (Blueprint $table) {
-            $table->integer('group_id')->unsigned()->nullable();
-            $table->integer('theme_id')->nullable();
+            $table->integer('group_id')->unsigned();
+            $table->integer('theme_id');
             // foreign keys
             $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');
             $table->foreign('theme_id')->references('id')->on('themes')->onDelete('cascade');
