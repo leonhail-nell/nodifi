@@ -31,6 +31,29 @@ class BaseAuthorizer extends AbstractAuthorizer
         return $authUser;
     }
 
+    protected function limitToOwn($users)
+    {
+        $authUser = $this->authUser();
+
+        $higherRoleIds = [
+            '1-1', // admin
+            '2-1', // tenant-app-viewer
+            '2-2', // tenant-app-manager
+        ];
+
+        // if authenticated user does not have higher role, check if he is related to the resource
+        if ($authUser->roles()->whereIn('id', $higherRoleIds)->doesntExist())
+        {
+            $isAuthUserDifferent = !in_array($authUser->id, $users);
+
+            if ($isAuthUserDifferent) {
+                $this->forbidden();
+            }
+        }
+
+        $this->accessible();
+    }
+
     /**
      * NOTE:
      * * BELOW ARE REQUIRED ABSTRACT CLASSES
