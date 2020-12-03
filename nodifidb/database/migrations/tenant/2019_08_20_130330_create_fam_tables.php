@@ -22,7 +22,7 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('roles', function (Blueprint $table) {
-            $table->increments('id');
+            $table->string('id')->primary();
             $table->string('name')->nullable();
         });
 
@@ -38,7 +38,7 @@ class CreateFamTables extends Migration
         });
 
         Schema::create('role_user', function( Blueprint $table) {
-            $table->integer('role_id')->unsigned();
+            $table->string('role_id');
             $table->integer('user_id')->unsigned();
             // foreign keys
             $table->foreign('role_id')->references('id')->on('roles')->onDelete('cascade');
