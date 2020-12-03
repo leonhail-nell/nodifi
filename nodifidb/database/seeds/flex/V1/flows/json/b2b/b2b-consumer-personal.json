@@ -42,7 +42,7 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "LoanEditor1"
+										"name": "LoanEditor2"
 									},
 									"subscriptions": [
 										"Stepable"
