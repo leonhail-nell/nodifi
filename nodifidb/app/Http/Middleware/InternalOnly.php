@@ -12,13 +12,17 @@ class InternalOnly
 		
 		"203.220.101.30", 
 		
-		// Manila devs
+		// Manila devs (dynamic)
 		
 		"110.54.240.106", 	// paul
 		"119.94.140.77", 	// pao
 		"152.32.111.144", 	// joy
 		"103.91.143.97",	// ralph
 		"112.206.142.67",	// karl
+		
+		// dave Hallets (dynamic)
+		
+		"182.239.145.208",
 	];
 	
     /**

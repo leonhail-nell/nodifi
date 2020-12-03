@@ -2,20 +2,20 @@
 
 namespace App\Http\Helpers\JsonApi;
 
+use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
 use CloudCreativity\LaravelJsonApi\Http\Requests\CreateResource;
 use CloudCreativity\LaravelJsonApi\Http\Requests\DeleteResource;
 use CloudCreativity\LaravelJsonApi\Http\Requests\FetchRelated;
 use CloudCreativity\LaravelJsonApi\Http\Requests\FetchResource;
 use CloudCreativity\LaravelJsonApi\Http\Requests\FetchResources;
 use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
-use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
 
 class RequestResource
 {
     private $request;
     private $data = [];
 
-    public function __construct(ValidatedRequest $request)
+    public function __construct($request)
     {
         $this->request = $request;
         $body = $request->all();
@@ -23,7 +23,7 @@ class RequestResource
     }
 
     public function id() {
-        return $this->data['id'] ?? null;
+        return $this->request->getResourceId();
     }
 
     public function type(): string
@@ -74,7 +74,7 @@ class RequestResource
         return $id ? $resource::find($id) : null;
     }
 
-    public function resourceMethod()
+    public function requestMethod()
     {
         if ($this->request instanceof CreateResource) {
             $method = 'create';

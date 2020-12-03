@@ -326,7 +326,7 @@ class ApiDocsController extends Controller
 
 	    $data['resource'] = $this->getResourceForPage($page);
 
-	    if ($data['resource']['build-examples']) {
+	    if ($data['resource']) {
 		    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
 	    }
 

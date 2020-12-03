@@ -90,7 +90,7 @@ class RelatedRequiredValidator extends Validator
 
             // if the records are empty and the user is trying to update it
             // get the existing records
-            if (empty($records) && $record->resourceMethod() == 'update') {
+            if (empty($records) && $record->requestMethod() == 'update') {
                 $record = $record->record();
                 $records = $record->{$this->relationship}()->get();
             }
