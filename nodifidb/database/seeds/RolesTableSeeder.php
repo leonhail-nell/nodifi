@@ -31,8 +31,8 @@ class RolesTableSeeder extends Seeder
 
         DB::table('roles')->insert([
             ['id' => '1-1', 'name' => 'admin'],              // For Nodifi developers only. Highest level access. Can CRUD all apps. Can CRUD all users.
-		    ['id' => '2-1', 'name' => 'tenant-app-manager'], // Can read all users. Can CRUD all apps.
-		    ['id' => '2-2', 'name' => 'tenant-app-viewer'],  // Can read all users. Can read all apps.
+		    ['id' => '2-1', 'name' => 'tenant-app-viewer'],  // Can read all users. Can read all apps.
+		    ['id' => '2-2', 'name' => 'tenant-app-manager'], // Can read all users. Can CRUD all apps.
 		    ['id' => '5-1', 'name' => 'registered'],         // Can read own user. All registered users have this role.
 		    ['id' => '5-2', 'name' => 'broker'],             // Can access B2B portal and features.
 		    ['id' => '5-3', 'name' => 'dealer'],             // Can access B2B portal and features.

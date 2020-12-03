@@ -19,7 +19,7 @@ class Role extends Model
      *
      * @var string
      */
-    protected $keyType = 'bigInteger';
+    protected $keyType = 'string';
 
     /**
      * Do not automatically manage timestamps by Eloquent.
@@ -34,7 +34,7 @@ class Role extends Model
      * @var array
      */
     protected $casts = [
-        'id'   => 'integer',
+        'id'   => 'string',
         'name' => 'string',
     ];
 
