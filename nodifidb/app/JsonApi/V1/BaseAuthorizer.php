@@ -7,6 +7,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class BaseAuthorizer extends AbstractAuthorizer
 {
@@ -19,6 +20,15 @@ class BaseAuthorizer extends AbstractAuthorizer
 
     protected function forbidden() {
         abort(403, 'Forbidden Access');
+    }
+
+    protected function authUser()
+    {
+        $this->authenticate();
+
+        $authUser = Auth::user();
+
+        return $authUser;
     }
 
     /**
