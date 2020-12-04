@@ -28,7 +28,10 @@
             "body-type": "nostrum",
             "colour": "red",
             "odometer": 5,
-            "hours": 7
+            "hours": 7,
+            "vendor-known": "Yes",
+            "vendor-name": "Some Vendor",
+            "vendor-phone": "0811112222"
         },
         "relationships": {
             "application": {
