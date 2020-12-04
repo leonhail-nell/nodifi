@@ -45,6 +45,8 @@ class RequestResource
         {
             $data = $data['data'];
 
+            if (empty($data)) continue;
+
             if (is_array(current(array_values($data)))) {
                 foreach ($data as $item) {
                     $type = $item['type'];
