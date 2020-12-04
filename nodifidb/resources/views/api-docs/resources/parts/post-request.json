@@ -18,20 +18,16 @@
                 }
             },
             "parent": {
-                "data": [
-                    {
-                        "type": "loans",
-                        "id": "1"
-                    }
-                ]
+                "data": {
+                    "type": "loans",
+                    "id": "1"
+                }
             },
             "child": {
-                "data": [
-                    {
-                        "type": "people",
-                        "id": "1"
-                    }
-                ]
+                "data": {
+                    "type": "people",
+                    "id": "1"
+                }
             }
         }
     }

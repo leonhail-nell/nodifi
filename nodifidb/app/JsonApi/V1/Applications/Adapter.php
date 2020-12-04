@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Auth;
 class Adapter extends BaseAdapter
 {
     CONST TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
-    CONST TEMPLATE_PATH_LINUX 	= 'app/http/templates';
+    CONST TEMPLATE_PATH_LINUX 	= 'app/Http/Templates';
 
     protected $resourceType = 'applications';
 
