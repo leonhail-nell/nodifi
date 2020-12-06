@@ -7,6 +7,7 @@ use App\User;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class Adapter extends BaseAdapter
@@ -26,6 +27,13 @@ class Adapter extends BaseAdapter
         if (isset($resource['password'])) {
             $user->password = Hash::make($resource['password']);
         }
+    }
+
+    protected function filterSelf($query)
+    {
+        $user = Resources::getClass($this->resourceType);
+
+        $user::filterToRole($query);
     }
 
     // relationships
