@@ -23,9 +23,6 @@ class LocalUserSeeder extends Seeder
 				'roles'    => [
 					'1-1', // admin
 				],
-				'groups'   => [
-					1, 2, 3
-				],
 				'email'    => 'a@a.com',
 				'password' => 'secret',
 			],
@@ -41,6 +38,24 @@ class LocalUserSeeder extends Seeder
 			[
 				'username' => 'user3',
 				'email'    => 'c@c.com',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user4',
+				'email'    => 'd@d.com',
+				'groups' => [2],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user5',
+				'email'    => 'e@e.com',
 				'groups' => [2],
 				'roles'    => [
 					'5-1', // registered
@@ -52,9 +67,7 @@ class LocalUserSeeder extends Seeder
 				'roles'    => [
 					'2-1', // tenant-app-viewer
 				],
-				'groups'   => [
-					1, 2, 3
-				],
+				'groups'   => [1],
 				'email'    => 'app_viewer@tenant.com',
 				'password' => 'secret',
 			],
@@ -62,9 +75,6 @@ class LocalUserSeeder extends Seeder
 				'username' => 'tenant_app_manager',
 				'roles'    => [
 					'2-2', // tenant-app-manager
-				],
-				'groups'   => [
-					1, 2, 3
 				],
 				'email'    => 'app_manager@tenant.com',
 				'password' => 'secret',
@@ -97,7 +107,9 @@ class LocalUserSeeder extends Seeder
 					$user->roles()->save($role);
 				}
 
-				$user->groups()->sync($data['groups']);
+				if (isset($data['groups'])) {
+					$user->groups()->sync($data['groups']);
+				}
 			}
 	    }
     }

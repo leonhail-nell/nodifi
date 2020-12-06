@@ -3,8 +3,10 @@
 namespace App;
 
 use App\Events\User\Registered;
+use Doctrine\DBAL\Query\QueryBuilder;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
@@ -97,6 +99,10 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Role');
     }
 
+    public function hasRoles(Array $roles) {
+        return $this->roles()->whereIn('id', $roles)->exists();
+    }
+
     public function groups()
     {
         return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
@@ -129,5 +135,29 @@ class User extends Authenticatable
         return 'users.registered';
     }
 
+    public static function filterToRole($query)
+    {
+        $authUser = Auth::user();
 
+        if (is_null($authUser)) return;
+
+        // admin, tenant-app-manager (no filter)
+        if ($authUser->hasRoles([ '1-1', '2-2' ])) {
+            return $query;
+        }
+        // tenant-app-viewer (limit only to users within his group)
+        else if ($authUser->hasRoles([ '2-1' ]))
+        {
+            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+
+            $query = $query->join('group_user as gu', 'users.id', '=', 'gu.user_id')
+                  ->whereIn('gu.group_id', $authUserGroups);
+        }
+        // default, see only self
+        else {
+            $query = $query->where('id', $authUser->id);
+        }
+
+        return $query;
+    }
 }

@@ -33,4 +33,9 @@ class Authorizer extends BaseAuthorizer
         $this->forbidden();
     }
 
+    public function readUsers($group, $request)
+    {
+        $users = $group->users()->pluck('id')->toArray();
+        $this->limitToOwn($users);
+    }
 }

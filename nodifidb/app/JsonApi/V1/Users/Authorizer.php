@@ -8,32 +8,38 @@ class Authorizer extends BaseAuthorizer
 {
     // Note: By Default, every request is forbidden unless specified here
 
-    // todo: start - Update in FLEX1-2209
     public function index($type, $request)
     {
-        $this->accessible();
+        $this->authUser();
     }
 
     public function read($record, $request)
     {
-        $this->accessible();
+        $this->authUser();
+
+        $user = array($record->id);
+        $this->limitToOwn($user);
     }
 
     public function create($type, $request)
     {
+        // needs more work
         $this->accessible();
     }
 
     public function update($record, $request)
     {
-        $this->accessible();
+        // Only admin can do this
+        $adminRole = array('1-1');
+        $this->limitToRoles($adminRole);
     }
 
     public function delete($record, $request)
     {
-        $this->accessible();
+        // Only admin can do this
+        $adminRole = array('1-1');
+        $this->limitToRoles($adminRole);
     }
-    // todo: end
 
     public function readRoles($user, $request)
     {

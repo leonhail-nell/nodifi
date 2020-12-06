@@ -101,15 +101,20 @@ class BaseAdapter extends AbstractAdapter
      */
     protected function filter($query, Collection $filters)
     {
-        $this->queryByAuth($query);
+        $this->filterFamResource($query);
+
+        // child classes can declare this filterSelf to have their own resource filtering logic
+        if (method_exists($this, 'filterSelf')) {
+            $this->{'filterSelf'}($query);
+        }
 
         Helper::filterFields($this->resourceType, $query, $filters);
     }
 
-    private function queryByAuth($query)
+    private function filterFamResource($query)
     {
-        $related = Resources::getRelated($this->resourceType);
         $isApplication = $this->resourceType == 'applications';
+        $related = Resources::getRelated($this->resourceType);
 
         if ($isApplication || in_array('application', array_keys($related)))
         {
