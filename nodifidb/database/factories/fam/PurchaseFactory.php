@@ -34,6 +34,9 @@ $factory->define(Purchase::class, function (Faker $faker) {
         'colour'               => $faker->randomElement(['green', 'red']),
         'odometer'             => $faker->randomDigit,
         'hours'                => $faker->randomDigit,
+        'vendor_known'         => $faker->randomElement(config('values.boolean')),
+        'vendor_name'          => $faker->word,
+        'vendor_phone'         => $faker->phoneNumber,
     ];
 });
 

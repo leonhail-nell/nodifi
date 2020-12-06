@@ -41,6 +41,18 @@ Add the field in the resource's factory file (located in `database/factories`)
 
 ---
 
+## Step 5
+
+Update the Resource API Documention (located in `resources/views/api-docs/resources/{resource_name}`.)
+
+Update the following files:
+
+1. `patch-request.json`
+2. `post-request.json`
+3. `response-one.json`
+
+---
+
 ## Optional Steps
 
 ### Picklist fields
