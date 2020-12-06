@@ -18,8 +18,8 @@ class BaseAuthorizer extends AbstractAuthorizer
         return;
     }
 
-    protected function forbidden() {
-        abort(403, 'Forbidden Access');
+    protected function forbidden($message = 'Forbidden Access') {
+        abort(403, $message);
     }
 
     protected function authUser()
@@ -31,18 +31,34 @@ class BaseAuthorizer extends AbstractAuthorizer
         return $authUser;
     }
 
-    protected function limitToOwn($users)
+    protected function authUserOptional()
+    {
+        try {
+            $this->authenticate();
+
+            return Auth::user();
+        }
+        catch(\Illuminate\Auth\AuthenticationException $ex) {
+            return;
+        }
+    }
+
+    protected function limitToRoles(Array $roles) {
+        $this->authUser()->hasRoles($roles) ? $this->accessible() : $this->forbidden();
+    }
+
+    protected function limitToOwn(Array $users)
     {
         $authUser = $this->authUser();
 
-        $higherRoleIds = [
+        $higherRoles = [
             '1-1', // admin
             '2-1', // tenant-app-viewer
             '2-2', // tenant-app-manager
         ];
 
         // if authenticated user does not have higher role, check if he is related to the resource
-        if ($authUser->roles()->whereIn('id', $higherRoleIds)->doesntExist())
+        if (!$authUser->hasRoles($higherRoles))
         {
             $isAuthUserDifferent = !in_array($authUser->id, $users);
 
@@ -162,7 +178,8 @@ class BaseAuthorizer extends AbstractAuthorizer
          *      do something
          *  }
          */
-        $readRelationship = 'read' . str_replace('-', '', ucwords($field, '-'));
+        $relationship = str_replace('-', '', ucwords($field, '-'));
+        $readRelationship = 'read' . $relationship;
 
         /**
          * NOTE:
@@ -171,7 +188,7 @@ class BaseAuthorizer extends AbstractAuthorizer
         if (method_exists($this, $readRelationship)) {
             $this->{$readRelationship}($record, $request);
         } else {
-            $this->forbidden();
+            $this->forbidden("Forbidden Access to related resource: $relationship");
         }
     }
 
