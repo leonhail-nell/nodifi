@@ -17,5 +17,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ValidationRulesTableSeeder::class);
         $this->call(OrganisationsTableSeeder::class);
         $this->call(ThemesTableSeeder::class);
+        $this->call(GroupsTableSeeder::class);
     }
 }
