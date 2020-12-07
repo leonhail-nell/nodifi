@@ -10,12 +10,12 @@ class Authorizer extends BaseAuthorizer
 
     public function index($type, $request)
     {
-        $this->accessible();
+       $this->authUserOptional();
     }
 
     public function read($record, $request)
     {
-        $this->accessible();
+       $this->authUserOptional();
     }
 
     public function create($type, $request)

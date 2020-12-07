@@ -8,7 +8,6 @@ class Authorizer extends BaseAuthorizer
 {
     // Note: By Default, every request is forbidden unless specified here
 
-    // todo: start - will update this in FLEX1-2226
     public function index($type, $request)
     {
         $this->authUserOptional();
@@ -16,7 +15,7 @@ class Authorizer extends BaseAuthorizer
 
     public function read($record, $request)
     {
-        $this->authUserOptional();
+        $this->limitToOwnIfNotGuest($record);
     }
 
     public function create($type, $request)
@@ -26,39 +25,18 @@ class Authorizer extends BaseAuthorizer
 
     public function update($record, $request)
     {
-        $this->accessible();
+        $this->limitToOwnIfNotGuest($record);
     }
 
     public function delete($record, $request)
     {
-        $this->accessible();
-    }
-    // todo: end
-
-    public function readGroup($application, $request)
-    {
-        $isGuest = $application->creator()->doesntExist() && $application->users()->doesntExist();
-        if ($isGuest) {
-            $this->accessible();
-        }
-        else
-        {
-            $creator = $application->creator()->pluck('id')->toArray();
-            $this->limitToOwn($creator);
-
-            $users = $application->users()->pluck('id')->toArray();
-            $this->limitToOwn($users);
-        }
+        // admin and tenant-app-manager
+        $this->limitToRoles(['1-1', '2-2']);
     }
 
-    public function readUsers($application, $request)
+    private function limitToOwnIfNotGuest($application)
     {
-        // note:
-        // * for now, this is the definition of a guest app; no creator and no users
-        // * add in application isGuest() function
-        $isGuest = $application->creator()->doesntExist() && $application->users()->doesntExist();
-        if ($isGuest) {
-            // ? should we still have a authentication for this
+        if ($application->isGuest()) {
             $this->accessible();
         }
         else
@@ -66,9 +44,9 @@ class Authorizer extends BaseAuthorizer
             $appCreator = $application->creator()->pluck('id')->toArray();
             $appUsers = $application->users()->pluck('id')->toArray();
 
-            $appCreatorOrUsers = array_merge($appCreator, $appUsers);
+            $creatorAndUsers = array_merge($appCreator, $appUsers);
 
-            $this->limitToOwn($appCreatorOrUsers);
+            $this->limitToOwn($creatorAndUsers);
         }
     }
 }

@@ -505,4 +505,12 @@ class Application extends Model
 
     }
 
+    public function isGuest()
+    {
+        $noCreator = $this->creator()->doesntExist();
+        $noUsers = $this->users()->doesntExist();
+
+        return $noCreator && $noUsers;
+    }
+
 }

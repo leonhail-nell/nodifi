@@ -15,8 +15,6 @@ class Authorizer extends BaseAuthorizer
 
     public function read($record, $request)
     {
-        $this->authUser();
-
         $user = array($record->id);
         $this->limitToOwn($user);
     }
