@@ -71,6 +71,47 @@ class Adapter extends BaseAdapter
         $build($application);
     }
 
+    protected function filterSelf($query)
+    {
+        $authUser = Auth::user();
+
+        if ($authUser)
+        {
+            if ($authUser->roles()->whereIn('id', ['1-1', '2-1', '2-2'])->exists()) {
+                return;
+            }
+            else
+            {
+                /**
+                 * Note:
+                 * * The following code generates this query:
+                 *
+                    left join application_user au
+                        on applications.id = au.application_id
+                    where
+                        (created_by_user_id is null and au.application_id is null) or
+                        (created_by_user_id = 2 or au.user_id = 2)
+
+                 * * See link for other details: https://laravel.com/docs/6.x/queries#where-clauses
+                 */
+
+                $filterMyApps = function($query) use ($authUser) {
+                    $query->where('applications.created_by_user_id', $authUser->id)
+                          ->orWhere('au.user_id', $authUser->id);
+                };
+
+                $filterGuestApps = function($query) {
+                    $query->whereNull('applications.created_by_user_id')
+                          ->whereNull('au.application_id');
+                };
+
+                $query
+                    ->leftJoin('application_user as au', 'applications.id', '=', 'au.application_id')
+                    ->where($filterMyApps)->orWhere($filterGuestApps);
+            }
+        }
+    }
+
     // Relationships --------------------------------------------------------------
 
     protected function creator()

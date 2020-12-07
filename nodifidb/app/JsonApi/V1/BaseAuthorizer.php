@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class BaseAuthorizer extends AbstractAuthorizer
 {
+    protected $authUser = null;
 
     // * PARENT ATTRIBUTES / HELPERS
 
@@ -26,9 +27,7 @@ class BaseAuthorizer extends AbstractAuthorizer
     {
         $this->authenticate();
 
-        $authUser = Auth::user();
-
-        return $authUser;
+        $this->authUser = Auth::user();
     }
 
     protected function authUserOptional()
@@ -36,15 +35,18 @@ class BaseAuthorizer extends AbstractAuthorizer
         try {
             $this->authenticate();
 
-            return Auth::user();
+            $this->authUser = Auth::user();
         }
         catch(\Illuminate\Auth\AuthenticationException $ex) {
             return;
         }
     }
 
-    protected function limitToRoles(Array $roles) {
-        $this->authUser()->hasRoles($roles) ? $this->accessible() : $this->forbidden();
+    protected function limitToRoles(Array $roles)
+    {
+        $this->authUser();
+
+        $this->authUser->hasRoles($roles) ? $this->accessible() : $this->forbidden();
     }
 
     protected function limitToOwn(Array $users)
@@ -188,7 +190,13 @@ class BaseAuthorizer extends AbstractAuthorizer
         if (method_exists($this, $readRelationship)) {
             $this->{$readRelationship}($record, $request);
         } else {
-            $this->forbidden("Forbidden Access to related resource: $relationship");
+            /**
+             * note:
+             * * default to the authorizer read method of the resource
+             * * since access to the related resource will be dependent on the access to the primary resource
+             */
+
+            $this->read($record, $request);
         }
     }
 
