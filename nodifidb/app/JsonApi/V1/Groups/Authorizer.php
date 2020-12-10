@@ -35,6 +35,8 @@ class Authorizer extends BaseAuthorizer
 
     public function readUsers($group, $request)
     {
+        $this->authUser();
+
         $users = $group->users()->pluck('id')->toArray();
         $this->limitToOwn($users);
     }

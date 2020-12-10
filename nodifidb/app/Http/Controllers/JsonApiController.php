@@ -19,72 +19,22 @@ use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
 
 class JsonApiController extends JAC
 {
-    // private $readingRelationship = [];
+    const FAM_RESOURCES = [
+        'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
+            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
+    ];
 
-    // const NON_REFERENCE_FAM_RESOURCES = [
-    //     'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
-    //         'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
-    // ];
-
-    // const FLEX_RESOURCES = [
-    //     'blocks', 'components', 'flows', 'flow-statuses', 'layouts', 'settings',
-    //     'spaces', 'steps', 'step-statuses', 'subscriptions'
-    // ];
-    // --- HOOKS -------------------------------------------------------------------
-    // https://laravel-json-api.readthedocs.io/en/latest/basics/controllers/
-
-    // runs this before the fetching all resource records
-    protected function searching($request)
-    {
-        // $resource = new RequestResource($request);
-
-        // if ($this->hasRoleSpecificAccess($resource->type())) {
-        //     $this->checkRoleSpecificAccess($resource->type());
-        // }
-        // else {
-        //     // auto allow searching of resources, authenticate if applicable
-        //     try {
-        //         $this->authenticate(); return;
-        //     }
-        //     catch(\Illuminate\Auth\AuthenticationException $ex) {
-        //         return Auth::guest();
-        //     }
-        // }
-
-    }
 
     // runs this before the record is created
     protected function creating($request) {
-        // $this->canAccess($request);
+        $this->validateFamRelationship($request);
         $this->runRequestValidations($request);
     }
 
     // runs this before the record is updated
     protected function updating($record, $request) {
-        // $this->canAccess($request, $record);
+        $this->validateFamRelationship($request);
         $this->runRequestValidations($request);
-    }
-
-    // runs this before the record is deleted
-    protected function deleting($record, $request) {
-        // $this->canAccess($request, $record);
-        // $this->runRequestValidations($record);
-    }
-
-    private function runRequestValidations($request)
-    {
-        $error = ValidationEngine::validateRequest($request);
-
-        if (is_null($error)) return;
-
-        list($title, $detail) = $error;
-        $error = Error::create([
-            'title' => "$title Failed",
-            'detail' => $detail,
-            'status' => '422',
-        ]);
-
-        throw new JsonApiException($error, 422);
     }
 
     // runs this after the record is created
@@ -99,53 +49,8 @@ class JsonApiController extends JAC
 
     // for fetching of specific record in a resource
     protected function reading($record, $request) {
-        // $this->canAccess($request, $record);
         $this->runValidations($record, $request);
     }
-
-    // for fetching of a resource of a specific record
-    // protected function readingRelationship($record, $request)
-    // {
-    //     $resource = new RequestResource($request);
-    //     $this->readingRelationship = [
-    //         'type' => $resource->type(),
-    //         'id' => $resource->id(),
-    //     ];
-
-    //     $this->canAccess($request, $record);
-    //     // $this->runValidations($record, $request); // removed this for now, not part of ticket FLEX1-1668. might encounter problems
-    // }
-
-    // protected function readingUsers($record, $request)
-    // {
-    //     $whitelist = ['applications'];
-
-    //     if (in_array($this->readingRelationship['type'], $whitelist)) return;
-    //     else
-    //     {
-    //         $this->authenticate();
-
-    //         $readingType = $this->readingRelationship['type'];
-    //         $readingId = $this->readingRelationship['id'];
-
-    //         switch ($readingType)
-    //         {
-    //             case 'groups':
-    //                 $authUser = Auth::user();
-
-    //                 $group = Resources::getClass('groups')::find($readingId);
-    //                 $groupUser = $group->users()->where('user_id', $authUser->id);
-
-    //                 if (!$authUser->hasRole('admin') && $groupUser->doesntExist()) {
-    //                     throw new AuthorizationException('Forbidden Access', 403);
-    //                 }
-
-    //                 break;
-
-    //             default: break;
-    //         }
-    //     }
-    // }
 
     private function runValidations($record, ValidatedRequest $request)
     {
@@ -178,117 +83,115 @@ class JsonApiController extends JAC
         }
     }
 
-    // private function canAccess($request, $record = null)
-    // {
-    //     if (RouteHelpers::isCLI()) return;
+    private function runRequestValidations($request)
+    {
+        $error = ValidationEngine::validateRequest($request);
 
-    //     $resource = new RequestResource($request);
+        if (is_null($error)) return;
 
-    //     $isApplicationResource = $resource->type() == 'applications';
+        list($title, $detail) = $error;
+        $error = Error::create([
+            'title' => "$title Failed",
+            'detail' => $detail,
+            'status' => '422',
+        ]);
 
-    //     if ($isApplicationResource)
-    //     {
-    //         if ($resource->requestMethod() == 'create')
-    //         {
-    //             // auto allow creation of application
-    //             try {
-    //                 $this->authenticate(); return;
-    //             }
-    //             catch(\Illuminate\Auth\AuthenticationException $ex) {
-    //                 return Auth::guest();
-    //             }
-    //         }
+        throw new JsonApiException($error, 422);
+    }
 
-    //         $application = $record;
+    private function validateFamRelationship($request)
+    {
+        $requestResource = new RequestResource($request);
 
-    //         $this->authenticateApp($application);
-    //     }
-    //     else if (in_array($resource->type(), self::NON_REFERENCE_FAM_RESOURCES))
-    //     {
-    //         if ($resource->requestMethod() == 'create')
-    //         {
-    //             $application = $resource->relationships('application');
+        /**
+         * note:
+         * * Maybe it'll be better to mark the resource as FAM in the model itself
+         */
+        if (!in_array($requestResource->type(), self::FAM_RESOURCES)) return;
 
-    //             if (empty($application)) {
-    //                 abort(400, 'Must be related to an application.');
-    //             } else {
-    //                 list($applicationType, $id) = array_pop($application);
-    //                 $application = Resources::getClass('applications')::find($id);
-    //             }
-    //         }
-    //         else {
-    //             $application = $record->application()->first();
-    //         }
+        $relationships = $requestResource->relationships();
 
-    //         $this->authenticateApp($application);
-    //     }
-    //     // ALLOW PUBLIC ACCESS for FLEX RESOURCES
-    //     else if (in_array($resource->type(), self::FLEX_RESOURCES)) {
-    //         return Auth::guest();
-    //     }
-    //     // DEFAULT: Check for Resource Role Specific Access
-    //     else {
-    //         $this->checkRoleSpecificAccess($resource->type());
-    //     }
-    // }
+        $appId = $this->checkApplicationRelation($relationships, $requestResource);
 
-    // private function authenticateApp($application)
-    // {
-    //     // if application DOESNT have BOTH creator and users.
-    //     // it is a guest application. it and it's resources are publicly accessible
-    //     if ($application->creator()->doesntExist() && $application->users()->doesntExist()) {
-    //         return true;
-    //     }
+        foreach($relationships as $relationship => $data)
+        {
+            foreach($data as $record)
+            {
+                list($type, $id) = $record;
 
-    //     $this->authenticate();
+                $resource = Resources::getClass($type)::find($id);
 
-    //     $authUser = Auth::user();
+                /**
+                 * note:
+                 * * A resource can only be related IF:
+                 *
+                 * * 1. It doesn't have an application related to it yet
+                 * * 2. It's related to the SAME application that the primary record is related to
+                 */
 
-    //     $isCreator = $application->creator()->first()->id == $authUser->id;
-    //     $isAppUser = $application->users()->where('users.id', $authUser->id)->exists();
+                $resourceApp = $resource->application();
+                if ($resourceApp->exists() && $resourceApp->first()->id !== $appId) {
+                    abort(403, "Forbidden Access: Cannot relate $type with id $id. Related to different application.");
+                }
+            }
+        }
+    }
 
-    //     if ($isCreator || $isAppUser || $authUser->hasRole(['admin', 'tenant-manager'])) {
-    //         return true;
-    //     } else {
-    //         throw new AuthorizationException('Forbidden Access', 403);
-    //     }
-    // }
+    public function checkApplicationRelation(&$relationships, $requestResource)
+    {
+        switch ($requestResource->requestMethod())
+        {
+            case 'create':
+                if (!isset($relationships['application'])) {
+                    abort(400, "Cannot create resource without application.");
+                }
+            break;
 
-    // private function hasRoleSpecificAccess($resource)
-    // {
-    //     $restrictedResources = ['users'];
+            case 'update':
+                return $requestResource->id();
+            break;
 
-    //     return in_array($resource, $restrictedResources);
-    // }
+            default:
+                # code...
+                break;
+        }
 
-    // private function checkRoleSpecificAccess($resource)
-    // {
-    //     $this->authenticate();
+        $user = config('auth.user');
 
-    //     $authUser = Auth::user();
+        list($type, $id) = array_pop($relationships['application']);
+        unset($relationships['application']);
 
-    //     switch ($resource)
-    //     {
-    //         case 'users':
-    //             if (!$authUser->hasRole('Admin')) {
-    //                 throw new AuthorizationException('Forbidden Access', 403);
-    //             }
-    //             break;
+        $resource = Resources::getClass($type)::find($id);
 
-    //         default:
-    //             # code...
-    //             break;
-    //     }
-    // }
+        $isNotGuestApp = $resource->users()->exists();
 
-    // private function canSetPassword($request)
-    // {
-    //     $resource = new RequestResource($request);
+        if ($user)
+        {
+            $isAdminOrManager = $user->hasRoles(['1-1', '2-2']);
 
-    //     if (isset($resource->attributes()['password'])) {
-    //         if ($resource->type() == 'users' && !Auth::user()->hasRole('Admin')) {
-    //             abort(403, 'Forbidden Access');
-    //         }
-    //     }
-    // }
+            /**
+             * note:
+             * * if user is admin or manager, he *owns every app
+             */
+            $isNotMyApp = $isAdminOrManager ? false : $resource->users()->where('id', $user->id)->doesntExist();
+        }
+        else {
+            /**
+             * note:
+             * * If user is guest, he doesn't own any applications
+             */
+            $isNotMyApp = true;
+        }
+
+        /**
+         * note:
+         * * Can only relate an application if it's a guest app or the user is related to it or the user has admin/manager role
+         */
+
+        if ($isNotGuestApp && $isNotMyApp) {
+            abort(403, "Forbidden Access: Cannot relate $type with id $id.");
+        }
+
+        return $resource->id;
+    }
 }

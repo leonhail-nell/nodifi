@@ -4,7 +4,6 @@ namespace App\JsonApi\V1;
 
 use CloudCreativity\LaravelJsonApi\Auth\AbstractAuthorizer;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Auth\Access\Response;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -23,11 +22,17 @@ class BaseAuthorizer extends AbstractAuthorizer
         abort(403, $message);
     }
 
+    protected function isGuest() {
+        return is_null($this->authUser);
+    }
+
     protected function authUser()
     {
         $this->authenticate();
 
         $this->authUser = Auth::user();
+
+        config(['auth.user' => $this->authUser]);
     }
 
     protected function authUserOptional()
@@ -36,6 +41,8 @@ class BaseAuthorizer extends AbstractAuthorizer
             $this->authenticate();
 
             $this->authUser = Auth::user();
+
+            config(['auth.user' => $this->authUser]);
         }
         catch(\Illuminate\Auth\AuthenticationException $ex) {
             return;
@@ -44,14 +51,21 @@ class BaseAuthorizer extends AbstractAuthorizer
 
     protected function limitToRoles(Array $roles)
     {
-        $this->authUser();
+        if ($this->isGuest()) return;
 
         $this->authUser->hasRoles($roles) ? $this->accessible() : $this->forbidden();
     }
 
+    protected function excludeFromRoles(Array $roles)
+    {
+        if ($this->isGuest()) return;
+
+        $this->authUser->hasRoles($roles) ? $this->forbidden() : $this->accessible();
+    }
+
     protected function limitToOwn(Array $users)
     {
-        $this->authUser();
+        if ($this->isGuest()) return;
 
         $higherRoles = [
             '1-1', // admin

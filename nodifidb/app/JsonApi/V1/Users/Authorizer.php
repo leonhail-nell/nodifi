@@ -15,18 +15,21 @@ class Authorizer extends BaseAuthorizer
 
     public function read($record, $request)
     {
+        $this->authUser();
+
         $user = array($record->id);
         $this->limitToOwn($user);
     }
 
     public function create($type, $request)
     {
-        // needs more work
-        $this->accessible();
+        $this->authUserOptional();
     }
 
     public function update($record, $request)
     {
+        $this->authUser();
+
         // Only admin can do this
         $adminRole = array('1-1');
         $this->limitToRoles($adminRole);
@@ -34,6 +37,8 @@ class Authorizer extends BaseAuthorizer
 
     public function delete($record, $request)
     {
+        $this->authUser();
+
         // Only admin can do this
         $adminRole = array('1-1');
         $this->limitToRoles($adminRole);
@@ -41,12 +46,16 @@ class Authorizer extends BaseAuthorizer
 
     public function readRoles($user, $request)
     {
+        $this->authUser();
+
         $user = array($user->id);
         $this->limitToOwn($user);
     }
 
     public function readGroups($user, $request)
     {
+        $this->authUser();
+
         $user = array($user->id);
         $this->limitToOwn($user);
     }
