@@ -262,6 +262,9 @@ class CreateFamTables extends Migration
             $table->double('retail_value', 7)->nullable();
             $table->double('vehicle_rrp', 7)->nullable();
             $table->double('dealer_retail', 7)->nullable();
+            $table->string('vendor_known', 20)->nullable();
+            $table->string('vendor_name', 20)->nullable();
+            $table->string('vendor_phone', 20)->nullable();
             $table->timestamps();
         });
 

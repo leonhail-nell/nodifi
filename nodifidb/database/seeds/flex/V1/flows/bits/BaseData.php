@@ -111,6 +111,11 @@ class BaseData
 			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components.",
 			'config' => 'b2c/flow-3.json',
 		],
+		[
+			'slug' => 'menu-test-1',
+			'description' => "Clone of the b2b-consumer-personal flow. Menu button settings changed to test single toggle.",
+			'config' => 'test/menu-test-1.json',
+		],
 	];
 
 	public static function flows()

@@ -131,5 +131,20 @@ return array(
         'id'          => '26',
         'active'      => 1,
         'name'        => 'hours',
+    ],
+    [
+        'id'          => '27',
+        'active'      => 1,
+        'name'        => 'vendor_known',
+    ],
+    [
+        'id'          => '28',
+        'active'      => 1,
+        'name'        => 'vendor_name',
+    ],
+    [
+        'id'          => '29',
+        'active'      => 1,
+        'name'        => 'vendor_phone',
     ]
 );
