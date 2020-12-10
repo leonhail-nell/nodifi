@@ -115,7 +115,8 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $this->users($resource);
+                    $users = Resources::filterToRole('users', $resource->users());
+                    return $users ? $users->get() : [];
                 },
             ],
             'flow-statuses' => [
@@ -147,13 +148,5 @@ class Schema extends BaseSchema
                 },
             ],
         ];
-    }
-
-    private function users($resource)
-    {
-        $user = Resources::getClass('users');
-        $users = $user::filterToRole($resource->users());
-
-        return $users->get();
     }
 }

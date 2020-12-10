@@ -14,11 +14,31 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'users';
 
-
     protected function creating(User $user, $resource)
     {
         if (isset($resource['password'])) {
             $user->password = Hash::make($resource['password']);
+        }
+    }
+
+    protected function created(User $user)
+    {
+        $authUser = config('auth.user');
+
+        /**
+         * note:
+         * * If auth user is NOT an admin
+         * * Auto: Assigns the created user 'base' role (all users are assigned this role on creation).
+         * * Ignores any roles passed in payload as guests should only ever be able to create base users (e.g. applicants)
+         */
+        if (is_null($authUser) || !$authUser->hasRoles(['1-1']))
+        {
+            $user->roles()->delete();
+
+            $roles = Resources::getClass('roles');
+            $baseRole = $roles::find('6-1');
+
+            $user->roles()->save($baseRole);
         }
     }
 
@@ -27,13 +47,6 @@ class Adapter extends BaseAdapter
         if (isset($resource['password'])) {
             $user->password = Hash::make($resource['password']);
         }
-    }
-
-    protected function filterSelf($query)
-    {
-        $user = Resources::getClass($this->resourceType);
-
-        $user::filterToRole($query);
     }
 
     // relationships

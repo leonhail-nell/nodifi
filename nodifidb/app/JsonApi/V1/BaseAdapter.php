@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 
 use App\JsonApi\V1\HasMany;
+use Illuminate\Support\Facades\Auth;
 
 class BaseAdapter extends AbstractAdapter
 {
@@ -103,28 +104,30 @@ class BaseAdapter extends AbstractAdapter
     {
         $this->filterFamResource($query);
 
-        // child classes can declare this filterSelf to have their own resource filtering logic
-        if (method_exists($this, 'filterSelf')) {
-            $this->{'filterSelf'}($query);
-        }
+        Resources::filterToRole($this->resourceType, $query);
 
         Helper::filterFields($this->resourceType, $query, $filters);
     }
 
     private function filterFamResource($query)
     {
-        $isApplication = $this->resourceType == 'applications';
+        $user = config('auth.user');
+
+        // if user is admin / tenant-app-manager / tenant-app-viewer, don't filter out
+        if ($user && $user->hasRoles(['1-1', '2-1', '2-2'])) return;
+
         $related = Resources::getRelated($this->resourceType);
 
-        if ($isApplication || in_array('application', array_keys($related)))
+        if (in_array('application', array_keys($related)))
         {
-            $application = Resources::getModel('applications');
+            $appIds = [];
+            if ($user) {
+                $appIds = $user->applications()->pluck('id')->toArray();
+            }
 
-            $myApps = $application->myApps();
+            $guestAppsIds = Resources::getClass('applications')::guestApps()->pluck('id')->toArray();
 
-            $applicationIdField = $isApplication ? 'id' : 'application_id';
-
-            $query->whereIn($applicationIdField, $myApps->pluck('id')->toArray());
+            $query->whereIn('application_id', array_merge($appIds, $guestAppsIds));
         }
     }
 
