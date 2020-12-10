@@ -9,6 +9,7 @@ use App\Events\Application\Created;
 use App\Events\Application\Updated;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class Application extends Model
 {
@@ -255,29 +256,6 @@ class Application extends Model
         return $this->hasMany('App\Models\Application\Part');
     }
 
-    public function myApps()
-    {
-        $user = Auth::user() ?? null;
-
-        if (is_null($user)) {
-            $apps = $this->whereNull('created_by_user_id');
-        }
-        else
-        {
-            $userGroupIds = $user->groups()->get()->pluck('id');
-
-            $apps = $user->hasRole(['admin', 'tenant-manager']) ? $this->get() :
-                    $this->select('applications.*')
-                        ->leftJoin('application_user', 'id', '=', 'application_id')
-                        ->where('user_id', $user->id)
-                        ->orwhereNull('created_by_user_id')
-                        ->whereIn('group_id', $userGroupIds)
-                        ->get();
-        }
-
-        return $apps;
-    }
-
     /**
      * Return all members as a Collection (or just those specified in filter)
      *
@@ -513,4 +491,62 @@ class Application extends Model
         return $noCreator && $noUsers;
     }
 
+    public static function guestApps()
+    {
+        $authUser = config('auth.user');
+
+        $query = DB::table('applications as app')
+                    ->leftJoin('application_user as au', 'app.id', '=', 'au.application_id')
+                    ->whereNull('au.application_id');
+
+        if ($authUser) {
+            $query->whereIn('app.group_id', $authUser->groups()->pluck('id')->toArray());
+        }
+
+        return $query->get();
+    }
+
+    public static function filterToRole($query)
+    {
+        $authUser = config('auth.user');
+
+        if ($authUser)
+        {
+            if ($authUser->roles()->whereIn('id', ['1-1', '2-1', '2-2'])->doesntExist())
+            {
+                /**
+                 * Note:
+                 * * The following code generates this query:
+                 *
+                    where ...
+                        (created_by_user_id = {id} or au.user_id = {id})
+
+                 * * See link for other details: https://laravel.com/docs/6.x/queries#where-clauses
+                 */
+
+                $myApps = function($query) use ($authUser) {
+                    $query->where('applications.created_by_user_id', $authUser->id)
+                          ->orWhere('au.user_id', $authUser->id);
+                };
+
+                /**
+                    ((created_by_user_id = {id} or au.user_id = {id}) or au.application_id is null)
+                 */
+                $myAppsOrGuest = function($query) use ($myApps) {
+                    $query->where($myApps)->orWhereNull('au.application_id');
+                };
+
+                $query
+                    ->leftJoin('application_user as au', 'applications.id', '=', 'au.application_id')
+                    ->whereIn('applications.group_id', $authUser->groups()->pluck('id')->toArray())
+                    ->where($myAppsOrGuest);
+            }
+        }
+        else {
+            $query->leftJoin('application_user as au', 'applications.id', '=', 'au.application_id')
+                  ->whereNull('au.application_id');
+        }
+
+        return $query;
+    }
 }

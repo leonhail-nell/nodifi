@@ -194,4 +194,15 @@ class Resources
 
         return $count == 1 ? array_pop($records) : $records;
     }
+
+    static function filterToRole($resource, $query)
+    {
+        $class = self::getClass($resource);
+
+        if (method_exists($class, 'filterToRole')) {
+            $result = $class::filterToRole($query);
+        }
+
+        return $result ?? null;
+    }
 }

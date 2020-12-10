@@ -137,15 +137,16 @@ class User extends Authenticatable
 
     public static function filterToRole($query)
     {
-        $authUser = Auth::user();
+        $authUser = config('auth.user');
 
-        if (is_null($authUser)) return;
+        if (is_null($authUser)) return null;
 
         // admin, tenant-app-manager (no filter)
         if ($authUser->hasRoles([ '1-1', '2-2' ])) {
             return $query;
         }
         // tenant-app-viewer (limit only to users within his group)
+        // todo: move this to group-{roles}
         else if ($authUser->hasRoles([ '2-1' ]))
         {
             $authUserGroups = $authUser->groups()->pluck('id')->toArray();
