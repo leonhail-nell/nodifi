@@ -14,7 +14,7 @@ class AddComprehensiveCreditScoreInPeopleTable extends Migration
     public function up()
     {
         Schema::table('people', function (Blueprint $table) {
-            $table->integer('comprehensive_credit_score');
+            $table->integer('comprehensive_credit_score')->nullable();
         });
     }
 
