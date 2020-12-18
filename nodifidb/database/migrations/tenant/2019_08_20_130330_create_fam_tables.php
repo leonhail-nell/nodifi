@@ -551,6 +551,23 @@ class CreateFamTables extends Migration
             $table->string('ip');
             $table->timestamps();
         });
+
+        Schema::create('permissions', function (Blueprint $table) {
+            $table->string('id')->primary();
+            $table->string('resource', 50);
+            $table->string('action', 20);
+            $table->string('level', 20);
+            $table->timestamps();
+        });
+
+        Schema::create('role_permission', function (Blueprint $table) {
+            $table->string('role_id');
+            $table->string('permission_id');
+
+            // foreign keys
+            $table->foreign('role_id')->references('id')->on('roles')->onDelete('cascade');
+            $table->foreign('permission_id')->references('id')->on('permissions')->onDelete('cascade');
+        });
     }
 
     /**
@@ -567,6 +584,7 @@ class CreateFamTables extends Migration
         Schema::dropIfExists('application_user');
         Schema::dropIfExists('group_user');
         Schema::dropIfExists('role_user');
+        Schema::dropIfExists('role_permission');
 
         // polymorphic tables
         Schema::dropIfExists('addressables');
@@ -646,6 +664,11 @@ class CreateFamTables extends Migration
         Schema::table('validations', function (Blueprint $table) {
             $table->dropForeign(['application_id']);
             $table->dropForeign(['validation_rule_id']);
+        });
+
+        Schema::table('role_permission', function (Blueprint $table) {
+            $table->dropForeign(['role_id']);
+            $table->dropForeign(['permission_id']);
         });
     }
 }

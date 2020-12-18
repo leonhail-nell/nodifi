@@ -63,20 +63,20 @@ class LocalUserSeeder extends Seeder
 				'password' => 'secret',
 			],
 			[
-				'username' => 'tenant_app_viewer',
+				'username' => 'tenant_app_manager',
 				'roles'    => [
-					'2-1', // tenant-app-viewer
+					'2-1', // tenant-app-manager
 				],
-				'groups'   => [1],
-				'email'    => 'app_viewer@tenant.com',
+				'email'    => 'app_manager@tenant.com',
 				'password' => 'secret',
 			],
 			[
-				'username' => 'tenant_app_manager',
+				'username' => 'tenant_app_viewer',
 				'roles'    => [
-					'2-2', // tenant-app-manager
+					'2-2', // tenant-app-viewer
 				],
-				'email'    => 'app_manager@tenant.com',
+				'groups'   => [1],
+				'email'    => 'app_viewer@tenant.com',
 				'password' => 'secret',
 			],
 		];
