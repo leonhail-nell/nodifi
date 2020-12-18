@@ -42,6 +42,13 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "LoanEditor2"
 									},
 									"subscriptions": [
@@ -116,6 +123,13 @@
 						{
 							"name": "Page",
 							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
 								{
 									"component": {
 										"name": "RoleEditor1"
@@ -194,6 +208,13 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "ResidentialHistoryEditor2"
 									},
 									"subscriptions": [
@@ -268,6 +289,13 @@
 						{
 							"name": "Page",
 							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
 								{
 									"component": {
 										"name": "FinancialObjectsEditor1"
@@ -346,6 +374,13 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "ReferenceEditor1"
 									},
 									"subscriptions": [
@@ -422,6 +457,13 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "DirectDebitEditor1"
 									},
 									"subscriptions": [
@@ -496,6 +538,13 @@
 						{
 							"name": "Page",
 							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
 								{
 									"component": {
 										"name": "ReferenceEditor1"
