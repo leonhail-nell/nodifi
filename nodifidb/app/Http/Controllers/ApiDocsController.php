@@ -325,9 +325,11 @@ class ApiDocsController extends Controller
 	    ];
 
 	    $data['resource'] = $this->getResourceForPage($page);
-
-	    if ($data['resource']['build-examples']) {
-		    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
+		
+		if ($data['resource']) {
+		    if ($data['resource']['build-examples']) {
+			    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
+		    }
 	    }
 
         return view("api-docs.index", compact(['data']));
