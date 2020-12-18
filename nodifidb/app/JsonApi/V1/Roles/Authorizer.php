@@ -6,13 +6,20 @@ use App\JsonApi\V1\BaseAuthorizer;
 
 class Authorizer extends BaseAuthorizer
 {
-    // Note: By Default, every request is forbidden unless specified here
+    protected $resourceType = 'roles';
 
-    public function index($type, $request) {
-        $this->authUser();
+    public function create($type, $request)
+    {
+        $this->forbidden();
     }
 
-    public function read($record, $request) {
-        $this->authUser();
+    public function update($record, $request)
+    {
+        $this->forbidden();
+    }
+
+    public function delete($record, $request)
+    {
+        $this->forbidden();
     }
 }

@@ -10,51 +10,46 @@ use App\JsonApi\V1\BaseAuthorizer;
  */
 class FamAuthorizer extends BaseAuthorizer
 {
-    // Note: By Default, every request is forbidden unless specified here
+    protected $resourceType;
 
-    public function index($type, $request)
+    /**
+     * note:
+     * * overwrote the parent's function to be able to check record level
+     */
+    protected function hasRecordPermission($record, $action, $resource)
     {
-        $this->authUserOptional();
-    }
+        $application = $resource == 'applications' ? $record : $record->application()->first();
 
-    public function read($record, $request)
-    {
-        $this->limitToOwnIfNotGuestApp($record->application()->first());
-    }
-
-    public function create($type, $request)
-    {
-        $this->authUserOptional();
-    }
-
-    public function update($record, $request)
-    {
-        $this->limitToOwnIfNotGuestApp($record->application()->first());
-    }
-
-    public function delete($record, $request)
-    {
-        $this->authUser();
-
-        // admin and tenant-app-manager
-        $this->limitToRoles(['1-1', '2-2']);
-    }
-
-    private function limitToOwnIfNotGuestApp($application)
-    {
-        if ($application->isGuest()) {
-            $this->accessible();
+        if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest')) {
+            return $this->accessible();
         }
-        else
+
+        if ($this->checkPermissions($action, $resource, 'all')) {
+            return $this->accessible();
+        }
+
+        if ($this->checkPermissions($action, $resource, 'organisation'))
         {
-            $this->authUser();
-
-            $appCreator = $application->creator()->pluck('id')->toArray();
-            $appUsers = $application->users()->pluck('id')->toArray();
-
-            $creatorAndUsers = array_merge($appCreator, $appUsers);
-
-            $this->limitToOwn($creatorAndUsers);
+            // todo: check if under organisation
         }
+
+        if ($this->checkPermissions($action, $resource, 'group'))
+        {
+            // todo: check if under group
+        }
+
+        if ($this->checkPermissions($action, $resource, 'own'))
+        {
+            $creatorAndUsers = array_merge(
+                $application->creator()->pluck('id')->toArray(),
+                $application->users()->pluck('id')->toArray()
+            );
+
+            if (in_array($this->authUser->id, $creatorAndUsers)) {
+                return $this->accessible();
+            }
+        }
+
+        return false;
     }
 }

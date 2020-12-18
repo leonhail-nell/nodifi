@@ -111,7 +111,7 @@ class JsonApiController extends JAC
 
         $relationships = $requestResource->relationships();
 
-        $appId = $this->checkApplicationRelation($relationships, $requestResource);
+        $appId = $this->getApplication($relationships, $requestResource);
 
         foreach($relationships as $relationship => $data)
         {
@@ -137,7 +137,7 @@ class JsonApiController extends JAC
         }
     }
 
-    public function checkApplicationRelation(&$relationships, $requestResource)
+    public function getApplication(&$relationships, $requestResource)
     {
         switch ($requestResource->requestMethod())
         {
@@ -145,53 +145,82 @@ class JsonApiController extends JAC
                 if (!isset($relationships['application'])) {
                     abort(400, "Cannot create resource without application.");
                 }
-            break;
+                break;
 
             case 'update':
-                return $requestResource->id();
-            break;
+                    $id = $requestResource->id();
+                    $type = $requestResource->type();
 
-            default:
-                # code...
+                    $application = Resources::getClass($type)::find($id)->application();
+
+                    // note: if for some reason the fam record doesn't have an application related to it and it's being updated, we require application relationship
+                    if ($application->doesntExist() && !isset($relationships['application'])) {
+                        abort(400, "Resource isn't related to any application. Cannot update resource without application.");
+                    }
+                    // note: if application does exist and no application relationship provided, return that application
+                    else if (!isset($relationships['application'])) {
+                        return $application->first()->id;
+                    }
                 break;
+
+            default: break;
         }
 
-        $user = config('auth.user');
+        $authUser = Auth::user();
 
         list($type, $id) = array_pop($relationships['application']);
         unset($relationships['application']);
 
-        $resource = Resources::getClass($type)::find($id);
+        $application = Resources::getClass($type)::find($id);
 
-        $isNotGuestApp = $resource->users()->exists();
+        $forbiddenAccess = true;
 
-        if ($user)
+        if ($application->isGuest()) {
+            $forbiddenAccess = false;
+        }
+        else if (is_null($authUser))
         {
-            $isAdminOrManager = $user->hasRoles(['1-1', '2-2']);
-
-            /**
-             * note:
-             * * if user is admin or manager, he *owns every app
-             */
-            $isNotMyApp = $isAdminOrManager ? false : $resource->users()->where('id', $user->id)->doesntExist();
+            if ($application->isGuest()) {
+                $forbiddenAccess = false;
+            }
         }
-        else {
-            /**
-             * note:
-             * * If user is guest, he doesn't own any applications
-             */
-            $isNotMyApp = true;
+        else
+        {
+            if ($authUser->hasPermission(['create', 'update'], $type, 'all')) {
+                $forbiddenAccess = false;
+            }
+
+            if ($authUser->hasPermission(['create', 'update'], $type, 'organisation')) {
+                /**
+                 * todo:
+                 * * do some logic to determine if application is under organisation
+                 * * if so, $forbiddenAccess = false;
+                 * */
+            }
+
+            if ($authUser->hasPermission(['create', 'update'], $type, 'group')) {
+                /**
+                 * todo:
+                 * * do some logic to determine if application is under group
+                 * * if so, $forbiddenAccess = false;
+                 * */
+            }
+
+            if ($authUser->hasPermission(['create', 'update'], $type, 'own'))
+            {
+                $isCreator = $application->creator()->where('id', $authUser->id)->exists();
+                $isUser = $application->users()->where('id', $authUser->id)->exists();
+
+                if ($isCreator || $isUser) {
+                    $forbiddenAccess = false;
+                }
+            }
         }
 
-        /**
-         * note:
-         * * Can only relate an application if it's a guest app or the user is related to it or the user has admin/manager role
-         */
-
-        if ($isNotGuestApp && $isNotMyApp) {
+        if ($forbiddenAccess) {
             abort(403, "Forbidden Access: Cannot relate $type with id $id.");
         }
 
-        return $resource->id;
+        return $application->id;
     }
 }

@@ -6,57 +6,37 @@ use App\JsonApi\V1\BaseAuthorizer;
 
 class Authorizer extends BaseAuthorizer
 {
-    // Note: By Default, every request is forbidden unless specified here
+    protected $resourceType = 'users';
 
-    public function index($type, $request)
+    /**
+     * note:
+     * * overwrote the parent's function to be able to check record level
+     */
+    protected function hasRecordPermission($record, $action, $resource)
     {
-        $this->authUser();
-    }
+        if ($this->checkPermissions($action, $resource, 'all')) {
+            return $this->accessible();
+        }
 
-    public function read($record, $request)
-    {
-        $this->authUser();
+        if ($this->checkPermissions($action, $resource, 'organisation'))
+        {
+            // todo: check if under organisation
+        }
 
-        $user = array($record->id);
-        $this->limitToOwn($user);
-    }
+        if ($this->checkPermissions($action, $resource, 'group'))
+        {
+            // todo: check if under group
+        }
 
-    public function create($type, $request)
-    {
-        $this->authUserOptional();
-    }
+        if ($this->checkPermissions($action, $resource, 'own'))
+        {
+            $user = $record->id;
 
-    public function update($record, $request)
-    {
-        $this->authUser();
+            if ($this->authUser->id == $user) {
+                return $this->accessible();
+            }
+        }
 
-        // Only admin can do this
-        $adminRole = array('1-1');
-        $this->limitToRoles($adminRole);
-    }
-
-    public function delete($record, $request)
-    {
-        $this->authUser();
-
-        // Only admin can do this
-        $adminRole = array('1-1');
-        $this->limitToRoles($adminRole);
-    }
-
-    public function readRoles($user, $request)
-    {
-        $this->authUser();
-
-        $user = array($user->id);
-        $this->limitToOwn($user);
-    }
-
-    public function readGroups($user, $request)
-    {
-        $this->authUser();
-
-        $user = array($user->id);
-        $this->limitToOwn($user);
+        return false;
     }
 }

@@ -2,95 +2,93 @@
 
 namespace App\JsonApi\V1;
 
+use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Auth\AbstractAuthorizer;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\Resource;
 use Illuminate\Support\Facades\Auth;
 
 class BaseAuthorizer extends AbstractAuthorizer
 {
-    protected $authUser = null;
+    protected $resourceType;
+    protected $authUser;
 
     // * PARENT ATTRIBUTES / HELPERS
 
     protected function accessible() {
-        return;
+        return true;
     }
 
     protected function forbidden($message = 'Forbidden Access') {
         abort(403, $message);
     }
 
-    protected function isGuest() {
-        return is_null($this->authUser);
+    protected function isGuest()
+    {
+        $isGuest = is_null($this->authUser);
+
+        return $isGuest;
     }
 
     protected function authUser()
     {
-        $this->authenticate();
-
-        $this->authUser = Auth::user();
-
-        config(['auth.user' => $this->authUser]);
-    }
-
-    protected function authUserOptional()
-    {
-        try {
+        try
+        {
             $this->authenticate();
 
             $this->authUser = Auth::user();
-
-            config(['auth.user' => $this->authUser]);
         }
         catch(\Illuminate\Auth\AuthenticationException $ex) {
             return;
         }
     }
 
-    protected function limitToRoles(Array $roles)
+    protected function hasPermission($action, $resource, $record = null)
     {
-        if ($this->isGuest()) return;
+        $action = ($action == 'index') ? 'read' : $action;
 
-        $this->authUser->hasRoles($roles) ? $this->accessible() : $this->forbidden();
-    }
-
-    protected function excludeFromRoles(Array $roles)
-    {
-        if ($this->isGuest()) return;
-
-        $this->authUser->hasRoles($roles) ? $this->forbidden() : $this->accessible();
-    }
-
-    protected function limitToOwn(Array $users)
-    {
-        if ($this->isGuest()) return;
-
-        $higherRoles = [
-            '1-1', // admin
-            '2-1', // tenant-app-viewer
-            '2-2', // tenant-app-manager
-        ];
-
-        // if authenticated user does not have higher role, check if he is related to the resource
-        if (!$this->authUser->hasRoles($higherRoles))
-        {
-            $isAuthUserDifferent = !in_array($this->authUser->id, $users);
-
-            if ($isAuthUserDifferent) {
-                $this->forbidden();
-            }
+        if ($record) {
+            $hasPermission = $this->hasRecordPermission($record, $action, $resource);
+        }
+        else {
+            $hasPermission = $this->checkPermissions($action, $resource);
         }
 
-        $this->accessible();
+        if ($hasPermission) {
+            return $this->accessible();
+        }
+        else {
+            $this->forbidden();
+        }
+    }
+
+    /**
+     * note:
+     * * DEFAULT: Specific records can only be accessed by admins, forbidden access to guests
+     * * this function MUST be overwritten if a record should be given access to a user
+     * * MUST return a BOOLEAN
+     */
+    protected function hasRecordPermission($record, $action, $resource)
+    {
+        return $this->checkPermissions($action, $resource, 'all');
+    }
+
+    protected function checkPermissions($actions, $resources, $levels = null)
+    {
+        return $this->isGuest() ?
+                $this->hasBasePermissions($actions, $resources, $levels) :
+                $this->authUser->hasPermission($actions, $resources, $levels);
+    }
+
+    protected function hasBasePermissions($actions, $resources, $levels = null) {
+        return Resources::hasBasePermissions($actions, $resources, $levels);
     }
 
     /**
      * NOTE:
      * * BELOW ARE REQUIRED ABSTRACT CLASSES
-     *
-     * * BY DEFAULT: WE DO NOT ALLOW ACCESS (FOR SECURITY)
      *
      * * CAN BE OVERWRITTEN IN CHILD AUTHORIZERS
      * */
@@ -106,8 +104,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function index($type, $request) {
-        $this->forbidden();
+    public function index($type, $request)
+    {
+        $this->authUser();
+
+        $this->hasPermission('index', $this->resourceType);
     }
 
     /**
@@ -121,8 +122,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function create($type, $request) {
-        $this->forbidden();
+    public function create($type, $request)
+    {
+        $this->authUser();
+
+        $this->hasPermission('create', $this->resourceType);
     }
 
     /**
@@ -136,8 +140,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function read($record, $request) {
-        $this->forbidden();
+    public function read($record, $request)
+    {
+        $this->authUser();
+
+        $this->hasPermission('read', $this->resourceType, $record);
     }
 
     /**
@@ -151,8 +158,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function update($record, $request) {
-        $this->forbidden();
+    public function update($record, $request)
+    {
+        $this->authUser();
+
+        $this->hasPermission('update', $this->resourceType, $record);
     }
 
     /**
@@ -166,8 +176,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function delete($record, $request) {
-        $this->forbidden();
+    public function delete($record, $request)
+    {
+        $this->authUser();
+
+        $this->hasPermission('delete', $this->resourceType, $record);
     }
 
     /**
@@ -177,9 +190,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      */
     public function readRelationship($record, $field, $request)
     {
+        $this->read($record, $request);
+
         /**
          * NOTE:
-         * * Must define a relationship method in the resource authorizer.
+         * * Can define a relationship method in the resource authorizer.
          * * The name of the method should be read + {the relationship name as defined in the api route; minus hyphens and uppercased words}
          *
          * e.g.
@@ -197,20 +212,10 @@ class BaseAuthorizer extends AbstractAuthorizer
         $relationship = str_replace('-', '', ucwords($field, '-'));
         $readRelationship = 'read' . $relationship;
 
-        /**
-         * NOTE:
-         * * if the relationship method does not exist, it defaults to forbidden access
-         */
         if (method_exists($this, $readRelationship)) {
             $this->{$readRelationship}($record, $request);
         } else {
-            /**
-             * note:
-             * * default to the authorizer read method of the resource
-             * * since access to the related resource will be dependent on the access to the primary resource
-             */
-
-            $this->read($record, $request);
+            $this->forbidden("Forbidden Access to {$this->resourceType}'s $field relationship");
         }
     }
 

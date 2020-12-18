@@ -6,17 +6,7 @@ use App\JsonApi\V1\BaseAuthorizer;
 
 class Authorizer extends BaseAuthorizer
 {
-    // Note: By Default, every request is forbidden unless specified here
-
-    public function index($type, $request)
-    {
-       $this->authUserOptional();
-    }
-
-    public function read($record, $request)
-    {
-       $this->authUserOptional();
-    }
+    protected $resourceType = 'groups';
 
     public function create($type, $request)
     {
@@ -33,11 +23,10 @@ class Authorizer extends BaseAuthorizer
         $this->forbidden();
     }
 
-    public function readUsers($group, $request)
+    public function readUsers($record, $request)
     {
-        $this->authUser();
-
-        $users = $group->users()->pluck('id')->toArray();
-        $this->limitToOwn($users);
+        if (!$this->hasPermission('read', 'users')) {
+            $this->forbidden();
+        }
     }
 }
