@@ -104,30 +104,48 @@ class BaseAdapter extends AbstractAdapter
     {
         $this->filterFamResource($query);
 
-        Resources::filterToRole($this->resourceType, $query);
+        Resources::filterToLevel($this->resourceType, $query);
 
         Helper::filterFields($this->resourceType, $query, $filters);
     }
 
     private function filterFamResource($query)
     {
-        $user = config('auth.user');
-
-        // if user is admin / tenant-app-manager / tenant-app-viewer, don't filter out
-        if ($user && $user->hasRoles(['1-1', '2-1', '2-2'])) return;
+        $authUser = Auth::user();
 
         $related = Resources::getRelated($this->resourceType);
 
         if (in_array('application', array_keys($related)))
         {
-            $appIds = [];
-            if ($user) {
-                $appIds = $user->applications()->pluck('id')->toArray();
+            /**
+             * note:
+             * * if user can read all records of a resource, do not filter out
+             */
+            if ($authUser && $authUser->canRead('all', $this->resourceType)) return;
+
+            $ids = [-1];
+
+            $hasBasePermission = Resources::hasBasePermissions('read', $this->resourceType);
+
+            /**
+             * note:
+             * * IF auth user can read guest resources
+             * * OR Base (role) has permission to access guest resources
+             * * THEN Include guest apps
+             */
+            if (($authUser && $authUser->canRead('guest', $this->resourceType)) || $hasBasePermission) {
+                $ids = Resources::getClass('applications')::guestApps()->pluck('id')->toArray();
             }
 
-            $guestAppsIds = Resources::getClass('applications')::guestApps()->pluck('id')->toArray();
+            /**
+             * note:
+             * * If authenticated user can access own, also get own apps
+             */
+            if ($authUser && $authUser->canRead('own', $this->resourceType)) {
+                $ids = array_merge($ids, $authUser->applications()->pluck('id')->toArray());
+            }
 
-            $query->whereIn('application_id', array_merge($appIds, $guestAppsIds));
+            $query->whereIn('application_id', $ids);
         }
     }
 

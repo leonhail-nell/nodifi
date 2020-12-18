@@ -115,7 +115,7 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    $users = Resources::filterToRole('users', $resource->users());
+                    $users = Resources::filterToLevel('users', $resource->users());
                     return $users ? $users->get() : [];
                 },
             ],
