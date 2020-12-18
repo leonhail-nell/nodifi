@@ -36,9 +36,9 @@ class Adapter extends BaseAdapter
             $user->roles()->delete();
 
             $roles = Resources::getClass('roles');
-            $baseRole = $roles::find('6-1');
+            $registeredRole = $roles::find('5-1');
 
-            $user->roles()->save($baseRole);
+            $user->roles()->save($registeredRole);
         }
     }
 
