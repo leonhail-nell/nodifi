@@ -169,14 +169,26 @@ class User extends Authenticatable
                  * * add that filter here
                  */
             }
+            else if (config('auth.bypass')) {
+                /**
+                 * note:
+                 * * allow read of user if bypassed
+                 * * additional protection is added in SchemaHelper and the users/Schema itself
+                 * * 1) No Attributes are returned
+                 * * 2) No relationships are returned
+                 * * 3) Only the IDs are exposed
+                 */
+            }
             else {
                 /**
                  * note:
                  * * because this filterToLevel is also called upon resource creation (e.g. application has a relationship with users),
                  * * we need to allow it temporarily, we do this by querying an unknown record
                  */
-                return $query->where('id', -1);
+                $query->where('id', -1);
             }
+
+            return $query;
         }
 
         if ($authUser->canRead('organisation', self::TYPE)) {

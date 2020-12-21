@@ -14,5 +14,4 @@ class Validators extends BaseValidators
     protected $rules = [
         'email' => 'unique:App\User'
     ];
-
 }

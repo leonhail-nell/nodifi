@@ -10,7 +10,13 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return [
+        /**
+         * note:
+         * * if request is being bypassed, do NOT return any relationships
+         */
+        $isBypass = config('auth.bypass');
+
+        return $isBypass ? [] : [
             'created-applications' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
