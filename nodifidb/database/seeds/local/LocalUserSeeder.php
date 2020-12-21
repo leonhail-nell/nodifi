@@ -20,25 +20,64 @@ class LocalUserSeeder extends Seeder
 		$users = [
 			[
 				'username' => 'user1',
-				'role_id'  => '1', // admin
+				'roles'    => [
+					'1-1', // admin
+				],
 				'email'    => 'a@a.com',
 				'password' => 'secret',
 			],
 			[
 				'username' => 'user2',
 				'email'    => 'b@b.com',
-				'password' => 'password2',
+				'roles'    => [
+					'5-1', // registered
+				],
+				'groups' => [1],
+				'password' => 'secret',
 			],
 			[
 				'username' => 'user3',
 				'email'    => 'c@c.com',
-				'password' => 'password3',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
 			],
 			[
 				'username' => 'user4',
-				'role_id'  => '2', // tenant-manager
 				'email'    => 'd@d.com',
-				'password' => 'password4',
+				'groups' => [2],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user5',
+				'email'    => 'e@e.com',
+				'groups' => [2],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_app_manager',
+				'roles'    => [
+					'2-1', // tenant-app-manager
+				],
+				'email'    => 'app_manager@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_app_viewer',
+				'roles'    => [
+					'2-2', // tenant-app-viewer
+				],
+				'groups'   => [1],
+				'email'    => 'app_viewer@tenant.com',
+				'password' => 'secret',
 			],
 		];
 
@@ -63,15 +102,14 @@ class LocalUserSeeder extends Seeder
 
 				$user->save();
 
-				// Log::debug('user: '.print_r($user->toArray(), true));
-
-				if (isset($data['role_id']))
-				{
-					$role = Role::find($data['role_id']);
+				foreach($data['roles'] as $roleId) {
+					$role = Role::find($roleId);
 					$user->roles()->save($role);
 				}
 
-				$user->save();
+				if (isset($data['groups'])) {
+					$user->groups()->sync($data['groups']);
+				}
 			}
 	    }
     }

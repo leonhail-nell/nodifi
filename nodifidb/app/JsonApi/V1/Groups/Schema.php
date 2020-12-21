@@ -17,7 +17,8 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->users;
+                    $users = Resources::filterToLevel('users', $resource->users());
+                    return $users ? $users->get() : [];
                 },
             ],
 
@@ -25,7 +26,8 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $this->filterApplications($resource);
+                    $apps = Resources::filterToLevel('applications', $resource->applications());
+                    return $apps ? $apps->get() : [];
                 },
             ],
 
@@ -53,15 +55,5 @@ class Schema extends BaseSchema
                 },
             ],
         ];
-    }
-
-    private function filterApplications($resource)
-    {
-        $appIds = [];
-
-        $myApps = Resources::getModel('applications')->myApps();
-        $appIds = $myApps->pluck('id')->toArray();
-
-        return $resource->applications()->whereIn('applications.id', $appIds)->get();
     }
 }

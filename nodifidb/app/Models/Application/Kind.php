@@ -20,7 +20,7 @@ class Kind extends Model
      *
      * @var string
      */
-    protected $keyType = 'bigInteger';
+    protected $keyType = 'string';
 
     /**
      * The attributes that should be cast to native types.

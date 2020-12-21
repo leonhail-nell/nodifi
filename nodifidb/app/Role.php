@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
+    public $incrementing = false;
+
     protected $fillable = [
         'name',
     ];
@@ -17,7 +19,7 @@ class Role extends Model
      *
      * @var string
      */
-    protected $keyType = 'bigInteger';
+    protected $keyType = 'string';
 
     /**
      * Do not automatically manage timestamps by Eloquent.
@@ -32,7 +34,7 @@ class Role extends Model
      * @var array
      */
     protected $casts = [
-        'id'   => 'integer',
+        'id'   => 'string',
         'name' => 'string',
     ];
 
@@ -47,7 +49,8 @@ class Role extends Model
     public function getRelated()
     {
         return [
-            'users' => null,
+            'users'       => null,
+            'permissions' => null,
         ];
     }
 
@@ -60,6 +63,44 @@ class Role extends Model
     {
         return $this->belongsToMany('\App\User');
     }
+
+    public function permissions()
+    {
+        return $this->belongsToMany(Permission::class, 'role_permission');
+    }
+
+    // * SCOPES -----------------------------------------
+    /**
+     * note:
+     * * reference: https://laravel.com/docs/6.x/eloquent#query-scopes
+     */
+
+    public function scopeBasePermissions($query, $actions, $resources, $levels = null)
+    {
+        $filter = function($query) use ($actions, $resources, $levels)
+        {
+            if (is_array($actions) || strtolower($actions) != 'crud')
+            {
+                $actionCondition = is_array($actions) ? 'whereIn' : 'where';
+                $query->$actionCondition('action', $actions);
+            }
+
+            if ($levels)
+            {
+                $levelCondition = is_array($levels) ? 'whereIn' : 'where';
+                $query->$levelCondition('level', $levels);
+            }
+
+            $resourceCondition = is_array($resources) ? 'whereIn' : 'where';
+            $query->$resourceCondition('resource', $resources);
+
+            return $query;
+        };
+
+        return $query->where('name', 'base')->whereHas('permissions', $filter);
+    }
+
+    // * ------------------------------------------------
 
     public static function foreignKeyName()
     {

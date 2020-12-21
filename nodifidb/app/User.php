@@ -51,7 +51,7 @@ class User extends Authenticatable
     ];
 
     // default `type`
-    public $type = 'users';
+    const TYPE = 'users';
     // base `route`
     public $baseRoute = 'users';
     // foreign key name
@@ -97,6 +97,35 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Role');
     }
 
+    public function hasRoles(Array $roles) {
+        return $this->roles()->whereIn('id', $roles)->exists();
+    }
+
+    public function hasPermission($actions, $resources, $levels = null)
+    {
+        $filter = function ($query) use ($actions, $resources, $levels) {
+
+            $actionCondition = is_array($actions) ? 'whereIn' : 'where';
+            $resourceCondition = is_array($resources) ? 'whereIn' : 'where';
+
+            $query->$actionCondition('action', $actions)
+                  ->$resourceCondition('resource', $resources);
+
+            if ($levels)
+            {
+                $levelCondition = is_array($levels) ? 'whereIn' : 'where';
+
+                $query->$levelCondition('level', $levels);
+            }
+        };
+
+        return $this->roles()->whereHas('permissions', $filter)->exists();
+    }
+
+    public function canRead($level, $resource) {
+        return $this->hasPermission('read', $resource, $level);
+    }
+
     public function groups()
     {
         return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
@@ -129,5 +158,39 @@ class User extends Authenticatable
         return 'users.registered';
     }
 
+    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    {
+        if (is_null($authUser))
+        {
+            if ($hasBasePermission) {
+                /**
+                 * note:
+                 * * if ever in the future we'll allow the base role to have access to the users resource
+                 * * add that filter here
+                 */
+            }
+            else {
+                /**
+                 * note:
+                 * * because this filterToLevel is also called upon resource creation (e.g. application has a relationship with users),
+                 * * we need to allow it temporarily, we do this by querying an unknown record
+                 */
+                return $query->where('id', -1);
+            }
+        }
 
+        if ($authUser->canRead('organisation', self::TYPE)) {
+            // todo $query;
+        }
+
+        else if ($authUser->canRead('group', self::TYPE)) {
+            // todo $query;
+        }
+
+        else if ($authUser->canRead('own', self::TYPE)) {
+            $query->where('id', $authUser->id);
+        }
+
+        return $query;
+    }
 }

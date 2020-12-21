@@ -7,8 +7,10 @@ use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
 use App\Events\Application\Created;
 use App\Events\Application\Updated;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class Application extends Model
 {
@@ -50,7 +52,7 @@ class Application extends Model
     ];
 
     // default `type`
-    public $type = 'applications';
+    const TYPE = 'applications';
     // base `route`
     public $baseRoute = 'applications';
 
@@ -253,29 +255,6 @@ class Application extends Model
     public function parts()
     {
         return $this->hasMany('App\Models\Application\Part');
-    }
-
-    public function myApps()
-    {
-        $user = Auth::user() ?? null;
-
-        if (is_null($user)) {
-            $apps = $this->whereNull('created_by_user_id');
-        }
-        else
-        {
-            $userGroupIds = $user->groups()->get()->pluck('id');
-
-            $apps = $user->hasRole(['admin', 'tenant-manager']) ? $this->get() :
-                    $this->select('applications.*')
-                        ->leftJoin('application_user', 'id', '=', 'application_id')
-                        ->where('user_id', $user->id)
-                        ->orwhereNull('created_by_user_id')
-                        ->whereIn('group_id', $userGroupIds)
-                        ->get();
-        }
-
-        return $apps;
     }
 
     /**
@@ -505,4 +484,101 @@ class Application extends Model
 
     }
 
+    public function isGuest() {
+        return $this->users()->doesntExist();
+    }
+
+    public function scopeGuestApps($query)
+    {
+        $authUser = Auth::user();
+
+        $filterUsers = function($query) use ($authUser)
+        {
+            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+
+            $groupFilter = function ($query) use ($authUserGroups) {
+                $query->whereIn('id', $authUserGroups);
+            };
+
+            $query->whereHas('group', $groupFilter);
+        };
+
+        /**
+         * note:
+         * * when function - https://laravel.com/docs/6.x/queries#conditional-clauses
+         */
+        return $query->doesntHave('users')->when($authUser, $filterUsers);
+    }
+
+    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    {
+        // * GUEST --------------------------------------------------------------------------------------------------
+
+        /**
+         * note:
+         * * Get all guest app regardless of app group (since guest users don't have groups)
+         */
+        if (is_null($authUser) && $hasBasePermission) {
+            return $query->leftJoin('application_user as au', 'applications.id', '=', 'au.application_id')
+                         ->whereNull('au.application_id');
+        }
+
+        // * NON - GUEST ---------------------------------------------------------------------------------------------
+
+        // $authUserOrgs = $authUser->organisations()->pluck('id')->toArray();
+        $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+
+        if ($authUser->canRead('organisation', self::TYPE)) {
+            // todo $query filter all applications under organisation (regardless if guest or not)
+        }
+
+        else if ($authUser->canRead('group', self::TYPE)) {
+            // todo $query filter all applications under group (regardless if guest or not)
+        }
+
+        else if ($authUser->canRead('own', self::TYPE))
+        {
+            /**
+             * Note:
+             *
+                 where ... (created_by_user_id = {id} or au.user_id = {id})
+
+                * * anonymous functions in where clauses - https://laravel.com/docs/6.x/queries#where-clauses
+                */
+
+            $myApps = function($query) use ($authUser)
+            {
+                $query->where('applications.created_by_user_id', $authUser->id)
+                        ->orWhere('own.user_id', $authUser->id);
+            };
+
+            $query->leftJoin('application_user as own', 'applications.id', '=', 'own.application_id')
+                    ->orWhere($myApps);
+
+            /**
+             * note:
+             * * if auth user can also access guest records, filter them out accdg to user's org and group
+             */
+            if ($authUser->canRead('guest', self::TYPE))
+            {
+                // todo add $authUserOrgs
+                $filteredGuestApps = function($query) use ($authUserGroups)
+                {
+                    $filter = function($query) use ($authUserGroups)
+                    {
+                        // todo add organisation filter
+                        $query->whereIn('applications.group_id', $authUserGroups);
+                    };
+
+                    $query->whereNull('guest.application_id')
+                          ->where($filter);
+                };
+
+                $query->leftJoin('application_user as guest', 'applications.id', '=', 'guest.application_id')
+                      ->orWhere($filteredGuestApps);
+            }
+        }
+
+        return $query;
+    }
 }
