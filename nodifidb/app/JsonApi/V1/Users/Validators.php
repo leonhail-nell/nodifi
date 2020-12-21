@@ -10,4 +10,9 @@ class Validators extends BaseValidators
 {
     protected $resourceType = 'users';
 
+    // todo: Maybe transfer this into a validation rule data. Needs a model prefix and data in fields resource
+    protected $rules = [
+        'email' => 'unique:App\User'
+    ];
+
 }

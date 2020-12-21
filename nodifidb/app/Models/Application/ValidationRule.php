@@ -70,13 +70,13 @@ class ValidationRule extends Model
         return ValidationRule::FOREIGN_KEY_NAME;
     }
 
-    public static function strictRules($resourceType)
+    public function scopeStrictRules($query, $resourceType)
     {
         $tableName = Resources::getTable($resourceType);
 
-        return self::where([
+        return $query->where([
             'resource' => $tableName,
             'strict' => 1,
-        ])->get();
+        ]);
     }
 }
