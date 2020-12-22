@@ -119,6 +119,8 @@ class JsonApiController extends JAC
             {
                 list($type, $id) = $record;
 
+                if (!in_array($type, self::FAM_RESOURCES)) return;
+
                 $resource = Resources::getClass($type)::find($id);
 
                 /**
