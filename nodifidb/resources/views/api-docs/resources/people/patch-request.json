@@ -28,7 +28,8 @@
             "passport-number": "PT89172346",
             "passport-expiry": "2022-02-15",
             "gender": "Male",
-            "credit-status": "No Infringements"
+            "credit-status": "No Infringements",
+            "comprehensive-credit-score": 500
         },
         "relationships": {
             "application": {
