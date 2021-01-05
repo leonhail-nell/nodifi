@@ -18,11 +18,6 @@
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
 										"context": "component"
-									},
-									{
-										"name": "showLeftSideBarMinimiseButton",
-										"value": 1,
-										"context": "component"
 									}
 								]
 							}]
@@ -99,11 +94,6 @@
 								"settings": [
 									{
 										"name": "showLeftSideBarToggleButton",
-										"value": 1,
-										"context": "component"
-									},
-									{
-										"name": "showLeftSideBarMinimiseButton",
 										"value": 1,
 										"context": "component"
 									}
@@ -184,11 +174,6 @@
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
 										"context": "component"
-									},
-									{
-										"name": "showLeftSideBarMinimiseButton",
-										"value": 1,
-										"context": "component"
 									}
 								]
 							}]
@@ -265,11 +250,6 @@
 								"settings": [
 									{
 										"name": "showLeftSideBarToggleButton",
-										"value": 1,
-										"context": "component"
-									},
-									{
-										"name": "showLeftSideBarMinimiseButton",
 										"value": 1,
 										"context": "component"
 									}
@@ -350,11 +330,6 @@
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
 										"context": "component"
-									},
-									{
-										"name": "showLeftSideBarMinimiseButton",
-										"value": 1,
-										"context": "component"
 									}
 								]
 							}]
@@ -431,11 +406,6 @@
 								"settings": [
 									{
 										"name": "showLeftSideBarToggleButton",
-										"value": 1,
-										"context": "component"
-									},
-									{
-										"name": "showLeftSideBarMinimiseButton",
 										"value": 1,
 										"context": "component"
 									}
@@ -516,11 +486,6 @@
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
 										"context": "component"
-									},
-									{
-										"name": "showLeftSideBarMinimiseButton",
-										"value": 1,
-										"context": "component"
 									}
 								]
 							}]
@@ -597,11 +562,6 @@
 								"settings": [
 									{
 										"name": "showLeftSideBarToggleButton",
-										"value": 1,
-										"context": "component"
-									},
-									{
-										"name": "showLeftSideBarMinimiseButton",
 										"value": 1,
 										"context": "component"
 									}
