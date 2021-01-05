@@ -104,6 +104,7 @@ class BaseAdapter extends AbstractAdapter
         $this->queryByAuth($query);
 
         Helper::filterFields($this->resourceType, $query, $filters);
+        Helper::filterRelationships($this->resourceType, $query, $filters);
     }
 
     private function queryByAuth($query)
