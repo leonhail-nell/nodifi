@@ -3,8 +3,6 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
-use Illuminate\Support\Facades\Schema;
 
 class AdapterHelpers
 {
@@ -58,5 +56,25 @@ class AdapterHelpers
         }
 
         // dd($query->toSql());
+    }
+
+    static function filterRelationships($resourceType, $query, $filters)
+    {
+        $related = Resources::getRelatedAliases($resourceType);
+        $resource = Resources::getClass($resourceType);
+
+        foreach ($filters as $relationship => $id)
+        {
+            if (!array_key_exists($relationship, $related)) continue;
+
+            $id = str_contains($id, ',') ? explode(',', $id) : [$id];
+            $relationship = $related[$relationship];
+
+            $filteredIds = $resource::whereHas($relationship, function($query) use ($id) {
+                $query->whereIn('id', $id);
+            })->pluck('id')->toArray();
+
+            $query->whereIn('id', $filteredIds);
+        }
     }
 }

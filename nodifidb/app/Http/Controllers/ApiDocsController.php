@@ -20,6 +20,12 @@ class ApiDocsController extends Controller
 				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 		    [
+			    'page' 				=> 'resource-abn-lookups',
+		    	'plural' 			=> "ABN Lookups",
+				'singular' 			=> "ABN Lookup",
+				'build-examples' 	=> null,
+			],
+		    [
 			    'page' 				=> 'resource-applications',
 		    	'plural' 			=> "applications",
 				'singular' 			=> "application",
@@ -48,6 +54,12 @@ class ApiDocsController extends Controller
 		    	'plural' 			=> "groups",
 				'singular' 			=> "group",
 				'build-examples' 	=> ['get-all', 'get-one'],
+			],
+		    [
+			    'page' 				=> 'resource-glasses-guides',
+		    	'plural' 			=> "Glasses Guides",
+				'singular' 			=> "Glasses Guide",
+				'build-examples' 	=> null,
 			],
 			[
 			    'page' 				=> 'resource-incomes',
@@ -227,10 +239,6 @@ class ApiDocsController extends Controller
 			    	'label' 	=> "Purchases",
 			    	'url' 		=> "resource-purchases"
 				],
-			    [
-			    	'label' 	=> "Quotes",
-			    	'url' 		=> "resource-quotes"
-				],
 				[
 			    	'label' 	=> "References",
 			    	'url' 		=> "resource-references"
@@ -240,7 +248,25 @@ class ApiDocsController extends Controller
 			    	'url' 		=> "resource-users"
 			    ],
 			]
-		]
+		],
+		[
+		    'heading' 	=> "Services",
+		    'items' 	=> 	[
+			    [
+			    	'label' 	=> "ABN Lookups",
+			    	'url' 		=> "resource-abn-lookups"
+				],
+			    [
+			    	'label' 	=> "Glasses Guides",
+			    	'url' 		=> "resource-glasses-guides"
+				],
+			    [
+			    	'label' 	=> "Quotes",
+			    	'url' 		=> "resource-quotes"
+				],
+			]
+		],
+				
 	];
 
 	/**

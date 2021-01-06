@@ -55,6 +55,43 @@ class ProxyHelpers
                     
                     return $inputs;
                 
+                case "abn-lookups":
+                    
+                    $endPoint = $payloadData['attributes']['input']['end-point'];
+                    
+                    if($endPoint == "searchRandom"){
+                        $params = $payloadData['attributes']['input']['params'];
+                        $search = $payloadData['attributes']['input']['search'];
+                        $newKey = null;
+                        
+                        foreach ($params as $key => $value) {
+                            
+                            if (strpos($key, '-') !== false){
+                                $newKey = str_replace("-","_",$key);
+                                unset($params[$key]);
+                            } else {
+                                $newKey = $key;
+                            }
+                            
+                            $params[$newKey] = $value;
+                        }
+                        
+                        $inputs = [
+                            "endPoint" => $endPoint,
+                            "params"   => $params,
+                            "search"   => $search
+                        ];
+                    } else {
+                        
+                        $inputs = [
+                            "endPoint" => $endPoint,
+                            "abn"   => $payloadData['attributes']['input']['abn']
+                        ];
+                    }
+                    
+                    
+                    
+                    return $inputs;
                 default:
                     return null;
                 break;
@@ -65,9 +102,10 @@ class ProxyHelpers
             switch($apiRoute){
                 
                 case "glasses-guides":
+                case "abn-lookups":
                     return [
                         "data" => [
-                            "type" => "glasses-guides",
+                            "type" => $apiRoute,
                             "attributes" => [
                                 "output" => DataHelpers::sanitizeKeys($payloadData)
                             ]

@@ -35,6 +35,7 @@ class Person extends Model
         'passport_expiry',
         'gender',
         'credit_status',
+        'comprehensive_credit_score'
     ];
 
     /**
@@ -79,6 +80,7 @@ class Person extends Model
         'passport_expiry'                       => 'datetime:Y-m-d',
         'gender'                                => 'string',
         'credit_status'                         => 'string',
+        'comprehensive_credit_score'            => 'integer',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
     ];

@@ -107,6 +107,7 @@ class BaseAdapter extends AbstractAdapter
         Resources::filterToLevel($this->resourceType, $query);
 
         Helper::filterFields($this->resourceType, $query, $filters);
+        Helper::filterRelationships($this->resourceType, $query, $filters);
     }
 
     private function filterFamResource($query)
