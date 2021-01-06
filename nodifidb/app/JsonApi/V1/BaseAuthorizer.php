@@ -190,6 +190,8 @@ class BaseAuthorizer extends AbstractAuthorizer
      */
     public function readRelationship($record, $field, $request)
     {
+        $this->authUser();
+
         $this->read($record, $request);
 
         /**
@@ -214,8 +216,6 @@ class BaseAuthorizer extends AbstractAuthorizer
 
         if (method_exists($this, $readRelationship)) {
             $this->{$readRelationship}($record, $request);
-        } else {
-            $this->forbidden("Forbidden Access to {$this->resourceType}'s $field relationship");
         }
     }
 
