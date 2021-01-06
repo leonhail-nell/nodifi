@@ -860,4 +860,16 @@ return array(
             "rule" => "sometimes"
         ]
     ],
+    [
+        "id" => "69",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-23", // personal_loan_reason
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
 );

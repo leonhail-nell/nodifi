@@ -14,6 +14,7 @@
 			
 			<p>Requests can be filtered using the <code>filter</code> query e.g. <strong>get</strong> <code>assets?filter[{attribute}]={value}</code>. You can also filter for multiple attributes e.g. <strong>get</strong> <code>assets?filter[{attribute1}]={value1}&filter[{attribute2}]={value2}</code></p>
 			
+			<p>Requests can be filtered by related records e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id}</code>. You can filter by multiple relationships (just like attributes) and for multiple records in each relationship using comma separated values e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id},{related record id},{related record id}</code>.</p>
 			
 			<h4 class="pb-3">Examples</h4>
 			
@@ -37,6 +38,18 @@
 					  <tr>
 				         <td><span class="filter-example-request"><code>loans?filter[lead-loan-amount]=55000</code></span></td>
 				         <td><span class="filter-example-description">Filters for loans with a $55,000 loan amount</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>applications?filter[users]=11</code></span></td>
+				         <td><span class="filter-example-description">Filters for applications that are related to users id 11</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>applications?filter[creator]=22</code></span></td>
+				         <td><span class="filter-example-description">Filters for applications who's creator is users id 22. Note that <code>creator</code> is the name of the relationship on the <code>applications</code> resource, as opposed to being the related resource name <code>users</code></span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[application]=88,99</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that belong to application id 88 or 99. Note that <code>application</code> is the name of the relationship on the <code>assets</code> resource, as opposed to being the related resource name <code>applications</code></span></td>
 				      </tr>
 					</tbody>
 			    </table>
