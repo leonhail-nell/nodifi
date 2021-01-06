@@ -40,7 +40,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     if (!Helpers::isCLI()) {
         Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run'); // note: the quote proxy is also used via applications resource. See {id}/quote route
         Route::post('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
-        Route::post('/api/v1/abn', 'Api\Proxies\Nodifi\AbnController@run');
+        Route::post('/api/v1/abn-lookups', 'Api\Proxies\Nodifi\AbnController@run');
     }
 
     JsonApi::register('v1')->middleware('resource.validate')->authorizer('origin')->defaultController('JsonApiController')->routes(function ($api, $router){

@@ -10,7 +10,7 @@ class AbnController extends NodifiApiController
 {
     public function __construct(Request $request = null)
     {
-        $this->apiRouteNOD = 'abn-lookup';
+        $this->apiRouteNOD = 'abn-lookups';
         parent::__construct($request);
     }
 

@@ -55,7 +55,7 @@ class ProxyHelpers
                     
                     return $inputs;
                 
-                case "abn-lookup":
+                case "abn-lookups":
                     
                     $endPoint = $payloadData['attributes']['input']['end-point'];
                     
@@ -102,7 +102,7 @@ class ProxyHelpers
             switch($apiRoute){
                 
                 case "glasses-guides":
-                case "abn-lookup":
+                case "abn-lookups":
                     return [
                         "data" => [
                             "type" => $apiRoute,
