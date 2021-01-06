@@ -47,7 +47,7 @@ class ThemeSeeder extends Seeder
 
             if (DataHelpers::toKebabCase($themeData['slug']) !== $themeData['slug']) {
 
-                $this->error =  "Error: Theme slug '" . $themeData['slug'] . "' failed integrity check. All theme slugs must be kebab-case. Suggested correction: '" . DataHelpers::toKebabCase($themeData['slug']) . "'. See ThemesTableSeeder.";
+                $this->error =  "Error: Theme slug '" . $themeData['slug'] . "' failed integrity check. All theme slugs must be kebab-case. Suggested correction: '" . DataHelpers::toKebabCase($themeData['slug']) . "'. See ThemeSeeder.";
 
                 return false;
             }
