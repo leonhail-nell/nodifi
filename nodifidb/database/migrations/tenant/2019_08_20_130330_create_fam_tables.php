@@ -66,10 +66,10 @@ class CreateFamTables extends Migration
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
             $table->integer('active_theme_id')->nullable();
-            $table->integer('created_by_user_id')->unsigned();
+            // $table->integer('created_by_user_id')->unsigned();
             $table->timestamps();
             // foreign keys
-            $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
+            // $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
         Schema::create('group_theme', function (Blueprint $table) {

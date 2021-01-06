@@ -13,11 +13,11 @@ class Adapter extends BaseAdapter
     protected $resourceType = 'groups';
 
     protected function creating(Group $group)
-    {	    
+    {
         $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
-		
+
         $group->creator()->associate($user);
-        
+
         $group->save();
     }
 
@@ -31,10 +31,10 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function creator()
-    {
-        return $this->hasOne();
-    }
+    // protected function creator()
+    // {
+    //     return $this->hasOne();
+    // }
 
     protected function themes()
     {
