@@ -206,15 +206,16 @@ class TenantAdminController extends Controller
         ]);
 
         $domain = $this->getTenantDomain($id);
-
-        try {
+		
+		$tenantDatabaseSeederClass = "{$domain}DatabaseSeeder";
+		
+		if (class_exists($tenantDatabaseSeederClass)) {
+		
             Artisan::call('tenants:seed', [
                 '--tenants' => [$id],
-                '--class' => "{$domain}DatabaseSeeder",
+                '--class' => $tenantDatabaseSeederClass,
             ]);
-        } catch (\Throwable $th) {
-            return;
-        }
+		}
     }
 
     private function getTenantDomain($id)
