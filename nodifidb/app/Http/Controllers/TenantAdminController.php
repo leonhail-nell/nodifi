@@ -66,15 +66,7 @@ class TenantAdminController extends Controller
     {
         $uuid = $request->input('tenant_uuid');
 
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'DatabaseSeeder',
-        ]);
-
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'LocalUserSeeder',
-        ]);
+        $this->seedTenant($uuid);
 
         return Redirect::action('TenantAdminController@index');
     }
@@ -196,6 +188,13 @@ class TenantAdminController extends Controller
 
         // seed
 
+        $this->seedTenant($id);
+
+		$this->goSetupFlex($id);
+    }
+
+    private function seedTenant($id)
+    {
         Artisan::call('tenants:seed', [
             '--tenants' => [$id],
             '--class' => 'DatabaseSeeder',
@@ -206,6 +205,31 @@ class TenantAdminController extends Controller
             '--class' => 'LocalUserSeeder',
         ]);
 
-		$this->goSetupFlex($id);
+        $domain = $this->getTenantDomain($id);
+		
+		$tenantDatabaseSeederClass = "{$domain}DatabaseSeeder";
+		
+		if (class_exists($tenantDatabaseSeederClass)) {
+		
+            Artisan::call('tenants:seed', [
+                '--tenants' => [$id],
+                '--class' => $tenantDatabaseSeederClass,
+            ]);
+		}
+    }
+
+    private function getTenantDomain($id)
+    {
+        $tenant = $this->getTenant($id);
+
+        $domain = array_pop($tenant->domains);
+        $domain = explode('.', $domain)[0];
+        $domain = str_replace('-', '', ucwords($domain, '-'));
+
+        return $domain;
+    }
+
+    private function getTenant($id) {
+        return tenancy()->all($id)->first();
     }
 }
