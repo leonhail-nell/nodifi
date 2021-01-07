@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Database\Seeder;
-use Database\Seeds\Tenant\OnlineLoans\Seeders\GroupsTableSeeder;
-use Database\Seeds\Tenant\OnlineLoans\Seeders\ThemesTableSeeder;
+use Database\Seeds\Tenant\Onlineloans\Seeders\GroupsTableSeeder;
+use Database\Seeds\Tenant\Onlineloans\Seeders\ThemesTableSeeder;
 
-class OnlineLoansDatabaseSeeder extends Seeder
+class OnlineloansDatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
