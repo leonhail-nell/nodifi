@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Database\Seeder;
-use Database\Seeds\Tenant\Dev\Tyson\Seeders\GroupsTableSeeder;
-use Database\Seeds\Tenant\Dev\Tyson\Seeders\ThemesTableSeeder;
+use Database\Seeds\Tenant\Dev\Paul1\Seeders\GroupsTableSeeder;
+use Database\Seeds\Tenant\Dev\Paul1\Seeders\ThemesTableSeeder;
 
-class TysonDatabaseSeeder extends Seeder
+class Paul1DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.

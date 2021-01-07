@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeds\Tenant\Dev\Tyson\Seeders;
+namespace Database\Seeds\Tenant\Dev\Paul1\Seeders;
 
 use Database\Seeds\Tenant\ThemeSeeder;
 
