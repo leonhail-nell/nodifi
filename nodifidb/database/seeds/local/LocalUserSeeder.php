@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Role;
 use Illuminate\Database\Seeder;
 use App\User;
@@ -107,8 +108,18 @@ class LocalUserSeeder extends Seeder
 					$user->roles()->save($role);
 				}
 
-				if (isset($data['groups'])) {
-					$user->groups()->sync($data['groups']);
+				$groups = Resources::getClass('groups');
+
+				if (isset($data['groups']))
+				{
+					foreach($data['groups'] as $group)
+					{
+						$group = $groups::find($group);
+
+						if ($group->exists()) {
+							$user->groups()->save($group);
+						}
+					}
 				}
 			}
 	    }
