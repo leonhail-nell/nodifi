@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeds\Tenant\OnlineLoans\Seeders;
+namespace Database\Seeds\Tenant\Onlineloans\Seeders;
 
 use Database\Seeds\Tenant\GroupSeeder;
 
