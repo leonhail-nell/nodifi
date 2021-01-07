@@ -66,12 +66,10 @@ class CreateFamTables extends Migration
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
             $table->integer('active_theme_id')->nullable();
-            // note: made this nullable since groups can't be created via API for now (FLEX1-2161)
-            $table->integer('created_by_user_id')->unsigned()->nullable();
+            // $table->integer('created_by_user_id')->unsigned();
             $table->timestamps();
 
             // foreign keys
-            // note: commented this since groups can't be created via API for now (FLEX1-2161)
             // $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
