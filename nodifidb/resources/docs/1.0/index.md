@@ -7,7 +7,9 @@
     - [Validation Engine](/{{route}}/{{version}}/validation_engine)
     - [Postman](/{{route}}/{{version}}/postman)
     - [Reference Resources](/{{route}}/{{version}}/reference_resource)
-    - [Adding a New Field](/{{route}}/{{version}}/new_field)
+    - [Adding a New Field](/{{route}}/{{version}}/new_field)    
+- ## Tenants
+    - [Database](/{{route}}/{{version}}/tenants/database)   
 - ## JSON API
     - [Resources](/{{route}}/{{version}}/json-api/resources)
     - [Relationships](/{{route}}/{{version}}/json-api/relationships)
