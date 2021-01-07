@@ -61,3 +61,25 @@ database/
 -- -- -- -- -- ( any other seeders )
 ```
 
+### Dev Tenant Seeders
+
+To keep things clear and organised, when working with tenants that are purely for dev-environments/testing, use the same conventions as above but place the tenant folders inside the dev folder:
+
+```bash
+database/
+-- seeds/
+-- -- tenant/
+-- -- -- dev/
+-- -- -- -- my-test1/
+-- -- -- -- -- MyTest1DatabaseSeeder.php
+-- -- -- -- -- seeders/
+-- -- -- -- -- -- ThemesTableSeeder.php
+-- -- -- -- -- -- GroupsTableSeeder.php
+-- -- -- -- -- -- ( any other seeders )
+-- -- -- -- test2/
+-- -- -- -- -- Test2DatabaseSeeder.php
+-- -- -- -- -- seeders/
+-- -- -- -- -- -- ThemesTableSeeder.php
+-- -- -- -- -- -- GroupsTableSeeder.php
+-- -- -- -- -- -- ( any other seeders )
+```
