@@ -26,6 +26,9 @@ class EventHelpers
             case 'App\Events\Application\Updated':
                 return ['event' => $event->application::updatedEvent()];
                 break;
+            case 'App\Events\Application\Invited':
+                return ['event' => $event->application::invitedEvent()];
+                break;
             case 'App\Events\User\Registered':
                 return ['event' => $event->user::registeredEvent(), 'user_id' => $event->user->id];
                 break;

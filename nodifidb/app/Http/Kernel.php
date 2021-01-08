@@ -71,6 +71,7 @@ class Kernel extends HttpKernel
         'integrators.only' => \App\Http\Middleware\IntegratorsOnly::class,
         'app.template' => \App\Http\Middleware\AppTemplate::class,
         'check.bypass' => \App\Http\Middleware\BypassChecker::class,
+        'invite.applicant' => \App\Http\Middleware\InviteApplicant::class,
     ];
 
     /**

@@ -85,6 +85,27 @@ trait EmailData
         
         return $data;
     }
+    
+    public function getInviteApplicantEmailBody($data)
+    {
+        $title = 'Invite to edit - Applicant';
+        $domain = tenant()->domains;
+        // $tenant = explode('.', array_pop($domain))[0];
+        $group = $data->application->group->slug;
+        
+        $app_url = $domain[0]."/".$group."/invite-landing?app=".$data->application->guid;
+
+        $data = [
+            'title'             => $title,
+            'guid'              => $data->application->guid,
+            'app-url'           => $app_url,
+            'applicant-details' => [
+                        'email' =>  $data->user->email
+                    ]
+        ];
+        
+        return $data;
+    }
 
 }
 

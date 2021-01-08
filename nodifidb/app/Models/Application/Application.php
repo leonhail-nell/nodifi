@@ -470,6 +470,11 @@ class Application extends Model
     {
         return 'applications.updated';
     }
+    
+    public static function invitedEvent()
+    {
+        return 'applications.invited';
+    }
 
     public function getlastFlowStep()
     {
