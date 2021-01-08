@@ -20,8 +20,8 @@ class InviteApplicant
     {
         if($request->exists('invite')){
             $user_ids = explode(",",$request->query('invite'));
-            $users = User::wherein('id',$user_ids)->get();
-            $application = Application::find($request->route('record'))->first();
+            $application = $request->route('record');
+            $users = $application->users()->wherein('id',$user_ids)->get();
             
             foreach ($users as $user) {
                 event(new Invited($user, $application));
