@@ -551,7 +551,7 @@ class CreateFamTables extends Migration
 
         Schema::create('event_logs', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('user_id');
+            $table->integer('user_id')->nullable();
             $table->string('event');
             $table->string('ip');
             $table->timestamps();
