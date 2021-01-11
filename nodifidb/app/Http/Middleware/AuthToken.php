@@ -5,6 +5,11 @@ namespace App\Http\Middleware;
 use Carbon\Carbon;
 use Closure;
 
+/**
+ * note:
+ * * solution source: https://stackoverflow.com/questions/44145080/laravel-passport-get-client-id-by-access-token
+ * * Update if Passport package gets a breaking change
+ */
 class AuthToken
 {
     /**
