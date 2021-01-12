@@ -49,8 +49,8 @@ class FlowSeeder extends Seeder
 	    
         $this->data = BaseData::flows();
   
-        $this->parseConfigJsonFilesToArrays();
-        
+		$this->parseConfigJsonFilesToArrays();
+		
         $this->createRecordsForAllFlows();
         
 		Log::debug("FlowSeeder: Seed complete.");
@@ -94,9 +94,12 @@ class FlowSeeder extends Seeder
 				$stepIndex = 1;		
 				
 			    foreach($data['config']['flow']['steps'] as $stepData) {
+					
+					$stepData['icon'] = (isset($stepData['icon'])) ? $stepData['icon'] : null;
 				    
 			    	$step = new Step([
 			    					'name' 	=> $stepData['name'],
+			    					'icon' 	=> $stepData['icon'],
 			    					'index' => $stepIndex++,
 									]);
 					$step->flow()->associate($flow);

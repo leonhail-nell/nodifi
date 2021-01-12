@@ -3,6 +3,7 @@
 		"steps": [
 			{
 				"name": "Loan Requirements",
+				"icon": "mdi-file-document-edit-outline",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -81,6 +82,7 @@
 			},
 			{
 				"name": "Roles",
+				"icon": "mdi-account-group",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -159,6 +161,7 @@
 			},
 			{
 				"name": "Address History",
+				"icon": "mdi-home",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -237,6 +240,7 @@
 			},
 			{
 				"name": "Financial Objects",
+				"icon": "mdi-widgets",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -315,6 +319,7 @@
 			},
 			{
 				"name": "References",
+				"icon": "mdi-account-check",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -393,6 +398,7 @@
 			},
 			{
 				"name": "Direct Debit",
+				"icon": "mdi-credit-card",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -471,6 +477,7 @@
 			},
 			{
 				"name": "Submit",
+				"icon": "mdi-check-decagram",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
