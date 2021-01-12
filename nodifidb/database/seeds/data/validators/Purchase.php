@@ -1461,4 +1461,16 @@ return array(
             "rule" => "sometimes",
         ]
     ],
+    [
+        "id" => "104",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-27", // vendor_known
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ],
 );
