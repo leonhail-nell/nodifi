@@ -162,7 +162,7 @@ class User extends Authenticatable
     {
         if (is_null($authUser))
         {
-            if ($hasBasePermission) {
+            if ($hasBasePermission('read')) {
                 /**
                  * note:
                  * * if ever in the future we'll allow the base role to have access to the users resource

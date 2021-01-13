@@ -193,7 +193,9 @@ class Resources
     static function filterToLevel($resource, $query)
     {
         $authUser = Auth::user();
-        $hasBasePermissions = self::hasBasePermissions('read', $resource);
+        $hasBasePermissions = function ($action, $level = null) use ($resource) {
+            return self::hasBasePermissions($action, $resource, $level);
+        };
 
         /**
          * note:
