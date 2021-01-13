@@ -34,15 +34,9 @@ class BaseAuthorizer extends AbstractAuthorizer
 
     protected function authUser()
     {
-        try
-        {
-            $this->authenticate();
+        $this->authenticate();
 
-            $this->authUser = Auth::user();
-        }
-        catch(\Illuminate\Auth\AuthenticationException $ex) {
-            return;
-        }
+        $this->authUser = Auth::user();
     }
 
     protected function hasPermission($action, $resource, $record = null)
@@ -226,5 +220,32 @@ class BaseAuthorizer extends AbstractAuthorizer
      */
     public function modifyRelationship($record, $field, $request) {
         $this->forbidden();
+    }
+
+    /**
+     * note:
+     * * Overwritten from CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests
+     * * Update if package devs make a change to source
+     */
+    protected function authenticate()
+    {
+        if (empty($this->guards) && Auth::check()) {
+            return;
+        }
+
+        foreach ($this->guards as $guard)
+        {
+            $authGuard = Auth::guard($guard);
+
+            if ($authGuard->check()) {
+                Auth::shouldUse($guard);
+                return;
+            }
+            else if ($authGuard->guest() && config('auth.token.active')) {
+                return;
+            }
+        }
+
+        throw new AuthenticationException('Unauthenticated.', $this->guards);
     }
 }
