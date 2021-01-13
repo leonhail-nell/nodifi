@@ -20,20 +20,47 @@ class LocalUserSeeder extends Seeder
 
 		$users = [
 			[
-				'username' => 'user1',
+				'username' => 'admin',
 				'roles'    => [
 					'1-1', // admin
 				],
+				'email'    => 'admin@user.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_app_manager',
+				'roles'    => [
+					'2-1', // tenant-app-manager
+					'5-1', // registered
+				],
+				'email'    => 'app_manager@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_app_viewer',
+				'roles'    => [
+					'2-2', // tenant-app-viewer
+					'5-1', // registered
+				],
+				'email'    => 'app_viewer@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user1',
 				'email'    => 'a@a.com',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
 				'password' => 'secret',
 			],
 			[
 				'username' => 'user2',
 				'email'    => 'b@b.com',
+				'groups' => [1],
 				'roles'    => [
 					'5-1', // registered
 				],
-				'groups' => [1],
 				'password' => 'secret',
 			],
 			[
@@ -61,23 +88,6 @@ class LocalUserSeeder extends Seeder
 				'roles'    => [
 					'5-1', // registered
 				],
-				'password' => 'secret',
-			],
-			[
-				'username' => 'tenant_app_manager',
-				'roles'    => [
-					'2-1', // tenant-app-manager
-				],
-				'email'    => 'app_manager@tenant.com',
-				'password' => 'secret',
-			],
-			[
-				'username' => 'tenant_app_viewer',
-				'roles'    => [
-					'2-2', // tenant-app-viewer
-				],
-				'groups'   => [1],
-				'email'    => 'app_viewer@tenant.com',
 				'password' => 'secret',
 			],
 		];

@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Events\User\Registered;
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Passport\HasApiTokens;
@@ -103,23 +104,17 @@ class User extends Authenticatable
 
     public function hasPermission($actions, $resources, $levels = null)
     {
-        $filter = function ($query) use ($actions, $resources, $levels) {
+        $filter = function ($query) use ($actions, $resources, $levels)
+        {
+            $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
 
-            $actionCondition = is_array($actions) ? 'whereIn' : 'where';
-            $resourceCondition = is_array($resources) ? 'whereIn' : 'where';
-
-            $query->$actionCondition('action', $actions)
-                  ->$resourceCondition('resource', $resources);
-
-            if ($levels)
-            {
-                $levelCondition = is_array($levels) ? 'whereIn' : 'where';
-
-                $query->$levelCondition('level', $levels);
-            }
+            $query->whereIn('id', $ids);
         };
 
-        return $this->roles()->whereHas('permissions', $filter)->exists();
+        $hasPermission = $this->roles()->whereHas('permissions', $filter)->exists();
+        $hasBasePermission = Resources::hasBasePermissions($actions, $resources, $levels);
+
+        return $hasPermission || $hasBasePermission;
     }
 
     public function canRead($level, $resource) {

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 class RolesTableSeeder extends Seeder
 {
     const RESOURCE = 'roles';
+    const CRUD = ['create', 'read', 'update', 'delete'];
 
     private $permissions;
 
@@ -154,10 +155,8 @@ class RolesTableSeeder extends Seeder
     private function admin()
     {
         $permissions = $this->ids([
-            $this->permissions::search('read', 'all', ['groups', 'roles']),
-            $this->permissions::search('crud', 'all', ['organisations', 'users']),
-            $this->permissions::search('crud', 'all', Resources::FAM),
-            $this->permissions::search('read', 'all', Resources::FAM_REFERENCE),
+            $this->permissions::search(self::CRUD, 'all', ['organisations', 'users']),
+            $this->permissions::search(self::CRUD, 'all', Resources::FAM),
             $this->permissions::search('read', 'all', Resources::FLEX),
         ]);
 
@@ -179,10 +178,8 @@ class RolesTableSeeder extends Seeder
     private function registered()
     {
         $permissions = $this->ids([
-            $this->permissions::search('read', 'all', ['groups', 'organisations', 'roles']),
-            $this->permissions::search('read', 'own', ['users']),
-            $this->permissions::search('read', 'all', Resources::FAM_REFERENCE),
-            $this->permissions::search(['create', 'read', 'update'], ['own', 'guest'], Resources::FAM),
+            $this->permissions::search('read', 'own', 'users'),
+            $this->permissions::search(['create', 'read', 'update'], 'own', Resources::FAM),
         ]);
 
         return $permissions;
@@ -200,8 +197,8 @@ class RolesTableSeeder extends Seeder
     {
         $permissions = $this->ids([
             $this->permissions::search('read', 'all', ['groups', 'organisations', 'roles']),
-            $this->permissions::search('create', 'guest', ['users']),
             $this->permissions::search('read', 'all', Resources::FAM_REFERENCE),
+            $this->permissions::search('create', 'guest', 'users'),
             $this->permissions::search(['create', 'read', 'update'], 'guest', Resources::FAM),
         ]);
 
@@ -214,17 +211,15 @@ class RolesTableSeeder extends Seeder
         {
             case 'app-viewer':
                 $permissions = $this->ids([
-                    $this->permissions::search('read', $level, Resources::CORE),
-                    $this->permissions::search('read', $level, Resources::FAM_REFERENCE),
+                    $this->permissions::search('read', $level, 'users'),
                     $this->permissions::search('read', $level, Resources::FAM),
                 ]);
             break;
 
             case 'app-manager':
                 $permissions = $this->ids([
-                    $this->permissions::search('read', $level, Resources::CORE),
-                    $this->permissions::search('read', $level, Resources::FAM_REFERENCE),
-                    $this->permissions::search('crud', $level, Resources::FAM),
+                    $this->permissions::search('read', $level, 'users'),
+                    $this->permissions::search(self::CRUD, $level, Resources::FAM),
                 ]);
             break;
 
