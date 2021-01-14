@@ -13,7 +13,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'active_theme_id'    => 1,
                 'name'               => 'Leads',
                 'slug'               => 'leads',
-                'themes'             => [1],
+                'themes'             => [1,2,3],
             ]
         );
     }
