@@ -19,13 +19,29 @@ class InviteApplicant
     public function handle($request, Closure $next)
     {
         if($request->exists('invite')){
-            $user_ids = explode(",",$request->query('invite'));
+            $query = $request->query('invite');
             $application = $request->route('record');
-            $users = $application->users()->wherein('id',$user_ids)->get();
+            $user = User::where('email',$query['email'])->first();
             
-            foreach ($users as $user) {
-                event(new Invited($user, $application));
+            if(!empty($user)){
+                $application->users()->save($user);
+            } else {
+                $organisation = $application->creator()->first()->organisation()->first();
+                
+                $user = new User;
+                $user->username = $query['email'];
+                $user->email = $query['email'];
+                $user->organisation()->associate($organisation);
+                $user->save();
+                
+                $application->users()->save($user);
             }
+            
+            event(new Invited($user, $application));
+            
+            // foreach ($users as $user) {
+            //     event(new Invited($user, $application));
+            // }
             
         }
         return $next($request);

@@ -4,14 +4,13 @@
 </div>
 
 <div>
-    <p>Welcome! You've been invited to contribute to this finance application.</p>
-    <p> Confirming your email is {{ $body['applicant-details']['email'] }}.</p>
+    <p>You've been invited to edit this application!</p>
 </div>
 
 <div>
-    <p>Know your login? <a href="#">[Login here]</a> </p>
-</div>
-
-<div>
-    <p>Don't know your password? <a href="#">[Reset password]</a> </p>
+    <ul>
+        <li>Know your login? <a href="#">[Login here]</a></li>
+        <li>Forgot Password? <a href="#">[Reset it here]</a></li>
+        <li>New User? <a href="#">[Set your password here]</a></li>
+    </ul>
 </div>
