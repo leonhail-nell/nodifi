@@ -461,12 +461,12 @@ class Application extends Model
         return $primaryApplicant;
     }
 
-    public static function createdEvent()
+    public function createdEvent()
     {
         return 'applications.created';
     }
 
-    public static function updatedEvent()
+    public function updatedEvent()
     {
         return 'applications.updated';
     }

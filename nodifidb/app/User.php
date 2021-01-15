@@ -153,9 +153,14 @@ class User extends Authenticatable
         return 'users.loggedIn';
     }
 
-    public static function registeredEvent()
+    public function registeredEvent()
     {
         return 'users.registered';
+    }
+    
+    public function forgotPasswordEvent()
+    {
+        return 'users.forgotPassword';
     }
 
     public static function filterToLevel($authUser, $query, $hasBasePermission)

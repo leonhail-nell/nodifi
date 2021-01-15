@@ -6,17 +6,18 @@ use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Application\Updated as ApplicationUpdated;
 use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\User\Registered as UserRegistered;
+use App\Events\User\ForgotPassword as UserForgotPassword;
 
-use App\Http\Helpers\EventHelpers;
+use App\Traits\EventData;
 
 class EventLogEventSubscriber
 {
 
     public function log($event)
     {
-        $eventData = EventHelpers::getEventData($event);
+        $eventData = EventData::getEventData($event);
 
-        EventHelpers::eventLog($eventData);
+        EventData::eventLog($eventData);
     }
 
     /**
@@ -41,6 +42,10 @@ class EventLogEventSubscriber
             UserRegistered::class,
             'App\Listeners\EventLogEventSubscriber@log'
         );
-*/
+        
+        $events->listen(
+            UserForgotPassword::class,
+            'App\Listeners\EventLogEventSubscriber@log'
+        );*/
     }
 }
