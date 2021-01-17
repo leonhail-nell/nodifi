@@ -543,18 +543,12 @@ class CreateFamTables extends Migration
 
         Schema::create('event_logs', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('user_id')->nullable();
-            $table->integer('application_id')->nullable();
-            $table->integer('flow_id')->nullable();
-            $table->integer('event_id')->nullable();
-            $table->string('ip')->nullable();
+            $table->integer('user_id');
+            $table->string('event');
+            $table->string('ip');
             $table->timestamps();
         });
 
-        Schema::create('events', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('name');
-        });
     }
 
     /**
