@@ -107,6 +107,11 @@ class User extends Authenticatable
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
+    public function eventlogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
     public function hasRole($names)
     {
         $names = is_array($names) ? $names : array($names);

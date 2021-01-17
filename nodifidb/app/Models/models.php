@@ -39,6 +39,7 @@ $resources = [
         'validations'       => ['Validation'      ,  null, null],
         'validation-rules'  => ['ValidationRule'  ,  'validation_rules', null],
         'visas'             => ['Visa'            ,  null, null],
+        'events'            => ['Event'           ,  null, null],
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, null],

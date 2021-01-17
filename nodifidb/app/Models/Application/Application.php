@@ -255,6 +255,11 @@ class Application extends Model
         return $this->hasMany('App\Models\Application\Part');
     }
 
+    public function eventlogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
     public function myApps()
     {
         $user = Auth::user() ?? null;

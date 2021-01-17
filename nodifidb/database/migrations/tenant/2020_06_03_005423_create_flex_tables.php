@@ -64,6 +64,7 @@ class CreateFlexTables extends Migration
             $table->unsignedInteger('application_id')->nullable();
             $table->unsignedBigInteger('flow_id')->nullable();
             $table->integer('current_step')->nullable();
+            $table->tinyInteger('submitted')->default('0');
             $table->timestamps();
 
             $table->foreign('application_id')->references('id')->on("applications")->onDelete('cascade');

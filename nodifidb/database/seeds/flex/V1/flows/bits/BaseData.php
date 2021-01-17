@@ -116,6 +116,37 @@ class BaseData
 			'description' => "Clone of the b2b-consumer-personal flow. Menu button settings changed to test single toggle.",
 			'config' => 'test/menu-test-1.json',
 		],
+		//Temporarily used the menu-test-1.json for seeder
+		[
+			'slug' => 'quick-quote-1',
+			'description' => "Quick Quote Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'pre-approval-1',
+			'description' => "Pre Approval Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'credit-check-1',
+			'description' => "Credit Check Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'start-quote-1',
+			'description' => "Start Quote Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'tick-n-flick-1',
+			'description' => "Tick n Flick Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'scenario-1',
+			'description' => "Scenario Form",
+			'config' => 'test/menu-test-1.json',
+		],
 	];
 
 	public static function flows()
