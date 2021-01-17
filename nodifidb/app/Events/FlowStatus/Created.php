@@ -12,8 +12,9 @@ class Created
      *
      * @return void
      */
-    public function __construct($flowStatus)
+    public function __construct($flowStatus, $eventName)
     {
         $this->flowStatus = $flowStatus;
+        $this->eventName = $eventName;
     }
 }

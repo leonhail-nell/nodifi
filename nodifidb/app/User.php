@@ -124,12 +124,12 @@ class User extends Authenticatable
         return User::FOREIGN_KEY_NAME;
     }
 
-    public static function loggedInEvent()
+    public function loggedInEvent()
     {
         return 'users.loggedIn';
     }
 
-    public static function registeredEvent()
+    public function registeredEvent()
     {
         return 'users.registered';
     }

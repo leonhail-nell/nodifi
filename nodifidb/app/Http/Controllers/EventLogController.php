@@ -4,44 +4,35 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Application\EventLog;
-use App\Models\Application\Event;
-
+use App\Traits\EventLogs;
 class EventLogController extends Controller
 {
+
+    use EventLogs;
     /**
      * Show the profile for the given user.
      *
      * @param  int  $id
      * @return View
      */
-    public function create($flowStatus)
+    public function create($class, $eventName)
     {
-
-        $application = $flowStatus->application;
-        $user = $application->creator;
-
-        $eventLogs = new EventLog;
-
-        //user_id
-        $eventLogs->users()->associate($user);
-
-        //application_id
-        $eventLogs->applications()->associate($application);
-
-        if ($flowStatus->submitted == null || $flowStatus->submitted == 0) {
-            $event = $flowStatus->createdEvent();
-        } else {
-            $event = $flowStatus->updatedEvent();
+        switch ($eventName) {
+            case 'users.loggedIn' : //users.loggedIn
+                $this->storeUsersEventLog($class, $eventName);
+                break;
+            case 'flows.started' : //flows.started
+                $this->storeFlowsEventLog($class->flowStatus, $eventName);
+                break;
+            case 'flows.submitted' : //flows.submitted
+                $this->storeFlowsEventLog($class->flowStatus, $eventName);
+                break;
+          
+            default:
+                # code...
+                break;
         }
-
-        $events = Event::where('name', $event)->first();
-        $eventLogs->event()->associate($events);
-
-        //ip
-        $eventLogs->ip = \Request::ip();
-
-        //flow_id
-        $flow = $flowStatus->flow;
-        $flow->eventlogs()->save($eventLogs);
+        
     }
+
 }

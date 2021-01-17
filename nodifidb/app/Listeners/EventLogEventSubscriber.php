@@ -13,10 +13,9 @@ class EventLogEventSubscriber
 {
 
     public function log($event)
-    {
+    {   
         $eventlog = new EventLogController();
-        $eventlog->create($event->flowStatus);
-       
+        $eventlog->create($event, $event->eventName);
     }
 
     /**
@@ -26,10 +25,10 @@ class EventLogEventSubscriber
      */
     public function subscribe($events)
     {
-        // $events->listen(
-        //     FlowStatusCreated::class,
-        //     'App\Listeners\EventLogEventSubscriber@log'
-        // );
+        $events->listen(
+            FlowStatusCreated::class,
+            'App\Listeners\EventLogEventSubscriber@log'
+        );
         $events->listen(
             FlowStatusUpdated::class,
             'App\Listeners\EventLogEventSubscriber@log'

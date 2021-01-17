@@ -25,17 +25,16 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function created(FlowStatus $flowstatus)
-    {
-
-        event(new Created($flowstatus));
-
+    protected function created(FlowStatus $flowStatus)
+    {   
+        event(new Created($flowStatus, $flowStatus->createdEvent() ));
     }
 
-    protected function updated(FlowStatus $flowstatus)
+    protected function updated(FlowStatus $flowStatus)
     {
-        event(new Updated($flowstatus));
-        
+        if ($flowStatus->submitted == 1) {
+            event(new Updated($flowStatus, $flowStatus->updatedEvent()));
+        }
         //commenting this as old logic in getting the last step of the flow to trigger event
         /*$application = $flowstatus->application->first();
         $last_step = $application->getlastFlowStep();

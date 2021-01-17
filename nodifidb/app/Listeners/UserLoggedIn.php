@@ -2,6 +2,7 @@
 
 namespace App\Listeners;
 
+use App\Http\Controllers\EventLogController;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use App\Http\Helpers\EventHelpers;
@@ -14,18 +15,15 @@ class UserLoggedIn
     // const USER_LOGGEDIN = 'user.loggedIn';
 
     /**
-     * Handle the event.
+ * Handle the event.
      * Reference : https://laravel.com/docs/6.x/passport#events
      * @param  object  $event
      * @return void
      */
     public function handle($event)
     {
-        $eventName = User::loggedInEvent();
-        $eventLog = [
-            'event' => $eventName, 
-            'user_id' => $event->userId
-        ];
-        EventHelpers::eventLog($eventLog);
+        $eventlog = new EventLogController();
+        $user = User::find($event->userId)->first();
+        $eventlog->create($user, $user->loggedInEvent());
     }
 }
