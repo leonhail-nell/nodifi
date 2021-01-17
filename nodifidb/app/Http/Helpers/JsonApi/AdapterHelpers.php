@@ -51,11 +51,12 @@ class AdapterHelpers
                     /**
                      * note:
                      * * Gets operator if exists using this format:
-                     * * [field]=value|operator|logicalOperator(if_multiple, defaults to "or")
+                     * * [field]=value|operator|logicalOperator
                      *
                      * * e.g. (no spaces)
-                     * * [username] = jpaoloag | !
-                     * * [amount] = 1000 | >
+                     * * [username] = jpaoloag | ! | and
+                     * * [amount] = 1000 | > | or
+                     * * [asset-value] = 1000 | !=
                      */
                     // dd(str_getcsv($value, '|', "'"));
                     // https://www.php.net/manual/en/function.array-pad.php
