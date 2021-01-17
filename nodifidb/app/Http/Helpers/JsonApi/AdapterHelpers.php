@@ -25,10 +25,8 @@ class AdapterHelpers
      * * e.g. ?filter[field1]=value1&filter[field1]=value2
      * * only [field1]=value2 will be used
      */
-    static function filterFields($resource, $query, $filters)
+    static function filterFields($query, $filters)
     {
-        $resource = Resources::getClass($resource);
-
         $query->where(function($query) use ($filters)
         {
             foreach($filters as $field => $data)
