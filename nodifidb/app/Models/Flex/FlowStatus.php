@@ -13,6 +13,7 @@ class FlowStatus extends FlexModel
 
     protected $fillable = [
         'current_step',
+        'submitted'
     ];
 
     protected $casts = [
@@ -20,6 +21,7 @@ class FlowStatus extends FlexModel
         'application_id'           => 'integer',
         'flow_id'                  => 'integer',
         'current_step'             => 'integer',
+        'submitted'                => 'integer',
         'created_at'               => 'datetime',
         'updated_at'               => 'datetime',
     ];
@@ -63,5 +65,15 @@ class FlowStatus extends FlexModel
     public function stepStatuses()
     {
         return $this->hasMany("$this->modelPath\StepStatus");
+    }
+
+    public function createdEvent()
+    {
+        return 'flows.started';
+    }
+
+    public function updatedEvent()
+    {
+        return 'flows.submitted';
     }
 }

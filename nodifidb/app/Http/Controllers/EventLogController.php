@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\EventLog;
+use App\Models\Application\EventLog;
+use App\Models\Application\Event;
 
 class EventLogController extends Controller
 {
@@ -13,11 +14,34 @@ class EventLogController extends Controller
      * @param  int  $id
      * @return View
      */
-    public function create($eventLogData)
+    public function create($flowStatus)
     {
-        $eventLog = new EventLog($eventLogData);
-        $eventLog->user_id = (isset($eventLogData['user_id'])) ? $eventLogData['user_id'] : \Auth::User()->id;
-        $eventLog->ip = \Request::ip();
-        $eventLog->save();
+
+        $application = $flowStatus->application;
+        $user = $application->creator;
+
+        $eventLogs = new EventLog;
+
+        //user_id
+        $eventLogs->users()->associate($user);
+
+        //application_id
+        $eventLogs->applications()->associate($application);
+
+        if ($flowStatus->submitted == null || $flowStatus->submitted == 0) {
+            $event = $flowStatus->createdEvent();
+        } else {
+            $event = $flowStatus->updatedEvent();
+        }
+
+        $events = Event::where('name', $event)->first();
+        $eventLogs->event()->associate($events);
+
+        //ip
+        $eventLogs->ip = \Request::ip();
+
+        //flow_id
+        $flow = $flowStatus->flow;
+        $flow->eventlogs()->save($eventLogs);
     }
 }
