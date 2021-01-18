@@ -1,23 +1,40 @@
 
-	  
+
 <div class="section">
-	
+
 <!-- 	<h2 class="section-title">Getting Started</h2> -->
-  
+
 	<!-- item -->
-	
+
 	<div class="item" id="introduction">
-	
+
 		<h3 class="item-title">Filtering</h3>
-		
+
 		<div class="item-content">
-			
+
 			<p>Requests can be filtered using the <code>filter</code> query e.g. <strong>get</strong> <code>assets?filter[{attribute}]={value}</code>. You can also filter for multiple attributes e.g. <strong>get</strong> <code>assets?filter[{attribute1}]={value1}&filter[{attribute2}]={value2}</code></p>
-			
+
+			<p>Requests can also be filtered using logical conditions. Following the usual filter query, <code> resource?filter[{attribute}]=[condition(s)] </code> where <strong>condition(s)</strong> can be: </p>
+
+			<ul>
+				<li> NOT (!). e.g. <code>[!null], [!3000], etc.</code></li>
+				<li> Greater/Less than (> <) e.g. <code>[>29], [<30]</code></li>
+				<li> Greater than or Equal / Less than or Equal (>= <=) e.g. <code>[>=29], [<=30]</code></li>
+			</ul>
+
+			<p>These logical conditions can be combined together to create more complex filters. Using the following symbols for the logical operators: </p>
+
+			<ul>
+				<li>OR - using a comma( , ) e.g. <code>[!null,<=19], [18,20,22]</code>. (By default, if no operator is given, attribute can be ANY the given values)</li>
+				<li>AND - using a semi-colon( ; ) e.g. <code>[>=18;<30]</code></li>
+			</ul>
+
+			<p><strong>NOTE:</strong> Conditions must <strong>ALWAYS</strong> be within a pair of Brackets. Nested conditions <strong>ARE NOT</strong> supported yet.</p>
+
 			<p>Requests can be filtered by related records e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id}</code>. You can filter by multiple relationships (just like attributes) and for multiple records in each relationship using comma separated values e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id},{related record id},{related record id}</code>.</p>
-			
+
 			<h4 class="pb-3">Examples</h4>
-			
+
 			 <div class="table-responsive mb-5">
 			    <table class="table table-striped table-sm">
 				   	<thead>
@@ -54,14 +71,12 @@
 					</tbody>
 			    </table>
 			 </div>
-			
-			
+
+
 		</div>
-	
+
 	</div>
-	  
+
 
 
 </div>
-
-	 
