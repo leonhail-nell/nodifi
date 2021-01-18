@@ -37,12 +37,16 @@ class AdapterHelpers
      * * e.g. ?filter[field1]=value1&filter[field1]=value2
      * * only [field1]=value2 will be used
      */
-    static function filterFields($query, $filters)
+    static function filterFields($resourceType, $query, $filters)
     {
-        $query->where(function($query) use ($filters)
+        $fields = Resources::getTableColumns($resourceType);
+
+        $query->where(function($query) use ($filters, $fields)
         {
             foreach($filters as $field => $data)
             {
+                if (!in_array($field, $fields)) continue;
+
                 $field = str_replace('-', '_', $field);
 
                 if (!Str::containsAll($data, self::FILTERING_ENCLOSURE))
