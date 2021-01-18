@@ -103,7 +103,7 @@ class AdapterHelpers
         });
 
         // note: for debugging purposes, you can output the query string the filter generates with the code below:
-        dd(Str::replaceArray('?', $query->getBindings(), $query->toSql()));
+        // dd(Str::replaceArray('?', $query->getBindings(), $query->toSql()));
     }
 
     static function filterRelationships($resourceType, $query, $filters)
