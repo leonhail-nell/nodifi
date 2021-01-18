@@ -9,7 +9,19 @@ use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 class AdapterHelpers
 {
-    const ALLOWED_OPERATORS = ['>', '<', '<=', '>=', '!=', '='];
+    const FILTERING_ENCLOSURE = ['[', ']'];
+    const OPERATORS = ['<=', '>=', '>', '<', '!'];
+
+    /**
+     * note:
+     * * WHERE
+     * * - comma (,) is "OR"
+     * * - semi-colon (;) is "AND"
+     *
+     * * source: https://helpcenter.veeam.com/docs/backup/rest/query_and_or.html?ver=100
+     */
+    const LOGICAL_OPERATORS = [',', ';'];
+    const LOGICAL_OPERATORS_REGEX = '/(,|;)/';
 
     static function getIncludePaths($resource)
     {
@@ -33,80 +45,65 @@ class AdapterHelpers
             {
                 $field = str_replace('-', '_', $field);
 
-                /**
-                 * note:
-                 * * Allows for multiple OPTIONAL values
-                 * * [field]=value1,orValue2
-                 *
-                 * * e.g.
-                 * * [email]=his@email.com,her@email.com
-                 * * returns where email is either of the two
-                 *
-                 * * array_filter removes empty values
-                 */
-                $values = array_filter(explode(',', $data));
-
-                foreach($values as $value)
+                if (!Str::containsAll($data, self::FILTERING_ENCLOSURE))
                 {
-                    /**
-                     * note:
-                     * * Gets operator if exists using this format:
-                     * * [field]=value|operator|logicalOperator
-                     *
-                     * * e.g. (no spaces)
-                     * * [username] = jpaoloag | ! | and
-                     * * [amount] = 1000 | > | or
-                     * * [asset-value] = 1000 | !=
-                     */
-                    // dd(str_getcsv($value, '|', "'"));
-                    // https://www.php.net/manual/en/function.array-pad.php
-                    list($value, $operator, $logicalOperator) = array_pad(explode('|', $value), 3, null);
-
-                    $value = is_numeric($value) ? floatval($value) : $value;
-
-                    if ($operator && !in_array($operator, self::ALLOWED_OPERATORS))
+                    $data != 'null' ? $query->where($field, $data) : $query->whereNull($field);
+                }
+                else
+                {
+                    // [>=3000;<4050]
+                    while(Str::containsAll($data, self::FILTERING_ENCLOSURE))
                     {
-                        $error = Error::create([
-                            'title' => 'Invalid Operator',
-                            'detail' => 'Only the following operators are allowed: >, <, <=, >=, !=, =',
-                            'status' => '400',
-                        ]);
+                        $data = Str::beforeLast(Str::after($data, '['), ']');
+                        // e.g, >=3000;<4050
 
-                        throw new JsonApiException($error, 422);
-                    }
+                        $conditions = preg_split(self::LOGICAL_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+                        $logicalOperator = 'and';
 
-                    // * Default operator is EQUALS
-                    $operator = $operator ?? '=';
-
-                    /**
-                     * note:
-                     * * if logicalOperator is provided, use that
-                     * * else if operator is EQUALS, use 'or' else use 'and'
-                     */
-                    $logicalOperator = $logicalOperator ?? ($operator == '=' ? 'or' : 'and');
-                    $where = $logicalOperator == 'or' ? 'orWhere' : 'where';
-
-                    if ($value == 'null')
-                    {
-                        switch ($operator)
+                        foreach($conditions as $condition)
                         {
-                            case '=':
-                                $query->{$where.'Null'}($field);
-                                break;
-                            case '!=':
-                                $query->{$where.'NotNull'}($field);
-                                break;
-                            default: break;
+                            // if condition is a logical operator
+                            if (Str::contains($condition, self::LOGICAL_OPERATORS)) {
+                                $logicalOperator = $condition == ',' ? 'or' : 'and';
+                            }
+                            else
+                            {
+                                if (!Str::contains($condition, self::OPERATORS)) {
+                                    $operator = '=';
+                                    $value = $condition;
+                                }
+                                else
+                                {
+                                    foreach(self::OPERATORS as $_operator)
+                                    {
+                                        if (str_contains($condition, $_operator))
+                                        {
+                                            $value = Str::after($condition, $_operator);
+                                            $operator = $_operator;
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                $where = $logicalOperator == 'and' ? 'where' : 'orWhere';
+
+                                if ($value == 'null') {
+                                    $where .= ($operator == '!' ? 'notNull' : 'Null');
+                                    $query->$where($field);
+                                }
+                                else {
+                                    $operator = $operator == '!' ? '!=' : $operator;
+                                    $query->$where($field, $operator, $value);
+                                }
+                            }
                         }
-                    }
-                    else {
-                        $query->$where($field, $operator, $value);
                     }
                 }
             }
         });
 
-        // dd(Str::replaceArray('?', $query->getBindings(), $query->toSql()));
+        // note: for debugging purposes, you can output the query string the filter generates with the code below:
+        dd(Str::replaceArray('?', $query->getBindings(), $query->toSql()));
     }
 
     static function filterRelationships($resourceType, $query, $filters)
