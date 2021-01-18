@@ -40,7 +40,7 @@ class ProxyHelpers
                         $inputs[$k] = $v;
                     }
 
-                    return $inputs;
+                    return array_filter($inputs);
                 break;
 
                 case "glasses-guides":
