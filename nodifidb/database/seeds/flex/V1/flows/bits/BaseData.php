@@ -116,6 +116,11 @@ class BaseData
 			'description' => "Clone of the b2b-consumer-personal flow. Menu button settings changed to test single toggle.",
 			'config' => 'test/menu-test-1.json',
 		],
+		[
+			'slug' => 'flow-4',
+			'description' => "B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check.",
+			'config' => 'b2c/flow-4.json',
+		],
 	];
 
 	public static function flows()
