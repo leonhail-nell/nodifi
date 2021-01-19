@@ -116,6 +116,26 @@ class BaseData
 			'description' => "Clone of the b2b-consumer-personal flow. Menu button settings changed to test single toggle.",
 			'config' => 'test/menu-test-1.json',
 		],
+		[
+			'slug' => 'flow-4',
+			'description' => "B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check.",
+			'config' => 'b2c/flow-4.json',
+		],
+		[
+			'slug' => 'flow-3-1',
+			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1).",
+			'config' => 'b2c/flow-3-1.json',
+		],
+		[
+			'slug' => 'flow-4-1',
+			'description' => "B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check. Apply step only has 1 block/component (CallToAction2).",
+			'config' => 'b2c/flow-4-1.json',
+		],
+		[
+			'slug' => 'flow-5-1',
+			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1.",
+			'config' => 'b2c/flow-5-1.json',
+		],
 	];
 
 	public static function flows()
