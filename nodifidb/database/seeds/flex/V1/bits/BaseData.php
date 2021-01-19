@@ -84,6 +84,7 @@ class BaseData {
         ['name' => 'EmploymentHistoryEditor2'],
         ['name' => 'ResidentialHistoryEditor3'],
         ['name' => 'ApplicantEditor1'],
+        ['name' => 'CallToAction2'],
     ];
 
     // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
