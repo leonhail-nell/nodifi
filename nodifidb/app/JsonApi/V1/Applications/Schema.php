@@ -102,6 +102,13 @@ class Schema extends BaseSchema
                     return $resource->references;
                 },
             ],
+            'salesforce-case' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->salesforceCase;
+                },
+            ],
             'creator' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,

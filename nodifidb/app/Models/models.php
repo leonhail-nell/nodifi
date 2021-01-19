@@ -52,6 +52,9 @@ $resources = [
         'step-statuses' => ['StepStatus'  , 'step_statuses', null],
         'subscriptions' => ['Subscription', null, null],
     ],
+    'App\Models\Salesforce' => [
+        'salesforce-cases' => ['salesforceCase'  , 'salesforce_cases', null]
+    ],
 ];
 
 foreach ($resources as $modelPath => $models) {

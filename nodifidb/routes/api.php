@@ -141,6 +141,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('creator');
                 $relation->hasMany('users');
                 $relation->hasOne('group');
+                $relation->hasOne('salesforce-case');
             })->routes(function ($applications) {
 			    // Proxies
 			    if (!Helpers::isCLI()) {
@@ -353,5 +354,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         $api->resource('subscriptions')->relationships(function ($relation) {
             $relation->hasMany('blocks');
         })->readOnly();
+
+        $api->resource('salesforce-cases')->relationships(function ($relation) {
+            $relation->hasOne('application');
+        });
     });
 });

@@ -71,5 +71,13 @@ return [
             ]
         ],
 
+    ],
+    'salesforce' => [
+
+        'salesforce-cases' => [
+            'filter-fields' => [
+            ]
+        ],
+
     ]
 ];
