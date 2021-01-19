@@ -45,9 +45,9 @@ class AdapterHelpers
         {
             foreach($filters as $field => $data)
             {
-                if (!in_array($field, $fields)) continue;
-
                 $field = str_replace('-', '_', $field);
+
+                if (!in_array($field, $fields)) continue;
 
                 if (!Str::containsAll($data, self::FILTERING_ENCLOSURE))
                 {
