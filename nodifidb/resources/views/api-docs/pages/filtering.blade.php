@@ -70,27 +70,27 @@
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=null</code></span></td>
-				         <td><span class="filter-example-description">Filters for assets that <strong>DON'T</strong> have an asset-value</span></td>
+				         <td><span class="filter-example-description">Filters for assets that <strong>DON'T</strong> have an asset value</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[!null]</code></span></td>
-				         <td><span class="filter-example-description">Filters for assets that have an asset-value</span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[5000,6500,8000]</code></span></td>
-				         <td><span class="filter-example-description">Filters for assets that have an asset-value of either 5000, 6500, <strong>or</strong> 8000</span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value of either 5000, 6500, <strong>or</strong> 8000</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[>5000]</code></span></td>
-				         <td><span class="filter-example-description">Filters for assets that have an asset-value of <strong>greater than</strong> 5000</span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value of <strong>greater than</strong> 5000</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[<=8000]</code></span></td>
-				         <td><span class="filter-example-description">Filters for assets that have an asset-value of <strong>less than equal</strong> 8000</span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value of <strong>less than equal</strong> 8000</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[>5000;<=8000]</code></span></td>
-				         <td><span class="filter-example-description">Filters for assets that have an asset-value of <strong>greater than</strong> 5000</span> <strong>AND</strong> <strong>less than equal</strong> 8000</span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value of <strong>greater than</strong> 5000</span> <strong>AND</strong> <strong>less than equal</strong> 8000</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>occupancies?filter[start-date]=[>2020-01-01]</code></span></td>
@@ -98,7 +98,7 @@
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>occupancies?filter[start-date]=[>2020-02-29]&filter[end-date]=null&filter[occupancy-situation]=[!Renting]</code></span></td>
-				         <td><span class="filter-example-description">Filters for occupancies that have a start-date <strong>later than</strong> 2020-02-29 <strong>AND</strong> without an end-date <strong>AND</strong> occupancy-situation <strong>IS NOT</strong> Renting</span></td>
+				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-02-29 <strong>AND</strong> without an end date <strong>AND</strong> occupancy situation that <strong>IS NOT</strong> Renting</span></td>
 				      </tr>
 					</tbody>
 			    </table>
