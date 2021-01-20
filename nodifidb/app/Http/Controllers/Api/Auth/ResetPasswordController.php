@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 
 use App\User;
 use App\Http\Helpers\DataHelpers;
@@ -64,10 +67,14 @@ class ResetPasswordController extends Controller
         $data = DataHelpers::sanitiseConfirmPasswordPayload($request->input());
         $input = $data['data']['attributes'];
         $rules = array(
-            'token' => 'required',
+            'token' => 'sometimes',
             'email' => 'required|email',
             'password' => 'required|confirmed|min:6',
         );
+        
+        if(!isset($input['token'])){
+            $input['token'] = $this->generatePasswordResetToken($input['email']);
+        }
         
         $validator = Validator::make($input, $rules);
         
@@ -99,5 +106,16 @@ class ResetPasswordController extends Controller
             }
         }
         return response()->json($arr);
+    }
+    
+    private function generatePasswordResetToken($email)
+    {
+        $token = Str::random(255);
+        $hashed_token = Hash::make($token);
+        DB::table('password_resets')->where('email', $email)->delete(); //delete any previous reset request
+        $pw_reset = DB::table('password_resets')->insert(
+                ['email' => $email, 'token' => $hashed_token, 'created_at' => new \DateTime()]
+        );
+        return $token;
     }
 }

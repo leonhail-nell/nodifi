@@ -45,7 +45,11 @@ class ForgotPasswordController extends Controller
     public function forgotPassword(Request $request)
     {
         $data = $request->input()['data'];
+        
         $input = $data['attributes'];
+        
+        $query = (array_key_exists("query",$input)) ? $input['query'] : null;
+        
         $rules = array(
             'email' => "required|email",
         );
@@ -63,7 +67,8 @@ class ForgotPasswordController extends Controller
                 $resetPwdData = [
                     "token" => $this->generatePasswordResetToken($user),
                     "user" => $user,
-                    "url" => URL::to('password/reset')
+                    "url" => URL::to('password/reset'),
+                    "query" => $query
                 ];
 
                 $emailData = [

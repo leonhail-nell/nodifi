@@ -16,7 +16,7 @@ use App\Http\Controllers\EmailController;
 use App\Traits\EmailData;
 use App\Models\Application\Application;
 
-use App\Http\Helpers\EventHelpers;
+use App\Traits\EventData;
 
 class EmailEventSubscriber implements ShouldQueue
 {
@@ -167,7 +167,7 @@ class EmailEventSubscriber implements ShouldQueue
             'event' => $eventName, 
             'user_id' => $user->id
         ];
-        EventHelpers::eventLog($eventLog);
+        EventData::eventLog($eventLog);
         
         Log::info('LISTEN sendUsersApplicantInviteToEditEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
 

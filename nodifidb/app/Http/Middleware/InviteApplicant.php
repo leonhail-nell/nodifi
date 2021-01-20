@@ -24,7 +24,9 @@ class InviteApplicant
             $user = User::where('email',$query['email'])->first();
             
             if(!empty($user)){
-                $application->users()->save($user);
+                $app_user = $application->users()->find($user->id);
+                if(empty($app_user))
+                    $application->users()->save($user);
             } else {
                 $organisation = $application->creator()->first()->organisation()->first();
                 

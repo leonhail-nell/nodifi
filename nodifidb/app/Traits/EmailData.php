@@ -85,7 +85,8 @@ trait EmailData
             'title' => $title,
             'user-details' => $user_details,
             'token' => $data->token,
-            'url' => $data->url
+            'url' => $data->url,
+            'query' => $data->query
         ];
         
         return $data;
