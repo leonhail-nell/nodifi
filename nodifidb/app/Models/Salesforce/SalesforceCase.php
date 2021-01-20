@@ -4,9 +4,25 @@ namespace App\Models\Salesforce;
 
 use Illuminate\Database\Eloquent\Model;
 
-class SalesforceCase extends Model
+class SalesforceCase extends SalesforceModel
 {
-    protected $fillable = [];
+    protected $fillable = [
+        'application_id',
+        'account_name',
+        'application_type',
+        'status',
+        'stage',
+        'required_loan_amount',
+        'case_number',
+        'case_owner_name'
+    ];
+
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = "{prefix}cases";
 
     /**
      * The attributes that should be cast to native types.

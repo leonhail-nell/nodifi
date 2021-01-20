@@ -47,6 +47,7 @@ class Application extends Model
         'created_by_user_id'=>'integer',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
+        'archived_at' => 'datetime'
     ];
 
     // default `type`
