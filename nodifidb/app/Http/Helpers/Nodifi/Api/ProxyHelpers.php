@@ -169,6 +169,23 @@ class ProxyHelpers
                     $business = $income->businesses()->first();
                     $value = self::{$callFunction}($income,$business);
                 break;
+                // # updated logic to set previous residential(occupancy)/employment to 0 when current >= 36 months
+                case "getTimeInPreviousEmploymentMonths":
+                case "getHowLongWasTheGapWeeks":
+                    if (self::getTimeInEmploymentMonths($resource) >= 36) {
+                        $value = 0;
+                    } else {
+                        $value = self::{$callFunction}($resource);
+                    }
+                break;
+
+                case "getTermPreviousResidential":
+                    if (self::getTermCurrentResidential($resource) >= 36) {
+                        $value = 0;
+                    } else {
+                        $value = self::{$callFunction}($resource);
+                    }
+                break;
 
                 default:
                     $value = self::{$callFunction}($resource);
