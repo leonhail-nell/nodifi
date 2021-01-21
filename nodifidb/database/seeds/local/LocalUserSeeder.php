@@ -125,8 +125,8 @@ class LocalUserSeeder extends Seeder
 					foreach($data['groups'] as $group)
 					{
 						$group = $groups::find($group);
-
-						if ($group->exists()) {
+						
+						if (!is_null($group)) {
 							$user->groups()->save($group);
 						}
 					}
