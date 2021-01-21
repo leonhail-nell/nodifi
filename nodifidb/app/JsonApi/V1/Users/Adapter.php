@@ -33,7 +33,7 @@ class Adapter extends BaseAdapter
          */
         if (is_null($authUser) || !$authUser->hasRoles(['1-1']))
         {
-            $user->roles()->delete();
+            $user->roles()->sync([]);
 
             $roles = Resources::getClass('roles');
             $registeredRole = $roles::find('5-1');
