@@ -21,6 +21,18 @@ class ThemesTableSeeder extends ThemeSeeder
                 'name'            => 'Online Loans Default',
                 'slug'            => 'online-loans-default',
                 'organisation_id' => 1
+            ],
+            [
+                'id'              => 2,
+                'name'            => 'iSelect A',
+                'slug'            => 'iselect-a',
+                'organisation_id' => 1
+            ],
+            [
+                'id'              => 3,
+                'name'            => 'iSelect B',
+                'slug'            => 'iselect-b',
+                'organisation_id' => 1
             ]
         );
     }
