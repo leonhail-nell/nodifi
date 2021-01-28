@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeds\Tenant\Iselectdev\Seeders;
+namespace Database\Seeds\Tenant\Dev\Iselect1\Seeders;
 
 use Database\Seeds\Tenant\GroupSeeder;
 

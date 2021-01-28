@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Database\Seeder;
-use Database\Seeds\Tenant\Iselectdev\Seeders\GroupsTableSeeder;
-use Database\Seeds\Tenant\Iselectdev\Seeders\ThemesTableSeeder;
+use Database\Seeds\Tenant\Dev\Iselect1\Seeders\GroupsTableSeeder;
+use Database\Seeds\Tenant\Dev\Iselect1\Seeders\ThemesTableSeeder;
 
-class IselectdevDatabaseSeeder extends Seeder
+class Iselect1DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
