@@ -15,10 +15,19 @@ class RedirectIfAuthenticated
      * @param  string|null  $guard
      * @return mixed
      */
-    public function handle($request, Closure $next, $guard = null)
+    public function handle($request, Closure $next, $path = 'api')
     {
-        if (Auth::guard($guard)->check()) {
-            return redirect('/home');
+        if ($user = Auth::user())
+        {
+            /**
+             * note:
+             * * uncomment when roles are applied
+             */
+            // if ($user->roles()->whereIn('id', ['1-1', '7-1'])->exists()) {
+                $path = 'api/docs/v1';
+            // }
+
+            return redirect($path);
         }
 
         return $next($request);
