@@ -10,34 +10,29 @@ use App\Models\Application\Group;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
+use Illuminate\Support\Facades\Auth;
 use Neomerx\JsonApi\Exceptions\JsonApiException;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class Resources
 {
-    protected $groupIds = [];
-
-    public function __construct()
-    {
-        if(request()->user() && isset(request()->user()->groups)) {
-            $this->groupIds = request()->user()->groups()->get()->map(function($item, $key) {
-                return $item->id;
-            })->toArray();
-        }
-    }
-
-    private function query($query, $model, $groupIds)
-    {
-        if($model instanceof Application)
-            $query = $query->whereIn('group_id', $groupIds);
-        elseif($model instanceof User)
-            $query = $query->whereHas('groups', function($q) use ($groupIds) { $q->whereIn('group_id', $groupIds); });
-        elseif($model instanceof Group)
-            $query = $query->whereIn('id', $groupIds);
-
-        return $query;
-    }
+    const CORE = ['users', 'roles', 'organisations', 'groups'];
+    const FAM = [
+        'addresses', 'assets', 'boxes',
+        'businesses', 'expenses', 'incomes', 'liabilities',
+        'loans', 'locations', 'occupancies', 'parts',
+        'people', 'purchases', 'references'
+    ];
+    const FAM_REFERENCE = [
+        'fields', 'kinds', 'themes',
+        'validations', 'validation-rules', 'visas'
+    ];
+    const FLEX = [
+        'blocks', 'components', 'flows', 'flow-statuses',
+        'layouts', 'settings', 'spaces', 'steps',
+        'step-statuses', 'subscriptions',
+    ];
 
     static function getConfig($name)
     {
@@ -193,5 +188,33 @@ class Resources
         $records = $resourceClass::whereIn('id', $randomIds)->get()->all();
 
         return $count == 1 ? array_pop($records) : $records;
+    }
+
+    static function filterToLevel($resource, $query)
+    {
+        $authUser = Auth::user();
+        $hasBasePermissions = function ($action, $level = null) use ($resource) {
+            return self::hasBasePermissions($action, $resource, $level);
+        };
+
+        /**
+         * note:
+         * * if user can read all records of a resource, do not filter out
+         */
+        if ($authUser && $authUser->canRead('all', $resource)) {
+            return $query;
+        }
+
+        $class = self::getClass($resource);
+
+        if (method_exists($class, 'filterToLevel')) {
+            $query = $class::filterToLevel($authUser, $query, $hasBasePermissions);
+        }
+
+        return $query ?? null;
+    }
+
+    static function hasBasePermissions($action, $resource, $level = null) {
+        return self::getClass('roles')::basePermissions($action, $resource, $level)->exists();
     }
 }

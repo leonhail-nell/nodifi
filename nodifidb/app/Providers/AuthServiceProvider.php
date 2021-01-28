@@ -43,6 +43,8 @@ class AuthServiceProvider extends ServiceProvider
         Passport::useAuthCodeModel(AuthCode::class);
         Passport::usePersonalAccessClientModel(PersonalAccessClient::class);
         Passport::useRefreshTokenModel(RefreshToken::class);
-        //
+
+        // expiry
+        Passport::tokensExpireIn(now()->addDay());
     }
 }

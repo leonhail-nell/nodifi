@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
+    public $incrementing = false;
+
     protected $fillable = [
         'name',
     ];
@@ -17,7 +19,7 @@ class Role extends Model
      *
      * @var string
      */
-    protected $keyType = 'bigInteger';
+    protected $keyType = 'string';
 
     /**
      * Do not automatically manage timestamps by Eloquent.
@@ -32,7 +34,7 @@ class Role extends Model
      * @var array
      */
     protected $casts = [
-        'id'   => 'integer',
+        'id'   => 'string',
         'name' => 'string',
     ];
 
@@ -47,7 +49,8 @@ class Role extends Model
     public function getRelated()
     {
         return [
-            'users' => null,
+            'users'       => null,
+            'permissions' => null,
         ];
     }
 
@@ -60,6 +63,31 @@ class Role extends Model
     {
         return $this->belongsToMany('\App\User');
     }
+
+    public function permissions()
+    {
+        return $this->belongsToMany(Permission::class, 'role_permission');
+    }
+
+    // * SCOPES -----------------------------------------
+    /**
+     * note:
+     * * reference: https://laravel.com/docs/6.x/eloquent#query-scopes
+     */
+
+    public function scopeBasePermissions($query, $actions, $resources, $levels = null)
+    {
+        $filter = function ($query) use ($actions, $resources, $levels)
+        {
+            $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
+
+            $query->whereIn('id', $ids);
+        };
+
+        return $query->where('name', 'base')->whereHas('permissions', $filter);
+    }
+
+    // * ------------------------------------------------
 
     public static function foreignKeyName()
     {

@@ -25,7 +25,7 @@ class Adapter extends BaseAdapter
 
     protected function updated(FlowStatus $flowstatus)
     {
-        $application = $flowstatus->application->first();
+        $application = $flowstatus->application;
         $last_step = $application->getlastFlowStep();
 
         if($flowstatus->current_step == $last_step) {

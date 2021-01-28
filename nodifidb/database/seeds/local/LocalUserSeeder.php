@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Role;
 use Illuminate\Database\Seeder;
 use App\User;
@@ -19,26 +20,75 @@ class LocalUserSeeder extends Seeder
 
 		$users = [
 			[
+				'username' => 'admin',
+				'roles'    => [
+					'1-1', // admin
+				],
+				'email'    => 'admin@user.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_app_manager',
+				'roles'    => [
+					'2-1', // tenant-app-manager
+					'5-1', // registered
+				],
+				'email'    => 'app_manager@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_app_viewer',
+				'roles'    => [
+					'2-2', // tenant-app-viewer
+					'5-1', // registered
+				],
+				'email'    => 'app_viewer@tenant.com',
+				'password' => 'secret',
+			],
+			[
 				'username' => 'user1',
-				'role_id'  => '1', // admin
 				'email'    => 'a@a.com',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
 				'password' => 'secret',
 			],
 			[
 				'username' => 'user2',
 				'email'    => 'b@b.com',
-				'password' => 'password2',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
 			],
 			[
 				'username' => 'user3',
 				'email'    => 'c@c.com',
-				'password' => 'password3',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
 			],
 			[
 				'username' => 'user4',
-				'role_id'  => '2', // tenant-manager
 				'email'    => 'd@d.com',
-				'password' => 'password4',
+				'groups' => [2],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user5',
+				'email'    => 'e@e.com',
+				'groups' => [2],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
 			],
 		];
 
@@ -63,15 +113,24 @@ class LocalUserSeeder extends Seeder
 
 				$user->save();
 
-				// Log::debug('user: '.print_r($user->toArray(), true));
-
-				if (isset($data['role_id']))
-				{
-					$role = Role::find($data['role_id']);
+				foreach($data['roles'] as $roleId) {
+					$role = Role::find($roleId);
 					$user->roles()->save($role);
 				}
 
-				$user->save();
+				$groups = Resources::getClass('groups');
+
+				if (isset($data['groups']))
+				{
+					foreach($data['groups'] as $group)
+					{
+						$group = $groups::find($group);
+						
+						if (!is_null($group)) {
+							$user->groups()->save($group);
+						}
+					}
+				}
 			}
 	    }
     }
