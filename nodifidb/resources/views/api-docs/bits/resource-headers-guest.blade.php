@@ -1,4 +1,5 @@
 
+{{-- 
 <h6><strong>As Guest</strong></h6>
 
  <div class="table-responsive mb-5">
@@ -24,3 +25,4 @@
 		</tbody>
     </table>
  </div>
+--}}
