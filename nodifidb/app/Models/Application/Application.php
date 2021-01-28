@@ -473,7 +473,7 @@ class Application extends Model
 
     public function getlastFlowStep()
     {
-        $flowStatus = $this->flowStatuses->first();
+        $flowStatus = $this->flowStatuses()->first();
         $flow = $flowStatus->flow;
 
         $last_step = Step::where('flow_id',$flow->id)->max('index');
