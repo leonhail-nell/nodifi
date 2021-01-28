@@ -19,7 +19,7 @@ class Resources
 {
     const CORE = ['users', 'roles', 'organisations', 'groups'];
     const FAM = [
-        'addresses', 'applications', 'assets', 'boxes',
+        'addresses', 'assets', 'boxes',
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references'

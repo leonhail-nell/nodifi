@@ -157,7 +157,7 @@ class RolesTableSeeder extends Seeder
         $permissions = $this->ids([
             $this->permissions::search(self::CRUD, 'all', ['organisations', 'users']),
             $this->permissions::search(self::CRUD, 'all', Resources::FAM),
-            $this->permissions::search('read', 'all', Resources::FLEX),
+            $this->permissions::search(self::CRUD, 'all', ['applications', 'flow-statuses', 'step-statuses']),
         ]);
 
         return $permissions;
@@ -179,7 +179,8 @@ class RolesTableSeeder extends Seeder
     {
         $permissions = $this->ids([
             $this->permissions::search('read', 'own', 'users'),
-            $this->permissions::search(['create', 'read', 'update'], 'own', Resources::FAM),
+            $this->permissions::search(['create', 'read', 'update'], 'own', ['applications', 'flow-statuses', 'step-statuses']),
+            $this->permissions::search(self::CRUD, 'own', Resources::FAM),
         ]);
 
         return $permissions;
@@ -199,7 +200,9 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search('read', 'all', ['groups', 'organisations', 'roles']),
             $this->permissions::search('read', 'all', Resources::FAM_REFERENCE),
             $this->permissions::search('create', 'guest', 'users'),
-            $this->permissions::search(['create', 'read', 'update'], 'guest', Resources::FAM),
+            $this->permissions::search(['create', 'read', 'update'], 'guest', ['applications', 'flow-statuses', 'step-statuses']),
+            $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
+            $this->permissions::search('read', 'all', Resources::FLEX),
         ]);
 
         return $permissions;
@@ -207,19 +210,23 @@ class RolesTableSeeder extends Seeder
 
     private function higherPermissions($type, $level)
     {
+        $default = $this->ids([
+            $this->permissions::search('read', $level, 'users'),
+        ]);
+
         switch ($type)
         {
             case 'app-viewer':
                 $permissions = $this->ids([
-                    $this->permissions::search('read', $level, 'users'),
                     $this->permissions::search('read', $level, Resources::FAM),
+                    $this->permissions::search('read', $level, ['applications', 'flow-statuses', 'step-statuses']),
                 ]);
             break;
 
             case 'app-manager':
                 $permissions = $this->ids([
-                    $this->permissions::search('read', $level, 'users'),
                     $this->permissions::search(self::CRUD, $level, Resources::FAM),
+                    $this->permissions::search(self::CRUD, $level, ['applications', 'flow-statuses', 'step-statuses']),
                 ]);
             break;
 
@@ -228,6 +235,6 @@ class RolesTableSeeder extends Seeder
             break;
         }
 
-        return $permissions;
+        return array_merge($default, $permissions);
     }
 }
