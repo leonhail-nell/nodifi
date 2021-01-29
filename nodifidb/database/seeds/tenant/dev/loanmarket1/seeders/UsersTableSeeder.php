@@ -21,7 +21,7 @@ class UsersTableSeeder extends UserSeeder
 	        return array(
 				[
 					'username' => 'loanmarket1.user1',
-					//'role_id'  => '', // roles are on another branch (not yet merged to master)
+					'role_id'  => '5-1', // 'registered' role
 					'email'    => 'nodifi.loanmarket1.user1@loanmarket1.com.au',
 					'password' => 'cw3MHzKN',
 				],

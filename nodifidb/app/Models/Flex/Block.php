@@ -68,7 +68,7 @@ class Block extends FlexModel
     }
 
     public function subscriptions() {
-        $customTable = $this->prefix() . "block_subscription";
+        $customTable = "{$this->prefix()}block_{$this->prefix()}subscription";
 
         return $this->belongsToMany("$this->modelPath\Subscription", $customTable);
     }
