@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
 					'email_verified_at' => date('Y-m-d H:i:s'),
 					'remember_token'    => 'yes',
 					'password'          => bcrypt($data['password']),
-					'organisation_id'   => 2, // dom't use nodifi org as per Dave
+					'organisation_id'   => $data['organisation_id'], 
 				]
 			);
 
