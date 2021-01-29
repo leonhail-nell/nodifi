@@ -20,10 +20,11 @@ class UsersTableSeeder extends UserSeeder
 	    
 	        return array(
 				[
-					'username' => 'iselect1.user1',
-					'role_id'  => '5-1', // 'registered' role
-					'email'    => 'nodifi.iselect1.user1@iselect.com.au',
-					'password' => 'KAxMYb21',
+					'organisation_id'	=> '1',
+					'username' 			=> 'iselect1.user1',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.iselect1.user1@iselect.com.au',
+					'password' 			=> 'KAxMYb21',
 				],
 	        );
 	    }
