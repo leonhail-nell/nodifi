@@ -77,6 +77,7 @@ class Loan extends Model
         'requested_broker_fee'             => 'double',
         'requested_writing_rate'           => 'decimal:2',
         'customer_discount_rate'           => 'decimal:2',
+        'quoted_results'                   => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];
