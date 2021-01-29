@@ -589,7 +589,7 @@ class CreateFamTables extends Migration
             $table->timestamps();
         });
 
-        Schema::create('role_permission', function (Blueprint $table) {
+        Schema::create('permission_role', function (Blueprint $table) {
             $table->string('role_id');
             $table->string('permission_id');
 
@@ -613,7 +613,7 @@ class CreateFamTables extends Migration
         Schema::dropIfExists('application_user');
         Schema::dropIfExists('group_user');
         Schema::dropIfExists('role_user');
-        Schema::dropIfExists('role_permission');
+        Schema::dropIfExists('permission_role');
 
         // polymorphic tables
         Schema::dropIfExists('addressables');
@@ -709,7 +709,7 @@ class CreateFamTables extends Migration
             $table->dropForeign(['validation_rule_id']);
         });
 
-        Schema::table('role_permission', function (Blueprint $table) {
+        Schema::table('permission_role', function (Blueprint $table) {
             $table->dropForeign(['role_id']);
             $table->dropForeign(['permission_id']);
         });
