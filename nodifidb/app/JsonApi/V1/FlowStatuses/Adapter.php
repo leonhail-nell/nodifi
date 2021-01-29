@@ -3,13 +3,16 @@
 namespace App\JsonApi\V1\FlowStatuses;
 
 use App\Events\Application\Submitted;
+use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAdapter;
 use App\Models\Flex\FlowStatus;
-
+use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'flow-statuses';
+    protected $creatingWithApplication;
+    protected $updatingWithApplication;
 
     protected function application() {
         return $this->belongsTo();
