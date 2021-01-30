@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Http\Request;
 
 class ApiDocsController extends Controller
@@ -266,7 +267,7 @@ class ApiDocsController extends Controller
 				],
 			]
 		],
-				
+
 	];
 
 	/**
@@ -351,7 +352,7 @@ class ApiDocsController extends Controller
 	    ];
 
 	    $data['resource'] = $this->getResourceForPage($page);
-		
+
 		if ($data['resource']) {
 		    if ($data['resource']['build-examples']) {
 			    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
@@ -459,7 +460,7 @@ class ApiDocsController extends Controller
 	    	];
 	    }
 
-		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+		$path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
 		foreach($examples as &$example) {
 
