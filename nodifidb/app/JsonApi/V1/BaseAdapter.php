@@ -151,6 +151,14 @@ class BaseAdapter extends AbstractAdapter
         }
     }
 
+    /**
+     * note:
+     *
+     * todo:
+     * * Update and test application process of other FAM resources with these two hooks.
+     * * 1) Remove process in JsonApiController
+     * * 2) Add private $creatingWithApplication and private $updatingWithApplication variables to each of the FAM Resource adapters
+     */
     protected function creating($record, ResourceObject $resource)
     {
         if (property_exists($this, 'creatingWithApplication')) {
