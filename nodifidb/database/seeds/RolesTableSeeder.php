@@ -1,11 +1,22 @@
 <?php
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * note:
+ * * ===================================================================
+ * * see Role and Permissions matrix here: https://tinyurl.com/y5ratzud
+ * * ===================================================================
+ */
+
 class RolesTableSeeder extends Seeder
 {
+    const ASSIGNABLE_ROLES_WIN = 'Database\Seeds\Data\AssignableRoles.php';
+    const ASSIGNABLE_ROLES_LIN = 'database/seeds/data/AssignableRoles.php';
+
     const RESOURCE = 'roles';
     const CRUD = ['create', 'read', 'update', 'delete'];
 
@@ -35,6 +46,12 @@ class RolesTableSeeder extends Seeder
 
             $role->permissions()->sync($data['permissions']);
         }
+
+        $assignableRoles = require base_path() . "/" . (CommonHelpers::isWindows() ? self::ASSIGNABLE_ROLES_WIN : self::ASSIGNABLE_ROLES_LIN);
+
+        foreach($assignableRoles as $assigner => $assignees) {
+            $roles::find($assigner)->assignees()->sync($assignees);
+        }
     }
 
     private function roles()
@@ -59,18 +76,25 @@ class RolesTableSeeder extends Seeder
             ],
 
 
-            // Can read all users. Can CRUD all apps.
+            // Can create/read all users. Can CRUD all apps.
             [
                 'id' => '2-1',
                 'name' => 'tenant-app-manager',
                 'permissions' => $this->tenant('app-manager')
             ],
 
-            // Can read all users. Can read all apps.
+            // Can create/read all users. Can read all apps. Can CRU own apps
             [
                 'id' => '2-2',
                 'name' => 'tenant-app-viewer',
                 'permissions' => $this->tenant('app-viewer')
+            ],
+
+            // Can CRU all users.
+            [
+                'id' => '2-3',
+                'name' => 'tenant-user-manager',
+                'permissions' => $this->tenant('users')
             ],
 
 
@@ -88,6 +112,13 @@ class RolesTableSeeder extends Seeder
                 'permissions' => $this->organisation('app-viewer')
             ],
 
+            // Can CRU all users within org.
+            [
+                'id' => '3-3',
+                'name' => 'org-user-manager',
+                'permissions' => $this->organisation('users')
+            ],
+
 
             // Can read all users. Can CRUD all apps. within his group
             [
@@ -101,6 +132,13 @@ class RolesTableSeeder extends Seeder
                 'id' => '4-2',
                 'name' => 'group-app-viewer',
                 'permissions' => $this->group('app-viewer')
+            ],
+
+            // Can CRU all users within group.
+            [
+                'id' => '4-3',
+                'name' => 'group-user-manager',
+                'permissions' => $this->group('users')
             ],
 
 
@@ -207,19 +245,25 @@ class RolesTableSeeder extends Seeder
 
     private function higherPermissions($type, $level)
     {
+        $defaultPermissions = $this->ids([$this->permissions::search('read', $level, 'users')]);
+
         switch ($type)
         {
             case 'app-viewer':
                 $permissions = $this->ids([
-                    $this->permissions::search('read', $level, 'users'),
                     $this->permissions::search('read', $level, Resources::FAM),
                 ]);
             break;
 
             case 'app-manager':
                 $permissions = $this->ids([
-                    $this->permissions::search('read', $level, 'users'),
                     $this->permissions::search(self::CRUD, $level, Resources::FAM),
+                ]);
+            break;
+
+            case 'users':
+                $permissions = $this->ids([
+                    $this->permissions::search('update', $level, 'users'),
                 ]);
             break;
 
@@ -228,6 +272,6 @@ class RolesTableSeeder extends Seeder
             break;
         }
 
-        return $permissions;
+        return array_merge($defaultPermissions, $permissions);
     }
 }
