@@ -7,6 +7,7 @@ use App\JsonApi\V1\BaseAdapter;
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'step-statuses';
+    protected $updatingWithApplication;
 
     protected function flowStatus() {
         return $this->belongsTo();
@@ -16,12 +17,20 @@ class Adapter extends BaseAdapter
         return $this->belongsTo();
     }
 
-    protected function creating($stepStatus, $resource)
+    protected function creating($stepStatus, $resource) {
+        $this->checkApplicationRelationship($stepStatus, 'create');
+    }
+
+    protected function updating($stepStatus, $resource) {
+        $this->checkApplicationRelationship($stepStatus, 'update');
+    }
+
+    protected function checkApplicationRelationship($record, $action, $relationship = 'flow-status')
     {
-        $flowStatus = $stepStatus->flowStatus;
+        $flowStatus = $record->flowStatus;
 
         if (is_null($flowStatus)) {
-            abort(400, "Cannot create resource without a flow.");
+            abort(400, "Cannot $action resource without a flow.");
         }
 
         $application = $flowStatus->application;
@@ -29,7 +38,7 @@ class Adapter extends BaseAdapter
         // * if the flow-status doesn't have an application, the step-status can freely be related to it.
         if (is_null($application)) return;
 
-        $this->checkApplicationRelationship($flowStatus, 'create', 'flow-status');
+        parent::checkApplicationRelationship($flowStatus, $action, $relationship);
     }
 
     // ! see note on model
