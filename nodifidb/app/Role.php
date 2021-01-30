@@ -99,6 +99,15 @@ class Role extends Model
         return $query->where('name', 'base')->whereHas('permissions', $filter);
     }
 
+    public function scopeUnassignable($query, $assignee, $assigners)
+    {
+        $filter = function($query) use ($assignee) {
+            $query->where('id', $assignee);
+        };
+
+        return $query->whereIn('id', $assigners)->whereHas('assignees', $filter)->doesntExist();
+    }
+
     // * ------------------------------------------------
 
     public static function foreignKeyName()
