@@ -51,6 +51,8 @@ class Role extends Model
         return [
             'users'       => null,
             'permissions' => null,
+            'assignees'   => null,
+            'assigners'   => null,
         ];
     }
 
@@ -67,6 +69,16 @@ class Role extends Model
     public function permissions()
     {
         return $this->belongsToMany(Permission::class, 'role_permission');
+    }
+
+    public function assignees()
+    {
+        return $this->belongsToMany(self::class, null, 'assignee_role_id', 'assigner_role_id');
+    }
+
+    public function assigners()
+    {
+        return $this->belongsToMany(self::class, null, 'assigner_role_id', 'assignee_role_id');
     }
 
     // * SCOPES -----------------------------------------
