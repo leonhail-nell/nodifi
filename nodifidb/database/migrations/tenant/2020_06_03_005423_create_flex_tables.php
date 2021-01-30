@@ -113,7 +113,7 @@ class CreateFlexTables extends Migration
             $table->foreign('space_id')->references('id')->on("{$this->prefix}spaces");
         });
 
-        Schema::create("{$this->prefix}block_subscription", function (Blueprint $table) {
+        Schema::create("{$this->prefix}block_{$this->prefix}subscription", function (Blueprint $table) {
             $table->unsignedBigInteger('block_id')->nullable();
             $table->unsignedBigInteger('subscription_id')->nullable();
 
@@ -156,7 +156,7 @@ class CreateFlexTables extends Migration
         Schema::drop("{$this->prefix}steps");
         Schema::drop("{$this->prefix}blocks");
         Schema::drop("{$this->prefix}layout_space");
-        Schema::drop("{$this->prefix}block_subscription");
+        Schema::drop("{$this->prefix}block_{$this->prefix}subscription");
         Schema::drop("{$this->prefix}flow_validation_rule");
         Schema::drop("field_{$this->prefix}flow");
     }
@@ -174,11 +174,11 @@ class CreateFlexTables extends Migration
         Schema::table("{$this->prefix}settings", function (Blueprint $table) {
             $table->dropForeign(['block_id']);
         });
-        Schema::table("{$this->prefix}block_subscription", function (Blueprint $table) {
+        Schema::table("{$this->prefix}block_{$this->prefix}subscription", function (Blueprint $table) {
             $table->dropForeign(['block_id']);
             $table->dropForeign(['subscription_id']);
         });
-        Schema::table("{$this->prefix}layout_space", function (Blueprint $table) {
+        Schema::table("{$this->prefix}layout_{$this->prefix}space", function (Blueprint $table) {
             $table->dropForeign(['layout_id']);
             $table->dropForeign(['space_id']);
         });

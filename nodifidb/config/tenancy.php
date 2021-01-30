@@ -70,7 +70,7 @@ return [
      * Controller namespace used by routes in routes/tenant.php.
      */
     'tenant_route_namespace' => 'App\Http\Controllers',
-    
+
     /**
      * Central domains (hostnames), e.g. domains which host landing pages, sign up pages, etc. - dave added this (initially for use in unit tests) note that exempt_domains is an original setting used by the package (and ATM has the same value (within the array), but this may change, and if so, it wont break our unit tests as they will use the central_domain setting).
      */
@@ -238,7 +238,7 @@ return [
     /**
      * The URL to which users will be redirected when they try to acceess a central route on a tenant domain.
      */
-    'home_url' => '/api',
+    'home_url' => 'login',
 
     /**
      * Automatically create a database when creating a tenant.

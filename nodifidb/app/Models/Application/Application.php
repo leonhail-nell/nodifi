@@ -473,7 +473,7 @@ class Application extends Model
 
     public function getlastFlowStep()
     {
-        $flowStatus = $this->flowStatuses->first();
+        $flowStatus = $this->flowStatuses()->first();
         $flow = $flowStatus->flow;
 
         $last_step = Step::where('flow_id',$flow->id)->max('index');
@@ -484,8 +484,9 @@ class Application extends Model
 
     }
 
+    // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-2161
     public function isGuest() {
-        return $this->users()->doesntExist();
+        return $this->creator()->doesntExist() && $this->users()->doesntExist();
     }
 
     public function scopeGuestApps($query)
@@ -546,12 +547,7 @@ class Application extends Model
 
                 if ($authUser->canRead('guest', self::TYPE))
                 {
-                    $guestApps = self::whereHas('group', function($query) use ($authUserGroups) {
-                                    $query->whereIn('id', $authUserGroups);
-                                })
-                                ->orWhereDoesntHave('group')
-                                ->whereDoesntHave('users')
-                                ->pluck('id')->toArray();
+                    $guestApps = self::whereDoesntHave('users')->pluck('id')->toArray();
 
                     $appIds = array_merge($appIds, $guestApps);
                 }
