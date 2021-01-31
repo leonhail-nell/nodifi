@@ -25,7 +25,8 @@
             "personal-loan-reason": "Debt Consolidation",
             "requested-broker-fee": 2500,
             "requested-writing-rate": 30.00,
-            "customer-discount-rate": 3.00
+            "customer-discount-rate": 3.00,
+            "quoted-results": null
         },
         "relationships": {
             "application": {
