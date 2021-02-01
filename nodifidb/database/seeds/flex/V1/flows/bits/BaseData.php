@@ -146,6 +146,16 @@ class BaseData
 			'description' => "Paul Test. B2B full application for consumer asset loans with Applicant Editor.",
 			'config' => 'test/paul-test-6.json',
 		],
+		[
+			'slug' => 'b2b-commercial-asset',
+			'description' => "B2B full application for commercial asset loans.",
+			'config' => 'b2b/b2b-consumer-asset.json',
+		],
+		[
+			'slug' => 'b2b-commercial-funding',
+			'description' => "B2B full application for commercial business funding loans.",
+			'config' => 'b2b/b2b-consumer-personal.json',
+		],
 	];
 
 	public static function flows()
