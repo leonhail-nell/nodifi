@@ -60,9 +60,11 @@ class Adapter extends BaseAdapter
         foreach($assignees as $data)
         {
             $assignee = $data['id'];
-
+			
+			$roleName = \App\Role::where('id', $data['id'])->first()->name;
+			
             if ($roles::unassignable($assignee, $assigners)) {
-                abort(403, 'You are not allowed to assign that role(s)');
+				abort(403, "Forbidden action. You do not have authorisation to assign the '$roleName' role (id {$data['id']}).");
             }
         }
     }
