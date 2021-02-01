@@ -29,7 +29,7 @@ class EventLogController extends Controller
                 break;
           
             default:
-                # code...
+                $this->storeUsersEventLog($class, $eventName);
                 break;
         }
         

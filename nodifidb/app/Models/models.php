@@ -11,8 +11,9 @@ $config = [
 
 $resources = [
     'App' => [
-        'roles' => ['Role', null, null],
-        'users' => ['User', null, null],
+        'roles'       => ['Role', null, '15'],
+        'users'       => ['User', null, '16'],
+        'permissions' => ['Permission', null, '17'],
     ],
     'App\Models\Application' => [
         'addresses'         => ['Address'         ,  null, '8'],
@@ -22,40 +23,41 @@ $resources = [
         'boxes'             => ['Box'             ,  null, '14'],
         'businesses'        => ['Business'        ,  null, '5'],
         'expenses'          => ['Expense'         ,  null, '11'],
-        'fields'            => ['Field'           ,  null, null],
-        'organisations'     => ['Organisation'    ,  null, null],
-        'themes'            => ['Theme'           ,  null, null],
-        'groups'            => ['Group'           ,  null, null],
+        'fields'            => ['Field'           ,  null, '18'],
+        'organisations'     => ['Organisation'    ,  null, '19'],
+        'themes'            => ['Theme'           ,  null, '20'],
+        'groups'            => ['Group'           ,  null, '21'],
         'incomes'           => ['Income'          ,  null, '12'],
         'liabilities'       => ['Liability'       ,  null, '13'],
         'loans'             => ['Loan'            ,  null, '2'],
-        'locations'         => ['Location'        ,  null, null],
+        'locations'         => ['Location'        ,  null, '22'],
         'occupancies'       => ['Occupancy'       ,  null, '7'],
         'parts'             => ['Part'            ,  null, '3'],
         'people'            => ['Person'          ,  null, '4'],
         'purchases'         => ['Purchase'        ,  null, '9'],
         'references'        => ['Reference'       ,  null, '6'],
-        'kinds'             => ['Kind'            ,  null, null],
-        'validations'       => ['Validation'      ,  null, null],
-        'validation-rules'  => ['ValidationRule'  ,  'validation_rules', null],
-        'visas'             => ['Visa'            ,  null, null],
-        'events'            => ['Event'           ,  null, null],
+        'kinds'             => ['Kind'            ,  null, '23'],
+        'validations'       => ['Validation'      ,  null, '24'],
+        'validation-rules'  => ['ValidationRule'  ,  'validation_rules', '25'],
+        'visas'             => ['Visa'            ,  null, '26'],
+        'events'            => ['Event',  null, null],
     ],
     'App\Models\Flex' => [
-        'blocks'        => ['Block'       , null, null],
-        'components'    => ['Component'   , null, null],
-        'flows'         => ['Flow'        , null, null],
-        'flow-statuses' => ['FlowStatus'  , 'flow_statuses', null],
-        'layouts'       => ['Layout'      , null, null],
-        'settings'      => ['Setting'     , null, null],
-        'spaces'        => ['Space'       , null, null],
-        'steps'         => ['Step'        , null, null],
-        'step-statuses' => ['StepStatus'  , 'step_statuses', null],
-        'subscriptions' => ['Subscription', null, null],
+        'blocks'        => ['Block'       , null, '27'],
+        'components'    => ['Component'   , null, '28'],
+        'flows'         => ['Flow'        , null, '29'],
+        'flow-statuses' => ['FlowStatus'  , 'flow_statuses', '30'],
+        'layouts'       => ['Layout'      , null, '31'],
+        'settings'      => ['Setting'     , null, '32'],
+        'spaces'        => ['Space'       , null, '33'],
+        'steps'         => ['Step'        , null, '34'],
+        'step-statuses' => ['StepStatus'  , 'step_statuses', '35'],
+        'subscriptions' => ['Subscription', null, '36'],
     ],
 ];
 
-foreach ($resources as $modelPath => $models) {
+foreach ($resources as $modelPath => $models)
+{
     foreach($models as $resource => $data)
     {
         list($model, $morphMapName, $referencePrefix) = $data;

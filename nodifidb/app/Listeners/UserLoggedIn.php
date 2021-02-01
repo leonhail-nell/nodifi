@@ -23,7 +23,7 @@ class UserLoggedIn
     public function handle($event)
     {
         $eventlog = new EventLogController();
-        $user = User::find($event->userId)->first();
-        $eventlog->create($user, $user->loggedInEvent());
+        $user = !isset($event->userId) ? 0 : User::find($event->userId)->first(); // if no user_id (guest), set it to 0
+        $eventlog->create($user, User::loggedInEvent());
     }
 }

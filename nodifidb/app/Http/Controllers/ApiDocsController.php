@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ApiDocsController extends Controller
 {
@@ -266,7 +268,7 @@ class ApiDocsController extends Controller
 				],
 			]
 		],
-				
+
 	];
 
 	/**
@@ -334,12 +336,23 @@ class ApiDocsController extends Controller
      */
     public function index()
     {
-        //return view('api-docs.index');
+		//return view('api-docs.index');
 
-         return redirect('/api/docs/v1/introduction');
+        return redirect('/api/docs/v1/introduction');
     }
     public function page($page)
     {
+		$user = Auth::user();
+		if ( !$user ) {
+			return redirect('login');
+		}
+		/**
+		 * note:
+		 * * uncomment when roles are applied
+		 */
+		// else if ($user->roles()->whereIn('id', ['1-1', '7-1'])->doesntExist()) {
+			// return redirect('api');
+		// }
 
 	    $data = [
 		    'menu' 			=> self::getMenuWithClass(self::MENU, $page),
@@ -351,7 +364,7 @@ class ApiDocsController extends Controller
 	    ];
 
 	    $data['resource'] = $this->getResourceForPage($page);
-		
+
 		if ($data['resource']) {
 		    if ($data['resource']['build-examples']) {
 			    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
@@ -459,7 +472,7 @@ class ApiDocsController extends Controller
 	    	];
 	    }
 
-		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+		$path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
 		foreach($examples as &$example) {
 
