@@ -6,6 +6,7 @@ use App\JsonApi\V1\BaseAdapter;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class Adapter extends BaseAdapter
@@ -17,33 +18,54 @@ class Adapter extends BaseAdapter
         if (isset($resource['password'])) {
             $user->password = Hash::make($resource['password']);
         }
-    }
 
-    protected function created(User $user)
-    {
-        $authUser = config('auth.user');
+        $relationships = $resource->getRelations()->toArray();
 
-        /**
-         * note:
-         * * If auth user is NOT an admin
-         * * Auto: Assigns the created user 'base' role (all users are assigned this role on creation).
-         * * Ignores any roles passed in payload as guests should only ever be able to create base users (e.g. applicants)
-         */
-        if (is_null($authUser) || !$authUser->hasRoles(['1-1']))
-        {
-            $user->roles()->sync([]);
-
-            $roles = Resources::getClass('roles');
-            $registeredRole = $roles::find('5-1');
-
-            $user->roles()->save($registeredRole);
-        }
+        $this->checkRoles($relationships['roles']);
     }
 
     protected function updating($user, ResourceObject $resource)
     {
         if (isset($resource['password'])) {
             $user->password = Hash::make($resource['password']);
+        }
+
+        $relationships = $resource->getRelations()->toArray();
+
+        $this->checkRoles($relationships['roles']);
+    }
+
+    protected function updated(User $user, $resource)
+    {
+        /**
+         * note:
+         *
+         * * Added an event trigger here because the update event runs before package's HasMany::update() function
+         * * which undoes any process the event did
+         */
+        event(new \App\Events\User\Saved($user));
+    }
+
+    private function checkRoles($assignees)
+    {
+        $authUser = Auth::user();
+
+        // * CHECKS IF AN AUTH USER CAN ASSIGN A ROLE TO A USER
+
+        $roles = Resources::getClass('roles');
+
+        $assigners = $authUser ? $authUser->roles()->pluck('id')->toArray() : [];
+        $assigners[] = '6-1'; //  add base assignables
+
+        foreach($assignees as $data)
+        {
+            $assignee = $data['id'];
+			
+			$roleName = \App\Role::where('id', $data['id'])->first()->name;
+			
+            if ($roles::unassignable($assignee, $assigners)) {
+				abort(403, "Forbidden action. You do not have authorisation to assign the '$roleName' role (id {$data['id']}).");
+            }
         }
     }
 

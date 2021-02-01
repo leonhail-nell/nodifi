@@ -46,6 +46,33 @@ class LocalUserSeeder extends Seeder
 				'password' => 'secret',
 			],
 			[
+				'username' => 'tenant_user_manager',
+				'roles'    => [
+					'2-3', // tenant-user_manager
+					'5-1', // registered
+				],
+				'email'    => 'user_manager@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'org_user_manager',
+				'roles'    => [
+					'3-3', // org-user_manager
+					'5-1', // registered
+				],
+				'email'    => 'user_manager@org.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'group_user_manager',
+				'roles'    => [
+					'4-3', // group-user_manager
+					'5-1', // registered
+				],
+				'email'    => 'user_manager@group.com',
+				'password' => 'secret',
+			],
+			[
 				'username' => 'user1',
 				'email'    => 'a@a.com',
 				'groups' => [1],
@@ -125,7 +152,7 @@ class LocalUserSeeder extends Seeder
 					foreach($data['groups'] as $group)
 					{
 						$group = $groups::find($group);
-						
+
 						if (!is_null($group)) {
 							$user->groups()->save($group);
 						}

@@ -54,6 +54,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         $api->resource('roles')->relationships(function ($relation) {
             $relation->hasMany('users');
+            $relation->hasMany('assignees');
+            $relation->hasMany('assigners');
         })->readOnly();
 
         $api->resource('groups')->relationships(function ($relation) {

@@ -51,6 +51,8 @@ class Role extends Model
         return [
             'users'       => null,
             'permissions' => null,
+            'assignees'   => null,
+            'assigners'   => null,
         ];
     }
 
@@ -69,6 +71,16 @@ class Role extends Model
         return $this->belongsToMany(Permission::class, 'permission_role');
     }
 
+    public function assignees()
+    {
+        return $this->belongsToMany(self::class, null, 'assignee_role_id', 'assigner_role_id');
+    }
+
+    public function assigners()
+    {
+        return $this->belongsToMany(self::class, null, 'assigner_role_id', 'assignee_role_id');
+    }
+
     // * SCOPES -----------------------------------------
     /**
      * note:
@@ -85,6 +97,15 @@ class Role extends Model
         };
 
         return $query->where('name', 'base')->whereHas('permissions', $filter);
+    }
+
+    public function scopeUnassignable($query, $assignee, $assigners)
+    {
+        $filter = function($query) use ($assignee) {
+            $query->where('id', $assignee);
+        };
+
+        return $query->whereIn('id', $assigners)->whereHas('assignees', $filter)->doesntExist();
     }
 
     // * ------------------------------------------------
