@@ -23,8 +23,8 @@ class UserLoggedIn
     {
         $eventName = User::loggedInEvent();
         $eventLog = [
-            'event' => $eventName, 
-            'user_id' => $event->userId
+            'event' => $eventName,
+            'user_id' => !isset($event->userId) ? 0 : $event->userId // if no user_id (guest), set it to 0
         ];
         EventHelpers::eventLog($eventLog);
     }
