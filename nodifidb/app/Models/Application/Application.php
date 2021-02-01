@@ -489,6 +489,59 @@ class Application extends Model
         return $this->creator()->doesntExist() && $this->users()->doesntExist();
     }
 
+    public function accessible($action)
+    {
+        $accessible = false;
+
+        $resource = 'applications';
+
+        // an application is accesible to a user if the application is:
+        /**
+         * 1) a guest app or
+         * 2) the auth user has permission to access them
+         */
+        $authUser = Auth::user();
+
+        if ($authUser)
+        {
+            if ($authUser->hasPermission($action, $resource, 'all')) {
+                $accessible = true;
+            }
+
+            // if ($authUser->hasPermission($action, $resource, 'organisation')) {
+            //     $accessible = true;
+            // }
+
+            // if ($authUser->hasPermission($action, $resource, 'group')) {
+            //     $accessible = true;
+            // }
+
+            if ($authUser->hasPermission($action, $resource, 'own'))
+            {
+                $creatorAndUsers = array_merge(
+                    $this->creator()->pluck('id')->toArray(),
+                    $this->users()->pluck('id')->toArray()
+                );
+
+                if (in_array($authUser->id, $creatorAndUsers)) {
+                    $accessible = true;
+                }
+            }
+
+            if ($this->isGuest() && $authUser->hasPermission($action, $resource, 'guest')) {
+                $accessible = true;
+            }
+        }
+        else {
+            if ($this->isGuest() && Resources::hasBasePermissions($action, $resource, 'guest')) {
+                $accessible = true;
+            }
+        }
+
+
+        return $accessible;
+    }
+
     public function scopeGuestApps($query)
     {
         $authUser = Auth::user();

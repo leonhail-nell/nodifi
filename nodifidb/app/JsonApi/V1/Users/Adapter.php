@@ -5,16 +5,14 @@ namespace App\JsonApi\V1\Users;
 use App\JsonApi\V1\BaseAdapter;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
-use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\Resources;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'users';
 
-    protected function creating(User $user, $resource)
+    protected function creating($user, ResourceObject $resource)
     {
         if (isset($resource['password'])) {
             $user->password = Hash::make($resource['password']);
@@ -42,7 +40,7 @@ class Adapter extends BaseAdapter
         }
     }
 
-    protected function updating(User $user, $resource)
+    protected function updating($user, ResourceObject $resource)
     {
         if (isset($resource['password'])) {
             $user->password = Hash::make($resource['password']);

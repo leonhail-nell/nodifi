@@ -22,6 +22,7 @@ class BaseAdapter extends AbstractAdapter
     protected $defaultPagination = [
         'size' => 15,
     ];
+
     /**
      * Mapping of JSON API attribute field names to model keys.
      *
@@ -147,6 +148,43 @@ class BaseAdapter extends AbstractAdapter
             }
 
             $query->whereIn('application_id', $ids);
+        }
+    }
+
+    /**
+     * note:
+     *
+     * todo:
+     * * Update and test application process of other FAM resources with these two hooks.
+     * * 1) Remove process in JsonApiController
+     * * 2) Add private $creatingWithApplication and private $updatingWithApplication variables to each of the FAM Resource adapters
+     */
+    protected function creating($record, ResourceObject $resource)
+    {
+        if (property_exists($this, 'creatingWithApplication')) {
+            $this->checkApplicationRelationship($record, 'create');
+        }
+    }
+
+    protected function updating($record, ResourceObject $resource)
+    {
+        if (property_exists($this, 'updatingWithApplication')) {
+            $this->checkApplicationRelationship($record, 'update');
+        }
+    }
+
+    protected function checkApplicationRelationship($record, $action, $relationship = 'application')
+    {
+        $application = $record->application;
+
+        if (is_null($application)) {
+            abort(400, "Cannot $action resource without an application.");
+        }
+
+        $application = Resources::getClass('applications')::find($application->id);
+
+        if ( !$application->accessible($action) ) {
+            abort(403, "Forbidden action. You do not have authorisation to relate records to $relationship id {$application->id}.");
         }
     }
 

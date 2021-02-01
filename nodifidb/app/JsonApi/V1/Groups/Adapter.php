@@ -12,14 +12,15 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'groups';
 
-    protected function creating(Group $group)
-    {
-        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
+    // note: groups CANNOT be created via api
+    // protected function creating(Group $group)
+    // {
+    //     $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
 
-        $group->creator()->associate($user);
+    //     $group->creator()->associate($user);
 
-        $group->save();
-    }
+    //     $group->save();
+    // }
 
     protected function users()
     {
