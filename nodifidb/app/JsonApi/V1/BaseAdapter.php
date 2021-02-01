@@ -184,7 +184,7 @@ class BaseAdapter extends AbstractAdapter
         $application = Resources::getClass('applications')::find($application->id);
 
         if ( !$application->accessible($action) ) {
-            abort(403, "You cannot relate this $relationship");
+            abort(403, "Forbidden action. You do not have authorisation to relate records to $relationship id {$application->id}.");
         }
     }
 
