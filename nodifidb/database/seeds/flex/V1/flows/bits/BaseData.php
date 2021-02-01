@@ -141,6 +141,11 @@ class BaseData
 			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3.",
 			'config' => 'b2c/flow-5.json',
 		],
+		[
+			'slug' => 'paul-test-6',
+			'description' => "Paul Test. B2B full application for consumer asset loans with Applicant Editor.",
+			'config' => 'test/paul-test-6.json',
+		],
 	];
 
 	public static function flows()

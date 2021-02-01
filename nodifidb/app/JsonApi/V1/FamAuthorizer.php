@@ -41,6 +41,8 @@ class FamAuthorizer extends BaseAuthorizer
 
         if ($this->checkPermissions($action, $resource, 'own'))
         {
+            // todo: use $application->mine()
+
             $creatorAndUsers = array_merge(
                 $application->creator()->pluck('id')->toArray(),
                 $application->users()->pluck('id')->toArray()
