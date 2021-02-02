@@ -134,7 +134,7 @@ class User extends Authenticatable
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
-    public function eventlogs()
+    public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
     }

@@ -251,7 +251,7 @@ class Application extends Model
         return $this->hasMany('App\Models\Application\Part');
     }
 
-    public function eventlogs()
+    public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
     }

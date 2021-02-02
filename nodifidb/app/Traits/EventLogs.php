@@ -35,7 +35,7 @@ trait EventLogs
         $eventLogs->ip = \Request::ip();
 
         //flow_id
-        $flow->eventlogs()->save($eventLogs);
+        $flow->eventLogs()->save($eventLogs);
     }
 
     public function storeUsersEventLog($user, $eventName)

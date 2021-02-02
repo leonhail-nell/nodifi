@@ -57,7 +57,7 @@ class FlowStatus extends FlexModel
         return $this->belongsTo("$this->modelPath\Flow");
     }
 
-    public function eventlogs()
+    public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
     }

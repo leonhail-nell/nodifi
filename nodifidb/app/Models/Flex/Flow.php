@@ -72,7 +72,7 @@ class Flow extends FlexModel
         return $this->belongsToMany('\App\Models\Application\Field','field_flx1_flow');
     }
 
-    public function eventlogs()
+    public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
     }

@@ -31,7 +31,7 @@ class Event extends Model
         ];
     }
 
-    public function eventlogs()
+    public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
     }
