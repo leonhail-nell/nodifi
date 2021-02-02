@@ -35,12 +35,17 @@ $quotes = [
     ],
     "requested_broker_fee" => [
         "resource" => "loan",
-        "field" => "quoted_broker_fee",
+        "field" => "requested_broker_fee",
         "function" => null
     ],
     "requested_writing_rate" => [
         "resource" => "loan",
-        "field" => "quoted_customer_rate",
+        "field" => "requested_writing_rate",
+        "function" => null
+    ],
+    "customer_discount_rate" => [
+        "resource" => "loan",
+        "field" => "customer_discount_rate",
         "function" => null
     ],
 
