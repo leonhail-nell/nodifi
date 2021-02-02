@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -58,7 +59,7 @@ class PermissionsTableSeeder extends Seeder
 
     private function populate(Array &$container): void
     {
-        $paths = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $paths = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
         foreach($paths as $path)
         {

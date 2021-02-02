@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Events\User\Registered;
+use App\Events\User\Saved;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -58,8 +59,10 @@ class User extends Authenticatable
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_id';
 
+    //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
     protected $dispatchesEvents  = [
-        'created' => Registered::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
+        'created' => Registered::class,
+        'saved' => Saved::class,
     ];
 
     public function getRelated()

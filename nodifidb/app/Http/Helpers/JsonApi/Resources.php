@@ -22,16 +22,15 @@ class Resources
         'addresses', 'assets', 'boxes',
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
-        'people', 'purchases', 'references'
+        'people', 'purchases', 'references',
     ];
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
         'validations', 'validation-rules', 'visas'
     ];
     const FLEX = [
-        'blocks', 'components', 'flows', 'flow-statuses',
-        'layouts', 'settings', 'spaces', 'steps',
-        'step-statuses', 'subscriptions',
+        'blocks', 'components', 'flows',
+        'layouts', 'settings', 'spaces', 'steps', 'subscriptions',
     ];
 
     static function getConfig($name)
