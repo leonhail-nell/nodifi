@@ -3,7 +3,7 @@
 namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
-use App\Events\FlowStatus\Updated as FlowStatusUpdated;
+use App\Events\FlowStatus\Submitted as FlowStatusSubmitted;
 use Illuminate\Support\Facades\Log;
 
 class SalesforceEventSubscriber implements ShouldQueue
@@ -33,7 +33,7 @@ class SalesforceEventSubscriber implements ShouldQueue
     {
 
         $events->listen(
-            FlowStatusUpdated::class,
+            FlowStatusSubmitted::class,
             'App\Listeners\SalesforceEventSubscriber@sendApplicationToSalesforce'
         );
 

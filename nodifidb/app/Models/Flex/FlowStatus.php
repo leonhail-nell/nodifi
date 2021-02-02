@@ -72,7 +72,7 @@ class FlowStatus extends FlexModel
         return 'flows.started';
     }
 
-    public function updatedEvent()
+    public function submittedEvent()
     {
         return 'flows.submitted';
     }

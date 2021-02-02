@@ -14,15 +14,8 @@ trait EventLogs
         $application = $flowStatus->application;
         $user = $application->creator;
         $flow = $flowStatus->flow;
-
-        //check for duplicate record
-        $eventLogs = EventLog::where('application_id', $application->id)
-        ->where('flow_id', $flow->id)
-        ->first();
-
-        if (empty($eventLogs)) {
-            $eventLogs = new EventLog;
-        }
+       
+        $eventLogs = new EventLog;
 
         //user_id
         $eventLogs->users()->associate($user);
