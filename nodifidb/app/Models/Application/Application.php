@@ -256,29 +256,6 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
-    public function myApps()
-    {
-        $user = Auth::user() ?? null;
-
-        if (is_null($user)) {
-            $apps = $this->whereNull('created_by_user_id');
-        }
-        else
-        {
-            $userGroupIds = $user->groups()->get()->pluck('id');
-
-            $apps = $user->hasRole(['admin', 'tenant-manager']) ? $this->get() :
-                    $this->select('applications.*')
-                        ->leftJoin('application_user', 'id', '=', 'application_id')
-                        ->where('user_id', $user->id)
-                        ->orwhereNull('created_by_user_id')
-                        ->whereIn('group_id', $userGroupIds)
-                        ->get();
-        }
-
-        return $apps;
-    }
-
     /**
      * Return all members as a Collection (or just those specified in filter)
      *
