@@ -15,7 +15,7 @@ class CreateSf1CasesTable extends Migration
     {
         Schema::create('sf1_cases', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('application_id');
+            $table->unsignedInteger('application_id');
             $table->string('account_name')->nullable();
             $table->string('application_type')->nullable();
             $table->string('status')->nullable();
@@ -26,6 +26,8 @@ class CreateSf1CasesTable extends Migration
             $table->date('settlement_date')->nullable();
             $table->date('case_created_date')->nullable();
             $table->timestamps();
+
+            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
         });
     }
 
@@ -36,6 +38,10 @@ class CreateSf1CasesTable extends Migration
      */
     public function down()
     {
+        Schema::table('sf1_cases', function (Blueprint $table) {
+            $table->dropForeign(['application_id']);
+        });
+
         Schema::dropIfExists('sf1_cases');
     }
 }
