@@ -47,6 +47,7 @@ class AdapterHelpers
 
                 if (!in_array($field, $fields)) continue;
 
+                // group each field filters in their own queries
                 $query->where(function($query) use ($field, $data)
                 {
                     if (!Str::containsAll($data, self::FILTERING_ENCLOSURE))
