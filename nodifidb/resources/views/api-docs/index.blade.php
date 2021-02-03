@@ -5,7 +5,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta name="robots" content="noindex, nofollow">
-	
+
 	<title>Nodifi - API Docs</title>
 
 	<!-- Bootstrap core CSS -->
@@ -25,6 +25,12 @@
 		<a class="navbar-brand col-md-3 col-lg-2 mr-0 px-3" href="#" alt="Nodifi">
 			<div class="logo"></div>
 		</a>
+		<div class="col-md-3 col-lg-2 px-3">
+			<form action="{{ url('logout') }}" method="POST">
+				{{ csrf_field() }}
+				<button type="submit" class="btn submit-btn-tertiary">Logout</button>
+			</form>
+		</div>
 	</nav>
 
 <div class="container-fluid">
