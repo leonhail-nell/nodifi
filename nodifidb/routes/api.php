@@ -41,7 +41,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         Route::post('/api/v1/abn-lookups', 'Api\Proxies\Nodifi\AbnController@run');
     }
 
-    JsonApi::register('v1')->middleware('auth.token')->defaultController('JsonApiController')->routes(function ($api, $router)
+    JsonApi::register('v1')->middleware('auth.token', 'debug')->defaultController('JsonApiController')->routes(function ($api, $router)
     {
     // CORE ---------------------------------------------------------------------------------------
         $api->resource('users')->controller('UsersController')->relationships(function ($relation) {
