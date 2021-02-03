@@ -23,6 +23,7 @@ Route::group(['prefix' => 'test'], function () {
 
 Route::get('login', 'Auth\LoginController@showLoginForm');
 Route::post('login', 'Auth\LoginController@login');
+Route::post('logout', 'Auth\LoginController@logout');
 
 Route::get('/api/docs/v1/', 'ApiDocsController@index');
 Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');

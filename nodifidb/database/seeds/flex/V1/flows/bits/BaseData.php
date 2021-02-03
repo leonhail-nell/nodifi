@@ -149,12 +149,12 @@ class BaseData
 		[
 			'slug' => 'b2b-commercial-asset',
 			'description' => "B2B full application for commercial asset loans.",
-			'config' => 'b2b/b2b-consumer-asset.json',
+			'config' => 'b2b/b2b-commercial-asset.json',
 		],
 		[
 			'slug' => 'b2b-commercial-funding',
 			'description' => "B2B full application for commercial business funding loans.",
-			'config' => 'b2b/b2b-consumer-personal.json',
+			'config' => 'b2b/b2b-commercial-funding.json',
 		],
 	];
 
