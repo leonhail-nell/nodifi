@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Field;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -61,7 +62,7 @@ class FieldsTableSeeder extends Seeder
 
     private function populate(Array &$container): void {
 
-		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+		$path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
         $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
 

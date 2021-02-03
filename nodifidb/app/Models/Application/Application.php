@@ -7,8 +7,10 @@ use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
 use App\Events\Application\Created;
 use App\Events\Application\Updated;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class Application extends Model
 {
@@ -51,7 +53,7 @@ class Application extends Model
     ];
 
     // default `type`
-    public $type = 'applications';
+    const TYPE = 'applications';
     // base `route`
     public $baseRoute = 'applications';
 
@@ -262,28 +264,6 @@ class Application extends Model
         return $this->hasOne('\App\Models\Salesforce\SalesforceCase');
     }
 
-    public function myApps()
-    {
-        $user = Auth::user() ?? null;
-
-        if (is_null($user)) {
-            $apps = $this->whereNull('created_by_user_id');
-        }
-        else
-        {
-            $userGroupIds = $user->groups()->get()->pluck('id');
-
-            $apps = $user->hasRole(['admin', 'tenant-manager']) ? $this->get() :
-                    $this->select('applications.*')
-                        ->leftJoin('application_user', 'id', '=', 'application_id')
-                        ->where('user_id', $user->id)
-                        ->orwhereNull('created_by_user_id')
-                        ->whereIn('group_id', $userGroupIds)
-                        ->get();
-        }
-
-        return $apps;
-    }
 
     /**
      * Return all members as a Collection (or just those specified in filter)
@@ -501,7 +481,7 @@ class Application extends Model
 
     public function getlastFlowStep()
     {
-        $flowStatus = $this->flowStatuses->first();
+        $flowStatus = $this->flowStatuses()->first();
         $flow = $flowStatus->flow;
 
         $last_step = Step::where('flow_id',$flow->id)->max('index');
@@ -512,4 +492,129 @@ class Application extends Model
 
     }
 
+    // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-2161
+    public function isGuest() {
+        return $this->creator()->doesntExist() && $this->users()->doesntExist();
+    }
+
+    public function accessible($action)
+    {
+        $accessible = false;
+
+        $resource = 'applications';
+
+        // an application is accesible to a user if the application is:
+        /**
+         * 1) a guest app or
+         * 2) the auth user has permission to access them
+         */
+        $authUser = Auth::user();
+
+        if ($authUser)
+        {
+            if ($authUser->hasPermission($action, $resource, 'all')) {
+                $accessible = true;
+            }
+
+            // if ($authUser->hasPermission($action, $resource, 'organisation')) {
+            //     $accessible = true;
+            // }
+
+            // if ($authUser->hasPermission($action, $resource, 'group')) {
+            //     $accessible = true;
+            // }
+
+            if ($authUser->hasPermission($action, $resource, 'own'))
+            {
+                $creatorAndUsers = array_merge(
+                    $this->creator()->pluck('id')->toArray(),
+                    $this->users()->pluck('id')->toArray()
+                );
+
+                if (in_array($authUser->id, $creatorAndUsers)) {
+                    $accessible = true;
+                }
+            }
+
+            if ($this->isGuest() && $authUser->hasPermission($action, $resource, 'guest')) {
+                $accessible = true;
+            }
+        }
+        else {
+            if ($this->isGuest() && Resources::hasBasePermissions($action, $resource, 'guest')) {
+                $accessible = true;
+            }
+        }
+
+
+        return $accessible;
+    }
+
+    public function scopeGuestApps($query)
+    {
+        $authUser = Auth::user();
+
+        $filterUsers = function($query) use ($authUser)
+        {
+            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+
+            $groupFilter = function ($query) use ($authUserGroups) {
+                $query->whereIn('id', $authUserGroups);
+            };
+
+            $query->whereHas('group', $groupFilter);
+        };
+
+        /**
+         * note:
+         * * when function - https://laravel.com/docs/6.x/queries#conditional-clauses
+         */
+        return $query->doesntHave('users')->when($authUser, $filterUsers);
+    }
+
+    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    {
+        /**
+         * note:
+         * * Get all guest app regardless of app group (since guest users don't have groups)
+         */
+        if (is_null($authUser) && $hasBasePermission('read', 'guest')) {
+            $appIds = self::whereDoesntHave('users')->pluck('id')->toArray();
+        }
+        else if ($authUser)
+        {
+            // $authUserOrgs = $authUser->organisations()->pluck('id')->toArray();
+            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+
+            if ($authUser->canRead('organisation', self::TYPE)) {
+                // todo $query filter all applications under organisation (regardless if guest or not)
+            }
+
+            else if ($authUser->canRead('group', self::TYPE)) {
+                // todo $query filter all applications under group (regardless if guest or not)
+            }
+
+            else if ($authUser->canRead('own', self::TYPE))
+            {
+                $creatorApps = self::whereHas('creator', function($query) use ($authUser) {
+                    $query->where('id', $authUser->id);
+                })->pluck('id')->toArray();
+
+                $userApps = self::whereHas('users', function($query) use ($authUser) {
+                    $query->where('id', $authUser->id);
+                })->pluck('id')->toArray();
+
+                $appIds = array_merge($creatorApps, $userApps);
+
+                if ($authUser->canRead('guest', self::TYPE))
+                {
+                    $guestApps = self::whereDoesntHave('users')->pluck('id')->toArray();
+
+                    $appIds = array_merge($appIds, $guestApps);
+                }
+            }
+        }
+
+        return $query->whereIn('id', array_unique($appIds));
+    }
 }

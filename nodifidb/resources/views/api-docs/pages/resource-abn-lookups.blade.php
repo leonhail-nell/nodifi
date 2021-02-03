@@ -8,7 +8,7 @@
 		<div class="item-content">
 			
 			<h4>Description</h4>
-			<p>Operations for the {{ $data['resource']['plural'] }} resource. There are 2 ways to use the {{ $data['resource']['plural'] }} resource. Search via ABN or search random. These are detailed in the <a href="#resource-request">requests</a> section.</p>
+			<p>Operations for the {{ $data['resource']['plural'] }} service. There are 2 ways to use the {{ $data['resource']['plural'] }} service. Search via ABN or search random. These are detailed in the <a href="#resource-request">requests</a> section.</p>
 			
 			@include('api-docs.bits.resource-headers', ['data' => $data])
 			

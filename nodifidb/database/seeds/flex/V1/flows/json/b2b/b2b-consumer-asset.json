@@ -80,7 +80,7 @@
 				}
 			},
 			{
-				"name": "Roles",
+				"name": "Applicants",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -122,7 +122,7 @@
 								},
 								{
 									"component": {
-										"name": "RoleEditor1"
+										"name": "ApplicantEditor1"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -516,15 +516,6 @@
 									},
 									"subscriptions": [
 										"Stepable"
-									],
-									"settings": []
-								},
-								{
-									"component": {
-										"name": "StepIncrementer1"
-									},
-									"subscriptions": [
-										"Navable"
 									],
 									"settings": []
 								}
