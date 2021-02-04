@@ -257,7 +257,7 @@ return [
             "criteria" => ["operator" => "neq"],
             "considerables" => [
                 "primary_country_field" => "primary_country_of_citizenship",
-                "visa_sub_class_id_field" => "visa_sub_class_id",
+                "visa_field" => "visa",
                 "passport_number_field" => "passport_number"
             ],
             "error" => "Primary passport number and visa subclass is validator if primary citizenship is not Australia and New Zealand."
