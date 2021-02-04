@@ -71,6 +71,7 @@ class Kernel extends HttpKernel
         'integrators.only' => \App\Http\Middleware\IntegratorsOnly::class,
         'app.template' => \App\Http\Middleware\AppTemplate::class,
         'auth.token' => \App\Http\Middleware\AuthToken::class,
+        'debug' => \App\Http\Middleware\Debug::class,
     ];
 
     /**
