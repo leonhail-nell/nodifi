@@ -8,6 +8,8 @@ class ClientSeeder extends PassportClientSeeder
 {
     protected function clients(): array
     {
-        return [];
+        return [
+            // add new clients (string) e.g. 'client29', 'client007'
+        ];
     }
 }
