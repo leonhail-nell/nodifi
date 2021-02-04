@@ -14,7 +14,9 @@ class SalesforceCase extends SalesforceModel
         'stage',
         'required_loan_amount',
         'case_number',
-        'case_owner_name'
+        'case_owner_name',
+        'settlement_date',
+        'case_created_date',
     ];
 
     /**
