@@ -16,6 +16,7 @@ class Application extends Model
 {
     protected $fillable = [
         'group_id',
+        'archived_at',
     ];
 
     /**
