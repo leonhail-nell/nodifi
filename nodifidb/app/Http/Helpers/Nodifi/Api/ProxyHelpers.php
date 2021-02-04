@@ -350,16 +350,21 @@ class ProxyHelpers
     public static function getTimeInEmploymentMonths($income)  //get the time in current employment month (round one month to 30 days, return a float value)
     {
         $current_income = self::getCurrentIncome($income);
+        $months = 0;
 
-        if (!empty($current_income->estimated_term_in_months)) {
-            return $current_income->estimated_term_in_months;
-        }
-        /*if (!empty($current_income->start_date)) {
+        if (!empty($current_income->start_date)) {
+            
             $now = date('d/m/Y');
             $days = self::diff_in_days($current_income->start_date, $now);
-            return floatval($days) / 30;  //round one month to 30 days;
-        }*/
-        return 0;
+            $months = floatval($days) / 30;  //round one month to 30 days;
+            
+        } else if (!empty($current_income->estimated_term_in_months)) {
+            $months = $current_income->estimated_term_in_months;
+        } else {
+            $months = 0;
+        }
+       
+        return $months;
     }
 
     public static function getLoanProduct($loans)
