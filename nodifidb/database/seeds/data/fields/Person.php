@@ -141,5 +141,10 @@ return array(
         'id'          => '28',
         'active'      => 1,
         'name'        => 'comprehensive_credit_score',
+    ],
+    [
+        'id'          => '29',
+        'active'      => 1,
+        'name'        => 'visa',
     ]
 );
