@@ -91,6 +91,9 @@ return [
         'steps'         => \App\Models\Flex\Step::class,
         'step-statuses' => \App\Models\Flex\StepStatus::class,
         'subscriptions' => \App\Models\Flex\Subscription::class,
+
+        // salesforce
+        'salesforce-cases'  =>  \App\Models\Salesforce\SalesforceCase::class,
     ],
 
     /*
