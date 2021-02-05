@@ -11,6 +11,7 @@ use App\Models\Application\Kind;
 
 class QuotesTestSeeder extends Seeder
 {
+    protected $scenarioCtr = 0;
     /**
      * !! This seeder is ONLY TEST data for Quotes Endpoints (proxy service to NOD)
      *
@@ -39,7 +40,6 @@ class QuotesTestSeeder extends Seeder
         $credit_history = ['No Infringements','Paid Infringements'];
         $purchases_kinds = ['9-2','9-10','9-11', '9-12', '9-14', '9-27'];
         $residential_status = ['Renter Agent', 'Mortgage', 'Own Outright'];
-        $scenarioCtr = 0;
 
         $application = FactoryHelpers::makeResource('applications');
         
@@ -102,9 +102,9 @@ class QuotesTestSeeder extends Seeder
 
         }
         
-        $scenarioCtr++;
+        $this->scenarioCtr++;
         
-        Console::log("Scenario $scenarioCtr Application ID: $application->id", true);
+        Console::log("Scenario ".$this->scenarioCtr." Application ID: $application->id", true);
 
     }
 
