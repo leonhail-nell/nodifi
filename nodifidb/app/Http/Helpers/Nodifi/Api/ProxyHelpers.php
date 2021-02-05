@@ -160,7 +160,12 @@ class ProxyHelpers
 
                 case "getCurrentIncome":
                 case "getCurrentOccupancy":
-                    $value = self::{$callFunction}($resource)->$field;
+                    if($field == "employment_job_status"){
+                        $value = DataHelpers::sanitizePicklistValues(self::{$callFunction}($resource)->$field);
+                    } else {
+                        $value = self::{$callFunction}($resource)->$field;
+                    }
+                    
                 break;
 
                 case "getAbnRegisteredTerm":
@@ -250,17 +255,18 @@ class ProxyHelpers
     public static function getHowLongWasTheGapWeeks($incomes)
     {
 
+        $current_income = self::getCurrentIncome($incomes);
         $previous_income = self::getLatestPreviousIncome($incomes);
 
-        return $previous_income->estimated_gap_before_in_weeks;
-
-        /*if (!empty($current_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+        if (!empty($current_income->start_date) && !empty($previous_income->end_date)) {
             $days = self::diff_in_days($previous_income->end_date->toDateString(), $current_income->start_date->toDateString());
             if ($days > 0) {
                 return $weeks = floatval($days) / 7;
             }
-        }*/
-        return 0;
+        } else {
+            return $previous_income->estimated_gap_before_in_weeks;
+        }
+        
     }
 
     public static function getCurrentIncome($incomes)
@@ -298,14 +304,20 @@ class ProxyHelpers
     {
         $previous_income = self::getLatestPreviousIncome($incomes);
 
-        if (!empty($previous_income->estimated_term_in_months)) {
-            return $previous_income->estimated_term_in_months;
-        }
-       /* if (!empty($previous_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+        if (!empty($previous_income->start_date) && !empty($previous_income->end_date)) {
+            
             $days = self::diff_in_days($previous_income->start_date->toDateString(), $previous_income->end_date->toDateString());
-            return floatval($days) / 30;  //round one month to 30 days;
-        }*/
-        return 0;
+            $months = floatval($days) / 30;  //round one month to 30 days;
+            
+        } else if (!empty($previous_income->estimated_term_in_months)) {
+            
+            $months = $previous_income->estimated_term_in_months;
+            
+        } else {
+            $months = 0;
+        }
+        
+        return $months;
     }
 
     public static function diff_in_days($start_date, $end_date)
