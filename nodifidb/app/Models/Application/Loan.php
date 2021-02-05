@@ -30,6 +30,10 @@ class Loan extends Model
         'bank_account_name',
         'bank_account_number',
         'personal_loan_reason',
+        'requested_broker_fee',
+        'requested_writing_rate',
+        'customer_discount_rate',
+        'quoted_results'
     ];
 
     /**
@@ -70,6 +74,10 @@ class Loan extends Model
         'bank_account_name'                => 'string',
         'bank_account_number'              => 'string',
         'personal_loan_reason'             => 'string',
+        'requested_broker_fee'             => 'double',
+        'requested_writing_rate'           => 'decimal:2',
+        'customer_discount_rate'           => 'decimal:2',
+        'quoted_results'                   => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];

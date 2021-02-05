@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 
 use App\JsonApi\V1\HasMany;
+use Illuminate\Support\Facades\Auth;
 
 class BaseAdapter extends AbstractAdapter
 {
@@ -21,6 +22,7 @@ class BaseAdapter extends AbstractAdapter
     protected $defaultPagination = [
         'size' => 15,
     ];
+
     /**
      * Mapping of JSON API attribute field names to model keys.
      *
@@ -101,26 +103,88 @@ class BaseAdapter extends AbstractAdapter
      */
     protected function filter($query, Collection $filters)
     {
-        $this->queryByAuth($query);
+        $this->filterFamResource($query);
+
+        Resources::filterToLevel($this->resourceType, $query);
 
         Helper::filterFields($this->resourceType, $query, $filters);
         Helper::filterRelationships($this->resourceType, $query, $filters);
     }
 
-    private function queryByAuth($query)
+    private function filterFamResource($query)
     {
+        $authUser = Auth::user();
+
         $related = Resources::getRelated($this->resourceType);
-        $isApplication = $this->resourceType == 'applications';
 
-        if ($isApplication || in_array('application', array_keys($related)))
+        if (in_array('application', array_keys($related)))
         {
-            $application = Resources::getModel('applications');
+            /**
+             * note:
+             * * if user can read all records of a resource, do not filter out
+             */
+            if ($authUser && $authUser->canRead('all', $this->resourceType)) return;
 
-            $myApps = $application->myApps();
+            $ids = [-1];
 
-            $applicationIdField = $isApplication ? 'id' : 'application_id';
+            $hasBasePermission = Resources::hasBasePermissions('read', $this->resourceType);
 
-            $query->whereIn($applicationIdField, $myApps->pluck('id')->toArray());
+            /**
+             * note:
+             * * IF auth user can read guest resources
+             * * OR Base (role) has permission to access guest resources
+             * * THEN Include guest apps
+             */
+            if (($authUser && $authUser->canRead('guest', $this->resourceType)) || $hasBasePermission) {
+                $ids = Resources::getClass('applications')::guestApps()->pluck('id')->toArray();
+            }
+
+            /**
+             * note:
+             * * If authenticated user can access own, also get own apps
+             */
+            if ($authUser && $authUser->canRead('own', $this->resourceType)) {
+                $ids = array_merge($ids, $authUser->applications()->pluck('id')->toArray());
+            }
+
+            $query->whereIn('application_id', $ids);
+        }
+    }
+
+    /**
+     * note:
+     *
+     * todo:
+     * * Update and test application process of other FAM resources with these two hooks.
+     * * 1) Remove process in JsonApiController
+     * * 2) Add private $creatingWithApplication and private $updatingWithApplication variables to each of the FAM Resource adapters
+     */
+    protected function creating($record, ResourceObject $resource)
+    {
+        if (property_exists($this, 'creatingWithApplication')) {
+            $this->checkApplicationRelationship($record, 'create');
+        }
+    }
+
+    protected function updating($record, ResourceObject $resource)
+    {
+        if (property_exists($this, 'updatingWithApplication')) {
+            $this->checkApplicationRelationship($record, 'update');
+        }
+    }
+
+    protected function checkApplicationRelationship($record, $action, $relationship = 'application')
+    {
+        $application = $record->application;
+
+        if (is_null($application)) {
+            abort(400, "Cannot $action resource without an application.");
+        }
+
+        $application = Resources::getClass('applications')::find($application->id);
+
+        if ( !$application->accessible($action) ) {
+            abort(403, "Forbidden action. You do not have authorisation to relate records to $relationship id {$application->id}.");
         }
     }
 

@@ -51,6 +51,9 @@
         "classmap": [
             "database/seeds",
             "database/factories"
+        ],
+        "files": [
+            "app/Http/Helpers/GlobalHelpers.php"
         ]
     },
     "autoload-dev": {
