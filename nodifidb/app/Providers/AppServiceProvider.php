@@ -8,6 +8,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
 use Illuminate\Support\Facades\Config;
+use Laravel\Passport\Passport;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,7 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        Passport::ignoreMigrations();
+        Passport::routes(null, ['middleware' => 'tenancy']);
     }
 
     /**
