@@ -7,7 +7,7 @@
             "application-type": "Individual Application",
             "status": "New",
             "stage": "Open",
-            "required-loan-amount": 10000.00,
+            "required-loan-amount": 5000.00,
             "case-number": "00753878",
             "case-owner-name": "Sample Case Owner",
             "settlor-name": "Sample Settlor",

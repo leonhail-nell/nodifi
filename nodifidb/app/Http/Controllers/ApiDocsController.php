@@ -125,8 +125,8 @@ class ApiDocsController extends Controller
 			],
 			[
 			    'page' 				=> 'resource-salesforce-cases',
-		    	'plural' 			=> "salesforce cases",
-				'singular' 			=> "salesforce case",
+		    	'plural' 			=> "salesforce-cases",
+				'singular' 			=> "salesforce-case",
 				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
