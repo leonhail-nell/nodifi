@@ -329,6 +329,7 @@ class ApiDocsController extends Controller
 			'credit_status'                    => 'credit_statuses',
 			'marital_status'                   => 'marital_statuses',
 			'primary_country_of_citizenship'   => 'countries',
+			'visa'							   => 'visas'
 		],
 		'Purchase' => [
 			'condition'          => 'conditions',
