@@ -261,10 +261,12 @@ class ProxyHelpers
         if (!empty($current_income->start_date) && !empty($previous_income->end_date)) {
             $days = self::diff_in_days($previous_income->end_date->toDateString(), $current_income->start_date->toDateString());
             if ($days > 0) {
-                return $weeks = floatval($days) / 7;
+                return floatval($days) / 7;
             }
-        } else {
+        } else if (!empty($previous_income->estimated_gap_before_in_weeks)) {
             return $previous_income->estimated_gap_before_in_weeks;
+        } else {
+            return 0;
         }
         
     }
