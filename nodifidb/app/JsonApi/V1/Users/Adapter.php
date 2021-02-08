@@ -21,7 +21,7 @@ class Adapter extends BaseAdapter
 
         $relationships = $resource->getRelations()->toArray();
 
-        $this->checkRoles($relationships['roles']);
+        $this->checkRoles($relationships['roles'] ?? null);
     }
 
     protected function updating($user, ResourceObject $resource)
@@ -32,7 +32,7 @@ class Adapter extends BaseAdapter
 
         $relationships = $resource->getRelations()->toArray();
 
-        $this->checkRoles($relationships['roles']);
+        $this->checkRoles($relationships['roles'] ?? null);
     }
 
     protected function updated(User $user, $resource)
@@ -48,6 +48,8 @@ class Adapter extends BaseAdapter
 
     private function checkRoles($assignees)
     {
+        if (is_null($assignees)) return;
+
         $authUser = Auth::user();
 
         // * CHECKS IF AN AUTH USER CAN ASSIGN A ROLE TO A USER
@@ -60,9 +62,9 @@ class Adapter extends BaseAdapter
         foreach($assignees as $data)
         {
             $assignee = $data['id'];
-			
+
 			$roleName = \App\Role::where('id', $data['id'])->first()->name;
-			
+
             if ($roles::unassignable($assignee, $assigners)) {
 				abort(403, "Forbidden action. You do not have authorisation to assign the '$roleName' role (id {$data['id']}).");
             }
