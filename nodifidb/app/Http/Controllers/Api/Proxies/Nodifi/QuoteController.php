@@ -63,6 +63,8 @@ class QuoteController extends NodifiApiController
 
         $this->setPostParams($result);
         
+        dd($this->post_params);
+        
         Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT));
         return $this->nodAPICall();
 

@@ -246,7 +246,7 @@ class ProxyHelpers
     public static function getClientAge($date)
     {
         if (isset($date)) {
-            return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
+        return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
         }
         return 0;
 
@@ -262,11 +262,15 @@ class ProxyHelpers
             $days = self::diff_in_days($previous_income->end_date->toDateString(), $current_income->start_date->toDateString());
             if ($days > 0) {
                 return floatval($days) / 7;
+            } else {
+                return 0;
             }
-        } else if (!empty($previous_income->estimated_gap_before_in_weeks)) {
+        } 
+        
+        if (!empty($previous_income->estimated_gap_before_in_weeks)) {
             return $previous_income->estimated_gap_before_in_weeks;
         } else {
-            return 0;
+            return null;
         }
         
     }
@@ -309,17 +313,19 @@ class ProxyHelpers
         if (!empty($previous_income->start_date) && !empty($previous_income->end_date)) {
             
             $days = self::diff_in_days($previous_income->start_date->toDateString(), $previous_income->end_date->toDateString());
-            $months = floatval($days) / 30;  //round one month to 30 days;
+            return floatval($days) / 30;  //round one month to 30 days;
             
-        } else if (!empty($previous_income->estimated_term_in_months)) {
+        } 
+        
+        if (!empty($previous_income->estimated_term_in_months)) {
             
-            $months = $previous_income->estimated_term_in_months;
+            return $previous_income->estimated_term_in_months;
             
         } else {
-            $months = 0;
+            return null;
         }
         
-        return $months;
+        
     }
 
     public static function diff_in_days($start_date, $end_date)
@@ -370,15 +376,16 @@ class ProxyHelpers
             
             $now = date('d/m/Y');
             $days = self::diff_in_days($current_income->start_date, $now);
-            $months = floatval($days) / 30;  //round one month to 30 days;
+            return floatval($days) / 30;  //round one month to 30 days;
             
-        } else if (!empty($current_income->estimated_term_in_months)) {
-            $months = $current_income->estimated_term_in_months;
+        }
+        
+        if (!empty($current_income->estimated_term_in_months)) {
+            return $current_income->estimated_term_in_months;
         } else {
-            $months = 0;
+            return null;
         }
        
-        return $months;
     }
 
     public static function getLoanProduct($loans)
