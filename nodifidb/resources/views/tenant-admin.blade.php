@@ -78,13 +78,13 @@
             .m-b-md {
                 margin-bottom: 30px;
             }
-            
+
             table {
               width: 100%;
 			    border-spacing: 0;
 			    border-collapse: collapse;
             }
-            
+
             th {
               text-align: left;
             }
@@ -104,8 +104,8 @@
 	        .button {
 		        cursor: pointer;
 		        height: 36px;
-	            padding-left: 12px; 
-	            padding-right: 12px; 
+	            padding-left: 12px;
+	            padding-right: 12px;
 	            border: none;
 	            border-radius: 5px;
 	            font-weight: bold;
@@ -145,11 +145,11 @@
 	            border: solid 2px #cdd0da;
 	            border-radius: 5px;
 	            height: 32px;
-	            padding-left: 10px; 
-	            padding-right: 10px; 
+	            padding-left: 10px;
+	            padding-right: 10px;
 	        }
-	        
-            
+
+
         </style>
     </head>
     <body>
@@ -160,15 +160,15 @@
 	                <table>
 		                <tr>
 			                <td>
-			                    <h1>{{ config('app.name') }} 
+			                    <h1>{{ config('app.name') }}
 				                    <span class="base-domain">{{ config('tenancy.central_domain') }}</span>
 				                    <span class="badge">{{ config('app.env') }}</span>
 				                </h1>
 			                </td>
 			                <td style="text-align: right;">
 				                <a style="font-size: 18px; font-weight:bold;" href="docs" >Docs</a>
-				                &nbsp;&nbsp;|&nbsp;&nbsp;
-				                <a style="font-size: 18px; font-weight:bold;" href="api/docs/v1" >API Docs</a>
+				                <!-- &nbsp;&nbsp;|&nbsp;&nbsp; -->
+				                <!-- <a style="font-size: 18px; font-weight:bold;" href="api/docs/v1" >API Docs</a> -->
 			                </td>
 		                </tr>
 	                </table>
@@ -176,7 +176,7 @@
                 <div class="title m-b-md">
                     Tenant List
                 </div>
-                
+
                 <table>
                   <thead>
                     <th>Site</th>
@@ -237,18 +237,18 @@
                       </td>
                     </tr>
                     @endforeach
-                    
+
                   </tbody>
                 </table>
-                
+
                 <hr />
-                
+
                 <form action="{{ url('tenant-admin/add') }}" method="POST">
                   @csrf
                   <input type="text" name="tenant_name" />&nbsp;&nbsp;.<?php echo $_SERVER['SERVER_NAME'] ?>&nbsp;&nbsp;&nbsp;
                   <button type="submit" class="blue" >Add Tenant</button>
                 </form>
-                
+
                 <h3 style="margin-top: 50px;">Help</h3>
                 <table>
 	                <tr>
@@ -280,8 +280,8 @@
 		                <td>Deletes tenant and tenant database. <span class="warning">WARNING:</span> this is irreversable.</td>
 		            </td>
                 </table>
-                
-                
+
+
             </div>
         </div>
     </body>
