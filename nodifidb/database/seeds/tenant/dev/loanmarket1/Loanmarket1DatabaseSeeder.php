@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Seeder;
+use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\ClientSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\GroupsTableSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\ThemesTableSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\UsersTableSeeder;
@@ -14,6 +15,7 @@ class Loanmarket1DatabaseSeeder extends Seeder
      */
     public function run()
     {
+        $this->call(ClientSeeder::class);
         $this->call(ThemesTableSeeder::class);
         $this->call(GroupsTableSeeder::class);
         $this->call(UsersTableSeeder::class);
