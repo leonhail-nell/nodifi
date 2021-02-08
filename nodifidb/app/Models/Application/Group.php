@@ -50,7 +50,7 @@ class Group extends Model
         return [
             'users'        => null,
             'applications' => null,
-            'creator'      => null,
+            // 'creator'      => null,
             'themes'       => null,
             'activeTheme'  => 'active-theme'
         ];
@@ -71,10 +71,10 @@ class Group extends Model
         return $this->hasMany('\App\Models\Application\Application');
     }
 
-    public function creator()
-    {
-        return $this->belongsTo('\App\User', 'created_by_user_id');
-    }
+    // public function creator()
+    // {
+    //     return $this->belongsTo('\App\User', 'created_by_user_id');
+    // }
 
     public function themes()
     {

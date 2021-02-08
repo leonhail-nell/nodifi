@@ -21,15 +21,20 @@ class ValidatorsHelpers
 
     static function getAllowedFilteringParameters(String $resource, $blacklist = [])
     {
-        return self::getAllowedParamWithoutFK($resource, $blacklist);
+        $fields = self::getFieldsWithoutFk($resource, $blacklist);
+        $relationships = array_keys(Resources::getRelatedAliases($resource));
+
+        $allowedFiltering = array_merge($relationships, $fields);
+
+        return $allowedFiltering;
     }
 
     static function getAllowedSortParameters(String $resource, $blacklist = [])
     {
-        return self::getAllowedParamWithoutFK($resource, $blacklist);
+        return self::getFieldsWithoutFk($resource, $blacklist);
     }
 
-    static function getAllowedParamWithoutFK($resource, $blacklist = [])
+    static function getFieldsWithoutFk($resource, $blacklist = [])
     {
         $foreignKeys = Resources::getFkFields($resource);
         $fields = Resources::getTableColumns($resource, function ($field) use ($foreignKeys, $blacklist) {

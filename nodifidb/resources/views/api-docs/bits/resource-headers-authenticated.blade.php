@@ -1,5 +1,5 @@
 
-<h6><strong>As Authenticated User</strong></h6>
+{{-- <h6><strong>As Authenticated User</strong></h6> --}}
 
  <div class="table-responsive mb-5">
     <table class="table table-striped table-sm">

@@ -34,6 +34,9 @@ class Purchase extends Model
         'colour',
         'odometer',
         'hours',
+        'vendor_known',
+        'vendor_name',
+        'vendor_phone',
     ];
 
     /**
@@ -79,6 +82,9 @@ class Purchase extends Model
         'hours'                   => 'integer',
         'created_at'              => 'datetime',
         'updated_at'              => 'datetime',
+        'vendor_known'            => 'string',
+        'vendor_name'             => 'string',
+        'vendor_phone'            => 'string',
     ];
 
     // default `type`

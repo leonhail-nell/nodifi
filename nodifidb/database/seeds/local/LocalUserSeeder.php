@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Role;
 use Illuminate\Database\Seeder;
 use App\User;
 
@@ -13,112 +14,151 @@ class LocalUserSeeder extends Seeder
      */
     public function run()
     {
-
 		// run for tenant like this:
 
 		// php artisan tenants:seed --class=LocalUserSeeder --tenants={tenant guid}
 
-		// admin user
-
-        $username 	= "user1";
-        $email 		= "a@a.com";
-		$password 	= "secret";
-
-		// non-admin users
-
-		$username2  = "user2";
-		$email2 	= "b@b.com";
-		$password2	= "password2";
-
-		$username3  = "user3";
-		$email3 	= "c@c.com";
-		$password3	= "password3";
-
-		//
+		$users = [
+			[
+				'username' => 'admin',
+				'roles'    => [
+					'1-1', // admin
+				],
+				'email'    => 'admin@user.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_app_manager',
+				'roles'    => [
+					'2-1', // tenant-app-manager
+					'5-1', // registered
+				],
+				'email'    => 'app_manager@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_app_viewer',
+				'roles'    => [
+					'2-2', // tenant-app-viewer
+					'5-1', // registered
+				],
+				'email'    => 'app_viewer@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_user_manager',
+				'roles'    => [
+					'2-3', // tenant-user_manager
+					'5-1', // registered
+				],
+				'email'    => 'user_manager@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'org_user_manager',
+				'roles'    => [
+					'3-3', // org-user_manager
+					'5-1', // registered
+				],
+				'email'    => 'user_manager@org.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'group_user_manager',
+				'roles'    => [
+					'4-3', // group-user_manager
+					'5-1', // registered
+				],
+				'email'    => 'user_manager@group.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user1',
+				'email'    => 'a@a.com',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user2',
+				'email'    => 'b@b.com',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user3',
+				'email'    => 'c@c.com',
+				'groups' => [1],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user4',
+				'email'    => 'd@d.com',
+				'groups' => [2],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user5',
+				'email'    => 'e@e.com',
+				'groups' => [2],
+				'roles'    => [
+					'5-1', // registered
+				],
+				'password' => 'secret',
+			],
+		];
 
 	    if (config('app.env') === "production") {
 
 		    echo "\nError. AdminUserSeeder only runs on dev env (is for testing only)\n\n";
 
-	    } else    {
+	    } else {
 
-	        $user = User::where('email', $email)->first();
+			foreach($users as $data)
+			{
+				$user = User::firstOrNew(
+					['username' => $data['username']],
+					[
+						'email'             => $data['email'],
+						'email_verified_at' => date('Y-m-d H:i:s'),
+						'remember_token'    => 'yes',
+						'password'          => bcrypt($data['password']),
+						'organisation_id'   => 2, // dom't use nodifi org as per Dave
+					]
+				);
 
-	        if (!$user) {
+				$user->save();
 
-					// admin user
+				foreach($data['roles'] as $roleId) {
+					$role = Role::find($roleId);
+					$user->roles()->save($role);
+				}
 
-		            $user_admin = new User();
-		            $user_admin->username   = $username;
-					$user_admin->email      = $email;
-					$user_admin->email_verified_at = date('Y-m-d H:i:s');
-					$user_admin->remember_token = 'yes';
-					$user_admin->password   = bcrypt($password);
-					$user_admin->organisation_id = 2; // dom't use nodifi org as per Dave
+				$groups = Resources::getClass('groups');
 
-					$user_admin->save();
+				if (isset($data['groups']))
+				{
+					foreach($data['groups'] as $group)
+					{
+						$group = $groups::find($group);
 
-					$adminRole = Resources::getClass('roles')::find(1);
-					$user_admin->roles()->save($adminRole);
-
-		            echo "created new admin user\n";
-					echo "username: ".$username."\n\n";
-					echo "email: ".$email."\n\n";
-
-					// non-admin user
-
-					$user2 = User::where('email', $email2)->first();
-
-					if (!$user2) {
-
-						$user_non_admin = new User();
-						$user_non_admin->username   = $username2;
-						$user_non_admin->email      = $email2;
-						$user_non_admin->email_verified_at = date('Y-m-d H:i:s');
-						$user_non_admin->remember_token = 'yes';
-						$user_non_admin->password   = bcrypt($password2);
-						$user_non_admin->organisation_id = 2; // dom't use nodifi org as per Dave
-						$user_non_admin->save();
-
-						echo "created new non-admin user\n";
-						echo "username: ".$username2."\n\n";
-						echo "email: ".$email2."\n\n";
-
-					} else {
-
-						echo "user with email '".$email2."' already exists\n";
+						if (!is_null($group)) {
+							$user->groups()->save($group);
+						}
 					}
-
-					// non-admin user
-
-					$user3 = User::where('email', $email3)->first();
-
-					if (!$user3) {
-
-						$user_non_admin = new User();
-						$user_non_admin->username   = $username3;
-						$user_non_admin->email      = $email3;
-						$user_non_admin->email_verified_at = date('Y-m-d H:i:s');
-						$user_non_admin->remember_token = 'yes';
-						$user_non_admin->password   = bcrypt($$password3);
-						$user_non_admin->organisation_id = 2; // dom't use nodifi org as per Dave
-						$user_non_admin->save();
-
-						echo "created new non-admin user\n";
-						echo "username: ".$username3."\n\n";
-						echo "email: ".$email3."\n\n";
-
-					} else {
-
-						echo "user with email '".$email3."' already exists\n";
-					}
-
-	        } else {
-
-	            echo "user with email '".$email."' already exists\n";
-	        }
-
+				}
+			}
 	    }
-
     }
 }

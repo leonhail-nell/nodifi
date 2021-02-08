@@ -1,0 +1,21 @@
+<?php
+
+use Database\Seeds\Tenant\Nodifi\Seeders\ClientSeeder;
+use Database\Seeds\Tenant\Nodifi\Seeders\GroupsTableSeeder;
+use Database\Seeds\Tenant\Nodifi\Seeders\ThemesTableSeeder;
+use Illuminate\Database\Seeder;
+
+class NodifiDatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        $this->call(ClientSeeder::class);
+        $this->call(ThemesTableSeeder::class);
+        $this->call(GroupsTableSeeder::class);
+    }
+}

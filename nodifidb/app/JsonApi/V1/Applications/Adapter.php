@@ -6,19 +6,17 @@ use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
-
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
 class Adapter extends BaseAdapter
 {
     CONST TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
-    CONST TEMPLATE_PATH_LINUX 	= 'app/http/templates';
+    CONST TEMPLATE_PATH_LINUX 	= 'app/Http/Templates';
 
     protected $resourceType = 'applications';
 
-    protected function creating(Application $application)
+    protected function creating($application, ResourceObject $resource)
     {
         $this->attachCreator($application);
     }
@@ -167,5 +165,10 @@ class Adapter extends BaseAdapter
     protected function stepStatuses()
     {
         return $this->HasManyThrough();
+    }
+
+    protected function salesforceCase()
+    {
+        return $this->hasOne();
     }
 }

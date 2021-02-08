@@ -12,10 +12,16 @@
 */
 
 Route::get('/', function () {
-    return redirect('/tenant-admin');
+	
+	// Dave note: taking redirect off this so the unprotected tenant-admin route is not so easy to find accidentally. 
+	// We will ultimately move the tenant-admin route somewhere with route protection
+	
+    //return redirect('/tenant-admin'); 
+    
+    return abort('404');
 });
 
-Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
+Route::middleware(['env.not.prod'])->group(function () {
 	
 	Route::get('/tenant-admin', 'TenantAdminController@index');
 	Route::post('/tenant-admin/add', 'TenantAdminController@add');

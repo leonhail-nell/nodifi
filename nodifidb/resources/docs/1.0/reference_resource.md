@@ -11,6 +11,7 @@ These resources are static sets of seeded data. They are not user generated reco
 4. Visas
 5. Organisations
 6. Themes
+7. Roles
 
 > {danger} Once seeded on production, reference data records **MUST NOT** ever change ids or be removed. Doing so will break the relationships with the other records referencing them.
 
@@ -30,6 +31,7 @@ These resources are static sets of seeded data. They are not user generated reco
    4. VisasTableSeeder
    5. OrganisationsTableSeeder
    6. ThemesTableSeeder
+   7. RolesTableSeeder
 
     > {info} The data for these seeders is found in either `database/seeds/data/[ResourceName].php` or in the seeder file itself.
 

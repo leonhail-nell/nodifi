@@ -2,7 +2,9 @@
 
 namespace App\JsonApi\V1\Roles;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseSchema;
+use Illuminate\Support\Facades\Auth;
 
 class Schema extends BaseSchema
 {
@@ -15,7 +17,22 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->users;
+                    $users = Resources::filterToLevel('users', $resource->users());
+                    return $users ? $users->get() : [];
+                },
+            ],
+            'assignees' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->assignees;
+                },
+            ],
+            'assigners' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->assigners;
                 },
             ],
         ];

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ApiDocsController extends Controller
 {
@@ -18,6 +20,12 @@ class ApiDocsController extends Controller
 		    	'plural' 			=> "addresses",
 				'singular' 			=> "address",
 				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+		    [
+			    'page' 				=> 'resource-abn-lookups',
+		    	'plural' 			=> "ABN Lookups",
+				'singular' 			=> "ABN Lookup",
+				'build-examples' 	=> null,
 			],
 		    [
 			    'page' 				=> 'resource-applications',
@@ -48,6 +56,12 @@ class ApiDocsController extends Controller
 		    	'plural' 			=> "groups",
 				'singular' 			=> "group",
 				'build-examples' 	=> ['get-all', 'get-one'],
+			],
+		    [
+			    'page' 				=> 'resource-glasses-guides',
+		    	'plural' 			=> "Glasses Guides",
+				'singular' 			=> "Glasses Guide",
+				'build-examples' 	=> null,
 			],
 			[
 			    'page' 				=> 'resource-incomes',
@@ -227,10 +241,6 @@ class ApiDocsController extends Controller
 			    	'label' 	=> "Purchases",
 			    	'url' 		=> "resource-purchases"
 				],
-			    [
-			    	'label' 	=> "Quotes",
-			    	'url' 		=> "resource-quotes"
-				],
 				[
 			    	'label' 	=> "References",
 			    	'url' 		=> "resource-references"
@@ -240,7 +250,25 @@ class ApiDocsController extends Controller
 			    	'url' 		=> "resource-users"
 			    ],
 			]
-		]
+		],
+		[
+		    'heading' 	=> "Services",
+		    'items' 	=> 	[
+			    [
+			    	'label' 	=> "ABN Lookups",
+			    	'url' 		=> "resource-abn-lookups"
+				],
+			    [
+			    	'label' 	=> "Glasses Guides",
+			    	'url' 		=> "resource-glasses-guides"
+				],
+			    [
+			    	'label' 	=> "Quotes",
+			    	'url' 		=> "resource-quotes"
+				],
+			]
+		],
+
 	];
 
 	/**
@@ -291,6 +319,7 @@ class ApiDocsController extends Controller
 			'credit_status'                    => 'credit_statuses',
 			'marital_status'                   => 'marital_statuses',
 			'primary_country_of_citizenship'   => 'countries',
+			'visa'							   => 'visas'
 		],
 		'Purchase' => [
 			'condition'          => 'conditions',
@@ -308,12 +337,23 @@ class ApiDocsController extends Controller
      */
     public function index()
     {
-        //return view('api-docs.index');
+		//return view('api-docs.index');
 
-         return redirect('/api/docs/v1/introduction');
+        return redirect('/api/docs/v1/introduction');
     }
     public function page($page)
     {
+		$user = Auth::user();
+		if ( !$user ) {
+			return redirect('login');
+		}
+		/**
+		 * note:
+		 * * uncomment when roles are applied
+		 */
+		// else if ($user->roles()->whereIn('id', ['1-1', '7-1'])->doesntExist()) {
+			// return redirect('api');
+		// }
 
 	    $data = [
 		    'menu' 			=> self::getMenuWithClass(self::MENU, $page),
@@ -326,8 +366,10 @@ class ApiDocsController extends Controller
 
 	    $data['resource'] = $this->getResourceForPage($page);
 
-	    if ($data['resource']['build-examples']) {
-		    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
+		if ($data['resource']) {
+		    if ($data['resource']['build-examples']) {
+			    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
+		    }
 	    }
 
         return view("api-docs.index", compact(['data']));
@@ -431,7 +473,7 @@ class ApiDocsController extends Controller
 	    	];
 	    }
 
-		$path = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+		$path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
 		foreach($examples as &$example) {
 

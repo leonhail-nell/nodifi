@@ -1,22 +1,40 @@
 
-	  
+
 <div class="section">
-	
+
 <!-- 	<h2 class="section-title">Getting Started</h2> -->
-  
+
 	<!-- item -->
-	
+
 	<div class="item" id="introduction">
-	
+
 		<h3 class="item-title">Filtering</h3>
-		
+
 		<div class="item-content">
-			
+
 			<p>Requests can be filtered using the <code>filter</code> query e.g. <strong>get</strong> <code>assets?filter[{attribute}]={value}</code>. You can also filter for multiple attributes e.g. <strong>get</strong> <code>assets?filter[{attribute1}]={value1}&filter[{attribute2}]={value2}</code></p>
-			
-			
+
+			<p>Requests can also be filtered using logical conditions. Following the usual filter query, <code> resource?filter[{attribute}]=[condition(s)] </code> where <strong>condition(s)</strong> can be: </p>
+
+			<ul>
+				<li> NOT (!). e.g. <code>[!null], [!3000], etc.</code></li>
+				<li> Greater/Less than (> <) e.g. <code>[>29], [<30]</code></li>
+				<li> Greater than or Equal / Less than or Equal (>= <=) e.g. <code>[>=29], [<=30]</code></li>
+			</ul>
+
+			<p>These logical conditions can be combined together to create more complex filters. Using the following symbols for the logical operators: </p>
+
+			<ul>
+				<li>OR - using a comma( , ) e.g. <code>[!null,<=19], [18,20,22]</code>. (By default, if no operator is given, attribute can be ANY the given values)</li>
+				<li>AND - using a semi-colon( ; ) e.g. <code>[>=18;<30]</code></li>
+			</ul>
+
+			<p><strong>NOTE:</strong> Conditions must <strong>ALWAYS</strong> be within a pair of Brackets. Nested conditions <strong>ARE NOT</strong> supported yet.</p>
+
+			<p>Requests can be filtered by related records e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id}</code>. You can filter by multiple relationships (just like attributes) and for multiple records in each relationship using comma separated values e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id},{related record id},{related record id}</code>.</p>
+
 			<h4 class="pb-3">Examples</h4>
-			
+
 			 <div class="table-responsive mb-5">
 			    <table class="table table-striped table-sm">
 				   	<thead>
@@ -38,17 +56,59 @@
 				         <td><span class="filter-example-request"><code>loans?filter[lead-loan-amount]=55000</code></span></td>
 				         <td><span class="filter-example-description">Filters for loans with a $55,000 loan amount</span></td>
 				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>applications?filter[users]=11</code></span></td>
+				         <td><span class="filter-example-description">Filters for applications that are related to users id 11</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>applications?filter[creator]=22</code></span></td>
+				         <td><span class="filter-example-description">Filters for applications who's creator is users id 22. Note that <code>creator</code> is the name of the relationship on the <code>applications</code> resource, as opposed to being the related resource name <code>users</code></span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[application]=88,99</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that belong to application id 88 or 99. Note that <code>application</code> is the name of the relationship on the <code>assets</code> resource, as opposed to being the related resource name <code>applications</code></span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=null</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that <strong>DON'T</strong> have an asset value</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[!null]</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[5000,6500,8000]</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value of either 5000, 6500, <strong>or</strong> 8000</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[>5000]</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value of <strong>greater than</strong> 5000</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[<=8000]</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value of <strong>less than equal</strong> 8000</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=[>5000;<=8000]</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that have an asset value of <strong>greater than</strong> 5000</span> <strong>AND</strong> <strong>less than equal</strong> 8000</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>occupancies?filter[start-date]=[>2020-01-01]</code></span></td>
+				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-01-01</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>occupancies?filter[start-date]=[>2020-02-29]&filter[end-date]=null&filter[occupancy-situation]=[!Renting]</code></span></td>
+				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-02-29 <strong>AND</strong> without an end date <strong>AND</strong> occupancy situation that <strong>IS NOT</strong> Renting</span></td>
+				      </tr>
 					</tbody>
 			    </table>
 			 </div>
-			
-			
+
+
 		</div>
-	
+
 	</div>
-	  
+
 
 
 </div>
-
-	 
