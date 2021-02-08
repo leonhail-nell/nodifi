@@ -1,0 +1,47 @@
+{
+    "data": {
+        "type": "salesforce-cases",
+        "id": "1",
+        "attributes": {
+            "account-name": "Sample Account",
+            "application-type": "Individual Application",
+            "status": "New",
+            "stage": "Open",
+            "required-loan-amount": 10000.00,
+            "case-number": "00753878",
+            "case-owner-name": "Sample Case Owner",
+            "settlor-name": "Sample Settlor",
+            "sale-type": "Dealer",
+            "asset-type": "Motor Vehicles",
+            "asset-sub-type": "Sample",
+            "lender": "Macquarie",
+            "loan-reference": "LR 123",
+            "loan-product": "Consumer Loan",
+            "loan-term": "60",
+            "origination-fee": 2500.00,
+            "regular-monthly-payment": 1000.00,
+            "requested-payment-frequency": "Monthly",
+            "total-amount-financed": 150000.00,
+            "base-rate": 5.24,
+            "loan-rate": 6.75,
+            "brokerage-inc-gst": 1500.00,
+            "approval-date": "2020-02-02",
+            "total-income": 1500000.00,
+            "total-expenses": 100000.00,
+            "total-surplus": 50000.00,
+            "total-assets": 250000.00,
+            "total-liabilities": 25000.00,
+            "total-net-position": 3500.00,
+            "approval-conditions": "Sample Approval Conditions",
+            "settlement-docs-req": "Sample Settlement Docs Required"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}
