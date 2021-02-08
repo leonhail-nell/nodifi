@@ -29,7 +29,8 @@
             "passport-expiry": "2022-02-15",
             "gender": "Male",
             "credit-status": "No Infringements",
-            "comprehensive-credit-score": 500
+            "comprehensive-credit-score": 500,
+            "visa": "457"
         },
         "relationships": {
             "application": {
