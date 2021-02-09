@@ -107,7 +107,8 @@ class SalesforceCase extends SalesforceModel
     public function getRelated()
     {
         return [
-            'application' => null
+            'application' => null,
+            'validations' => null
         ];
     }
 
@@ -119,6 +120,15 @@ class SalesforceCase extends SalesforceModel
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
+    }
+
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
     public static function foreignKeyName()
