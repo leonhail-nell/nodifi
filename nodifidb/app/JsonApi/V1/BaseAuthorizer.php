@@ -244,6 +244,9 @@ class BaseAuthorizer extends AbstractAuthorizer
             else if ($authGuard->guest() && config('auth.token.active')) {
                 return;
             }
+            else if (config('auth.token.invalid')) {
+                throw new AuthenticationException('Invalid Token.', $this->guards);
+            }
         }
 
         throw new AuthenticationException('Unauthenticated.', $this->guards);
