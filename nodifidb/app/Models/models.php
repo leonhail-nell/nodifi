@@ -54,7 +54,7 @@ $resources = [
         'subscriptions' => ['Subscription', null, '36'],
     ],
     'App\Models\Salesforce' => [
-        'salesforce-cases' => ['SalesforceCase'  , 'salesforce_cases', null]
+        'salesforce-cases' => ['SalesforceCase'  , 'salesforce_cases', '37']
     ],
 ];
 
