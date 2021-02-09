@@ -1,5 +1,6 @@
 <?php
 
+// note: does not get set in .env yet so defaults to 1
 $version = 'v' . env('API_VERSION', 1);
 
 return [
