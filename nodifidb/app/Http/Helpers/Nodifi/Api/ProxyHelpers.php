@@ -160,7 +160,12 @@ class ProxyHelpers
 
                 case "getCurrentIncome":
                 case "getCurrentOccupancy":
-                    $value = self::{$callFunction}($resource)->$field;
+                    if($field == "employment_job_status"){
+                        $value = DataHelpers::sanitizePicklistValues(self::{$callFunction}($resource)->$field);
+                    } else {
+                        $value = self::{$callFunction}($resource)->$field;
+                    }
+                    
                 break;
 
                 case "getAbnRegisteredTerm":
@@ -241,7 +246,7 @@ class ProxyHelpers
     public static function getClientAge($date)
     {
         if (isset($date)) {
-            return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
+        return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
         }
         return 0;
 
@@ -250,17 +255,24 @@ class ProxyHelpers
     public static function getHowLongWasTheGapWeeks($incomes)
     {
 
+        $current_income = self::getCurrentIncome($incomes);
         $previous_income = self::getLatestPreviousIncome($incomes);
 
-        return $previous_income->estimated_gap_before_in_weeks;
-
-        /*if (!empty($current_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+        if (!empty($current_income->start_date) && !empty($previous_income->end_date)) {
             $days = self::diff_in_days($previous_income->end_date->toDateString(), $current_income->start_date->toDateString());
             if ($days > 0) {
-                return $weeks = floatval($days) / 7;
+                return floatval($days) / 7;
+            } else {
+                return 0;
             }
-        }*/
-        return 0;
+        } 
+        
+        if (!empty($previous_income->estimated_gap_before_in_weeks)) {
+            return $previous_income->estimated_gap_before_in_weeks;
+        } else {
+            return null;
+        }
+        
     }
 
     public static function getCurrentIncome($incomes)
@@ -298,14 +310,22 @@ class ProxyHelpers
     {
         $previous_income = self::getLatestPreviousIncome($incomes);
 
-        if (!empty($previous_income->estimated_term_in_months)) {
-            return $previous_income->estimated_term_in_months;
-        }
-       /* if (!empty($previous_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+        if (!empty($previous_income->start_date) && !empty($previous_income->end_date)) {
+            
             $days = self::diff_in_days($previous_income->start_date->toDateString(), $previous_income->end_date->toDateString());
             return floatval($days) / 30;  //round one month to 30 days;
-        }*/
-        return 0;
+            
+        } 
+        
+        if (!empty($previous_income->estimated_term_in_months)) {
+            
+            return $previous_income->estimated_term_in_months;
+            
+        } else {
+            return null;
+        }
+        
+        
     }
 
     public static function diff_in_days($start_date, $end_date)
@@ -350,16 +370,22 @@ class ProxyHelpers
     public static function getTimeInEmploymentMonths($income)  //get the time in current employment month (round one month to 30 days, return a float value)
     {
         $current_income = self::getCurrentIncome($income);
+        $months = 0;
 
-        if (!empty($current_income->estimated_term_in_months)) {
-            return $current_income->estimated_term_in_months;
-        }
-        /*if (!empty($current_income->start_date)) {
+        if (!empty($current_income->start_date)) {
+            
             $now = date('d/m/Y');
             $days = self::diff_in_days($current_income->start_date, $now);
             return floatval($days) / 30;  //round one month to 30 days;
-        }*/
-        return 0;
+            
+        }
+        
+        if (!empty($current_income->estimated_term_in_months)) {
+            return $current_income->estimated_term_in_months;
+        } else {
+            return null;
+        }
+       
     }
 
     public static function getLoanProduct($loans)
