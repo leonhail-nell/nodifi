@@ -3,7 +3,7 @@
 namespace App\JsonApi\V1\FlowStatuses;
 
 use App\Events\FlowStatus\Created;
-use App\Events\FlowStatus\Submitted;
+use App\Events\FlowStatus\Completed;
 use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAdapter;
 use App\Models\Flex\FlowStatus;
@@ -31,22 +31,22 @@ class Adapter extends BaseAdapter
     }
 
     protected function created(FlowStatus $flowStatus)
-    {    
-        if ($flowStatus->submitted == 1) {
-            event(new Submitted($flowStatus, $flowStatus->submittedEvent()));
+    {
+        if ($flowStatus->completed == 1) {
+            event(new Completed($flowStatus, $flowStatus->completedEvent()));
         }else{
             event(new Created($flowStatus, $flowStatus->createdEvent()));
-        } 
-        
+        }
+
     }
 
     protected function updated(FlowStatus $flowStatus)
     {
-        if ($flowStatus->submitted == 1) {
-            event(new Submitted($flowStatus, $flowStatus->submittedEvent()));
+        if ($flowStatus->completed == 1) {
+            event(new Completed($flowStatus, $flowStatus->completedEvent()));
         } else {
             event(new Created($flowStatus, $flowStatus->createdEvent()));
-        } 
+        }
         //JOY: commenting this as old logic in getting the last step of the flow to trigger the event
         /*$application = $flowstatus->application;
         $last_step = $application->getlastFlowStep();
