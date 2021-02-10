@@ -23,6 +23,13 @@ class SalesforceCase extends SalesforceModel
         'loan_reference',
         'loan_product',
         'loan_term',
+        'new_used',
+        'vehicle_purchase_price',
+        'cash_deposit',
+        'trade_in_amount',
+        'payout_amount',
+        'quoted_bank_fees',
+        'balloon',
         'origination_fee',
         'regular_monthly_payment',
         'requested_payment_frequency',
@@ -73,6 +80,13 @@ class SalesforceCase extends SalesforceModel
         'loan_reference'                   => 'string',
         'loan_product'                     => 'string',
         'loan_term'                        => 'string',
+        'new_used'                         => 'string',
+        'vehicle_purchase_price'           => 'integer',
+        'cash_deposit'                     => 'integer',
+        'trade_in_amount'                  => 'integer',
+        'payout_amount'                    => 'integer',
+        'quoted_bank_fees'                 => 'double',
+        'balloon'                          => 'integer',
         'origination_fee'                  => 'double',
         'regular_monthly_payment'          => 'double',
         'requested_payment_frequency'      => 'string',
@@ -107,7 +121,8 @@ class SalesforceCase extends SalesforceModel
     public function getRelated()
     {
         return [
-            'application' => null
+            'application' => null,
+            'validations' => null
         ];
     }
 
@@ -119,6 +134,15 @@ class SalesforceCase extends SalesforceModel
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
+    }
+
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
     public static function foreignKeyName()

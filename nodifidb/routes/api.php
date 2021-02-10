@@ -108,7 +108,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('validations');
                 $relation->hasOne('field');
                 $relation->hasMany('flows');
-                $relation->hasMany('validations');
             })->readOnly();
 
             $api->resource('validations')->relationships(function ($relation) {
@@ -136,7 +135,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('incomes');
                 $relation->hasMany('liabilities');
                 $relation->hasMany('expenses');
-                $relation->hasMany('validations');
                 $relation->hasOne('creator');
                 $relation->hasMany('users');
                 $relation->hasOne('group');
@@ -340,6 +338,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
             $api->resource('salesforce-cases')->relationships(function ($relation) {
                 $relation->hasOne('application');
+                $relation->hasMany('validations');
             });
         });
     });
