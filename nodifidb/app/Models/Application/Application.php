@@ -16,6 +16,7 @@ class Application extends Model
 {
     protected $fillable = [
         'group_id',
+        'archived_at',
     ];
 
     /**
@@ -49,6 +50,7 @@ class Application extends Model
         'created_by_user_id'=>'integer',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
+        'archived_at' => 'datetime'
     ];
 
     // default `type`
@@ -68,25 +70,26 @@ class Application extends Model
     public function getRelated()
     {
         return [
-            'creator'      => null,
-            'users'        => null,
-            'loan'         => null,
-            'box'          => null,
-            'purchases'    => null,
-            'addresses'    => null,
-            'occupancies'  => null,
-            'people'       => null,
-            'businesses'   => null,
-            'references'   => null,
-            'assets'       => null,
-            'liabilities'  => null,
-            'incomes'      => null,
-            'expenses'     => null,
-            'validations'  => null,
-            'group'        => null,
-            'flowStatuses' => 'flow-statuses',
-            'stepStatuses' => 'step-statuses',
-            'parts'        => null,
+            'creator'        => null,
+            'users'          => null,
+            'loan'           => null,
+            'box'            => null,
+            'purchases'      => null,
+            'addresses'      => null,
+            'occupancies'    => null,
+            'people'         => null,
+            'businesses'     => null,
+            'references'     => null,
+            'assets'         => null,
+            'liabilities'    => null,
+            'incomes'        => null,
+            'expenses'       => null,
+            'validations'    => null,
+            'group'          => null,
+            'flowStatuses'   => 'flow-statuses',
+            'stepStatuses'   => 'step-statuses',
+            'parts'          => null,
+            'salesforceCase' => 'salesforce-case'
         ];
     }
 
@@ -254,6 +257,11 @@ class Application extends Model
     public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
+    public function salesforceCase()
+    {
+        return $this->hasOne('\App\Models\Salesforce\SalesforceCase');
     }
 
     /**

@@ -124,6 +124,12 @@ class ApiDocsController extends Controller
 				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+			    'page' 				=> 'resource-salesforce-cases',
+		    	'plural' 			=> "salesforce-cases",
+				'singular' 			=> "salesforce-case",
+				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 			    'page' 				=> 'resource-users',
 		    	'plural' 			=> "users",
 				'singular' 			=> "user",
@@ -246,6 +252,10 @@ class ApiDocsController extends Controller
 			    	'url' 		=> "resource-references"
 				],
 				[
+			    	'label' 	=> "Salesforce Cases",
+			    	'url' 		=> "resource-salesforce-cases"
+				],
+				[
 			    	'label' 	=> "Users",
 			    	'url' 		=> "resource-users"
 			    ],
@@ -319,6 +329,7 @@ class ApiDocsController extends Controller
 			'credit_status'                    => 'credit_statuses',
 			'marital_status'                   => 'marital_statuses',
 			'primary_country_of_citizenship'   => 'countries',
+			'visa'							   => 'visas'
 		],
 		'Purchase' => [
 			'condition'          => 'conditions',

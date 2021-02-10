@@ -35,6 +35,55 @@
 			</ol>
 			</p>
 			
+			<h3 id="reference-data-operational-data">Relationships Between Reference Data and Operational Data</h3>
+			<p>
+				Reference data (RD) resources will sometimes exclude (hide) their relationship data with operational data (OD) resources. This is because reference data is (by definition) for referencing! So many OD records will reference 1 RD record. This bloats the responses payloads and on most cases is unnecessary information. However you can still find what OD record relates to what RD record via the inverse relationship on the OD record. 
+			</p>
+			<p>
+				For example, if we had a <code>loans</code> (OD) record (id <code>1</code>) that was related to a <code>kinds</code> (RD) record (id <code>2-2</code>) then if we requested the <code>loans</code> record, we would see the <code>kinds</code> record in it's relationships...
+			</p>
+			<pre>
+				<code>
+{
+    "data": {
+        "type": "loans",
+        "id": "1",
+        "attributes": {
+	        ...
+        },
+        "relationships": {
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "2-2"
+                },
+                ...
+            },
+            ...		
+				</code>
+			</pre>
+			<p>However, if we made the inverse request (requested the <code>kinds</code> record) we would not expect to see the <code>loans</code> record in the relationships. Instead we will see something like this...
+			<pre>
+				<code>
+{
+    "data": {
+        "type": "kinds",
+        "id": "2-2",
+        "attributes": {
+	        ...
+        },
+        "relationships": {
+            "loans": {
+                "meta": {
+                    "message": "Related data has been excluded. Read more here ..."
+                }
+            },
+            ...		
+				</code>
+			</pre>
+				
+			
+			
 			<h3>Relationship Update Strategies</h3>
 			<p>
 			When updating (patching) a resource, a strategy can be nominated to control how each relationship is updated. The 3 strategies are <code>attach</code>, <code>detach</code> or <code>replace</code>. If a strategy is not nominated, the <code>attach</code> strategy will be used by default. This functionality is a deviation from the json:api spec. It has been implemented for pragmatic purposes.

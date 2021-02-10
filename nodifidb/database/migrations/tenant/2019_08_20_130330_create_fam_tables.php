@@ -184,7 +184,6 @@ class CreateFamTables extends Migration
             $table->string('email')->nullable();
             $table->string('primary_country_of_citizenship', 255)->nullable();
             $table->string('secondary_country_of_citizenship', 255)->nullable();
-            $table->integer('visa_sub_class_id')->nullable();
             $table->date('visa_expiry_date')->nullable();
             $table->string('previous_bankrupt', 20)->nullable();
             $table->string('bankruptcy_status', 255)->nullable();

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Models\Application\Application;
+use Illuminate\Support\Facades\Log;
 
 class QuoteController extends NodifiApiController
 {
@@ -61,6 +62,9 @@ class QuoteController extends NodifiApiController
         }
 
         $this->setPostParams($result);
+       
+        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
+        
         return $this->nodAPICall();
 
     }

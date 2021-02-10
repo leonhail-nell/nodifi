@@ -25,10 +25,11 @@ class AuthToken
 
         if (is_null($bearerToken)) return $next($request);
 
-        $client = $this->getClient($bearerToken);
+        $token = $this->getToken($bearerToken);
 
         config([
-            'auth.token.active' => $client->exists() && $this->isTokenActive($client->expires_at)
+            'auth.token.active' => $token && $this->isTokenActive($token->expires_at),
+            'auth.token.invalid' => is_null($token),
         ]);
 
         return $next($request);
@@ -41,12 +42,13 @@ class AuthToken
         return $token->getClaim('jti');
     }
 
-    private function getClient($bearerToken)
+    private function getToken($bearerToken)
     {
         $tokenId = $this->getTokenId($bearerToken);
 
         $token = new \Laravel\Passport\Token;
-        return $token->setConnection('central')->find($tokenId);
+
+        return $token->setConnection('tenant')->find($tokenId);
     }
 
     private function isTokenActive($expires_at) {

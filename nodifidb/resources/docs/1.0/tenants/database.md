@@ -23,7 +23,7 @@ The naming of the files, directories and classes for the tenant seeders should b
 For example:
 
 
-slug: 
+slug:
 
 `mytenant`
 
@@ -41,10 +41,10 @@ database/
 ```
 Note that `MytenantDatabaseSeeder` treats `Mytenant` all as 1 word because that is how it is treated in the subdomain.
 
-If the subdomain was `my-tenant` then the conversion for files/class names would be: 
+If the subdomain was `my-tenant` then the conversion for files/class names would be:
 
 
-slug: 
+slug:
 
 `my-tenant`
 
@@ -83,3 +83,13 @@ database/
 -- -- -- -- -- -- GroupsTableSeeder.php
 -- -- -- -- -- -- ( any other seeders )
 ```
+
+
+### Client Seeders
+
+Each tenant also has a client seeder (`ClientSeeder.php`), located in their respective `seeders` directory. You can add additional clients in the said file and just run your tenant seeder again to generate client secrets for them. They will then be stored in the `oauth_clients` table in your tenant database.
+
+---
+In addition to this, each tenant also gets a default client secret (`app`) that's generated from `PassportClientSeeder.php`, the client seeder's parent class.
+
+> {danger} Refreshing your tenant will remove and replace ALL your client secrets

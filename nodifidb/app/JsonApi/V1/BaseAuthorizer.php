@@ -227,7 +227,7 @@ class BaseAuthorizer extends AbstractAuthorizer
      * * Overwritten from CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests
      * * Update if package devs make a change to source
      */
-    protected function authenticate()
+    public function authenticate()
     {
         if (empty($this->guards) && Auth::check()) {
             return;
@@ -243,6 +243,9 @@ class BaseAuthorizer extends AbstractAuthorizer
             }
             else if ($authGuard->guest() && config('auth.token.active')) {
                 return;
+            }
+            else if (config('auth.token.invalid')) {
+                throw new AuthenticationException('Invalid Token.', $this->guards);
             }
         }
 

@@ -1,25 +1,25 @@
-	
+
 <style>
-	
+
 	/*
-	
+
 	nodifi color pallette:
-	
+
 	light blue: #15bef0
 	dark blue: #132639
 	yellow: #fecc45;
-	
+
 	info : #15bef0
 	success : #26de91
 	warning: #fecc45
 	danger : #ff5252
-	
+
 	text: #132639
-	
+
 	bg-light: #f6f8fb
-		
+
 	*/
-	
+
 	body, html {
 		font-family: 'Hind Madurai', sans-serif;
 		font-size: 16px;
@@ -64,6 +64,11 @@
 		border-color: #e7ebf1;
 		background-color: #e7ebf1;
 	}
+	.btn.submit-btn-tertiary {
+		border-color: #e7ebf1;
+		background-color: #e7ebf1;
+		float:right;
+	}
 	.version {
 		display: inline-block;
 		font-size: 14px;
@@ -74,7 +79,7 @@
 	    top:-8px;
 	    border-radius:4px;
 	    letter-spacing: 0.1em;
-		
+
 	}
 	.bg-light {
 		background-color: #f6f8fb !important;
@@ -98,7 +103,7 @@
 		font-weight: 700 !important;
 	}
 	.no-gutters {
-		margin-left: -15px; 
+		margin-left: -15px;
 		margin-right: -15px;
 	}
 	.text-muted {
@@ -159,7 +164,7 @@
 		min-height: 100vh;
 	}
 	main h1 {
-		margin-bottom: 40px;	
+		margin-bottom: 40px;
 	}
 	.page-incrementer {
 		text-align: right;
@@ -199,7 +204,7 @@
 		margin-bottom: 40px;
 	}
 	.section .item .item-content {
-	
+
 	}
 	.example h6 {
 		margin-bottom: 10px;
@@ -216,5 +221,5 @@
 	ul.values-list li {
 		margin-bottom: 0;
 	}
-	
+
 </style>
