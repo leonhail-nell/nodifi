@@ -198,6 +198,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('validations');
             });
 
+            $api->resource('parts')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasOne('kind');
+                $relation->hasOne('parent');
+                $relation->hasOne('child');
+                $relation->hasMany('validations');
+            });
+            
             // Secondary Objects --------------------------------------------------------------------------------
             $api->resource('addresses')->relationships(function ($relation) {
                 $relation->hasOne('application');
