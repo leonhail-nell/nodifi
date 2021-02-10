@@ -23,10 +23,10 @@ class Authorizer extends BaseAuthorizer
         $this->forbidden();
     }
 
-    public function readUsers($record, $request)
-    {
-        if (!$this->hasPermission('read', 'users')) {
-            $this->forbidden();
-        }
-    }
+    // public function readUsers($record, $request)
+    // {
+    //     if (!$this->hasPermission('read', 'users')) {
+    //         $this->forbidden();
+    //     }
+    // }
 }
