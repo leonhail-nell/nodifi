@@ -61,12 +61,6 @@ class Application extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
 
-    //events
-    protected $dispatchesEvents  = [
-        'created' => Created::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
-        'updated' => Updated::class,
-    ];
-
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -260,11 +254,15 @@ class Application extends Model
         return $this->hasMany('App\Models\Application\Part');
     }
 
+    public function eventLogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
     public function salesforceCase()
     {
         return $this->hasOne('\App\Models\Salesforce\SalesforceCase');
     }
-
 
     /**
      * Return all members as a Collection (or just those specified in filter)
@@ -468,16 +466,6 @@ class Application extends Model
         }
 
         return $primaryApplicant;
-    }
-
-    public static function createdEvent()
-    {
-        return 'applications.created';
-    }
-
-    public static function updatedEvent()
-    {
-        return 'applications.updated';
     }
 
     public function getlastFlowStep()
