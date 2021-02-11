@@ -108,7 +108,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('validations');
                 $relation->hasOne('field');
                 $relation->hasMany('flows');
-                $relation->hasMany('validations');
             })->readOnly();
 
             $api->resource('validations')->relationships(function ($relation) {
@@ -136,7 +135,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('incomes');
                 $relation->hasMany('liabilities');
                 $relation->hasMany('expenses');
-                $relation->hasMany('validations');
                 $relation->hasOne('creator');
                 $relation->hasMany('users');
                 $relation->hasOne('group');
@@ -200,6 +198,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('validations');
             });
 
+            $api->resource('parts')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasOne('kind');
+                $relation->hasOne('parent');
+                $relation->hasOne('child');
+                $relation->hasMany('validations');
+            });
+            
             // Secondary Objects --------------------------------------------------------------------------------
             $api->resource('addresses')->relationships(function ($relation) {
                 $relation->hasOne('application');
@@ -340,6 +346,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
             $api->resource('salesforce-cases')->relationships(function ($relation) {
                 $relation->hasOne('application');
+                $relation->hasMany('validations');
             });
         });
     });
