@@ -26,7 +26,11 @@ trait BoxContent {
 	/* Create folder */
 	public function createFolder($name, $parent_id) {
 		$url = $this->api_url . "/folders";
-		$data = "-d '{\"name\":\"$name\", \"parent\": {\"id\": \"$parent_id\"}}'";
+		//$data = "-d '{\"name\":\"$name\", \"parent\": {\"id\": \"$parent_id\"}}'";
+		//JOY: Adding forward slash to run in both windows and linux
+		$string = "{\"name\":\"$name\", \"parent\": {\"id\": \"$parent_id\"}}";
+		$param = addslashes($string);
+		$data = "-d " . '"' . $param . '"';
 		return $this->post($url, $data);
 	}
 
