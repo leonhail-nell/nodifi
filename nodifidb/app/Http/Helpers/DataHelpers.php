@@ -71,4 +71,13 @@ class DataHelpers
 	    return $string;
     }
     
+    public static function sanitizePicklistValues(string $string)
+    {
+        $string = str_replace(" - ", "_", $string);
+        $string = str_replace("-", " ", $string);
+        $string = str_replace("_", " - ", $string);
+        
+        return $string;
+    }
+    
 }

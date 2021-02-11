@@ -130,7 +130,7 @@ return [
     */
     'url' => [
         'host' => null,
-        'namespace' => '',
+        'namespace' => 'api/v1/',
         'name' => 'api:v1:',
     ],
 

@@ -227,7 +227,7 @@ class BaseAuthorizer extends AbstractAuthorizer
      * * Overwritten from CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests
      * * Update if package devs make a change to source
      */
-    protected function authenticate()
+    public function authenticate()
     {
         if (empty($this->guards) && Auth::check()) {
             return;

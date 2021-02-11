@@ -658,6 +658,7 @@ class CreateFamTables extends Migration
         Schema::dropIfExists('validations');
 
         Schema::dropIfExists('event_logs');
+        Schema::dropIfExists('events');
     }
 
     private function dropForeignKeys()

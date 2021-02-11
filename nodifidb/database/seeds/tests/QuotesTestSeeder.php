@@ -5,11 +5,13 @@ use Illuminate\Database\Seeder;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\Console;
 
 use App\Models\Application\Kind;
 
 class QuotesTestSeeder extends Seeder
 {
+    protected $scenarioCtr = 0;
     /**
      * !! This seeder is ONLY TEST data for Quotes Endpoints (proxy service to NOD)
      *
@@ -21,12 +23,15 @@ class QuotesTestSeeder extends Seeder
     {
         $this->makeLoanApplication("Consumer");
         $this->makeLoanApplication("Commercial");
+        $this->makeLoanApplication("Consumer");
+        $this->makeLoanApplication("Consumer");
+        $this->makeLoanApplication("Commercial");
     }
 
     public function makeLoanApplication($loanProduct)
     {
         $commercial_kinds = ['2-2','2-3','2-4','2-6'];
-        $employment_type = ['Full Time','Part Time','Casual','Self Employed - Sole Trader','Self Employed - Company'];
+        $employment_type = ['Full-Time','Part-Time','Casual','Self-Employed - Sole-Trader','Self-Employed - Company'];
         $income_verification_method = ['Full Documentation', 'Self Declaration'];
         $term_months = [12,24,36,48,60,72,84];
         $sale_type = ['Private Sale', 'Dealer'];
@@ -66,7 +71,7 @@ class QuotesTestSeeder extends Seeder
         $purchase->application()->associate($application)->save();
 
 
-        for($ctr=1; $ctr<=3; $ctr++) {
+        for($ctr=1; $ctr<=2; $ctr++) {
 
             $situation = ($ctr == 1) ? "Current" : "Previous";
 
@@ -96,6 +101,10 @@ class QuotesTestSeeder extends Seeder
             }
 
         }
+        
+        $this->scenarioCtr++;
+        
+        Console::log("Scenario ".$this->scenarioCtr." Application ID: $application->id", true);
 
     }
 
