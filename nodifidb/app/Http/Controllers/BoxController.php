@@ -22,7 +22,14 @@ class BoxController extends Controller
         $domain = $tenant->domains[0];
         
         $app = Application::find($application_id);
-        $org = (!empty($app->users()->first()->organisation()->first())) ? $app->users()->first()->organisation()->first()->name : "Nodifi";
+
+        $org = "Nodifi"; //default if guest user that has no organisation
+
+        if ($app->creator != null) {
+            $creator = $app->creator;
+            $org = $creator->organisation->name;
+        };
+
         $guid = $app->guid;
         
         $box_path = "nodifi-cloud/".$domain."/".$org."/applications/".$guid;
