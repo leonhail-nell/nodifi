@@ -82,8 +82,6 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes()
     {
-        Config::set('json-api-v1.url.namespace', 'api/v1/');
-
         Route::middleware('api')
             ->namespace($this->namespace)
             ->group(base_path('routes/api.php'));

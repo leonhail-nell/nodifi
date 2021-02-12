@@ -2,21 +2,20 @@
 
 namespace App\Listeners;
 
-use App\Events\Application\Created as ApplicationCreated;
-use App\Events\Application\Updated as ApplicationUpdated;
-use App\Events\Application\Submitted as ApplicationSubmitted;
+use App\Events\FlowStatus\Created as FlowStatusCreated;
+use App\Events\FlowStatus\Submitted as FlowStatusSubmitted;
 use App\Events\User\Registered as UserRegistered;
 
 use App\Http\Helpers\EventHelpers;
+use App\Http\Controllers\EventLogController;
 
 class EventLogEventSubscriber
 {
 
     public function log($event)
-    {
-        $eventData = EventHelpers::getEventData($event);
-
-        EventHelpers::eventLog($eventData);
+    {   
+        $eventLog = new EventLogController();
+        $eventLog->create($event, $event->eventName);
     }
 
     /**
@@ -26,21 +25,13 @@ class EventLogEventSubscriber
      */
     public function subscribe($events)
     {
-/*
         $events->listen(
-            ApplicationCreated::class,
+            FlowStatusCreated::class,
             'App\Listeners\EventLogEventSubscriber@log'
         );
-
         $events->listen(
-            ApplicationUpdated::class,
+            FlowStatusSubmitted::class,
             'App\Listeners\EventLogEventSubscriber@log'
         );
-
-        $events->listen(
-            UserRegistered::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
-*/
     }
 }

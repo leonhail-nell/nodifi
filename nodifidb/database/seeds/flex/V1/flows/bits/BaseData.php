@@ -156,6 +156,37 @@ class BaseData
 			'description' => "B2B full application for commercial business funding loans.",
 			'config' => 'b2b/b2b-commercial-funding.json',
 		],
+		//JOY: Temporarily used the menu-test-1.json for seeder
+		[
+			'slug' => 'quick-quote-1',
+			'description' => "Quick Quote Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'pre-approval-1',
+			'description' => "Pre Approval Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'credit-check-1',
+			'description' => "Credit Check Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'start-quote-1',
+			'description' => "Start Quote Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'tick-n-flick-1',
+			'description' => "Tick n Flick Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'scenario-1',
+			'description' => "Scenario Form",
+			'config' => 'test/menu-test-1.json'
+		]
 	];
 
 	public static function flows()
