@@ -124,9 +124,9 @@ class ApiDocsController extends Controller
 				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
-			    'page' 				=> 'resource-salesforce-cases',
-		    	'plural' 			=> "salesforce-cases",
-				'singular' 			=> "salesforce-case",
+			    'page' 				=> 'resource-subs',
+		    	'plural' 			=> "subs",
+				'singular' 			=> "sub",
 				'build-examples' 	=> ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
@@ -252,8 +252,8 @@ class ApiDocsController extends Controller
 			    	'url' 		=> "resource-references"
 				],
 				[
-			    	'label' 	=> "Salesforce Cases",
-			    	'url' 		=> "resource-salesforce-cases"
+			    	'label' 	=> "Subs",
+			    	'url' 		=> "resource-subs"
 				],
 				[
 			    	'label' 	=> "Users",

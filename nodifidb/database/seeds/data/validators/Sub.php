@@ -1,6 +1,6 @@
 <?php
 
-$resource = 'salesforce-cases';
+$resource = 'subs';
 
 return array(
     [

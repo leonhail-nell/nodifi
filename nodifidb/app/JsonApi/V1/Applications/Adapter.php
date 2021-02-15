@@ -167,7 +167,7 @@ class Adapter extends BaseAdapter
         return $this->HasManyThrough();
     }
 
-    protected function salesforceCase()
+    protected function sub()
     {
         return $this->hasOne();
     }
