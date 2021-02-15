@@ -10,12 +10,18 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
+        $metaData = [
+            'excluded_related_message' => $this->getMessage('excluded-related')
+        ];
+
         return [
             'validations' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
+                self::META => function () use ($resource, $metaData) {
+                    return [
+	                    "message" => $metaData['excluded_related_message'],
+                    ];
                 },
             ],
             'field' => [
