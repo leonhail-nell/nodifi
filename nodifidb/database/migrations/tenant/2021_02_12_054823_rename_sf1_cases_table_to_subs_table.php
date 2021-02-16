@@ -23,6 +23,6 @@ class RenameSf1CasesTableToSubsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('subs');
+        Schema::rename('subs', 'sf1_cases');
     }
 }

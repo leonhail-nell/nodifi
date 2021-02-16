@@ -26,7 +26,7 @@ class RenameFlowStatusesSubmittedToCompleted extends Migration
     public function down()
     {
         Schema::table('flx1_flow_statuses', function (Blueprint $table) {
-            $table->dropColumn(['completed']);
+            $table->renameColumn('completed', 'submitted');
         });
     }
 }
