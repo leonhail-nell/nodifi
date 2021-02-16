@@ -26,7 +26,7 @@ class Resources
     ];
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
-        'validations', 'validation-rules', 'visas'
+        'validation-rules', 'visas'
     ];
     const FLEX = [
         'blocks', 'components', 'flows',
