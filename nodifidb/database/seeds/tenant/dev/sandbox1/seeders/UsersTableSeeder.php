@@ -40,6 +40,13 @@ class UsersTableSeeder extends UserSeeder
 					'email'    			=> 'gforces.user1@nodifi.com.au',
 					'password' 			=> 'zSj>6wvje%5G',
 				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'finweb.user1',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'finweb.user1@nodifi.com.au',
+					'password' 			=> 'NiaLeIQ9wb?1',
+				],
 	        );
 	    }
     }
