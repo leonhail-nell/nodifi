@@ -12,6 +12,7 @@ class ClientSeeder extends PassportClientSeeder
 	        'jitterbit',
         	'autocx',
         	'gforces',
+        	'finweb',
         ];
     }
 }
