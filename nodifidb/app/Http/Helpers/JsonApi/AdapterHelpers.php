@@ -4,6 +4,7 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Schema;
 
 class AdapterHelpers
 {
@@ -128,6 +129,7 @@ class AdapterHelpers
     {
         $related = Resources::getRelatedAliases($resourceType);
         $resource = Resources::getClass($resourceType);
+        $fields = Resources::getSchemaFields($resourceType);
 
         foreach ($filters as $relationship => $data)
         {
@@ -161,11 +163,24 @@ class AdapterHelpers
             // * if our value contains multiple items, we explode that
             $values = str_contains($values, ',') ? explode(',', $values) : [$values];
 
-            $filteredIds = $resource::whereHas($relationship, function($query) use ($field, $values) {
+            $filteredIds = $resource::whereHas($relationship, function($query) use ($field, $values)
+            {
+                $table = $query->getModel()->getTable();
+
+                if (!in_array($field, Schema::getColumnListing($table))) {
+                    abort(400, "Related field [$field] does not exist");
+                }
+
                 $query->whereIn($field, $values);
+
             })->pluck('id')->toArray();
 
-            if ($filteredIds) $query->whereIn('id', $filteredIds);
+            if ($filteredIds)
+            {
+                $query->where(function($query) use ($filteredIds) {
+                    $query->whereIn('id', $filteredIds);
+                });
+            }
         }
 
         // note: for debugging purposes, you can output the query string the filter generates with the code below:
