@@ -38,6 +38,26 @@
                     "related": "https://tenant.domain.com.au/api/v1/applications/1/assets"
                 }
             },
+            "bid": {
+                "data": {
+                    "type": "bids",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/bid",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/bid"
+                }
+            },
+            "bid-lender": {
+                "data": {
+                    "type": "bid-lenders",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/bid-lender",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/bid-lender"
+                }
+            },
             "box": {
                 "data": {
                     "type": "boxes",

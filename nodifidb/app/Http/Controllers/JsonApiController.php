@@ -21,7 +21,7 @@ class JsonApiController extends JAC
 {
     const FAM_RESOURCES = [
         'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
-            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
+            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts', 'bids'
     ];
 
 

@@ -40,7 +40,9 @@ abstract class ValidationEngine
         'liabilities',
         'incomes',
         'expenses',
-        'salesforce-cases'
+        'salesforce-cases',
+        'bids',
+        'bid-lenders'
     ];
 
     /**

@@ -27,6 +27,18 @@
                     }
                 ]
             },
+            "bid": {
+                "data": {
+                    "type": "bids",
+                    "id": "1"
+                }
+            },
+            "bid-lender": {
+                "data": {
+                    "type": "bid-lenders",
+                    "id": "1"
+                }
+            },
             "box": {
                 "data": {
                     "type": "boxes",
