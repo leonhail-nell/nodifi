@@ -6,6 +6,7 @@
             "lead-loan-amount": 50000,
             "client-ideal-repayment": 300,
             "requested-payment-frequency": "Weekly",
+            "budgeted-payment-amount": 500,
             "quoted-lender-selection": "ANZ",
             "quoted-term-months": 12,
             "quoted-monthly-payments": 3,
