@@ -33,7 +33,8 @@ class Loan extends Model
         'requested_broker_fee',
         'requested_writing_rate',
         'customer_discount_rate',
-        'quoted_results'
+        'quoted_results',
+        'budgeted_payment_amount',
     ];
 
     /**
@@ -55,6 +56,7 @@ class Loan extends Model
         'lead_loan_amount'                 => 'double',
         'client_ideal_repayment'           => 'double',
         'requested_payment_frequency'      => 'string',
+        'budgeted_payment_amount'          => 'double',
         'quoted_lender_selected'           => 'string',
         'quoted_term_months'               => 'string',
         'quoted_monthly_payments'          => 'double',
