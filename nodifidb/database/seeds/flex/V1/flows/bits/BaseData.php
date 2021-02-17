@@ -186,7 +186,17 @@ class BaseData
 			'slug' => 'scenario-1',
 			'description' => "Scenario Form",
 			'config' => 'test/menu-test-1.json'
-		]
+		],
+		[
+			'slug' => 'b2b-consumer-asset-bid',
+			'description' => "B2B full application for consumer asset loans (BID).",
+			'config' => 'b2b/b2b-consumer-asset-bid.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid',
+			'description' => "B2B full application for consumer personal loans (BID).",
+			'config' => 'b2b/b2b-consumer-personal-bid.json',
+		],
 	];
 
 	public static function flows()
