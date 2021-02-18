@@ -18,6 +18,7 @@ Route::group(['prefix' => 'test'], function () {
 	Route::get('/dave', 'Test\DaveTestController@index');
 	Route::get('/validation', 'Test\ValidationTestController@index');
 	Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
+	Route::get('/salesforce-fetch-broker-data/{broker_id}', 'Test\SalesforceFetchBrokerDataTestController@index');
 
 });
 
