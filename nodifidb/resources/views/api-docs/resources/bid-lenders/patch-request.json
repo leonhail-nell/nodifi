@@ -26,12 +26,6 @@
             "monthly-account-fee": 9.90
         },
         "relationships": {
-            "application": {
-                "data": {
-                    "type": "applications",
-                    "id": "1"
-                }
-            },
             "bid": {
                 "data": {
                     "type": "bids",

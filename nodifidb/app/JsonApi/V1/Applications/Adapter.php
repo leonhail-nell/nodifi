@@ -179,6 +179,6 @@ class Adapter extends BaseAdapter
 
     protected function bidLenders()
     {
-        return $this->hasMany();
+        return $this->hasManyThrough();
     }
 }

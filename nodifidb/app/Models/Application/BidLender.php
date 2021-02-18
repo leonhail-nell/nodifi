@@ -37,7 +37,7 @@ class BidLender extends Model
      */
     protected $casts = [
         'id'                        => 'integer',
-        'application_id'            => 'integer',
+        //'application_id'            => 'integer',
         'bid_id'                    => 'integer',
         'lender_type'               => 'string',
         'lender_name'               => 'string',
@@ -76,7 +76,7 @@ class BidLender extends Model
     public function getRelated()
     {
         return [
-            'application' => null,
+            //'application' => null,
             'bid'         => null,
             'validations' => null
         ];
@@ -87,10 +87,10 @@ class BidLender extends Model
         return $this->casts;
     }
 
-    public function application()
-    {
-        return $this->belongsTo('\App\Models\Application\Application');
-    }
+    // public function application()
+    // {
+    //     return $this->belongsTo('\App\Models\Application\Application');
+    // }
 
     public function bid() {
         return $this->belongsTo('\App\Models\Application\Bid');

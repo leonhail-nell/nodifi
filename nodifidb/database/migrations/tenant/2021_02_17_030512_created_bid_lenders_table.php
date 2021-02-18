@@ -15,7 +15,7 @@ class CreatedBidLendersTable extends Migration
     {
         Schema::create('bid_lenders', function (Blueprint $table) {
             $table->increments('id');
-            $table->unsignedInteger('application_id');
+            //$table->unsignedInteger('application_id');
             $table->unsignedInteger('bid_id');
             $table->string('lender_type')->nullable();
             $table->string('lender_name')->nullable();
@@ -40,7 +40,7 @@ class CreatedBidLendersTable extends Migration
             $table->decimal('monthly_account_fee', 10, 2)->nullable();
             $table->timestamps();
 
-            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
+            //$table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
             $table->foreign('bid_id')->references('id')->on('bids')->onDelete('cascade');
         });
     }
@@ -53,7 +53,7 @@ class CreatedBidLendersTable extends Migration
     public function down()
     {
         Schema::table('bid_lenders', function (Blueprint $table) {
-            $table->dropForeign(['application_id']);
+            $table->dropForeign(['bid_id']);
         });
 
         Schema::dropIfExists('bid_lenders');

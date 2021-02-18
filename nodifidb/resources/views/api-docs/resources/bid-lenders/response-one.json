@@ -28,16 +28,6 @@
             "updated-at": "2021-02-17 08:33:02"
         },
         "relationships": {
-            "application": {
-                "data": {
-                    "type": "applications",
-                    "id": "3"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/bid-lenders/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/bid-lenders/1/application"
-                }
-            },
             "bid": {
                 "data": {
                     "type": "bids",

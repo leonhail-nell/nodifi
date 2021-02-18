@@ -10,10 +10,10 @@ class Adapter extends BaseAdapter
 
     // RELATIONSHIPS
 
-    protected function application()
-    {
-        return $this->belongsTo();
-    }
+    // protected function application()
+    // {
+    //     return $this->belongsTo();
+    // }
 
     protected function bid()
     {

@@ -273,7 +273,7 @@ class Application extends Model
 
     public function bidLenders()
     {
-        return $this->hasMany('\App\Models\Application\BidLender');
+        return $this->hasManyThrough('\App\Models\Application\BidLender', 'App\Models\Application\Bid');
     }
 
     /**

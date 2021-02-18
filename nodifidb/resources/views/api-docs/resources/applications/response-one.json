@@ -48,14 +48,20 @@
                     "related": "https://tenant.domain.com.au/api/v1/applications/1/bid"
                 }
             },
-            "bid-lender": {
-                "data": {
-                    "type": "bid-lenders",
-                    "id": "1"
-                },
+            "bid-lenders": {
+                "data": [
+                    {
+                        "type": "bid-lenders",
+                        "id": "1"
+                    },
+                    {
+                        "type": "bid-lenders",
+                        "id": "2"
+                    }
+                ],
                 "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/bid-lender",
-                    "related": "https://tenant.domain.com.au/api/v1/applications/1/bid-lender"
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/bid-lenders",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/bid-lenders"
                 }
             },
             "box": {
