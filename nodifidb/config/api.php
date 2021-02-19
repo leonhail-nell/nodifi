@@ -42,6 +42,18 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-bids',
+				'plural'         => "bids",
+				'singular'       => "bid",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-bid-lenders',
+				'plural'         => "bid lenders",
+				'singular'       => "bid lender",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-businesses',
 				'plural'         => "businesses",
 				'singular'       => "business",
@@ -202,6 +214,14 @@ return [
 					[
 						'label' => "Assets",
 						'url'   => "resource-assets"
+					],
+					[
+						'label' => "Bids",
+						'url'   => "resource-bids"
+					],
+					[
+						'label' => "Bid Lenders",
+						'url'   => "resource-bid-lenders"
 					],
 					[
 						'label' => "Businesses",
