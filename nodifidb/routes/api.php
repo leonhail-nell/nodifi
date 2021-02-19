@@ -151,7 +151,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     if (!Helpers::isCLI()) {
                         $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                     }
-                })->middleware('app.template');
+                })->middleware('app.template','generate.bid');
 
                 $api->resource('loans')->relationships(function ($relation) {
                     $relation->hasOne('application');
