@@ -30,7 +30,7 @@ class Adapter extends BaseAdapter
         $flowStatus = $record->flowStatus;
 
         if (is_null($flowStatus)) {
-            abort(400, "Cannot $action resource without a flow.");
+            abort(400, "Cannot $action resource without a $relationship.");
         }
 
         $application = $flowStatus->application;

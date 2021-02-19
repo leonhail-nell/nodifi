@@ -3,15 +3,8 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\Console;
-use App\Http\Helpers\GroupTenantHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\Application;
-use App\Models\Application\Group;
-use App\User;
-use CloudCreativity\LaravelJsonApi\Document\Error;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Facades\Auth;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -22,7 +15,7 @@ class Resources
         'addresses', 'assets', 'boxes',
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
-        'people', 'purchases', 'references'
+        'people', 'purchases', 'references', 'bids', 'bid-lenders'
     ];
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
