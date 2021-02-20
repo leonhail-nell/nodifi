@@ -49,8 +49,8 @@ return [
 			],
 			[
 				'page'           => 'resource-bid-lenders',
-				'plural'         => "bid lenders",
-				'singular'       => "bid lender",
+				'plural'         => "bid-lenders",
+				'singular'       => "bid-lender",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
