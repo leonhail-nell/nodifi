@@ -167,6 +167,10 @@ return [
 						'url'   => "resources",
 					],
 					[
+						'label' => "Attributes",
+						'url'   => "attributes",
+					],
+					[
 						'label' => "Relationships",
 						'url'   => "relationships",
 					],

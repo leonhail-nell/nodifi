@@ -14,7 +14,7 @@
 
 			<p>Requests can be filtered using the <code>filter</code> query e.g. <strong>get</strong> <code>assets?filter[{attribute}]={value}</code>. You can also filter for multiple attributes e.g. <strong>get</strong> <code>assets?filter[{attribute1}]={value1}&filter[{attribute2}]={value2}</code></p>
 
-			<p>Requests can also be filtered using logical conditions. Following the usual filter query, <code> resource?filter[{attribute}]=[condition(s)] </code> where <strong>condition(s)</strong> can be: </p>
+			<p class="mb-4">Requests can also be filtered using logical conditions. Following the usual filter query, <code> resource?filter[{attribute}]=[condition(s)] </code> where <strong>condition(s)</strong> can be: </p>
 
 			<ul>
 				<li> NOT (!). e.g. <code>[!null], [!3000], etc.</code></li>
@@ -22,7 +22,7 @@
 				<li> Greater than or Equal / Less than or Equal (>= <=) e.g. <code>[>=29], [<=30]</code></li>
 			</ul>
 
-			<p>These logical conditions can be combined together to create more complex filters. Using the following symbols for the logical operators: </p>
+			<p class="mb-4">These logical conditions can be combined together to create more complex filters. Using the following symbols for the logical operators: </p>
 
 			<ul>
 				<li>OR - using a comma( , ) e.g. <code>[!null,<=19], [18,20,22]</code>. (By default, if no operator is given, attribute can be ANY the given values)</li>
