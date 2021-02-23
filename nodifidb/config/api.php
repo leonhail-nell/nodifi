@@ -343,6 +343,10 @@ return [
 				'personal_loan_reason'        => 'personal_loan_reasons',
 			],
 
+			'Occupancies' => [
+				'residential_situation'        => 'residential_situations'
+			],
+
 			'Person' => [
 				'gender'                           => 'genders',
 				'secondary_country_of_citizenship' => 'countries',
