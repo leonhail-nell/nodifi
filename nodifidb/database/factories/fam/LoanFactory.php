@@ -37,6 +37,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'customer_discount_rate'           => $faker->randomFloat(),
         'quoted_results'                   => $faker->text,
         'budgeted_payment_amount'          => $faker->randomFloat(),
+        'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean'))
     ];
 });
 
