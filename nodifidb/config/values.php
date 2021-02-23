@@ -596,4 +596,13 @@ return [
         'Repairs',
         'Wedding',
     ],
+    'residential_situations' => [
+        'Boarder',
+        'Employer Provided',
+        'Living With Parents',
+        'Mortgage - Owner Occupied',
+        'Own Outright',
+        'Renter - Agent',
+        'Renter - Private'
+    ]
 ];

@@ -344,6 +344,10 @@ return [
 				'finance_for_business_purposes' => 'boolean'
 			],
 
+			'Occupancies' => [
+				'residential_situation'        => 'residential_situations'
+			],
+
 			'Person' => [
 				'gender'                           => 'genders',
 				'secondary_country_of_citizenship' => 'countries',
