@@ -35,6 +35,7 @@ class Loan extends Model
         'customer_discount_rate',
         'quoted_results',
         'budgeted_payment_amount',
+        'finance_for_business_purposes'
     ];
 
     /**
@@ -80,6 +81,7 @@ class Loan extends Model
         'requested_writing_rate'           => 'decimal:2',
         'customer_discount_rate'           => 'decimal:2',
         'quoted_results'                   => 'string',
+        'finance_for_business_purposes'    => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];
