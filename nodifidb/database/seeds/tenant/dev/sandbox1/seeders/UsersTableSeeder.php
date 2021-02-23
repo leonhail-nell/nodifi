@@ -47,6 +47,13 @@ class UsersTableSeeder extends UserSeeder
 					'email'    			=> 'finweb.user1@nodifi.com.au',
 					'password' 			=> 'NiaLeIQ9wb?1',
 				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'motorscout.user1',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'motorscout.user1@nodifi.com.au',
+					'password' 			=> '1]2T;2qk2Q,Y',
+				],
 	        );
 	    }
     }
