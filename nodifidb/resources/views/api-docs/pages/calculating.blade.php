@@ -18,7 +18,6 @@
 				Key data stored includes (but is not limited to):
 				<ul>
 					<li>The record id of the primary applicant</li>
-					<li>The record id of the primary applicant's current income</li>
 					<li>The total loan amount (once all purchases, deposits, trade-ins etc have been taken into account)</li>
 				</ul>
 			</p>
