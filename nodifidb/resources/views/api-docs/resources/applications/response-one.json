@@ -3,13 +3,7 @@
         "type": "applications",
         "id": "1",
         "attributes": {
-            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d",
-            "calculated-application-type": "Consumer - Individual",
-            "calculated-loan-type": "Asset Finance",
-            "calculated-loan-amount": "55000",
-            "calculated-primary-applicant-id": "1",
-            "calculated-primary-applicant-current-income-id": "1",
-            "calculated-primary-applicant-secondary-income-id": "2"
+            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d"
         },
         "relationships": {
             "addresses": {
