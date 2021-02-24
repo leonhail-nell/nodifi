@@ -341,10 +341,15 @@ return [
 			],
 
 			'Loan' => [
-				'lead_purpose'                => 'lead_purposes',
-				'requested_payment_frequency' => 'limited_frequencies',
-				'sale_type'                   => 'sale_types',
-				'personal_loan_reason'        => 'personal_loan_reasons',
+				'lead_purpose'                  => 'lead_purposes',
+				'requested_payment_frequency'   => 'limited_frequencies',
+				'sale_type'                     => 'sale_types',
+				'personal_loan_reason'          => 'personal_loan_reasons',
+				'finance_for_business_purposes' => 'boolean'
+			],
+
+			'Occupancies' => [
+				'residential_situation'        => 'residential_situations'
 			],
 
 			'Person' => [

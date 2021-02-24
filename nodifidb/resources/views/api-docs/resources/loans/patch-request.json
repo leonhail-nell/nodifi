@@ -27,7 +27,8 @@
             "requested-broker-fee": 2500,
             "requested-writing-rate": 30.00,
             "customer-discount-rate": 3.00,
-            "quoted-results": null
+            "quoted-results": null,
+            "finance-for-business-purposes": "No"
         },
         "relationships": {
             "application": {
