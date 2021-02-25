@@ -171,4 +171,14 @@ class Adapter extends BaseAdapter
     {
         return $this->hasOne();
     }
+
+    protected function bid()
+    {
+        return $this->hasOne();
+    }
+
+    protected function bidLenders()
+    {
+        return $this->hasManyThrough();
+    }
 }

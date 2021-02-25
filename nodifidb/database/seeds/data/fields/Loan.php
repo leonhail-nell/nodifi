@@ -136,5 +136,15 @@ return array(
         'id'          => '27',
         'active'      => 1,
         'name'        => 'quoted_results',
+    ],
+    [
+        'id'          => '28',
+        'active'      => 1,
+        'name'        => 'budgeted_payment_amount',
+    ],
+    [
+        'id'          => '29',
+        'active'      => 1,
+        'name'        => 'finance_for_business_purposes',
     ]
 );
