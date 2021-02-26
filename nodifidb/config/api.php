@@ -138,6 +138,12 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-subs',
+				'plural'         => "subs",
+				'singular'       => "sub",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-users',
 				'plural'         => "users",
 				'singular'       => "user",
@@ -270,6 +276,10 @@ return [
 					[
 						'label' => "References",
 						'url'   => "resource-references"
+					],
+					[
+						'label' => "Subs",
+						'url'   => "resource-subs"
 					],
 					[
 						'label' => "Users",

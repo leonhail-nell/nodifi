@@ -89,7 +89,7 @@ class Application extends Model
             'flowStatuses'   => 'flow-statuses',
             'stepStatuses'   => 'step-statuses',
             'parts'          => null,
-            'salesforceCase' => 'salesforce-case',
+            'sub'            => null,
             'bid'            => null,
             'bidLenders'     => 'bid-lenders'
         ];
@@ -261,9 +261,9 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
-    public function salesforceCase()
+    public function sub()
     {
-        return $this->hasOne('\App\Models\Salesforce\SalesforceCase');
+        return $this->hasOne('\App\Models\Sub\Sub');
     }
 
     public function bid()

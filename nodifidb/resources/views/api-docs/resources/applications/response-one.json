@@ -263,6 +263,16 @@
                     "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/parts",
                     "related": "https://tenant.domain.com.au/api/v1/applications/1/parts"
                 }
+            },
+            "sub": {
+                "data": {
+                    "type": "subs",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/sub",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/sub"
+                }
             }
         },
         "links": {

@@ -24,15 +24,15 @@ class EventLogController extends Controller
             case 'flows.started' : //flows.started
                 $this->storeFlowsEventLog($class->flowStatus, $eventName);
                 break;
-            case 'flows.submitted' : //flows.submitted
+            case 'flows.completed' : //flows.completed
                 $this->storeFlowsEventLog($class->flowStatus, $eventName);
                 break;
-          
+
             default:
                 $this->storeUsersEventLog($class, $eventName);
                 break;
         }
-        
+
     }
 
 }

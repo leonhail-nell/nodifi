@@ -23,7 +23,7 @@ $factory->afterCreating(Application::class, function($resource) {
     // hasOne
     $resource->loan()->save(Helper::makeResource('loans'));
     $resource->box()->save(Helper::makeResource('boxes'));
-    //$resource->salesforceCase()->save(Helper::makeResource('salesforce-cases'));
+    //$resource->sub()->save(Helper::makeResource('subs'));
 
     // hasMany
     $resource->purchases()->save(Helper::makeResource('purchases'));
