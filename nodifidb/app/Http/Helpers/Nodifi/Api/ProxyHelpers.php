@@ -161,7 +161,9 @@ class ProxyHelpers
                 case "getCurrentIncome":
                 case "getCurrentOccupancy":
                     if($field == "employment_job_status"){
-                        $value = DataHelpers::sanitizePicklistValues(self::{$callFunction}($resource)->$field);
+                        if (self::{$callFunction}($resource)->field != null) {
+                             $value = DataHelpers::sanitizePicklistValues(self::{$callFunction}($resource)->$field);
+                        }
                     } else {
                         $value = self::{$callFunction}($resource)->$field;
                     }
