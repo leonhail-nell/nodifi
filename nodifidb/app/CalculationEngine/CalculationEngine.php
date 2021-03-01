@@ -76,15 +76,31 @@ abstract class CalculationEngine
 
         $record = $eloquentClass::where('id', $resourceId)->first();
 
-        // Create a calculation record in the database.
-        $calculation = new Calculation();
-        $calculation->application_type       = isset($record->calculation) ? $record->calculation->application_type : $record->applicationType();
-        $calculation->loan_type              = isset($record->calculation) ? $record->calculation->loan_type : $record->loanType();
-        $calculation->loan_amount            = isset($record->calculation) ? $record->calculation->loan_amount : $record->loanAmount();
-        $calculation->primary_applicant_id   = isset($record->calculation) ? $record->calculation->primary_applicant_id : ($record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId());
-        $calculation->primary_applicant_type = isset($record->calculation) ? $record->calculation->primary_applicant_type : $record->primaryApplicantType();
-        $calculation->application()->associate($record);
-        $calculation->save();
+        if (isset($record->calculation)) {
+
+            // Update a calculation record in the database.
+            $calculation = Calculation::where('application_id', $record->id)->first();
+            $calculation->application_type       = $record->calculation->application_type;
+            $calculation->loan_type              = $record->calculation->loan_type;
+            $calculation->loan_amount            = $record->calculation->loan_amount;
+            $calculation->primary_applicant_id   = $record->calculation->primary_applicant_id;
+            $calculation->primary_applicant_type = $record->calculation->primary_applicant_type;
+            $calculation->application()->associate($record);
+            $calculation->save();
+
+        } else {
+
+            // Create a calculation record in the database.
+            $calculation = new Calculation();
+            $calculation->application_type       = $record->applicationType();
+            $calculation->loan_type              = $record->loanType();
+            $calculation->loan_amount            = $record->loanAmount();
+            $calculation->primary_applicant_id   = $record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId();
+            $calculation->primary_applicant_type = $record->primaryApplicantType();
+            $calculation->application()->associate($record);
+            $calculation->save();
+
+        }
 
         return $calculation;
     }
@@ -98,15 +114,31 @@ abstract class CalculationEngine
 
         $record = $eloquentClass::where('id', $resource->id())->first();
 
-        // Create a calculation record in the database.
-        $calculation = new Calculation();
-        $calculation->application_type       = isset($record->calculation) ? $record->calculation->application_type : $record->applicationType();
-        $calculation->loan_type              = isset($record->calculation) ? $record->calculation->loan_type : $record->loanType();
-        $calculation->loan_amount            = isset($record->calculation) ? $record->calculation->loan_amount : $record->loanAmount();
-        $calculation->primary_applicant_id   = isset($record->calculation) ? $record->calculation->primary_applicant_id : ($record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId());
-        $calculation->primary_applicant_type = isset($record->calculation) ? $record->calculation->primary_applicant_type : $record->primaryApplicantType();
-        $calculation->application()->associate($record);
-        $calculation->save();
+        if (isset($record->calculation)) {
+
+            // Update a calculation record in the database.
+            $calculation = Calculation::where('application_id', $record->id)->first();
+            $calculation->application_type       = $record->calculation->application_type;
+            $calculation->loan_type              = $record->calculation->loan_type;
+            $calculation->loan_amount            = $record->calculation->loan_amount;
+            $calculation->primary_applicant_id   = $record->calculation->primary_applicant_id;
+            $calculation->primary_applicant_type = $record->calculation->primary_applicant_type;
+            $calculation->application()->associate($record);
+            $calculation->save();
+
+        } else {
+
+            // Create a calculation record in the database.
+            $calculation = new Calculation();
+            $calculation->application_type       = $record->applicationType();
+            $calculation->loan_type              = $record->loanType();
+            $calculation->loan_amount            = $record->loanAmount();
+            $calculation->primary_applicant_id   = $record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId();
+            $calculation->primary_applicant_type = $record->primaryApplicantType();
+            $calculation->application()->associate($record);
+            $calculation->save();
+
+        }
 
         return $calculation;
     }

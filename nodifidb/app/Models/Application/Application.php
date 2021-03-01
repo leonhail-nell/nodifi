@@ -581,10 +581,10 @@ class Application extends Model
     public function loanAmount()
     {
         $total_loan_amount = 0;
+
         if ($this->purchases()->count() != 0) {
-            $total_loan_amount = 0;
             foreach ($this->purchases()->get() as $purchase) {
-                $total_loan_amount += $purchase->loan_amount;
+                $total_loan_amount += $purchase->required_loan_amount;
             }
         }
         return $total_loan_amount;
