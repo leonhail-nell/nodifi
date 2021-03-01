@@ -4,16 +4,9 @@ namespace App\CalculationEngine;
 
 use Illuminate\Support\Facades\Log;
 use App\Models\Application\Application;
-use App\Models\Application\Field;
 use App\Models\Application\Calculation;
-use App\Models\Application\ValidationRule;
-use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
-use App\Nodifi\ValidationEngine\ValidatorInterface;
-use App\Nodifi\ValidationEngine\Validators\Validator;
 use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
 use Illuminate\Support\Facades\Config;
-use CloudCreativity\LaravelJsonApi\Document\Error;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 abstract class CalculationEngine
 {
@@ -51,13 +44,13 @@ abstract class CalculationEngine
      *
      * @param App\Models\Application\Application $application
      *
-     * @return array The validations that were run, and their result.
+     * @return array The calculations that were run, and their result.
      */
     public static function calculateValuesInApplication(Application $application)
     {
         Log::debug('in CalculationEngine::calculateValuesInApplication(' . $application->id . ')');
 
-        self::calculateValues($application, 'application', $application->id);
+        self::calculateValuesInResource($application, 'applications', $application->id);
 
         // Get all calculation data for the application.
         $calculations = Calculation::where('application_id', $application->id)->get();
@@ -74,27 +67,49 @@ abstract class CalculationEngine
      *
      * @return array The calculations that were run, and their result.
      */
-    public static function calculateValues(Application $application, string $resource, int $resourceId = 0)
+    public static function calculateValuesInResource(Application $application, string $resource, int $resourceId = 0)
     {
         Log::debug('in CalculationEngine::calculateValuesInResource(' . $application->id . ', ' . $resource . ', ' . $resourceId . ')');
 
-        // Get the eloquent model of the resources we want to validate.
+        // Get the eloquent model of the resources we want to calculate.
         $eloquentClass = self::getEloquentClass($resource);
 
-        $record = $eloquentClass::where('id', $resourceId)->get();
+        $record = $eloquentClass::where('id', $resourceId)->first();
 
-        // Create a validation record in the database.
+        // Create a calculation record in the database.
         $calculation = new Calculation();
-        $calculation->application_type     = $record->calculation()->applicationType();
-        $calculation->loan_type            = $record->calculation()->loanType();
-        $calculation->primary_applicant_id = $record->calculation()->isConsumer() ? $record->calculation()->primaryApplicantId() : $record->calculation()->primaryBusinessId();
-        $calculation->primary_applicant_type = $record->calculation()->applicationType();
+        $calculation->application_type       = isset($record->calculation) ? $record->calculation->application_type : $record->applicationType();
+        $calculation->loan_type              = isset($record->calculation) ? $record->calculation->loan_type : $record->loanType();
+        $calculation->loan_amount            = isset($record->calculation) ? $record->calculation->loan_amount : $record->loanAmount();
+        $calculation->primary_applicant_id   = isset($record->calculation) ? $record->calculation->primary_applicant_id : ($record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId());
+        $calculation->primary_applicant_type = isset($record->calculation) ? $record->calculation->primary_applicant_type : $record->primaryApplicantType();
         $calculation->application()->associate($record);
         $calculation->save();
 
         return $calculation;
     }
 
+    public static function calculateValuesInRequest($request)
+    {
+        $resource = new JsonApiRequestResource($request);
+
+        // Get the eloquent model of the resources we want to calculate.
+        $eloquentClass = self::getEloquentClass($resource->type());
+
+        $record = $eloquentClass::where('id', $resource->id())->first();
+
+        // Create a calculation record in the database.
+        $calculation = new Calculation();
+        $calculation->application_type       = isset($record->calculation) ? $record->calculation->application_type : $record->applicationType();
+        $calculation->loan_type              = isset($record->calculation) ? $record->calculation->loan_type : $record->loanType();
+        $calculation->loan_amount            = isset($record->calculation) ? $record->calculation->loan_amount : $record->loanAmount();
+        $calculation->primary_applicant_id   = isset($record->calculation) ? $record->calculation->primary_applicant_id : ($record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId());
+        $calculation->primary_applicant_type = isset($record->calculation) ? $record->calculation->primary_applicant_type : $record->primaryApplicantType();
+        $calculation->application()->associate($record);
+        $calculation->save();
+
+        return $calculation;
+    }
 
     /**
      * Attempts to find the eloquent model for the given resource using

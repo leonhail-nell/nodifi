@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddCalculationsTable extends Migration
+class CreateCalculationsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -18,6 +18,7 @@ class AddCalculationsTable extends Migration
             $table->unsignedInteger('application_id');
             $table->string('application_type')->nullable();
             $table->string('loan_type')->nullable();
+            $table->double('loan_amount')->nullable();
             $table->unsignedInteger('primary_applicant_id')->nullable();
             $table->string('primary_applicant_type')->nullable();
             $table->timestamps();

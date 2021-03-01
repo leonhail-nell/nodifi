@@ -30,28 +30,32 @@ class JsonApiController extends JAC
     protected function creating($request) {
         $this->validateFamRelationship($request);
         $this->runRequestValidations($request);
-        $this->runCalculations($request);
+        $this->runRequestCalculations($request);
     }
 
     // runs this before the record is updated
     protected function updating($record, $request) {
         $this->validateFamRelationship($request);
         $this->runRequestValidations($request);
+        $this->runRequestCalculations($request);
     }
 
     // runs this after the record is created
     protected function created($record, $request) {
         $this->runValidations($record, $request);
+        $this->runCalculations($record, $request);
     }
 
     // runs this after the record is updated
     protected function updated($record, $request) {
         $this->runValidations($record, $request);
+        $this->runCalculations($record, $request);
     }
 
     // for fetching of specific record in a resource
     protected function reading($record, $request) {
         $this->runValidations($record, $request);
+        $this->runCalculations($record, $request);
     }
 
     private function runValidations($record, ValidatedRequest $request)
@@ -85,7 +89,7 @@ class JsonApiController extends JAC
         }
     }
 
-    private function runCalculations($request)
+    private function runCalculations($record, $request)
     {
         $calculate = config('models.calculate');
         $resource = $request->getResourceType();
@@ -94,7 +98,7 @@ class JsonApiController extends JAC
 
         if (!isset($calculate) || !in_array($resource, $allowedResources)) return;
 
-        CalculationEngine::calculateValuesInApplication();
+        CalculationEngine::calculateValuesInApplication($record);
     }
 
     private function runRequestValidations($request)
@@ -111,6 +115,13 @@ class JsonApiController extends JAC
         ]);
 
         throw new JsonApiException($error, 422);
+    }
+
+    private function runRequestCalculations($request)
+    {
+        if ($request->query('calculate')) {
+            CalculationEngine::calculateValuesInRequest($request);
+        }
     }
 
     private function validateFamRelationship($request)
