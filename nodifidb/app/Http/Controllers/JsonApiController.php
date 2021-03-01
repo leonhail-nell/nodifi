@@ -8,6 +8,7 @@ use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
 use App\Http\Helpers\RouteHelpers;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use App\CalculationEngine\CalculationEngine;
 use App\Events\Application\Created;
 use App\Events\Application\Submitted;
 use CloudCreativity\LaravelJsonApi\Http\Requests\CreateResource;
@@ -29,6 +30,7 @@ class JsonApiController extends JAC
     protected function creating($request) {
         $this->validateFamRelationship($request);
         $this->runRequestValidations($request);
+        $this->runCalculations($request);
     }
 
     // runs this before the record is updated
@@ -81,6 +83,18 @@ class JsonApiController extends JAC
         else if ($validate == 'this') {
             ValidationEngine::validateResource($application, $resource, $record->id);
         }
+    }
+
+    private function runCalculations($request)
+    {
+        $calculate = config('models.calculate');
+        $resource = $request->getResourceType();
+
+        $allowedResources = CalculationEngine::getCalculableResources();
+
+        if (!isset($calculate) || !in_array($resource, $allowedResources)) return;
+
+        CalculationEngine::calculateValuesInApplication();
     }
 
     private function runRequestValidations($request)

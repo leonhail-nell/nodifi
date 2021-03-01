@@ -91,7 +91,8 @@ class Application extends Model
             'parts'          => null,
             'salesforceCase' => 'salesforce-case',
             'bid'            => null,
-            'bidLenders'     => 'bid-lenders'
+            'bidLenders'     => 'bid-lenders',
+            'calculation'    => null
         ];
     }
 
@@ -274,6 +275,11 @@ class Application extends Model
     public function bidLenders()
     {
         return $this->hasManyThrough('\App\Models\Application\BidLender', 'App\Models\Application\Bid');
+    }
+
+    public function calculation()
+    {
+        return $this->hasOne('\App\Models\Application\Calculation');
     }
 
     /**
@@ -478,6 +484,23 @@ class Application extends Model
         }
 
         return $primaryApplicant;
+    }
+
+    // the same as the primary applicant, instead of a person, the business is the applicant
+
+    public function primaryBusiness()
+    {
+        $businesses = $this->businesses()->get();
+
+        $primaryBusiness = null;
+        foreach($businesses as $business) {
+            if ($business->isPrimaryBusiness()) {
+                $primaryBusiness = $business;
+                break;
+            }
+        }
+
+        return $primaryBusiness;
     }
 
     public function getlastFlowStep()

@@ -328,6 +328,11 @@ return [
 				'financial_institution' => 'financial_institutions',
 			],
 
+			'Calculations' => [
+				'application_type' => 'application_types',
+				'loan_type'		   => 'loan_types'
+			],
+
 			'Businesses' => [
 				'deposit_available'            => 'boolean',
 				'last_tax_return_available'    => 'boolean',
