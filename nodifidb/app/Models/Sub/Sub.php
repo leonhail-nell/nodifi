@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Models\Salesforce;
+namespace App\Models\Sub;
 
 use Illuminate\Database\Eloquent\Model;
 
-class SalesforceCase extends SalesforceModel
+class Sub extends Model
 {
     protected $fillable = [
         'application_id',
@@ -49,13 +49,6 @@ class SalesforceCase extends SalesforceModel
         'approval_conditions',
         'settlement_docs_req'
     ];
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = "{prefix}cases";
 
     /**
      * The attributes that should be cast to native types.
@@ -110,7 +103,7 @@ class SalesforceCase extends SalesforceModel
     ];
 
     // foreign key name
-    protected const FOREIGN_KEY_NAME = 'salesforce_case_id';
+    protected const FOREIGN_KEY_NAME = 'sub_id';
 
     /*
      * ****************************************
@@ -147,6 +140,6 @@ class SalesforceCase extends SalesforceModel
 
     public static function foreignKeyName()
     {
-        return SalesforceCase::FOREIGN_KEY_NAME;
+        return Sub::FOREIGN_KEY_NAME;
     }
 }

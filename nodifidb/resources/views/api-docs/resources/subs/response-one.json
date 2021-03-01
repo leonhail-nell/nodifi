@@ -1,12 +1,13 @@
 {
     "data": {
-        "type": "salesforce-cases",
+        "type": "subs",
+        "id": "1",
         "attributes": {
             "account-name": "Sample Account",
             "application-type": "Individual Application",
             "status": "New",
             "stage": "Open",
-            "required-loan-amount": 5000.00,
+            "required-loan-amount": 5000,
             "case-number": "00753878",
             "case-owner-name": "Sample Case Owner",
             "settlor-name": "Sample Settlor",
@@ -24,30 +25,41 @@
             "payout-amount": 750,
             "quoted-bank-fees": 6000,
             "balloon": 500,
-            "origination-fee": 2500.00,
-            "regular-monthly-payment": 1000.00,
+            "origination-fee": 2500,
+            "regular-monthly-payment": 1000,
             "requested-payment-frequency": "Monthly",
-            "total-amount-financed": 150000.00,
-            "base-rate": 5.24,
-            "loan-rate": 6.75,
-            "brokerage-inc-gst": 1500.00,
+            "total-amount-financed": 150000,
+            "base-rate": "5.24",
+            "loan-rate": "6.75",
+            "brokerage-inc-gst": 1500,
+            "settlement-date": null,
+            "case-created-date": null,
             "approval-date": "2020-02-02",
-            "total-income": 1500000.00,
-            "total-expenses": 100000.00,
-            "total-surplus": 50000.00,
-            "total-assets": 250000.00,
-            "total-liabilities": 25000.00,
-            "total-net-position": 3500.00,
+            "total-income": 1500000,
+            "total-expenses": 100000,
+            "total-surplus": 50000,
+            "total-assets": 250000,
+            "total-liabilities": 25000,
+            "total-net-position": 3500,
             "approval-conditions": "Sample Approval Conditions",
-            "settlement-docs-req": "Sample Settlement Docs Required"
+            "settlement-docs-req": "Sample Settlement Docs Required",
+            "created-at": "2021-02-08 03:50:35",
+            "updated-at": "2021-02-08 03:50:35"
         },
         "relationships": {
             "application": {
                 "data": {
                     "type": "applications",
                     "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/subs/1/relationships/application",
+                    "related": "https://tenant.domain.com.au/api/v1/subs/1/application"
                 }
             }
+        },
+        "links": {
+            "self": "https://tenant.domain.com.au/api/v1/subs/1"
         }
     }
 }
