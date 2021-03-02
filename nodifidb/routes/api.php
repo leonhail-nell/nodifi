@@ -143,7 +143,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('creator');
                     $relation->hasMany('users');
                     $relation->hasOne('group');
-                    $relation->hasOne('salesforce-case');
+                    $relation->hasOne('sub');
+                    $relation->hasOne('bid');
+                    $relation->hasMany('bid-lenders');
                 })->routes(function ($applications) {
                     // Proxies
                     if (!Helpers::isCLI()) {
@@ -288,6 +290,18 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('validations');
                 });
 
+                $api->resource('bids')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasMany('bid-lenders');
+                    $relation->hasMany('validations');
+                });
+
+                $api->resource('bid-lenders')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('bid');
+                    $relation->hasMany('validations');
+                });
+
             });
 
         // FLEX -----------------------------------------------------------------------------------------
@@ -351,7 +365,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('blocks');
             })->readOnly();
 
-            $api->resource('salesforce-cases')->relationships(function ($relation) {
+            $api->resource('subs')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasMany('validations');
             });

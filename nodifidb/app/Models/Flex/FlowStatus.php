@@ -13,7 +13,7 @@ class FlowStatus extends FlexModel
 
     protected $fillable = [
         'current_step',
-        'submitted'
+        'completed'
     ];
 
     protected $casts = [
@@ -21,7 +21,7 @@ class FlowStatus extends FlexModel
         'application_id'           => 'integer',
         'flow_id'                  => 'integer',
         'current_step'             => 'integer',
-        'submitted'                => 'integer',
+        'completed'                => 'integer',
         'created_at'               => 'datetime',
         'updated_at'               => 'datetime',
     ];
@@ -72,8 +72,8 @@ class FlowStatus extends FlexModel
         return 'flows.started';
     }
 
-    public function submittedEvent()
+    public function completedEvent()
     {
-        return 'flows.submitted';
+        return 'flows.completed';
     }
 }

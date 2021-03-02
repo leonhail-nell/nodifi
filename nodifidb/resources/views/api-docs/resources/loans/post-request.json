@@ -6,6 +6,7 @@
             "lead-loan-amount": 50000,
             "client-ideal-repayment": 300,
             "requested-payment-frequency": "Weekly",
+            "budgeted-payment-amount": 500,
             "quoted-lender-selection": "ANZ",
             "quoted-term-months": 12,
             "quoted-monthly-payments": 3,
@@ -25,7 +26,8 @@
             "requested-broker-fee": 2500,
             "requested-writing-rate": 30.00,
             "customer-discount-rate": 3.00,
-            "quoted-results": null
+            "quoted-results": null,
+            "finance-for-business-purposes": "No"
         },
         "relationships": {
             "application": {

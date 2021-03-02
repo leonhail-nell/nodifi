@@ -42,6 +42,18 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-bids',
+				'plural'         => "bids",
+				'singular'       => "bid",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-bid-lenders',
+				'plural'         => "bid-lenders",
+				'singular'       => "bid-lender",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-businesses',
 				'plural'         => "businesses",
 				'singular'       => "business",
@@ -126,6 +138,12 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-subs',
+				'plural'         => "subs",
+				'singular'       => "sub",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-users',
 				'plural'         => "users",
 				'singular'       => "user",
@@ -204,6 +222,14 @@ return [
 						'url'   => "resource-assets"
 					],
 					[
+						'label' => "Bids",
+						'url'   => "resource-bids"
+					],
+					[
+						'label' => "Bid Lenders",
+						'url'   => "resource-bid-lenders"
+					],
+					[
 						'label' => "Businesses",
 						'url'   => "resource-businesses"
 					],
@@ -250,6 +276,10 @@ return [
 					[
 						'label' => "References",
 						'url'   => "resource-references"
+					],
+					[
+						'label' => "Subs",
+						'url'   => "resource-subs"
 					],
 					[
 						'label' => "Users",
@@ -317,10 +347,15 @@ return [
 			],
 
 			'Loan' => [
-				'lead_purpose'                => 'lead_purposes',
-				'requested_payment_frequency' => 'limited_frequencies',
-				'sale_type'                   => 'sale_types',
-				'personal_loan_reason'        => 'personal_loan_reasons',
+				'lead_purpose'                  => 'lead_purposes',
+				'requested_payment_frequency'   => 'limited_frequencies',
+				'sale_type'                     => 'sale_types',
+				'personal_loan_reason'          => 'personal_loan_reasons',
+				'finance_for_business_purposes' => 'boolean'
+			],
+
+			'Occupancies' => [
+				'residential_situation'        => 'residential_situations'
 			],
 
 			'Person' => [

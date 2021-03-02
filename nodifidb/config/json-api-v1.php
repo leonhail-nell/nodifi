@@ -57,6 +57,8 @@ return [
         'applications'     => \App\Models\Application\Application::class,
         'approles'         => \App\Models\Application\Role::class,
         'assets'           => \App\Models\Application\Asset::class,
+        'bids'             => \App\Models\Application\Bid::class,
+        'bid-lenders'      => \App\Models\Application\BidLender::class,
         'boxes'            => \App\Models\Application\Box::class,
         'businesses'       => \App\Models\Application\Business::class,
         'expenses'         => \App\Models\Application\Expense::class,
@@ -92,8 +94,8 @@ return [
         'step-statuses' => \App\Models\Flex\StepStatus::class,
         'subscriptions' => \App\Models\Flex\Subscription::class,
 
-        // salesforce
-        'salesforce-cases'  =>  \App\Models\Salesforce\SalesforceCase::class,
+        // sub
+        'subs'  =>  \App\Models\Sub\Sub::class
     ],
 
     /*
