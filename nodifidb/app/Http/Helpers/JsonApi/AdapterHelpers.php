@@ -175,12 +175,12 @@ class AdapterHelpers
 
             })->pluck('id')->toArray();
 
-            if ($filteredIds)
-            {
-                $query->where(function($query) use ($filteredIds) {
-                    $query->whereIn('id', $filteredIds);
-                });
-            }
+            // * if no record is found with the value, we filter out a non existent ID
+            $filteredIds = $filteredIds ?: [-1];
+
+            $query->where(function($query) use ($filteredIds) {
+                $query->whereIn('id', $filteredIds);
+            });
         }
 
         // note: for debugging purposes, you can output the query string the filter generates with the code below:
