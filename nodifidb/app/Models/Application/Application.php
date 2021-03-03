@@ -505,12 +505,7 @@ class Application extends Model
 
     public function primaryApplicantId()
     {
-        return !is_null($this->primaryApplicant()) ? $this->primaryApplicant()->id : null;
-    }
-
-    public function primaryBusinessId()
-    {
-        return !is_null($this->primaryBusiness()) ? $this->primaryBusiness()->id : null;
+        return !is_null($this->primaryApplicant()) ? $this->primaryApplicant()->id : (!is_null($this->primaryBusiness()) ? $this->primaryBusiness()->id : null);
     }
 
     public function applicationType()
@@ -532,14 +527,13 @@ class Application extends Model
                     case "2-3" : return "Commercial - Partnership";
                                 break;
                     // is trust loan
-                    case "2-4" :  $trustee = $this->primaryBusiness()->part("Trustee")->child();
-
-                                if ($trustee->kind()->id == "4-2") {
+                    case "2-4" :  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
+                                if ($trustee->kind->id == "4-2") {
                                     // trustee is individual
                                     return "Commercial - Trust - Individual Trustee";
-                                } else if ($trustee->kind()->id == "5-2") {
+                                } else if ($trustee->kind->id == "5-2") {
                                     // trustee is business
-                                    return "Commercial - Trust - Company Trustree";
+                                    return "Commercial - Trust - Company Trustee";
                                 }
                                 break;
                     // is individual loan
@@ -582,12 +576,21 @@ class Application extends Model
 
     public function primaryApplicantType()
     {
-        return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'person' : 'business') : null;
+        return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'person' : 'business') :
+                (!is_null($this->primaryBusiness()) ? 'business' : null);
     }
 
     public function loanAmount()
     {
-        return $this->loan()->exists() ? $this->loan->lead_loan_amount : 0;
+        $total_loan_amount = 0;
+
+        if ($this->purchases()->count() != 0) {
+            foreach ($this->purchases()->get() as $purchase) {
+                $total_loan_amount += $purchase->required_loan_amount;
+            }
+        }
+
+        return $total_loan_amount;
     }
 
     public function getlastFlowStep()

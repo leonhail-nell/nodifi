@@ -25,31 +25,26 @@ class JsonApiController extends JAC
             'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
     ];
 
-
     // runs this before the record is created
     protected function creating($request) {
         $this->validateFamRelationship($request);
         $this->runRequestValidations($request);
-        $this->runRequestCalculations($request);
     }
 
     // runs this before the record is updated
     protected function updating($record, $request) {
         $this->validateFamRelationship($request);
         $this->runRequestValidations($request);
-        $this->runCalculations($record, $request);
     }
 
     // runs this after the record is created
     protected function created($record, $request) {
         $this->runValidations($record, $request);
-        $this->runCalculations($record, $request);
     }
 
     // runs this after the record is updated
     protected function updated($record, $request) {
         $this->runValidations($record, $request);
-        $this->runCalculations($record, $request);
     }
 
     // for fetching of specific record in a resource
@@ -115,18 +110,6 @@ class JsonApiController extends JAC
         ]);
 
         throw new JsonApiException($error, 422);
-    }
-
-    private function runRequestCalculations($request)
-    {
-        $calculate = config('models.calculate');
-        $resource = $request->getResourceType();
-
-        $allowedResources = CalculationEngine::getCalculableResources();
-
-        if (!isset($calculate) || !in_array($resource, $allowedResources)) return;
-
-        CalculationEngine::calculateValuesInRequest($request);
     }
 
     private function validateFamRelationship($request)

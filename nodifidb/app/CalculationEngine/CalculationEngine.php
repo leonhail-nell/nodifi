@@ -87,34 +87,7 @@ abstract class CalculationEngine
         $calculation->application_type       = $record->applicationType();
         $calculation->loan_type              = $record->loanType();
         $calculation->loan_amount            = $record->loanAmount();
-        $calculation->primary_applicant_id   = $record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId();
-        $calculation->primary_applicant_type = $record->primaryApplicantType();
-        $calculation->application()->associate($record);
-        $calculation->save();
-
-        return $calculation;
-    }
-
-    public static function calculateValuesInRequest($request)
-    {
-        $resource = new JsonApiRequestResource($request);
-        $resourceType = $resource->type();
-
-        // Get the eloquent model of the resources we want to calculate.
-        $eloquentClass = Resources::getClass($resourceType);
-
-        $record = $eloquentClass::where('id', $resource->id())->first();
-        $record = $resourceType == 'applications' ? $record : $record->application()->first();
-
-        // Delete existing calculation for this resource/record.
-        self::deleteCalculation($record);
-
-        // Create a calculation record in the database.
-        $calculation = new Calculation();
-        $calculation->application_type       = $record->applicationType();
-        $calculation->loan_type              = $record->loanType();
-        $calculation->loan_amount            = $record->loanAmount();
-        $calculation->primary_applicant_id   = $record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId();
+        $calculation->primary_applicant_id   = $record->primaryApplicantId();
         $calculation->primary_applicant_type = $record->primaryApplicantType();
         $calculation->application()->associate($record);
         $calculation->save();

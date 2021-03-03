@@ -24,11 +24,11 @@ class Calculation
     {
         $method = $request->method();
 
-        $isAllowedMethod = in_array($method, ['POST', 'PATCH', 'GET']);
+        $isAllowedMethod = in_array($method, ['GET']);
         $isCalculate = $request->has('calculate');
 
-        if (!$isAllowedMethod) {
-            abort(400, "Template query is not allowed for $method requests");
+        if (!$isAllowedMethod && $isCalculate) {
+            abort(400, "Calculate query is not allowed for $method requests");
         }
 
         if ($isAllowedMethod && $isCalculate) {
