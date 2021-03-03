@@ -80,6 +80,8 @@ abstract class CalculationEngine
 
         $record = $eloquentClass::where('id', $resourceId)->first();
 
+        $record = $resource == 'applications' ? $record : $record->application()->first();
+
         // Create a calculation record in the database.
         $calculation = new Calculation();
         $calculation->application_type       = $record->applicationType();
@@ -96,14 +98,16 @@ abstract class CalculationEngine
     public static function calculateValuesInRequest($request)
     {
         $resource = new JsonApiRequestResource($request);
+        $resourceType = $resource->type();
 
         // Get the eloquent model of the resources we want to calculate.
-        $eloquentClass = Resources::getClass($resource->type());
+        $eloquentClass = Resources::getClass($resourceType);
 
         $record = $eloquentClass::where('id', $resource->id())->first();
+        $record = $resourceType == 'applications' ? $record : $record->application()->first();
 
         // Delete existing calculation for this resource/record.
-        self::deleteCalculation($record, $resource->type());
+        self::deleteCalculation($record);
 
         // Create a calculation record in the database.
         $calculation = new Calculation();
@@ -121,12 +125,9 @@ abstract class CalculationEngine
     /**
      * Deletes calculation related to an application, resource, or record.
      */
-    private static function deleteCalculation(Application $application, string $resource = '')
+    private static function deleteCalculation(Application $application)
     {
-        $model = Resources::getClass($resource);
-
-        Calculation::where('application_id', $application->id)
-            ->delete();
+        Calculation::where('application_id', $application->id)->delete();
     }
 
     public static function getCalculableResources()
