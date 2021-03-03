@@ -37,7 +37,7 @@ class JsonApiController extends JAC
     protected function updating($record, $request) {
         $this->validateFamRelationship($request);
         $this->runRequestValidations($request);
-        $this->runRequestCalculations($request);
+        $this->runCalculations($record, $request);
     }
 
     // runs this after the record is created
@@ -119,9 +119,14 @@ class JsonApiController extends JAC
 
     private function runRequestCalculations($request)
     {
-        if ($request->query('calculate')) {
-            CalculationEngine::calculateValuesInRequest($request);
-        }
+        $calculate = config('models.calculate');
+        $resource = $request->getResourceType();
+
+        $allowedResources = CalculationEngine::getCalculableResources();
+
+        if (!isset($calculate) || !in_array($resource, $allowedResources)) return;
+
+        CalculationEngine::calculateValuesInRequest($request);
     }
 
     private function validateFamRelationship($request)

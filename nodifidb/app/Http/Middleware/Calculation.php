@@ -22,15 +22,19 @@ class Calculation
 
     private function checkForCalculation($request)
     {
-        $isAllowedMethod = in_array($request->method(), ['POST', 'PATCH', 'GET']);
+        $method = $request->method();
+
+        $isAllowedMethod = in_array($method, ['POST', 'PATCH', 'GET']);
         $isCalculate = $request->has('calculate');
+
+        if (!$isAllowedMethod) {
+            abort(400, "Template query is not allowed for $method requests");
+        }
 
         if ($isAllowedMethod && $isCalculate) {
             config([
-                'models.calculate' => 1 // # sets type of calculate. Currently, we only have for the whole application
+                'models.calculate' => 1
             ]);
         }
-
-        return;
     }
 }

@@ -57,12 +57,6 @@
                     }
                 ]
             },
-            "calculation": {
-                "data": {
-                    "type": "calculations",
-                    "id": "1"
-                }
-            },
             "expenses": {
                 "data": [
                     {

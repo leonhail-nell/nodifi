@@ -7,6 +7,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Calculation;
 use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
 use Illuminate\Support\Facades\Config;
+use App\Http\Helpers\JsonApi\Resources;
 
 abstract class CalculationEngine
 {
@@ -71,36 +72,23 @@ abstract class CalculationEngine
     {
         Log::debug('in CalculationEngine::calculateValuesInResource(' . $application->id . ', ' . $resource . ', ' . $resourceId . ')');
 
+        // Delete existing calculation for this resource/record.
+        self::deleteCalculation($application, $resource);
+
         // Get the eloquent model of the resources we want to calculate.
-        $eloquentClass = self::getEloquentClass($resource);
+        $eloquentClass = Resources::getClass($resource);
 
         $record = $eloquentClass::where('id', $resourceId)->first();
 
-        if (isset($record->calculation)) {
-
-            // Update a calculation record in the database.
-            $calculation = Calculation::where('application_id', $record->id)->first();
-            $calculation->application_type       = $record->calculation->application_type;
-            $calculation->loan_type              = $record->calculation->loan_type;
-            $calculation->loan_amount            = $record->calculation->loan_amount;
-            $calculation->primary_applicant_id   = $record->calculation->primary_applicant_id;
-            $calculation->primary_applicant_type = $record->calculation->primary_applicant_type;
-            $calculation->application()->associate($record);
-            $calculation->save();
-
-        } else {
-
-            // Create a calculation record in the database.
-            $calculation = new Calculation();
-            $calculation->application_type       = $record->applicationType();
-            $calculation->loan_type              = $record->loanType();
-            $calculation->loan_amount            = $record->loanAmount();
-            $calculation->primary_applicant_id   = $record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId();
-            $calculation->primary_applicant_type = $record->primaryApplicantType();
-            $calculation->application()->associate($record);
-            $calculation->save();
-
-        }
+        // Create a calculation record in the database.
+        $calculation = new Calculation();
+        $calculation->application_type       = $record->applicationType();
+        $calculation->loan_type              = $record->loanType();
+        $calculation->loan_amount            = $record->loanAmount();
+        $calculation->primary_applicant_id   = $record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId();
+        $calculation->primary_applicant_type = $record->primaryApplicantType();
+        $calculation->application()->associate($record);
+        $calculation->save();
 
         return $calculation;
     }
@@ -110,55 +98,35 @@ abstract class CalculationEngine
         $resource = new JsonApiRequestResource($request);
 
         // Get the eloquent model of the resources we want to calculate.
-        $eloquentClass = self::getEloquentClass($resource->type());
+        $eloquentClass = Resources::getClass($resource->type());
 
         $record = $eloquentClass::where('id', $resource->id())->first();
 
-        if (isset($record->calculation)) {
+        // Delete existing calculation for this resource/record.
+        self::deleteCalculation($record, $resource->type());
 
-            // Update a calculation record in the database.
-            $calculation = Calculation::where('application_id', $record->id)->first();
-            $calculation->application_type       = $record->calculation->application_type;
-            $calculation->loan_type              = $record->calculation->loan_type;
-            $calculation->loan_amount            = $record->calculation->loan_amount;
-            $calculation->primary_applicant_id   = $record->calculation->primary_applicant_id;
-            $calculation->primary_applicant_type = $record->calculation->primary_applicant_type;
-            $calculation->application()->associate($record);
-            $calculation->save();
-
-        } else {
-
-            // Create a calculation record in the database.
-            $calculation = new Calculation();
-            $calculation->application_type       = $record->applicationType();
-            $calculation->loan_type              = $record->loanType();
-            $calculation->loan_amount            = $record->loanAmount();
-            $calculation->primary_applicant_id   = $record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId();
-            $calculation->primary_applicant_type = $record->primaryApplicantType();
-            $calculation->application()->associate($record);
-            $calculation->save();
-
-        }
+        // Create a calculation record in the database.
+        $calculation = new Calculation();
+        $calculation->application_type       = $record->applicationType();
+        $calculation->loan_type              = $record->loanType();
+        $calculation->loan_amount            = $record->loanAmount();
+        $calculation->primary_applicant_id   = $record->isConsumer() ? $record->primaryApplicantId() : $record->primaryBusinessId();
+        $calculation->primary_applicant_type = $record->primaryApplicantType();
+        $calculation->application()->associate($record);
+        $calculation->save();
 
         return $calculation;
     }
 
     /**
-     * Attempts to find the eloquent model for the given resource using
-     * the json api config.
+     * Deletes calculation related to an application, resource, or record.
      */
-    private static function getEloquentClass(string $resource): string
+    private static function deleteCalculation(Application $application, string $resource = '')
     {
-        Log::debug('Eloquent class for resource ' . $resource . ': ' . Config::get('json-api-v1.resources.' . $resource));
-        $eloquentClass = Config::get('json-api-v1.resources.' . $resource);
+        $model = Resources::getClass($resource);
 
-        if (class_exists($eloquentClass)) {
-            Log::debug('Eloquent class exists.');
-            return $eloquentClass;
-        } else {
-            Log::debug('Eloquent class does not exist.');
-            return '';
-        }
+        Calculation::where('application_id', $application->id)
+            ->delete();
     }
 
     public static function getCalculableResources()

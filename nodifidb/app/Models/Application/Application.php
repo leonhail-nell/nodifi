@@ -486,7 +486,7 @@ class Application extends Model
         return $primaryApplicant;
     }
 
-    // the same as the primary applicant, instead of a person, the business is the applicant
+    // the same as the primary applicant, instead of a person, the business is the primary applicant
 
     public function primaryBusiness()
     {
@@ -516,42 +516,49 @@ class Application extends Model
     public function applicationType()
     {
         if ($this->isConsumer()) {
-            if (!is_null($this->people()) && $this->people()->count() > 1) {
+            if ($this->people()->exists() && $this->people()->count() > 1) {
                 return "Consumer - Joint";
-            } else if (!is_null($this->people()) && $this->people()->count() == 1) {
+            } else if ($this->people()->exists() && $this->people()->count() == 1) {
                 return "Consumer - Individual";
             }
+            // ! is consumer but no applicant
             return null;
         } else if ($this->isCommercial()) {
-            switch ($this->loan()->kind()->id) {
-                // is commercial loan
-                case "2-2" : return "Commercial - Company";
-                            break;
-                case "2-3" : return "Commercial - Partnership";
-                            break;
-                // is trust loan
-                case "2-4" :  $trustee = $this->primaryBusiness()->part("Trustee")->child();
+            if ($this->loan()->exists() && $this->loan()->first()->kind()->exists()) {
+                switch ($this->loan()->first()->kind->id) {
+                    // is commercial loan
+                    case "2-2" : return "Commercial - Company";
+                                break;
+                    case "2-3" : return "Commercial - Partnership";
+                                break;
+                    // is trust loan
+                    case "2-4" :  $trustee = $this->primaryBusiness()->part("Trustee")->child();
 
-                            if ($trustee->kind()->id == "4-2") {
-                                // trustee is individual
-                                return "Commercial - Trust - Individual Trustee";
-                            } else if ($trustee->kind()->id == "5-2") {
-                                // trustee is business
-                                return "Commercial - Trust - Company Trustree";
-                            }
-                            break;
-                // is individual loan
-                case "2-5" : return "Commercial - PAYG Chattel Mortgage";
-                            break;
-                case "2-6" : return "Commercial - Sole Trader";
-                            break;
+                                if ($trustee->kind()->id == "4-2") {
+                                    // trustee is individual
+                                    return "Commercial - Trust - Individual Trustee";
+                                } else if ($trustee->kind()->id == "5-2") {
+                                    // trustee is business
+                                    return "Commercial - Trust - Company Trustree";
+                                }
+                                break;
+                    // is individual loan
+                    case "2-5" : return "Commercial - PAYG Chattel Mortgage";
+                                break;
+                    case "2-6" : return "Commercial - Sole Trader";
+                                break;
+                }
+            } else {
+                // ! is commercial but no loan or kind in loan present
+                return null;
             }
         }
     }
 
     public function isCommercial()
     {
-        return $this->loan->finance_for_business_purposes == "Yes" ? true : false;
+        // ! will return false if no loan is present
+        return $this->loan()->exists() ? ($this->loan->finance_for_business_purposes == "Yes" ? true : false) : false;
     }
 
     public function isConsumer()
@@ -561,7 +568,7 @@ class Application extends Model
 
     public function loanType()
     {
-        if ($this->purchases()->count() == 0) {
+        if ($this->purchases()->doesntExist()) {
             if ($this->isConsumer()) {
                 return "Unsecured Personal Loan";
             } else if ($this->isCommercial()) {
@@ -570,7 +577,7 @@ class Application extends Model
         }
         return "Asset Finance";
 
-        // Note: will add support for property finance in the future
+        // ! Note: will add support for property finance in the future
     }
 
     public function primaryApplicantType()
@@ -580,14 +587,7 @@ class Application extends Model
 
     public function loanAmount()
     {
-        $total_loan_amount = 0;
-
-        if ($this->purchases()->count() != 0) {
-            foreach ($this->purchases()->get() as $purchase) {
-                $total_loan_amount += $purchase->required_loan_amount;
-            }
-        }
-        return $total_loan_amount;
+        return $this->loan()->exists() ? $this->loan->lead_loan_amount : 0;
     }
 
     public function getlastFlowStep()
