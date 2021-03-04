@@ -872,4 +872,28 @@ return array(
             "rule" => "nullable"
         ]
     ],
+    [
+        "id" => "70",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-29", // finance_for_business_purposes
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
+        ]
+    ],
+    [
+        "id" => "71",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-29", // finance_for_business_purposes
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ]
 );

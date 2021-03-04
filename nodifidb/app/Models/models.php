@@ -56,8 +56,8 @@ $resources = [
         'step-statuses' => ['StepStatus'  , 'step_statuses', '35'],
         'subscriptions' => ['Subscription', null, '36'],
     ],
-    'App\Models\Salesforce' => [
-        'salesforce-cases' => ['SalesforceCase'  , 'salesforce_cases', '37']
+    'App\Models\Sub' => [
+        'subs' => ['Sub'  , null, '37']
     ],
 ];
 

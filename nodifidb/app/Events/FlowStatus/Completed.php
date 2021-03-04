@@ -2,7 +2,7 @@
 
 namespace App\Events\FlowStatus;
 
-class Submitted
+class Completed
 {
 
     public $flowStatus;

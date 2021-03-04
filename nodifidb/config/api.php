@@ -49,8 +49,8 @@ return [
 			],
 			[
 				'page'           => 'resource-bid-lenders',
-				'plural'         => "bid lenders",
-				'singular'       => "bid lender",
+				'plural'         => "bid-lenders",
+				'singular'       => "bid-lender",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
@@ -135,6 +135,12 @@ return [
 				'page'           => 'resource-references',
 				'plural'         => "references",
 				'singular'       => "reference",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-subs',
+				'plural'         => "subs",
+				'singular'       => "sub",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
@@ -272,6 +278,10 @@ return [
 						'url'   => "resource-references"
 					],
 					[
+						'label' => "Subs",
+						'url'   => "resource-subs"
+					],
+					[
 						'label' => "Users",
 						'url'   => "resource-users"
 					],
@@ -337,10 +347,15 @@ return [
 			],
 
 			'Loan' => [
-				'lead_purpose'                => 'lead_purposes',
-				'requested_payment_frequency' => 'limited_frequencies',
-				'sale_type'                   => 'sale_types',
-				'personal_loan_reason'        => 'personal_loan_reasons',
+				'lead_purpose'                  => 'lead_purposes',
+				'requested_payment_frequency'   => 'limited_frequencies',
+				'sale_type'                     => 'sale_types',
+				'personal_loan_reason'          => 'personal_loan_reasons',
+				'finance_for_business_purposes' => 'boolean'
+			],
+
+			'Occupancies' => [
+				'residential_situation'        => 'residential_situations'
 			],
 
 			'Person' => [

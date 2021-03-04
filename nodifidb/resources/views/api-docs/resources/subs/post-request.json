@@ -1,7 +1,6 @@
 {
     "data": {
-        "type": "salesforce-cases",
-        "id": "1",
+        "type": "subs",
         "attributes": {
             "account-name": "Sample Account",
             "application-type": "Individual Application",

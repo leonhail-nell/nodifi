@@ -89,7 +89,7 @@ class Application extends Model
             'flowStatuses'   => 'flow-statuses',
             'stepStatuses'   => 'step-statuses',
             'parts'          => null,
-            'salesforceCase' => 'salesforce-case',
+            'sub'            => null,
             'bid'            => null,
             'bidLenders'     => 'bid-lenders'
         ];
@@ -261,9 +261,9 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
-    public function salesforceCase()
+    public function sub()
     {
-        return $this->hasOne('\App\Models\Salesforce\SalesforceCase');
+        return $this->hasOne('\App\Models\Sub\Sub');
     }
 
     public function bid()
@@ -553,24 +553,24 @@ class Application extends Model
 
     public function scopeGuestApps($query)
     {
-        $authUser = Auth::user();
+        // $authUser = Auth::user();
 
-        $filterUsers = function($query) use ($authUser)
-        {
-            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+        // $filterUsers = function($query) use ($authUser)
+        // {
+        //     $authUserGroups = $authUser->groups()->pluck('id')->toArray();
 
-            $groupFilter = function ($query) use ($authUserGroups) {
-                $query->whereIn('id', $authUserGroups);
-            };
+        //     $groupFilter = function ($query) use ($authUserGroups) {
+        //         $query->whereIn('id', $authUserGroups);
+        //     };
 
-            $query->whereHas('group', $groupFilter);
-        };
+        //     $query->whereHas('group', $groupFilter);
+        // };
 
         /**
          * note:
          * * when function - https://laravel.com/docs/6.x/queries#conditional-clauses
          */
-        return $query->doesntHave('users')->when($authUser, $filterUsers);
+        return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
     }
 
     public static function filterToLevel($authUser, $query, $hasBasePermission)
