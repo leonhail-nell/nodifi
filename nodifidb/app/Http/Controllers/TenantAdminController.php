@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Flex\Flow;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redirect;
+use Laravel\Passport\Passport;
 
 class TenantAdminController extends Controller
 {
@@ -122,7 +123,9 @@ class TenantAdminController extends Controller
 
         $this->refreshAndSeed($uuid);
 
-        return;
+        $response = config('app.env') == 'local' ? [ 'client_secret' => Passport::client()->first()->secret ] : [ 'message' => 'Only available for local environments' ];
+
+        return response()->json($response);
     }
 
     /**
