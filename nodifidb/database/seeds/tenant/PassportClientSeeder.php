@@ -8,7 +8,11 @@ use Laravel\Passport\Passport;
 
 abstract class PassportClientSeeder extends Seeder
 {
-    const DEFAULT_PASSWORD_GRANT_CLIENT = 'app';
+    const DEFAULT_PASSWORD_GRANT_CLIENTS = [
+        'app',
+        'workato',
+        'nodifi-cloud',
+    ];
 
     protected $redirect = 'http://localhost';
 
@@ -16,7 +20,7 @@ abstract class PassportClientSeeder extends Seeder
     {
         $clientRepository = new ClientRepository();
 
-        $clients = array_merge([self::DEFAULT_PASSWORD_GRANT_CLIENT], $this->clients());
+        $clients = array_merge(self::DEFAULT_PASSWORD_GRANT_CLIENTS, $this->clients());
 
         foreach($clients as $name)
         {
