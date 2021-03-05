@@ -1,0 +1,29 @@
+{
+    "data": {
+        "type": "leads",
+        "attributes": {
+            "finance-for-business-purposes": "No",
+            "applicant-1-first-name": "Juan",
+            "applicant-1-middle-name": "Miguel",
+            "applicant-1-last-name": "Luna",
+            "applicant-1-email": "juanmiguellunasample@example.com",
+            "applicant-1-mobile": "034242342",
+            "applicant-1-other-phone": "0646464",
+            "notes": "Sample Notes."
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "{{application_id}}"
+                }
+            },
+            "kind": {
+                "data": {
+                    "type": "kinds",
+                    "id": "41-3"
+                }
+            }
+        }
+    }
+}

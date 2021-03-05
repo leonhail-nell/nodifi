@@ -43,6 +43,7 @@ $resources = [
         'events'            => ['Event'           ,  null, null],
         'bids'              => ['Bid'             ,  null, '38'],
         'bid-lenders'       => ['BidLender'       ,  'bid_lenders', '39'],
+        'leads'             => ['Lead'            ,  null, '41']
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],

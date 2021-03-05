@@ -43,6 +43,13 @@
                     "related": "http://tenant.domain.com/api/v1/kinds/2-2/assets"
                 }
             },
+            "leads": {
+                "data": [],
+                "links": {
+                    "self": "http://tenant.domain.com/api/v1/kinds/2-2/relationships/leads",
+                    "related": "http://tenant.domain.com/api/v1/kinds/2-2/leads"
+                }
+            },
             "liabilities": {
                 "data": [],
                 "links": {

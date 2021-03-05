@@ -64,6 +64,7 @@ return [
         'expenses'         => \App\Models\Application\Expense::class,
         'fields'           => \App\Models\Application\Field::class,
         'groups'           => \App\Models\Application\Group::class,
+        'leads'            => \App\Models\Application\Lead::class,
         'incomes'          => \App\Models\Application\Income::class,
         'liabilities'      => \App\Models\Application\Liability::class,
         'loans'            => \App\Models\Application\Loan::class,

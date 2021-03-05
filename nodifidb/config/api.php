@@ -90,6 +90,12 @@ return [
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
+				'page'           => 'resource-leads',
+				'plural'         => "leads",
+				'singular'       => "lead",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-liabilities',
 				'plural'         => "liabilities",
 				'singular'       => "liability",
@@ -248,6 +254,10 @@ return [
 					[
 						'label' => "Kinds",
 						'url'   => "resource-kinds"
+					],
+					[
+						'label' => "Leads",
+						'url'   => "resource-leads"
 					],
 					[
 						'label' => "Liabilities",
