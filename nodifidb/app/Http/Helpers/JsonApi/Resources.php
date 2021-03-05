@@ -95,6 +95,15 @@ class Resources
             $exclude[] = 'id';
         }
 
+        // special exclusion
+        if ($name == 'calculations') {
+            foreach ($exclude as $key => $value) {
+                if ($value == 'primary_applicant_id') {
+                    unset($exclude[$key]);
+                }
+            }
+        }
+
         $fields = array_filter($fields, function($field) use ($exclude) {
             return !in_array($field, $exclude);
         }, ARRAY_FILTER_USE_KEY);

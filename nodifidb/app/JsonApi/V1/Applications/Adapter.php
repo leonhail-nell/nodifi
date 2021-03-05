@@ -181,4 +181,9 @@ class Adapter extends BaseAdapter
     {
         return $this->hasManyThrough();
     }
+
+    protected function calculation()
+    {
+        return $this->hasOne();
+    }
 }

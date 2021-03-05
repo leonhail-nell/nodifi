@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Models\Application;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Calculation extends Model
+{
+    // No mass assignment.
+    protected $fillable = [];
+
+    protected $casts = [
+        'application_id'         => 'integer',
+        'application_type'       => 'string',
+        'loan_type'              => 'string',
+        'loan_amount'            => 'double',
+        'primary_applicant_id'   => 'integer',
+        'primary_applicant_type' => 'string',
+        'created_at'             => 'datetime',
+        'updated_at'             => 'datetime'
+    ];
+
+    static $excludeFromSchemaAttributes = [];
+
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'calculation_id';
+
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
+    public function getRelated()
+    {
+        return [
+            'application'    => null
+        ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
+    public function application()
+    {
+        return $this->belongsTo('\App\Models\Application\Application');
+    }
+
+    public static function foreignKeyName()
+    {
+        return Calculation::FOREIGN_KEY_NAME;
+    }
+}

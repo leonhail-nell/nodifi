@@ -60,6 +60,12 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-calculations',
+				'plural'         => "calculations",
+				'singular'       => "calculation",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
 				'page'           => 'resource-expenses',
 				'plural'         => "expenses",
 				'singular'       => "expense",
@@ -172,6 +178,12 @@ return [
 						'label' => "Resources",
 						'url'   => "resources",
 					],
+/*
+					[
+						'label' => "Attributes",
+						'url'   => "attributes",
+					],
+*/
 					[
 						'label' => "Relationships",
 						'url'   => "relationships",
@@ -191,6 +203,10 @@ return [
 					[
 						'label' => "Templates",
 						'url'   => "templates",
+					],
+					[
+						'label' => "Calculating",
+						'url'   => "calculating",
 					],
 
 				]
@@ -232,6 +248,10 @@ return [
 					[
 						'label' => "Businesses",
 						'url'   => "resource-businesses"
+					],
+					[
+						'label' => "Calculations",
+						'url'   => "resource-calculations"
 					],
 					[
 						'label' => "Expenses",
@@ -316,6 +336,11 @@ return [
 
 			'Assets' => [
 				'financial_institution' => 'financial_institutions',
+			],
+
+			'Calculations' => [
+				'application_type' => 'application_types',
+				'loan_type'		   => 'loan_types'
 			],
 
 			'Businesses' => [

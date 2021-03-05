@@ -13,19 +13,19 @@
 		<div class="item-content">
 
 			<h4>Filtering by Attribute</h4>
-			
+
 			<p>Requests can be filtered using the <code>filter</code> query e.g. <strong>get</strong> <code>assets?filter[{attribute}]={value}</code>. You can also filter for multiple attributes e.g. <strong>get</strong> <code>assets?filter[{attribute1}]={value1}&filter[{attribute2}]={value2}</code></p>
 
 			<h4>Filtering by Related Records</h4>
-			
+
 			<p>Requests can be filtered by related records e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id}</code>. You can filter by multiple relationships (just like attributes) and for multiple records in each relationship using comma separated values e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id},{related record id},{related record id}</code>.</p>
-			
+
 			<h4>Filtering by Attributes on Related Record</h4>
-			
+
 			<p>Requests can be filtered by attributes on related records e.g. <strong>get</strong> <code>assets?filter[{relationship}][{attribute}]={value}</code>.</p>
-			
+
 			<h4>Logical Filtering</h4>
-			
+
 			<p class="mb-3">Requests can also be filtered using logical conditions. Following the usual filter query, <code> resource?filter[{attribute}]=[condition(s)] </code> where <strong>condition(s)</strong> can be: </p>
 
 			<ul>
