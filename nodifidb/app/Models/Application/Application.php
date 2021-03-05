@@ -263,7 +263,7 @@ class Application extends Model
 
     public function sub()
     {
-        return $this->hasOne('\App\Models\Sub\Sub');
+        return $this->hasOne('\App\Models\Application\Sub');
     }
 
     public function bid()

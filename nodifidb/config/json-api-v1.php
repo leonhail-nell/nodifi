@@ -81,6 +81,7 @@ return [
         'visas'            => \App\Models\Application\Visa::class,
         'organisations'    => \App\Models\Application\Organisation::class,
         'themes'           => \App\Models\Application\Theme::class,
+        'subs'             => \App\Models\Application\Sub::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
@@ -93,9 +94,6 @@ return [
         'steps'         => \App\Models\Flex\Step::class,
         'step-statuses' => \App\Models\Flex\StepStatus::class,
         'subscriptions' => \App\Models\Flex\Subscription::class,
-
-        // sub
-        'subs'  =>  \App\Models\Sub\Sub::class
     ],
 
     /*

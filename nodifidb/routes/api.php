@@ -302,6 +302,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('validations');
                 });
 
+                $api->resource('subs')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasMany('validations');
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------
@@ -364,11 +368,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('subscriptions')->relationships(function ($relation) {
                 $relation->hasMany('blocks');
             })->readOnly();
-
-            $api->resource('subs')->relationships(function ($relation) {
-                $relation->hasOne('application');
-                $relation->hasMany('validations');
-            });
         });
     });
 });
