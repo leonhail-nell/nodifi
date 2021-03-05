@@ -21,7 +21,7 @@ class Debug
      */
     public function handle($request, Closure $next)
     {
-        if (config('app.debug') && $request->has('debug'))
+        if ((config('app.debug') || config('app.env') == 'local') && $request->has('debug'))
         {
             config([
                 'debug.code' => $request->debug

@@ -4,6 +4,7 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Schema;
 
 class AdapterHelpers
 {
@@ -128,19 +129,61 @@ class AdapterHelpers
     {
         $related = Resources::getRelatedAliases($resourceType);
         $resource = Resources::getClass($resourceType);
+        $fields = Resources::getSchemaFields($resourceType);
 
-        foreach ($filters as $relationship => $id)
+        foreach ($filters as $relationship => $data)
         {
             if (!array_key_exists($relationship, $related)) continue;
 
-            $id = str_contains($id, ',') ? explode(',', $id) : [$id];
             $relationship = $related[$relationship];
 
-            $filteredIds = $resource::whereHas($relationship, function($query) use ($id) {
-                $query->whereIn('id', $id);
+            /**
+             * note:
+             * * $data can return as either:
+             *
+             * * 1) a string (from filter[relationship]=value) OR
+             * * 2) an array (from filter[relationship][field]=value)
+             *
+             * * if an array, $data's content is [field => value].
+             */
+
+            if (is_array($data))
+            {
+                $field = array_keys($data);
+
+                $field = array_pop($field);
+                $values = array_pop($data);
+            }
+            else {
+
+                $field = 'id';
+                $values = $data;
+            }
+
+            // * if our value contains multiple items, we explode that
+            $values = str_contains($values, ',') ? explode(',', $values) : [$values];
+
+            $filteredIds = $resource::whereHas($relationship, function($query) use ($field, $values)
+            {
+                $table = $query->getModel()->getTable();
+
+                if (!in_array($field, Schema::getColumnListing($table))) {
+                    abort(400, "Related field [$field] does not exist");
+                }
+
+                $query->whereIn($field, $values);
+
             })->pluck('id')->toArray();
 
-            $query->whereIn('id', $filteredIds);
+            // * if no record is found with the value, we filter out a non existent ID
+            $filteredIds = $filteredIds ?: [-1];
+
+            $query->where(function($query) use ($filteredIds) {
+                $query->whereIn('id', $filteredIds);
+            });
         }
+
+        // note: for debugging purposes, you can output the query string the filter generates with the code below:
+        debug('filterRelationships', Str::replaceArray('?', $query->getBindings(), $query->toSql()));
     }
 }
