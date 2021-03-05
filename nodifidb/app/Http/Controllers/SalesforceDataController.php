@@ -27,14 +27,15 @@ class SalesforceDataController extends Controller
             ];
     }
 
-    public static function fetchBrokerContactById($mercury_id)
+    public static function fetchBrokerContactById($email)
     {
 
         $query_input_data = array(
             'object' => 'Relationship__c',
             'fields_list' => self::getBrokerContactFieldList(),
             'conditions' => [
-                "Partner_Contact_Reference_Number1__c='$mercury_id'",
+                "Active__c = true",
+                "Contact_Email1__c='$email'"
             ],
         );
 

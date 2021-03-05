@@ -13,17 +13,7 @@ use DateTime;
 
 trait BidPDF
 {
-    public function __construct()
-    {
-        $this->loan             = $this->application->loan()->first();
-        $this->purchases        = $this->application->purchases()->get();
-        
-        $this->primaryApplicant = $this->application->primaryApplicant();
-        
-        
-
-    }
-
+    
     private static function getAddress($address)
     {
         return $address->street_number . ' ' .
@@ -124,41 +114,56 @@ trait BidPDF
         return $return_data;
     }
      
-    // public static function getExpenses($application)
-    // {
-    //     $person = $application->primaryApplicant();
-    //     $expenses = $people->expenses()->get();
-    //     $return_data = array();
-    //     $total_expense = 0;
+    public static function getExpenses($application)
+    {
+        $people = $application->people()->get();
         
-    //     foreach ($expenses as $key => $expense) {
+        $return_data = array();
+        $total_expense = 0;
+        
+        foreach ($people as $person) {
             
-    //         $expenses['Food & Clothing']       = $expense->living_food_and_clothing;
-    //         $expenses['Transport']             = $expense->living_transport;
-    //         $expenses['Utilities & Rates']     = $expense->living_utilities_and_rates;
-    //         $expenses['Lifestyle']             = $expense->living_lifestyle;
-    //         $expenses['TV & Communications']   = $expense->living_tv_and_communications;
-    //         $expenses['Child Care Fees']       = $expense->living_child_care_fees;
-    //         $expenses['Family Maintenance']    = $expense->living_family_maintenance;
-    //         $expenses['Insurance']             = $expense->living_insurance;
-    //         $expenses['Education']             = $expense->living_education;
-    //         $expenses['Other Living Expense']  = $expense->living_other_living_expense;
+            $applicantName = $person->first_name;
+            $return_data[$applicantName] = array();
+            $expenses = $person->expenses()->get();
             
-    //         $exp[$expense->expense_group] = [
-    //             "Type"      => $key,
-    //             "Ownership" => self::getOwnership($application),
-    //             "Frequency" => "Monthly",
-    //             "Amount"    => "$ ".number_format($expense,2)
-    //         ];
-    //         $total_expense += $expense;
-    //         array_push($return_data,$exp);
-    //     }
+            $mergedExpenses = self::getSumLivingExpensesData($expenses->toArray());
+            
+            foreach ($mergedExpenses as $key => $value) {
+                $exp = [
+                    "Type"      => $key,
+                    "Ownership" => self::getOwnership($application),
+                    "Frequency" => "Monthly",
+                    "Amount"    => "$ ".number_format($value,2)
+                ];
+                $total_expense += $value;
+                array_push($return_data[$applicantName],$exp);
+            }
+            
+            $return_data[$applicantName]['Monthly Total'] = "$ ".number_format($total_expense,2);
+        }
         
-    //     $return_data['Monthly Total'] = "$ ".number_format($total_expense,2);
+        return $return_data;
         
-    //     return $return_data;
+    }
+    
+    private static function getSumLivingExpensesData($expenses){
         
-    // }
+        $data = array();
+        $excluded_field = ['id','created_at','updated_at','application_id','address_id','kind_id','expense_group','payment_amount','payment_frequency','financial_institution','other_institution','to_be_paid_out','pivot','expenseable_id','expense_id','expenseable_type'];
+        
+        array_walk_recursive($expenses, function($item, $key) use (&$data, &$excluded_field){
+            if( !in_array($key,$excluded_field) ){
+                $key = self::sanitizeKeys($key,true);
+                $data[$key] = isset($data[$key]) ?  $item + $data[$key] : $item;
+            }  
+        });
+        
+        // dd($data);
+        
+        return $data;
+        
+    }
     
     public static function getAssets($application)
     {
@@ -201,15 +206,16 @@ trait BidPDF
             foreach ($liabilities as $liability) {
                 
                 $data = self::getLiabilityData($liability);
-                // $total_liability += $data['monthly_payment'];
-                // unset($data['monthly_payment']);
+                $total_liability += $data['monthly_payment'];
+                unset($data['monthly_payment']);
+                unset($data['Pivot']);
                 array_push($return_data[$applicantName],$data);
                 
             }
             
         }
         
-        // $return_data['Monthly Total'] = "$ ".number_format($total_liability,2);
+        $return_data['Monthly Total'] = "$ ".number_format($total_liability,2);
         
         return $return_data;
     }
@@ -220,10 +226,10 @@ trait BidPDF
         $excluded_field = ['id','created_at','updated_at','application_id','kind_id','end_date'];
         
         $currency_field = ['amount_financed','amount_owing','credit_limit'];
-        $rate_field = ['interest_rate']; // NOTE: perpercentage_owned => amount_owing?
+        $rate_field = ['interest_rate'];
         
         $data['Type'] = $liability->kind()->first()->name;
-        // $data['monthly_payment'] = $liability->kind()->first()->name; // NOTE: clarify relationship of liabilities to people and to expense
+        $data['monthly_payment'] = $liability->expenses()->first()->payment_amount; 
         
         foreach ($liability->toArray() as $field => $value) {
             
@@ -259,7 +265,9 @@ trait BidPDF
         
         foreach ($people as $person) {
             
-            $occupancies = $person->occupancies()->orderBy('start_date','desc')->get(); // NOTE: will clarify for the Primary Address
+            $occupancies = $person->occupancies()
+                                  ->where('occupancy_situation','Current')
+                                  ->orderBy('start_date','desc')->get();
             $incomes = $person->incomes()->get();
             $name = $person->first_name . ' ' . $person->last_name;
 
@@ -319,7 +327,7 @@ trait BidPDF
                 'employment_situation' => $income->income_situation,
                 'employer_job_status' => $income->employment_job_status,
                 'address' => [
-                        (!empty($address)) ? self::getAddress($address) : null // NOTE: will clarify if PAYG Income has no address
+                        (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
                     ]
                 ];
 
@@ -333,58 +341,35 @@ trait BidPDF
 
     }
     
-    private static function sanitizeKeys($data)
+    private static function sanitizeKeys($data,$isExpense = false)
     {
+        if($isExpense){
+            $data = str_replace("living_","",$data);
+            $data = str_replace("_and_"," & ",$data);
+        }
+        
         $data = str_replace("_"," ",$data);
         $data = ucwords($data);
         
         return $data;
     }
     
-    private static function getBrokerId()
+    private static function getBrokerId($application)
     {
-        // $loanapp = $this->loans;
-        // $loanappCase = $this->case;
-        // $salesforce = new SalesforceDataController();
+        $user = $application->creator()->first();
+        $salesforce = new SalesforceDataController();
 
-        // $brokerId = $loanappCase->connective_broker_lookup;
-        // /*if ($loanappCase->connective_broker_lookup == '') {
-        //     $brokerId = $loanappCase->introducer_support_lookup; 
-        // }*/
-        // if (empty($brokerId)) {
-        //     // get the broker details of user_id of loanapp
-        //     $user = $loanapp->user;
-            
-        //     if ($user->is_referral_contact == 1) {
-
-        //         if($loanapp->supported_broker_mercury_id != null || !empty($loanapp->supported_broker_mercury_id))
-        //         {
-        //             $supported_broker = User::find($loanapp->supported_broker_mercury_id);
-        //             $brokerId = $supported_broker->sf_relationship_id;
-
-        //         }else{
-
-        //             $brokerId = $user->sf_relationship_id;
-        //         }
-                
-        //     } else {
-        //         $mercury_id = $user->mercury_id;
-        //         //query to SF to get the partner id
-        //         $boltBroker = $salesforce::fetchBrokerContactById($mercury_id);
-        //         $brokerId = $boltBroker[0]->Id;
-        //     }
-        // }
-        
-        $brokerId = "a4F2N0000013z2RUAQ";
+        $broker = $salesforce::fetchBrokerContactById($user->email);
+        $brokerId = $broker[0]->Id;
         
         return $brokerId;
     }
 
 
-    public static function getBrokerDetails()
+    public static function getBrokerDetails($application)
     {
         $salesforce = new SalesforceDataController();
-        $brokerId = self::getBrokerId();
+        $brokerId = self::getBrokerId($application);
 
         $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
 
@@ -464,7 +449,7 @@ trait BidPDF
         $return_data['Client Name'] = implode(" and ", $clients);
         
         $salesforce = new SalesforceDataController();
-        $brokerId = self::getBrokerId(); // NOTE: will clarify this to Dave
+        $brokerId = self::getBrokerId($application);
 
         $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
         $associatedAccount = $salesforce->fetchAccountById($brokerData[0]->Associated_Account__c);
@@ -479,7 +464,7 @@ trait BidPDF
     {
         $return_data = array();
         $loan = $application->loan()->first();
-        $purchases = $application->purchases()->first(); // NOTE: will clarify this to Dave
+        $purchases = $application->purchases()->first();
         $kind = $loan->kind()->first();
         
         if($kind->name == "Individual" && $loan->personal_loan_reason != null){
@@ -561,139 +546,94 @@ trait BidPDF
         return $return_data;
     }
     
-    // public function getFullTransparencyP1()
-    // {
-    //     $return_data = array();
-        
-    //     if(!$this->case->quoted_primary_lender_not_shown && !empty($this->quotes)){
-            
-    //         $selected_lender = $this->quotes->selected_lender;
-    //         $results = json_decode($this->quotes->results,true);
-    //         $results['lenders'] = $results['lenders'][$selected_lender];
-            
-    //         $orignation_fee = $results['lenders']["actual_payment"]["Broker Fee"];
-            
-    //     } else {
-            
-    //         $bidLender = $this->bid->bidLender()
-    //                         ->where('lender_type','Primary')
-    //                         ->first();
+    public static function getFullTransparencyP1($application)
+    {
+        $return_data = array();
+        $bid = $application->bid()->first();
+        $loan = $application->loan()->first();
+        $bidLender = $bid->bidLenders()
+                            ->where('lender_type','Primary')
+                            ->first();
                             
-    //         $orignation_fee = $bidLender->origination_fee;
-    //     }
+        $orignation_fee = $bidLender->origination_fee;
+        $return_data['Origination Fee'] = "$ ".number_format($orignation_fee,2);
         
+        $brokerDetails = self::getBrokerDetails($application);
         
-    //     $return_data['Origination Fee'] = "$ ".number_format($orignation_fee,2);
+        $return_data['Business Name'] = $brokerDetails['legal_entity_name'];
+        $return_data['loan_product'] = $loan->kind()->first()->name;
         
-    //     $brokerDetails = $this->getBrokerDetails();
-        
-    //     $return_data['Business Name'] = $brokerDetails['legal_entity_name'];
-    //     $return_data['loan_product'] = $this->case->loan_product;
-        
-    //     return $return_data;
-    // }
+        return $return_data;
+    }
     
-    // public function getFullTransparencyP2()
-    // {
-    //     $return_data = array();
+    public static function getFullTransparencyP2($application)
+    {
+        $return_data = array();
+        $bid = $application->bid()->first();
+        $loan = $application->loan()->first();
+        $bidLender = $bid->bidLenders()
+                            ->where('lender_type','Primary')
+                            ->first();
+            
+        $setup_risk_fees = $bidLender->risk_fee;
+        $ppsr_fee = $bidLender->ppsr_fee;
+        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
+        $credit_available_after = number_format($bidLender->required_loan_amount,2);
+        $monthly_afk = $bidLender->monthly_account_fee;
+        $origination_fee = $bidLender->origination_fee;
+        $broker_from_comm_inc_gst = $bidLender->brokerage_commission_from;
+        $broker_to_comm_inc_gst = $bidLender->brokerage_commission_to;
         
-    //     if(!$this->case->quoted_primary_lender_not_shown && !empty($this->quotes->results)){
-            
-    //         $selected_lender = $this->quotes->selected_lender;
-    //         $results = json_decode($this->quotes->results,true);
-    //         $results['lenders'] = $results['lenders'][$selected_lender];
-            
-    //         $setup_risk_fees = $results['lenders']['variables']['setup_risk_fee'];
-    //         $ppsr_fee = $results['lenders']['variables']['ppsr'];
-    //         $total_bank_fees = $results['lenders']["actual_payment"]["Bank Fees"];
-    //         $credit_available_after = preg_replace("/[^0-9\.]/", "", $results['required_amount']);
-    //         $monthly_afk = $results['lenders']["variables"]["monthly_account_fee"];
-    //         $origination_fee = $results['lenders']["actual_payment"]["Broker Fee"];
-    //         $broker_from_comm_inc_gst = $results['lenders']["base_rate_payment"]["Commission Inc GST"];
-    //         $broker_to_comm_inc_gst = $results['lenders']["max_rate_payment"]["Commission Inc GST"];
-            
-    //     } else {
-            
-    //         $bidLender = $this->bid->bidLender()
-    //                         ->where('lender_type','Primary')
-    //                         ->first();
-            
-    //         $setup_risk_fees = $bidLender->risk_fee;
-    //         $ppsr_fee = $bidLender->ppsr_fee;
-    //         $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
-    //         $credit_available_after = number_format($bidLender->required_loan_amount,2);
-    //         $monthly_afk = $bidLender->monthly_account_fee;
-    //         $origination_fee = $bidLender->origination_fee;
-    //         $broker_from_comm_inc_gst = $bidLender->brokerage_commission_from;
-    //         $broker_to_comm_inc_gst = $bidLender->brokerage_commission_to;
-            
-    //     }
+        $return_data['Setup and Risk Fees']              = "$ ".number_format($setup_risk_fees,2);
+        $return_data['PPSR Fee']                         = "$ ".number_format($ppsr_fee,2);
+        $return_data['Total Bank Fees']                  = "$ ".number_format($total_bank_fees,2);
+        $return_data['Credit available after all fees']  = "$ ".$credit_available_after;
+        $return_data['Monthly AKF']                      = "$ ".number_format($monthly_afk,2);
+        $return_data['Origination Fee']                  = "$ ".number_format($origination_fee,2);
+        $return_data['Brokerage Commission From']        = "$ ".number_format($broker_from_comm_inc_gst,2);
+        $return_data['Brokerage Commission To']          = "$ ".number_format($broker_to_comm_inc_gst,2);
+        $return_data['Partner Name']                     = $bid->referral_partner_name;
+        $return_data['Referral Fee Estimate']            = "$ ".number_format($bid->referral_fee_estimate,2);
+        $return_data['loan_product']                     = $loan->kind()->first()->name;
         
         
-    //     // dd($results);
-    //     $return_data['Setup and Risk Fees']              = "$ ".number_format($setup_risk_fees,2);
-    //     $return_data['PPSR Fee']                         = "$ ".number_format($ppsr_fee,2);
-    //     $return_data['Total Bank Fees']                  = "$ ".number_format($total_bank_fees,2);
-    //     $return_data['Credit available after all fees']  = "$ ".$credit_available_after;
-    //     $return_data['Monthly AKF']                      = "$ ".number_format($monthly_afk,2);
-    //     $return_data['Origination Fee']                  = "$ ".number_format($origination_fee,2);
-    //     $return_data['Brokerage Commission From']        = "$ ".number_format($broker_from_comm_inc_gst,2);
-    //     $return_data['Brokerage Commission To']          = "$ ".number_format($broker_to_comm_inc_gst,2);
-    //     $return_data['Partner Name']                     = $this->bid->referral_partner_name;
-    //     $return_data['Referral Fee Estimate']            = "$ ".number_format($this->bid->referral_fee_estimate,2);
-    //     $return_data['loan_product']                     = $this->case->loan_product;
-        
-        
-    //     return $return_data;
-    // }
+        return $return_data;
+    }
     
-    // public function getHowWeCalculated()
-    // {
-    //     $return_data = array();
+    public static function getHowWeCalculated($application)
+    {
+        $return_data = array();
+        $bid = $application->bid()->first();
+        $loan = $application->loan()->first();
+        $purchases = $application->purchases()->first();
+        $bidLender = $bid->bidLenders()
+                            ->where('lender_type','Primary')
+                            ->first();
+            
+        $required_loan_amount = number_format($bidLender->required_loan_amount,2);
+        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
+        $origination_fee = $bidLender->origination_fee;
+        $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
         
-    //     if(!$this->case->quoted_primary_lender_not_shown && !empty($this->quotes->results)){
-            
-    //         $selected_lender = $this->quotes->selected_lender;
-    //         $results = json_decode($this->quotes->results,true);
-    //         $results['lenders'] = $results['lenders'][$selected_lender];
-            
-    //         $required_loan_amount = preg_replace("/[^0-9\.]/", "", $results['required_amount']);
-    //         $total_bank_fees = $results['lenders']["actual_payment"]["Bank Fees"];
-    //         $origination_fee = $results['lenders']["actual_payment"]["Broker Fee"];
-    //         $total_amount_fee = $results['lenders']["actual_payment"]["NAF"];
-            
-    //     } else {
-            
-    //         $bidLender = $this->bid->bidLender()
-    //                         ->where('lender_type','Primary')
-    //                         ->first();
-            
-    //         $required_loan_amount = number_format($bidLender->required_loan_amount,2);
-    //         $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
-    //         $origination_fee = $bidLender->origination_fee;
-    //         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
-            
-    //     }
+        $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($loan->sum_purchase_price + $purchases->payout_amount) ,2);
+        $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($loan->cash_deposit + $loan->trade_in_amount) ,2);
+        $return_data['Required Loan Amount']        = "$ ".$required_loan_amount;
+        $return_data['Total Bank Fees']             = "$ ".number_format($total_bank_fees,2);
+        $return_data['Origination Fee']             = "$ ".number_format($origination_fee,2);
+        $return_data['Total Amount Financed']       = "$ ".number_format($total_amount_fee,2);
+        $return_data['Preferred Supplier Type']     = $loan->sale_type;
+        $return_data['Have found the asset?']       = ($bid->client_found_asset == 1) ? "Yes" : "No";
+        $return_data['Vehicle Preference Type']     = $bid->asset_preference_type;
+        $return_data['loan_product']                = $loan->kind()->first()->name;
         
-    //     $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($this->case->vehicle_purchase_price + $this->case->payout_amount) ,2);
-    //     $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($this->case->cash_deposit + $this->case->trade_in_amount) ,2);
-    //     $return_data['Required Loan Amount']        = "$ ".$required_loan_amount;
-    //     $return_data['Total Bank Fees']             = "$ ".number_format($total_bank_fees,2);
-    //     $return_data['Origination Fee']             = "$ ".number_format($origination_fee,2);
-    //     $return_data['Total Amount Financed']       = "$ ".number_format($total_amount_fee,2);
-    //     $return_data['Preferred Supplier Type']     = $this->case->sale_type;
-    //     $return_data['Have found the asset?']       = ($this->bid->client_found_asset == 1) ? "Yes" : "No";
-    //     $return_data['Vehicle Preference Type']     = $this->bid->asset_preference_type;
-    //     $return_data['loan_product']                = $this->case->loan_product;
-        
-    //     return $return_data;
-    // }
+        return $return_data;
+    }
     
     private static function getOwnership($application)
     {
         $people = $application->people();
         
-        return ($people->count()>1) ? "Joint" : $people->first()->firstname;
+        return ($people->count()>1) ? "Joint" : $people->first()->first_name;
     }
     
     private static function getLoanProductName($kindName, $loanReason)

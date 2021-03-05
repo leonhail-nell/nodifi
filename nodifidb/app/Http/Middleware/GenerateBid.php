@@ -19,7 +19,7 @@ class GenerateBid
     {
         if($request->exists('generate-bid')){
             $application = $request->route('record');
-            return BidPDFController::generatePDF($application);
+            BidPDFController::generatePDF($application);
         }
         return $next($request);
     }
