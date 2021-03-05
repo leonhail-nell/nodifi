@@ -576,8 +576,8 @@ class Application extends Model
 
     public function primaryApplicantType()
     {
-        return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'person' : 'business') :
-                (!is_null($this->primaryBusiness()) ? 'business' : null);
+        return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'people' : 'businesses') :
+                (!is_null($this->primaryBusiness()) ? 'businesses' : null);
     }
 
     public function loanAmount()
