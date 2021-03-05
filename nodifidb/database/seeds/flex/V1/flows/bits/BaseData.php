@@ -197,6 +197,11 @@ class BaseData
 			'description' => "B2B full application for consumer personal loans (BID).",
 			'config' => 'b2b/b2b-consumer-personal-bid.json',
 		],
+		[
+			'slug' => 'leon-test-1',
+			'description' => "Leon Test. Based off paul test 6. With AppSubmitter1 as final step component",
+			'config' => 'test/leon-test-1.json',
+		],
 	];
 
 	public static function flows()
