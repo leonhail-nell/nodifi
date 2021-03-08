@@ -90,6 +90,16 @@
                     "related": "https://tenant.domain.com.au/api/v1/applications/1/businesses"
                 }
             },
+            "calculation": {
+                "data": {
+                    "type": "calculations",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/calculation",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/calculation"
+                }
+            },
             "expenses": {
                 "data": [
                     {

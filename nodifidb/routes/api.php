@@ -118,6 +118,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('validatable');
             })->readOnly();
 
+            $api->resource('calculations')->relationships(function ($relation) {
+                $relation->hasOne('application');
+            })->readOnly();
+
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
@@ -148,12 +152,13 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('bid');
                     $relation->hasMany('bid-lenders');
                     $relation->hasMany('leads');
+                    $relation->hasOne('calculation');
                 })->routes(function ($applications) {
                     // Proxies
                     if (!Helpers::isCLI()) {
                         $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                     }
-                })->middleware('app.template');
+                })->middleware('app.template', 'resource.calculate');
 
                 $api->resource('loans')->relationships(function ($relation) {
                     $relation->hasOne('application');

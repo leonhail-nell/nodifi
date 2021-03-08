@@ -82,6 +82,7 @@ return [
         'visas'            => \App\Models\Application\Visa::class,
         'organisations'    => \App\Models\Application\Organisation::class,
         'themes'           => \App\Models\Application\Theme::class,
+        'calculations'     => \App\Models\Application\Calculation::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

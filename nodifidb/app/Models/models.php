@@ -22,6 +22,7 @@ $resources = [
         'assets'            => ['Asset'           ,  null, '10'],
         'boxes'             => ['Box'             ,  null, '14'],
         'businesses'        => ['Business'        ,  null, '5'],
+        'calculations'      => ['Calculation'     ,  null, '40'],
         'expenses'          => ['Expense'         ,  null, '11'],
         'fields'            => ['Field'           ,  null, '18'],
         'organisations'     => ['Organisation'    ,  null, '19'],
