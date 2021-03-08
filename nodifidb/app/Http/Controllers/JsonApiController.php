@@ -20,9 +20,11 @@ use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
 
 class JsonApiController extends JAC
 {
+    // ! DO NOT UPDATE
+    // * USE Fam Adapter (see adapters of BidLenders, Bids, Calculations)
     const FAM_RESOURCES = [
         'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
-            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts', 'leads'
+            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
     ];
 
     // runs this before the record is created
