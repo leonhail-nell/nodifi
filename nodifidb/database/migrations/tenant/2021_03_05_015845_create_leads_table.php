@@ -18,12 +18,12 @@ class CreateLeadsTable extends Migration
             $table->unsignedInteger('application_id');
             $table->string('kind_id', 30)->nullable();
             $table->string('finance_for_business_purposes', 20)->nullable();
-            $table->string('applicant_1_first_name', 40)->nullable();
-            $table->string('applicant_1_middle_name', 40)->nullable();
-            $table->string('applicant_1_last_name', 80)->nullable();
-            $table->string('applicant_1_email', 80)->nullable();
-            $table->string('applicant_1_mobile', 20)->nullable();
-            $table->string('applicant_1_other_phone', 20)->nullable();
+            $table->string('person_1_first_name', 40)->nullable();
+            $table->string('person_1_middle_name', 40)->nullable();
+            $table->string('person_1_last_name', 80)->nullable();
+            $table->string('person_1_email', 80)->nullable();
+            $table->string('person_1_mobile', 20)->nullable();
+            $table->string('person_1_other_phone', 20)->nullable();
             $table->text('notes')->nullable();
             $table->timestamps();
 
