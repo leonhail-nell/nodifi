@@ -3,13 +3,16 @@
         "type": "leads",
         "id": "1",
         "attributes": {
+            "application-type": "Consumer - Individual",
+            "form": "Start Quote",
+            "form-version": 1,
             "finance-for-business-purposes": "No",
-            "applicant-1-first-name": "Juan",
-            "applicant-1-middle-name": "Miguel",
-            "applicant-1-last-name": "Luna",
-            "applicant-1-email": "juanmiguellunasample@example.com",
-            "applicant-1-mobile": "034242342",
-            "applicant-1-other-phone": "0646464",
+            "person-1-first-name": "Juan",
+            "person-1-middle-name": "Miguel",
+            "person-1-last-name": "Luna",
+            "person-1-email": "juanmiguellunasample@example.com",
+            "person-1-mobile": "034242342",
+            "person-1-other-phone": "0646464",
             "notes": "Sample Notes.",
             "created-at": "2021-03-05 05:22:25",
             "updated-at": "2021-03-05 05:22:25"
@@ -23,16 +26,6 @@
                 "links": {
                     "self": "https://tenant.domain.com.au/api/v1/leads/1/relationships/application",
                     "related": "https://tenant.domain.com.au/api/v1/leads/1/application"
-                }
-            },
-            "kind": {
-                "data": {
-                    "type": "kinds",
-                    "id": "41-3"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/leads/1/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/leads/1/kind"
                 }
             }
         },

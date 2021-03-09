@@ -13,9 +13,4 @@ class Adapter extends FamAdapter
     {
         return $this->belongsTo();
     }
-
-    protected function kind()
-    {
-        return $this->belongsTo();
-    }
 }

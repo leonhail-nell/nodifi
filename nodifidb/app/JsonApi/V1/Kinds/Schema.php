@@ -61,15 +61,6 @@ class Schema extends BaseSchema
                     ];
                 },
             ],
-            'leads' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
-                self::META => function () use ($resource, $metaData) {
-                    return [
-	                    "message" => $metaData['excluded_related_message'],
-                    ];
-                },
-            ],
             'liabilities' => [
                 self::SHOW_SELF => false,
                 self::SHOW_RELATED => false,

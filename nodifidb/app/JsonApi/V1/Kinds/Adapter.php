@@ -55,11 +55,6 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function leads()
-    {
-        return $this->hasMany();
-    }
-
     protected function parts()
     {
         return $this->hasMany();

@@ -8,14 +8,16 @@ use Illuminate\Support\Collection;
 class Lead extends Model
 {
     protected $fillable = [
-        'kind_id',
+        'application_type',
+        'form',
+        'form_version',
         'finance_for_business_purposes',
-        'applicant_1_first_name',
-        'applicant_1_middle_name',
-        'applicant_1_last_name',
-        'applicant_1_email',
-        'applicant_1_mobile',
-        'applicant_1_other_phone',
+        'person_1_first_name',
+        'person_1_middle_name',
+        'person_1_last_name',
+        'person_1_email',
+        'person_1_mobile',
+        'person_1_other_phone',
         'notes'
     ];
 
@@ -33,14 +35,16 @@ class Lead extends Model
      */
     protected $casts = [
         'id'                            => 'integer',
-        'kind_id'                       => 'string',
+        'application_type'              => 'string',
+        'form'                          => 'string',
+        'form_version'                  => 'integer',
         'finance_for_business_purposes' => 'string',
-        'applicant_1_first_name'        => 'string',
-        'applicant_1_middle_name'       => 'string',
-        'applicant_1_last_name'         => 'string',
-        'applicant_1_email'             => 'string',
-        'applicant_1_mobile'            => 'string',
-        'applicant_1_other_phone'       => 'string',
+        'person_1_first_name'           => 'string',
+        'person_1_middle_name'          => 'string',
+        'person_1_last_name'            => 'string',
+        'person_1_email'                => 'string',
+        'person_1_mobile'               => 'string',
+        'person_1_other_phone'          => 'string',
         'notes'                         => 'string',
         'created_at'                    => 'datetime',
         'updated_at'                    => 'datetime',
@@ -67,8 +71,7 @@ class Lead extends Model
     public function getRelated()
     {
         return [
-            'application' => null,
-            'kind'        => null
+            'application' => null
         ];
     }
 
@@ -84,14 +87,5 @@ class Lead extends Model
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
-    }
-
-    /**
-     * Return kinds attached
-     */
-
-    public function kind()
-    {
-        return $this->belongsTo('\App\Models\Application\Kind');
     }
 }

@@ -376,6 +376,11 @@ return [
 				'same_industry'              => 'boolean',
 			],
 
+			'Leads' => [
+				'application_type'    => 'application_types',
+				'form' 			      => 'forms',
+			],
+
 			'Liabilities' => [
 				'mortgage_structure'    => 'mortgage_structures',
 				'financial_institution' => 'financial_institutions',

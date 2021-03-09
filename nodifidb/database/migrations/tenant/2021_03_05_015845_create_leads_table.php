@@ -16,7 +16,9 @@ class CreateLeadsTable extends Migration
         Schema::create('leads', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedInteger('application_id');
-            $table->string('kind_id', 30)->nullable();
+            $table->string('application_type', 80)->nullable();
+            $table->string('form', 80)->nullable();
+            $table->unsignedTinyInteger('form_version')->nullable();
             $table->string('finance_for_business_purposes', 20)->nullable();
             $table->string('person_1_first_name', 40)->nullable();
             $table->string('person_1_middle_name', 40)->nullable();
