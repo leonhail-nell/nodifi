@@ -11,5 +11,50 @@ return array(
         'id'          => '2',
         'active'      => 1,
         'name'        => 'form',
+    ],
+    [
+        'id'          => '3',
+        'active'      => 1,
+        'name'        => 'form_version',
+    ],
+    [
+        'id'          => '4',
+        'active'      => 1,
+        'name'        => 'finance_for_business_purposes',
+    ],
+    [
+        'id'          => '5',
+        'active'      => 1,
+        'name'        => 'person_1_first_name',
+    ],
+    [
+        'id'          => '6',
+        'active'      => 1,
+        'name'        => 'person_1_middle_name',
+    ],
+    [
+        'id'          => '7',
+        'active'      => 1,
+        'name'        => 'person_1_last_name',
+    ],
+    [
+        'id'          => '8',
+        'active'      => 1,
+        'name'        => 'person_1_email',
+    ],
+    [
+        'id'          => '9',
+        'active'      => 1,
+        'name'        => 'person_1_mobile',
+    ],
+    [
+        'id'          => '10',
+        'active'      => 1,
+        'name'        => 'person_1_other_phone',
+    ],
+    [
+        'id'          => '11',
+        'active'      => 1,
+        'name'        => 'notes',
     ]
 );
