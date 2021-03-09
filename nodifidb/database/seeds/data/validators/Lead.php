@@ -30,7 +30,7 @@ return array(
         "field_id" => "41-1", // application_type
         "validator" => "Laravel",
         "data" => [
-            "rule" => "sometimes",
+            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
         ]
     ],
     [
@@ -54,7 +54,7 @@ return array(
         "field_id" => "41-2", // form
         "validator" => "Laravel",
         "data" => [
-            "rule" => "sometimes",
+            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
         ]
     ]
 );
