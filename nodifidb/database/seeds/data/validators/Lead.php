@@ -56,5 +56,29 @@ return array(
         "data" => [
             "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
         ]
+    ],
+    [
+        "id" => "5",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-12", // loan_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.loan_types'))
+        ]
+    ],
+    [
+        "id" => "6",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-12", // loan_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
+        ]
     ]
 );

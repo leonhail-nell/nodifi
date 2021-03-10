@@ -56,5 +56,10 @@ return array(
         'id'          => '11',
         'active'      => 1,
         'name'        => 'notes',
+    ],
+    [
+        'id'          => '12',
+        'active'      => 1,
+        'name'        => 'loan_type',
     ]
 );
