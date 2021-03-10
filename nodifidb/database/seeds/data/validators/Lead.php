@@ -1,0 +1,60 @@
+<?php
+
+/**
+ * ! NOTE: If a column/field name is updated,
+ * ! CHANGE THE FIELD's VALUE HERE. or
+ * ! we parse this file in the artisan command and update it there.
+ */
+
+$resource = "leads";
+
+return array(
+    [
+        "id" => "1",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-1", // application_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.application_types'))
+        ]
+    ],
+    [
+        "id" => "2",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-1", // application_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
+        ]
+    ],
+    [
+        "id" => "3",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-2", // form
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.forms'))
+        ]
+    ],
+    [
+        "id" => "4",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-2", // form
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
+        ]
+    ]
+);

@@ -96,6 +96,12 @@ return [
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
+				'page'           => 'resource-leads',
+				'plural'         => "leads",
+				'singular'       => "lead",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-liabilities',
 				'plural'         => "liabilities",
 				'singular'       => "liability",
@@ -270,6 +276,10 @@ return [
 						'url'   => "resource-kinds"
 					],
 					[
+						'label' => "Leads",
+						'url'   => "resource-leads"
+					],
+					[
 						'label' => "Liabilities",
 						'url'   => "resource-liabilities"
 					],
@@ -364,6 +374,11 @@ return [
 				'no_income_reason'           => 'no_income_reasons',
 				'reporting_period'           => 'reporting_periods',
 				'same_industry'              => 'boolean',
+			],
+
+			'Leads' => [
+				'application_type'    => 'application_types',
+				'form' 			      => 'forms',
 			],
 
 			'Liabilities' => [
