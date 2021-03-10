@@ -3,6 +3,7 @@
         "type": "leads",
         "attributes": {
             "application-type": "Consumer - Individual",
+            "loan-type": "Asset Finance",
             "form": "Start Quote",
             "form-version": 1,
             "finance-for-business-purposes": "No",

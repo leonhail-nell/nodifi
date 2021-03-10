@@ -9,6 +9,7 @@ class Lead extends Model
 {
     protected $fillable = [
         'application_type',
+        'loan_type',
         'form',
         'form_version',
         'finance_for_business_purposes',
@@ -36,6 +37,7 @@ class Lead extends Model
     protected $casts = [
         'id'                            => 'integer',
         'application_type'              => 'string',
+        'loan_type'                     => 'string',
         'form'                          => 'string',
         'form_version'                  => 'integer',
         'finance_for_business_purposes' => 'string',
