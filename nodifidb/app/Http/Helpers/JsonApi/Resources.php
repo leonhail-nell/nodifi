@@ -15,7 +15,8 @@ class Resources
         'addresses', 'assets', 'boxes',
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
-        'people', 'purchases', 'references', 'bids', 'bid-lenders'
+        'people', 'purchases', 'references', 'bids', 'bid-lenders',
+        'leads'
     ];
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',

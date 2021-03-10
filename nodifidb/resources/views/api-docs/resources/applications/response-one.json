@@ -142,6 +142,22 @@
                     "related": "https://tenant.domain.com.au/api/v1/applications/1/incomes"
                 }
             },
+            "leads": {
+                "data": [
+                    {
+                        "type": "leads",
+                        "id": "1"
+                    },
+                    {
+                        "type": "leads",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/leads",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/leads"
+                }
+            },
             "liabilities": {
                 "data": [
                     {

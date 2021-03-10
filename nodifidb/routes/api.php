@@ -150,6 +150,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('sub');
                     $relation->hasOne('bid');
                     $relation->hasMany('bid-lenders');
+                    $relation->hasMany('leads');
                     $relation->hasOne('calculation');
                 })->routes(function ($applications) {
                     // Proxies
@@ -306,7 +307,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('bid');
                     $relation->hasMany('validations');
                 });
-
             });
 
         // FLEX -----------------------------------------------------------------------------------------
@@ -373,6 +373,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('subs')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasMany('validations');
+            });
+
+            $api->resource('leads')->relationships(function ($relation) {
+                $relation->hasOne('application');
             });
         });
     });
