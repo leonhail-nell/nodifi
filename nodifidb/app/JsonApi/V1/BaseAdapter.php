@@ -14,6 +14,7 @@ use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 
 use App\JsonApi\V1\HasMany;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class BaseAdapter extends AbstractAdapter
 {
@@ -138,8 +139,12 @@ class BaseAdapter extends AbstractAdapter
 
         $application = Resources::getClass('applications')::find($application->id);
 
-        if ( !$application->accessible($action) ) {
-            abort(403, "Forbidden action. You do not have authorisation to relate records to $relationship id {$application->id}.");
+        if ( !$application->accessible($action) )
+        {
+            $id = $relationship == 'application' ? $application->id : $record->id;
+            $type = Str::plural($relationship);
+
+            abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: $type, id: $id).");
         }
     }
 
