@@ -73,6 +73,7 @@ class Kernel extends HttpKernel
         'auth.token' => \App\Http\Middleware\AuthToken::class,
         'debug' => \App\Http\Middleware\Debug::class,
         'users.me' => \App\Http\Middleware\UsersMe::class,
+        'resource.calculate' => \App\Http\Middleware\Calculation::class,
     ];
 
     /**

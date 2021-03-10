@@ -193,7 +193,7 @@ class RolesTableSeeder extends Seeder
     private function admin()
     {
         $permissions = $this->ids([
-            $this->permissions::search(self::CRUD, 'all', ['organisations', 'users']),
+            $this->permissions::search(self::CRUD, 'all', ['organisations', 'users', 'calculations']),
             $this->permissions::search(self::CRUD, 'all', Resources::FAM),
             $this->permissions::search(self::CRUD, 'all', Resources::FAM_SYSTEM),
             $this->permissions::search(self::CRUD, 'all', ['applications', 'flow-statuses', 'step-statuses', 'validations']),
@@ -217,7 +217,7 @@ class RolesTableSeeder extends Seeder
     private function registered()
     {
         $permissions = $this->ids([
-            $this->permissions::search('read', 'own', ['users', 'validations']),
+            $this->permissions::search('read', 'own', ['users', 'validations', 'calculations']),
             $this->permissions::search(['create', 'read', 'update'], 'own', ['applications', 'flow-statuses', 'step-statuses']),
             $this->permissions::search(self::CRUD, 'own', Resources::FAM),
             $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
@@ -240,7 +240,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search('read', 'all', ['groups', 'organisations', 'roles']),
             $this->permissions::search('read', 'all', Resources::FAM_REFERENCE),
             $this->permissions::search('read', 'all', Resources::FLEX),
-            $this->permissions::search('read', 'guest', 'validations'),
+            $this->permissions::search('read', 'guest', ['validations', 'calculations']),
             $this->permissions::search('create', 'guest', 'users'),
             $this->permissions::search(['create', 'read', 'update'], 'guest', ['applications', 'flow-statuses', 'step-statuses']),
             $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
@@ -253,7 +253,7 @@ class RolesTableSeeder extends Seeder
     private function higherPermissions($type, $level)
     {
         $defaultPermissions = $this->ids([
-            $this->permissions::search('read', $level, ['users', 'validations']),
+            $this->permissions::search('read', $level, ['users', 'validations', 'calculations']),
             $this->permissions::search('read', $level, Resources::FAM_SYSTEM),
         ]);
 

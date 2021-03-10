@@ -184,8 +184,11 @@
 		padding: 10px 10px 10px 20px;
 		vertical-align: middle;
 	}
+	.section ul {
+		margin-bottom: 30px;
+	}
 	.section li {
-		margin-bottom: 20px;
+		margin-bottom: 8px;
 	}
 	.section .section-title {
 		margin-bottom: 40px;

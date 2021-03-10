@@ -16,10 +16,13 @@ class Resources
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
+        'leads'
     ];
+
     const FAM_SYSTEM = [
         'subs',
     ];
+
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
         'validation-rules', 'visas'
@@ -96,6 +99,15 @@ class Resources
         {
             $exclude = array_merge($exclude, self::getFkFields($name));
             $exclude[] = 'id';
+        }
+
+        // special exclusion
+        if ($name == 'calculations') {
+            foreach ($exclude as $key => $value) {
+                if ($value == 'primary_applicant_id') {
+                    unset($exclude[$key]);
+                }
+            }
         }
 
         $fields = array_filter($fields, function($field) use ($exclude) {
