@@ -90,4 +90,9 @@ class Lead extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
+
+    public static function createdEvent()
+    {
+        return 'leads.created';
+    }
 }

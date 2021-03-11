@@ -67,12 +67,12 @@ class FlowStatus extends FlexModel
         return $this->hasMany("$this->modelPath\StepStatus");
     }
 
-    public function createdEvent()
+    public static function createdEvent()
     {
         return 'flows.started';
     }
 
-    public function completedEvent()
+    public static function completedEvent()
     {
         return 'flows.completed';
     }
