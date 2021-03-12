@@ -22,6 +22,8 @@ class AdapterHelpers
     const LOGICAL_OPERATORS = [',', ';'];
     const LOGICAL_OPERATORS_REGEX = '/(,|;)/';
 
+    private static $fields;
+
     static function getIncludePaths($resource)
     {
         $relatedAliases = Resources::getRelatedAliases($resource);
@@ -38,86 +40,13 @@ class AdapterHelpers
      */
     static function filterFields($resourceType, $query, $filters)
     {
-        $fields = Resources::getTableColumns($resourceType);
+        self::$fields = Resources::getTableColumns($resourceType);
 
-        $query->where(function($query) use ($filters, $fields)
+        $query->where(function($query) use ($filters)
         {
             foreach($filters as $field => $data)
             {
-                $field = str_replace('-', '_', $field);
-
-                if (!in_array($field, $fields)) continue;
-
-                // group each field filters in their own queries
-                $query->where(function($query) use ($field, $data)
-                {
-                    if (!Str::containsAll($data, self::FILTERING_ENCLOSURE))
-                    {
-                        $data != 'null' ? $query->where($field, $data) : $query->whereNull($field);
-                    }
-                    else
-                    {
-                        // [>=3000;<4050]
-                        while(Str::containsAll($data, self::FILTERING_ENCLOSURE))
-                        {
-                            $data = Str::beforeLast(Str::after($data, '['), ']');
-                            // e.g, >=3000;<4050
-
-                            $conditions = preg_split(self::LOGICAL_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
-                            /**
-                             * [ >=3000, ;, <4050 ]
-                             */
-                            $logicalOperator = 'and';
-
-                            $orWhereNull = false;
-
-                            foreach($conditions as $condition)
-                            {
-                                // if condition is a logical operator
-                                if (in_array($condition, self::LOGICAL_OPERATORS)) {
-                                    $logicalOperator = $condition == ',' ? 'or' : 'and';
-                                }
-                                else
-                                {
-                                    if (!Str::contains($condition, self::CONDITIONAL_OPERATORS)) {
-                                        $operator = '=';
-                                        $value = $condition;
-                                    }
-                                    else
-                                    {
-                                        foreach(self::CONDITIONAL_OPERATORS as $_operator)
-                                        {
-                                            if (str_contains($condition, $_operator))
-                                            {
-                                                $value = Str::after($condition, $_operator);
-                                                $operator = $_operator;
-                                                break;
-                                            }
-                                        }
-                                    }
-
-                                    $where = $logicalOperator == 'and' ? 'where' : 'orWhere';
-
-                                    if ($value == 'null') {
-                                        $where .= ($operator == '!' ? 'notNull' : 'Null');
-                                        $query->$where($field);
-                                    }
-                                    else {
-                                        $orWhereNull = $operator == '!';
-                                        $operator = $operator == '!' ? '!=' : $operator;
-
-                                        $query->$where($field, $operator, $value);
-
-                                    }
-                                }
-                            }
-
-                            $query->when($orWhereNull, function($query) use ($field) {
-                                $query->orWhereNull($field);
-                            });
-                        }
-                    }
-                });
+                self::filterField($field, $data, $query);
             }
         });
 
@@ -160,18 +89,13 @@ class AdapterHelpers
                 $values = $data;
             }
 
-            // * if our value contains multiple items, we explode that
-            $values = str_contains($values, ',') ? explode(',', $values) : [$values];
-
             $filteredIds = $resource::whereHas($relationship, function($query) use ($field, $values)
             {
                 $table = $query->getModel()->getTable();
 
-                if (!in_array($field, Schema::getColumnListing($table))) {
-                    abort(400, "Related field [$field] does not exist");
-                }
+                self::$fields = Schema::getColumnListing($table);
 
-                $query->whereIn($field, $values);
+                self::filterField($field, $values, $query);
 
             })->pluck('id')->toArray();
 
@@ -185,5 +109,83 @@ class AdapterHelpers
 
         // note: for debugging purposes, you can output the query string the filter generates with the code below:
         debug('filterRelationships', Str::replaceArray('?', $query->getBindings(), $query->toSql()));
+    }
+
+    static function filterField($field, $data, $query, $fields = null)
+    {
+        $field = str_replace('-', '_', $field);
+
+        if (!in_array($field, self::$fields)) return;
+
+        // group each field filters in their own queries
+        $query->where(function($query) use ($field, $data)
+        {
+            if (!Str::containsAll($data, self::FILTERING_ENCLOSURE))
+            {
+                $data != 'null' ? $query->where($field, $data) : $query->whereNull($field);
+            }
+            else
+            {
+                // [>=3000;<4050]
+                while(Str::containsAll($data, self::FILTERING_ENCLOSURE))
+                {
+                    $data = Str::beforeLast(Str::after($data, '['), ']');
+                    // e.g, >=3000;<4050
+
+                    $conditions = preg_split(self::LOGICAL_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+                    /**
+                     * [ >=3000, ;, <4050 ]
+                     */
+                    $logicalOperator = 'and';
+
+                    $orWhereNull = false;
+
+                    foreach($conditions as $condition)
+                    {
+                        // if condition is a logical operator
+                        if (in_array($condition, self::LOGICAL_OPERATORS)) {
+                            $logicalOperator = $condition == ',' ? 'or' : 'and';
+                        }
+                        else
+                        {
+                            if (!Str::contains($condition, self::CONDITIONAL_OPERATORS)) {
+                                $operator = '=';
+                                $value = $condition;
+                            }
+                            else
+                            {
+                                foreach(self::CONDITIONAL_OPERATORS as $_operator)
+                                {
+                                    if (str_contains($condition, $_operator))
+                                    {
+                                        $value = Str::after($condition, $_operator);
+                                        $operator = $_operator;
+                                        break;
+                                    }
+                                }
+                            }
+
+                            $where = $logicalOperator == 'and' ? 'where' : 'orWhere';
+
+                            if ($value == 'null') {
+                                $where .= ($operator == '!' ? 'notNull' : 'Null');
+                                $query->$where($field);
+                            }
+                            else {
+                                $orWhereNull = $operator == '!';
+                                $operator = $operator == '!' ? '!=' : $operator;
+
+                                $query->$where($field, $operator, $value);
+
+                            }
+                        }
+                    }
+
+                    $query->when($orWhereNull, function($query) use ($field) {
+                        $query->orWhereNull($field);
+                    });
+                }
+            }
+        });
     }
 }
