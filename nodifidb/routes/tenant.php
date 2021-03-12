@@ -7,7 +7,7 @@
 */
 
 Route::get('/api', function () {
-    return view('welcome');
+	return view('welcome');
 });
 
 // test routes
@@ -18,12 +18,16 @@ Route::group(['prefix' => 'test'], function () {
 	Route::get('/dave', 'Test\DaveTestController@index');
 	Route::get('/validation', 'Test\ValidationTestController@index');
 	Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
-
 });
 
-Route::get('login', 'Auth\LoginController@showLoginForm');
-Route::post('login', 'Auth\LoginController@login');
-Route::post('logout', 'Auth\LoginController@logout');
+Route::middleware('universal')->group(function () {
+	Route::get('login', 'Auth\LoginController@showLoginForm');
+	Route::post('login', 'Auth\LoginController@login');
+	Route::post('logout', 'Auth\LoginController@logout');
+});
 
-Route::get('/api/docs/v1/', 'ApiDocsController@index');
-Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');
+Route::middleware('auth')->group(function ()
+{
+	Route::get('/api/docs/v1/', 'ApiDocsController@index');
+	Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');
+});

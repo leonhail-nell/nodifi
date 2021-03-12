@@ -170,6 +170,12 @@
 				                <!-- &nbsp;&nbsp;|&nbsp;&nbsp; -->
 				                <!-- <a style="font-size: 18px; font-weight:bold;" href="api/docs/v1" >API Docs</a> -->
 			                </td>
+                      <td style="text-align: right;">
+                        <form action="{{ url('logout') }}" method="POST">
+                          {{ csrf_field() }}
+                          <button type="submit" class="btn submit-btn-tertiary">Logout</button>
+                        </form>
+                      </td>
 		                </tr>
 	                </table>
                 </div>
