@@ -56,5 +56,35 @@ return array(
         'id'          => '11',
         'active'      => 1,
         'name'        => 'notes',
+    ],
+    [
+        'id'          => '12',
+        'active'      => 1,
+        'name'        => 'business_1_abn_number',
+    ],
+    [
+        'id'          => '13',
+        'active'      => 1,
+        'name'        => 'business_1_gst_registered',
+    ],
+    [
+        'id'          => '14',
+        'active'      => 1,
+        'name'        => 'name',
+    ],
+    [
+        'id'          => '15',
+        'active'      => 1,
+        'name'        => 'description',
+    ],
+    [
+        'id'          => '16',
+        'active'      => 1,
+        'name'        => 'strengths',
+    ],
+    [
+        'id'          => '17',
+        'active'      => 1,
+        'name'        => 'concerns',
     ]
 );

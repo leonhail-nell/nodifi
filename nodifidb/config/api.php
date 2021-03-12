@@ -377,8 +377,9 @@ return [
 			],
 
 			'Leads' => [
-				'application_type'    => 'application_types',
-				'form' 			      => 'forms',
+				'application_type'          => 'application_types',
+				'form' 			            => 'forms',
+				'business_1_gst_registered' => 'boolean'
 			],
 
 			'Liabilities' => [
