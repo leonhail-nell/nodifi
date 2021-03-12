@@ -63,10 +63,10 @@ return array(
         'active' => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "41-13", // business_1_gst_registered
+        "field_id" => "41-12", // loan_type
         "validator" => "Laravel",
         "data" => [
-            "rule" => "in:" . implode(',', config('values.boolean'))
+            "rule" => "in:" . implode(',', config('values.loan_types'))
         ]
     ],
     [
@@ -75,7 +75,31 @@ return array(
         'active' => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "41-13", // business_1_gst_registered
+        "field_id" => "41-12", // loan_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
+        ]
+    ],
+    [
+        "id" => "7",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-14", // business_1_gst_registered
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ],
+    [
+        "id" => "8",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-14", // business_1_gst_registered
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable

@@ -307,6 +307,15 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('bid');
                     $relation->hasMany('validations');
                 });
+
+                $api->resource('subs')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasMany('validations');
+                });
+
+                $api->resource('leads')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------
@@ -369,15 +378,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('subscriptions')->relationships(function ($relation) {
                 $relation->hasMany('blocks');
             })->readOnly();
-
-            $api->resource('subs')->relationships(function ($relation) {
-                $relation->hasOne('application');
-                $relation->hasMany('validations');
-            });
-
-            $api->resource('leads')->relationships(function ($relation) {
-                $relation->hasOne('application');
-            });
         });
     });
 });

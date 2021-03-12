@@ -60,30 +60,35 @@ return array(
     [
         'id'          => '12',
         'active'      => 1,
-        'name'        => 'business_1_abn_number',
+        'name'        => 'loan_type',
     ],
     [
         'id'          => '13',
         'active'      => 1,
-        'name'        => 'business_1_gst_registered',
+        'name'        => 'business_1_abn_number',
     ],
     [
         'id'          => '14',
         'active'      => 1,
-        'name'        => 'name',
+        'name'        => 'business_1_gst_registered',
     ],
     [
         'id'          => '15',
         'active'      => 1,
-        'name'        => 'description',
+        'name'        => 'name',
     ],
     [
         'id'          => '16',
         'active'      => 1,
-        'name'        => 'strengths',
+        'name'        => 'description',
     ],
     [
         'id'          => '17',
+        'active'      => 1,
+        'name'        => 'strengths',
+    ],
+    [
+        'id'          => '18',
         'active'      => 1,
         'name'        => 'concerns',
     ]

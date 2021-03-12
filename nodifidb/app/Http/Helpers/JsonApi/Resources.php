@@ -18,6 +18,11 @@ class Resources
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
         'leads'
     ];
+
+    const FAM_SYSTEM = [
+        'subs',
+    ];
+
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
         'validation-rules', 'visas'

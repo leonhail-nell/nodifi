@@ -379,6 +379,7 @@ return [
 			'Leads' => [
 				'application_type'          => 'application_types',
 				'form' 			            => 'forms',
+				'loan_type'			 	    => 'loan_types',
 				'business_1_gst_registered' => 'boolean'
 			],
 
