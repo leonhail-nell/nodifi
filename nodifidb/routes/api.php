@@ -52,7 +52,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('groups');
                 $relation->hasMany('roles');
                 $relation->hasOne('organisation');
-                $relation->hasOne('setting');
+                $relation->hasOne('user-setting');
             });
 
             $api->resource('roles')->relationships(function ($relation) {
@@ -72,7 +72,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('organisations')->relationships(function ($relation) {
                 $relation->hasMany('themes');
                 $relation->hasMany('users');
-                $relation->hasOne('setting');
+                $relation->hasOne('user-setting');
             })->readOnly();
 
             $api->resource('themes')->relationships(function ($relation) {
@@ -123,7 +123,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('application');
             })->readOnly();
 
-            $api->resource('settings')->relationships(function ($relation) {
+            $api->resource('user-settings')->relationships(function ($relation) {
                 $relation->hasOne('owner');
             })->readOnly();
 

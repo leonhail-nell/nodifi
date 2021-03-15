@@ -46,11 +46,11 @@ class Schema extends BaseSchema
                     return $resource->organisation;
                 },
             ],
-            'setting' => [
+            'user-setting' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->setting;
+                    return $resource->userSetting;
                 },
             ]
         ];

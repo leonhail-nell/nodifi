@@ -73,7 +73,7 @@ class User extends Authenticatable
             'groups' => null,
             'roles' => null,
             'organisation' => null,
-            'setting' => null
+            'userSetting' => 'user-setting'
         ];
     }
 
@@ -135,9 +135,9 @@ class User extends Authenticatable
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
-    public function setting()
+    public function userSetting()
     {
-        return $this->morphOne('\App\Models\Application\Setting', 'settingable');
+        return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
     }
 
     public function eventLogs()

@@ -1,6 +1,6 @@
 <?php
 
-$resource = 'settings';
+$resource = 'user-settings';
 
 return array(
 

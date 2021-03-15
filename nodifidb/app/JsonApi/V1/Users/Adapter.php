@@ -97,7 +97,7 @@ class Adapter extends BaseAdapter
         return $this->belongsTo();
     }
 
-    protected function setting()
+    protected function userSetting()
     {
         return $this->hasOne();
     }

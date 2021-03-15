@@ -12,14 +12,6 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
-            'setting' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
-                self::DATA => function () use ($resource) {
-                    return $resource->setting;
-                },
-            ],
-
             'themes' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -35,7 +27,15 @@ class Schema extends BaseSchema
                     $users = Resources::filterToLevel('users', $resource->users());
                     return $users ? $users->get() : [];
                 },
-            ]
+            ],
+
+            'user-setting' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->userSetting;
+                },
+            ],
         ];
     }
 }

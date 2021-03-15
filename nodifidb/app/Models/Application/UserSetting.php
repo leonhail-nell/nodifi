@@ -4,7 +4,7 @@ namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Setting extends Model
+class UserSetting extends Model
 {
     protected $fillable = [
         'settingable_id',
@@ -18,13 +18,14 @@ class Setting extends Model
      * @var array
      */
     protected $casts = [
+        'id'                               => 'integer',
         'settingable_id'                   => 'integer',
         'settingable_type'                 => 'string',
         'bid'                              => 'integer'
     ];
 
     // foreign key name
-    protected const FOREIGN_KEY_NAME = 'setting_id';
+    protected const FOREIGN_KEY_NAME = 'user_setting_id';
 
     /*
      * ****************************************
@@ -46,11 +47,11 @@ class Setting extends Model
 
     public function owner()
     {
-        return $this->morphTo();
+        return $this->morphTo('settingable');
     }
 
     public static function foreignKeyName()
     {
-        return Setting::FOREIGN_KEY_NAME;
+        return self::FOREIGN_KEY_NAME;
     }
 }

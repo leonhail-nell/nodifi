@@ -3,7 +3,7 @@
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class SettingsTestSeeder extends Seeder
+class UserSettingsTestSeeder extends Seeder
 {
 
     /**
@@ -13,7 +13,7 @@ class SettingsTestSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('settings')->insert([
+        DB::table('user_settings')->insert([
             [
                 'settingable_id'     => 1,
                 'settingable_type'   => 'users',

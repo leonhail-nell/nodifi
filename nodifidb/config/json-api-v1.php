@@ -84,7 +84,7 @@ return [
         'themes'           => \App\Models\Application\Theme::class,
         'subs'             => \App\Models\Application\Sub::class,
         'calculations'     => \App\Models\Application\Calculation::class,
-        'settings'         => \App\Models\Application\Setting::class,
+        'user-settings'    => \App\Models\Application\UserSetting::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

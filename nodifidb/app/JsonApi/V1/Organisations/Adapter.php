@@ -18,7 +18,7 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function setting()
+    protected function userSetting()
     {
         return $this->hasOne();
     }
