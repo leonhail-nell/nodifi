@@ -13,7 +13,7 @@
 
 Route::redirect('/', 'tenant-admin');
 
-Route::middleware(['auth', 'env.not.prod'])->group(function () {
+Route::middleware(['auth'])->group(function () {
 	Route::get('/tenant-admin', 'TenantAdminController@index');
 	Route::post('/tenant-admin/add', 'TenantAdminController@add');
 	Route::post('/tenant-admin/migrate', 'TenantAdminController@migrate');
