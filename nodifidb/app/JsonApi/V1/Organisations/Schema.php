@@ -12,6 +12,14 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return [
+            'setting' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->setting;
+                },
+            ],
+
             'themes' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,

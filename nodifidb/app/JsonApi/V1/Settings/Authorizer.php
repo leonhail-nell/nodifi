@@ -2,9 +2,9 @@
 
 namespace App\JsonApi\V1\Settings;
 
-use App\JsonApi\V1\FlexAuthorizer;
+use App\JsonApi\V1\FamAuthorizer;
 
-class Authorizer extends FlexAuthorizer
+class Authorizer extends FamAuthorizer
 {
     protected $resourceType = 'settings';
 
