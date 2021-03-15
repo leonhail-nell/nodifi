@@ -9,7 +9,11 @@ use Illuminate\Support\Facades\Schema;
 class AdapterHelpers
 {
     const FILTERING_ENCLOSURE = ['[', ']'];
-    const CONDITIONAL_OPERATORS = ['<=', '>=', '>', '<', '!'];
+    const CONDITIONAL_OPERATORS = ['<=', '>=', '>', '<', '!', '%'];
+    const OPERATOR_ALIASES = [
+        '!' => '!=',
+        '%' => 'like'
+    ];
 
     /**
      * note:
@@ -173,7 +177,9 @@ class AdapterHelpers
                             }
                             else {
                                 $orWhereNull = $operator == '!';
-                                $operator = $operator == '!' ? '!=' : $operator;
+                                $operator = self::OPERATOR_ALIASES[$operator] ?? $operator;
+
+                                self::formatValue($value, $operator);
 
                                 $query->$where($field, $operator, $value);
 
@@ -187,5 +193,17 @@ class AdapterHelpers
                 }
             }
         });
+    }
+
+    static function formatValue(&$value, $operator)
+    {
+        switch ($operator)
+        {
+            case 'like':
+                $value = "%$value%";
+            break;
+
+            default: break;
+        }
     }
 }
