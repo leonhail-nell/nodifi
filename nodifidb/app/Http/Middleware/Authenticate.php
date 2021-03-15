@@ -19,7 +19,9 @@ class Authenticate extends Auth
      */
     public function handle($request, Closure $next, ...$guards)
     {
-        $this->authenticate($request, $guards);
+        if (config('app.env') != 'local') {
+            $this->authenticate($request, $guards);
+        }
 
         return $next($request);
     }
