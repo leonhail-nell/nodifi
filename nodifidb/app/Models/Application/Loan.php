@@ -33,7 +33,9 @@ class Loan extends Model
         'requested_broker_fee',
         'requested_writing_rate',
         'customer_discount_rate',
-        'quoted_results'
+        'quoted_results',
+        'budgeted_payment_amount',
+        'finance_for_business_purposes'
     ];
 
     /**
@@ -55,6 +57,7 @@ class Loan extends Model
         'lead_loan_amount'                 => 'double',
         'client_ideal_repayment'           => 'double',
         'requested_payment_frequency'      => 'string',
+        'budgeted_payment_amount'          => 'double',
         'quoted_lender_selected'           => 'string',
         'quoted_term_months'               => 'string',
         'quoted_monthly_payments'          => 'double',
@@ -78,6 +81,7 @@ class Loan extends Model
         'requested_writing_rate'           => 'decimal:2',
         'customer_discount_rate'           => 'decimal:2',
         'quoted_results'                   => 'string',
+        'finance_for_business_purposes'    => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];

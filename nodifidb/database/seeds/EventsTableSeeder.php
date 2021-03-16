@@ -40,7 +40,7 @@ class EventsTableSeeder extends Seeder
 
         // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE ARRAY.
         //
-        // Existing ids must not shift 
+        // Existing ids must not shift
         // DO NOT insert before or inbetween existing records.
         // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
@@ -55,7 +55,11 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 3,
-                'name' => 'flows.submitted'
+                'name' => 'flows.completed'
+            ],
+            [
+                'id'   => 4,
+                'name' => 'leads.created'
             ],
         );
     }

@@ -3,15 +3,8 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\Console;
-use App\Http\Helpers\GroupTenantHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\Application;
-use App\Models\Application\Group;
-use App\User;
-use CloudCreativity\LaravelJsonApi\Document\Error;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Facades\Auth;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -22,11 +15,17 @@ class Resources
         'addresses', 'assets', 'boxes',
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
-        'people', 'purchases', 'references',
+        'people', 'purchases', 'references', 'bids', 'bid-lenders',
+        'leads'
     ];
+
+    const FAM_SYSTEM = [
+        'subs',
+    ];
+
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
-        'validations', 'validation-rules', 'visas'
+        'validation-rules', 'visas'
     ];
     const FLEX = [
         'blocks', 'components', 'flows',
@@ -100,6 +99,15 @@ class Resources
         {
             $exclude = array_merge($exclude, self::getFkFields($name));
             $exclude[] = 'id';
+        }
+
+        // special exclusion
+        if ($name == 'calculations') {
+            foreach ($exclude as $key => $value) {
+                if ($value == 'primary_applicant_id') {
+                    unset($exclude[$key]);
+                }
+            }
         }
 
         $fields = array_filter($fields, function($field) use ($exclude) {

@@ -14,6 +14,7 @@ use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 
 use App\JsonApi\V1\HasMany;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class BaseAdapter extends AbstractAdapter
 {
@@ -55,48 +56,6 @@ class BaseAdapter extends AbstractAdapter
     }
 
     /**
-     * Hydrate related models after the primary record has been persisted.
-     *
-     * @param Model $record
-     * @param ResourceObject $resource
-     * @param EncodingParametersInterface $parameters
-     */
-    protected function fillRelated(
-        $record,
-        ResourceObject $resource,
-        EncodingParametersInterface $parameters
-    ) {
-        $relationships = $resource->getRelationships();
-        $changed = false;
-
-        // dd($relationships);
-
-        foreach ($relationships as $field => $value) {
-            /** Skip any fields that are not fillable. */
-            if ($this->isNotFillable($field, $record)) {
-                continue;
-            }
-
-            /** Skip any fields that are not relations */
-            if (!$this->isRelation($field)) {
-                continue;
-            }
-
-            $relation = $this->getRelated($field);
-
-            if ($this->requiresPrimaryRecordPersistence($relation)) {
-                $relation->update($record, $value, $parameters);
-                $changed = true;
-            }
-        }
-
-        /** If there are changes, we need to refresh the model in-case the relationship has been cached. */
-        if ($changed) {
-            $record->refresh();
-        }
-    }
-
-    /**
      * @param Builder $query
      * @param Collection $filters
      * @return void
@@ -111,7 +70,7 @@ class BaseAdapter extends AbstractAdapter
         Helper::filterRelationships($this->resourceType, $query, $filters);
     }
 
-    private function filterFamResource($query)
+    protected function filterFamResource($query)
     {
         $authUser = Auth::user();
 
@@ -127,15 +86,12 @@ class BaseAdapter extends AbstractAdapter
 
             $ids = [-1];
 
-            $hasBasePermission = Resources::hasBasePermissions('read', $this->resourceType);
-
             /**
              * note:
-             * * IF auth user can read guest resources
-             * * OR Base (role) has permission to access guest resources
+             * * If Base (role) has permission to access guest resources
              * * THEN Include guest apps
              */
-            if (($authUser && $authUser->canRead('guest', $this->resourceType)) || $hasBasePermission) {
+            if (Resources::hasBasePermissions('read', $this->resourceType, 'guest')) {
                 $ids = Resources::getClass('applications')::guestApps()->pluck('id')->toArray();
             }
 
@@ -183,8 +139,12 @@ class BaseAdapter extends AbstractAdapter
 
         $application = Resources::getClass('applications')::find($application->id);
 
-        if ( !$application->accessible($action) ) {
-            abort(403, "Forbidden action. You do not have authorisation to relate records to $relationship id {$application->id}.");
+        if ( !$application->accessible($action) )
+        {
+            $id = $relationship == 'application' ? $application->id : $record->id;
+            $type = Str::plural($relationship);
+
+            abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: $type, id: $id).");
         }
     }
 

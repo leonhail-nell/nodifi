@@ -3,7 +3,8 @@
 namespace App\Listeners;
 
 use App\Events\FlowStatus\Created as FlowStatusCreated;
-use App\Events\FlowStatus\Submitted as FlowStatusSubmitted;
+use App\Events\FlowStatus\Completed as FlowStatusCompleted;
+use App\Events\Lead\Created as LeadCreated;
 use App\Events\User\Registered as UserRegistered;
 
 use App\Http\Helpers\EventHelpers;
@@ -13,7 +14,7 @@ class EventLogEventSubscriber
 {
 
     public function log($event)
-    {   
+    {
         $eventLog = new EventLogController();
         $eventLog->create($event, $event->eventName);
     }
@@ -30,7 +31,11 @@ class EventLogEventSubscriber
             'App\Listeners\EventLogEventSubscriber@log'
         );
         $events->listen(
-            FlowStatusSubmitted::class,
+            FlowStatusCompleted::class,
+            'App\Listeners\EventLogEventSubscriber@log'
+        );
+        $events->listen(
+            LeadCreated::class,
             'App\Listeners\EventLogEventSubscriber@log'
         );
     }

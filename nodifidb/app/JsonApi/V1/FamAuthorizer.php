@@ -19,6 +19,7 @@ class FamAuthorizer extends BaseAuthorizer
      */
     protected function hasRecordPermission($record, $action, $resource)
     {
+        // note: child classes can set the application, so we check if it is set.
         $application = $this->application ?? ($resource == 'applications' ? $record : $record->application()->first());
 
         if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest')) {
@@ -41,8 +42,6 @@ class FamAuthorizer extends BaseAuthorizer
 
         if ($this->checkPermissions($action, $resource, 'own'))
         {
-            // todo: use $application->mine()
-
             $creatorAndUsers = array_merge(
                 $application->creator()->pluck('id')->toArray(),
                 $application->users()->pluck('id')->toArray()

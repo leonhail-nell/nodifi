@@ -5,8 +5,6 @@ namespace App\Listeners;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
-use App\Events\Application\Created as ApplicationCreated;
-use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\User\Registered as UserRegistered;
 use App\Events\User\Login as NewUserLoggedIn;
 use Illuminate\Support\Facades\Log;
@@ -35,7 +33,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $email = new EmailController((object) $emailData);
         $email->sendMail();
-        
+
         Log::info('LISTEN sendCreatedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
     }
 
@@ -113,7 +111,7 @@ class EmailEventSubscriber implements ShouldQueue
         Log::info('LISTEN sendUserWelcomeEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
 
     }
-    
+
 
     /**
      * Register the listeners for the subscriber.
@@ -124,7 +122,7 @@ class EmailEventSubscriber implements ShouldQueue
     {
 /*
 		// disabling these temprarilly until we get all the nbugs resolved (mails going our while seeding, or hitting config errors, auth user not found on guest application events causing errors etc)
-	
+
         $events->listen(
             ApplicationCreated::class,
             'App\Listeners\EmailEventSubscriber@sendCreatedAppEmail'

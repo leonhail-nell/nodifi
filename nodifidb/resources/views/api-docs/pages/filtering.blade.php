@@ -12,17 +12,30 @@
 
 		<div class="item-content">
 
+			<h4>Filtering by Attribute</h4>
+
 			<p>Requests can be filtered using the <code>filter</code> query e.g. <strong>get</strong> <code>assets?filter[{attribute}]={value}</code>. You can also filter for multiple attributes e.g. <strong>get</strong> <code>assets?filter[{attribute1}]={value1}&filter[{attribute2}]={value2}</code></p>
 
-			<p>Requests can also be filtered using logical conditions. Following the usual filter query, <code> resource?filter[{attribute}]=[condition(s)] </code> where <strong>condition(s)</strong> can be: </p>
+			<h4>Filtering by Related Records</h4>
+
+			<p>Requests can be filtered by related records e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id}</code>. You can filter by multiple relationships (just like attributes) and for multiple records in each relationship using comma separated values e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id},{related record id},{related record id}</code>.</p>
+
+			<h4>Filtering by Attributes on Related Record</h4>
+
+			<p>Requests can be filtered by attributes on related records e.g. <strong>get</strong> <code>assets?filter[{relationship}][{attribute}]={value}</code>.</p>
+
+			<h4>Logical Filtering</h4>
+
+			<p class="mb-3">Requests can also be filtered using logical conditions. Following the usual filter query, <code> resource?filter[{attribute}]=[condition(s)] </code> where <strong>condition(s)</strong> can be: </p>
 
 			<ul>
-				<li> NOT (!). e.g. <code>[!null], [!3000], etc.</code></li>
+				<li> NOT (!). e.g. <code>[!null], [!3000]</code></li>
 				<li> Greater/Less than (> <) e.g. <code>[>29], [<30]</code></li>
 				<li> Greater than or Equal / Less than or Equal (>= <=) e.g. <code>[>=29], [<=30]</code></li>
+				<li> LIKE (%) e.g. <code>[%gmail], [%Infringements]</code></li>
 			</ul>
 
-			<p>These logical conditions can be combined together to create more complex filters. Using the following symbols for the logical operators: </p>
+			<p class="mb-3">These logical conditions can be combined together to create more complex filters. Using the following symbols for the logical operators: </p>
 
 			<ul>
 				<li>OR - using a comma( , ) e.g. <code>[!null,<=19], [18,20,22]</code>. (By default, if no operator is given, attribute can be ANY the given values)</li>
@@ -30,8 +43,6 @@
 			</ul>
 
 			<p><strong>NOTE:</strong> Conditions must <strong>ALWAYS</strong> be within a pair of Brackets. Nested conditions <strong>ARE NOT</strong> supported yet.</p>
-
-			<p>Requests can be filtered by related records e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id}</code>. You can filter by multiple relationships (just like attributes) and for multiple records in each relationship using comma separated values e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id},{related record id},{related record id}</code>.</p>
 
 			<h4 class="pb-3">Examples</h4>
 
@@ -69,6 +80,10 @@
 				         <td><span class="filter-example-description">Filters for assets that belong to application id 88 or 99. Note that <code>application</code> is the name of the relationship on the <code>assets</code> resource, as opposed to being the related resource name <code>applications</code></span></td>
 				      </tr>
 					  <tr>
+				         <td><span class="filter-example-request"><code>application?filter[users][username]=mike123</code></span></td>
+				         <td><span class="filter-example-description">Filters for applications that belong to a user with username <code>mike123</code>.
+				      </tr>
+					  <tr>
 				         <td><span class="filter-example-request"><code>assets?filter[asset-value]=null</code></span></td>
 				         <td><span class="filter-example-description">Filters for assets that <strong>DON'T</strong> have an asset value</span></td>
 				      </tr>
@@ -99,6 +114,14 @@
 					  <tr>
 				         <td><span class="filter-example-request"><code>occupancies?filter[start-date]=[>2020-02-29]&filter[end-date]=null&filter[occupancy-situation]=[!Renting]</code></span></td>
 				         <td><span class="filter-example-description">Filters for occupancies that have a start date <strong>later than</strong> 2020-02-29 <strong>AND</strong> without an end date <strong>AND</strong> occupancy situation that <strong>IS NOT</strong> Renting</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>users?filter[email]=[%gmail]</code></span></td>
+				         <td><span class="filter-example-description">Filters for users whose emails are <strong>LIKE</strong> gmail</span> (e.g. their value contains the substring "gmail")</td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>people?filter[credit-status]=[%Infringements]&filter[first-name]=[%John]</code></span></td>
+				         <td><span class="filter-example-description">Filters for people where credit-status is <strong>LIKE</strong> Infringements <strong>and</strong> first-name is <strong>LIKE</strong> John</span></td>
 				      </tr>
 					</tbody>
 			    </table>

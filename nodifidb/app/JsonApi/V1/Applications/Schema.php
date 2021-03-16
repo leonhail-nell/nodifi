@@ -27,6 +27,20 @@ class Schema extends BaseSchema
                     return $resource->assets;
                 },
             ],
+            'bid' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->bid;
+                },
+            ],
+            'bid-lenders' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->bidLenders;
+                },
+            ],
             'box' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -39,6 +53,13 @@ class Schema extends BaseSchema
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->businesses;
+                },
+            ],
+            'calculation' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->calculation;
                 },
             ],
             'expenses' => [
@@ -60,6 +81,13 @@ class Schema extends BaseSchema
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->incomes;
+                },
+            ],
+            'leads' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->leads;
                 },
             ],
             'liabilities' => [
@@ -104,11 +132,11 @@ class Schema extends BaseSchema
                     return $resource->references;
                 },
             ],
-            'salesforce-case' => [
+            'sub' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->salesforceCase;
+                    return $resource->sub;
                 },
             ],
             'creator' => [

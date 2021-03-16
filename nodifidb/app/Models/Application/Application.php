@@ -89,7 +89,11 @@ class Application extends Model
             'flowStatuses'   => 'flow-statuses',
             'stepStatuses'   => 'step-statuses',
             'parts'          => null,
-            'salesforceCase' => 'salesforce-case'
+            'sub'            => null,
+            'bid'            => null,
+            'bidLenders'     => 'bid-lenders',
+            'leads'          => null,
+            'calculation'    => null,
         ];
     }
 
@@ -259,9 +263,29 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
-    public function salesforceCase()
+    public function sub()
     {
-        return $this->hasOne('\App\Models\Salesforce\SalesforceCase');
+        return $this->hasOne('\App\Models\Application\Sub');
+    }
+
+    public function bid()
+    {
+        return $this->hasOne('\App\Models\Application\Bid');
+    }
+
+    public function bidLenders()
+    {
+        return $this->hasManyThrough('\App\Models\Application\BidLender', 'App\Models\Application\Bid');
+    }
+
+    public function leads()
+    {
+        return $this->hasMany('App\Models\Application\Lead');
+    }
+
+    public function calculation()
+    {
+        return $this->hasOne('\App\Models\Application\Calculation');
     }
 
     /**
@@ -468,6 +492,113 @@ class Application extends Model
         return $primaryApplicant;
     }
 
+    // the same as the primary applicant, instead of a person, the business is the primary applicant
+
+    public function primaryBusiness()
+    {
+        $businesses = $this->businesses()->get();
+
+        $primaryBusiness = null;
+        foreach($businesses as $business) {
+            if ($business->isPrimaryBusiness()) {
+                $primaryBusiness = $business;
+                break;
+            }
+        }
+
+        return $primaryBusiness;
+    }
+
+    public function primaryApplicantId()
+    {
+        return !is_null($this->primaryApplicant()) ? $this->primaryApplicant()->id : (!is_null($this->primaryBusiness()) ? $this->primaryBusiness()->id : null);
+    }
+
+    public function applicationType()
+    {
+        if ($this->isConsumer()) {
+            if ($this->people()->exists() && $this->people()->count() > 1) {
+                return "Consumer - Joint";
+            } else if ($this->people()->exists() && $this->people()->count() == 1) {
+                return "Consumer - Individual";
+            }
+            // ! is consumer but no applicant
+            return null;
+        } else if ($this->isCommercial()) {
+            if ($this->loan()->exists() && $this->loan()->first()->kind()->exists()) {
+                switch ($this->loan()->first()->kind->id) {
+                    // is commercial loan
+                    case "2-2" : return "Commercial - Company";
+                                break;
+                    case "2-3" : return "Commercial - Partnership";
+                                break;
+                    // is trust loan
+                    case "2-4" :  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
+                                if ($trustee->kind->id == "4-2") {
+                                    // trustee is individual
+                                    return "Commercial - Trust - Individual Trustee";
+                                } else if ($trustee->kind->id == "5-2") {
+                                    // trustee is business
+                                    return "Commercial - Trust - Company Trustee";
+                                }
+                                break;
+                    // is individual loan
+                    case "2-5" : return "Commercial - PAYG Chattel Mortgage";
+                                break;
+                    case "2-6" : return "Commercial - Sole Trader";
+                                break;
+                }
+            } else {
+                // ! is commercial but no loan or kind in loan present
+                return null;
+            }
+        }
+    }
+
+    public function isCommercial()
+    {
+        // ! will return false if no loan is present
+        return $this->loan()->exists() ? ($this->loan->finance_for_business_purposes == "Yes" ? true : false) : false;
+    }
+
+    public function isConsumer()
+    {
+        return !$this->isCommercial();
+    }
+
+    public function loanType()
+    {
+        if ($this->purchases()->doesntExist()) {
+            if ($this->isConsumer()) {
+                return "Unsecured Personal Loan";
+            } else if ($this->isCommercial()) {
+                return "Business Funding";
+            }
+        }
+        return "Asset Finance";
+
+        // ! Note: will add support for property finance in the future
+    }
+
+    public function primaryApplicantType()
+    {
+        return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'people' : 'businesses') :
+                (!is_null($this->primaryBusiness()) ? 'businesses' : null);
+    }
+
+    public function loanAmount()
+    {
+        $total_loan_amount = 0;
+
+        if ($this->purchases()->count() != 0) {
+            foreach ($this->purchases()->get() as $purchase) {
+                $total_loan_amount += $purchase->required_loan_amount;
+            }
+        }
+
+        return $total_loan_amount;
+    }
+
     public function getlastFlowStep()
     {
         $flowStatus = $this->flowStatuses()->first();
@@ -541,24 +672,24 @@ class Application extends Model
 
     public function scopeGuestApps($query)
     {
-        $authUser = Auth::user();
+        // $authUser = Auth::user();
 
-        $filterUsers = function($query) use ($authUser)
-        {
-            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+        // $filterUsers = function($query) use ($authUser)
+        // {
+        //     $authUserGroups = $authUser->groups()->pluck('id')->toArray();
 
-            $groupFilter = function ($query) use ($authUserGroups) {
-                $query->whereIn('id', $authUserGroups);
-            };
+        //     $groupFilter = function ($query) use ($authUserGroups) {
+        //         $query->whereIn('id', $authUserGroups);
+        //     };
 
-            $query->whereHas('group', $groupFilter);
-        };
+        //     $query->whereHas('group', $groupFilter);
+        // };
 
         /**
          * note:
          * * when function - https://laravel.com/docs/6.x/queries#conditional-clauses
          */
-        return $query->doesntHave('users')->when($authUser, $filterUsers);
+        return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
     }
 
     public static function filterToLevel($authUser, $query, $hasBasePermission)

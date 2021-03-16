@@ -3,7 +3,7 @@
 namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
-use App\Events\FlowStatus\Submitted as FlowStatusSubmitted;
+use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use Illuminate\Support\Facades\Log;
 
 class SalesforceEventSubscriber implements ShouldQueue
@@ -19,8 +19,8 @@ class SalesforceEventSubscriber implements ShouldQueue
         $application = $flowStatus->application;
 
         //call JB process TEMPORARY: logging the application and flow
-        Log::info('LISTEN sendApplicationToSalesforce ', 
-        ['application : ' . $application->id, 
+        Log::info('LISTEN sendApplicationToSalesforce ',
+        ['application : ' . $application->id,
         'flow : ' . $flow->slug]);
     }
 
@@ -33,7 +33,7 @@ class SalesforceEventSubscriber implements ShouldQueue
     {
 
         $events->listen(
-            FlowStatusSubmitted::class,
+            FlowStatusCompleted::class,
             'App\Listeners\SalesforceEventSubscriber@sendApplicationToSalesforce'
         );
 

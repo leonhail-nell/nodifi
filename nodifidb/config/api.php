@@ -42,10 +42,28 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-bids',
+				'plural'         => "bids",
+				'singular'       => "bid",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-bid-lenders',
+				'plural'         => "bid-lenders",
+				'singular'       => "bid-lender",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-businesses',
 				'plural'         => "businesses",
 				'singular'       => "business",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-calculations',
+				'plural'         => "calculations",
+				'singular'       => "calculation",
+				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-expenses',
@@ -76,6 +94,12 @@ return [
 				'plural'         => "kinds",
 				'singular'       => "kind",
 				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-leads',
+				'plural'         => "leads",
+				'singular'       => "lead",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-liabilities',
@@ -126,6 +150,12 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-subs',
+				'plural'         => "subs",
+				'singular'       => "sub",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-users',
 				'plural'         => "users",
 				'singular'       => "user",
@@ -154,6 +184,12 @@ return [
 						'label' => "Resources",
 						'url'   => "resources",
 					],
+/*
+					[
+						'label' => "Attributes",
+						'url'   => "attributes",
+					],
+*/
 					[
 						'label' => "Relationships",
 						'url'   => "relationships",
@@ -173,6 +209,10 @@ return [
 					[
 						'label' => "Templates",
 						'url'   => "templates",
+					],
+					[
+						'label' => "Calculating",
+						'url'   => "calculating",
 					],
 
 				]
@@ -204,8 +244,20 @@ return [
 						'url'   => "resource-assets"
 					],
 					[
+						'label' => "Bids",
+						'url'   => "resource-bids"
+					],
+					[
+						'label' => "Bid Lenders",
+						'url'   => "resource-bid-lenders"
+					],
+					[
 						'label' => "Businesses",
 						'url'   => "resource-businesses"
+					],
+					[
+						'label' => "Calculations",
+						'url'   => "resource-calculations"
 					],
 					[
 						'label' => "Expenses",
@@ -222,6 +274,10 @@ return [
 					[
 						'label' => "Kinds",
 						'url'   => "resource-kinds"
+					],
+					[
+						'label' => "Leads",
+						'url'   => "resource-leads"
 					],
 					[
 						'label' => "Liabilities",
@@ -250,6 +306,10 @@ return [
 					[
 						'label' => "References",
 						'url'   => "resource-references"
+					],
+					[
+						'label' => "Subs",
+						'url'   => "resource-subs"
 					],
 					[
 						'label' => "Users",
@@ -288,6 +348,11 @@ return [
 				'financial_institution' => 'financial_institutions',
 			],
 
+			'Calculations' => [
+				'application_type' => 'application_types',
+				'loan_type'		   => 'loan_types'
+			],
+
 			'Businesses' => [
 				'deposit_available'            => 'boolean',
 				'last_tax_return_available'    => 'boolean',
@@ -311,16 +376,28 @@ return [
 				'same_industry'              => 'boolean',
 			],
 
+			'Leads' => [
+				'application_type'          => 'application_types',
+				'form' 			            => 'forms',
+				'loan_type'			 	    => 'loan_types',
+				'business_1_gst_registered' => 'boolean'
+			],
+
 			'Liabilities' => [
 				'mortgage_structure'    => 'mortgage_structures',
 				'financial_institution' => 'financial_institutions',
 			],
 
 			'Loan' => [
-				'lead_purpose'                => 'lead_purposes',
-				'requested_payment_frequency' => 'limited_frequencies',
-				'sale_type'                   => 'sale_types',
-				'personal_loan_reason'        => 'personal_loan_reasons',
+				'lead_purpose'                  => 'lead_purposes',
+				'requested_payment_frequency'   => 'limited_frequencies',
+				'sale_type'                     => 'sale_types',
+				'personal_loan_reason'          => 'personal_loan_reasons',
+				'finance_for_business_purposes' => 'boolean'
+			],
+
+			'Occupancies' => [
+				'residential_situation'        => 'residential_situations'
 			],
 
 			'Person' => [

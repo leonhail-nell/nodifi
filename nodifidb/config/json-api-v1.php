@@ -57,11 +57,14 @@ return [
         'applications'     => \App\Models\Application\Application::class,
         'approles'         => \App\Models\Application\Role::class,
         'assets'           => \App\Models\Application\Asset::class,
+        'bids'             => \App\Models\Application\Bid::class,
+        'bid-lenders'      => \App\Models\Application\BidLender::class,
         'boxes'            => \App\Models\Application\Box::class,
         'businesses'       => \App\Models\Application\Business::class,
         'expenses'         => \App\Models\Application\Expense::class,
         'fields'           => \App\Models\Application\Field::class,
         'groups'           => \App\Models\Application\Group::class,
+        'leads'            => \App\Models\Application\Lead::class,
         'incomes'          => \App\Models\Application\Income::class,
         'liabilities'      => \App\Models\Application\Liability::class,
         'loans'            => \App\Models\Application\Loan::class,
@@ -79,6 +82,8 @@ return [
         'visas'            => \App\Models\Application\Visa::class,
         'organisations'    => \App\Models\Application\Organisation::class,
         'themes'           => \App\Models\Application\Theme::class,
+        'subs'             => \App\Models\Application\Sub::class,
+        'calculations'     => \App\Models\Application\Calculation::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
@@ -91,9 +96,6 @@ return [
         'steps'         => \App\Models\Flex\Step::class,
         'step-statuses' => \App\Models\Flex\StepStatus::class,
         'subscriptions' => \App\Models\Flex\Subscription::class,
-
-        // salesforce
-        'salesforce-cases'  =>  \App\Models\Salesforce\SalesforceCase::class,
     ],
 
     /*
