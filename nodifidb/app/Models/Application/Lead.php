@@ -19,7 +19,13 @@ class Lead extends Model
         'person_1_email',
         'person_1_mobile',
         'person_1_other_phone',
-        'notes'
+        'business_1_abn_number',
+        'business_1_gst_registered',
+        'notes',
+        'name',
+        'description',
+        'strengths',
+        'concerns'
     ];
 
     /**
@@ -47,7 +53,13 @@ class Lead extends Model
         'person_1_email'                => 'string',
         'person_1_mobile'               => 'string',
         'person_1_other_phone'          => 'string',
+        'business_1_abn_number'         => 'string',
+        'business_1_gst_registered'     => 'string',
         'notes'                         => 'string',
+        'name'                          => 'string',
+        'description'                   => 'string',
+        'strengths'                     => 'string',
+        'concerns'                      => 'string',
         'created_at'                    => 'datetime',
         'updated_at'                    => 'datetime',
     ];

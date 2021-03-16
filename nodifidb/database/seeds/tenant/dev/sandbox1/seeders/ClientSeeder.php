@@ -14,6 +14,7 @@ class ClientSeeder extends PassportClientSeeder
         	'gforces',
         	'finweb',
         	'motorscout',
+        	'acacia',
         ];
     }
 }
