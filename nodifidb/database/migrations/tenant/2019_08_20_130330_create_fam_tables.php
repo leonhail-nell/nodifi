@@ -385,9 +385,7 @@ class CreateFamTables extends Migration
         Schema::create('boxes', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('application_id');
-            $table->bigInteger('folder')->nullable();
-            $table->string('token', 255)->nullable();
-            $table->string('iframe_url', 255)->nullable();
+            $table->string('folder_id', 20)->nullable();
             $table->timestamps();
 
             $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
