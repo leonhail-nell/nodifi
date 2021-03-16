@@ -32,6 +32,13 @@ Route::middleware(['env.not.prod'])->group(function () {
 	Route::post('/tenant-admin/delete', 'TenantAdminController@delete');
 	Route::post('/tenant-admin/seed-quotable-app', 'TenantAdminController@seedQuotableApp');
 	
+	
+	Route::get('/test/box/{folder}/{token}', 'Test\BoxTestController@index');
+	
+	// Route::get('/box/{folder_id}/{token}', 'Test\BoxTestController@index');
+	
+	//Route::get('/box/{folder_id}/{token}', 'TenantAdminController@index');
+	
 
 });
 
