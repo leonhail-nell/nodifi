@@ -208,6 +208,13 @@ class Business extends Model
         return $this->morphMany('App\Models\Application\Part', 'parent_partable');
     }
 
+    public function isPrimaryBusiness() {
+        $part = $this->parentParts()->first();
+        $kind = $part->kind()->first();
+
+        return $kind->name == 'Applicant';
+    }
+
     public static function foreignKeyName()
     {
         return Business::FOREIGN_KEY_NAME;

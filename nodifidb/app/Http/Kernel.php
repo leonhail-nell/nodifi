@@ -74,6 +74,7 @@ class Kernel extends HttpKernel
         'debug' => \App\Http\Middleware\Debug::class,
         'users.me' => \App\Http\Middleware\UsersMe::class,
         'generate.bid' => \App\Http\Middleware\GenerateBid::class,
+        'resource.calculate' => \App\Http\Middleware\Calculation::class,
     ];
 
     /**

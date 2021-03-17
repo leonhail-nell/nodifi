@@ -90,6 +90,16 @@
                     "related": "https://tenant.domain.com.au/api/v1/applications/1/businesses"
                 }
             },
+            "calculation": {
+                "data": {
+                    "type": "calculations",
+                    "id": "1"
+                },
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/calculation",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/calculation"
+                }
+            },
             "expenses": {
                 "data": [
                     {
@@ -130,6 +140,22 @@
                 "links": {
                     "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/incomes",
                     "related": "https://tenant.domain.com.au/api/v1/applications/1/incomes"
+                }
+            },
+            "leads": {
+                "data": [
+                    {
+                        "type": "leads",
+                        "id": "1"
+                    },
+                    {
+                        "type": "leads",
+                        "id": "2"
+                    }
+                ],
+                "links": {
+                    "self": "https://tenant.domain.com.au/api/v1/applications/1/relationships/leads",
+                    "related": "https://tenant.domain.com.au/api/v1/applications/1/leads"
                 }
             },
             "liabilities": {

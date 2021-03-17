@@ -60,6 +60,12 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-calculations',
+				'plural'         => "calculations",
+				'singular'       => "calculation",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
 				'page'           => 'resource-expenses',
 				'plural'         => "expenses",
 				'singular'       => "expense",
@@ -88,6 +94,12 @@ return [
 				'plural'         => "kinds",
 				'singular'       => "kind",
 				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-leads',
+				'plural'         => "leads",
+				'singular'       => "lead",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-liabilities',
@@ -172,6 +184,12 @@ return [
 						'label' => "Resources",
 						'url'   => "resources",
 					],
+/*
+					[
+						'label' => "Attributes",
+						'url'   => "attributes",
+					],
+*/
 					[
 						'label' => "Relationships",
 						'url'   => "relationships",
@@ -191,6 +209,10 @@ return [
 					[
 						'label' => "Templates",
 						'url'   => "templates",
+					],
+					[
+						'label' => "Calculating",
+						'url'   => "calculating",
 					],
 
 				]
@@ -234,6 +256,10 @@ return [
 						'url'   => "resource-businesses"
 					],
 					[
+						'label' => "Calculations",
+						'url'   => "resource-calculations"
+					],
+					[
 						'label' => "Expenses",
 						'url'   => "resource-expenses"
 					],
@@ -248,6 +274,10 @@ return [
 					[
 						'label' => "Kinds",
 						'url'   => "resource-kinds"
+					],
+					[
+						'label' => "Leads",
+						'url'   => "resource-leads"
 					],
 					[
 						'label' => "Liabilities",
@@ -318,6 +348,11 @@ return [
 				'financial_institution' => 'financial_institutions',
 			],
 
+			'Calculations' => [
+				'application_type' => 'application_types',
+				'loan_type'		   => 'loan_types'
+			],
+
 			'Businesses' => [
 				'deposit_available'            => 'boolean',
 				'last_tax_return_available'    => 'boolean',
@@ -339,6 +374,13 @@ return [
 				'no_income_reason'           => 'no_income_reasons',
 				'reporting_period'           => 'reporting_periods',
 				'same_industry'              => 'boolean',
+			],
+
+			'Leads' => [
+				'application_type'          => 'application_types',
+				'form' 			            => 'forms',
+				'loan_type'			 	    => 'loan_types',
+				'business_1_gst_registered' => 'boolean'
 			],
 
 			'Liabilities' => [

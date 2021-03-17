@@ -19,6 +19,9 @@ class UsersTableSeeder extends UserSeeder
         } else {
 	    
 	        return array(
+		        
+		        // test users 1 - 10
+		        
 				[
 					'organisation_id'	=> '1',
 					'username' 			=> 'nodifi.user1',
@@ -88,6 +91,79 @@ class UsersTableSeeder extends UserSeeder
 					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'nodifi.user10@nodifi.com.au',
 					'password' 			=> 'U[QF9zUc18-m',
+				],
+				
+				// test users 11 - 20
+				
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user11',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user11@nodifi.com.au',
+					'password' 			=> 'T6UJ*jm,?v0K',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user12',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user12@nodifi.com.au',
+					'password' 			=> '8f;h|C]Olwk@',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user13',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user13@nodifi.com.au',
+					'password' 			=> 'EO0^<?pf>qe&',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user14',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user14@nodifi.com.au',
+					'password' 			=> 'Ac4vX;|L1+fQ',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user15',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user15@nodifi.com.au',
+					'password' 			=> 'kR.Hk,Fd6iKt',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user16',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user16@nodifi.com.au',
+					'password' 			=> 'O?L6iaz{F1.8',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user17',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user17@nodifi.com.au',
+					'password' 			=> 'M%_p&obBOo4X',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user18',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user18@nodifi.com.au',
+					'password' 			=> 'eP:-;\N$0L{%',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user19',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user19@nodifi.com.au',
+					'password' 			=> 'tZKT2;nb;Q6p',
+				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'nodifi.user20',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'nodifi.user20@nodifi.com.au',
+					'password' 			=> '1N{Dv3AZpGtD',
 				],
 	        );
 	    }

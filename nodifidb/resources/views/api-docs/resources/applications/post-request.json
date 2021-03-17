@@ -87,6 +87,18 @@
                     }
                 ]
             },
+            "leads": {
+                "data": [
+                    {
+                        "type": "leads",
+                        "id": "1"
+                    },
+                    {
+                        "type": "leads",
+                        "id": "2"
+                    }
+                ]
+            },
             "liabilities": {
                 "data": [
                     {

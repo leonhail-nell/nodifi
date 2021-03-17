@@ -604,5 +604,29 @@ return [
         'Own Outright',
         'Renter - Agent',
         'Renter - Private'
-    ]
+    ],
+    'application_types' => [
+        'Consumer - Individual',
+        'Consumer - Joint',
+        'Commercial - Company',
+        'Commercial - Partnership',
+        'Commercial - PAYG Chattel Mortgage',
+        'Commercial - Sole Trader',
+        'Commercial - Trust - Individual Trustee',
+        'Commercial - Trust - Company Trustee'
+    ],
+    'loan_types' => [
+        'Asset Finance',
+        'Unsecured Personal Loan',
+        'Property Finance',
+        'Business Funding'
+    ],
+    'forms' => [
+        'Start Quote',
+        'Quick Quote',
+        'Pre-Approval',
+        'Credit Check',
+        'Tick n Flick',
+        'Scenario'
+    ],
 ];
