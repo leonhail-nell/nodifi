@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
-Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
+Route::middleware(['internal.only'])->group(function () {
     Route::post('/tenant-api/refresh', 'TenantAdminController@apiRefresh');
 });
 

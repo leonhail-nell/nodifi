@@ -11,18 +11,9 @@
 |
 */
 
-Route::get('/', function () {
-	
-	// Dave note: taking redirect off this so the unprotected tenant-admin route is not so easy to find accidentally. 
-	// We will ultimately move the tenant-admin route somewhere with route protection
-	
-    //return redirect('/tenant-admin'); 
-    
-    return abort('404');
-});
+Route::redirect('/', 'tenant-admin');
 
-Route::middleware(['env.not.prod'])->group(function () {
-	
+Route::middleware(['auth'])->group(function () {
 	Route::get('/tenant-admin', 'TenantAdminController@index');
 	Route::post('/tenant-admin/add', 'TenantAdminController@add');
 	Route::post('/tenant-admin/migrate', 'TenantAdminController@migrate');
@@ -31,7 +22,6 @@ Route::middleware(['env.not.prod'])->group(function () {
 	Route::post('/tenant-admin/setup-flex', 'TenantAdminController@setupFlex');
 	Route::post('/tenant-admin/delete', 'TenantAdminController@delete');
 	Route::post('/tenant-admin/seed-quotable-app', 'TenantAdminController@seedQuotableApp');
-	
 	
 	Route::get('/test/box/{folder}/{token}', 'Test\BoxTestController@index');
 	

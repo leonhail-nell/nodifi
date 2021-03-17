@@ -15,21 +15,30 @@ class RedirectIfAuthenticated
      * @param  string|null  $guard
      * @return mixed
      */
-    public function handle($request, Closure $next, $path = 'api')
+    public function handle($request, Closure $next)
     {
         if ($user = Auth::user())
         {
-            /**
-             * note:
-             * * uncomment when roles are applied
-             */
-            // if ($user->roles()->whereIn('id', ['1-1', '7-1'])->exists()) {
-                $path = 'api/docs/v1';
-            // }
+            if ($this->isCentral($request)) {
+                $redirectTo = 'tenant-admin';
+            }
+            else {
+                /**
+                 * note:
+                 * * uncomment when roles are applied
+                 */
+                // if ($user && $user->roles()->whereIn('id', ['1-1', '7-1'])->exists()) {
+                    $redirectTo = 'api/docs/v1';
+                // }
+            }
 
-            return redirect($path);
+            return redirect($redirectTo);
         }
 
         return $next($request);
+    }
+
+    private function isCentral($request) {
+        return $request->getHost() == config('tenancy.central_domain');
     }
 }

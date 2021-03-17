@@ -162,9 +162,9 @@ class CommonHelpers
         return isset($content->data->attributes);
     }
 
-    static function truncateTable($name)
+    static function truncateTable($name, $staticIdSeeder = false)
     {
-        if (config('app.env') === 'production') {
+        if (!$staticIdSeeder && config('app.env') === 'production') {
             Console::alert("Cannot truncate in production!!");
             die();
         }
