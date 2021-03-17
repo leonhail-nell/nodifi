@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 // todo: APPLY to all FAM resource adapters
 class FamAdapter extends BaseAdapter
@@ -96,12 +97,17 @@ class FamAdapter extends BaseAdapter
 
         $application = is_null($relationship) ? $record->application : $record->$relationship->application;
 
+        // * If the FAM resource is directly related to the application and doesn't have an app relationship
         if (is_null($relationship) && is_null($application)) {
             abort(400, "Cannot $action resource without an application.");
         }
 
-        if ( $application && !$application->accessible($action) ) {
-            abort(403, "Forbidden action. You do not have authorisation to relate this $relationship record ($record->id).");
+        if ( $application && !$application->accessible($action) )
+        {
+            $id = $relationship ? $record->id : $application->id;
+            $type = Str::plural($relationship ?? 'application');
+
+            abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: $type, id: $id).");
         }
     }
 }

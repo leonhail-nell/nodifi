@@ -195,6 +195,7 @@ class RolesTableSeeder extends Seeder
         $permissions = $this->ids([
             $this->permissions::search(self::CRUD, 'all', ['organisations', 'users']),
             $this->permissions::search(self::CRUD, 'all', Resources::FAM),
+            $this->permissions::search(self::CRUD, 'all', Resources::FAM_SYSTEM),
             $this->permissions::search(self::CRUD, 'all', ['applications', 'flow-statuses', 'step-statuses', 'validations']),
             $this->permissions::search('read', 'all', 'calculations'),
         ]);
@@ -220,6 +221,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search('read', 'own', ['users', 'validations', 'calculations']),
             $this->permissions::search(['create', 'read', 'update'], 'own', ['applications', 'flow-statuses', 'step-statuses']),
             $this->permissions::search(self::CRUD, 'own', Resources::FAM),
+            $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
         ]);
 
         return $permissions;
@@ -243,6 +245,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search('create', 'guest', 'users'),
             $this->permissions::search(['create', 'read', 'update'], 'guest', ['applications', 'flow-statuses', 'step-statuses']),
             $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
+            $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
         ]);
 
         return $permissions;
@@ -252,6 +255,7 @@ class RolesTableSeeder extends Seeder
     {
         $defaultPermissions = $this->ids([
             $this->permissions::search('read', $level, ['users', 'validations', 'calculations']),
+            $this->permissions::search('read', $level, Resources::FAM_SYSTEM),
         ]);
 
         switch ($type)

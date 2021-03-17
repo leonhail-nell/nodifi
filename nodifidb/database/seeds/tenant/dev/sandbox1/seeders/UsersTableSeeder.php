@@ -54,6 +54,13 @@ class UsersTableSeeder extends UserSeeder
 					'email'    			=> 'motorscout.user1@nodifi.com.au',
 					'password' 			=> '1]2T;2qk2Q,Y',
 				],
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'acacia.user1',
+					'role_id'  			=> '5-1', // 'registered' role
+					'email'    			=> 'acacia.user1@nodifi.com.au',
+					'password' 			=> 'z[(V~J/L?@2a',
+				],
 	        );
 	    }
     }

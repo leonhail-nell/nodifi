@@ -620,5 +620,13 @@ return [
         'Unsecured Personal Loan',
         'Property Finance',
         'Business Funding'
-    ]
+    ],
+    'forms' => [
+        'Start Quote',
+        'Quick Quote',
+        'Pre-Approval',
+        'Credit Check',
+        'Tick n Flick',
+        'Scenario'
+    ],
 ];

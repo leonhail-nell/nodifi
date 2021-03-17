@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
-Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
+Route::middleware(['internal.only'])->group(function () {
     Route::post('/tenant-api/refresh', 'TenantAdminController@apiRefresh');
 });
 
@@ -150,6 +150,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('sub');
                     $relation->hasOne('bid');
                     $relation->hasMany('bid-lenders');
+                    $relation->hasMany('leads');
                     $relation->hasOne('calculation');
                 })->routes(function ($applications) {
                     // Proxies
@@ -307,6 +308,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('validations');
                 });
 
+                $api->resource('subs')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasMany('validations');
+                });
+
+                $api->resource('leads')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------
@@ -369,11 +378,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('subscriptions')->relationships(function ($relation) {
                 $relation->hasMany('blocks');
             })->readOnly();
-
-            $api->resource('subs')->relationships(function ($relation) {
-                $relation->hasOne('application');
-                $relation->hasMany('validations');
-            });
         });
     });
 });

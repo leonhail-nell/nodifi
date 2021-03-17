@@ -92,7 +92,8 @@ class Application extends Model
             'sub'            => null,
             'bid'            => null,
             'bidLenders'     => 'bid-lenders',
-            'calculation'    => null
+            'leads'          => null,
+            'calculation'    => null,
         ];
     }
 
@@ -264,7 +265,7 @@ class Application extends Model
 
     public function sub()
     {
-        return $this->hasOne('\App\Models\Sub\Sub');
+        return $this->hasOne('\App\Models\Application\Sub');
     }
 
     public function bid()
@@ -275,6 +276,11 @@ class Application extends Model
     public function bidLenders()
     {
         return $this->hasManyThrough('\App\Models\Application\BidLender', 'App\Models\Application\Bid');
+    }
+
+    public function leads()
+    {
+        return $this->hasMany('App\Models\Application\Lead');
     }
 
     public function calculation()
