@@ -80,5 +80,29 @@ return array(
         "data" => [
             "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
         ]
+    ],
+    [
+        "id" => "7",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-14", // business_1_gst_registered
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ],
+    [
+        "id" => "8",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-14", // business_1_gst_registered
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
+        ]
     ]
 );

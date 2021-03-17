@@ -22,8 +22,7 @@ class CentralUserSeeder extends Seeder
          * * Every re-run of this seeder will truncate the current users and replace them with the ones in the array below.
          * * Similar to how reference seeders with static IDs work
          *
-         * * If password is null, it'll use the reverse order of username plus the character count.
-         * * e.g. username -> user | password -> resu4
+         * ALWAYS USE STRONG PASSWORDS. THESE USERS WILL BE SEEDED ON PRODUCTION
          */
         return [
             [
@@ -47,7 +46,19 @@ class CentralUserSeeder extends Seeder
     public function run()
     {
         $users = $this->users();
-
+		
+		if (!$user['email']) {
+        	throw new \Exception("Error: no email for user. See CentralUserSeeder.");
+        }
+        if (!$user['username']) {
+        	throw new \Exception("Error: no username for user. See CentralUserSeeder.");
+        }
+        if (!$user['password']) {
+        	throw new \Exception("Error: no password for user. See CentralUserSeeder.");
+        }
+		
+		
+/*
         if (DB::connection()->getDatabaseName() !== config('database.connections.central.database')) {
 
             throw new RuntimeException('Cannnot Run. Central Database Seeder ONLY.');
@@ -63,12 +74,13 @@ class CentralUserSeeder extends Seeder
                 DB::table('users')->insert($user);
             }
         }
+        
+*/
     }
 
     private function encryptPassword(&$user)
     {
         $username = $user['username'];
-        $password = $user['password'] ?? (strrev($username) . strlen($username));
-        $user['password'] = Hash::make($password);
+        $user['password'] = Hash::make($user['password']);
     }
 }
