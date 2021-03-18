@@ -20,8 +20,11 @@ Route::group(['prefix' => 'test'], function () {
 	Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
 });
 
-Route::middleware('universal')->group(function () {
-	Route::get('login', 'Auth\LoginController@showLoginForm');
+Route::middleware('universal')->group(function ()
+{
+	Route::redirect('/', 'login');
+
+	Route::get('login', 'Auth\LoginController@showLoginForm')->middleware('redirect.login');
 	Route::post('login', 'Auth\LoginController@login');
 	Route::post('logout', 'Auth\LoginController@logout');
 });

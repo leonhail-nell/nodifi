@@ -19,7 +19,12 @@ class Authenticate extends Auth
      */
     public function handle($request, Closure $next, ...$guards)
     {
-        if (config('app.env') != 'local') {
+        if (config('app.env') != 'local')
+        {
+            if ($request->getHost() == config('tenancy.central_domain')) {
+                config(['database.default' => 'central']);
+            }
+
             $this->authenticate($request, $guards);
         }
 

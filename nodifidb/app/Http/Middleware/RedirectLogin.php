@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 
-class RedirectIfAuthenticated
+class RedirectLogin
 {
     /**
      * Handle an incoming request.
@@ -17,9 +17,14 @@ class RedirectIfAuthenticated
      */
     public function handle($request, Closure $next)
     {
-        if ($user = Auth::user())
+        $isCentral = $this->isCentral($request);
+        if ($isCentral) {
+            config(['database.default' => 'central']);
+        }
+
+        if (config('app.env') == 'local' || $user = Auth::user())
         {
-            if ($this->isCentral($request)) {
+            if ($isCentral) {
                 $redirectTo = 'tenant-admin';
             }
             else {
