@@ -4,7 +4,8 @@
         "id": "1",
         "attributes": {
             "settingable-type": "users",
-            "bid": 0
+            "bid": 0,
+            "b2b": 1
         },
         "relationships": {
             "owner": {

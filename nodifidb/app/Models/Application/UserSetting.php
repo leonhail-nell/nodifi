@@ -9,7 +9,8 @@ class UserSetting extends Model
     protected $fillable = [
         'settingable_id',
         'settingable_type',
-        'bid'
+        'bid',
+        'b2b'
     ];
 
     /**
@@ -21,7 +22,8 @@ class UserSetting extends Model
         'id'                               => 'integer',
         'settingable_id'                   => 'integer',
         'settingable_type'                 => 'string',
-        'bid'                              => 'integer'
+        'bid'                              => 'integer',
+        'b2b'                              => 'integer'
     ];
 
     // default `type`
