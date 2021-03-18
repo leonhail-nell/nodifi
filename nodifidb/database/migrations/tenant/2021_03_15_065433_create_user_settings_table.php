@@ -18,6 +18,7 @@ class CreateUserSettingsTable extends Migration
             $table->integer('settingable_id')->nullable();
             $table->string('settingable_type', 80)->nullable();
             $table->unsignedTinyInteger('bid')->nullable();
+            $table->timestamps();
         });
     }
 
