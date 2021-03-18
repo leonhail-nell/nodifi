@@ -64,6 +64,7 @@ return [
         'expenses'         => \App\Models\Application\Expense::class,
         'fields'           => \App\Models\Application\Field::class,
         'groups'           => \App\Models\Application\Group::class,
+        'leads'            => \App\Models\Application\Lead::class,
         'incomes'          => \App\Models\Application\Income::class,
         'liabilities'      => \App\Models\Application\Liability::class,
         'loans'            => \App\Models\Application\Loan::class,
@@ -81,6 +82,8 @@ return [
         'visas'            => \App\Models\Application\Visa::class,
         'organisations'    => \App\Models\Application\Organisation::class,
         'themes'           => \App\Models\Application\Theme::class,
+        'subs'             => \App\Models\Application\Sub::class,
+        'calculations'     => \App\Models\Application\Calculation::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
@@ -93,9 +96,6 @@ return [
         'steps'         => \App\Models\Flex\Step::class,
         'step-statuses' => \App\Models\Flex\StepStatus::class,
         'subscriptions' => \App\Models\Flex\Subscription::class,
-
-        // sub
-        'subs'  =>  \App\Models\Sub\Sub::class
     ],
 
     /*

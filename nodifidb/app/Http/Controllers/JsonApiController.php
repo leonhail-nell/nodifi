@@ -8,6 +8,9 @@ use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
 use App\Http\Helpers\RouteHelpers;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use App\CalculationEngine\CalculationEngine;
+use App\Events\Application\Created;
+use App\Events\Application\Submitted;
 use CloudCreativity\LaravelJsonApi\Http\Requests\CreateResource;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Auth;
@@ -17,11 +20,12 @@ use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
 
 class JsonApiController extends JAC
 {
+    // ! DO NOT UPDATE
+    // * USE Fam Adapter (see adapters of BidLenders, Bids, Calculations)
     const FAM_RESOURCES = [
         'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
             'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts'
     ];
-
 
     // runs this before the record is created
     protected function creating($request) {
@@ -48,6 +52,7 @@ class JsonApiController extends JAC
     // for fetching of specific record in a resource
     protected function reading($record, $request) {
         $this->runValidations($record, $request);
+        $this->runCalculations($record, $request);
     }
 
     private function runValidations($record, ValidatedRequest $request)
@@ -79,6 +84,18 @@ class JsonApiController extends JAC
         else if ($validate == 'this') {
             ValidationEngine::validateResource($application, $resource, $record->id);
         }
+    }
+
+    private function runCalculations($record, $request)
+    {
+        $calculate = config('models.calculate');
+        $resource = $request->getResourceType();
+
+        $allowedResources = CalculationEngine::getCalculableResources();
+
+        if (!isset($calculate) || !in_array($resource, $allowedResources)) return;
+
+        CalculationEngine::calculateValuesInApplication($record);
     }
 
     private function runRequestValidations($request)

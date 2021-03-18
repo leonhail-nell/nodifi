@@ -117,6 +117,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('validatable');
             })->readOnly();
 
+            $api->resource('calculations')->relationships(function ($relation) {
+                $relation->hasOne('application');
+            })->readOnly();
+
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
@@ -146,12 +150,15 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('sub');
                     $relation->hasOne('bid');
                     $relation->hasMany('bid-lenders');
+                    $relation->hasMany('leads');
+                    $relation->hasOne('calculation');
                 })->routes(function ($applications) {
                     // Proxies
                     if (!Helpers::isCLI()) {
                         $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                     }
-                })->middleware('app.template','generate.bid');
+                })->middleware('app.template', 'resource.calculate', 'generate.bid');
+
 
                 $api->resource('loans')->relationships(function ($relation) {
                     $relation->hasOne('application');
@@ -302,6 +309,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('validations');
                 });
 
+                $api->resource('subs')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasMany('validations');
+                });
+
+                $api->resource('leads')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------
@@ -364,11 +379,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('subscriptions')->relationships(function ($relation) {
                 $relation->hasMany('blocks');
             })->readOnly();
-
-            $api->resource('subs')->relationships(function ($relation) {
-                $relation->hasOne('application');
-                $relation->hasMany('validations');
-            });
         });
     });
 });

@@ -22,6 +22,7 @@ $resources = [
         'assets'            => ['Asset'           ,  null, '10'],
         'boxes'             => ['Box'             ,  null, '14'],
         'businesses'        => ['Business'        ,  null, '5'],
+        'calculations'      => ['Calculation'     ,  null, '40'],
         'expenses'          => ['Expense'         ,  null, '11'],
         'fields'            => ['Field'           ,  null, '18'],
         'organisations'     => ['Organisation'    ,  null, '19'],
@@ -41,8 +42,10 @@ $resources = [
         'validation-rules'  => ['ValidationRule'  ,  'validation_rules', '25'],
         'visas'             => ['Visa'            ,  null, '26'],
         'events'            => ['Event'           ,  null, null],
+        'subs'              => ['Sub'             ,  null, '37'],
         'bids'              => ['Bid'             ,  null, '38'],
         'bid-lenders'       => ['BidLender'       ,  'bid_lenders', '39'],
+        'leads'             => ['Lead'            ,  null, '41']
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],
@@ -55,9 +58,6 @@ $resources = [
         'steps'         => ['Step'        , null, '34'],
         'step-statuses' => ['StepStatus'  , 'step_statuses', '35'],
         'subscriptions' => ['Subscription', null, '36'],
-    ],
-    'App\Models\Sub' => [
-        'subs' => ['Sub'  , null, '37']
     ],
 ];
 

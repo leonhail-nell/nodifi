@@ -57,6 +57,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 3,
                 'name' => 'flows.completed'
             ],
+            [
+                'id'   => 4,
+                'name' => 'leads.created'
+            ],
         );
     }
 }

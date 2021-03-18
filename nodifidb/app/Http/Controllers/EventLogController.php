@@ -4,34 +4,88 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Application\EventLog;
-use App\Traits\EventLogs;
+use App\Models\Application\Event;
+use App\Models\Flex\FlowStatus;
+use App\Models\Application\Lead;
+use App\User;
+
+use Illuminate\Support\Facades\Auth;
+
+
 class EventLogController extends Controller
 {
-
-    use EventLogs;
     /**
      * Show the profile for the given user.
-     *
-     * @param  int  $id
+     * $class is the $event object
      * @return View
      */
     public function create($class, $eventName)
     {
         switch ($eventName) {
-            case 'users.loggedIn' : //users.loggedIn
-                $this->storeUsersEventLog($class, $eventName);
+            case FlowStatus::createdEvent():
+            case FlowStatus::completedEvent():
+                $flowStatus = $class->flowStatus;
+                $application = $flowStatus->application;
+                $flow = $flowStatus->flow;
+                $this->store($eventName, $application, $flow);
                 break;
-            case 'flows.started' : //flows.started
-                $this->storeFlowsEventLog($class->flowStatus, $eventName);
+            case Lead::createdEvent():
+                $lead = $class->lead;
+                $application = $lead->application;
+                $this->store($eventName, $application);
                 break;
-            case 'flows.completed' : //flows.completed
-                $this->storeFlowsEventLog($class->flowStatus, $eventName);
+            case User::loggedInEvent():
+                $this->store($eventName, null, null, $class);
                 break;
-
             default:
-                $this->storeUsersEventLog($class, $eventName);
+                $this->store($eventName);
                 break;
         }
+
+    }
+
+    public function store($eventName, $application = null, $flow = null, $user = null)
+    {
+        \Log::info('LISTEN store event_log', 
+        ['event: ' . $eventName, 
+        'application ' . $application,
+        'flow '. $flow,
+        'user '. $user
+        ]);
+
+        $events = Event::where('name', $eventName)->first();
+
+        $eventLogs = new EventLog;
+
+        //application
+        if (!empty($application)) {
+            
+            $eventLogs->applications()->associate($application);
+        }
+
+        //user
+
+        if (!empty($user)) {
+
+            $eventLogs->user_id = $user->id;
+
+        }else{
+           
+            $eventLogs->user_id = (!empty(Auth::user())) ? Auth::user()->id : null;
+        }
+
+        //events
+        $eventLogs->event()->associate($events);
+
+        //ip address
+        $eventLogs->ip = \Request::ip();
+
+        //flow_id
+        if (!empty($flow)) {
+            $flow->eventLogs()->save($eventLogs);
+        }
+
+        $eventLogs->save();
 
     }
 
