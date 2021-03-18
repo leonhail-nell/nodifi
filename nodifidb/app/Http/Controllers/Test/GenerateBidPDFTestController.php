@@ -232,8 +232,8 @@ class GenerateBidPDFTestController extends Controller
                   "Frequency" => "Monthly",
                   "Amount" => "$ 0.00",
                 ],
-                "Monthly Total" => "$ 0.00"
-              ]
+              ],
+              "Monthly Total" => "$ 0.00"
             ],
             "incomes" => [
               "John" => [

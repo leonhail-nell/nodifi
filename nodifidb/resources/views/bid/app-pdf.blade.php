@@ -1413,17 +1413,22 @@
             $total = '0';
 
             foreach( $pdfData['expenses'] as $key => $expenses) {
-                if($key != 'Monthly Total'){
-                    $total +=1;
-                    $arr = array(
-                        $expenses['Type'],
-                        $expenses['Ownership'],
-                        $expenses['Frequency'],
-                        $expenses['Amount']
-                    );
 
-                    array_push($body, $arr);
+                if($key == '0' || $key != 'Monthly Total'){
 
+                    foreach( $expenses as $expense) {
+
+                        $arr = array(
+                            $expense['Type'],
+                            $expense['Ownership'],
+                            $expense['Frequency'],
+                            $expense['Amount']
+                        );
+    
+                        array_push($body, $arr);
+    
+                    }
+                    
                 } else {
 
                     $total = $expenses;
@@ -1431,7 +1436,7 @@
                 }
 
             };
-            dd($total);
+
             $expenses = array(
                 "size" => array(
                     "40%",
@@ -1463,7 +1468,7 @@
                                     </td>
                                 @endforeach
                             </tr>
-                            <?php dd($expenses['body']); ?>
+                            
                             @foreach($expenses['body'] as $items)
                             <tr>
                                 @foreach($items as  $key => $item)

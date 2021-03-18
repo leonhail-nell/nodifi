@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Traits\BidPDF;
 
-// use App\Http\Controllers\SalesforceDataController;
+use PDF;
+use URL;
 
 class BidPDFController extends Controller
 {
@@ -17,6 +18,7 @@ class BidPDFController extends Controller
       $host = request()->getHost();
       $tenant = tenancy()->findByDomain($host);
       $domain = $tenant->domains[0];
+      $domain_exp = explode(".",$domain);
       $bid = $application->bid()->first();
       
       // dd($domain);
@@ -58,11 +60,7 @@ class BidPDFController extends Controller
 
        $pdfData['broker'] = self::getBrokerDetails($application);
        
-      dd($pdfData);
-       
-       $bid->file_url = "$domain/files/bids/$application->guid/bid.pdf";
-       $bid->save();
-       
+      //  dd($pdfData); // for checking the data
        
       // PDF Generation
        
@@ -70,26 +68,27 @@ class BidPDFController extends Controller
        $applicant_lastname = $pdfData['applicants'][0]['lastname'];
        
        $filename = "GamePlan-".$applicant_firstname." ".$applicant_lastname."-".date('M-d-Y').".pdf";
-       $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
+      //  $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
+       $filepath = $domain_exp[0]."/files/bids/".$application->guid."/".$filename;
        
        if (file_exists($filepath)) {
            unlink ($filepath);
        }
        
-       // return view('pdf.app-pdf', compact('pdfData')); //for dev purpose
-       
-      //  $pdf = PDF::loadView('pdf.app-pdf', compact('pdfData'));
-      //  return $pdf->setPaper('a4')->stream("test.pdf"); //for testing purpose
+       $pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
 
-    //    $pdf->setPaper('a4');
-    //    $pdf->setOption('margin-left', 0)
-    //        ->setOption('margin-right', 0)
-    //        ->setOption('margin-top', 0)
-    //        ->setOption('margin-bottom', 0)
-    //        ->setOption('dpi', 96)
-    //        ->setOption('disable-smart-shrinking', true)
-    //        ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
-    //    $pdf->save($filepath);
+       $pdf->setPaper('a4');
+       $pdf->setOption('margin-left', 0)
+           ->setOption('margin-right', 0)
+           ->setOption('margin-top', 0)
+           ->setOption('margin-bottom', 0)
+           ->setOption('dpi', 96)
+           ->setOption('disable-smart-shrinking', true)
+           ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
+       $pdf->save($filepath);
+       
+       $bid->file_url = URL::to('/'.$filepath);
+       $bid->save();
  
    }
 }
