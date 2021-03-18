@@ -22,19 +22,18 @@ class CentralUserSeeder extends Seeder
          * * Every re-run of this seeder will truncate the current users and replace them with the ones in the array below.
          * * Similar to how reference seeders with static IDs work
          *
-         * * If password is null, it'll use the reverse order of username plus the character count.
-         * * e.g. username -> user | password -> resu4
+         * ALWAYS USE STRONG PASSWORDS. THESE USERS WILL BE SEEDED ON PRODUCTION
          */
         return [
             [
-                'email'    => 'dave@positivelendingsolutions.com.au',
+                'email'    => 'dave.longbottom@positivegroup.com.au',
                 'username' => 'dave',
-                'password' => 's3cr3t',
+                'password' => 'WTCan2f*ckw!',
             ],
             [
                 'email'    => 'juan.garcia@positivegroup.com.au',
                 'username' => 'jpaoloag',
-                'password' => null,
+                'password' => 'PpoRq(?A0PqM',
             ],
         ];
     }
@@ -47,10 +46,12 @@ class CentralUserSeeder extends Seeder
     public function run()
     {
         $users = $this->users();
-
+		
+		$this->integrityCheckUsers($users);
+		
         if (DB::connection()->getDatabaseName() !== config('database.connections.central.database')) {
 
-            throw new RuntimeException('Cannnot Run. Central Database Seeder ONLY.');
+            throw new \Exception('Cannnot Run. Central Database Seeder ONLY.');
 
         } else {
 
@@ -63,12 +64,48 @@ class CentralUserSeeder extends Seeder
                 DB::table('users')->insert($user);
             }
         }
+        
     }
-
+	
+	private function integrityCheckUsers($users) {
+		
+		foreach ($users as $user) {
+			
+			// check all fields exists
+			
+			if (!$user['email']) {
+	        	throw new \Exception("Error: no email for user. See CentralUserSeeder.");
+	        }
+	        if (!$user['username']) {
+	        	throw new \Exception("Error: no username for user. See CentralUserSeeder.");
+	        }
+	        if (!$user['password']) {
+	        	throw new \Exception("Error: no password for user. See CentralUserSeeder.");
+	        }
+        
+		    // check password strength
+		       
+	    	if (strlen($user['password']) < 12) {
+		        throw new \Exception("Error: Password for '".$user['username']."' must be at least 12 characters.");
+		    }
+		
+		    if (!preg_match("#[0-9]+#", $user['password'])) {
+		        throw new \Exception("Error: Password for '".$user['username']."' must include at least one number.");
+		    }
+		
+		    if (!preg_match("#[a-zA-Z]+#", $user['password'])) {
+		        throw new \Exception("Error: Password for '".$user['username']."' must include at least one letter.");
+		    }  
+	        
+	        if (!preg_match('/[^a-zA-Z\d]/', $user['password'])) {
+		        throw new \Exception("Error: Password for '".$user['username']."' must include at least one special character.");
+	        }
+	    }
+	}
+	
     private function encryptPassword(&$user)
     {
         $username = $user['username'];
-        $password = $user['password'] ?? (strrev($username) . strlen($username));
-        $user['password'] = Hash::make($password);
+        $user['password'] = Hash::make($user['password']);
     }
 }
