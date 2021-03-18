@@ -24,6 +24,9 @@ class UserSetting extends Model
         'bid'                              => 'integer'
     ];
 
+    // default `type`
+    const TYPE = 'user-settings';
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_setting_id';
 
@@ -53,5 +56,35 @@ class UserSetting extends Model
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
+    }
+
+    public static function filterToLevel($authUser, $query, $hasBasePermissions)
+    {
+        /**
+         * note:
+         * * Get all guest app regardless of app group (since guest users don't have groups)
+         */
+        if (is_null($authUser) && $hasBasePermissions('read', 'guest')) {
+            $ids = self::where('settingable_type', 'users')->whereNull('settingable_id')->pluck('id')->toArray();
+        }
+        else if ($authUser)
+        {
+            if ($authUser->canRead('organisation', self::TYPE)) {
+                // $authUserOrg = $authUser->organisation()->pluck('id')->toArray();
+                // todo $query filter all records under organisation (regardless if guest or not)
+            }
+
+            else if ($authUser->canRead('group', self::TYPE)) {
+                // $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+                // todo $query filter all records under group (regardless if guest or not)
+            }
+
+            else if ($authUser->canRead('own', self::TYPE))
+            {
+                $ids = self::where('settingable_type', 'users')->where('settingable_id', $authUser->id)->pluck('id')->toArray();
+            }
+        }
+
+        return $query->whereIn('id', array_unique($ids));
     }
 }

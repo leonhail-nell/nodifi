@@ -2,9 +2,9 @@
 
 namespace App\JsonApi\V1\UserSettings;
 
-use App\JsonApi\V1\FamAdapter;
+use App\JsonApi\V1\BaseAdapter;
 
-class Adapter extends FamAdapter
+class Adapter extends BaseAdapter
 {
     protected $resourceType = 'user-settings';
 
