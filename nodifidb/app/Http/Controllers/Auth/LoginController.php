@@ -32,8 +32,6 @@ class LoginController extends Controller
      */
     public function __construct()
     {
-        $this->middleware("redirect")->except('logout');
-
         $this->defaultDb = config('database.default');
         $this->centralDomain = config('tenancy.central_domain');
     }
