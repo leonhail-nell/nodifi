@@ -140,8 +140,9 @@ trait BidPDF
                 array_push($return_data[$applicantName],$exp);
             }
             
-            $return_data[$applicantName]['Monthly Total'] = "$ ".number_format($total_expense,2);
         }
+        
+        $return_data['Monthly Total'] = "$ ".number_format($total_expense,2);
         
         return $return_data;
         
