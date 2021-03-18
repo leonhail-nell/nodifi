@@ -17,11 +17,7 @@ class BidPDFController extends Controller
       
       $host = request()->getHost();
       $tenant = tenancy()->findByDomain($host);
-      $domain = $tenant->domains[0];
-      $domain_exp = explode(".",$domain);
       $bid = $application->bid()->first();
-      
-      // dd($domain);
         
        // page 2
        $pdfData['your_broker'] = self::getYourBroker($application);
@@ -60,7 +56,7 @@ class BidPDFController extends Controller
 
        $pdfData['broker'] = self::getBrokerDetails($application);
        
-      //  dd($pdfData); // for checking the data
+       //dd($pdfData); // for checking the data
        
       // PDF Generation
        
@@ -69,7 +65,7 @@ class BidPDFController extends Controller
        
        $filename = "GamePlan-".$applicant_firstname." ".$applicant_lastname."-".date('M-d-Y').".pdf";
       //  $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
-       $filepath = $domain_exp[0]."/files/bids/".$application->guid."/".$filename;
+       $filepath = "tenant/".$tenant->id."/files/bids/".$application->guid."/".$filename;
        
        if (file_exists($filepath)) {
            unlink ($filepath);
