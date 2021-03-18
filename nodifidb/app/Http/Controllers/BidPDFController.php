@@ -58,7 +58,7 @@ class BidPDFController extends Controller
 
        $pdfData['broker'] = self::getBrokerDetails($application);
        
-      //  dd($pdfData);
+      dd($pdfData);
        
        $bid->file_url = "$domain/files/bids/$application->guid/bid.pdf";
        $bid->save();
@@ -66,20 +66,20 @@ class BidPDFController extends Controller
        
       // PDF Generation
        
-    //    $applicant_firstname = $pdfData['applicants'][0]['firstname'];
-    //    $applicant_lastname = $pdfData['applicants'][0]['lastname'];
+       $applicant_firstname = $pdfData['applicants'][0]['firstname'];
+       $applicant_lastname = $pdfData['applicants'][0]['lastname'];
        
-    //    $filename = "GamePlan-".$applicant_firstname." ".$applicant_lastname."-".date('M-d-Y').".pdf";
-    //    $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
+       $filename = "GamePlan-".$applicant_firstname." ".$applicant_lastname."-".date('M-d-Y').".pdf";
+       $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
        
-    //    if (file_exists($filepath)) {
-    //        unlink ($filepath);
-    //    }
+       if (file_exists($filepath)) {
+           unlink ($filepath);
+       }
        
-    //    // return view('pdf.app-pdf', compact('pdfData')); //for dev purpose
+       // return view('pdf.app-pdf', compact('pdfData')); //for dev purpose
        
-    //    $pdf = PDF::loadView('pdf.app-pdf', compact('pdfData'));
-    //    // return $pdf->setPaper('a4')->stream("test.pdf"); //for testing purpose
+      //  $pdf = PDF::loadView('pdf.app-pdf', compact('pdfData'));
+      //  return $pdf->setPaper('a4')->stream("test.pdf"); //for testing purpose
 
     //    $pdf->setPaper('a4');
     //    $pdf->setOption('margin-left', 0)

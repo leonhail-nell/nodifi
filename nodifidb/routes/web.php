@@ -34,6 +34,8 @@ Route::middleware(['env.not.prod'])->group(function () {
 	
 	
 	Route::get('/test/box/{folder}/{token}', 'Test\BoxTestController@index');
+
+	Route::get('/test/generate-pdf', 'Test\GenerateBidPDFTestController@index');
 	
 	// Route::get('/box/{folder_id}/{token}', 'Test\BoxTestController@index');
 	

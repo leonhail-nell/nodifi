@@ -1,0 +1,317 @@
+// Core variables and mixins
+// @import "mixins.less";
+// @import "variables.less";
+// @import "fonts.less";
+// @import "spritesheets.less";
+// @import "lumen.bootstrap.less";
+
+
+
+
+ 
+
+// Helper Classses
+
+.text-color {
+    color: #333333;
+}
+
+.text-gray {
+    color: rgba(0,0,0,0.55);
+}
+
+.text-blue {
+    color: rgba(0,170,229,1);
+}
+
+.text-light-blue {
+    color: rgba(0,170,229,0.4);
+}
+
+.text-white {
+    color: #fff;
+}
+
+.text-error {
+    color: red;
+}
+
+
+.white {
+    background: #fff;
+}
+
+.blue {
+    color: #fff;
+    background: rgba(0,170,229,1);
+
+}
+
+.light-blue {
+    background: rgba(0,170,229,0.1);
+}
+
+.light-gray {
+    background: #f2f4f7;
+}
+
+
+.warning {
+    background: #fff0d9;
+}
+
+.nowrap {
+    white-space:nowrap
+}
+
+
+.lighten-1 {
+    opacity: 0.2;
+}
+
+.lighten-2 {
+    opacity: 0.4;
+}
+
+.lighten-3 {
+    opacity: 0.5;
+}
+
+.lighten-4 {
+    opacity: 0.7;
+}
+
+.lighten-5 {
+    opacity: 0.9;
+}
+
+
+.dash {
+    color: #d0d8e0;
+}
+
+
+// Start custom styles
+
+$font_weight_100: "museo_sans_rounded100", arial;
+$font_weight_300: "museo_sans_rounded300", arial;
+$font_weight_500: "museo_sans_rounded500", arial;
+$font_weight_700: "museo_sans_rounded700", arial;
+$font_weight_900: "museo_sans_rounded900", arial;
+
+
+.text-normal {
+    font-family: $font_weight_500 !important;
+}
+
+.text-bold {
+    font-family: $font_weight_700 !important;
+}
+
+.text-bolder {
+    font-family: $font_weight_900 !important;
+}
+
+p  {
+    margin: 0 0 12px;
+}
+
+ ul, ol  {
+    margin: 0 0 18px;
+}
+
+h1, .h1 {
+    font-family: $font_weight_700;
+    margin: 0;
+}
+h2, .h2 {
+    font-family: $font_weight_700;
+    margin: 0;
+}
+h3, .h3 {
+    font-family: $font_weight_700;
+    margin: 0;
+}
+h4, .h4 {
+    font-family: $font_weight_700;
+    margin: 0;
+}
+h5, .h5 {
+    font-family: $font_weight_700;
+    margin: 0;
+}
+h6, .h6 {
+    font-family: $font_weight_700;
+    margin: 0;
+}
+
+.title {
+    font-family: $font_weight_300;
+    font-size: 22px;
+}
+.subtitle-1 {
+    font-family: $font_weight_300;
+    font-size: 38px;
+}
+.subtitle-2 {
+    font-family: $font_weight_300;
+    font-size: 48px;
+}
+.body-1 {
+    font-size: 13px;
+    font-family: $font_weight_500;
+    line-height: 24px;
+}
+.body-2 {
+    font-family: $font_weight_500;
+    font-size: 15px;
+}
+.body-3 {
+    font-family: $font_weight_500;
+    font-size: 16px;
+}
+.overline {
+    font-family: $font_weight_100;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+
+body {
+    font-family: $font_weight_500;
+    font-size: 12px;
+	color: #020202 !important;
+}
+
+header {
+
+}
+
+footer {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+}
+
+
+.document {
+    // height: 1169.5px; // LOC A4 Height
+    height: 1123.5px; // DEV A4 Height
+    // border: 1px solid turquoise;
+	position: relative;
+    padding: 30px;
+}
+
+.tbl-fancy{
+    width: 100%;
+    
+    & > tbody > tr, & > tr{
+        border-bottom: 10px solid #fff;
+    }
+
+    .box {
+        border: none;
+        padding: 15px;
+        height: 100%;
+        vertical-align: top;
+        width: 50%;
+
+        &.left {
+            border-right:  10px solid #fff;
+        }
+
+        &.right {
+            border-left:  10px solid #fff;
+        }
+
+    }
+
+}
+
+
+.tbl-basic, .tbl-basic-2 {
+    width: 100%;
+    table-layout: fixed;
+
+    tr {
+        border-bottom:  1px solid #d0d8e0;
+
+        &.no-hr {
+            border: none;
+
+            td {
+                padding: 3px 0;
+            }
+
+        }
+
+        &:last-child {
+            border: none;
+        }
+    }
+
+    td {
+        padding: 8px 0;
+
+        & + td {
+            width: 40%;
+        }
+
+        &:last-child {
+            text-align: right;
+        }
+        &:first-child {
+            text-align: left;
+        }
+    }
+
+}
+
+.tbl-basic-2 {
+    tr {
+        border: none;
+    }
+    td {
+        padding: 4px 0;
+    }
+}
+
+
+.tbl-line {
+    margin: 6px 0;
+    padding: 0;
+    border-color: #d0d8e0;
+}
+
+// Pages
+
+.page-intro {
+    padding-left: 60px;
+    padding-right: 60px;
+    
+    .img-wrap {
+        position: absolute;
+        top: 0;
+        right: 30px;
+        background: rgba(0,170,229,1);
+        width: 160px;
+        height: 160px;
+    }
+
+    .wrap {
+        margin: 300px 0 0;
+
+        .overline {
+            font-size: 32px;
+            font-family: $font_weight_700;
+        }
+
+        .title {
+            font-size: 140px;
+            font-family: $font_weight_900;
+            line-height: 0.9;
+        }
+    }
+
+}
