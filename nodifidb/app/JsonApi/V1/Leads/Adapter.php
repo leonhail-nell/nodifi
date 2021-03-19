@@ -3,6 +3,8 @@
 namespace App\JsonApi\V1\Leads;
 
 use App\JsonApi\V1\FamAdapter;
+use App\Models\Application\Lead;
+use App\Events\Lead\Created;
 
 class Adapter extends FamAdapter
 {
@@ -12,5 +14,12 @@ class Adapter extends FamAdapter
     protected function application()
     {
         return $this->belongsTo();
+    }
+
+    protected function created(Lead $leads)
+    {
+
+        event(new Created($leads, $leads->createdEvent()));
+       
     }
 }
