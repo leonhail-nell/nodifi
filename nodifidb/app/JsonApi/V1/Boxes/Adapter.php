@@ -5,6 +5,8 @@ namespace App\JsonApi\V1\Boxes;
 use App\JsonApi\V1\BaseAdapter;
 use App\Models\Application\Box;
 
+use App\Http\Helpers\Boxapi\BoxAppUser;
+
 use App\Http\Controllers\BoxController;
 
 class Adapter extends BaseAdapter
@@ -19,6 +21,19 @@ class Adapter extends BaseAdapter
         foreach ($boxData as $key => $value) {
             $box->{$key} = $value;
         }
+        
+        $box->save();
+    }
+    
+    protected function updated(Box $box)
+    {
+        $boxAPI = new BoxAppUser();
+        $refresh_token = $boxAPI->get_token();
+        
+        $iframe_url = url("/api/v1/box/".$box->folder."/".$refresh_token);
+        
+        $box->token = $refresh_token;
+        $box->iframe_url = $iframe_url;
         
         $box->save();
     }
