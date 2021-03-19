@@ -73,7 +73,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <!--  -->
-<link rel="stylesheet" type="text/css" href="{{ URL::asset('../css/bid.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ URL::asset('assets/css/bid.css') }}" />
 
 
 <!-- Color Override -->
@@ -1468,7 +1468,7 @@
                                     </td>
                                 @endforeach
                             </tr>
-                            
+
                             @foreach($expenses['body'] as $items)
                             <tr>
                                 @foreach($items as  $key => $item)
@@ -1504,7 +1504,7 @@
             $total = '0';
 
             foreach( $pdfData['assets'] as $key => $assets) {
-
+                
                 if($key != 'Total'){
 
                     foreach($assets as $asset) {
@@ -1875,11 +1875,11 @@
 
 
     <!-- Data -->
-    <div class="document  {{$hideData ? 'hidden' : ''}}">
+    <!-- <div class="document  {{$hideData ? 'hidden' : ''}}">
         <pre>
             {{ print_r($pdfData) }}
         </pre>
-    </div>
+    </div> -->
 
 </body>
 </html>
