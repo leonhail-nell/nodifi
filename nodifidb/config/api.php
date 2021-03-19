@@ -165,7 +165,7 @@ return [
 				'page'           => 'resource-user-settings',
 				'plural'         => "user-settings",
 				'singular'       => "user-setting",
-				'build-examples' => ['get-all', 'get-one'],
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
 			]
 		],
 

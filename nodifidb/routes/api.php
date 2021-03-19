@@ -126,7 +126,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
             $api->resource('user-settings')->relationships(function ($relation) {
                 $relation->hasOne('owner');
-            })->readOnly();
+            });
 
             // Primary Objects
             // Only allow validation for FAM resources
