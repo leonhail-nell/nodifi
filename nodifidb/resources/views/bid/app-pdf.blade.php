@@ -73,8 +73,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <!--  -->
-<link rel="stylesheet" type="text/css" href="{{ URL::asset('assets/css/bid.css') }}" />
-<link rel="stylesheet" type="text/css" href="{{ URL::asset('assets/css/app.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ Config::get('app.url') . '/assets/css/bid.css' }}" />
+<link rel="stylesheet" type="text/css" href="{{ Config::get('app.url') . '/assets/css/app.css' }}" />
 
 
 <!-- Color Override -->
@@ -1414,7 +1414,7 @@
             $total = '0';
 
             foreach( $pdfData['expenses'] as $key => $expenses) {
-
+                
                 if($key == '0' || $key != 'Monthly Total'){
 
                     foreach( $expenses as $expense) {
