@@ -70,7 +70,7 @@ class BidPDFController extends Controller
        if (file_exists($filepath)) {
            unlink ($filepath);
        }
-       
+        
        $pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
 
        $pdf->setPaper('a4');
