@@ -12,6 +12,16 @@ use App\Http\Helpers\BoxHelpers;
 
 class BoxController extends Controller
 {
+    public function index($folder, $token)
+    {
+		
+		view()->share('folder', $folder);
+
+		view()->share('token', $token);
+		
+		return view('box');	
+	}
+    
     public function createFolder($application_id)
     {
         
