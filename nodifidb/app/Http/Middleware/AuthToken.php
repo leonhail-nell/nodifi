@@ -13,7 +13,6 @@ use Closure;
 class AuthToken
 {
     /**
-     * env.not.prod - Prevents access when on production environment (use this middleware for test routes and local development tools)
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next
