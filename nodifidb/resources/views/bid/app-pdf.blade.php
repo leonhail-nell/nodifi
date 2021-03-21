@@ -74,6 +74,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <!--  -->
 <link rel="stylesheet" type="text/css" href="{{ URL::asset('assets/css/bid.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ URL::asset('assets/css/app.css') }}" />
 
 
 <!-- Color Override -->
@@ -128,7 +129,7 @@
             <div class="overline">{{ substr($title, -1) == 's' ? $title."'" : $title . "'s"  }}</div>
             <div class="title">Game <br>Plan</div>
         </div>
-        <div class="mt-4 text-center">
+        <div class="mt-5 text-center">
 
             <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="180px" height="180px" viewBox="-2.75 -0.5 140 140" enable-background="new -2.75 -0.5 140 140" xml:space="preserve">
                 <g> <path fill="#FFFFFF" d="M118.332,81.93l-10.949-10.951c-0.188-0.188-0.441-0.293-0.707-0.293s-0.52,0.105-0.707,0.293 l-32.864,32.858c-0.085,0.085-0.146,0.187-0.195,0.295c-0.012,0.024-0.022,0.047-0.031,0.072c-0.009,0.022-0.021,0.042-0.028,0.065 l-4.381,15.331c-0.1,0.35-0.002,0.726,0.255,0.982c0.19,0.19,0.445,0.293,0.707,0.293c0.092,0,0.184-0.013,0.274-0.039l15.333-4.38 c0.022-0.006,0.042-0.02,0.063-0.027c0.026-0.009,0.051-0.021,0.076-0.032c0.107-0.049,0.209-0.11,0.293-0.194l32.861-32.859 C118.723,82.953,118.723,82.32,118.332,81.93z M84.764,114.082l-9.538-9.537l22.688-22.684l9.537,9.536L84.764,114.082z M74.307,106.453l8.549,8.548l-11.969,3.419L74.307,106.453z M108.864,89.983l-9.537-9.536l7.349-7.348l9.535,9.537L108.864,89.983 z"/> <path fill="#FFFFFF" d="M58.488,110.115H25.634c-4.278,0-7.759-3.481-7.759-7.762V33.266h15.521v6.761h-7.763c-0.553,0-1,0.448-1,1 v61.327c0,0.553,0.447,1,1,1H56.3c0.553,0,1-0.447,1-1c0-0.552-0.447-1-1-1H26.634V42.026h6.763v3.381c0,0.553,0.447,1,1,1H69.44 c0.553,0,1-0.447,1-1v-3.381h6.76v18.713c0,0.552,0.447,1,1,1s1-0.448,1-1V41.026c0-0.552-0.447-1-1-1h-7.76v-6.761h15.522v27.474 c0,0.552,0.447,1,1,1s1-0.448,1-1V32.266c0-0.553-0.447-1-1-1H70.44v-3.381c0-0.552-0.447-1-1-1h-7.806 c-0.404-4.391-3.483-8.761-9.718-8.761c-6.231,0-9.309,4.37-9.713,8.761h-7.808c-0.553,0-1,0.448-1,1v3.381H16.875 c-0.553,0-1,0.447-1,1v70.088c0,5.383,4.378,9.762,9.759,9.762h32.854c0.553,0,1-0.448,1-1 C59.488,110.563,59.041,110.115,58.488,110.115z M35.396,28.885h7.762c0.553,0,1-0.447,1-1c0-2.882,1.634-7.761,7.759-7.761 c6.129,0,7.764,4.879,7.764,7.761c0,0.553,0.447,1,1,1h7.76v15.522H35.396V28.885z"/> <path fill="#FFFFFF" d="M60.681,57.549H38.775c-0.553,0-1,0.447-1,1c0,0.552,0.447,1,1,1h21.905c0.553,0,1-0.448,1-1 C61.681,57.996,61.233,57.549,60.681,57.549z"/> <path fill="#FFFFFF" d="M60.681,66.31H38.775c-0.553,0-1,0.448-1,1c0,0.553,0.447,1,1,1h21.905c0.553,0,1-0.447,1-1 C61.681,66.758,61.233,66.31,60.681,66.31z"/> <path fill="#FFFFFF" d="M60.681,75.071H38.775c-0.553,0-1,0.447-1,1c0,0.552,0.447,1,1,1h21.905c0.553,0,1-0.448,1-1 C61.681,75.519,61.233,75.071,60.681,75.071z"/> <path fill="#FFFFFF" d="M51.917,85.832c0.553,0,1-0.447,1-1c0-0.552-0.447-1-1-1H38.775c-0.553,0-1,0.448-1,1c0,0.553,0.447,1,1,1 H51.917z"/> </g>
@@ -155,9 +156,9 @@
             <p>Hi {{ $pdfData['your_broker']['Client Name'] }},</p>
             <P>Thank you for this opportunity to help you achieve your goals - I'm excited to go on this journey with you!</P>
 
-            <P><strong>What you can expect from me</strong>. I'm your personal negotiator with over 20 lenders. My focus is on finding and presenting you with options that meet your current needs, keeping the process simple, and importantly, helping you reach your financial goals.</P>
+            <P><strong class="body-2-title">What you can expect from me</strong>. I'm your personal negotiator with over 20 lenders. My focus is on finding and presenting you with options that meet your current needs, keeping the process simple, and importantly, helping you reach your financial goals.</P>
 
-            <p><strong>Your personalised Game Plan</strong> features a range of competitive options for your new loan (based on your current financial situation). It outlines:</p>
+            <p><strong class="body-2-title">Your personalised Game Plan</strong> features a range of competitive options for your new loan (based on your current financial situation). It outlines:</p>
 
             <ul>
                 <li>what we have discussed; the information provided by you on your requirements, objectives and goals</li>
@@ -165,7 +166,7 @@
                 <li>what it will cost you; we are transparent so any fees, commissions, interest or charges relating to the products and services are laid out for you to see</li>
             </ul>
 
-            <p><strong>What's next?</strong> Please check all your information in this Game Plan is correct. Take some time to review your options, and understand what it means to proceed.</p>
+            <p><strong class="body-2-title">What's next?</strong> Please check all your information in this Game Plan is correct. Take some time to review your options, and understand what it means to proceed.</p>
 
             <p>Once you are ready, I will make it happen.</p>
             <p>I'm just a phone call or email away for any questions you may have.</p>
@@ -184,13 +185,13 @@
             <div class="title text-blue"><strong>Your goals</strong></div>
         </header>
 
-        <div class="mb-4">
+        <div class="mb-5">
             <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="100px" height="100px" viewBox="0 0 140 140" enable-background="new 0 0 140 140" xml:space="preserve">
             <g> <path fill="{{$base_color}}" d="M72.188,79.581c3.16,0,5.732,2.57,5.732,5.73c0,0.466,0.375,0.842,0.84,0.842s0.842-0.376,0.842-0.842 c0-3.803-2.879-6.942-6.572-7.362v-3.594c0-0.464-0.377-0.84-0.842-0.84c-0.463,0-0.841,0.376-0.841,0.84v3.595 c-3.692,0.419-6.571,3.559-6.571,7.361c0,4.088,3.325,7.414,7.412,7.414c3.16,0,5.732,2.57,5.732,5.729s-2.572,5.73-5.732,5.73 c-3.158,0-5.73-2.571-5.73-5.73c0-0.464-0.376-0.841-0.841-0.841c-0.465,0-0.841,0.377-0.841,0.841 c0,3.804,2.879,6.942,6.571,7.362v3.59c0,0.465,0.378,0.842,0.841,0.842c0.465,0,0.842-0.377,0.842-0.842v-3.59 c3.693-0.42,6.572-3.559,6.572-7.362c0-4.088-3.324-7.412-7.414-7.412c-3.158,0-5.73-2.571-5.73-5.731S69.029,79.581,72.188,79.581 z"/> <path fill="{{$base_color}}" d="M82.68,62.727c-0.145-0.107-0.32-0.164-0.498-0.164H57.816c-0.18,0-0.355,0.057-0.5,0.164 c-10.332,7.625-21.017,22.251-21.017,33.537C36.299,113.51,46.692,121.2,70,121.2c23.307,0,33.701-7.69,33.701-24.937 C103.701,84.977,93.014,70.349,82.68,62.727z M70,119.519c-22.443,0-32.02-6.955-32.02-23.255 c0-10.673,10.188-24.601,20.112-32.018h23.812c9.926,7.417,20.115,21.343,20.115,32.018C102.02,112.563,92.443,119.519,70,119.519z "/> <path fill="{{$base_color}}" d="M54.665,53.8c-0.465,0-0.842,0.376-0.842,0.841c0,0.465,0.376,0.841,0.842,0.841h30.667 c0.465,0,0.842-0.376,0.842-0.841c0-0.465-0.377-0.841-0.842-0.841H54.665z"/> <path fill="{{$base_color}}" d="M58.204,45.879c0,0.465,0.376,0.841,0.841,0.841h21.908c0.463,0,0.84-0.376,0.84-0.841 c0-8.405,8.535-21.312,8.621-21.44c0.207-0.31,0.184-0.719-0.053-1.005c-0.24-0.286-0.641-0.382-0.979-0.235l-14.541,6.232 l-4.063-10.152c-0.253-0.639-1.308-0.639-1.562,0l-4.063,10.152l-14.54-6.232c-0.343-0.147-0.742-0.051-0.979,0.235 c-0.236,0.286-0.26,0.696-0.054,1.005C49.667,24.567,58.204,37.474,58.204,45.879z M65.285,31.317 c0.21,0.089,0.443,0.09,0.654,0.004c0.208-0.087,0.374-0.254,0.458-0.465l3.602-9.001l3.601,9.001 c0.084,0.211,0.25,0.378,0.459,0.465c0.21,0.086,0.443,0.084,0.653-0.004l12.86-5.512c-2.422,4.036-7.063,12.563-7.436,19.233 H59.861c-0.374-6.67-5.014-15.197-7.438-19.233L65.285,31.317z"/> </g>
             </svg>
         </div>
 
-        <div class="px-3 body-2">
+        <div class="px-4 body-2">
 
             @foreach($pdfData['your_goals'] as $key => $value)
             <div class="text-blue body-3">{{$key}}</div>
@@ -666,7 +667,7 @@
             <tr>
                 <td class="box light-gray">
                     <div class="inner">
-                        <h5>Estimated fees payable by you to the financier</h5>
+                        <h6>Estimated fees payable by you to the financier</h6>
                         <table class="tbl-basic">
                             <tr>
                                 <td>
@@ -711,7 +712,7 @@
                             </tr>
                             <tr>
                                 <td colspan="2">
-                                    <small><strong>Disclaimer:</strong> We are required to disclose the above fees to you. These figures are estimates based on the lender and product selected. There may be other fees payable to the financer and/or other parties. Some or all of these fees may be financed into the loan or you elect to pay some or all of these fees upfront. The exact fees and charges applicable to your loan will be disclosed on the loan contractor for you to consider before accepting.</small>
+                                    <strong>Disclaimer:</strong><small style="font-size:9px;">We are required to disclose the above fees to you. These figures are estimates based on the lender and product selected. There may be other fees payable to the financer and/or other parties. Some or all of these fees may be financed into the loan or you elect to pay some or all of these fees upfront. The exact fees and charges applicable to your loan will be disclosed on the loan contractor for you to consider before accepting.</small> 
                                 </td>
                             </tr>
                         </table>
@@ -721,7 +722,7 @@
             <tr>
                 <td class="box light-gray">
                     <div class="inner">
-                        <h5>Payments to your mortgage broker (payable by you, disbursed from the loan proceeds)</h5>
+                        <h6>Payments to your mortgage broker (payable by you, disbursed from the loan proceeds)</h6>
                         <table class="tbl-basic">
                             <tr>
                                 <td>
@@ -759,11 +760,11 @@
             <tr>
                 <td class="box light-gray">
                     <div class="inner">
-                        <h5>Referral Fees</h5>
+                        <h6>Referral Fees</h6>
                         <table class="tbl-basic">
                             <tr>
                                 <td colspan="2">
-                                Your business was referred to us by one of our referral partners. As per the agreement between us and our partner, we will pay them a referral fee. In some occassions, the master agreement may be with the aggregator or dealer group which the referring partner belongs to. If that is the case, the referral fee will be paid to the aggregator or dealer group first for them to pass on. Below are the details of the partner who is entitled to the referral fee and an estimate of the fee. This fee is not payable by you.
+                                    Your business was referred to us by one of our referral partners. As per the agreement between us and our partner, we will pay them a referral fee. In some occassions, the master agreement may be with the aggregator or dealer group which the referring partner belongs to. If that is the case, the referral fee will be paid to the aggregator or dealer group first for them to pass on. Below are the details of the partner who is entitled to the referral fee and an estimate of the fee. This fee is not payable by you.
                                 </td>
                             </tr>
                         </table>
@@ -787,7 +788,7 @@
                         </table>
                         <table class="tbl-basic">
                             <tr>
-                                <td class="pa-0">
+                                <td class="pa-0 py-0">
                                     <small>Where the estimate is a percentage, that percentage will be in relation to all commission and fees we have or will receive in return for the assisstance provided. For example, if the fee estimate is 100% and the total commission and fees we received were $3,000, then the referral fee would equate to $3,000.</small>
                                 </td>
                             </tr>
@@ -798,7 +799,7 @@
             <tr>
                 <td class="box light-gray">
                     <div class="inner">
-                        <h5>Additional fees charged by your Mortgage Broker</h5>
+                        <h6>Additional fees charged by your Mortgage Broker</h6>
                         <table class="tbl-basic">
                             <tr>
                                 <td colspan="2">
@@ -856,7 +857,7 @@
                     <div class="body-2 text-bold">{{$pdfData['how_we_calculated']['Purchase & Payout Amount']}}</div>
                 </td>
                 <td>
-                    <div class="pa-3 text-bolder dash">__</div>
+                    <div class="px-3 text-bolder dash">__</div>
                 </td>
                 <td>
                     <div class="body-1 text-blue">Deposit & Trade In Amount</div>
@@ -1310,9 +1311,9 @@
             $total = '0';
 
             foreach( $pdfData['incomes'] as $key => $incomes) {
-
+                //dd($incomes)
                 if($key != 'Monthly Total'){
-
+                    //dd($incomes);
                     array_push($title, $key);
 
                     foreach($incomes as $income) {
@@ -1504,7 +1505,7 @@
             $total = '0';
 
             foreach( $pdfData['assets'] as $key => $assets) {
-                
+
                 if($key != 'Total'){
 
                     foreach($assets as $asset) {
@@ -1644,8 +1645,8 @@
                                 @foreach($rows as $row)
                                     <tr class="no-hr">
                                         @foreach($row as $key => $value)
-                                            <td style="width: 20%" class="text-gray">{{$key}}</td>
-                                            <td style="width: 15%; text-align:left">
+                                            <td style="width: 20%; font-size:9.2px; padding:1px;" class="text-gray">{{$key}}</td>
+                                            <td style="width: 15%; text-align:left; font-size:9.2px;">
                                                 {{ $value }}
                                             </td>
                                         @endforeach
@@ -1677,7 +1678,7 @@
                                         {{ $row['Financial Institution'] }}
                                     </td>
                                     <td style="width: 20%" class="text-gray">Credit Limit</td>
-                                    <td style="width: 10%">
+                                    <td style="width: 15%">
                                         {{ "$ ".number_format($row['Credit Limit'],2) }}
                                     </td>
                                     <td style="width: 20%" class="text-gray">Monthly Payment</td>
@@ -1746,7 +1747,7 @@
             <div class="title text-blue"><strong>Summary</strong></div>
         </header>
 
-        <div class="pa-2 pt-0">
+        <div class="pa-2 pt-0 summary-appendix">
 
             <p><strong>This Game Plan* includes a recommendation for a lender and a specific product</strong></p>
 
