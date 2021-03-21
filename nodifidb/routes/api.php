@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
-Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
+Route::middleware(['internal.only'])->group(function () {
     Route::post('/tenant-api/refresh', 'TenantAdminController@apiRefresh');
 });
 
@@ -157,7 +157,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     if (!Helpers::isCLI()) {
                         $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                     }
-                })->middleware('app.template', 'resource.calculate');
+                })->middleware('app.template', 'resource.calculate', 'generate.bid');
+
 
                 $api->resource('loans')->relationships(function ($relation) {
                     $relation->hasOne('application');

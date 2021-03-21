@@ -193,10 +193,11 @@ class RolesTableSeeder extends Seeder
     private function admin()
     {
         $permissions = $this->ids([
-            $this->permissions::search(self::CRUD, 'all', ['organisations', 'users', 'calculations']),
+            $this->permissions::search(self::CRUD, 'all', ['organisations', 'users']),
             $this->permissions::search(self::CRUD, 'all', Resources::FAM),
             $this->permissions::search(self::CRUD, 'all', Resources::FAM_SYSTEM),
             $this->permissions::search(self::CRUD, 'all', ['applications', 'flow-statuses', 'step-statuses', 'validations']),
+            $this->permissions::search('read', 'all', 'calculations'),
         ]);
 
         return $permissions;

@@ -4,10 +4,12 @@ namespace App\Http\Middleware;
 
 use Closure;
 
-class EnvNotProd
+use App\Http\Controllers\BidPDFController;
+
+class GenerateBid
 {
     /**
-     * env.not.prod - Prevents access when on production environment (use this middleware for test routes and local development tools)
+     * Handle an incoming request.
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next
@@ -15,9 +17,11 @@ class EnvNotProd
      */
     public function handle($request, Closure $next)
     {
-        if (\App::environment(['prod', 'production'])) {
-        	return abort(404);
+        if($request->exists('generate-bid')){
+            $application = $request->route('record');
+            BidPDFController::generatePDF($application);
         }
         return $next($request);
     }
+
 }

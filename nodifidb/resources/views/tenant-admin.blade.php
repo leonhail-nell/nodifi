@@ -170,6 +170,16 @@
 				                <!-- &nbsp;&nbsp;|&nbsp;&nbsp; -->
 				                <!-- <a style="font-size: 18px; font-weight:bold;" href="api/docs/v1" >API Docs</a> -->
 			                </td>
+
+                      @if (config('app.env') != 'local')
+                        <td style="text-align: right;">
+                          <form action="{{ url('logout') }}" method="POST">
+                            {{ csrf_field() }}
+                            <button type="submit" class="btn submit-btn-tertiary">Logout</button>
+                          </form>
+                        </td>
+                      @endif
+
 		                </tr>
 	                </table>
                 </div>
@@ -182,8 +192,11 @@
                     <th>Site</th>
                     <th>UUID</th>
                     <th colspan="4">Safe Actions</th>
-                    <th> <!-- spacer --> </th>
-                    <th colspan="2">Irreversible Actions</th>
+
+                    @if (config('app.env') != 'production')
+                      <th> <!-- spacer --> </th>
+                      <th colspan="2">Irreversible Actions</th>
+                    @endif
                   </thead>
                   <tbody>
 
@@ -221,20 +234,23 @@
                       </td>
                       <td style="width:60px;">
                       </td>
-                      <td>
-                        <form action="{{ url('tenant-admin/refresh') }}" method="POST">
-                          @csrf
-                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
-                          <button type="submit" class="red">Refresh</button>
-                        </form>
-                      </td>
-                      <td>
-                        <form action="{{ url('tenant-admin/delete') }}" method="POST">
-                          @csrf
-                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
-                          <button type="submit" class="red">Delete</button>
-                        </form>
-                      </td>
+
+                      @if (config('app.env') != 'production')
+                        <td>
+                          <form action="{{ url('tenant-admin/refresh') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                            <button type="submit" class="red">Refresh</button>
+                          </form>
+                        </td>
+                        <td>
+                          <form action="{{ url('tenant-admin/delete') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                            <button type="submit" class="red">Delete</button>
+                          </form>
+                        </td>
+                      @endif
                     </tr>
                     @endforeach
 
