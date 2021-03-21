@@ -40,18 +40,6 @@ class ApiDocsController extends Controller
 
     public function page($page)
     {
-		$user = Auth::user();
-		if ( !$user ) {
-			return redirect('login');
-		}
-		/**
-		 * note:
-		 * * uncomment when roles are applied
-		 */
-		// else if ($user->roles()->whereIn('id', ['1-1', '7-1'])->doesntExist()) {
-			// return redirect('api');
-		// }
-
 	    $data = [
 		    'menu' 			=> $this->getMenuWithClass(self::$MENU, $page),
 		    'path' 			=> self::$PATH,
