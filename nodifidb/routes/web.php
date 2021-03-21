@@ -27,4 +27,4 @@ Route::middleware(['auth'])->group(function () {
 	//Route::get('/box/{folder_id}/{token}', 'TenantAdminController@index');
 });
 
-Route::get('/box/{folder}/{token}', 'BoxTestController@index');
+Route::get('/box/{folder}/{token}', 'BoxController@index');
