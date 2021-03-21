@@ -39,7 +39,7 @@ class BoxController extends Controller
         $box_token = $boxAPI->get_token();
         // $folder_id = $parentFolderId;
         // $box_token = "sampletoken";
-        $iframe_url = url("/api/v1/box/".$folder_id."/".$box_token);
+        $iframe_url = config('app.url')."/api/v1/box/".$folder_id."/".$box_token;
         
         return [
             "folder" => $folder_id,
