@@ -30,7 +30,7 @@ class Adapter extends BaseAdapter
         $boxAPI = new BoxAppUser();
         $refresh_token = $boxAPI->get_token();
         
-        $iframe_url = config('app.url')."/api/v1/box/".$box->folder."/".$refresh_token;
+        $iframe_url = config('app.url')."/box/".$box->folder."/".$refresh_token;
         
         $box->token = $refresh_token;
         $box->iframe_url = $iframe_url;
