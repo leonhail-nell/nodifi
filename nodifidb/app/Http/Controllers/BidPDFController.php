@@ -15,11 +15,9 @@ class BidPDFController extends Controller
    public static function generatePDF($application)
    {
       
-      $host = request()->getHost();
-      $tenant = tenancy()->findByDomain($host);
-      $domain = $tenant->domains[0];
-      $domain_exp = explode(".",$domain);
-      $bid = $application->bid()->first();
+       $host = request()->getHost();
+       $tenant = tenancy()->findByDomain($host);
+       $bid = $application->bid()->first();
       
       // dd($domain);
         
@@ -69,7 +67,7 @@ class BidPDFController extends Controller
        
        $filename = "GamePlan-".$applicant_firstname." ".$applicant_lastname."-".date('M-d-Y').".pdf";
       //  $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;
-       $filepath = $domain_exp[0]."/files/bids/".$application->guid."/".$filename;
+       $filepath = "tenant/".$tenant->id."/files/bids/".$application->guid."/".$filename;
        
        if (file_exists($filepath)) {
            unlink ($filepath);
