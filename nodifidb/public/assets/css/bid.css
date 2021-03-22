@@ -173,6 +173,10 @@ h6,
   font-size: 22px;
 }
 
+.title-2 {
+  font-family: "museo_sans_rounded900", arial;
+}
+
 .subtitle-1 {
   font-family: "museo_sans_rounded300", arial;
   font-size: 38px;
@@ -203,6 +207,12 @@ h6,
   font-size: 16px;
 }
 
+.body-4 {
+  font-family: "museo_sans_rounded500", arial;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .overline {
   font-family: "museo_sans_rounded100", arial;
   font-size: 20px;
@@ -225,6 +235,7 @@ footer {
 .document {
   height: 1123.5px;
   position: relative;
+  background-color: white;
   padding: 30px;
 }
 

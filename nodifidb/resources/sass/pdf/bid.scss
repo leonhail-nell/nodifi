@@ -149,6 +149,9 @@ h6, .h6 {
     font-family: $font_weight_900;
     font-size: 22px;
 }
+.title-2 {
+    font-family: $font_weight_900;
+}
 .subtitle-1 {
     font-family: $font_weight_300;
     font-size: 38px;
@@ -173,6 +176,11 @@ h6, .h6 {
 .body-3 {
     font-family: $font_weight_500;
     font-size: 16px;
+}
+.body-4 {
+    font-family: $font_weight_500;
+    font-size: 12px;
+    line-height: 1.6;
 }
 .overline {
     font-family: $font_weight_100;
@@ -204,6 +212,7 @@ footer {
     height: 1123.5px; // DEV A4 Height
     // border: 1px solid turquoise;
 	position: relative;
+    background-color: white;
     padding: 30px;
     
     .summary-appendix {
