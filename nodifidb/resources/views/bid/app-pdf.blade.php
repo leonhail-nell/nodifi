@@ -139,7 +139,7 @@
     </div>
 
     <!-- Page 2 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">A message from</div>
@@ -178,7 +178,7 @@
     </div>
 
     <!-- Page 3 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Let's review</div>
@@ -232,7 +232,7 @@
     </div>
 
     <!-- Page 5 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Solution summary</div>
@@ -338,7 +338,7 @@
     </div>
 
     <!-- Page 6 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Solution summary</div>
@@ -377,7 +377,7 @@
 
     <!-- Page 6 -->
     @if($hasAlternative)
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Solution summary</div>
@@ -453,7 +453,7 @@
     @endif
 
     <!-- Page 7 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Solution summary</div>
@@ -577,7 +577,7 @@
     </div>
 
     <!-- Page 8 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Solution summary</div>
@@ -618,7 +618,7 @@
     </div>
 
     <!-- Page 9 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Solution summary</div>
@@ -654,7 +654,7 @@
     </div>
 
     <!-- Page 10 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Solution summary</div>
@@ -834,7 +834,7 @@
     </div>
 
     <!-- Page 12 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Let’s review</div>
@@ -987,7 +987,7 @@
     </div>
 
     <!-- Page 16 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Appendix</div>
@@ -1088,7 +1088,7 @@
     <!-- Borrower/s Summary -->
     @foreach($pdfData['borrower_summary'] as $key => $borrower)
     <?php $applicant_index++; ?>
-    <div class="document {{$hideApp ? 'hidden' : ''}}">
+    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
         <header class="mb-2">
             <div class="overline text-light-blue">{{ $applicants_count == 1 ? 'Borrower Summary' : 'Borrower '. $applicant_index .' Summary'}}</div>
             <div class="title text-blue"><strong>{{$borrower['personal_details']['name']}}</strong></div>
@@ -1262,7 +1262,7 @@
             </tr> 
         </table>
     </div>
-    <div class="document {{$hideApp ? 'hidden' : ''}}">
+    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
         <header class="mb-2">
             <div class="overline text-light-blue">{{ $applicants_count == 1 ? 'Borrower Summary' : 'Borrower '. $applicant_index .' Summary'}}</div>
             <div class="title text-blue"><strong>{{$borrower['personal_details']['name']}}</strong></div>
@@ -1302,7 +1302,7 @@
     @endforeach
 
     <!-- Page 19 -->
-    <div class="document {{$hideApp ? 'hidden' : ''}}">
+    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
 
         <?php
 
@@ -1496,7 +1496,7 @@
         </table>
     </div>
 
-    <div class="document {{$hideApp ? 'hidden' : ''}}">
+    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
 
         <!-- Assets -->
         <?php
@@ -1587,7 +1587,7 @@
 
 
     <!-- Page 20 -->
-    <div class="document {{$hideApp ? 'hidden' : ''}}">
+    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
 
         <!-- Liabilities -->
         <?php
@@ -1740,7 +1740,7 @@
 
 
     <!-- Page 22 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-1">
             <div class="overline text-light-blue">Appendix</div>
@@ -1792,7 +1792,7 @@
 
 
     <!-- Page 23 -->
-    <div class="document">
+    <div class="document" style="background-color:white;">
 
         <header class="mb-3">
             <div class="overline text-light-blue">Time to sign</div>
