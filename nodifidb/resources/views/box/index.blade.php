@@ -17,7 +17,7 @@
 	}
 </style>
 <body>
-    <div class="box-container" id="box-container" style="height:1000px"></div>
+    <div class="box-container" id="box-container" style="height:500px"></div>
     <input type="hidden" id="box_token" value="{{ $token }}">
     <input type="hidden" id="folder_id" value="{{ $folder }}">
     {{-- {!! csrf_field() !!} --}}
