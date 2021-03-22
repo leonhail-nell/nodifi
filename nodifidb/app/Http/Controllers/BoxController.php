@@ -12,6 +12,16 @@ use App\Http\Helpers\BoxHelpers;
 
 class BoxController extends Controller
 {
+    public function index($folder, $token)
+    {
+		
+		view()->share('folder', $folder);
+
+		view()->share('token', $token);
+		
+		return view('box.index');	
+	}
+    
     public function createFolder($application_id)
     {
         
@@ -39,7 +49,7 @@ class BoxController extends Controller
         $box_token = $boxAPI->get_token();
         // $folder_id = $parentFolderId;
         // $box_token = "sampletoken";
-        $iframe_url = url("/api/v1/box/".$folder_id."/".$box_token);
+        $iframe_url = config('app.url')."/box/".$folder_id."/".$box_token;
         
         return [
             "folder" => $folder_id,
