@@ -2,7 +2,9 @@
 
 namespace App\JsonApi\V1\Applications;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseSchema;
+use Illuminate\Support\Facades\Auth;
 
 class Schema extends BaseSchema
 {
@@ -25,6 +27,20 @@ class Schema extends BaseSchema
                     return $resource->assets;
                 },
             ],
+            'bid' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->bid;
+                },
+            ],
+            'bid-lenders' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->bidLenders;
+                },
+            ],
             'box' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -37,6 +53,13 @@ class Schema extends BaseSchema
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->businesses;
+                },
+            ],
+            'calculation' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->calculation;
                 },
             ],
             'expenses' => [
@@ -58,6 +81,13 @@ class Schema extends BaseSchema
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->incomes;
+                },
+            ],
+            'leads' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->leads;
                 },
             ],
             'liabilities' => [
@@ -102,6 +132,13 @@ class Schema extends BaseSchema
                     return $resource->references;
                 },
             ],
+            'sub' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->sub;
+                },
+            ],
             'creator' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
@@ -113,7 +150,8 @@ class Schema extends BaseSchema
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->users;
+                    $users = Resources::filterToLevel('users', $resource->users());
+                    return $users ? $users->get() : [];
                 },
             ],
             'flow-statuses' => [

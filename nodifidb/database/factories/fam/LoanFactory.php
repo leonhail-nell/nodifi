@@ -32,6 +32,12 @@ $factory->define(Loan::class, function (Faker $faker) {
         'bank_account_name'                => $faker->word,
         'bank_account_number'              => $faker->word,
         'personal_loan_reason'             => $faker->randomElement(config('values.person_loan_reasons')),
+        'requested_broker_fee'             => $faker->randomFloat(),
+        'requested_writing_rate'           => $faker->randomFloat(),
+        'customer_discount_rate'           => $faker->randomFloat(),
+        'quoted_results'                   => $faker->text,
+        'budgeted_payment_amount'          => $faker->randomFloat(),
+        'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean'))
     ];
 });
 

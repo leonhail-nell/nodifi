@@ -14,16 +14,16 @@ class ProxyHelpers
     public static function standardPayload($payloadData, $isRequest=true, $apiRoute=null)
     {
         if($isRequest){
-            
+
             $inputs = [];
-            
+
             switch($payloadData['type'])
             {
                 case "quotes":
                 case "app-quotes":
 
                     $dropdown = config('mapColumns.dropdown');
-                    
+
                     foreach($payloadData['attributes'] as $k => $v) {
 
                         $k = str_replace('-', '_', $k);
@@ -36,45 +36,83 @@ class ProxyHelpers
                                 $v = $v;
                             }
                         }
-    
+
                         $inputs[$k] = $v;
                     }
-                    
+
                     return $inputs;
                 break;
-                
+
                 case "glasses-guides":
-                    
+
                     $config = config('mapColumns.glassesGuides');
                     $endPoint = $payloadData['attributes']['input']['end-point'];
-                    
+
                     $inputs = [
                         "endPoint" => $endPoint,
                         "params"   => self::sanitizeGGInputKeys($payloadData['attributes']['input']['params'], $config, $endPoint)
                     ];
-                    
+
                     return $inputs;
-                
+
+                case "abn-lookups":
+
+                    $endPoint = $payloadData['attributes']['input']['end-point'];
+
+                    if($endPoint == "searchRandom"){
+                        $params = $payloadData['attributes']['input']['params'];
+                        $search = $payloadData['attributes']['input']['search'];
+                        $newKey = null;
+
+                        foreach ($params as $key => $value) {
+
+                            if (strpos($key, '-') !== false){
+                                $newKey = str_replace("-","_",$key);
+                                unset($params[$key]);
+                            } else {
+                                $newKey = $key;
+                            }
+
+                            $params[$newKey] = $value;
+                        }
+
+                        $inputs = [
+                            "endPoint" => $endPoint,
+                            "params"   => $params,
+                            "search"   => $search
+                        ];
+                    } else {
+
+                        $inputs = [
+                            "endPoint" => $endPoint,
+                            "abn"   => $payloadData['attributes']['input']['abn']
+                        ];
+                    }
+
+
+
+                    return $inputs;
                 default:
                     return null;
                 break;
             }
-            
+
         } else {
-            
+
             switch($apiRoute){
-                
+
                 case "glasses-guides":
+                case "abn-lookups":
                     return [
                         "data" => [
-                            "type" => "glasses-guides",
+                            "type" => $apiRoute,
                             "attributes" => [
                                 "output" => DataHelpers::sanitizeKeys($payloadData)
                             ]
                         ]
                     ];
                 break;
-                
+
                 default:
                     return [
                         "data" => [
@@ -87,106 +125,130 @@ class ProxyHelpers
                     ];
                 break;
             }
-            
+
         }
     }
-    
+
     public static function sanitizeGGInputKeys($array, $config, $endPoint)
     {
         $keys = array();
 
         foreach ($array as $key => $value) {
-            
+
             $newKey = (isset($config[$endPoint][$key])) ? $config[$endPoint][$key] : $key;
             $keys[$newKey] = $value;
-            
+
         }
 
         return $keys;
-    } 
-    
+    }
+
     public static function getFieldValue($field,$resource,$callFunction)
     {
         $value = "";
         if($callFunction){
-            
+
             switch($callFunction)
             {
                 case "getClientAge":
                     $value = self::{$callFunction}($resource->$field);
                 break;
-                
+
                 case "getKindName":
                     $value = self::{$callFunction}($resource,$field);
                 break;
-                
+
                 case "getCurrentIncome":
                 case "getCurrentOccupancy":
-                    $value = self::{$callFunction}($resource)->$field;
+                    if($field == "employment_job_status"){
+                        if (self::{$callFunction}($resource)->field != null) {
+                             $value = DataHelpers::sanitizePicklistValues(self::{$callFunction}($resource)->$field);
+                        }
+                    } else {
+                        $value = self::{$callFunction}($resource)->$field;
+                    }
+                    
                 break;
-                
+
                 case "getAbnRegisteredTerm":
                 case "getGstRegisteredTerm":
                     $income = self::getCurrentIncome($resource);
                     $business = $income->businesses()->first();
                     $value = self::{$callFunction}($income,$business);
                 break;
-                
+                // # updated logic to set previous residential(occupancy)/employment to 0 when current >= 36 months
+                case "getTimeInPreviousEmploymentMonths":
+                case "getHowLongWasTheGapWeeks":
+                    if (self::getTimeInEmploymentMonths($resource) >= 36) {
+                        $value = 0;
+                    } else {
+                        $value = self::{$callFunction}($resource);
+                    }
+                break;
+
+                case "getTermPreviousResidential":
+                    if (self::getTermCurrentResidential($resource) >= 36) {
+                        $value = 0;
+                    } else {
+                        $value = self::{$callFunction}($resource);
+                    }
+                break;
+
                 default:
                     $value = self::{$callFunction}($resource);
                 break;
             }
-            
+
         } else {
-            
+
             $value = $resource->{$field};
-            
+
             switch($field)
             {
                 case "date_of_birth":
-                    $value = $value->format('Y-m-d');
+                    $value = $value ? $value->format('Y-m-d') : $value;
                 break;
-                
+
                 case "requested_broker_fee":
                     $value = ($value > 0) ? $value : 2500;
                 break;
-                
+
                 case "requested_writing_rate":
                     $value = ($value > 0) ? $value : 30;
                 break;
-                
+
                 default:
                     $value = $value;
                 break;
             }
-            
+
         }
-        
+
         return $value;
-        
+
     }
-    
-    
+
+
     public static function getKindName($resource,$is_parent)
     {
         $children = Kind::find($resource->kind->id)->children()->pluck('id');
         $parentKind = Kind::find($resource->kind->parent_kind_id);
         $childKind = null;
-        
+
         if($children->isEmpty() && ($parentKind->parent_kind_id!=null)){
             $childKind = $resource->kind->name;
         }
-        
+
         $parentKind = ($childKind) ? $parentKind->name : $resource->kind->name;
-        
+
         return ($is_parent == "parent") ? $parentKind : $childKind;
-        
+
     }
-    
+
     public static function getClientAge($date)
     {
         if (isset($date)) {
-            return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
+        return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
         }
         return 0;
 
@@ -195,17 +257,24 @@ class ProxyHelpers
     public static function getHowLongWasTheGapWeeks($incomes)
     {
 
+        $current_income = self::getCurrentIncome($incomes);
         $previous_income = self::getLatestPreviousIncome($incomes);
 
-        return $previous_income->estimated_gap_before_in_weeks;
-
-        /*if (!empty($current_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+        if (!empty($current_income->start_date) && !empty($previous_income->end_date)) {
             $days = self::diff_in_days($previous_income->end_date->toDateString(), $current_income->start_date->toDateString());
             if ($days > 0) {
-                return $weeks = floatval($days) / 7;
+                return floatval($days) / 7;
+            } else {
+                return 0;
             }
-        }*/
-        return 0;
+        } 
+        
+        if (!empty($previous_income->estimated_gap_before_in_weeks)) {
+            return $previous_income->estimated_gap_before_in_weeks;
+        } else {
+            return null;
+        }
+        
     }
 
     public static function getCurrentIncome($incomes)
@@ -216,7 +285,7 @@ class ProxyHelpers
         }
         return null;
     }
-    
+
     public static function getCurrentOccupancy($occupancies)
     {
         $current_occupancy = $occupancies->where('occupancy_situation', 'Current')->first();
@@ -243,14 +312,22 @@ class ProxyHelpers
     {
         $previous_income = self::getLatestPreviousIncome($incomes);
 
-        if (!empty($previous_income->estimated_term_in_months)) {
-            return $previous_income->estimated_term_in_months;
-        }
-       /* if (!empty($previous_income->start_date->toDateString()) && !empty($previous_income->end_date->toDateString())) {
+        if (!empty($previous_income->start_date) && !empty($previous_income->end_date)) {
+            
             $days = self::diff_in_days($previous_income->start_date->toDateString(), $previous_income->end_date->toDateString());
             return floatval($days) / 30;  //round one month to 30 days;
-        }*/
-        return 0;
+            
+        } 
+        
+        if (!empty($previous_income->estimated_term_in_months)) {
+            
+            return $previous_income->estimated_term_in_months;
+            
+        } else {
+            return null;
+        }
+        
+        
     }
 
     public static function diff_in_days($start_date, $end_date)
@@ -295,16 +372,22 @@ class ProxyHelpers
     public static function getTimeInEmploymentMonths($income)  //get the time in current employment month (round one month to 30 days, return a float value)
     {
         $current_income = self::getCurrentIncome($income);
+        $months = 0;
 
-        if (!empty($current_income->estimated_term_in_months)) {
-            return $current_income->estimated_term_in_months;
-        }
-        /*if (!empty($current_income->start_date)) {
+        if (!empty($current_income->start_date)) {
+            
             $now = date('d/m/Y');
             $days = self::diff_in_days($current_income->start_date, $now);
             return floatval($days) / 30;  //round one month to 30 days;
-        }*/
-        return 0;
+            
+        }
+        
+        if (!empty($current_income->estimated_term_in_months)) {
+            return $current_income->estimated_term_in_months;
+        } else {
+            return null;
+        }
+       
     }
 
     public static function getLoanProduct($loans)

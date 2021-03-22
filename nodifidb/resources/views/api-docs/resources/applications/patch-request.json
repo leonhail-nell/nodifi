@@ -28,6 +28,18 @@
                     }
                 ]
             },
+            "bid": {
+                "data": {
+                    "type": "bids",
+                    "id": "1"
+                }
+            },
+            "bid-lender": {
+                "data": {
+                    "type": "bid-lenders",
+                    "id": "1"
+                }
+            },
             "box": {
                 "data": {
                     "type": "boxes",
@@ -72,6 +84,18 @@
                     },
                     {
                         "type": "incomes",
+                        "id": "2"
+                    }
+                ]
+            },
+            "leads": {
+                "data": [
+                    {
+                        "type": "leads",
+                        "id": "1"
+                    },
+                    {
+                        "type": "leads",
                         "id": "2"
                     }
                 ]
@@ -153,6 +177,12 @@
                         "id": "2"
                     }
                 ]
+            },
+            "sub": {
+                "data": {
+                    "type": "subs",
+                    "id": "1"
+                }
             }
         }
     }

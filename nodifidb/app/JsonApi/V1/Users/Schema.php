@@ -25,11 +25,11 @@ class Schema extends BaseSchema
                     return $resource->applications;
                 },
             ],
-            'role' => [
+            'roles' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
-                    return $resource->role;
+                    return $resource->roles;
                 },
             ],
             'groups' => [

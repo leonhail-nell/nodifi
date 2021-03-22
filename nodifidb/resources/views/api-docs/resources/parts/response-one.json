@@ -27,24 +27,20 @@
                 }
             },
             "parent": {
-                "data": [
-                    {
-                        "type": "loans",
-                        "id": "1"
-                    }
-                ],
+                "data": {
+                    "type": "loans",
+                    "id": "1"
+                },
                 "links": {
                     "self": "https://tenant.domain.com.au/api/v1/parts/1/relationships/parent",
                     "related": "https://tenant.domain.com.au/api/v1/parts/1/parent"
                 }
             },
             "child": {
-                "data": [
-                    {
-                        "type": "people",
-                        "id": "1"
-                    }
-                ],
+                "data": {
+                    "type": "people",
+                    "id": "1"
+                },
                 "links": {
                     "self": "https://tenant.domain.com.au/api/v1/parts/1/relationships/child",
                     "related": "https://tenant.domain.com.au/api/v1/parts/1/child"

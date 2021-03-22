@@ -7,13 +7,16 @@ use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
 use App\Events\Application\Created;
 use App\Events\Application\Updated;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class Application extends Model
 {
     protected $fillable = [
         'group_id',
+        'archived_at',
     ];
 
     /**
@@ -47,21 +50,16 @@ class Application extends Model
         'created_by_user_id'=>'integer',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
+        'archived_at' => 'datetime'
     ];
 
     // default `type`
-    public $type = 'applications';
+    const TYPE = 'applications';
     // base `route`
     public $baseRoute = 'applications';
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
-
-    //events
-    protected $dispatchesEvents  = [
-        'created' => Created::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
-        'updated' => Updated::class,
-    ];
 
     /*
      * ****************************************
@@ -72,25 +70,30 @@ class Application extends Model
     public function getRelated()
     {
         return [
-            'creator'      => null,
-            'users'        => null,
-            'loan'         => null,
-            'box'          => null,
-            'purchases'    => null,
-            'addresses'    => null,
-            'occupancies'  => null,
-            'people'       => null,
-            'businesses'   => null,
-            'references'   => null,
-            'assets'       => null,
-            'liabilities'  => null,
-            'incomes'      => null,
-            'expenses'     => null,
-            'validations'  => null,
-            'group'        => null,
-            'flowStatuses' => 'flow-statuses',
-            'stepStatuses' => 'step-statuses',
-            'parts'        => null,
+            'creator'        => null,
+            'users'          => null,
+            'loan'           => null,
+            'box'            => null,
+            'purchases'      => null,
+            'addresses'      => null,
+            'occupancies'    => null,
+            'people'         => null,
+            'businesses'     => null,
+            'references'     => null,
+            'assets'         => null,
+            'liabilities'    => null,
+            'incomes'        => null,
+            'expenses'       => null,
+            'validations'    => null,
+            'group'          => null,
+            'flowStatuses'   => 'flow-statuses',
+            'stepStatuses'   => 'step-statuses',
+            'parts'          => null,
+            'sub'            => null,
+            'bid'            => null,
+            'bidLenders'     => 'bid-lenders',
+            'leads'          => null,
+            'calculation'    => null,
         ];
     }
 
@@ -255,27 +258,34 @@ class Application extends Model
         return $this->hasMany('App\Models\Application\Part');
     }
 
-    public function myApps()
+    public function eventLogs()
     {
-        $user = Auth::user() ?? null;
+        return $this->hasMany('\App\Models\Application\EventLog');
+    }
 
-        if (is_null($user)) {
-            $apps = $this->whereNull('created_by_user_id');
-        }
-        else
-        {
-            $userGroupIds = $user->groups()->get()->pluck('id');
+    public function sub()
+    {
+        return $this->hasOne('\App\Models\Application\Sub');
+    }
 
-            $apps = $user->hasRole('admin') ? $this->get() :
-                    $this->select('applications.*')
-                        ->leftJoin('application_user', 'id', '=', 'application_id')
-                        ->where('user_id', $user->id)
-                        ->orwhereNull('created_by_user_id')
-                        ->whereIn('group_id', $userGroupIds)
-                        ->get();
-        }
+    public function bid()
+    {
+        return $this->hasOne('\App\Models\Application\Bid');
+    }
 
-        return $apps;
+    public function bidLenders()
+    {
+        return $this->hasManyThrough('\App\Models\Application\BidLender', 'App\Models\Application\Bid');
+    }
+
+    public function leads()
+    {
+        return $this->hasMany('App\Models\Application\Lead');
+    }
+
+    public function calculation()
+    {
+        return $this->hasOne('\App\Models\Application\Calculation');
     }
 
     /**
@@ -482,19 +492,116 @@ class Application extends Model
         return $primaryApplicant;
     }
 
-    public function createdEvent()
+    // the same as the primary applicant, instead of a person, the business is the primary applicant
+
+    public function primaryBusiness()
     {
-        return 'applications.created';
+        $businesses = $this->businesses()->get();
+
+        $primaryBusiness = null;
+        foreach($businesses as $business) {
+            if ($business->isPrimaryBusiness()) {
+                $primaryBusiness = $business;
+                break;
+            }
+        }
+
+        return $primaryBusiness;
     }
 
-    public function updatedEvent()
+    public function primaryApplicantId()
     {
-        return 'applications.updated';
+        return !is_null($this->primaryApplicant()) ? $this->primaryApplicant()->id : (!is_null($this->primaryBusiness()) ? $this->primaryBusiness()->id : null);
+    }
+
+    public function applicationType()
+    {
+        if ($this->isConsumer()) {
+            if ($this->people()->exists() && $this->people()->count() > 1) {
+                return "Consumer - Joint";
+            } else if ($this->people()->exists() && $this->people()->count() == 1) {
+                return "Consumer - Individual";
+            }
+            // ! is consumer but no applicant
+            return null;
+        } else if ($this->isCommercial()) {
+            if ($this->loan()->exists() && $this->loan()->first()->kind()->exists()) {
+                switch ($this->loan()->first()->kind->id) {
+                    // is commercial loan
+                    case "2-2" : return "Commercial - Company";
+                                break;
+                    case "2-3" : return "Commercial - Partnership";
+                                break;
+                    // is trust loan
+                    case "2-4" :  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
+                                if ($trustee->kind->id == "4-2") {
+                                    // trustee is individual
+                                    return "Commercial - Trust - Individual Trustee";
+                                } else if ($trustee->kind->id == "5-2") {
+                                    // trustee is business
+                                    return "Commercial - Trust - Company Trustee";
+                                }
+                                break;
+                    // is individual loan
+                    case "2-5" : return "Commercial - PAYG Chattel Mortgage";
+                                break;
+                    case "2-6" : return "Commercial - Sole Trader";
+                                break;
+                }
+            } else {
+                // ! is commercial but no loan or kind in loan present
+                return null;
+            }
+        }
+    }
+
+    public function isCommercial()
+    {
+        // ! will return false if no loan is present
+        return $this->loan()->exists() ? ($this->loan->finance_for_business_purposes == "Yes" ? true : false) : false;
+    }
+
+    public function isConsumer()
+    {
+        return !$this->isCommercial();
+    }
+
+    public function loanType()
+    {
+        if ($this->purchases()->doesntExist()) {
+            if ($this->isConsumer()) {
+                return "Unsecured Personal Loan";
+            } else if ($this->isCommercial()) {
+                return "Business Funding";
+            }
+        }
+        return "Asset Finance";
+
+        // ! Note: will add support for property finance in the future
+    }
+
+    public function primaryApplicantType()
+    {
+        return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'people' : 'businesses') :
+                (!is_null($this->primaryBusiness()) ? 'businesses' : null);
+    }
+
+    public function loanAmount()
+    {
+        $total_loan_amount = 0;
+
+        if ($this->purchases()->count() != 0) {
+            foreach ($this->purchases()->get() as $purchase) {
+                $total_loan_amount += $purchase->required_loan_amount;
+            }
+        }
+
+        return $total_loan_amount;
     }
 
     public function getlastFlowStep()
     {
-        $flowStatus = $this->flowStatuses->first();
+        $flowStatus = $this->flowStatuses()->first();
         $flow = $flowStatus->flow;
 
         $last_step = Step::where('flow_id',$flow->id)->max('index');
@@ -505,4 +612,129 @@ class Application extends Model
 
     }
 
+    // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-2161
+    public function isGuest() {
+        return $this->creator()->doesntExist() && $this->users()->doesntExist();
+    }
+
+    public function accessible($action)
+    {
+        $accessible = false;
+
+        $resource = 'applications';
+
+        // an application is accesible to a user if the application is:
+        /**
+         * 1) a guest app or
+         * 2) the auth user has permission to access them
+         */
+        $authUser = Auth::user();
+
+        if ($authUser)
+        {
+            if ($authUser->hasPermission($action, $resource, 'all')) {
+                $accessible = true;
+            }
+
+            // if ($authUser->hasPermission($action, $resource, 'organisation')) {
+            //     $accessible = true;
+            // }
+
+            // if ($authUser->hasPermission($action, $resource, 'group')) {
+            //     $accessible = true;
+            // }
+
+            if ($authUser->hasPermission($action, $resource, 'own'))
+            {
+                $creatorAndUsers = array_merge(
+                    $this->creator()->pluck('id')->toArray(),
+                    $this->users()->pluck('id')->toArray()
+                );
+
+                if (in_array($authUser->id, $creatorAndUsers)) {
+                    $accessible = true;
+                }
+            }
+
+            if ($this->isGuest() && $authUser->hasPermission($action, $resource, 'guest')) {
+                $accessible = true;
+            }
+        }
+        else {
+            if ($this->isGuest() && Resources::hasBasePermissions($action, $resource, 'guest')) {
+                $accessible = true;
+            }
+        }
+
+
+        return $accessible;
+    }
+
+    public function scopeGuestApps($query)
+    {
+        // $authUser = Auth::user();
+
+        // $filterUsers = function($query) use ($authUser)
+        // {
+        //     $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+
+        //     $groupFilter = function ($query) use ($authUserGroups) {
+        //         $query->whereIn('id', $authUserGroups);
+        //     };
+
+        //     $query->whereHas('group', $groupFilter);
+        // };
+
+        /**
+         * note:
+         * * when function - https://laravel.com/docs/6.x/queries#conditional-clauses
+         */
+        return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
+    }
+
+    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    {
+        /**
+         * note:
+         * * Get all guest app regardless of app group (since guest users don't have groups)
+         */
+        if (is_null($authUser) && $hasBasePermission('read', 'guest')) {
+            $appIds = self::whereDoesntHave('users')->pluck('id')->toArray();
+        }
+        else if ($authUser)
+        {
+            // $authUserOrgs = $authUser->organisations()->pluck('id')->toArray();
+            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+
+            if ($authUser->canRead('organisation', self::TYPE)) {
+                // todo $query filter all applications under organisation (regardless if guest or not)
+            }
+
+            else if ($authUser->canRead('group', self::TYPE)) {
+                // todo $query filter all applications under group (regardless if guest or not)
+            }
+
+            else if ($authUser->canRead('own', self::TYPE))
+            {
+                $creatorApps = self::whereHas('creator', function($query) use ($authUser) {
+                    $query->where('id', $authUser->id);
+                })->pluck('id')->toArray();
+
+                $userApps = self::whereHas('users', function($query) use ($authUser) {
+                    $query->where('id', $authUser->id);
+                })->pluck('id')->toArray();
+
+                $appIds = array_merge($creatorApps, $userApps);
+
+                if ($authUser->canRead('guest', self::TYPE))
+                {
+                    $guestApps = self::whereDoesntHave('users')->pluck('id')->toArray();
+
+                    $appIds = array_merge($appIds, $guestApps);
+                }
+            }
+        }
+
+        return $query->whereIn('id', array_unique($appIds));
+    }
 }

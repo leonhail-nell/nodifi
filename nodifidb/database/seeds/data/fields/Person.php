@@ -136,5 +136,15 @@ return array(
         'id'          => '27',
         'active'      => 1,
         'name'        => 'visa_sub_class_id',
+    ],
+    [
+        'id'          => '28',
+        'active'      => 1,
+        'name'        => 'comprehensive_credit_score',
+    ],
+    [
+        'id'          => '29',
+        'active'      => 1,
+        'name'        => 'visa',
     ]
 );

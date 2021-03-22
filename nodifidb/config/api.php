@@ -1,0 +1,423 @@
+<?php
+
+// note: does not get set in .env yet so defaults to 1
+$version = 'v' . env('API_VERSION', 1);
+
+return [
+
+	'version' => $version,
+
+	'messages' => [
+		'excluded-related' => 'Related data has been excluded. Read more here: ',
+	],
+
+	'docs' => [
+
+		'path' => "api/docs/$version",
+
+		'resources' => [
+
+			[
+				'page'           => 'resource-addresses',
+				'plural'         => "addresses",
+				'singular'       => "address",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-abn-lookups',
+				'plural'         => "ABN Lookups",
+				'singular'       => "ABN Lookup",
+				'build-examples' => null,
+			],
+			[
+				'page'           => 'resource-applications',
+				'plural'         => "applications",
+				'singular'       => "application",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-assets',
+				'plural'         => "assets",
+				'singular'       => "asset",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-bids',
+				'plural'         => "bids",
+				'singular'       => "bid",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-bid-lenders',
+				'plural'         => "bid-lenders",
+				'singular'       => "bid-lender",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-businesses',
+				'plural'         => "businesses",
+				'singular'       => "business",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-calculations',
+				'plural'         => "calculations",
+				'singular'       => "calculation",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-expenses',
+				'plural'         => "expenses",
+				'singular'       => "expense",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-groups',
+				'plural'         => "groups",
+				'singular'       => "group",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-glasses-guides',
+				'plural'         => "Glasses Guides",
+				'singular'       => "Glasses Guide",
+				'build-examples' => null,
+			],
+			[
+				'page'           => 'resource-incomes',
+				'plural'         => "incomes",
+				'singular'       => "income",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-kinds',
+				'plural'         => "kinds",
+				'singular'       => "kind",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-leads',
+				'plural'         => "leads",
+				'singular'       => "lead",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-liabilities',
+				'plural'         => "liabilities",
+				'singular'       => "liability",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-loans',
+				'plural'         => "loans",
+				'singular'       => "loan",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-occupancies',
+				'plural'         => "occupancies",
+				'singular'       => "occupancy",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-parts',
+				'plural'         => "parts",
+				'singular'       => "part",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-people',
+				'plural'         => "people",
+				'singular'       => "person",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-purchases',
+				'plural'         => "purchases",
+				'singular'       => "purchase",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-quotes',
+				'plural'         => "quotes",
+				'singular'       => "quote",
+				'build-examples' => null,
+			],
+			[
+				'page'           => 'resource-references',
+				'plural'         => "references",
+				'singular'       => "reference",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-subs',
+				'plural'         => "subs",
+				'singular'       => "sub",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-users',
+				'plural'         => "users",
+				'singular'       => "user",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+
+		],
+
+		'menu' => [
+
+			// Getting Started
+
+			[
+				'heading' => "Getting Started",
+				'items'   => [
+
+					[
+						'label' => "Introduction",
+						'url'   => "introduction",
+					],
+					[
+						'label' => "Authentication",
+						'url'   => "authentication",
+					],
+					[
+						'label' => "Resources",
+						'url'   => "resources",
+					],
+/*
+					[
+						'label' => "Attributes",
+						'url'   => "attributes",
+					],
+*/
+					[
+						'label' => "Relationships",
+						'url'   => "relationships",
+					],
+					[
+						'label' => "Filtering",
+						'url'   => "filtering",
+					],
+					[
+						'label' => "Sorting",
+						'url'   => "sorting",
+					],
+					[
+						'label' => "Pagination",
+						'url'   => "pagination",
+					],
+					[
+						'label' => "Templates",
+						'url'   => "templates",
+					],
+					[
+						'label' => "Calculating",
+						'url'   => "calculating",
+					],
+
+				]
+			],
+
+			[
+				'heading' => "Validation",
+				'items'   => [
+					[
+						'label' => "Values",
+						'url'   => "values",
+					],
+				]
+			],
+
+			[
+				'heading' => "Resources",
+				'items'   => [
+					[
+						'label' => "Addresses",
+						'url'   => "resource-addresses",
+					],
+					[
+						'label' => "Applications",
+						'url'   => "resource-applications"
+					],
+					[
+						'label' => "Assets",
+						'url'   => "resource-assets"
+					],
+					[
+						'label' => "Bids",
+						'url'   => "resource-bids"
+					],
+					[
+						'label' => "Bid Lenders",
+						'url'   => "resource-bid-lenders"
+					],
+					[
+						'label' => "Businesses",
+						'url'   => "resource-businesses"
+					],
+					[
+						'label' => "Calculations",
+						'url'   => "resource-calculations"
+					],
+					[
+						'label' => "Expenses",
+						'url'   => "resource-expenses"
+					],
+					[
+						'label' => "Groups",
+						'url'   => "resource-groups"
+					],
+					[
+						'label' => "Incomes",
+						'url'   => "resource-incomes"
+					],
+					[
+						'label' => "Kinds",
+						'url'   => "resource-kinds"
+					],
+					[
+						'label' => "Leads",
+						'url'   => "resource-leads"
+					],
+					[
+						'label' => "Liabilities",
+						'url'   => "resource-liabilities"
+					],
+					[
+						'label' => "Loans",
+						'url'   => "resource-loans"
+					],
+					[
+						'label' => "Occupancies",
+						'url'   => "resource-occupancies"
+					],
+					[
+						'label' => "Parts",
+						'url'   => "resource-parts"
+					],
+					[
+						'label' => "People",
+						'url'   => "resource-people"
+					],
+					[
+						'label' => "Purchases",
+						'url'   => "resource-purchases"
+					],
+					[
+						'label' => "References",
+						'url'   => "resource-references"
+					],
+					[
+						'label' => "Subs",
+						'url'   => "resource-subs"
+					],
+					[
+						'label' => "Users",
+						'url'   => "resource-users"
+					],
+				]
+			],
+
+			[
+				'heading' => "Services",
+				'items'   => [
+					[
+						'label' => "ABN Lookups",
+						'url'   => "resource-abn-lookups"
+					],
+					[
+						'label' => "Glasses Guides",
+						'url'   => "resource-glasses-guides"
+					],
+					[
+						'label' => "Quotes",
+						'url'   => "resource-quotes"
+					],
+				]
+			],
+		],
+
+		'picklist-mapping' => [
+
+			'Addresses' => [
+				'state'   => 'states',
+				'country' => 'countries',
+			],
+
+			'Assets' => [
+				'financial_institution' => 'financial_institutions',
+			],
+
+			'Calculations' => [
+				'application_type' => 'application_types',
+				'loan_type'		   => 'loan_types'
+			],
+
+			'Businesses' => [
+				'deposit_available'            => 'boolean',
+				'last_tax_return_available'    => 'boolean',
+				'cash_flow_forecast_available' => 'boolean',
+			],
+
+			'Expenses' => [
+				'expense_group'         => 'expense_groups',
+				'payment_frequency'     => 'frequencies',
+				'financial_institution' => 'financial_institutions',
+			],
+
+			'Incomes' => [
+				'employment_job_status'      => 'employment_job_statuses',
+				'employment_on_probation'    => 'boolean',
+				'income_period'              => 'limited_frequencies',
+				'income_situation'           => 'income_situations',
+				'income_verification_method' => 'income_verification_methods',
+				'no_income_reason'           => 'no_income_reasons',
+				'reporting_period'           => 'reporting_periods',
+				'same_industry'              => 'boolean',
+			],
+
+			'Leads' => [
+				'application_type'          => 'application_types',
+				'form' 			            => 'forms',
+				'loan_type'			 	    => 'loan_types',
+				'business_1_gst_registered' => 'boolean'
+			],
+
+			'Liabilities' => [
+				'mortgage_structure'    => 'mortgage_structures',
+				'financial_institution' => 'financial_institutions',
+			],
+
+			'Loan' => [
+				'lead_purpose'                  => 'lead_purposes',
+				'requested_payment_frequency'   => 'limited_frequencies',
+				'sale_type'                     => 'sale_types',
+				'personal_loan_reason'          => 'personal_loan_reasons',
+				'finance_for_business_purposes' => 'boolean'
+			],
+
+			'Occupancies' => [
+				'residential_situation'        => 'residential_situations'
+			],
+
+			'Person' => [
+				'gender'                           => 'genders',
+				'secondary_country_of_citizenship' => 'countries',
+				'drivers_licence_state'            => 'states',
+				'credit_status'                    => 'credit_statuses',
+				'marital_status'                   => 'marital_statuses',
+				'primary_country_of_citizenship'   => 'countries',
+				'visa'							   => 'visas'
+			],
+
+			'Purchase' => [
+				'condition'          => 'conditions',
+				'registration_state' => 'states',
+			],
+
+			'Reference' => [
+				'relationship' => 'relationships',
+			],
+		],
+	],
+];
