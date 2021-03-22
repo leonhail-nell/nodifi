@@ -666,8 +666,8 @@
         <table class="tbl-fancy">
             <tr>
                 <td class="box light-gray">
-                    <div class="inner">
-                        <h6>Estimated fees payable by you to the financier</h6>
+                    <div class="inner body-4">
+                        <h6 class="text-gray">Estimated fees payable by you to the financier</h6>
                         <table class="tbl-basic">
                             <tr>
                                 <td>
@@ -687,7 +687,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                <strong>Total Bank Fees</strong>
+                                <strong class="title-2">Total Bank Fees</strong>
                                 </td>
                                 <td>
                                 {{ $pdfData['full_transparency_p2']['Total Bank Fees'] }}
@@ -695,7 +695,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                <strong>Credit Available After All Fees</strong>
+                                <strong class="title-2">Credit Available After All Fees</strong>
                                 </td>
                                 <td>
                                     {{ $pdfData['full_transparency_p2']['Credit available after all fees'] }}
@@ -703,7 +703,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <strong>Monthly Account Keeping Fee</strong>
+                                    <strong class="title-2">Monthly Account Keeping Fee</strong>
                                     <div>Included in the loan repayments</div>
                                 </td>
                                 <td>
@@ -722,7 +722,7 @@
             <tr>
                 <td class="box light-gray">
                     <div class="inner">
-                        <h6>Payments to your mortgage broker (payable by you, disbursed from the loan proceeds)</h6>
+                        <h6 class="text-gray">Payments to your mortgage broker (payable by you, disbursed from the loan proceeds)</h6>
                         <table class="tbl-basic">
                             <tr>
                                 <td>
@@ -742,14 +742,14 @@
                         <table class="tbl-basic">
                             <tr>
                                 <td>
-                                    <strong>Brokerage Commission Range Estimate</strong>
+                                    <strong class="title-2">Brokerage Commission Range Estimate</strong>
                                 </td>
                                 <td>
                                     {{ $pdfData['full_transparency_p2']['Brokerage Commission From'] }} - {{ $pdfData['full_transparency_p2']['Brokerage Commission To'] }}
                                 </td>
                             </tr>
                             <tr>
-                                <td colspan="2">
+                                <td colspan="2" class="body-4">
                                 <small>This estimated range of brokerage commission is based on the information we currently have.</small>
                                 </td>
                             </tr>
@@ -759,8 +759,8 @@
             </tr> 
             <tr>
                 <td class="box light-gray">
-                    <div class="inner">
-                        <h6>Referral Fees</h6>
+                    <div class="inner body-4">
+                        <h6 class="text-gray">Referral Fees</h6>
                         <table class="tbl-basic">
                             <tr>
                                 <td colspan="2">
@@ -799,10 +799,10 @@
             <tr>
                 <td class="box light-gray">
                     <div class="inner">
-                        <h6>Additional fees charged by your Mortgage Broker</h6>
+                        <h6 class="text-gray">Additional fees charged by your Mortgage Broker</h6>
                         <table class="tbl-basic">
                             <tr>
-                                <td colspan="2">
+                                <td colspan="2" class="body-4">
                                 <small>In rare circumstances, your mortgage broker may discuss an additional fee. This would be for more complex arrangements requiring additional work or where the nature of the recommendation is that there will be no loan or only a small loan at the end of the work, meaning that your broker will receive little or no commission.</small>
                                 </td>
                             </tr>
@@ -811,7 +811,7 @@
                 </td>
             </tr> 
         </table>
-        <div class="px-1 pb-1">
+        <div class="px-1 pb-1 body-4">
             <small><strong>Note:</strong> All numbers quoted above includes GST which will be added in any actual calculation.</small>
         </div>
        
@@ -921,7 +921,7 @@
                             <table class="tbl-basic-2 white">
                                 @foreach($summary['body2'] as $key =>  $value)
                                 <tr>
-                                    <td class="text-gray" style="width: 50%">
+                                    <td class="text-gray" style="width: 50%; padding:6px;">
                                         {{ ucwords($key) }}
                                     </td>
                                     <td style="width: 40%">
@@ -953,7 +953,7 @@
     </div>
 
     <!-- Page 13 -->
-    <div class="document light-blue hidden">
+    <!-- <div class="document light-blue hidden">
 
         <header class="mt-9 mb-5 text-center">
             <div class="subtitle-1 text-light-blue">Our research process</div>
@@ -964,11 +964,11 @@
             <img src="{{ url('assets/pdf/balance-bg.png') }}" width="100%">
         </div>
 
-    </div>
+    </div> -->
 
     <!-- TBD : Page 14 -->
-    <div class="document hidden">
-    </div>
+    <!-- <div class="document hidden">
+    </div> -->
 
     <!-- Page 15 -->
     <div class="document light-blue">
@@ -1645,8 +1645,8 @@
                                 @foreach($rows as $row)
                                     <tr class="no-hr">
                                         @foreach($row as $key => $value)
-                                            <td style="width: 20%; font-size:9.2px; padding:1px;" class="text-gray">{{$key}}</td>
-                                            <td style="width: 15%; text-align:left; font-size:9.2px;">
+                                            <td style="width: 18%; font-size:12px; padding:2px;" class="text-gray">{{$key}}</td>
+                                            <td style="width: 20%; text-align:left; font-size:12px;">
                                                 {{ $value }}
                                             </td>
                                         @endforeach
@@ -1749,7 +1749,7 @@
 
         <div class="pa-2 pt-0 summary-appendix">
 
-            <p><strong>This Game Plan* includes a recommendation for a lender and a specific product</strong></p>
+            <p><strong class="title-2">This Game Plan* includes a recommendation for a lender and a specific product</strong></p>
 
             <p>The recommendation in this Game Plan has been prepared by your Mortgage Broker under Responsible Lending laws as part of the National Consumer Credit Protection Act 2009 (the National Credit Act). The National Credit Act provides legal protection for consumers when seeking credit assistance, like receiving a product recommendation from a Mortgage Broker.</p> 
 
@@ -1765,24 +1765,24 @@
 
             <p>* Note: this Game Plan is valid for 90 days from signature date. Information on loan products is supplied by lenders and is subject to frequent changes (ie as interest rates change). Any material changes will be raised with you by your Mortgage Broker and may result in a revised Game Plan.</p>
 
-            <p><strong>The information you have provided to your Mortgage Broker</strong></p>
+            <p><strong class="title-2">The information you have provided to your Mortgage Broker</strong></p>
 
             <p class="body-1">By signing this Customer Acknowledgement and Declaration you are confirming that you have checked the information you provided is accurately represented in the Game Plan and as far as you know there are no omissions or inaccuracies.</p>
 
             <p>The information used in the Game Plan has been recorded and used in accordance with information provided by you. You should check the information in your Game Plan for any inaccuracies and/or omissions (including any foreseeable changes) which may impact on your ability to meet loan repayments in the future and advise your broker immediately as this may alter the assessment and recommendation.</p>
 
-            <p><strong>Agreeing to this recommendation instructs your Mortgage Broker to apply for the loan</strong></p>
+            <p><strong class="title-2">Agreeing to this recommendation instructs your Mortgage Broker to apply for the loan</strong></p>
 
             <p class="body-1">By signing this Notice, you agree that we may collect, hold, use and disclose your personal information in accordance with our privacy policy. You are also instructing your Mortgage Broker to proceed to lodge a loan with the recommended lender and product.</p>
             <p>Some important things to note as you move forward to lodging a loan application:</p>
 
             <ul>
-                <li><strong>Your broker will assist you to verify the payout costs</strong> with your current lender when refinancing an existing credit contract</li>
-                <li><strong>A loan is a credit contract with the lender,</strong> you should read the details carefully before signing, checking that it matches your requirements</li>
+                <li><strong class="title-2">Your broker will assist you to verify the payout costs</strong> with your current lender when refinancing an existing credit contract</li>
+                <li><strong class="title-2">A loan is a credit contract with the lender,</strong> you should read the details carefully before signing, checking that it matches your requirements</li>
                 <li>Your Mortgage Broker represents you and has obligations to the Lenders. This means not to provide any information we or you know is misleading or deceptive. We also have obligations under the law to report any fraud, forgery, or other illegal activities. By signing this agreement you confirm that you understand that we have these obligations to the lender and under the law. If you have any questions about our role, ask before you sign.</li>
             </ul>
 
-            <p><strong>We do not provide legal and/or financial advice,</strong> unless specified in a separate contract. Accordingly, it is important you ensure you understand your legal obligations under the loan, and the financial consequences. If you have any doubts, you should obtain independent legal and financial advice. We do not determine or recommend the conditions of the credit contract (such as interest rates, fees, or the term of the loan).</p>
+            <p><strong class="title-2">We do not provide legal and/or financial advice,</strong> unless specified in a separate contract. Accordingly, it is important you ensure you understand your legal obligations under the loan, and the financial consequences. If you have any doubts, you should obtain independent legal and financial advice. We do not determine or recommend the conditions of the credit contract (such as interest rates, fees, or the term of the loan).</p>
 
             <p>We confirm the process to produce and lodge the loan application will be commenced immediately following your confirmation. This will include the provision of information that you have provided to us and that we have collated, information obtained in accordance with your consent from external parties ie credit history, financial statements, contracts of sale and any other related or Lender requested documentation.</p>
 
