@@ -24,7 +24,8 @@ class Bid extends Model
         'referral_partner_name',
         'referral_fee_estimate',
         'client_found_asset',
-        'asset_preference_type'
+        'asset_preference_type',
+        'file_url'
     ];
 
     /**
@@ -53,6 +54,7 @@ class Bid extends Model
         'referral_fee_estimate'             => 'decimal:2',
         'client_found_asset'                => 'integer',
         'asset_preference_type'             => 'string',
+        'file_url'                          => 'string',
         'created_at'                        => 'datetime',
         'updated_at'                        => 'datetime'
     ];
