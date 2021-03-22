@@ -74,6 +74,8 @@ class Kernel extends HttpKernel
         'debug' => \App\Http\Middleware\Debug::class,
         'users.me' => \App\Http\Middleware\UsersMe::class,
         'resource.calculate' => \App\Http\Middleware\Calculation::class,
+        'guest.app.validation' => \App\Http\Middleware\GuestAppValidation::class,
+        'application.guid' => \App\Http\Middleware\ApplicationGuid::class,
     ];
 
     /**

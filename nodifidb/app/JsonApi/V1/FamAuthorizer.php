@@ -22,11 +22,22 @@ class FamAuthorizer extends BaseAuthorizer
         // note: child classes can set the application, so we check if it is set.
         $application = $this->application ?? ($resource == 'applications' ? $record : $record->application()->first());
 
-        if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest')) {
+        if ($this->checkPermissions($action, $resource, 'all')) {
             return $this->accessible();
         }
 
-        if ($this->checkPermissions($action, $resource, 'all')) {
+        if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest'))
+        {
+            /**
+             * note:
+             * - as per requirement, we will allow users with roles (tenant-app) to access without guest id
+             */
+            if (!$this->authUser->hasRoles(['2-1', '2-2']) && config('guest.error'))
+            {
+                $this->forbiddenMessage = config('guest.error.message');
+                return false;
+            }
+
             return $this->accessible();
         }
 
