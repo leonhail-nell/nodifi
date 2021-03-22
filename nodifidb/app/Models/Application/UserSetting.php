@@ -25,6 +25,10 @@ class UserSetting extends Model
         'bid'                              => 'integer',
         'b2b'                              => 'integer'
     ];
+    
+    static $excludeFromSchemaAttributes = [
+        'settingable_type'
+    ];
 
     // default `type`
     const TYPE = 'user-settings';

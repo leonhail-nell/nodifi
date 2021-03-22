@@ -2,10 +2,16 @@
     "data": {
         "type": "user-settings",
         "attributes": {
-            "settingable-id" : 1,
-            "settingable-type" : "users",
             "bid": 0,
             "b2b": 1
+        },
+        "relationships": {
+            "owner": {
+                    "data": {
+                        "type": "users",
+                        "id": "1"
+                    }
+                }
         }
     }
 }

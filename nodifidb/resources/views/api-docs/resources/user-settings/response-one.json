@@ -3,7 +3,6 @@
         "type": "user-settings",
         "id": "1",
         "attributes": {
-            "settingable-type": "users",
             "bid": 0,
             "b2b": 1
         },
