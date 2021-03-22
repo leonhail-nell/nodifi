@@ -1,4 +1,4 @@
-<h2> EVENT: {{ $body['title'] }} </h2>
+<h2> {{ $body['title'] }} </h2>
 <div>
     <p><b>NAME: </b> {{ $body['user-details']['username'] }} </p>
     <p><b>EMAIL: </b> {{ $body['user-details']['email'] }} </p>
