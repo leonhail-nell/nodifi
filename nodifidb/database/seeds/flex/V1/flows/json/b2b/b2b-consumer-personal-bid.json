@@ -668,7 +668,7 @@
 								},
 								{
 									"component": {
-										"name": "ReferenceEditor1"
+										"name": "AppSubmitter1"
 									},
 									"subscriptions": [
 										"Stepable"

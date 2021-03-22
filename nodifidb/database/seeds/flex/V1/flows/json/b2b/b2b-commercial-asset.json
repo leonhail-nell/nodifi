@@ -581,7 +581,7 @@
 								},
 								{
 									"component": {
-										"name": "CallToAction1"
+										"name": "AppSubmitter1"
 									},
 									"subscriptions": [
 										"Stepable"
