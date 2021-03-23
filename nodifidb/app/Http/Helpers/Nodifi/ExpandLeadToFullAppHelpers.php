@@ -36,16 +36,30 @@ class ExpandLeadToFullAppHelpers
     
     private function mapLeadDataToFam($lead, $application, $app_type)
     {
-        $finance_for_business_purposes = $lead->finance_for_business_purposes;
-        $first_name = $lead->person_1_first_name;
-        $last_name = $lead->person_1_last_name;
-        $email = $lead->person_1_email;
-        $mobile_phone = $lead->person_1_mobile;
-        $other_phone = $lead->person_1_other_phone;
+        // TODO : As discussed, I've just added this according to the sheets we've filled
         $parent_part_kind_id = $lead->person_1_parent_part_kind_id ?? null;
-        $abn_number = $lead->business_1_abn_number ?? null;
-        $gst_registered = $lead->business_1_gst_registered ?? null;
         
+        // loan record
+        $loan = $application->loan()->first();
+        $loan->finance_for_business_purposes = $lead->finance_for_business_purposes;
+        $loan->save();
+        
+        // people record
+        $people = $application->primaryApplicant(); 
+        $people->first_name = $lead->person_1_first_name;
+        $people->last_name = $lead->person_1_last_name;
+        $people->email = $lead->person_1_email;
+        $people->mobile_phone = $lead->person_1_mobile;
+        $people->other_phone = $lead->person_1_other_phone;
+        $people->save();
+        
+        // business record
+        $business = $application->primaryBusiness();
+        $business->abn_number = $lead->business_1_abn_number ?? null;
+        $business->business_gst_registered = $lead->business_1_gst_registered ?? null;
+        $business->save();
+        
+        // TODO : Complete after trigger logic is finalized
         switch ($app_type) {
             case 'consumer-individual' :
                 break;
