@@ -2,11 +2,11 @@
 
 namespace App\JsonApi\V1\Leads;
 
-use App\JsonApi\V1\FamAdapter;
+use App\JsonApi\V1\BaseAdapter;
 use App\Models\Application\Lead;
 use App\Events\Lead\Created;
 
-class Adapter extends FamAdapter
+class Adapter extends BaseAdapter
 {
     protected $resourceType = 'leads';
 
