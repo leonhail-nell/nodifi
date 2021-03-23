@@ -302,7 +302,7 @@
 				},
                 {
                   "component": {
-                    "name": "ApplicantEditor1"
+                    "name": "ApplicantEditor2"
                   },
                   "subscriptions": [
                     "Stepable"

@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Box extends Model
 {
     protected $fillable = [
-        'folder_id',
+        'folder',
+        'iframe_url',
+        'token'
     ];
     /**
      * Primary key type.
@@ -24,7 +26,9 @@ class Box extends Model
     protected $casts = [
         'id'             =>'integer',
         'application_id' =>'string',
-        'folder_id'      =>'string',
+        'folder'      =>'integer',
+        'iframe_url'     =>'string',
+        'token'          =>'string',
         'created_at'     =>'datetime',
         'updated_at'     =>'datetime',
     ];

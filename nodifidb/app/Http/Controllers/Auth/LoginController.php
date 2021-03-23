@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class LoginController extends Controller
 {
@@ -21,12 +22,8 @@ class LoginController extends Controller
 
     use AuthenticatesUsers;
 
-    /**
-     * Where to redirect users after login. (Default)
-     *
-     * @var string
-     */
-    protected $redirectTo = 'api';
+    private $defaultDb;
+    private $centralDomain;
 
     /**
      * Create a new controller instance.
@@ -35,10 +32,74 @@ class LoginController extends Controller
      */
     public function __construct()
     {
-        $this->middleware("redirect:{$this->redirectTo}")->except('logout');
+        $this->defaultDb = config('database.default');
+        $this->centralDomain = config('tenancy.central_domain');
     }
 
     /**
+     * * OVERWRITTEN
+     *
+     * Handle a login request to the application.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\Response|\Illuminate\Http\JsonResponse
+     *
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    public function login(Request $request)
+    {
+        $this->validateLogin($request);
+
+        // If the class is using the ThrottlesLogins trait, we can automatically throttle
+        // the login attempts for this application. We'll key this by the username and
+        // the IP address of the client making these requests into this application.
+        if (method_exists($this, 'hasTooManyLoginAttempts') &&
+            $this->hasTooManyLoginAttempts($request)) {
+            $this->fireLockoutEvent($request);
+
+            return $this->sendLockoutResponse($request);
+        }
+
+        $this->setDefaultDb($request, false);
+
+        if ($this->attemptLogin($request)) {
+            return $this->sendLoginResponse($request);
+        }
+
+        // If the login attempt was unsuccessful we will increment the number of attempts
+        // to login and redirect the user back to the login form. Of course, when this
+        // user surpasses their maximum number of attempts they will get locked out.
+        $this->incrementLoginAttempts($request);
+
+        $this->setDefaultDb($request);
+
+        return $this->sendFailedLoginResponse($request);
+    }
+
+    /**
+     * * OVERWRITTEN
+     *
+     * Log the user out of the application.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function logout(Request $request)
+    {
+        $this->setDefaultDb($request, false);
+
+        $this->guard()->logout();
+
+        $request->session()->invalidate();
+
+        $request->session()->regenerateToken();
+
+        $this->setDefaultDb($request);
+
+        return $this->loggedOut($request) ?: redirect('/');
+    }
+
+     /**
      * The user has been authenticated.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -47,17 +108,33 @@ class LoginController extends Controller
      */
     protected function authenticated(Request $request, $user)
     {
-        /**
-		 * note:
-		 * * uncomment when roles are applied
-		 */
-        // if ($user && $user->roles()->whereIn('id', ['1-1', '7-1'])->exists()) {
-            $this->redirectTo = 'api/docs/v1';
-        // }
+        if ($this->isCentral($request)) {
+            $this->redirectTo = 'tenant-admin';
+        }
+        else {
+            /**
+             * note:
+             * * uncomment when roles are applied
+             */
+            // if ($user && $user->roles()->whereIn('id', ['1-1', '7-1'])->exists()) {
+                $this->redirectTo = 'api/docs/v1';
+            // }
+        }
     }
 
     public function username()
     {
         return 'username';
+    }
+
+    private function setDefaultDb($request, $reset = true)
+    {
+        $db = (!$reset && $this->isCentral($request)) ? 'central' : $this->defaultDb;
+
+        config(['database.default' => $db]);
+    }
+
+    private function isCentral($request) {
+        return $request->getHost() == $this->centralDomain;
     }
 }
