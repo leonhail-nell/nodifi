@@ -1,5 +1,9 @@
 {
   "flow": {
+    "redirect": {
+      "on_complete": "applications/b2c/on-complete",
+      "completed": "applications/b2c/completed"
+    },
     "steps": [
       {
         "name": "Purchase",

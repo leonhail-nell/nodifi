@@ -90,6 +90,13 @@ class FlowSeeder extends Seeder
 
 				Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' created (flows.id = '{$flow->id}').");
 
+				// flow.redirect
+
+				if (array_key_exists('redirect', $data['config']['flow'])) {
+					// * the properties on the redirect are fields on the redirect resource
+					$redirect = $flow->redirect()->create($data['config']['flow']['redirect']);
+				}
+
 			    // flow.steps
 
 				$stepIndex = 1;

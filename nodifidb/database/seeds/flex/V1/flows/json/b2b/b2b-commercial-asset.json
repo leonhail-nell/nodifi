@@ -1,5 +1,9 @@
 {
 	"flow": {
+		"redirect": {
+			"on_complete": "applications/b2b/on-complete",
+			"completed": "applications/b2b/completed"
+		},
 		"steps": [
 			{
 				"name": "Loan Requirements",
