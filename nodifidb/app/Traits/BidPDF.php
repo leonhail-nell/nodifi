@@ -50,27 +50,17 @@ trait BidPDF
         $kind = $income->kind()->first();
         
         if(!empty($kind)){
-            switch($kind->name){
-                case "PAYG Employment":
-                    $data['type']        = $kind->name;
-                    $data['situation']   = $income->employment_situation;
-                    $data['amount']      = $income->net_standard_pay;
-                break;
-                case "Self-Employed":
-                    $data['type']        = $kind->name;
-                    $data['situation']   = $income->employment_situation;
-                    $data['amount']      = $income->profit_before_tax_annual;
-                break;
-                default:
-                    $data['type']        = $kind->name;
-                    $data['situation']   = $income->employment_situation;
-                    $data['amount']      = $income->net_monthly_amount;
-                break;
-            }
+            
+            $data['type']        = $kind->name;
+            $data['situation']   = $income->employment_situation;
+            $data['amount']      = $income->net_monthly_amount;
+            
         } else {
+            
             $data['type']        = $income->sf_record_type;
             $data['situation']   = $income->no_income_reason;
             $data['amount']      = 0;
+            
         }
         
         
