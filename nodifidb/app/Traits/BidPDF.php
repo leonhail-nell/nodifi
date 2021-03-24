@@ -183,7 +183,7 @@ trait BidPDF
                     "Ownership"   => $applicantName,
                     "Value"       => "$ ".number_format($asset->asset_value,2)
                 ];
-                $total_asset += $asset->value;
+                $total_asset += $asset->asset_value;
                 array_push($return_data[$applicantName],$ass);
             }
             
