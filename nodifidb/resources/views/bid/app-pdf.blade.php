@@ -1156,7 +1156,7 @@
                         <table class="tbl-basic">
                             <tr>
                                 <td class="text-gray">                            
-                                Drivers license
+                                Drivers licence
                                 </td>
                                 <td>          
                                 {{$borrower['identification']['drivers_licence_number']}}
@@ -1265,7 +1265,7 @@
                                         {{$address['address']}}
                                     </td>
                                     <td>          
-                                        {{$address['status'] == 'Current' ? $address['date'] . ' - Current' : $address['date'] }}
+                                        {{$address['status'] == 'Current' ? $address['date'] . ' - Current' :  $address['date'] . ' - Previous' }}
                                     </td>
                                 </tr>
                             @endforeach
