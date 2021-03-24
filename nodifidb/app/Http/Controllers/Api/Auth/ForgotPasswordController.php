@@ -51,47 +51,64 @@ class ForgotPasswordController extends Controller
         );
         $validator = Validator::make($input, $rules);
         if ($validator->fails()) {
-            $arr = array("status" => 400, "message" => $validator->errors()->first());
+            $jsonData = array("status"=>"error", "message" => $validator->errors()->first());
+            $code = 400;
         } else {
             
-            $user = User::where('email', $input['email'])->first();
+            $users = User::where('email', $input['email'])->get();
             
-            if (!empty($user)) {
+            if (!empty($users)) {
+                
+                $body['email'] = $input['email'];
+                $body['users'] = array();
+                $url = ($input['reset-url']) ? URL::to('password/reset') : null;
+                
+                foreach ($users as $user) {
+                    
+                    $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
-                $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
-
-                $resetPwdData = [
-                    "token" => $this->generatePasswordResetToken($user),
-                    "user" => $user,
-                    "url" => URL::to('password/reset')
-                ];
-
+                    $resetPwdData = [
+                        "token" => $this->generatePasswordResetToken($user),
+                        "user" => $user,
+                        "url" => $url
+                    ];
+                    
+                    array_push($body['users'],$this->getForgotPasswordUserEmailBody((object) $resetPwdData));
+                    
+                }
+                
+                $body['organisation'] = $organisation;
+                
                 $emailData = [
-                        'to' => $user->email,
+                        'to' => $input['email'],
                         'subject' => $organisation . " Password Setup",
-                        'body' =>  $this->getForgotPasswordUserEmailBody((object) $resetPwdData),
+                        'body' =>  $body,
                         'template' => $this->getEmailTemplate('forgot.password')
                 ];
-
+                
                 $email = new EmailController((object) $emailData);
                 $email->sendMail();
                 
-                $arr = array("status" => 200, "message" => "We have emailed your pasword reset link!");
+                $jsonData = array("status"=>"success", "message" => "We have emailed your pasword reset link.");
+                $code = 200;
                 
             } else {
-                $arr = array("status" => 400, "message" => 'The email account does not exist in the platform.');
+                $jsonData = array("status"=>"error", "message" => "The email does not exist in the platform.");
+                $code = 400;
             }
         }
-        return response()->json($arr);
+        return response()->json($jsonData,$code);
     }
     
     private function generatePasswordResetToken($user)
     {
         $token = Str::random(255);
         $hashed_token = Hash::make($token);
-        DB::table('password_resets')->where('email', $user->email)->delete(); //delete any previous reset request
+        DB::table('password_resets')->where('email', $user->email)
+                                    ->where('username', $user->username)
+                                    ->delete(); //delete any previous reset request
         $pw_reset = DB::table('password_resets')->insert(
-                ['email' => $user->email, 'token' => $hashed_token, 'created_at' => new \DateTime()]
+                ['email' => $user->email, 'username' => $user->username, 'token' => $hashed_token, 'created_at' => new \DateTime()]
         );
         return $token;
     }

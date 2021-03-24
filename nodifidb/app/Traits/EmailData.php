@@ -73,7 +73,6 @@ trait EmailData
     
     public function getForgotPasswordUserEmailBody($data)
     {
-        $title = 'Reset Your Password';
         $user = $data->user;
 
         $user_details = [
@@ -82,10 +81,9 @@ trait EmailData
         ];
 
         $data = [
-            'title' => $title,
             'user-details' => $user_details,
             'token' => $data->token,
-            'url' => $data->url
+            'reset-url' => $data->url
         ];
         
         return $data;
