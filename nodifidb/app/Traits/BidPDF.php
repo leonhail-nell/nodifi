@@ -181,7 +181,7 @@ trait BidPDF
                     "Type"        => $kind->name,
                     "Details"     => $asset->description,
                     "Ownership"   => $applicantName,
-                    "Value"       => "$ ".number_format($asset->value,2)
+                    "Value"       => "$ ".number_format($asset->asset_value,2)
                 ];
                 $total_asset += $asset->value;
                 array_push($return_data[$applicantName],$ass);
@@ -280,7 +280,7 @@ trait BidPDF
             ];
 
             $borrower[$name]['identification'] = [
-                'drivers_licence_number' => $person->drivers_licence_card_number,
+                'drivers_licence_number' => $person->drivers_licence_number,
                 // 'bank_account' => $this->case->bank_account_number,
                 'bank_account' => null,
             ];
@@ -617,7 +617,7 @@ trait BidPDF
         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
         
         $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($loan->sum_purchase_price + $purchases->payout_amount) ,2);
-        $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($loan->cash_deposit + $loan->trade_in_amount) ,2);
+        $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($purchases->cash_deposit + $purchases->trade_in_amount) ,2);
         $return_data['Required Loan Amount']        = "$ ".$required_loan_amount;
         $return_data['Total Bank Fees']             = "$ ".number_format($total_bank_fees,2);
         $return_data['Origination Fee']             = "$ ".number_format($origination_fee,2);
