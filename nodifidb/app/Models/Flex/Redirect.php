@@ -22,7 +22,7 @@ class Redirect extends FlexModel
         'id'                     => 'integer',
         'flow_id'                => 'integer',
         'on_complete_flow'       => 'string',
-        'on_load_completed_flow' => 'string',
+        'on_request_completed_flow' => 'string',
         'created_at'             => 'datetime',
         'updated_at'             => 'datetime',
     ];

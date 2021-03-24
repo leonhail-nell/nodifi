@@ -17,7 +17,7 @@ class CreateFlx1RedirectsTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('flow_id')->nullable();
             $table->string('on_complete_flow')->nullable();
-            $table->string('on_load_completed_flow')->nullable();
+            $table->string('on_request_completed_flow')->nullable();
             $table->timestamps();
 
             $table->foreign('flow_id')->references('id')->on('flx1_flows')->onDelete('cascade');

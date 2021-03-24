@@ -91,7 +91,7 @@ class Flow extends FlexModel
 
             $config['flow']['redirect'] = [
                 'on-complete-flow' => $redirect->on_complete_flow ?? null,
-                'on-load-completed-flow'   => $redirect->on_load_completed_flow ?? null,
+                'on-request-completed-flow'   => $redirect->on_request_completed_flow ?? null,
             ];
 
             $steps = $flow->steps()->orderBy('index')->get();

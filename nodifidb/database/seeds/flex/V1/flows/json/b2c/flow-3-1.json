@@ -1,12 +1,13 @@
 {
   "flow": {
     "redirect": {
-      "on_complete_flow": "applications/b2c/on-complete",
-      "on_load_completed_flow": "applications/b2c/completed"
+      "on_complete_flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+      "on_request_completed_flow": "completed-flows/b2c/completed/{flow}/{application}"
     },
     "steps": [
       {
         "name": "Purchase",
+		"icon": "mdi-car",
         "layout": {
           "name": "FullWidth1",
           "spaces": [
@@ -71,6 +72,7 @@
       },
       {
         "name": "Credit",
+		"icon": "mdi-file-chart",
         "layout": {
           "name": "FullWidth1",
           "spaces": [
@@ -135,6 +137,7 @@
       },
       {
         "name": "Residential",
+		"icon": "mdi-home",
         "layout": {
           "name": "FullWidth1",
           "spaces": [
@@ -199,6 +202,7 @@
       },
       {
         "name": "Employment",
+		"icon": "mdi-handshake",
         "layout": {
           "name": "FullWidth1",
           "spaces": [
@@ -263,6 +267,7 @@
       },
       {
         "name": "Loan",
+		"icon": "mdi-file-document-edit-outline",
         "layout": {
           "name": "FullWidth1",
           "spaces": [
@@ -327,6 +332,7 @@
       },
       {
         "name": "Quote",
+		"icon": "mdi-comment-quote-outline",
         "layout": {
           "name": "FullWidth1",
           "spaces": [
@@ -383,6 +389,7 @@
       },
       {
         "name": "Apply",
+		"icon": "mdi-check-decagram",
         "layout": {
           "name": "FullWidth1",
           "spaces": [

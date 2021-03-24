@@ -1,12 +1,13 @@
 {
 	"flow": {
-		"redirect": {
-			"on_complete_flow": "applications/b2b/on-complete",
-			"on_load_completed_flow": "applications/b2b/completed"
-		},
+	    "redirect": {
+	      "on_complete_flow": "completed-flows/b2b/on-complete/{flow}/{application}",
+	      "on_request_completed_flow": "completed-flows/b2b/completed/{flow}/{application}"
+	    },
 		"steps": [
 			{
 				"name": "Preferences and Priorities",
+				"icon": "mdi-scale-balance",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -85,6 +86,7 @@
 			},
 			{
 				"name": "Loan Requirements",
+				"icon": "mdi-file-document-edit-outline",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -163,6 +165,7 @@
 			},
 			{
 				"name": "Applicants",
+				"icon": "mdi-account-group",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -241,6 +244,7 @@
 			},
 			{
 				"name": "Address History",
+				"icon": "mdi-map-marker",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -319,6 +323,7 @@
 			},
 			{
 				"name": "Financial Objects",
+				"icon": "mdi-widgets",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -397,6 +402,7 @@
 			},
 			{
 				"name": "References",
+				"icon": "mdi-account-check",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -475,6 +481,7 @@
 			},
 			{
 				"name": "Lender Options",
+				"icon": "mdi-routes",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -553,6 +560,7 @@
 			},
 			{
 				"name": "Submit",
+				"icon": "mdi-check-decagram",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [

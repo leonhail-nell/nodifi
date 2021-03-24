@@ -1,9 +1,9 @@
 {
 	"flow": {
-		"redirect": {
-			"on_complete_flow": "applications/b2b/on-complete",
-			"on_load_completed_flow": "applications/b2b/completed"
-		},
+	    "redirect": {
+	      "on_complete_flow": "completed-flows/b2b/on-complete/{flow}/{application}",
+	      "on_request_completed_flow": "completed-flows/b2b/completed/{flow}/{application}"
+	    },
 		"steps": [
 			{
 				"name": "Loan Requirements",
@@ -165,7 +165,7 @@
 			},
 			{
 				"name": "Address History",
-				"icon": "mdi-home",
+				"icon": "mdi-map-marker",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
