@@ -77,6 +77,10 @@ class Flow extends FlexModel
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
+    public function redirect() {
+        return $this->hasOne("$this->modelPath\Redirect");
+    }
+
     public static function configuration($id = null) {
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
