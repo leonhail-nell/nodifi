@@ -280,7 +280,7 @@ trait BidPDF
             ];
 
             $borrower[$name]['identification'] = [
-                'drivers_licence_number' => $person->drivers_licence_card_number,
+                'drivers_licence_number' => $person->drivers_licence_number,
                 // 'bank_account' => $this->case->bank_account_number,
                 'bank_account' => null,
             ];
