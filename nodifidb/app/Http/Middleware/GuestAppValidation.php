@@ -3,7 +3,9 @@
 namespace App\Http\Middleware;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\JsonApi\V1\BaseAuthorizer;
 use Closure;
+use Illuminate\Support\Facades\Auth;
 
 class GuestAppValidation
 {
@@ -41,26 +43,29 @@ class GuestAppValidation
 
     private function validateGuid($app, $request)
     {
+        try
+        {
+            (new BaseAuthorizer)->authenticate();
+
+            $user = Auth::user();
+
+            // todo - update to permission key
+            if ($user->hasRoles(['1-1', '2-1', '2-2'])) return;
+        }
+        catch (\Throwable $th) {
+            //throw $th;
+        }
+
         if ($app->exists() && $app->isGuest())
         {
             if ($request->missing('guid')) {
-                config([
-                    'guest.error' => true,
-                    'guest.error.message' => 'Cannot access guest resources without App GUID.'
-                ]);
-
-                return;
+                abort(403, 'Cannot access guest resources without App GUID.');
             }
 
             $guid = $request->input('guid');
 
             if ($app->guid !== $guid) {
-                config([
-                    'guest.error' => true,
-                    'guest.error.message' => 'GUID does not match Guest App\'s'
-                ]);
-
-                return;
+                abort(403, "GUID does not match Guest App's");
             }
         }
     }
