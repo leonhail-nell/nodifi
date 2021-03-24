@@ -50,27 +50,17 @@ trait BidPDF
         $kind = $income->kind()->first();
         
         if(!empty($kind)){
-            switch($kind->name){
-                case "PAYG Employment":
-                    $data['type']        = $kind->name;
-                    $data['situation']   = $income->employment_situation;
-                    $data['amount']      = $income->net_standard_pay;
-                break;
-                case "Self-Employed":
-                    $data['type']        = $kind->name;
-                    $data['situation']   = $income->employment_situation;
-                    $data['amount']      = $income->profit_before_tax_annual;
-                break;
-                default:
-                    $data['type']        = $kind->name;
-                    $data['situation']   = $income->employment_situation;
-                    $data['amount']      = $income->net_monthly_amount;
-                break;
-            }
+            
+            $data['type']        = $kind->name;
+            $data['situation']   = $income->employment_situation;
+            $data['amount']      = $income->net_monthly_amount;
+            
         } else {
+            
             $data['type']        = $income->sf_record_type;
             $data['situation']   = $income->no_income_reason;
             $data['amount']      = 0;
+            
         }
         
         
@@ -183,7 +173,7 @@ trait BidPDF
                     "Ownership"   => $applicantName,
                     "Value"       => "$ ".number_format($asset->asset_value,2)
                 ];
-                $total_asset += $asset->value;
+                $total_asset += $asset->asset_value;
                 array_push($return_data[$applicantName],$ass);
             }
             
@@ -267,7 +257,6 @@ trait BidPDF
         foreach ($people as $person) {
             
             $occupancies = $person->occupancies()
-                                  ->where('occupancy_situation','Current')
                                   ->orderBy('start_date','desc')->get();
             $incomes = $person->incomes()->get();
             $name = $person->first_name . ' ' . $person->last_name;
@@ -306,7 +295,7 @@ trait BidPDF
                 $address = $occupancy->address()->first();
                 
                 $residential_status = $occupancy->occupancy_situation;
-                $date = self::getDateFormat($occupancy->date_start);
+                $date = ($residential_status == "Current") ? self::getDateFormat($occupancy->start_date) : self::getDateFormat($occupancy->start_date) . ' - ' . self::getDateFormat($occupancy->end_date);
 
                 $borrower[$name]['address_history'][] = ['address' => self::getAddress($address), 'date' => $date, 'status' => $residential_status];
             }
@@ -540,7 +529,7 @@ trait BidPDF
         $return_data['Additional Payments'] = $bid->client_additional_payments;
         $return_data['When do you need the money/vehicle'] = $bid->client_settlement;
         $return_data['Private sale/dealership sale'] = $loan->sale_type;
-        $return_data['Rate your priorities'] = json_decode($bid->customer_priorities_ratings,true);
+        $return_data['Rate your priorities'] = $bid->customer_priorities_ratings;
         $return_data['Other priorities'] = $bid->other_priorities;
         $return_data['loan_product'] = self::getLoanProductName($kind->name, $loan->personal_loan_reason);
         
