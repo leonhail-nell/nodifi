@@ -181,7 +181,7 @@ trait BidPDF
                     "Type"        => $kind->name,
                     "Details"     => $asset->description,
                     "Ownership"   => $applicantName,
-                    "Value"       => "$ ".number_format($asset->value,2)
+                    "Value"       => "$ ".number_format($asset->asset_value,2)
                 ];
                 $total_asset += $asset->value;
                 array_push($return_data[$applicantName],$ass);
