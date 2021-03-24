@@ -85,7 +85,15 @@ class Flow extends FlexModel
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
 
-        foreach ($flows as $flow) {
+        foreach ($flows as $flow)
+        {
+            $redirect = $flow->redirect()->first();
+
+            $config['flow']['redirect'] = [
+                'on-complete' => $redirect->on_complete ?? null,
+                'completed'   => $redirect->completed ?? null,
+            ];
+
             $steps = $flow->steps()->orderBy('index')->get();
 
             foreach ($steps as $step) {
