@@ -101,6 +101,7 @@ class Flow extends FlexModel
                 $step_config = [
                     'id' => $step->id,
                     'name' => $step->name,
+                    'icon' => $step->icon,
                     'layout' => [
                         'name' => $layout->name,
                         'spaces' => []
