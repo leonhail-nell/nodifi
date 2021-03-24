@@ -1265,7 +1265,7 @@
                                         {{$address['address']}}
                                     </td>
                                     <td>          
-                                        {{$address['status'] == 'Current' ? $address['date'] . ' - Current' :  $address['date'] . ' - Previous' }}
+                                        {{$address['status'] == 'Current' ? $address['date'] . ' - Current' :  $address['date'] }}
                                     </td>
                                 </tr>
                             @endforeach
