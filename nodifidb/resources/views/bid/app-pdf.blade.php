@@ -553,7 +553,20 @@
                             <tr>
                                 <td>                            
                                     <div class="text-gray"> Please rate your priorities based on the categories below. </div> 
-                                    <div> {{--  implode(', ', $pdfData['loan_preferences']['Rate your priorities'])  --}} </div>
+                                    <div>
+                                        <?php 
+                                            // dd($pdfData['loan_preferences']['Rate your priorities']);
+                                            $priorities = '';
+
+                                            if ($pdfData['loan_preferences']['Rate your priorities']) {
+                                                $processString = str_replace(array('[',']') ,'' , $pdfData['loan_preferences']['Rate your priorities']);
+                                                $processString = str_replace(array(',') ,', ' , $processString);
+                                                $priorities = $processString;
+                                            }
+                                        
+                                        ?>
+                                        {{ $priorities }} 
+                                    </div>
                                 </td>
                             </tr>
                         </table>
