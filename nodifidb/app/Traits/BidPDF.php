@@ -84,7 +84,8 @@ trait BidPDF
                 
                 $data = self::getIncomeData($income);
                 
-                $amount = ($data['type'] == "Self-Employed") ? ($data['amount']/12) : $data['amount'];
+                // $amount = ($data['type'] == "Self-Employed") ? ($data['amount']/12) : $data['amount'];
+                $amount = $data['amount'];
                
                 $inc = [
                     "Type"              => $data['type'],
