@@ -540,7 +540,7 @@ trait BidPDF
         $return_data['Additional Payments'] = $bid->client_additional_payments;
         $return_data['When do you need the money/vehicle'] = $bid->client_settlement;
         $return_data['Private sale/dealership sale'] = $loan->sale_type;
-        $return_data['Rate your priorities'] = json_decode($bid->customer_priorities_ratings,true);
+        $return_data['Rate your priorities'] = $bid->customer_priorities_ratings;
         $return_data['Other priorities'] = $bid->other_priorities;
         $return_data['loan_product'] = self::getLoanProductName($kind->name, $loan->personal_loan_reason);
         
