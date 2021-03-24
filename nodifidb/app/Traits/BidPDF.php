@@ -306,7 +306,7 @@ trait BidPDF
                 $address = $occupancy->address()->first();
                 
                 $residential_status = $occupancy->occupancy_situation;
-                $date = self::getDateFormat($occupancy->date_start);
+                $date = self::getDateFormat($occupancy->start_date);
 
                 $borrower[$name]['address_history'][] = ['address' => self::getAddress($address), 'date' => $date, 'status' => $residential_status];
             }
