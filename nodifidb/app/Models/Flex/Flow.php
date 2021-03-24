@@ -90,8 +90,8 @@ class Flow extends FlexModel
             $redirect = $flow->redirect()->first();
 
             $config['flow']['redirect'] = [
-                'on-complete' => $redirect->on_complete ?? null,
-                'completed'   => $redirect->completed ?? null,
+                'on-complete-flow' => $redirect->on_complete_flow ?? null,
+                'on-load-completed-flow'   => $redirect->on_load_completed_flow ?? null,
             ];
 
             $steps = $flow->steps()->orderBy('index')->get();

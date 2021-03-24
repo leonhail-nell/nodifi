@@ -19,12 +19,12 @@ class Redirect extends FlexModel
     protected $fillable = ['name'];
 
     protected $casts = [
-        'id'           => 'integer',
-        'flow_id'      => 'integer',
-        'on_complete'  => 'string',
-        'completed'    => 'string',
-        'created_at'   => 'datetime',
-        'updated_at'   => 'datetime',
+        'id'                     => 'integer',
+        'flow_id'                => 'integer',
+        'on_complete_flow'       => 'string',
+        'on_load_completed_flow' => 'string',
+        'created_at'             => 'datetime',
+        'updated_at'             => 'datetime',
     ];
 
     protected const FOREIGN_KEY_NAME = 'redirect_id';
