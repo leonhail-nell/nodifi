@@ -61,7 +61,7 @@ class UserSeeder extends Seeder
 	{
 		if (is_null($roles)) return;
 
-		$user->roles()->syncWithoutDetaching($roles);
+		$user->roles()->sync($roles);
 	}
 
 }
