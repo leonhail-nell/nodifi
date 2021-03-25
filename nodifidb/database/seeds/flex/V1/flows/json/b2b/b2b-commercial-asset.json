@@ -86,6 +86,7 @@
 			},
 			{
 				"name": "Roles",
+				"icon": "mdi-account-group",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
