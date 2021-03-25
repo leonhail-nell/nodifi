@@ -18,6 +18,7 @@ class Saved
         $this->user = $user;
 
         $this->addDefaultRole($user);
+        $this->addDefaultSetting($user);
 
         Log::info('EVENT user updated', ['user' => $user]);
     }
@@ -41,5 +42,16 @@ class Saved
         if ($hasRegistered) return;
 
         $user->roles()->syncWithoutDetaching([$registeredRole]);
+    }
+
+    private function addDefaultSetting($user)
+    {
+        // default
+        $setting = [
+            'bid' => 0,
+            'b2b' => 0,
+        ];
+
+        $user->userSetting()->updateOrCreate(['settingable_id' => $user->id], $setting);
     }
 }
