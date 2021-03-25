@@ -5,6 +5,7 @@ namespace App\Http\Helpers\Nodifi;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
+use App\Models\Application\Person;
 
 class ExpandLeadToFullAppHelpers
 {
@@ -32,6 +33,20 @@ class ExpandLeadToFullAppHelpers
         'person_1_other_phone'
     ];
     
+    CONST APP_TYPES_FOR_INDIVIDUAL_APPLICANTS = [
+        'ConsumerIndividual',
+        'ConsumerJoint',
+        'CommercialPaygChattelMortgage',
+        'CommercialSoleTrader'
+    ];
+    
+    CONST APP_TYPES_FOR_BUSINESS_APPLICANTS = [
+        'CommercialCompany',
+        'CommercialPartnership',
+        'CommercialTrustIndividualTrustee',
+        'CommercialTrustCompanyTrustee'
+    ];
+    
     /**
      * Expands the lead to a corresponding full app type
      *
@@ -56,7 +71,7 @@ class ExpandLeadToFullAppHelpers
     
     private static function mapLeadDataToFam($lead, $application, $app_type)
     {
-        self::isNotYetExpandedToFullApp($application); // fail if lead app is already expanded
+        //self::isNotYetExpandedToFullApp($application); // fail if lead app is already expanded
         self::isLeadFieldsSufficient($app_type, $lead);
         
         // loan record
@@ -64,28 +79,41 @@ class ExpandLeadToFullAppHelpers
         $loan->finance_for_business_purposes = $lead->finance_for_business_purposes;
         $loan->save();
         
-        // people record
-        $people = $application->primaryApplicant(); 
-        $people->first_name = $lead->person_1_first_name;
-        $people->last_name = $lead->person_1_last_name;
-        $people->email = $lead->person_1_email;
-        $people->mobile_phone = $lead->person_1_mobile;
-        $people->other_phone = $lead->person_1_other_phone;
-        $people->save();
-        
-        // business record
-        $business = $application->primaryBusiness();
-        $business->abn_number = $lead->business_1_abn_number ?? null;
-        $business->business_gst_registered = $lead->business_1_gst_registered ?? null;
-        $business->save();
-    }
-    
-    private static function isNotYetExpandedToFullApp($application)
-    {
-        if ($application->people()->exists() && isset($application->loan()->first()->finance_for_business_purposes)) {
-            abort(400, 'Lead application is already expanded to a full app.');
+        if (in_array($app_type, self::APP_TYPES_FOR_INDIVIDUAL_APPLICANTS)) {
+            
+            // person record
+            $person = $application->primaryApplicant();
+            $person->first_name = $lead->person_1_first_name;
+            $person->last_name = $lead->person_1_last_name;
+            $person->email = $lead->person_1_email;
+            $person->mobile_phone = $lead->person_1_mobile;
+            $person->other_phone = $lead->person_1_other_phone;
+            $person->save(); 
+            
+        } else if (in_array($app_type, self::APP_TYPES_FOR_BUSINESS_APPLICANTS)) {
+            // business record
+            $business = $application->primaryBusiness();
+            $business->abn_number = $lead->business_1_abn_number ?? null;
+            $business->business_gst_registered = $lead->business_1_gst_registered ?? null;
+            $business->save();
+            
+            // person record
+            $person = new Person(); 
+            $person->first_name = $lead->person_1_first_name;
+            $person->last_name = $lead->person_1_last_name;
+            $person->email = $lead->person_1_email;
+            $person->mobile_phone = $lead->person_1_mobile;
+            $person->other_phone = $lead->person_1_other_phone;
+            $person->save();
         }
     }
+    
+    // private static function isNotYetExpandedToFullApp($application)
+    // {
+    //     if ($application->people()->exists() && isset($application->loan()->first()->finance_for_business_purposes)) {
+    //         abort(400, 'Lead application is already expanded to a full app.');
+    //     }
+    // }
     
     /**
      * Checks if the required lead fields (based on application type) are met to expand to a full app
