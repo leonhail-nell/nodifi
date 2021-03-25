@@ -120,12 +120,8 @@ class LocalUserSeeder extends Seeder
 
 				$user->save();
 
-				if (isset($data['roles']))
-				{
-					foreach($data['roles'] as $roleId) {
-						$role = Role::find($roleId);
-						$user->roles()->save($role);
-					}
+				if ($roles = $data['roles'] ?? null) {
+					$user->roles()->syncWithoutDetaching($roles);
 				}
 
 				if (isset($data['groups']))

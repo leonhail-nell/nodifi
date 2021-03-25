@@ -43,7 +43,7 @@ class UserSeeder extends Seeder
 			$user->save();
 
 			$this->addSetting($user, $data['user_settings'] ?? null);
-			$this->addRole($user, $data['role_id'] ?? null);
+			$this->addRole($user, $data['roles'] ?? null);
 
 			// Log::debug('user: '.print_r($user->toArray(), true));
 		}
@@ -57,11 +57,11 @@ class UserSeeder extends Seeder
 		$user->userSetting()->updateOrCreate(['settingable_id' => $user->id], $setting);
 	}
 
-	private function addRole($user, $id)
+	private function addRole($user, $roles)
 	{
-		if (is_null($id)) return;
+		if (is_null($roles)) return;
 
-		$user->roles()->save(Role::find($id));
+		$user->roles()->syncWithoutDetaching($roles);
 	}
 
 }

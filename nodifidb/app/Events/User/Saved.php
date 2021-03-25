@@ -37,10 +37,6 @@ class Saved
         // default
         $registeredRole = '5-1';
 
-        $hasRegistered = $user->roles()->where('id', $registeredRole)->exists();
-
-        if ($hasRegistered) return;
-
         $user->roles()->syncWithoutDetaching([$registeredRole]);
     }
 
