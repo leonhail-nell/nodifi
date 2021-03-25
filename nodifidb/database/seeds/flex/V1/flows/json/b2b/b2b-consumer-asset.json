@@ -85,7 +85,7 @@
 				}
 			},
 			{
-				"name": "Roles",
+				"name": "Applicants",
 				"icon": "mdi-account-group",
 				"layout": {
 					"name": "LeftSideBar1",
