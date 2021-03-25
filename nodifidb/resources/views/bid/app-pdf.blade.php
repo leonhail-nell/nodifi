@@ -553,7 +553,20 @@
                             <tr>
                                 <td>                            
                                     <div class="text-gray"> Please rate your priorities based on the categories below. </div> 
-                                    <div> {{--  implode(', ', $pdfData['loan_preferences']['Rate your priorities'])  --}} </div>
+                                    <div>
+                                        <?php 
+                                            // dd($pdfData['loan_preferences']['Rate your priorities']);
+                                            $priorities = '';
+
+                                            if ($pdfData['loan_preferences']['Rate your priorities']) {
+                                                $processString = str_replace(array('[',']') ,'' , $pdfData['loan_preferences']['Rate your priorities']);
+                                                $processString = str_replace(array(',') ,', ' , $processString);
+                                                $priorities = $processString;
+                                            }
+                                        
+                                        ?>
+                                        {{ $priorities }} 
+                                    </div>
                                 </td>
                             </tr>
                         </table>
@@ -1143,7 +1156,7 @@
                         <table class="tbl-basic">
                             <tr>
                                 <td class="text-gray">                            
-                                Drivers license
+                                Drivers licence
                                 </td>
                                 <td>          
                                 {{$borrower['identification']['drivers_licence_number']}}
@@ -1252,7 +1265,7 @@
                                         {{$address['address']}}
                                     </td>
                                     <td>          
-                                        {{$address['status'] == 'Current' ? $address['date'] . ' - Current' : $address['date'] }}
+                                        {{$address['status'] == 'Current' ? $address['date'] . ' - Current' :  $address['date'] }}
                                     </td>
                                 </tr>
                             @endforeach
