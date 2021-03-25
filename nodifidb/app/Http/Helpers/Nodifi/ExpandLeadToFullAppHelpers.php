@@ -12,32 +12,52 @@ class ExpandLeadToFullAppHelpers
     CONST TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
     CONST TEMPLATE_PATH_LINUX 	= 'app/Http/Templates';
     
+    CONST TEMPLATE_APPLICATION_TYPES = [
+        'consumer-individual',
+        'consumer-joint',
+        'commercial-company',
+        'commercial-partnership',
+        'commercial-sole-trader',
+        'commercial-payg-chattel-mortgage',
+        'commercial-trust-individual-trustee',
+        'commercial-trust-company-trustee'
+    ];
+    
+    CONST LEAD_REQUIRED_FIELDS = [
+        'finance_for_business_purposes',
+        'person_1_first_name', 
+        'person_1_last_name',
+        'person_1_email',
+        'person_1_mobile',
+        'person_1_other_phone'
+    ];
+    
     /**
      * Expands the lead to a corresponding full app type
      *
-     * @param string $app_type possible values are on the list of lead application types in the apidocs
+     * @param string $app_type possible values is on TEMPLATE_APPLICATION_TYPES (also in list of templates in the apidocs)
      * @param integer $lead_id
      * @return void
      */
-    public function expandTo($app_type, $lead_id)
+    public static function expandTo($app_type, $lead_id)
     {   
-        $this->checkInputs($app_type, $lead_id);
+        self::checkInputs($app_type, $lead_id);
         
         $lead = Lead::where('id', $lead_id)->first();
         
-        $application = $this->getApplicationThroughLead($lead);
+        $application = self::getApplicationThroughLead($lead);
         
-        $app_type = $this->sanitizeAppTypeInput($app_type);
+        $app_type = self::sanitizeAppType($app_type);
         
-        $this->makeTemplate($app_type, $application);
+        self::makeTemplate($app_type, $application);
         
-        $this->mapLeadDataToFam($lead, $application, $app_type);
+        self::mapLeadDataToFam($lead, $application, $app_type);
     }
     
-    private function mapLeadDataToFam($lead, $application, $app_type)
+    private static function mapLeadDataToFam($lead, $application, $app_type)
     {
-        // TODO : As discussed, I've just added this according to the sheets we've filled
-        $parent_part_kind_id = $lead->person_1_parent_part_kind_id ?? null;
+        self::isNotYetExpandedToFullApp($application); // fail if lead app is already expanded
+        self::isLeadFieldsSufficient($app_type, $lead);
         
         // loan record
         $loan = $application->loan()->first();
@@ -58,30 +78,51 @@ class ExpandLeadToFullAppHelpers
         $business->abn_number = $lead->business_1_abn_number ?? null;
         $business->business_gst_registered = $lead->business_1_gst_registered ?? null;
         $business->save();
-        
-        // TODO : Complete after trigger logic is finalized
+    }
+    
+    private static function isNotYetExpandedToFullApp($application)
+    {
+        if ($application->people()->exists() && isset($application->loan()->first()->finance_for_business_purposes)) {
+            abort(400, 'Lead application is already expanded to a full app.');
+        }
+    }
+    
+    /**
+     * Checks if the required lead fields (based on application type) are met to expand to a full app
+     *
+     * @param string $app_type
+     * @return void
+     */
+    private static function isLeadFieldsSufficient($app_type, $lead)
+    {
         switch ($app_type) {
-            case 'consumer-individual' :
+            case 'ConsumerIndividual' :
+            case 'ConsumerJoint' :
+            case 'CommercialPaygChattelMortgage' :
+            case 'CommercialSoleTrader' :
+                foreach (self::LEAD_REQUIRED_FIELDS as $required_field) {
+                    if (!isset($lead->$required_field)) {
+                        abort(400, 'Expansion failed. Lead data insufficient.');
+                    }
+                }
                 break;
-            case 'consumer-joint' :
-                break;
-            case 'commercial-company' :
-                break;
-            case 'commercial-partnership' :
-                break;
-            case 'commercial-payg-chattel-mortgage' :
-                break;
-            case 'commercial-sole-trader' :
-                break;
-            case 'commercial-trust-individual-trustee' :
-                break;
-            case 'commercial-trust-company-trustee' :
+            case 'CommercialCompany' :
+            case 'CommercialPartnership' :
+            case 'CommercialTrustIndividualTrustee' :
+            case 'CommercialTrustCompanyTrustee' :
+                $commercial_business_required_fields = self::LEAD_REQUIRED_FIELDS;
+                array_push($commercial_business_required_fields,'business_1_abn_number','business_1_gst_registered');
+                foreach ($commercial_business_required_fields as $required_field) {
+                    if (!isset($lead->$required_field)) {
+                        abort(400, 'Expansion failed. Lead data insufficient.');
+                    }
+                }
                 break;
         }
     }
     
     // build the application template
-    private function makeTemplate($template, $application)
+    private static function makeTemplate($template, $application)
     {
         $path = CommonHelpers::isWindows() ? SELF::TEMPLATE_PATH_WINDOWS : SELF::TEMPLATE_PATH_LINUX;
         $delimiter = CommonHelpers::isWindows() ? '\\' : '/';
@@ -101,7 +142,7 @@ class ExpandLeadToFullAppHelpers
      * @param integer $lead_id
      * @return void
      */
-    private function checkInputs($app_type, $lead_id)
+    private static function checkInputs($app_type, $lead_id)
     {
         // retrieve lead record
         $lead = Lead::where('id', $lead_id)->first();
@@ -110,8 +151,7 @@ class ExpandLeadToFullAppHelpers
             abort(400, "Lead record with lead id ".$lead_id." is not existing.");
         }
         
-        $app_type_arr = config('values.application_types');
-        if (!in_array($app_type, $app_type_arr)) {
+        if (!in_array($app_type, self::TEMPLATE_APPLICATION_TYPES)) {
             abort(400, "Application Type ".$app_type." is invalid.");
         }
     }
@@ -122,17 +162,13 @@ class ExpandLeadToFullAppHelpers
      * @param Lead $lead
      * @return application
      */
-    private function getApplicationThroughLead($lead)
+    private static function getApplicationThroughLead($lead)
     {   
         return $lead->application()->first() ?? abort(400, 'Application for lead id '.$lead->id.' is not existing.');
     }
     
-    /**
-     * @return string $app_type
-     */
-    private function sanitizeAppTypeInput($app_type)
+    private static function sanitizeAppType($app_type)
     {
-        $app_type = str_replace('-', '', strtolower($app_type));
-        return str_replace(' ','',ucwords($app_type,' '));
+        return str_replace('-', '', ucwords($app_type, '-'));
     }
 }
