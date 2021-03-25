@@ -36,23 +36,32 @@ class UserSeeder extends Seeder
 					'email_verified_at' => date('Y-m-d H:i:s'),
 					'remember_token'    => 'yes',
 					'password'          => bcrypt($data['password']),
-					'organisation_id'   => $data['organisation_id'], 
+					'organisation_id'   => $data['organisation_id'],
 				]
 			);
 
 			$user->save();
 
+			$this->addSetting($user, $data['user_settings'] ?? null);
+			$this->addRole($user, $data['role_id'] ?? null);
+
 			// Log::debug('user: '.print_r($user->toArray(), true));
-
-			if (isset($data['role_id']))
-			{
-				$role = Role::find($data['role_id']);
-				$user->roles()->save($role);
-			}
-
-			$user->save();
 		}
 
     }
-    
+
+	private function addSetting($user, $setting)
+	{
+		if (is_null($setting)) return;
+
+		$user->userSetting()->updateOrCreate(['settingable_id' => $user->id], $setting);
+	}
+
+	private function addRole($user, $id)
+	{
+		if (is_null($id)) return;
+
+		$user->roles()->save(Role::find($id));
+	}
+
 }
