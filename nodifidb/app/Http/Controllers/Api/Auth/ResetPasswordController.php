@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Validator;
 
 use App\User;
 use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\Auth\ResetPasswordProcess;
 
 class ResetPasswordController extends Controller
 {
@@ -83,7 +84,9 @@ class ResetPasswordController extends Controller
             
             try {
                 
-                $response = Password::reset($input, function ($user, $password) {
+                $process = new ResetPasswordProcess;
+                
+                $response = $process->reset($input, function ($user, $password) {
                     $user->password = Hash::make($password);
                     $user->save();
                 });
@@ -115,7 +118,7 @@ class ResetPasswordController extends Controller
             break;
             
             case Password::INVALID_USER:
-                $jsonData = array("status"=>"error", "message" => "Password NOT reset successfully. The email does not exist in the platform.");
+                $jsonData = array("status"=>"error", "message" => "Password NOT reset successfully. User does not exist in the platform.");
                 $code = 400;
             break;
             
