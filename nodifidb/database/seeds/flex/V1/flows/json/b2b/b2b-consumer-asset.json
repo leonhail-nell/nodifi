@@ -1,8 +1,13 @@
 {
 	"flow": {
+	    "redirect": {
+	      "on_complete_flow": "completed-flows/b2b/on-complete/{flow}/{application}",
+	      "on_request_completed_flow": "completed-flows/b2b/completed/{flow}/{application}"
+	    },
 		"steps": [
 			{
 				"name": "Loan Requirements",
+				"icon": "mdi-file-document-edit-outline",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -81,6 +86,7 @@
 			},
 			{
 				"name": "Applicants",
+				"icon": "mdi-account-group",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -159,6 +165,7 @@
 			},
 			{
 				"name": "Address History",
+				"icon": "mdi-map-marker",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -237,6 +244,7 @@
 			},
 			{
 				"name": "Financial Objects",
+				"icon": "mdi-widgets",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -315,6 +323,7 @@
 			},
 			{
 				"name": "References",
+				"icon": "mdi-account-check",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -392,85 +401,8 @@
 				}
 			},
 			{
-				"name": "Direct Debit",
-				"layout": {
-					"name": "LeftSideBar1",
-					"spaces": [
-						{
-							"name": "Header",
-							"blocks": [{
-								"component": {
-									"name": "Header1"
-								},
-								"subscriptions": [],
-								"settings": [
-									{
-										"name": "showLeftSideBarToggleButton",
-										"value": 1,
-										"context": "component"
-									}
-								]
-							}]
-						},
-						{
-							"name": "Footer",
-							"blocks": [{
-								"component": {
-									"name": "Footer1"
-								},
-								"subscriptions": [],
-								"settings": []
-							}]
-						},
-						{
-							"name": "Page",
-							"blocks": [
-								{
-									"component": {
-										"name": "StepHeader1"
-									},
-									"subscriptions": [],
-									"settings": []
-								},
-								{
-									"component": {
-										"name": "DirectDebitEditor1"
-									},
-									"subscriptions": [
-										"Stepable"
-									],
-									"settings": []
-								},
-								{
-									"component": {
-										"name": "StepIncrementer1"
-									},
-									"subscriptions": [
-										"Navable"
-									],
-									"settings": []
-								}
-							]
-						},
-						{
-							"name": "LeftSideBar",
-							"blocks": [
-								{
-									"component": {
-										"name": "StepSelector1"
-									},
-									"subscriptions": [
-										"Navable"
-									],
-									"settings": []
-								}
-							]
-						}
-					]
-				}
-			},
-			{
 				"name": "Indicative Quote",
+				"icon": "mdi-comment-quote-outline",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -540,6 +472,7 @@
 			},
 			{
 				"name": "Submit",
+				"icon": "mdi-check-decagram",
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -581,7 +514,7 @@
 								},
 								{
 									"component": {
-										"name": "CallToAction1"
+										"name": "AppSubmitter1"
 									},
 									"subscriptions": [
 										"Stepable"
