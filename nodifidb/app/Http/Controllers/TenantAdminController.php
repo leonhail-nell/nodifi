@@ -77,6 +77,34 @@ class TenantAdminController extends Controller
      *
      * @return Response
      */
+    public function apiSeed(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+        $className = $request->input('class_name');
+
+		if (is_null($className)) {
+            $response['message'] = "Missing form-data 'class_name'. Cannot seed.";
+        }
+        else if (class_exists($className)) {
+            Artisan::call('tenants:seed', [
+                '--tenants' => [$uuid],
+                '--class' => $className,
+            ]);
+
+            $response['message'] = "$className successfully seeded!";
+        }
+        else {
+            $response['message'] = "Seeder $className does not exist. Please check name or run composer dump-autoload.";
+        }
+
+        return response()->json($response);
+    }
+
+    /**
+     * run seeders for a tenant
+     *
+     * @return Response
+     */
     public function setupFlex(Request $request)
     {
         $uuid = $request->input('tenant_uuid');

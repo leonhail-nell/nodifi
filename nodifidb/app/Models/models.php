@@ -45,7 +45,8 @@ $resources = [
         'subs'              => ['Sub'             ,  null, '37'],
         'bids'              => ['Bid'             ,  null, '38'],
         'bid-lenders'       => ['BidLender'       ,  'bid_lenders', '39'],
-        'leads'             => ['Lead'            ,  null, '41']
+        'leads'             => ['Lead'            ,  null, '41'],
+        'user-settings'     => ['UserSetting'     ,  null, '42']
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],
