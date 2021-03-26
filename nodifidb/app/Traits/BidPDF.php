@@ -7,9 +7,12 @@ use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\User;
 
+use App\Http\Helpers\SalesforceApi\SalesforceException;
+
 use Carbon\Carbon;
 
 use DateTime;
+use Exception;
 
 trait BidPDF
 {
@@ -348,12 +351,22 @@ trait BidPDF
     private static function getBrokerId($application)
     {
         $user = $application->creator()->first();
-        $salesforce = new SalesforceDataController();
-
-        $broker = $salesforce::fetchBrokerContactById($user->email);
-        $brokerId = $broker[0]->Id;
         
-        return $brokerId;
+        try {
+            
+            $salesforce = new SalesforceDataController();
+
+            $broker = $salesforce::fetchBrokerContactById($user->email);
+            $brokerId = $broker[0]->Id;
+            
+            return $brokerId;
+            
+        } catch (Exception $e) {
+            
+            throw new SalesforceException("Bid generation failed. Salesforce relationship not found for user.",404);
+            
+        }
+        
     }
 
 
