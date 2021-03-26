@@ -31,56 +31,35 @@ class Jitterbit extends Model
         $result = curl_exec($ch);
         curl_close($ch);
 
-        if (Jitterbit::isJson($result)) {
-            $result = json_decode($result);
-        }
+        // if (Jitterbit::isJson($result)) {
+        //     $result = json_decode($result);
+        // }
         return $result;
     }
 
     public static function sendRequestWithLog($id, $process_name, $job_name)
     {
         try {
-            echo "Start $job_name <br/> \n";
-
-            //$tenant = "nodifi";
-            //$process_name = "Full Application";
 
             Log::info(
-                "$process_name: Start uploading $job_name data to jitterbit. " ."Row ID: $id",
+                "Start uploading $job_name data to jitterbit. " ."Row ID: $id",
                 [
-                    //'tenant: ' . $tenant,
                     'application : ' . $id,
-                    //'process_name : ' . $process_name,
                     'job_name : ' . $job_name
                 ]
             );
 
-
             $result = Jitterbit::upload($id, $process_name);
             if (!empty($result)) {
 
-                if (!is_string($result)) {
-                    if (is_object($result)) {
-                        ($result->success == 1 || $result->success == '1') ? $flag = 'Success' : $flag = 'Error';
-                        // $result = json_encode($result);
-                        Log::info('Flag. Record Id: '.$id . ' Jitterbit Response ', array($result));
-
-                    } else {
-                        $result = "Invalid message from Jitterbit";
-                        Log::info('Error. Record Id: ' . $id . ' Jitterbit Response ', array($result));
-                    }
-                } else {
-                    Log::info('Error. Record Id: ' . $id , ' Result from jb is a string. '. array($result));
-                }
-
-                echo "$result <br/> \n";
+                Log::info('Flag. Record Id: ' . $id . ' Jitterbit Response ', array($result));
+                
             } else {
                 Log::info('Error. Record Id: ' . $id .' No response from jitterbit. ');
             }
 
-            echo "Complete $job_name <br/> \n";
         } catch (\Exception $e) {
-            echo $e->getMessage() . " <br/> \n";
+
             Log::info('Error. Record Id: ' . $id .' '. $e->getMessage() . ' ' . $e->getTraceAsString());
         }
     }
