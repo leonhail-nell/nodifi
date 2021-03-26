@@ -148,7 +148,7 @@ class UsersTableSeeder extends UserSeeder
 					'password' 			=> 'T6UJ*jm,?v0K',
 					'roles'				=> ['5-1'],
 					'user_settings'		=> [
-						'bid' => 0,
+						'bid' => 1, // bid user (chris requested this)
 						'b2b' => 1,
 					],
 				],
