@@ -9,6 +9,8 @@ use App\User;
 
 use App\Http\Helpers\SalesforceApi\SalesforceException;
 
+use App\Http\Helpers\BidPDFHelpers as Helpers;
+
 use Carbon\Carbon;
 
 use DateTime;
@@ -52,22 +54,19 @@ trait BidPDF
         $data = array();
         $kind = $income->kind()->first();
         
-        if(!empty($kind)){
+        if($kind->id ==  "12-23"){ // for No Income
             
-            $data['type']        = $kind->name;
-            $data['situation']   = $income->employment_situation;
-            $data['amount']      = $income->net_monthly_amount;
-            
-        } else {
-            
-            $data['type']        = $income->sf_record_type;
+            $data['type']        = Helpers::getKindNames($income);
             $data['situation']   = $income->no_income_reason;
             $data['amount']      = 0;
             
+        } else {
+            
+            $data['type']        = Helpers::getKindNames($income);
+            $data['situation']   = $income->employment_situation;
+            $data['amount']      = $income->net_monthly_amount;
+        
         }
-        
-        
-       
         
         return $data;
     }
@@ -75,6 +74,7 @@ trait BidPDF
     public static function getIncomes($application)
     {
         $people = $application->people()->get();
+        $primaryPerson = $application->primaryApplicant()->first_name;
         $total_income = 0;
         foreach ($people as $key => $person) {
             
@@ -85,21 +85,25 @@ trait BidPDF
                                ->get();
             foreach ($incomes as $income) {
                 
-                $data = self::getIncomeData($income);
-                
-                // $amount = ($data['type'] == "Self-Employed") ? ($data['amount']/12) : $data['amount'];
-                $amount = $data['amount'];
-               
-                $inc = [
-                    "Type"              => $data['type'],
-                    "Income Situation"  => $data['situation'],
-                    "Ownership"         => $applicantName,
-                    "Frequency"         => "Monthly",
-                    "Amount"            => "$ ".number_format($amount,2)
-                ];
-                $total_income += $amount;
-                array_push($return_data[$applicantName],$inc);
+                if(Helpers::isNotShared($income,$return_data[$primaryPerson])){
+                    $data = self::getIncomeData($income);
+                    
+                    // $amount = ($data['type'] == "Self-Employed") ? ($data['amount']/12) : $data['amount'];
+                    $amount = $data['amount'];
+                   
+                    $inc = [
+                        "Type"        => $data['type'],
+                        "Who"         => $applicantName,
+                        "Frequency"   => "Monthly",
+                        "Amount"      => "$ ".number_format($amount,2)
+                    ];
+                    $total_income += $amount;
+                    $return_data[$applicantName][$income->id] = $inc;
+                }
             }
+            
+            if(empty($return_data[$applicantName]))
+                unset($return_data[$applicantName]);
             
         }
         
@@ -110,33 +114,27 @@ trait BidPDF
      
     public static function getExpenses($application)
     {
-        $people = $application->people()->get();
+        $expenses = $application->expenses()->get();
         
         $return_data = array();
         $total_expense = 0;
         
-        foreach ($people as $person) {
+        $mergedExpenses = self::getSumLivingExpensesData($expenses->toArray());
             
-            $applicantName = $person->first_name;
-            $return_data[$applicantName] = array();
-            $expenses = $person->expenses()->get();
+        foreach ($mergedExpenses as $key => $value) {
+            $exp = [
+                "Type"      => $key,
+                "Amount"    => "$ ".number_format($value,2)
+            ];
             
-            $mergedExpenses = self::getSumLivingExpensesData($expenses->toArray());
-            
-            foreach ($mergedExpenses as $key => $value) {
-                $exp = [
-                    "Type"      => $key,
-                    "Ownership" => self::getOwnership($application),
-                    "Frequency" => "Monthly",
-                    "Amount"    => "$ ".number_format($value,2)
-                ];
-                $total_expense += $value;
-                array_push($return_data[$applicantName],$exp);
-            }
-            
+            $total_expense += $value;
+            array_push($return_data,$exp);
         }
+            
         
         $return_data['Monthly Total'] = "$ ".number_format($total_expense,2);
+        
+        // dd($return_data);
         
         return $return_data;
         
@@ -149,7 +147,7 @@ trait BidPDF
         
         array_walk_recursive($expenses, function($item, $key) use (&$data, &$excluded_field){
             if( !in_array($key,$excluded_field) ){
-                $key = self::sanitizeKeys($key,true);
+                $key = Helpers::sanitizeKeys($key,true);
                 $data[$key] = isset($data[$key]) ?  $item + $data[$key] : $item;
             }  
         });
@@ -163,6 +161,7 @@ trait BidPDF
     public static function getAssets($application)
     {
         $people = $application->people()->get();
+        $primaryPerson = $application->primaryApplicant()->first_name;
         $total_asset = 0;
         foreach ($people as $person) {
             $applicantName = $person->first_name;
@@ -170,16 +169,19 @@ trait BidPDF
             $assets = $person->assets()->get();
             
             foreach ($assets as $asset) {
-                $kind = $asset->kind()->first();
-                $ass = [
-                    "Type"        => $kind->name,
-                    "Details"     => $asset->description,
-                    "Ownership"   => $applicantName,
-                    "Value"       => "$ ".number_format($asset->asset_value,2)
-                ];
-                $total_asset += $asset->asset_value;
-                array_push($return_data[$applicantName],$ass);
+                if(Helpers::isNotShared($asset,$return_data[$primaryPerson])){
+                    $ass = [
+                        "Type"      => Helpers::getKindNames($asset),
+                        "Who"       => $applicantName,
+                        "Value"     => "$ ".number_format($asset->asset_value,2)
+                    ];
+                    $total_asset += $asset->asset_value;
+                    $return_data[$applicantName][$asset->id] = $ass;
+                }
             }
+            
+            if(empty($return_data[$applicantName]))
+                unset($return_data[$applicantName]);
             
         }
         
@@ -191,8 +193,11 @@ trait BidPDF
     public static function getLiabilities($application)
     {
         $people = $application->people()->get();
+        $primaryPerson = $application->primaryApplicant()->first_name;
+        $total_amount_owing = 0;
+        $total_credit_limit = 0;
+        $total_monthly_payment = 0;
         
-        $total_liability = 0;
         foreach ($people as $person) {
             $applicantName = $person->first_name;
             $return_data[$applicantName] = array();
@@ -200,57 +205,54 @@ trait BidPDF
             
             foreach ($liabilities as $liability) {
                 
-                $data = self::getLiabilityData($liability);
-                $total_liability += $data['monthly_payment'];
-                unset($data['monthly_payment']);
-                unset($data['Pivot']);
-                array_push($return_data[$applicantName],$data);
-                
+                if(Helpers::isNotShared($liability,$return_data[$primaryPerson])){
+                    
+                    $monthly_expenses = self::getSumMonthlyTotalExpense($liability);
+                    
+                    $data = [
+                        "Type"                      => Helpers::getKindNames($liability),
+                        "Who"                       => $applicantName,
+                        "Financial Institution"     => $liability->financial_institution,
+                        "Amount Owing"              => "$ ".number_format($liability->amount_owing,2),
+                        "Credit Limit"              => "$ ".number_format($liability->credit_limit,2),
+                        "Monthly Payment"           => "$ ".number_format($monthly_expenses,2),
+                        "TBPO"                      => $liability->to_be_paid_out
+                    ];
+                    
+                    $total_amount_owing += $liability->amount_owing;
+                    $total_credit_limit += $liability->credit_limit;
+                    $total_monthly_payment += $monthly_expenses;
+                    
+                    
+                    $return_data[$applicantName][$liability->id] = $data;
+                }
+            
             }
+            
+            if(empty($return_data[$applicantName]))
+                unset($return_data[$applicantName]);
             
         }
         
-        $return_data['Monthly Total'] = "$ ".number_format($total_liability,2);
+        $return_data['Total Amount Owing'] = "$ ".number_format($total_amount_owing,2);
+        $return_data['Total Credit Limit'] = "$ ".number_format($total_credit_limit,2);
+        $return_data['Monthly Total Expense'] = "$ ".number_format($total_monthly_payment,2);
+        
+        // dd($return_data);
         
         return $return_data;
     }
     
-    private static function getLiabilityData($liability)
+    private static function getSumMonthlyTotalExpense($liability)
     {
-        $data = array();
-        $excluded_field = ['id','created_at','updated_at','application_id','kind_id','end_date'];
+        $expLiabilities = $liability->expenses()->get();
+        $total = 0;
         
-        $currency_field = ['amount_financed','amount_owing','credit_limit'];
-        $rate_field = ['interest_rate'];
-        
-        $data['Type'] = $liability->kind()->first()->name;
-        $data['monthly_payment'] = $liability->expenses()->first()->payment_amount; 
-        
-        foreach ($liability->toArray() as $field => $value) {
-            
-            if( !in_array($field,$excluded_field) ){
-                
-                $field = ($field == 'financial_institution') ? 'lender' : $field;
-                
-                if( in_array($field, array_merge($currency_field,$rate_field) ) && is_null($value) ){
-                    $value = 0;
-                }
-                
-                $label = self::sanitizeKeys($field);
-                
-                if(in_array($field,$currency_field)){
-                    $data[$label] = "$ ".number_format($value,2);
-                } else if(in_array($field,$rate_field)) {
-                    $data[$label] = $value."%";
-                } else {
-                    $data[$label] = $value;
-                }
-                
-                
-            }
+        foreach ($expLiabilities as $expense) {
+            $total += $expense->payment_amount;
         }
         
-        return $data;
+        return $total;
         
     }
 
@@ -267,7 +269,7 @@ trait BidPDF
 
             $borrower[$name]['personal_details'] = [
                 'name' => $name,
-                'dob' => self::getDateFormat($person->date_of_birth),
+                'dob' => Helpers::getDateFormat($person->date_of_birth),
                 'gender' => $person->gender,
                 'marital_status' => $person->marital_status,
             ];
@@ -299,7 +301,7 @@ trait BidPDF
                 $address = $occupancy->address()->first();
                 
                 $residential_status = $occupancy->occupancy_situation;
-                $date = ($residential_status == "Current") ? self::getDateFormat($occupancy->start_date) : self::getDateFormat($occupancy->start_date) . ' - ' . self::getDateFormat($occupancy->end_date);
+                $date = ($residential_status == "Current") ? Helpers::getDateFormat($occupancy->start_date) : Helpers::getDateFormat($occupancy->start_date) . ' - ' . Helpers::getDateFormat($occupancy->end_date);
 
                 $borrower[$name]['address_history'][] = ['address' => self::getAddress($address), 'date' => $date, 'status' => $residential_status];
             }
@@ -313,11 +315,11 @@ trait BidPDF
 
                 $borrower[$name]['employment_history'][] = 
                 [
-                'record_type' => $income->kind()->first()->name, 
+                'record_type' => Helpers::getKindNames($income), 
                 'job_title' => $income->job_title, 
                 'employer_name' => $income->employer_name, 
-                'start_date' => self::getDateFormat($income->start_date), 
-                'end_date' => self::getDateFormat($income->end_date), 
+                'start_date' => Helpers::getDateFormat($income->start_date), 
+                'end_date' => Helpers::getDateFormat($income->end_date), 
                 'employment_situation' => $income->income_situation,
                 'employer_job_status' => $income->employment_job_status,
                 'address' => [
@@ -333,19 +335,6 @@ trait BidPDF
 
         return  $borrower;
 
-    }
-    
-    private static function sanitizeKeys($data,$isExpense = false)
-    {
-        if($isExpense){
-            $data = str_replace("living_","",$data);
-            $data = str_replace("_and_"," & ",$data);
-        }
-        
-        $data = str_replace("_"," ",$data);
-        $data = ucwords($data);
-        
-        return $data;
     }
     
     private static function getBrokerId($application)
@@ -619,7 +608,7 @@ trait BidPDF
         $origination_fee = $bidLender->origination_fee;
         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
         
-        $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($loan->sum_purchase_price + $purchases->payout_amount) ,2);
+        $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($purchases->purchase_price + $purchases->payout_amount) ,2);
         $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($purchases->cash_deposit + $purchases->trade_in_amount) ,2);
         $return_data['Required Loan Amount']        = "$ ".$required_loan_amount;
         $return_data['Total Bank Fees']             = "$ ".number_format($total_bank_fees,2);
@@ -643,21 +632,6 @@ trait BidPDF
     private static function getLoanProductName($kindName, $loanReason)
     {
         return ($kindName == "Individual" && $loanReason != null) ? "Personal Loan" : "Consumer Asset";
-    }
-    
-    private static function getDateFormat($date)
-    {
-        if($date!=null)
-            return $date->format('d M Y');
-        else
-            return $date;
-    }
-    
-    private static function validateDate($date, $format = 'Y-m-d')
-    {
-        $d = DateTime::createFromFormat($format, $date);
-        // The Y ( 4 digits year ) returns TRUE for any integer with any number of digits so changing the comparison from == to === fixes the issue.
-        return $d && $d->format($format) === $date;
     }
 
 } 
