@@ -79,7 +79,7 @@ trait EmailData
 
         $protocol = stripos($_SERVER['SERVER_PROTOCOL'], 'https') === 0 ? 'https://' : 'http://';
         $url = preg_replace("(^https?://)", "", $url);   
-        $app_url = $protocol .$tenant.'.'.$url."/".$group."/invite-landing?app=". $application->guid . '&token?='.$token;
+        $app_url = $protocol .$tenant.'.'.$url."/".$group."/invite-landing?app=". $application->guid . '&token='.$token;
 
         $data = [
             'title'             => $title,
