@@ -4,7 +4,6 @@ namespace App\Http\Helpers\Auth;
 
 use Closure;
 use Config;
-use Illuminate\Auth\Passwords\DatabaseTokenRepository;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
 
@@ -15,7 +14,7 @@ use Illuminate\Http\Request;
 
 use App\User;
 
-class ResetPasswordProcess
+class ResetPasswordProcess extends Password
 {
     
     /**
@@ -52,7 +51,7 @@ class ResetPasswordProcess
     {
         
         $user = User::where('email', $credentials['email'])
-                     ->where('username', $credentials['username'])
+                     ->where('active', 1)
                      ->first();
         
         if (is_null($user)) {
@@ -74,8 +73,7 @@ class ResetPasswordProcess
      */
     protected function deleteExisting($user)
     {
-        return $this->getTable()->where('username', $user->username)
-                                ->where('email', $user->email)
+        return $this->getTable()->where('email', $user->email)
                                 ->delete();
     }
     
@@ -89,8 +87,7 @@ class ResetPasswordProcess
     public function checkTokenExists($user, $token)
     {
         
-        $record = (array) $this->getTable()->where('username', $user->username)
-                        ->where('email', $user->email)
+        $record = (array) $this->getTable()->where('email', $user->email)
                         ->first();
 
         return $record &&

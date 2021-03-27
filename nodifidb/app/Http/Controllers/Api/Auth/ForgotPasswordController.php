@@ -55,36 +55,31 @@ class ForgotPasswordController extends Controller
             $code = 400;
         } else {
             
-            $users = User::where('email', $input['email'])->get();
+            $user = User::where('email', $input['email'])
+                          ->where("active",1)
+                          ->first();
             
-            if (!empty($users)) {
+            if (!empty($user)) {
                 
                 $body['email'] = $input['email'];
-                $body['users'] = array();
                 $url = ($input['reset-url']) ? URL::to('password/reset') : null;
                 
-                foreach ($users as $user) {
-                    
-                    $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+                $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
-                    $resetPwdData = [
-                        "token" => $this->generatePasswordResetToken($user),
-                        "user" => $user,
-                        "url" => $url
-                    ];
+                $resetPwdData = [
+                    "token" => $this->generatePasswordResetToken($user),
+                    "user" => $user,
+                    "url" => $url
+                ];
                     
-                    array_push($body['users'],$this->getForgotPasswordUserEmailBody((object) $resetPwdData));
-                    
-                }
-                
                 $body['organisation'] = $organisation;
                 
                 $emailData = [
-                        'to' => $input['email'],
-                        'subject' => $organisation . " Password Setup",
-                        'body' =>  $body,
-                        'template' => $this->getEmailTemplate('forgot.password')
-                ];
+                    'to' => $user->email,
+                    'subject' => $organisation . " Password Setup",
+                    'body' =>  $this->getForgotPasswordUserEmailBody((object) $resetPwdData),
+                    'template' => $this->getEmailTemplate('forgot.password')
+            ];
                 
                 $email = new EmailController((object) $emailData);
                 $email->sendMail();
@@ -105,10 +100,9 @@ class ForgotPasswordController extends Controller
         $token = Str::random(255);
         $hashed_token = Hash::make($token);
         DB::table('password_resets')->where('email', $user->email)
-                                    ->where('username', $user->username)
                                     ->delete(); //delete any previous reset request
         $pw_reset = DB::table('password_resets')->insert(
-                ['email' => $user->email, 'username' => $user->username, 'token' => $hashed_token, 'created_at' => new \DateTime()]
+                ['email' => $user->email, 'token' => $hashed_token, 'created_at' => new \DateTime()]
         );
         return $token;
     }
