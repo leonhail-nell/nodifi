@@ -20,7 +20,21 @@ class Schema extends BaseSchema
                     $users = Resources::filterToLevel('users', $resource->users());
                     return $users ? $users->get() : [];
                 },
-            ]
+            ],
+            'assignees' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->assignees;
+                },
+            ],
+            'assigners' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->assigners;
+                },
+            ],
         ];
     }
 }

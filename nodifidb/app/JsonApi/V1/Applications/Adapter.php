@@ -6,8 +6,8 @@ use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Facades\Auth;
+use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
 class Adapter extends BaseAdapter
 {
@@ -17,7 +17,7 @@ class Adapter extends BaseAdapter
     protected $resourceType = 'applications';
     private $currentUsers;
 
-    protected function creating(Application $application)
+    protected function creating($application, ResourceObject $resource)
     {
         $this->attachCreator($application);
     }
@@ -183,5 +183,30 @@ class Adapter extends BaseAdapter
     protected function stepStatuses()
     {
         return $this->HasManyThrough();
+    }
+
+    protected function sub()
+    {
+        return $this->hasOne();
+    }
+
+    protected function bid()
+    {
+        return $this->hasOne();
+    }
+
+    protected function bidLenders()
+    {
+        return $this->hasManyThrough();
+    }
+
+    protected function leads()
+    {
+        return $this->hasMany();
+    }
+
+    protected function calculation()
+    {
+        return $this->hasOne();
     }
 }

@@ -5,7 +5,7 @@ use App\Http\Helpers\JsonApi\Resources;
 
 return function($application)
 {
-    $loanTrust = TemplateHelpers::attachLoan($application, '2-4');
+    $loanTrust = TemplateHelpers::attachLoan($application, '2-4', ['finance_for_business_purposes' => 'Yes']);
     $businessTrust = TemplateHelpers::attachBusiness($application, '5-4');
 
     $applicationPartKind = '3-2';

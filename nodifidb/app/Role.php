@@ -51,6 +51,8 @@ class Role extends Model
         return [
             'users'       => null,
             'permissions' => null,
+            'assignees'   => null,
+            'assigners'   => null,
         ];
     }
 
@@ -66,7 +68,17 @@ class Role extends Model
 
     public function permissions()
     {
-        return $this->belongsToMany(Permission::class, 'role_permission');
+        return $this->belongsToMany(Permission::class, 'permission_role');
+    }
+
+    public function assignees()
+    {
+        return $this->belongsToMany(self::class, null, 'assignee_role_id', 'assigner_role_id');
+    }
+
+    public function assigners()
+    {
+        return $this->belongsToMany(self::class, null, 'assigner_role_id', 'assignee_role_id');
     }
 
     // * SCOPES -----------------------------------------
@@ -77,27 +89,23 @@ class Role extends Model
 
     public function scopeBasePermissions($query, $actions, $resources, $levels = null)
     {
-        $filter = function($query) use ($actions, $resources, $levels)
+        $filter = function ($query) use ($actions, $resources, $levels)
         {
-            if (is_array($actions) || strtolower($actions) != 'crud')
-            {
-                $actionCondition = is_array($actions) ? 'whereIn' : 'where';
-                $query->$actionCondition('action', $actions);
-            }
+            $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
 
-            if ($levels)
-            {
-                $levelCondition = is_array($levels) ? 'whereIn' : 'where';
-                $query->$levelCondition('level', $levels);
-            }
-
-            $resourceCondition = is_array($resources) ? 'whereIn' : 'where';
-            $query->$resourceCondition('resource', $resources);
-
-            return $query;
+            $query->whereIn('id', $ids);
         };
 
         return $query->where('name', 'base')->whereHas('permissions', $filter);
+    }
+
+    public function scopeUnassignable($query, $assignee, $assigners)
+    {
+        $filter = function($query) use ($assignee) {
+            $query->where('id', $assignee);
+        };
+
+        return $query->whereIn('id', $assigners)->whereHas('assignees', $filter)->doesntExist();
     }
 
     // * ------------------------------------------------

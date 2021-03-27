@@ -1,0 +1,437 @@
+{
+  "flow": {
+    "redirect": {
+      "on_complete_flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+      "on_request_completed_flow": "completed-flows/b2c/completed/{flow}/{application}"
+    },
+    "steps": [
+      {
+        "name": "Purchase",
+		"icon": "mdi-car",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              	"name": "Page",
+				"blocks": [
+					{
+						"component": {
+							"name": "StepIndicator1"
+						},
+						"subscriptions": []
+					},
+					{
+						"component": {
+							"name": "StepHeader1"
+						},
+						"subscriptions": []
+					},
+					{
+						"component": {
+							"name": "PurchaseEditor1"
+						},
+						"subscriptions": [
+							"Stepable"
+						]
+					},
+					{
+						"component": {
+							"name": "StepIncrementer1"
+						},
+						"subscriptions": [
+							"Navable"
+						]
+					}
+				]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Credit",
+		"icon": "mdi-file-chart",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "CreditHistoryEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Residential",
+		"icon": "mdi-home",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "ResidentialHistoryEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Employment",
+		"icon": "mdi-handshake",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "EmploymentHistoryEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Loan",
+		"icon": "mdi-file-document-edit-outline",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "LoanEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Quote",
+		"icon": "mdi-comment-quote-outline",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "QuoteResult1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Apply",
+		"icon": "mdi-check-decagram",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "CallToAction1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

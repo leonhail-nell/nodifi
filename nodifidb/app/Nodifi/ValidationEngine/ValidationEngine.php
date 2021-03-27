@@ -40,6 +40,9 @@ abstract class ValidationEngine
         'liabilities',
         'incomes',
         'expenses',
+        'subs',
+        'bids',
+        'bid-lenders'
     ];
 
     /**

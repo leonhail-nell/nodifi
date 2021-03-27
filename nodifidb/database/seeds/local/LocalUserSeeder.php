@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Role;
 use Illuminate\Database\Seeder;
 use App\User;
@@ -19,47 +20,11 @@ class LocalUserSeeder extends Seeder
 
 		$users = [
 			[
-				'username' => 'user1',
+				'username' => 'admin',
 				'roles'    => [
 					'1-1', // admin
 				],
-				'email'    => 'a@a.com',
-				'password' => 'secret',
-			],
-			[
-				'username' => 'user2',
-				'email'    => 'b@b.com',
-				'roles'    => [
-					'5-1', // registered
-				],
-				'groups' => [1],
-				'password' => 'secret',
-			],
-			[
-				'username' => 'user3',
-				'email'    => 'c@c.com',
-				'groups' => [1],
-				'roles'    => [
-					'5-1', // registered
-				],
-				'password' => 'secret',
-			],
-			[
-				'username' => 'user4',
-				'email'    => 'd@d.com',
-				'groups' => [2],
-				'roles'    => [
-					'5-1', // registered
-				],
-				'password' => 'secret',
-			],
-			[
-				'username' => 'user5',
-				'email'    => 'e@e.com',
-				'groups' => [2],
-				'roles'    => [
-					'5-1', // registered
-				],
+				'email'    => 'admin@user.com',
 				'password' => 'secret',
 			],
 			[
@@ -75,8 +40,61 @@ class LocalUserSeeder extends Seeder
 				'roles'    => [
 					'2-2', // tenant-app-viewer
 				],
-				'groups'   => [1],
 				'email'    => 'app_viewer@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'tenant_user_manager',
+				'roles'    => [
+					'2-3', // tenant-user_manager
+				],
+				'email'    => 'user_manager@tenant.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'org_user_manager',
+				'roles'    => [
+					'3-3', // org-user_manager
+				],
+				'email'    => 'user_manager@org.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'group_user_manager',
+				'roles'    => [
+					'4-3', // group-user_manager
+				],
+				'email'    => 'user_manager@group.com',
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user1',
+				'email'    => 'a@a.com',
+				'groups' => [1],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user2',
+				'email'    => 'b@b.com',
+				'groups' => [1],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user3',
+				'email'    => 'c@c.com',
+				'groups' => [1],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user4',
+				'email'    => 'd@d.com',
+				'groups' => [2],
+				'password' => 'secret',
+			],
+			[
+				'username' => 'user5',
+				'email'    => 'e@e.com',
+				'groups' => [2],
 				'password' => 'secret',
 			],
 		];
@@ -102,13 +120,22 @@ class LocalUserSeeder extends Seeder
 
 				$user->save();
 
-				foreach($data['roles'] as $roleId) {
-					$role = Role::find($roleId);
-					$user->roles()->save($role);
+				if ($roles = $data['roles'] ?? null) {
+					$user->roles()->sync($roles);
 				}
 
-				if (isset($data['groups'])) {
-					$user->groups()->sync($data['groups']);
+				if (isset($data['groups']))
+				{
+					$groups = Resources::getClass('groups');
+
+					foreach($data['groups'] as $group)
+					{
+						$group = $groups::find($group);
+
+						if (!is_null($group)) {
+							$user->groups()->save($group);
+						}
+					}
 				}
 			}
 	    }

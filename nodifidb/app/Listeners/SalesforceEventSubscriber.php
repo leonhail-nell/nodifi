@@ -3,8 +3,7 @@
 namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
-use App\Events\Application\Submitted as ApplicationSubmitted;
-use App\Events\Application\Created as ApplicationCreated;
+use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use Illuminate\Support\Facades\Log;
 
 class SalesforceEventSubscriber implements ShouldQueue
@@ -15,7 +14,14 @@ class SalesforceEventSubscriber implements ShouldQueue
      */
     public function sendApplicationToSalesforce($event)
     {
-        Log::info('LISTEN applicationSubmitted ', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
+        $flowStatus = $event->flowStatus;
+        $flow = $flowStatus->flow;
+        $application = $flowStatus->application;
+
+        //call JB process TEMPORARY: logging the application and flow
+        Log::info('LISTEN sendApplicationToSalesforce ',
+        ['application : ' . $application->id,
+        'flow : ' . $flow->slug]);
     }
 
     /**
@@ -26,14 +32,10 @@ class SalesforceEventSubscriber implements ShouldQueue
     public function subscribe($events)
     {
 
-        //ApplicationCreated EVENT IS TEMPORARY - FOR TESTING PURPOSES, WE WILL MOVE THIS EVENT TO ApplicationSubmitted EVENT UNTIL WE DECIDE WHERE TO PUT THIS
-
-/*
         $events->listen(
-            ApplicationCreated::class,
+            FlowStatusCompleted::class,
             'App\Listeners\SalesforceEventSubscriber@sendApplicationToSalesforce'
         );
-*/
 
     }
 }

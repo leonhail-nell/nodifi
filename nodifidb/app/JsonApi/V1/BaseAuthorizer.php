@@ -34,15 +34,9 @@ class BaseAuthorizer extends AbstractAuthorizer
 
     protected function authUser()
     {
-        try
-        {
-            $this->authenticate();
+        $this->authenticate();
 
-            $this->authUser = Auth::user();
-        }
-        catch(\Illuminate\Auth\AuthenticationException $ex) {
-            return;
-        }
+        $this->authUser = Auth::user();
     }
 
     protected function hasPermission($action, $resource, $record = null)
@@ -190,6 +184,8 @@ class BaseAuthorizer extends AbstractAuthorizer
      */
     public function readRelationship($record, $field, $request)
     {
+        $this->authUser();
+
         $this->read($record, $request);
 
         /**
@@ -214,8 +210,6 @@ class BaseAuthorizer extends AbstractAuthorizer
 
         if (method_exists($this, $readRelationship)) {
             $this->{$readRelationship}($record, $request);
-        } else {
-            $this->forbidden("Forbidden Access to {$this->resourceType}'s $field relationship");
         }
     }
 
@@ -226,5 +220,35 @@ class BaseAuthorizer extends AbstractAuthorizer
      */
     public function modifyRelationship($record, $field, $request) {
         $this->forbidden();
+    }
+
+    /**
+     * note:
+     * * Overwritten from CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests
+     * * Update if package devs make a change to source
+     */
+    public function authenticate()
+    {
+        if (empty($this->guards) && Auth::check()) {
+            return;
+        }
+
+        foreach ($this->guards as $guard)
+        {
+            $authGuard = Auth::guard($guard);
+
+            if ($authGuard->check()) {
+                Auth::shouldUse($guard);
+                return;
+            }
+            else if ($authGuard->guest() && config('auth.token.active')) {
+                return;
+            }
+            else if (config('auth.token.invalid')) {
+                throw new AuthenticationException('Invalid Token.', $this->guards);
+            }
+        }
+
+        throw new AuthenticationException('Unauthenticated.', $this->guards);
     }
 }

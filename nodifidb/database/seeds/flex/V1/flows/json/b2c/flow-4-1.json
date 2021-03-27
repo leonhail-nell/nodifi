@@ -1,0 +1,430 @@
+{
+  "flow": {
+    "redirect": {
+      "on_complete_flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+      "on_request_completed_flow": "completed-flows/b2c/completed/{flow}/{application}"
+    },
+    "steps": [
+      {
+        "name": "Purchase",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              	"name": "Page",
+				"blocks": [
+					{
+						"component": {
+							"name": "StepIndicator1"
+						},
+						"subscriptions": []
+					},
+					{
+						"component": {
+							"name": "StepHeader1"
+						},
+						"subscriptions": []
+					},
+					{
+						"component": {
+							"name": "PurchaseEditor1"
+						},
+						"subscriptions": [
+							"Stepable"
+						]
+					},
+					{
+						"component": {
+							"name": "StepIncrementer1"
+						},
+						"subscriptions": [
+							"Navable"
+						]
+					}
+				]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Residential",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "ResidentialHistoryEditor3"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Employment",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "EmploymentHistoryEditor2"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Loan",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "LoanEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "You",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "ApplicantEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Quote",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+				{
+					"component": {
+						"name": "StepIndicator1"
+					},
+					"subscriptions": []
+				},
+				{
+					"component": {
+						"name": "StepHeader1"
+					},
+					"subscriptions": []
+				},
+                {
+                  "component": {
+                    "name": "QuoteResult1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Apply",
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header1"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "CallToAction2"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

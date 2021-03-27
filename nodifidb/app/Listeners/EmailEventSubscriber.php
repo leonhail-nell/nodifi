@@ -5,9 +5,6 @@ namespace App\Listeners;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
-use App\Events\Application\Created as ApplicationCreated;
-use App\Events\Application\Submitted as ApplicationSubmitted;
-use App\Events\Application\Invited as ApplicationInvited;
 use App\Events\User\Registered as UserRegistered;
 use App\Events\User\Login as NewUserLoggedIn;
 use App\Events\User\ForgotPassword as UserForgotPassword;
@@ -39,7 +36,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $email = new EmailController((object) $emailData);
         $email->sendMail();
-        
+
         Log::info('LISTEN sendCreatedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
     }
 
@@ -119,29 +116,6 @@ class EmailEventSubscriber implements ShouldQueue
     }
     
     /**
-     * Handle user reset password events.
-     */
-   /* public function sendUserForgotPasswordEmail($event)
-    {
-
-        $user = $event->user;
-        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
-        
-        $emailData = [
-            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
-            'subject' => $organisation." Password Setup",
-            'body' =>  $this->getForgotPasswordUserEmailBody($event),
-            'template' => $this->getEmailTempalate('forgot.password')
-        ];
-
-        $email = new EmailController((object) $emailData);
-        $email->sendMail();
-
-        Log::info('LISTEN sendUserForgotPasswordEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
-
-    }*/
-    
-    /**
      * Handle invited applicant events.
      */
     public function sendUsersApplicantInviteToEditEmail($event)
@@ -183,7 +157,7 @@ class EmailEventSubscriber implements ShouldQueue
     {
 /*
 		// disabling these temprarilly until we get all the nbugs resolved (mails going our while seeding, or hitting config errors, auth user not found on guest application events causing errors etc)
-	
+
         $events->listen(
             ApplicationCreated::class,
             'App\Listeners\EmailEventSubscriber@sendCreatedAppEmail'

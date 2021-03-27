@@ -9,7 +9,7 @@ use App\Models\Flex\Subscription;
 
 class BaseData {
 
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUTS ARRAY.
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE LAYOUTS ARRAY.
     //
     // Existing ids must not shift (generated via auto increment).
     // DO NOT insert before or inbetween existing records.
@@ -22,7 +22,7 @@ class BaseData {
         ['name' => 'DualSideBar1'],
     ];
 
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SPACES ARRAY.
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SPACES ARRAY.
     //
     // Existing ids must not shift (generated via auto increment).
     // DO NOT insert before or inbetween existing records.
@@ -46,7 +46,7 @@ class BaseData {
         ['layout_name' => 'DualSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar', 'RightSideBar']],
     ];
 
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE COMPONENTS ARRAY.
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE COMPONENTS ARRAY.
     //
     // Existing ids must not shift (generated via auto increment).
     // DO NOT insert before or inbetween existing records.
@@ -81,6 +81,15 @@ class BaseData {
         ['name' => 'QuoteTool1'],
         ['name' => 'StepHeader1'],
         ['name' => 'LoanEditor2'],
+        ['name' => 'EmploymentHistoryEditor2'],
+        ['name' => 'ResidentialHistoryEditor3'],
+        ['name' => 'ApplicantEditor1'],
+        ['name' => 'CallToAction2'],
+        ['name' => 'BidEditor1'],
+        ['name' => 'QuoteToolBid1'],
+        ['name' => 'LenderOptionsBid1'],
+        ['name' => 'AppSubmitter1'],
+        ['name' => 'ApplicantEditor2'],
     ];
 
     // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.

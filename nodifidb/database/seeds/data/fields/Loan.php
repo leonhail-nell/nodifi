@@ -117,4 +117,34 @@ return array(
         'active'      => 1,
         'name'        => 'personal_loan_reason',
     ],
+    [
+        'id'          => '24',
+        'active'      => 1,
+        'name'        => 'requested_broker_fee',
+    ],
+    [
+        'id'          => '25',
+        'active'      => 1,
+        'name'        => 'requested_writing_rate',
+    ],
+    [
+        'id'          => '26',
+        'active'      => 1,
+        'name'        => 'customer_discount_rate',
+    ],
+    [
+        'id'          => '27',
+        'active'      => 1,
+        'name'        => 'quoted_results',
+    ],
+    [
+        'id'          => '28',
+        'active'      => 1,
+        'name'        => 'budgeted_payment_amount',
+    ],
+    [
+        'id'          => '29',
+        'active'      => 1,
+        'name'        => 'finance_for_business_purposes',
+    ]
 );

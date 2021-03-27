@@ -72,12 +72,28 @@ class Flow extends FlexModel
         return $this->belongsToMany('\App\Models\Application\Field','field_flx1_flow');
     }
 
+    public function eventLogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
+    public function redirect() {
+        return $this->hasOne("$this->modelPath\Redirect");
+    }
 
     public static function configuration($id = null) {
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
 
-        foreach ($flows as $flow) {
+        foreach ($flows as $flow)
+        {
+            $redirect = $flow->redirect()->first();
+
+            $config['flow']['redirect'] = [
+                'on-complete-flow' => $redirect->on_complete_flow ?? null,
+                'on-request-completed-flow'   => $redirect->on_request_completed_flow ?? null,
+            ];
+
             $steps = $flow->steps()->orderBy('index')->get();
 
             foreach ($steps as $step) {
@@ -85,6 +101,7 @@ class Flow extends FlexModel
                 $step_config = [
                     'id' => $step->id,
                     'name' => $step->name,
+                    'icon' => $step->icon,
                     'layout' => [
                         'name' => $layout->name,
                         'spaces' => []

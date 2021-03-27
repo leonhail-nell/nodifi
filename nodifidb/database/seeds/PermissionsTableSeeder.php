@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -12,12 +13,14 @@ class PermissionsTableSeeder extends Seeder
         'core'          => 'Database\Seeds\Data\Permissions\Core',
         'fam'           => 'Database\Seeds\Data\Permissions\Fam',
         'fam_reference' => 'Database\Seeds\Data\Permissions\Fam\Reference',
+        'flex'          => 'Database\Seeds\Data\Permissions\Flex',
     ];
 
 	CONST DATA_PATH_LINUX 	= [
         'core'          => 'database/seeds/data/permissions/core',
         'fam'           => 'database/seeds/data/permissions/fam',
         'fam_reference' => 'database/seeds/data/permissions/fam/reference',
+        'flex'          => 'database/seeds/data/permissions/flex',
     ];
 
     /**
@@ -43,12 +46,11 @@ class PermissionsTableSeeder extends Seeder
             unset($data['resource']);
 
             $prefix = Resources::getReferencePrefix($resourceType);
-            $resource = Resources::getTable($resourceType);
 
             foreach($data as $record)
             {
                 $record['id'] = "$prefix-{$record['id']}";
-                $record['resource'] = $resource;
+                $record['resource'] = $resourceType;
 
                 $class::create($record);
             }
@@ -57,7 +59,7 @@ class PermissionsTableSeeder extends Seeder
 
     private function populate(Array &$container): void
     {
-        $paths = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $paths = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
         foreach($paths as $path)
         {

@@ -3,6 +3,8 @@
 namespace App;
 
 use App\Events\User\Registered;
+use App\Events\User\Saved;
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Passport\HasApiTokens;
@@ -57,8 +59,10 @@ class User extends Authenticatable
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_id';
 
+    //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
     protected $dispatchesEvents  = [
-        'created' => Registered::class, //laravel hooks https://laravel.com/docs/5.5/eloquent#events
+        'created' => Registered::class,
+        'saved' => Saved::class,
     ];
 
     public function getRelated()
@@ -68,7 +72,8 @@ class User extends Authenticatable
             'applications' => null,
             'groups' => null,
             'roles' => null,
-            'organisation' => null
+            'organisation' => null,
+            'userSetting' => 'user-setting'
         ];
     }
 
@@ -103,23 +108,17 @@ class User extends Authenticatable
 
     public function hasPermission($actions, $resources, $levels = null)
     {
-        $filter = function ($query) use ($actions, $resources, $levels) {
+        $filter = function ($query) use ($actions, $resources, $levels)
+        {
+            $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
 
-            $actionCondition = is_array($actions) ? 'whereIn' : 'where';
-            $resourceCondition = is_array($resources) ? 'whereIn' : 'where';
-
-            $query->$actionCondition('action', $actions)
-                  ->$resourceCondition('resource', $resources);
-
-            if ($levels)
-            {
-                $levelCondition = is_array($levels) ? 'whereIn' : 'where';
-
-                $query->$levelCondition('level', $levels);
-            }
+            $query->whereIn('id', $ids);
         };
 
-        return $this->roles()->whereHas('permissions', $filter)->exists();
+        $hasPermission = $this->roles()->whereHas('permissions', $filter)->exists();
+        $hasBasePermission = Resources::hasBasePermissions($actions, $resources, $levels);
+
+        return $hasPermission || $hasBasePermission;
     }
 
     public function canRead($level, $resource) {
@@ -134,6 +133,16 @@ class User extends Authenticatable
     public function organisation()
     {
         return $this->belongsTo('\App\Models\Application\Organisation');
+    }
+
+    public function userSetting()
+    {
+        return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
+    }
+
+    public function eventLogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
     }
 
     public function hasRole($names)
@@ -167,7 +176,7 @@ class User extends Authenticatable
     {
         if (is_null($authUser))
         {
-            if ($hasBasePermission) {
+            if ($hasBasePermission('read')) {
                 /**
                  * note:
                  * * if ever in the future we'll allow the base role to have access to the users resource

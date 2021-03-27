@@ -58,7 +58,7 @@ class Permission extends Model
 
     public function roles()
     {
-        return $this->belongsToMany(Role::class, 'role_permission');
+        return $this->belongsToMany(Role::class, 'permission_role');
     }
 
     // * SCOPES -----------------------------------------
@@ -69,39 +69,31 @@ class Permission extends Model
 
     public function scopeSearch($query, $actions, $levels, $resources)
     {
-        if (is_array($actions) || strtolower($actions) != 'crud') {
-            $actionCondition = is_array($actions) ? 'whereIn' : 'where';
-            $query->$actionCondition('action', $actions);
-        }
-
-        $levelCondition = is_array($levels) ? 'whereIn' : 'where';
-        $query->$levelCondition('level', $levels);
-
-        $resourceCondition = is_array($resources) ? 'whereIn' : 'where';
-        $query->$resourceCondition('resource', $resources);
+        $this->searchPermission('action', $actions, $query);
+        $this->searchPermission('level', $levels, $query);
+        $this->searchPermission('resource', $resources, $query);
 
         return $query;
     }
 
-    public function scopeResource($query, $resources)
-    {
-        $condition = is_array($resources) ? 'whereIn' : 'where';
-
-        return $query->$condition('resource', $resources);
+    public function scopeResource($query, $resources) {
+        return $this->searchPermission('resource', $resources, $query);
     }
 
-    public function scopeAction($query, $actions)
-    {
-        $condition = is_array($actions) ? 'whereIn' : 'where';
-
-        return $query->$condition('action', $actions);
+    public function scopeAction($query, $actions) {
+        return $this->searchPermission('action', $actions, $query);
     }
 
-    public function scopeLevel($query, $levels)
-    {
-        $condition = is_array($levels) ? 'whereIn' : 'where';
+    public function scopeLevel($query, $levels) {
+        return $this->searchPermission('level', $levels, $query);
+    }
 
-        return $query->$condition('level', $levels);
+    private function searchPermission($type, $data, $query)
+    {
+        return $query->when($data, function($query, $data) use ($type) {
+            $condition = is_array($data) ? 'whereIn' : 'where';
+            $query->$condition($type, $data);
+        });
     }
 
     // * ------------------------------------------------

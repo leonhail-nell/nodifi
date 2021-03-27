@@ -3,15 +3,8 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\Console;
-use App\Http\Helpers\GroupTenantHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\Application;
-use App\Models\Application\Group;
-use App\User;
-use CloudCreativity\LaravelJsonApi\Document\Error;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Facades\Auth;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -19,19 +12,24 @@ class Resources
 {
     const CORE = ['users', 'roles', 'organisations', 'groups'];
     const FAM = [
-        'addresses', 'applications', 'assets', 'boxes',
+        'addresses', 'assets', 'boxes',
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
-        'people', 'purchases', 'references'
+        'people', 'purchases', 'references', 'bids', 'bid-lenders',
+        'leads'
     ];
+
+    const FAM_SYSTEM = [
+        'subs', 'user-settings'
+    ];
+
     const FAM_REFERENCE = [
         'fields', 'kinds', 'themes',
-        'validations', 'validation-rules', 'visas'
+        'validation-rules', 'visas'
     ];
     const FLEX = [
-        'blocks', 'components', 'flows', 'flow-statuses',
-        'layouts', 'settings', 'spaces', 'steps',
-        'step-statuses', 'subscriptions',
+        'blocks', 'components', 'flows',
+        'layouts', 'settings', 'spaces', 'steps', 'subscriptions',
     ];
 
     static function getConfig($name)
@@ -101,6 +99,15 @@ class Resources
         {
             $exclude = array_merge($exclude, self::getFkFields($name));
             $exclude[] = 'id';
+        }
+
+        // special exclusion
+        if ($name == 'calculations') {
+            foreach ($exclude as $key => $value) {
+                if ($value == 'primary_applicant_id') {
+                    unset($exclude[$key]);
+                }
+            }
         }
 
         $fields = array_filter($fields, function($field) use ($exclude) {
@@ -193,7 +200,9 @@ class Resources
     static function filterToLevel($resource, $query)
     {
         $authUser = Auth::user();
-        $hasBasePermissions = self::hasBasePermissions('read', $resource);
+        $hasBasePermissions = function ($action, $level = null) use ($resource) {
+            return self::hasBasePermissions($action, $resource, $level);
+        };
 
         /**
          * note:

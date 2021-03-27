@@ -7,6 +7,7 @@
             "lead-loan-amount": 50000,
             "client-ideal-repayment": 300,
             "requested-payment-frequency": "Weekly",
+            "budgeted-payment-amount": 500,
             "quoted-lender-selection": "ANZ",
             "quoted-term-months": 12,
             "quoted-monthly-payments": 3,
@@ -22,7 +23,12 @@
             "submission-comments": "This is a submission.",
             "sale-type": "Private Sale",
             "sum-purchase-price": 45000,
-            "personal-loan-reason": "Debt Consolidation"
+            "personal-loan-reason": "Debt Consolidation",
+            "requested-broker-fee": 2500,
+            "requested-writing-rate": 30.00,
+            "customer-discount-rate": 3.00,
+            "quoted-results": null,
+            "finance-for-business-purposes": "No"
         },
         "relationships": {
             "application": {

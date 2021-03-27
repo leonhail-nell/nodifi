@@ -11,6 +11,7 @@ use App\JsonApi\V1\BaseAuthorizer;
 class FamAuthorizer extends BaseAuthorizer
 {
     protected $resourceType;
+    protected $application;
 
     /**
      * note:
@@ -18,7 +19,8 @@ class FamAuthorizer extends BaseAuthorizer
      */
     protected function hasRecordPermission($record, $action, $resource)
     {
-        $application = $resource == 'applications' ? $record : $record->application()->first();
+        // note: child classes can set the application, so we check if it is set.
+        $application = $this->application ?? ($resource == 'applications' ? $record : $record->application()->first());
 
         if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest')) {
             return $this->accessible();
