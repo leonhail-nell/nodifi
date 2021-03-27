@@ -99,9 +99,13 @@ class Adapter extends BaseAdapter
             if (!in_array($lead_id_input, $lead_ids_arr)) {
                 abort(400, 'Expansion failed. Leads must all belong to the application.');
             }
-            
-            ExpandLeadToFullAppHelpers::expandTo($expand_inputs['type'], $lead_id_input);
         }
+        
+        // get the latest of the leads for an application
+        $latest_lead_id_input = max($lead_ids_input_arr);
+    
+        // only expand the latest of the leads
+        ExpandLeadToFullAppHelpers::expandTo($expand_inputs['type'], $latest_lead_id_input);
     }
 
     // Relationships --------------------------------------------------------------

@@ -91,5 +91,10 @@ return array(
         'id'          => '18',
         'active'      => 1,
         'name'        => 'concerns',
-    ]
+    ],
+    [
+        'id'          => '19',
+        'active'      => 1,
+        'name'        => 'expanded'
+    ],
 );
