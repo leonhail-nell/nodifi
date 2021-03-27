@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\URL;
 
 use App\User;
 use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\Auth\ResetPasswordProcess;
 
 class ResetPasswordController extends Controller
 {
@@ -45,19 +46,21 @@ class ResetPasswordController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('guest');
+        //$this->middleware('guest');
     }
     
     public function showForm(Request $request)
     {
-        $token = $request->route("token");
-        $email = $request->route("email");
+        $token = $request->input("token");
+        $email = $request->input("email");
+        $username = $request->input("username");
         
-        $user = User::where("email",$email)->first();
+        $user = User::where("email",$email)
+                      ->where("username",$username)
+                      ->first();
         
         return [
             'token' => $token,
-            'email' => $email,
             'user'  => $user
         ];
     }
@@ -67,7 +70,8 @@ class ResetPasswordController extends Controller
         $data = DataHelpers::sanitiseConfirmPasswordPayload($request->input());
         $input = $data['data']['attributes'];
         $rules = array(
-            'token' => 'sometimes',
+            'token' => 'required',
+            'username' => 'required',
             'email' => 'required|email',
             'password' => 'required|confirmed|min:6',
         );
@@ -80,21 +84,22 @@ class ResetPasswordController extends Controller
         
         if ($validator->fails()) {
             
-            $arr = array("status" => 400, "message" => $validator->errors()->first());
+            $jsonData = array("status"=>"error", "message" => $validator->errors()->first());
+            $code = 400;
             
         } else {
             
             try {
                 
-                $response = Password::reset($input, function ($user, $password) {
+                $process = new ResetPasswordProcess;
+                
+                $response = $process->reset($input, function ($user, $password) {
                     $user->password = Hash::make($password);
                     $user->save();
                 });
                 
-                if($response == Password::PASSWORD_RESET)
-                    $arr = array("status" => 200, "message" => "Password reset successfully.");
-                else
-                    $arr = array("status" => 400, "message" => "Password NOT reset successfully.");
+                list($jsonData,$code) = $this->getPasswordResponse($response);
+                
                             
             } catch (\Exception $ex) {
                 if (isset($ex->errorInfo[2])) {
@@ -102,10 +107,39 @@ class ResetPasswordController extends Controller
                 } else {
                     $msg = $ex->getMessage();
                 }
-                $arr = array("status" => 400, "message" => $msg);
+                $jsonData = array("status"=>"error", "message" => $msg);
+                $code = 400;
             }
         }
-        return response()->json($arr);
+        return response()->json($jsonData,$code);
+    }
+    
+    public function getPasswordResponse($response)
+    {
+        
+        switch($response){
+                    
+            case Password::PASSWORD_RESET:
+                $jsonData = array("status"=>"success", "message" => "Password reset successfully.");
+                $code = 200;
+            break;
+            
+            case Password::INVALID_USER:
+                $jsonData = array("status"=>"error", "message" => "Password NOT reset successfully. User does not exist in the platform.");
+                $code = 400;
+            break;
+            
+            case Password::INVALID_TOKEN:
+                $jsonData = array("status"=>"error", "message" => "Password NOT reset successfully. Invalid Token.");
+                $code = 400;
+            break;
+            
+            default:
+            break;
+        }
+        
+        return array($jsonData,$code);
+        
     }
     
     public function generatePasswordResetToken($email)

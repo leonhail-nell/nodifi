@@ -1,9 +1,19 @@
-<h2> EVENT: {{ $body['title'] }} </h2>
+<h2> Reset Your Password </h2>
 <div>
-    <p><b>NAME: </b> {{ $body['user-details']['username'] }} </p>
-    <p><b>EMAIL: </b> {{ $body['user-details']['email'] }} </p>
-    <p><b>TOKEN: </b> {{ $body['token'] }} </p>
+    <p><b> {{ $body['organisation'] }} Accounts with email: </b></p>
+    <p>{{ $body['email'] }} </p>
     
-    <a href={{ $body['url']."/".$body['token']."/".$body['user-details']['email']."?".$body['query'] }}>RESET PASSWORD</a>
+    <p><b> Please click the link to reset your password: </b></p>
     
+    @foreach ( $body['users'] as $data)
+    
+        <p><b>NAME: </b> {{ $data['user-details']['username'] }} </p>
+        
+        @if (!$data['reset-url'])
+            <p><b>TOKEN: </b> {{ $data['token'] }} </p>
+        @else
+            <a href="{{ $data['reset-url'].'?token='.$data['token'].'&email='.$data['user-details']['email'].'&username='.$data['user-details']['username'] }}">RESET PASSWORD</a>
+        @endif
+        
+    @endforeach  
 </div>

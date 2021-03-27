@@ -36,11 +36,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
     // Auth : Forgot Password
-    Route::post('/api/v1/password/forgot-password', 'Api\Auth\ForgotPasswordController@forgotPassword');
-    Route::post('/api/v1/password/reset', 'Api\Auth\ResetPasswordController@resetPassword');
-    Route::get('/password/reset/{token}/{email}', 'Api\Auth\ResetPasswordController@showForm')->name('password.reset');
-    
-
+    Route::middleware(['auth.token','auth:api'])->group(function(){
+        Route::post('/api/v1/password/forgot-password', 'Api\Auth\ForgotPasswordController@forgotPassword');
+        Route::post('/api/v1/password/reset', 'Api\Auth\ResetPasswordController@resetPassword');
+        Route::get('/password/reset', 'Api\Auth\ResetPasswordController@showForm')->name('password.reset');
+    });
 
     // Proxies
     if (!Helpers::isCLI()) {
