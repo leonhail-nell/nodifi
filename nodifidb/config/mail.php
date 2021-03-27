@@ -60,8 +60,22 @@ return [
     ],
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+
+        'onlineloans' => [
+            'address' => env('MAIL_FROM_OL_ADDRESS', 'onlineloans@nodifi.com'),
+            'name' => env('MAIL_FROM_OL_NAME', 'Onlineloans'),
+        ],
+
+        'loanmarket' => [
+            'address' => env('MAIL_FROM_LM_ADDRESS', 'loanmarket@nodifi.com'),
+            'name' => env('MAIL_FROM_LM_NAME', 'Loanmarket'),  
+        ],
+
+        'nodifi' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Nodifi'),  
+        ],
+       
     ],
     
     'to' => [

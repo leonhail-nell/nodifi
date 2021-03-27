@@ -50,13 +50,15 @@ class EmailEventSubscriber implements ShouldQueue
     {
         
         $user = $event->user;
-        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
+
+        $domain = tenant()->domains;
+        $tenant = explode('.', array_pop($domain))[0];
 
         $emailData = [
             'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
-            'subject' => "Welcome to " . $organisation,
+            'subject' => "Welcome to " . ucwords($tenant),
             'body' =>  $this->getInviteApplicantEmailBody($event),
-            'template' => 'emails/templates/users/applicant/invite-to-edit'
+            'template' => 'emails/templates/users/applicant/invite-to-edit',
         ];
 
         $email = new EmailController((object) $emailData);
