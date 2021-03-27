@@ -31,8 +31,9 @@ class Organisation extends Model
     public function getRelated()
     {
         return [
-            'themes'    => null,
-            'users'     => null
+            'themes'      => null,
+            'users'       => null,
+            'userSetting' => 'user-setting'
         ];
     }
 
@@ -44,6 +45,11 @@ class Organisation extends Model
     public function users()
     {
         return $this->hasMany('\App\User');
+    }
+
+    public function userSetting()
+    {
+        return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
     }
 
     public function getCasts()

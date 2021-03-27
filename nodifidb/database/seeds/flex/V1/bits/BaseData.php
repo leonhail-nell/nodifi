@@ -89,6 +89,7 @@ class BaseData {
         ['name' => 'QuoteToolBid1'],
         ['name' => 'LenderOptionsBid1'],
         ['name' => 'AppSubmitter1'],
+        ['name' => 'ApplicantEditor2'],
     ];
 
     // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.

@@ -553,7 +553,20 @@
                             <tr>
                                 <td>                            
                                     <div class="text-gray"> Please rate your priorities based on the categories below. </div> 
-                                    <div> {{--  implode(', ', $pdfData['loan_preferences']['Rate your priorities'])  --}} </div>
+                                    <div>
+                                        <?php 
+                                            // dd($pdfData['loan_preferences']['Rate your priorities']);
+                                            $priorities = '';
+
+                                            if ($pdfData['loan_preferences']['Rate your priorities']) {
+                                                $processString = str_replace(array('[',']') ,'' , $pdfData['loan_preferences']['Rate your priorities']);
+                                                $processString = str_replace(array(',') ,', ' , $processString);
+                                                $priorities = $processString;
+                                            }
+                                        
+                                        ?>
+                                        {{ $priorities }} 
+                                    </div>
                                 </td>
                             </tr>
                         </table>
@@ -1143,7 +1156,7 @@
                         <table class="tbl-basic">
                             <tr>
                                 <td class="text-gray">                            
-                                Drivers license
+                                Drivers licence
                                 </td>
                                 <td>          
                                 {{$borrower['identification']['drivers_licence_number']}}
@@ -1252,7 +1265,7 @@
                                         {{$address['address']}}
                                     </td>
                                     <td>          
-                                        {{$address['status'] == 'Current' ? $address['date'] . ' - Current' : $address['date'] }}
+                                        {{$address['status'] == 'Current' ? $address['date'] . ' - Current' :  $address['date'] }}
                                     </td>
                                 </tr>
                             @endforeach
@@ -1280,14 +1293,13 @@
                                             {{ $address }} <br/>
                                         @endforeach
                                         <span class="text-gray">Income Situation: </span>{{ $employment['employment_situation'] }}<br/>
-                                        <span class="text-gray">Role: </span>{{ $employment['job_title'] }}<br/>
                                         <span class="text-gray">Type: </span>{{ $employment['record_type'] }}<br/>
                                         <span class="text-gray">Employer Name: </span>{{ $employment['employer_name'] }}<br/>
-                                        <span class="text-gray">Job Status: </span>{{ $employment['employer_job_status'] }}<br/>
                                         <!-- On Probation: No. -->
                                     </td>
-                                    <td>          
-                                        From: {{$employment['employment_situation'] == 'Current' ? $employment['start_date'] . ' - Current' : $employment['start_date'] . ' - ' . $employment['end_date'] }}<br/>
+                                    <td>
+                                        <span class="text-gray">From: </span>{{$employment['employment_situation'] == 'Current' ? $employment['start_date'] . ' - Current' : $employment['start_date'] . ' - ' . $employment['end_date'] }}<br/>          
+                                        <span class="text-gray">Job Status: </span>{{ ($employment['employer_job_status']!=null) ? $employment['employer_job_status'] : "N/A" }}<br/>
                                         <!-- Status: Primary Employment<br/>
                                         Employer type: Private -->
                                     </td>
@@ -1320,8 +1332,7 @@
 
                         $arr = array(
                             $income['Type'],
-                            $income['Income Situation'],
-                            $income['Ownership'],
+                            $income['Who'],
                             $income['Frequency'],
                             $income['Amount']
                         );
@@ -1344,16 +1355,14 @@
 
             $income = array(
                 "size" => array(
-                    "30%",
-                    "20%",
+                    "50%",
                     "20%",
                     "15%",
                     "15%"
                 ),
                 "header" => array(
                     "Type",
-                    "Details",
-                    "Ownership",
+                    "Who",
                     "Frequency",
                     "Amount",
                 ),
@@ -1392,7 +1401,7 @@
                             </tr>
                             @endforeach
                             <tr>
-                                <td colspan="3">
+                                <td colspan="2">
                                 </td>
                                 <td>
                                     <strong>Monthly total </strong>
@@ -1413,26 +1422,20 @@
             $body = array();
             $total = '0';
 
-            foreach( $pdfData['expenses'] as $key => $expenses) {
+            foreach( $pdfData['expenses'] as $key => $expense) {
                 
-                if($key == '0' || $key != 'Monthly Total'){
+                if($key != 'Monthly Total'){
 
-                    foreach( $expenses as $expense) {
-
-                        $arr = array(
-                            $expense['Type'],
-                            $expense['Ownership'],
-                            $expense['Frequency'],
-                            $expense['Amount']
-                        );
+                    $arr = array(
+                        $expense['Type'],
+                        $expense['Amount']
+                    );
     
-                        array_push($body, $arr);
-    
-                    }
+                    array_push($body, $arr);
                     
                 } else {
 
-                    $total = $expenses;
+                    $total = $expense;
 
                 }
 
@@ -1440,15 +1443,11 @@
 
             $expenses = array(
                 "size" => array(
-                    "40%",
-                    "30%",
-                    "15%",
+                    "85%",
                     "15%"
                 ),
                 "header" => array(
                     "Type",
-                    "Ownership",
-                    "Frequency",
                     "Amount",
                 ),
                 "body" => $body
@@ -1460,7 +1459,7 @@
             <tr>
                 <td colspan="2" class="box light-gray">
                     <div class="inner">
-                        <h5>Household Living Expenses</h5>
+                        <h5>Monthly Household Living Expenses</h5>
                         <table class="tbl-basic">
                             <tr>
                                 @foreach($expenses['header'] as $key => $item)
@@ -1480,9 +1479,7 @@
                             </tr>
                             @endforeach
                             <tr>
-                                <td colspan="2">
-                                </td>
-                                <td>
+                                <td style="text-align: right;">
                                     <strong>Monthly total</strong>
                                 </td>
                                 <td>
@@ -1512,8 +1509,7 @@
 
                         $arr = array(
                             $asset['Type'],
-                            $asset['Details'],
-                            $asset['Ownership'],
+                            $asset['Who'],
                             $asset['Value']
                         );
 
@@ -1529,14 +1525,12 @@
             $assets = array(
                 "size" => array(
                     "30%",
-                    "40%",
-                    "15%",
+                    "55%",
                     "15%"
                 ),
                 "header" => array(
                     "Type",
-                    "Details",
-                    "Ownership",
+                    "Who",
                     "Value"
                 ),
                 "body" => $body
@@ -1567,9 +1561,9 @@
                             </tr>
                             @endforeach
                             <tr>
-                                <td colspan="2">
-                                </td>
                                 <td>
+                                </td>
+                                <td style="text-align: right;">
                                     <strong>Total</strong>
                                 </td>
                                 <td>
@@ -1594,32 +1588,39 @@
 
             $body = array();
             $owners = array();
-            $total = '0';
-
+            $total_amount_owing = '0';
+            $total_credit_limit = '0';
+            $total_monthly_payment = '0';
+            
             foreach( $pdfData['liabilities'] as $key => $liabilities) {
 
-                array_push($owners, $key);
+                if($key != 'Total Amount Owing' || $key != 'Total Credit Limit' || $key != 'Monthly Total Expense'){
+                    
+                    if(is_array($liabilities)){
+                        foreach($liabilities as $liability) {
 
-                if($key != 'Monthly Total'){
+                            $arr = array(
+                                $liability['Type'],
+                                $liability['Who'],
+                                $liability['Financial Institution'],
+                                $liability['Amount Owing'],
+                                $liability['Credit Limit'],
+                                $liability['Monthly Payment'],
+                                $liability['TBPO']
+                            );
 
-                    foreach($liabilities as $liability) {
-                        
-                        $liability["Ownership"] = $key;
-                        if(count($liability) > 3){
-                            $rows = array_chunk($liability, ceil(count($liability)/3),true);
-                            array_push($body, $rows);
-                        } else {
-                            $row[0] = $liability;
-                            array_push($body, $row);
-                        }
-                        
-                    };
+                            array_push($body, $arr);
+                        };
+                    }
+                    
 
-                } else {
-                    $total = $liabilities;
                 }
 
             };
+            
+            $total_amount_owing = $pdfData['liabilities']['Total Amount Owing'];
+            $total_credit_limit = $pdfData['liabilities']['Total Credit Limit'];
+            $total_monthly_payment = $pdfData['liabilities']['Monthly Total Expense'];
 
             $liabilities = array(
                 "size" => array(
@@ -1627,8 +1628,18 @@
                     "15%",
                     "20%",
                     "10%",
-                    "20%",
-                    "15%"
+                    "10%",
+                    "10%",
+                    "10%"
+                ),
+                "header" => array(
+                    "Type",
+                    "Who",
+                    "Financial Institution",
+                    "Amount Owing",
+                    "Credit Limit",
+                    "Monthly Payment",
+                    "TBPO"
                 ),
                 "body" => $body
             );
@@ -1639,80 +1650,34 @@
                 <td colspan="2" class="box light-gray">
                     <div class="inner">
                         <h5>Liabilities</h5>
-                        
-                        @foreach($liabilities['body'] as $key => $rows)
-                            <table class="tbl-basic mt-1">
-                                @foreach($rows as $row)
-                                    <tr class="no-hr">
-                                        @foreach($row as $key => $value)
-                                            <td style="width: 18%; font-size:12px; padding:2px;" class="text-gray">{{$key}}</td>
-                                            <td style="width: 20%; text-align:left; font-size:12px;">
-                                                {{ $value }}
-                                            </td>
-                                        @endforeach
-                                    </tr>
-                                @endforeach
-                            </table>
-                            <hr class="tbl-line">
-                        @endforeach
-
-                        {{-- @foreach($liabilities['body'] as $key => $row)
-                            <table class="tbl-basic mt-1">
-                                <tr class="no-hr">
-                                    <td style="width: 20%" class="text-gray">Type</td>
-                                    <td style="width:15%">
-                                        {{ $row['Type'] }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Amount Financed</td>
-                                    <td style="width: 10%">
-                                        {{ "$ ".number_format($row['Amount Financed'],2) }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Amount Owing</td>
-                                    <td style="width: 15%">
-                                        {{ "$ ".number_format($row['Amount Owing'],2) }}
-                                    </td>
-                                </tr>
-                                <tr class="no-hr">
-                                    <td style="width: 20%" class="text-gray">Lender</td>
-                                    <td style="width:15%">
-                                        {{ $row['Financial Institution'] }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Credit Limit</td>
-                                    <td style="width: 15%">
-                                        {{ "$ ".number_format($row['Credit Limit'],2) }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Monthly Payment</td>
-                                    <td style="width: 15%">
-                                        {{ "$ ".number_format($row['Monthly Payment'],2) }}
-                                    </td>
-                                </tr>
-                                <tr class="no-hr">
-                                    <td style="width: 20%" class="text-gray">Ownership</td>
-                                    <td style="width:15%">
-                                        {{ $owners[$key] }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Interest Rate</td>
-                                    <td style="width: 10%">
-                                        {{ $row['Interest Rate'] }}%
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">To Be Paid Out?</td>
-                                    <td style="width: 15%">
-                                        {{ $row['Clear From This Account'] }}
-                                    </td>
-                                </tr>
-                            </table>
-                            <hr class="tbl-line">
-                        @endforeach --}}
-
                         <table class="tbl-basic">
-                            <tr class="no-hr">
-                                <td colspan="4">
+                            <tr>
+                                @foreach($liabilities['header'] as $key => $item)
+                                    <td class="text-gray" style="width: {{ $liabilities['size'][$key] }}">
+                                        {{ $item }}
+                                    </td>
+                                @endforeach
+                            </tr>
+                            @foreach($liabilities['body'] as $items)
+                            <tr>
+                                @foreach($items as  $key => $item)
+                                    <td>
+                                        {{ $item }}
+                                    </td>
+                                @endforeach
+                            </tr>
+                            @endforeach
+                            <tr>
+                                <td colspan="3">
                                 </td>
-                                <td style="width: 20%;">
-                                    <strong>Monthly Total</strong>
+                                <td>
+                                    <strong>Total Amount Owing: </strong>{{$total_amount_owing}}
                                 </td>
-                                <td style="width: 15%;">
-                                    <strong>{{$total}}</strong>
+                                <td>
+                                    <strong>Total Credit Limit: </strong>{{$total_credit_limit}}
+                                </td>
+                                <td>
+                                    <strong>Monthly Total Expense: </strong>{{$total_monthly_payment}}
                                 </td>
                             </tr>
                         </table>

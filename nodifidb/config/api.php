@@ -161,7 +161,12 @@ return [
 				'singular'       => "user",
 				'build-examples' => ['get-all', 'get-one'],
 			],
-
+			[
+				'page'           => 'resource-user-settings',
+				'plural'         => "user-settings",
+				'singular'       => "user-setting",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
+			]
 		],
 
 		'menu' => [
@@ -315,6 +320,10 @@ return [
 						'label' => "Users",
 						'url'   => "resource-users"
 					],
+					[
+						'label' => "User Settings",
+						'url'   => "resource-user-settings"
+					]
 				]
 			],
 

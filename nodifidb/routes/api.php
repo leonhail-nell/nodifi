@@ -24,6 +24,7 @@ $requestsPerMinute = config('app.requests_per_minute'); // default
 
 Route::middleware(['internal.only'])->group(function () {
     Route::post('/tenant-api/refresh', 'TenantAdminController@apiRefresh');
+    Route::post('/tenant-api/seed', 'TenantAdminController@apiSeed');
 });
 
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
@@ -59,6 +60,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('groups');
                 $relation->hasMany('roles');
                 $relation->hasOne('organisation');
+                $relation->hasOne('user-setting');
             });
 
             $api->resource('roles')->relationships(function ($relation) {
@@ -78,6 +80,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('organisations')->relationships(function ($relation) {
                 $relation->hasMany('themes');
                 $relation->hasMany('users');
+                $relation->hasOne('user-setting');
             })->readOnly();
 
             $api->resource('themes')->relationships(function ($relation) {
@@ -127,6 +130,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('calculations')->relationships(function ($relation) {
                 $relation->hasOne('application');
             })->readOnly();
+
+            $api->resource('user-settings')->relationships(function ($relation) {
+                $relation->hasOne('owner');
+            });
 
             // Primary Objects
             // Only allow validation for FAM resources
