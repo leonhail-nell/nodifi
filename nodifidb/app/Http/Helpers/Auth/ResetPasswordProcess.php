@@ -52,7 +52,7 @@ class ResetPasswordProcess
     {
         
         $user = User::where('email', $credentials['email'])
-                     ->where('username', $credentials['username'])
+                     //->where('username', $credentials['username'])
                      ->first();
         
         if (is_null($user)) {
@@ -89,7 +89,7 @@ class ResetPasswordProcess
     public function checkTokenExists($user, $token)
     {
         
-        $record = (array) $this->getTable()->where('username', $user->username)
+        $record = (array) $this->getTable()//->where('username', $user->username)
                         ->where('email', $user->email)
                         ->first();
 
@@ -120,9 +120,3 @@ class ResetPasswordProcess
     }
     
 }
-
-
-
-
-
-     
