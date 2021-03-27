@@ -28,28 +28,11 @@ class Adapter extends BaseAdapter
         $this->makeTemplate($application);
     }
 
-    protected function updating(Application $application, ResourceObject $resource)
-    {
-        $this->currentUsers = $application->users()->pluck('id')->toArray();
-    }
-
-    protected function updated(Application $application, ResourceObject $resource)
-    {
-        $users = Resources::getClass('users');
-        $newUsers = $application->users()->pluck('id')->toArray();
-
-        if ($newUsers = array_diff($newUsers, $this->currentUsers))
-        {
-            foreach($newUsers as $user)
-            {
-                $userEmail = $users::find($user)->email;
-                // dd($userEmail);
-                // todo: Trigger Email Event using user email here
-            }
-
-            // todo: OR store all new user emails in an array and just trigger a single email event
-        }
-    }
+    // We will not use template generation for update for now
+    // protected function updated(Application $application)
+    // {
+    //     $this->makeTemplate($application);
+    // }
 
     private function attachCreator($application)
     {
