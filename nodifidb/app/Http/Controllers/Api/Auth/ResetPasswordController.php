@@ -71,7 +71,6 @@ class ResetPasswordController extends Controller
         $input = $data['data']['attributes'];
         $rules = array(
             'token' => 'required',
-            'username' => 'required',
             'email' => 'required|email',
             'password' => 'required|confirmed|min:6',
         );
