@@ -8,6 +8,8 @@ use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 // Json-Api
 use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
 use Neomerx\JsonApi\Exceptions\JsonApiException;
+// Salesforce
+use App\Http\Helpers\SalesforceApi\SalesforceException;
 
 class Handler extends ExceptionHandler
 {
@@ -64,6 +66,8 @@ class Handler extends ExceptionHandler
     {
         if ($e instanceof JsonApiException) {
             return $this->prepareJsonApiException($e);
+        } elseif ( $e instanceof SalesforceException) {
+            return $e->prepareSalesforceException($e);
         }
 
         return parent::prepareException($e);
