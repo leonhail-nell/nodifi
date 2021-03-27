@@ -21,7 +21,7 @@ class InviteApplicant
         if($request->exists('invite')){
             $query = $request->query('invite');
             $application = $request->route('record');
-            $user = User::where('email',$query['email'])->first();
+            $user = User::where('email',$query['email'])->where('active', 1)->first();
             
             if(!empty($user)){
                 $app_user = $application->users()->find($user->id);
@@ -34,6 +34,7 @@ class InviteApplicant
                 $user->username = $query['email'];
                 $user->email = $query['email'];
                 $user->organisation()->associate($organisation);
+                $user->active = 1;
                 $user->save();
                 
                 $application->users()->save($user);
