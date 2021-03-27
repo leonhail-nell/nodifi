@@ -2,56 +2,10 @@
 
 namespace App\Traits;
 use App\Models\Flex\Step;
-
+use App\Http\Controllers\Api\Auth\ResetPasswordController;
 
 trait EmailData
 {
-
-    public function getEmailTemplate($eventRole)
-    {
-        switch ($eventRole) {
-	        
-	        // applicant
-	        
-            case 'applicant.welcome':
-                return 'emails/templates/users/applicant/welcome';
-                break;
-                
-            case 'applicant.invite-to-edit':
-                return 'emails/templates/users/applicant/invite-to-edit';
-                break;
-            
-            // staff    
-            
-            case 'staff.welcome':
-                return 'emails/templates/users/staff/welcome';
-                break;
-                
-            case 'forgot.password':
-
-                return 'emails/templates/bits/forgot-password';
-                break;
-            case 'submitted.app.sales':
-                
-            // sales-support
-                
-            case 'sales-support.completed-flow':
-                return 'emails/templates/internal/sales-support/completed-flow';
-                break;
-            
-            // salesforce-support
-                
-            case 'salesforce-support.completed-flow':
-                return 'emails/templates/internal/salesforce-support/completed-flow';
-                break;
-                
-            // default
-            
-            default:
-                break;
-        }
-
-    }
 
     public function getregisteredUserEmailBody($data)
     {
@@ -117,17 +71,25 @@ trait EmailData
     {
         $title = 'Invite to edit - Applicant';
         $domain = tenant()->domains;
-        // $tenant = explode('.', array_pop($domain))[0];
-        $group = $data->application->group->slug;
+        $url = config('app.web_url');
+        $tenant = explode('.', array_pop($domain))[0];
+        $application = $data->application;
+        $user = $data->user;
+        $group = $application->group->slug;
         
-        $app_url = $domain[0]."/".$group."/invite-landing?app=".$data->application->guid;
+        $reset = new ResetPasswordController();
+        $token = $reset->generatePasswordResetToken($user->email);
+
+        $protocol = stripos($_SERVER['SERVER_PROTOCOL'], 'https') === 0 ? 'https://' : 'http://';
+        $url = preg_replace("(^https?://)", "", $url);   
+        $app_url = $protocol .$tenant.'.'.$url."/".$group."/invite-landing?app=". $application->guid . '&token?='.$token;
 
         $data = [
             'title'             => $title,
-            'guid'              => $data->application->guid,
+            'guid'              => $application->guid,
             'app-url'           => $app_url,
             'applicant-details' => [
-                        'email' =>  $data->user->email
+                        'email' =>  $user->email
                     ]
         ];
         

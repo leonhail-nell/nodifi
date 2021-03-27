@@ -108,7 +108,7 @@ class ResetPasswordController extends Controller
         return response()->json($arr);
     }
     
-    private function generatePasswordResetToken($email)
+    public function generatePasswordResetToken($email)
     {
         $token = Str::random(255);
         $hashed_token = Hash::make($token);
