@@ -8,7 +8,7 @@
       {
         "name": "Purchase",
 		"icon": "mdi-car",
-    "can-bypass": 0,
+		"can-bypass": 0,
         "layout": {
           "name": "FullWidth1",
           "spaces": [
