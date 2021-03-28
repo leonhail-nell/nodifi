@@ -53,6 +53,28 @@ class BidPDFHelpers
     {
         return ( array_key_exists($resource->id,$primaryDataArr) ) ? false : true;
     }
+    
+    /**
+     * Note: We can modify this function in the future to make it dynamic and can be reuse to other sections.
+     * For now, this is only for the Employment History section order by situation (e.g Current, Secondary and Previous).
+     */
+    public static function getDataArrayFormat($orderBy)
+    {
+        switch($orderBy){
+            case "situation":
+                $array = [
+                    "Current" => [],
+                    "Secondary" => [],
+                    "Previous" => []
+                ];
+            break;
+            
+            default:
+            break;
+        }
+        
+        return $array;
+    }
 
 }
 
