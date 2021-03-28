@@ -8,6 +8,7 @@
 			{
 				"name": "Preferences and Priorities",
 				"icon": "mdi-scale-balance",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [

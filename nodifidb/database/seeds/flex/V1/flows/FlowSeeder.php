@@ -103,12 +103,14 @@ class FlowSeeder extends Seeder
 
 			    foreach($data['config']['flow']['steps'] as $stepData) {
 
-					$stepData['icon'] = (isset($stepData['icon'])) ? $stepData['icon'] : null;
+					$stepData['icon'] 	    = (isset($stepData['icon'])) ? $stepData['icon'] : null;
+					$stepData['can-bypass'] = (isset($stepData['can-bypass'])) ? $stepData['can-bypass'] : null;
 
 			    	$step = new Step([
-			    					'name' 	=> $stepData['name'],
-			    					'icon' 	=> $stepData['icon'],
-			    					'index' => $stepIndex++,
+			    					'name' 			=> $stepData['name'],
+			    					'icon' 			=> $stepData['icon'],
+			    					'can_bypass' 	=> $stepData['can-bypass'],
+			    					'index' 		=> $stepIndex++,
 									]);
 					$step->flow()->associate($flow);
 				    $step->save();

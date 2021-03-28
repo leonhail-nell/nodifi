@@ -8,6 +8,7 @@
 			{
 				"name": "Loan Requirements",
 				"icon": "mdi-file-document-edit-outline",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
