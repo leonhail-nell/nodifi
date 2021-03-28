@@ -458,6 +458,72 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
+				[
+					'organisation_id'   => '1',
+					'username'          => 'admin',
+					'email'             => 'admin@user.com',
+					'password'          => 'ud)m^K7PYzWU',
+					'roles'    			=> ['1-1', '5-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				[
+					'organisation_id'   => '1',
+					'username' 			=> 'tenant_app_manager',
+					'email'    			=> 'app_manager@tenant.com',
+					'password' 			=> 'hrHULwvmg*y0',
+					'roles'    			=> ['2-1', '5-1'], // tenant-app-manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				[
+					'organisation_id'   => '1',
+					'username' 			=> 'tenant_app_viewer',
+					'email'    			=> 'app_viewer@tenant.com',
+					'password' 			=> 'JwNTxSWO62#G',
+					'roles'    			=> ['2-2', '5-1'], // tenant-app-viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				[
+					'organisation_id'   => '1',
+					'username' 			=> 'tenant_user_manager',
+					'email'    			=> 'user_manager@tenant.com',
+					'password' 			=> 'TedR!oa#AjcS',
+					'roles'    			=> ['2-3', '5-1'], // tenant-user_manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				[
+					'organisation_id'   => '1',
+					'username' 			=> 'org_user_manager',
+					'email'    			=> 'user_manager@org.com',
+					'password' 			=> 'ZByuY(nUPgds',
+					'roles'    			=> ['3-3', '5-1'], // org-user_manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				[
+					'organisation_id'   => '1',
+					'username' 			=> 'group_user_manager',
+					'email'    			=> 'user_manager@group.com',
+					'password' 			=> ')1wsb5HNXAI7',
+					'roles'    			=> ['4-3', '5-1'], // group-user_manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				]
 	        );
 	    }
     }
