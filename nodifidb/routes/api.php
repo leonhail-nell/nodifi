@@ -164,7 +164,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     if (!Helpers::isCLI()) {
                         $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                     }
-                })->middleware('app.template', 'resource.calculate', 'generate.bid', 'lead.expand');
+                })->middleware('app.template', 'resource.calculate', 'generate.bid');
 
 
                 $api->resource('loans')->relationships(function ($relation) {
@@ -323,7 +323,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
                 $api->resource('leads')->relationships(function ($relation) {
                     $relation->hasOne('application');
-                });
+                })->middleware('lead.expand');;
             });
 
         // FLEX -----------------------------------------------------------------------------------------

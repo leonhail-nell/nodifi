@@ -5,7 +5,6 @@ namespace App\JsonApi\V1\Applications;
 use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Http\Helpers\Nodifi\ExpandLeadToFullAppHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use Illuminate\Support\Facades\Auth;
@@ -27,11 +26,6 @@ class Adapter extends BaseAdapter
     {
         $this->attachUser($application);
         $this->makeTemplate($application);
-    }
-    
-    protected function updated(Application $application)
-    {
-        $this->expandLead($application);
     }
 
     // We will not use template generation for update for now
@@ -74,38 +68,6 @@ class Adapter extends BaseAdapter
         $build = require $filename;
 
         $build($application);
-    }
-    
-    private function expandLead($application)
-    {
-        $expand_inputs = config('lead.expand');
-        
-        if (!isset($expand_inputs)) return;
-        
-        // retrieve leads for this application
-        $leads = Lead::where('application_id', $application->id)->get();
-        
-        if (count($leads) == 0) {
-            abort(400, 'Expansion failed. No Leads for this particular application.');
-        }
-        
-        foreach ($leads as $lead) {
-            $lead_ids_arr[] = $lead->id;
-        }
-        
-        $lead_ids_input_arr = explode(',', $expand_inputs['ids']);
-        
-        foreach ($lead_ids_input_arr as $lead_id_input) {
-            if (!in_array($lead_id_input, $lead_ids_arr)) {
-                abort(400, 'Expansion failed. Leads must all belong to the application.');
-            }
-        }
-        
-        // get the latest of the leads for an application
-        $latest_lead_id_input = max($lead_ids_input_arr);
-    
-        // only expand the latest of the leads
-        ExpandLeadToFullAppHelpers::expandTo($expand_inputs['type'], $latest_lead_id_input);
     }
 
     // Relationships --------------------------------------------------------------
