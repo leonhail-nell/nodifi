@@ -1293,7 +1293,7 @@
                                             {{-- @foreach($employment['address'] as $address)
                                                 {{ $address }} <br/>
                                             @endforeach --}}
-                                            <span class="text-gray">Income Situation: </span>{{ $employment['employment_situation'] }}<br/>
+                                            <!-- <span class="text-gray">Income Situation: </span>{{ $employment['employment_situation'] }}<br/> -->
                                             <span class="text-gray">Type: </span>{{ $employment['record_type'] }}<br/>
                                             <span class="text-gray">Employer Name: </span>{{ $employment['employer_name'] }}<br/>
                                             <!-- On Probation: No. -->
@@ -1579,9 +1579,6 @@
         </table>
     </div>
 
-
-
-
     <!-- Page 20 -->
     <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
 
@@ -1627,6 +1624,8 @@
                 "body" => $body
             );
 
+            $count_data = count($liabilities)
+
         ?> 
         <table class="tbl-fancy">
             <tr>
@@ -1661,12 +1660,14 @@
                                 </td>
                             </tr>
                         </table>
+                        <p class="text-center">
+                            <small style="font-size:10px;"> *TBPO means To Be Paid Out. These figures are excluded from the total as these liabilities will be paid out as part of this loan</small>
+                        </p>
                     </div>
                 </td>
             </tr> 
         </table>
     </div>
-
 
     <!-- Page 21 -->
     <div class="document light-blue">
