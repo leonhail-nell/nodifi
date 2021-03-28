@@ -102,6 +102,7 @@ class Flow extends FlexModel
                     'id' => $step->id,
                     'name' => $step->name,
                     'icon' => $step->icon,
+                    'can-bypass' => $step->can_bypass,
                     'layout' => [
                         'name' => $layout->name,
                         'spaces' => []

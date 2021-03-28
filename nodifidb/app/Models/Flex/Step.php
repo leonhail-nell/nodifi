@@ -24,6 +24,7 @@ class Step extends FlexModel
         'layout_id'           => 'integer',
         'index'               => 'integer',
         'name'                => 'string',
+        'can_bypass'          => 'integer',
         'created_at'          => 'datetime',
         'updated_at'          => 'datetime',
     ];
