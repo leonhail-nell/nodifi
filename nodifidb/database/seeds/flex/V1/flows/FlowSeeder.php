@@ -36,6 +36,7 @@ use App\Models\Flex\Layout;
 use App\Models\Flex\Subscription;
 use App\Models\Flex\Component;
 use App\Models\Flex\Space;
+use App\Http\Helpers\DataHelpers;
 
 class FlowSeeder extends Seeder
 {
@@ -94,7 +95,7 @@ class FlowSeeder extends Seeder
 
 				if (array_key_exists('redirect', $data['config']['flow'])) {
 					// * the properties on the redirect are fields on the redirect resource
-					$redirect = $flow->redirect()->create($data['config']['flow']['redirect']);
+					$redirect = $flow->redirect()->create(DataHelpers::arrayKeysToCase($data['config']['flow']['redirect'], "snake"));
 				}
 
 			    // flow.steps
