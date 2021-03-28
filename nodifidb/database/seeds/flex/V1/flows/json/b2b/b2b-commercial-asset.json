@@ -167,6 +167,7 @@
 			{
 				"name": "Address History",
 				"icon": "mdi-map-marker",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -246,6 +247,7 @@
 			{
 				"name": "Financial Objects",
 				"icon": "mdi-widgets",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -325,6 +327,7 @@
 			{
 				"name": "References",
 				"icon": "mdi-account-check",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -404,6 +407,7 @@
 			{
 				"name": "Indicative Quote",
 				"icon": "mdi-comment-quote-outline",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -474,6 +478,7 @@
 			{
 				"name": "Submit",
 				"icon": "mdi-check-decagram",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [

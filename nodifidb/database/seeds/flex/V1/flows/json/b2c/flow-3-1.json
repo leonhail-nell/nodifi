@@ -8,8 +8,8 @@
       {
         "name": "Purchase",
 		"icon": "mdi-car",
-		"can-bypass": 0,
-        "layout": {
+    "can-bypass": 0,
+    "layout": {
           "name": "FullWidth1",
           "spaces": [
             {
@@ -74,7 +74,8 @@
       {
         "name": "Credit",
 		"icon": "mdi-file-chart",
-        "layout": {
+    "can-bypass": 0,
+    "layout": {
           "name": "FullWidth1",
           "spaces": [
             {
@@ -139,7 +140,8 @@
       {
         "name": "Residential",
 		"icon": "mdi-home",
-        "layout": {
+    "can-bypass": 0,
+    "layout": {
           "name": "FullWidth1",
           "spaces": [
             {
@@ -204,7 +206,8 @@
       {
         "name": "Employment",
 		"icon": "mdi-handshake",
-        "layout": {
+    "can-bypass": 0,
+    "layout": {
           "name": "FullWidth1",
           "spaces": [
             {
@@ -269,7 +272,8 @@
       {
         "name": "Loan",
 		"icon": "mdi-file-document-edit-outline",
-        "layout": {
+    "can-bypass": 0,
+    "layout": {
           "name": "FullWidth1",
           "spaces": [
             {
@@ -334,7 +338,8 @@
       {
         "name": "Quote",
 		"icon": "mdi-comment-quote-outline",
-        "layout": {
+    "can-bypass": 0,
+    "layout": {
           "name": "FullWidth1",
           "spaces": [
             {
@@ -391,7 +396,8 @@
       {
         "name": "Apply",
 		"icon": "mdi-check-decagram",
-        "layout": {
+    "can-bypass": 0,
+    "layout": {
           "name": "FullWidth1",
           "spaces": [
             {
