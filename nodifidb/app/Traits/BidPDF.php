@@ -325,7 +325,7 @@ trait BidPDF
                     break;
                     
                     default:
-                        $from = Helpers::getDateFormat($income->start_date) . " - " . Helpers::getDateFormat($income->start_date);
+                        $from = Helpers::getDateFormat($income->start_date) . " - " . Helpers::getDateFormat($income->end_date);
                     break;
                         
                 }

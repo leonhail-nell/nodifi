@@ -1423,25 +1423,22 @@
 
             $body = array();
             $total = '0';
-
+            $count = 0;
+            $arrs = array();
+        
+            $total = $pdfData['expenses']['Monthly Total'];
+            unset($pdfData['expenses']['Monthly Total']);
+            
             foreach( $pdfData['expenses'] as $key => $expense) {
                 
-                if($key != 'Monthly Total'){
-
-                    $arr = array(
-                        $expense['Type'],
-                        $expense['Amount']
-                    );
+                $arr = array(
+                    $expense['Type'],
+                    $expense['Amount']
+                );
     
-                    array_push($body, $arr);
-                    
-                } else {
-
-                    $total = $expense;
-
-                }
-
-            };
+                array_push($body, $arr);
+                
+            }
 
             $expenses = array(
                 "size" => array(
