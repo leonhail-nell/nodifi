@@ -219,10 +219,11 @@ trait BidPDF
                         "TBPO"                      => $liability->to_be_paid_out
                     ];
                     
-                    $total_amount_owing += $liability->amount_owing;
-                    $total_credit_limit += $liability->credit_limit;
-                    $total_monthly_payment += $monthly_expenses;
-                    
+                    if($liability->to_be_paid_out != "Yes"){
+                        $total_amount_owing += $liability->amount_owing;
+                        $total_credit_limit += $liability->credit_limit;
+                        $total_monthly_payment += $monthly_expenses;
+                    }
                     
                     $return_data[$applicantName][$liability->id] = $data;
                 }
@@ -307,24 +308,40 @@ trait BidPDF
             }
 
             //employment history
-            $incomes = $person->incomes()->get();
+            $incomes = $person->incomes()->orderBy('start_date','desc')->get();
+            
+            $borrower[$name]['employment_history'] = Helpers::getDataArrayFormat('situation');
 
             foreach ($incomes as $income) {
 
-                $address = $income->address()->first();
+                // $address = $income->address()->first();
+                
+                $from = null;
+                
+                switch($income->income_situation){
+                    case "Current":
+                    case "Secondary":
+                        $from = Helpers::getDateFormat($income->start_date) . " - " . $income->income_situation;
+                    break;
+                    
+                    default:
+                        $from = Helpers::getDateFormat($income->start_date) . " - " . Helpers::getDateFormat($income->start_date);
+                    break;
+                        
+                }
+                
 
-                $borrower[$name]['employment_history'][] = 
+                $borrower[$name]['employment_history'][$income->income_situation][] = 
                 [
                 'record_type' => Helpers::getKindNames($income), 
                 'job_title' => $income->job_title, 
                 'employer_name' => $income->employer_name, 
-                'start_date' => Helpers::getDateFormat($income->start_date), 
-                'end_date' => Helpers::getDateFormat($income->end_date), 
+                'from' => $from, 
                 'employment_situation' => $income->income_situation,
                 'employer_job_status' => $income->employment_job_status,
-                'address' => [
-                        (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
-                    ]
+                // 'address' => [
+                //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
+                //     ]
                 ];
 
             }

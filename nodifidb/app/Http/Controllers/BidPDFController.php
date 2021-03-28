@@ -59,7 +59,7 @@ class BidPDFController extends Controller
        $pdfData['broker'] = self::getBrokerDetails($application);
        
       //  dd($pdfData); // for checking the data
-       
+     
       // PDF Generation
        
        $applicant_firstname = $pdfData['applicants'][0]['firstname'];
