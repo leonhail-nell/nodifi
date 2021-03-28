@@ -1583,89 +1583,98 @@
 
 
     <!-- Page 20 -->
-    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
+    
+    <!-- Liabilities -->
+    <?php
 
-        <!-- Liabilities -->
-        <?php
+        $body = array();
+        $owners = array();
+        $total_amount_owing = '0';
+        $total_credit_limit = '0';
+        $total_monthly_payment = '0';
+        
+        foreach( $pdfData['liabilities'] as $key => $liabilities) {
 
-            $body = array();
-            $owners = array();
-            $total_amount_owing = '0';
-            $total_credit_limit = '0';
-            $total_monthly_payment = '0';
-            
-            foreach( $pdfData['liabilities'] as $key => $liabilities) {
+            if($key != 'Total Amount Owing' || $key != 'Total Credit Limit' || $key != 'Monthly Total Expense'){
+                
+                if(is_array($liabilities)){
+                    foreach($liabilities as $liability) {                            
+                        $arr = array(
+                            "Type" => $liability['Type'],
+                            "Who" => $liability['Who'],
+                            "Financial Institution" => $liability['Financial Institution'],
+                            "Amount Owing" => $liability['Amount Owing'],
+                            "Credit Limit" => $liability['Credit Limit'],
+                            "Monthly Payment" => $liability['Monthly Payment'],
+                            "TBPO" => $liability['TBPO']
+                        );
 
-                if($key != 'Total Amount Owing' || $key != 'Total Credit Limit' || $key != 'Monthly Total Expense'){
-                    
-                    if(is_array($liabilities)){
-                        foreach($liabilities as $liability) {                            
-                            $arr = array(
-                                "Type" => $liability['Type'],
-                                "Who" => $liability['Who'],
-                                "Financial Institution" => $liability['Financial Institution'],
-                                "Amount Owing" => $liability['Amount Owing'],
-                                "Credit Limit" => $liability['Credit Limit'],
-                                "Monthly Payment" => $liability['Monthly Payment'],
-                                "TBPO" => $liability['TBPO']
-                            );
-
-                            array_push($body, $arr);
-                        };
-                    }
-                    
-
+                        array_push($body, $arr);
+                    };
                 }
+                
 
-            };
-            
-            $total_amount_owing = $pdfData['liabilities']['Total Amount Owing'];
-            $total_credit_limit = $pdfData['liabilities']['Total Credit Limit'];
-            $total_monthly_payment = $pdfData['liabilities']['Monthly Total Expense'];
+            }
 
-            $liabilities = array(
-                "body" => $body
-            );
+        };
+        
+        $total_amount_owing = $pdfData['liabilities']['Total Amount Owing'];
+        $total_credit_limit = $pdfData['liabilities']['Total Credit Limit'];
+        $total_monthly_payment = $pdfData['liabilities']['Monthly Total Expense'];
 
-        ?> 
-        <table class="tbl-fancy">
-            <tr>
-                <td colspan="2" class="box light-gray">
-                    <div class="inner">
-                        <h5>Liabilities</h5>
-                        <table class="tbl-basic">
-                            @foreach($liabilities['body'] as $key => $item)
-                                <tr>
-                                    <td colspan="6">
-                                        <span class="text-gray">Type: </span>{{ $item['Type'] }}<br/> 
-                                        <span class="text-gray">Who: </span>{{ $item['Who'] }}<br/>
-                                        <span class="text-gray">Financial Institution: </span>{{ $item['Financial Institution'] }}<br/> 
-                                        <span class="text-gray">TBPO: </span>{{ $item['TBPO'] }}<br/> 
-                                    </td>
-                                    <td colspan="2">
-                                        <span class="text-gray">Amount Owing: </span>{{ $item['Amount Owing'] }}<br/>
-                                        <span class="text-gray">Credit Limit: </span>{{ $item['Credit Limit'] }}<br/>
-                                        <span class="text-gray">Monthly Payment: </span>{{ $item['Monthly Payment'] }}<br/>
-                                    </td>
-                                </tr>
-                            @endforeach
-                            <tr>
-                                <td colspan="3">
-                                    <strong>Total Amount Owing: </strong>{{$total_amount_owing}}
-                                </td>
-                                <td colspan="3" style="text-align: center">
-                                    <strong>Total Credit Limit: </strong>{{$total_credit_limit}}
-                                </td>
-                                <td colspan="2">
-                                    <strong>Monthly Total Expense: </strong>{{$total_monthly_payment}}
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </td>
-            </tr> 
-        </table>
-    </div>
+        $liabilities = array(
+            "body" => array_chunk($body,10)
+        );
+        
+        $lastKey = array_key_last($liabilities['body']);
+        
+        // dd($liabilities);
+
+    ?>
+    
+    @foreach($liabilities['body'] as $mainKey => $body)
+        <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
+            <table class="tbl-fancy">
+                <tr>
+                    <td colspan="2" class="box light-gray">
+                        <div class="inner">
+                            <h5>Liabilities</h5>
+                            <table class="tbl-basic">
+                                @foreach($body as $key => $item)
+                                    <tr>
+                                        <td colspan="6">
+                                            <span class="text-gray">Type: </span>{{ $item['Type'] }}<br/> 
+                                            <span class="text-gray">Who: </span>{{ $item['Who'] }}<br/>
+                                            <span class="text-gray">Financial Institution: </span>{{ $item['Financial Institution'] }}<br/> 
+                                            <span class="text-gray">TBPO: </span>{{ $item['TBPO'] }}<br/> 
+                                        </td>
+                                        <td colspan="2">
+                                            <span class="text-gray">Amount Owing: </span>{{ $item['Amount Owing'] }}<br/>
+                                            <span class="text-gray">Credit Limit: </span>{{ $item['Credit Limit'] }}<br/>
+                                            <span class="text-gray">Monthly Payment: </span>{{ $item['Monthly Payment'] }}<br/>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                @if($lastKey == $mainKey)
+                                    <tr>
+                                        <td colspan="3">
+                                            <strong>Total Amount Owing: </strong>{{$total_amount_owing}}
+                                        </td>
+                                        <td colspan="3" style="text-align: center">
+                                            <strong>Total Credit Limit: </strong>{{$total_credit_limit}}
+                                        </td>
+                                        <td colspan="2">
+                                            <strong>Monthly Total Expense: </strong>{{$total_monthly_payment}}
+                                        </td>
+                                    </tr>
+                                @endif
+                            </table>
+                        </div>
+                    </td>
+                </tr> 
+            </table>
+        </div>
+    @endforeach
 
 
     <!-- Page 21 -->
