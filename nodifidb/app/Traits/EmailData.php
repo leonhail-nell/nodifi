@@ -29,7 +29,7 @@ trait EmailData
                 
             case 'forgot.password':
 
-                return 'emails/templates/bits/forgot-password';
+                return 'emails/templates/users/forgot-password';
                 break;
             case 'submitted.app.sales':
                 
