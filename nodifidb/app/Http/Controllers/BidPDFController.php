@@ -57,6 +57,7 @@ class BidPDFController extends Controller
        $pdfData['liabilities'] = self::getLiabilities($application);
 
        $pdfData['broker'] = self::getBrokerDetails($application);
+       $pdfData['loan_product'] = self::getLoanProductName($application);
        
     //    dd($pdfData); // for checking the data
        
