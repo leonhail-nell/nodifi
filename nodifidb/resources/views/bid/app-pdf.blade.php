@@ -900,7 +900,7 @@
                 "body2" => array(
                     "Preferred supplier type" => $pdfData['how_we_calculated']['Preferred Supplier Type'],
                     "Have found the asset?" => $pdfData['how_we_calculated']['Have found the asset?'],
-                    "Vehicle type preference" => $pdfData['how_we_calculated']['Vehicle Preference Type'],
+                   // "Vehicle type preference" => $pdfData['how_we_calculated']['Vehicle Preference Type'],
                 )
             );
         ?>
@@ -1293,7 +1293,7 @@
                                             {{-- @foreach($employment['address'] as $address)
                                                 {{ $address }} <br/>
                                             @endforeach --}}
-                                            <!-- <span class="text-gray">Income Situation: </span>{{ $employment['employment_situation'] }}<br/> -->
+                                            <span class="text-gray">Income Situation: </span>{{ $employment['employment_situation'] }}<br/>
                                             <span class="text-gray">Type: </span>{{ $employment['record_type'] }}<br/>
                                             <span class="text-gray">Employer Name: </span>{{ $employment['employer_name'] }}<br/>
                                             <!-- On Probation: No. -->
