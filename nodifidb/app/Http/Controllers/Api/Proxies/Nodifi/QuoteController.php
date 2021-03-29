@@ -74,6 +74,41 @@ class QuoteController extends NodifiApiController
             [ 'results' => $results ]
         );
     }
+    
+    public function runQuoteSetting($quoteSetting)
+    {
+        $result = [
+            "data" => [
+                "type" => "app-quotes",
+                "attributes" => []
+            ]
+        ];
+
+        $map_columns = $quoteSetting->toArray();
+
+        foreach ($map_columns as $key => $data) {
+            
+            if(ProxyHelpers::isNotExclude($key))
+                $result["data"]["attributes"][$key] = $data;
+
+        }
+        
+        $this->setPostParams($result);
+
+        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
+
+        $nodResponse = $this->nodAPICall();
+        
+        $results = json_encode($nodResponse['data']['attributes']['output']);
+
+        $quoteSetting->quote()->updateOrCreate(
+            [
+                'quoteable_type' => 'quote-settings',
+                'quoteable_id' => $quoteSetting->id,
+            ],
+            [ 'results' => $results ]
+        );
+    }
 
 
 }

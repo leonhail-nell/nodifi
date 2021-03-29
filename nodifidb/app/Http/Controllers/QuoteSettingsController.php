@@ -32,9 +32,8 @@ class QuoteSettingsController extends JsonApiController
         if ($runQuote)
         {
             $quoteController = new QuoteController();
-
-            abort(400, 'NOTE TO DEV: Please add mapping method call in QuoteSettingsController.php');
-            // * Add mapping function call here
+            // abort(400, 'NOTE TO DEV: Please add mapping method call in QuoteSettingsController.php');
+            $quoteController->runQuoteSetting($quoteSetting);
         }
 
         parent::$hook($quoteSetting, $request);
