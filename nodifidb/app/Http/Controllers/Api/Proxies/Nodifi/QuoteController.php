@@ -22,7 +22,7 @@ class QuoteController extends NodifiApiController
         return $this->nodAPICall();
     }
 
-    public function runFullApp(Request $request)
+    public function runFullApp($application)
     {
         $result = [
             "data" => [
@@ -32,8 +32,6 @@ class QuoteController extends NodifiApiController
         ];
 
         $map_columns = config('mapColumns.quotes');
-
-        $application = Application::find($request->id);
 
         foreach ($map_columns as $key => $data) {
 
@@ -62,11 +60,19 @@ class QuoteController extends NodifiApiController
         }
 
         $this->setPostParams($result);
-       
-        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
-        
-        return $this->nodAPICall();
 
+        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
+
+        $nodResponse = $this->nodAPICall();
+        $results = json_encode($nodResponse['data']['attributes']['output']);
+
+        $application->quote()->updateOrCreate(
+            [
+                'quoteable_type' => 'applications',
+                'quoteable_id' => $application->id,
+            ],
+            [ 'results' => $results ]
+        );
     }
 
 

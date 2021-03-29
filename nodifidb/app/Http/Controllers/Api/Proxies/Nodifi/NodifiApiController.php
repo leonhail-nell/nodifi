@@ -29,7 +29,9 @@ class NodifiApiController extends Controller
         $this->nodifi_api_url = config('dat.nodifi_api_url');
         $this->token          = $this->getAuthToken();
         $this->setConfig();
-        
+
+        if (is_null($request)) return;
+
         if(isset($request['attributes'])) {
             $this->setPostParams($request['attributes']);
         } else {
@@ -40,17 +42,17 @@ class NodifiApiController extends Controller
     public function setPostParams($reqInputs)
     {
         $inputs = [];
-        
+
         if(isset($reqInputs["data"])){
-            
+
             $inputs = ProxyHelpers::standardPayload($reqInputs["data"]);
-            
+
         } else {
-            
+
             foreach($reqInputs as $k => $v) {
                 $inputs[$k] = $v;
             }
-            
+
         }
 
         $inputs['token'] = $this->token;
@@ -62,9 +64,9 @@ class NodifiApiController extends Controller
     {
         $client = new Client();
         $url    = $this->nodifi_api_url . '/login';
-        
+
         $config = config('dat');
-        
+
         $request = $client->request('POST', $url, [
             'headers'     => $this->headers,
             'form_params' => [
@@ -73,12 +75,12 @@ class NodifiApiController extends Controller
                 'password' => $config['nodifi_password']
             ]
         ]);
-        
+
         $response = json_decode($request->getBody()->getContents());
 
         return $response->data->token;
     }
-    
+
 	private function setConfig()
 	{
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS : self::CONFIG_PATH_LINUX;
@@ -86,9 +88,9 @@ class NodifiApiController extends Controller
 
         Config::set($configData);
     }
-    
+
     public function nodAPICall()
-    {       
+    {
         $client = new Client();
         $url    = $this->nodifi_api_url . '/v1/'.$this->apiRouteNOD;
 
@@ -98,9 +100,9 @@ class NodifiApiController extends Controller
         ]);
 
         $response = json_decode($req->getBody()->getContents(), true);
-       
+
         $payloadData = ProxyHelpers::standardPayload($response,false,$this->apiRouteNOD);
-        
+
         return $payloadData;
     }
 
