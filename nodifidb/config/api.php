@@ -166,6 +166,12 @@ return [
 				'plural'         => "user-settings",
 				'singular'       => "user-setting",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
+			],
+			[
+				'page'           => 'resource-quote-settings',
+				'plural'         => "quote-settings",
+				'singular'       => "quote-setting",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
 			]
 		],
 
@@ -323,6 +329,10 @@ return [
 					[
 						'label' => "User Settings",
 						'url'   => "resource-user-settings"
+					],
+					[
+						'label' => "Quote Settings",
+						'url'   => "resource-quote-settings"
 					]
 				]
 			],
