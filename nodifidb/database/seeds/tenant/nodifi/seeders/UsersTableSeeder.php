@@ -26,6 +26,20 @@ class UsersTableSeeder extends UserSeeder
 
 	        return array(
 
+				// jitterbit admin user
+				
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'jitterbit.user1',
+					'email'    			=> 'jitterbit.user1@nodifi.com.au',
+					'password' 			=> 'R84j%rg?O\ZG',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
 		        // test users 1 - 10
 
 				[
