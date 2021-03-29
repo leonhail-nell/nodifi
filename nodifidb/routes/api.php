@@ -22,25 +22,35 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
-Route::middleware(['internal.only'])->group(function () {
-    Route::post('/tenant-api/refresh', 'TenantAdminController@apiRefresh');
-    Route::post('/tenant-api/seed', 'TenantAdminController@apiSeed');
+Route::middleware(['internal.only'])->group(function ()
+{
+    Route::prefix('tenant/api')->group(function() {
+        Route::post('refresh', 'TenantAdminController@apiRefresh');
+        Route::post('seed', 'TenantAdminController@apiSeed');
+    });
 });
 
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
-    // Auth : Login
-    Route::post('/api/v1/auths', 'Api\v1\UsersController@login')->name('login');
+    Route::prefix('api/v1')->group(function()
+    {
+        // Auth : Login
+        Route::post('auths', 'Api\v1\UsersController@login')->name('login');
 
-    // Auth : Logout
-    Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
+        // Auth : Logout
+        Route::delete('auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
-    // Proxies
-    if (!Helpers::isCLI()) {
-        Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run'); // note: the quote proxy is also used via applications resource. See {id}/quote route
-        Route::post('/api/v1/glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
-        Route::post('/api/v1/abn-lookups', 'Api\Proxies\Nodifi\AbnController@run');
-    }
+        // Proxies
+        if (!Helpers::isCLI())
+        {
+            Route::prefix('run')->group(function()
+            {
+                Route::post('quotes', 'Api\Proxies\Nodifi\QuoteController@run');
+                Route::post('glasses-guides', 'Api\Proxies\Nodifi\GlassesGuideController@run');
+                Route::post('abn-lookups', 'Api\Proxies\Nodifi\AbnController@run');
+            });
+        }
+    });
 
     Route::middleware(['auth.token', 'users.me'])->group(function()
     {
@@ -54,6 +64,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('roles');
                 $relation->hasOne('organisation');
                 $relation->hasOne('user-setting');
+                $relation->hasOne('quote-setting');
             });
 
             $api->resource('roles')->relationships(function ($relation) {
@@ -128,13 +139,22 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('owner');
             });
 
+            $api->resource('quote-settings')->relationships(function ($relation) {
+                $relation->hasOne('creator');
+                $relation->hasOne('quote');
+            });
+
+            $api->resource('quotes')->relationships(function ($relation) {
+                $relation->hasOne('source');
+            });
+
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
             Route::middleware('resource.validate')->group(function () use ($api)
             {
                 // Primary Objects ----------------------------------------------------------------------
-                $api->resource('applications')->relationships(function ($relation) {
+                $api->resource('applications')->controller('ApplicationsController')->relationships(function ($relation) {
                     $relation->hasMany('assets');
                     $relation->hasOne('loan');
                     $relation->hasOne('box');
@@ -159,11 +179,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('bid-lenders');
                     $relation->hasMany('leads');
                     $relation->hasOne('calculation');
-                })->routes(function ($applications) {
-                    // Proxies
-                    if (!Helpers::isCLI()) {
-                        $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
-                    }
+                    $relation->hasOne('quote');
                 })->middleware('app.template', 'resource.calculate', 'generate.bid');
 
 

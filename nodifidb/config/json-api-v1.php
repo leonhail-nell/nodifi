@@ -85,6 +85,8 @@ return [
         'subs'             => \App\Models\Application\Sub::class,
         'calculations'     => \App\Models\Application\Calculation::class,
         'user-settings'    => \App\Models\Application\UserSetting::class,
+        'quotes'           => \App\Models\Application\Quote::class,
+        'quote-settings'   => \App\Models\Application\QuoteSetting::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
