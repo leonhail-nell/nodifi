@@ -40,7 +40,7 @@ trait BidPDF
                                         ->first()->address()->first();
                                         
             if($person->isNonBorrorwer()){
-                $borrower['non-borrower'] =  [
+                $borrower['non-borrower'][] =  [
                             'firstname' => $person->first_name, 
                             'lastname' => $person->last_name,
                             'address' => self::getAddress($primary_address)
