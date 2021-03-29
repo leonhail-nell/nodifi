@@ -49,7 +49,12 @@
     $title = array();   
 
     foreach( $pdfData['applicants'] as $applicant) {
-        array_push($title, $applicant['firstname']);
+
+        // check if non borrower
+        if (!$applicant['is_nonBorrower']) {
+            array_push($title, $applicant['firstname']);
+        }
+
     };
 
     if($applicants_count > 1){
@@ -1427,25 +1432,22 @@
 
             $body = array();
             $total = '0';
-
+            $count = 0;
+            $arrs = array();
+        
+            $total = $pdfData['expenses']['Monthly Total'];
+            unset($pdfData['expenses']['Monthly Total']);
+            
             foreach( $pdfData['expenses'] as $key => $expense) {
                 
-                if($key != 'Monthly Total'){
-
-                    $arr = array(
-                        $expense['Type'],
-                        $expense['Amount']
-                    );
-
-                    array_push($body, $arr);
-                    
-                } else {
-
-                    $total = $expense;
-
-                }
-
-            };
+                $arr = array(
+                    $expense['Type'],
+                    $expense['Amount']
+                );
+    
+                array_push($body, $arr);
+                
+            }
 
             $expenses = array(
                 "size" => array(
