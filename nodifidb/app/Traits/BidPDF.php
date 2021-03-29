@@ -279,88 +279,90 @@ trait BidPDF
         
         foreach ($people as $person) {
             
-            $occupancies = $person->occupancies()
+            if(!$person->isNonBorrorwer()){
+                $occupancies = $person->occupancies()
                                   ->orderBy('start_date','desc')->get();
-            $incomes = $person->incomes()->get();
-            $name = $person->first_name . ' ' . $person->last_name;
-            
-            $borrower[$name]['is_nonBorrower'] = $person->isNonBorrorwer();
-            $borrower[$name]['personal_details'] = [
-                'name' => $name,
-                'dob' => Helpers::getDateFormat($person->date_of_birth),
-                'gender' => $person->gender,
-                'marital_status' => $person->marital_status,
-            ];
-
-            $borrower[$name]['identification'] = [
-                'drivers_licence_number' => $person->drivers_licence_number,
-                // 'bank_account' => $this->case->bank_account_number,
-                'bank_account' => null,
-            ];
-
-            $borrower[$name]['contact'] = [
-                'home' => $person->other_phone,
-                'business' => '',
-                'mobile' => $person->mobile_phone,
-                'email' => $person->email,
-            ];
-
-            $borrower[$name]['citizenship'] = [
-                'citizenship' => $person->primary_country_of_citizenship,
-                'visa' => $person->visa,
-            ];
-
-            $borrower[$name]['dependants'] = [
-                'dependants' => $person->age_of_dependants,
-            ];
-
-            foreach ($occupancies as $occupancy) {
+                $incomes = $person->incomes()->get();
+                $name = $person->first_name . ' ' . $person->last_name;
                 
-                $address = $occupancy->address()->first();
-                
-                $residential_status = $occupancy->occupancy_situation;
-                $date = ($residential_status == "Current") ? Helpers::getDateFormat($occupancy->start_date) : Helpers::getDateFormat($occupancy->start_date) . ' - ' . Helpers::getDateFormat($occupancy->end_date);
-
-                $borrower[$name]['address_history'][] = ['address' => self::getAddress($address), 'date' => $date, 'status' => $residential_status];
-            }
-
-            //employment history
-            $incomes = $person->incomes()->orderBy('start_date','desc')->get();
-            
-            $borrower[$name]['employment_history'] = Helpers::getDataArrayFormat('situation');
-
-            foreach ($incomes as $income) {
-
-                // $address = $income->address()->first();
-                
-                $from = null;
-                
-                switch($income->income_situation){
-                    case "Current":
-                    case "Secondary":
-                        $from = Helpers::getDateFormat($income->start_date) . " - " . $income->income_situation;
-                    break;
-                    
-                    default:
-                        $from = Helpers::getDateFormat($income->start_date) . " - " . Helpers::getDateFormat($income->end_date);
-                    break;
-                        
-                }
-                
-
-                $borrower[$name]['employment_history'][$income->income_situation][] = 
-                [
-                'record_type' => Helpers::getKindNames($income), 
-                'job_title' => $income->job_title, 
-                'employer_name' => $income->employer_name, 
-                'from' => $from, 
-                'employment_situation' => $income->income_situation,
-                'employer_job_status' => $income->employment_job_status,
-                // 'address' => [
-                //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
-                //     ]
+                $borrower[$name]['is_nonBorrower'] = $person->isNonBorrorwer();
+                $borrower[$name]['personal_details'] = [
+                    'name' => $name,
+                    'dob' => Helpers::getDateFormat($person->date_of_birth),
+                    'gender' => $person->gender,
+                    'marital_status' => $person->marital_status,
                 ];
 
+                $borrower[$name]['identification'] = [
+                    'drivers_licence_number' => $person->drivers_licence_number,
+                    // 'bank_account' => $this->case->bank_account_number,
+                    'bank_account' => null,
+                ];
+
+                $borrower[$name]['contact'] = [
+                    'home' => $person->other_phone,
+                    'business' => '',
+                    'mobile' => $person->mobile_phone,
+                    'email' => $person->email,
+                ];
+
+                $borrower[$name]['citizenship'] = [
+                    'citizenship' => $person->primary_country_of_citizenship,
+                    'visa' => $person->visa,
+                ];
+
+                $borrower[$name]['dependants'] = [
+                    'dependants' => $person->age_of_dependants,
+                ];
+
+                foreach ($occupancies as $occupancy) {
+                    
+                    $address = $occupancy->address()->first();
+                    
+                    $residential_status = $occupancy->occupancy_situation;
+                    $date = ($residential_status == "Current") ? Helpers::getDateFormat($occupancy->start_date) : Helpers::getDateFormat($occupancy->start_date) . ' - ' . Helpers::getDateFormat($occupancy->end_date);
+
+                    $borrower[$name]['address_history'][] = ['address' => self::getAddress($address), 'date' => $date, 'status' => $residential_status];
+                }
+
+                //employment history
+                $incomes = $person->incomes()->orderBy('start_date','desc')->get();
+                
+                $borrower[$name]['employment_history'] = Helpers::getDataArrayFormat('situation');
+
+                foreach ($incomes as $income) {
+
+                    // $address = $income->address()->first();
+                    
+                    $from = null;
+                    
+                    switch($income->income_situation){
+                        case "Current":
+                        case "Secondary":
+                            $from = Helpers::getDateFormat($income->start_date) . " - " . $income->income_situation;
+                        break;
+                        
+                        default:
+                            $from = Helpers::getDateFormat($income->start_date) . " - " . Helpers::getDateFormat($income->end_date);
+                        break;
+                            
+                    }
+                    
+
+                    $borrower[$name]['employment_history'][$income->income_situation][] = 
+                    [
+                    'record_type' => Helpers::getKindNames($income), 
+                    'job_title' => $income->job_title, 
+                    'employer_name' => $income->employer_name, 
+                    'from' => $from, 
+                    'employment_situation' => $income->income_situation,
+                    'employer_job_status' => $income->employment_job_status,
+                    // 'address' => [
+                    //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
+                    //     ]
+                    ];
+
+                }    
             }
             
         }
