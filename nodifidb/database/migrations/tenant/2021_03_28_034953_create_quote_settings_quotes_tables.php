@@ -24,6 +24,7 @@ class CreateQuoteSettingsQuotesTables extends Migration
             $table->bigIncrements('id');
             $table->integer('user_id')->unsigned();
             $table->tinyInteger('active')->default(1);
+            $table->string('name')->nullable();
             $table->string('loan_product')->nullable();
             $table->double('amount_required', 10)->nullable();
             $table->string('term_requested')->nullable();
@@ -47,8 +48,6 @@ class CreateQuoteSettingsQuotesTables extends Migration
             $table->string('previous_bankrupt', 20)->nullable();
             $table->double('vehicle_purchase_price', 10)->nullable();
             $table->double('deposit', 10)->nullable();
-            $table->integer('cheapest_payment_id_ref')->nullable();
-            $table->integer('biggest_earn_id')->nullable();
             $table->string('term_current_residential')->nullable();
             $table->double('payout_amount', 10)->nullable();
             $table->string('business_in_operation_term')->nullable();
@@ -68,21 +67,12 @@ class CreateQuoteSettingsQuotesTables extends Migration
             $table->string('vehicle_doors')->nullable();
             $table->string('vehicle_gross_mass')->nullable();
             $table->string('vehicle_rrp')->nullable();
-            $table->string('selected_lender')->nullable();
-            $table->string('quoted_alternative_lender')->nullable();
             $table->string('business_income_verification_method')->nullable();
             $table->string('status', 40)->nullable();
-            $table->string('applicant1_firstname', 50)->nullable();
-            $table->string('applicant1_lastname', 50)->nullable();
             $table->date('date_of_birth')->nullable();
-            $table->string('legal_entity_name', 100)->nullable();
             $table->text('description')->nullable();
             $table->string('credit_score_range')->nullable();
             $table->string('payment_terms')->nullable();
-            $table->string('preferred_call_time')->nullable();
-            $table->string('email')->nullable();
-            $table->string('mobile')->nullable();
-            $table->string('postcode')->nullable();
             $table->string('customer_discount_rate', 10)->nullable();
             $table->timestamps();
 

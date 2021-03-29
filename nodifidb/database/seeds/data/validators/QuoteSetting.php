@@ -21,7 +21,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-2', // loan_product
+        'field_id'  => '44-2', // name
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -33,10 +33,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-3', // amount_required
+        'field_id'  => '44-3', // loan_product
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
+            'rule' => 'string',
         ]
     ],
     [
@@ -45,10 +45,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-4', // term_requested
+        'field_id'  => '44-4', // amount_required
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'string',
+            'rule' => 'numeric',
         ]
     ],
     [
@@ -57,10 +57,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-5', // balloon_requested
+        'field_id'  => '44-5', // term_requested
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
+            'rule' => 'string',
         ]
     ],
     [
@@ -69,10 +69,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-6', // asset_type
+        'field_id'  => '44-6', // balloon_requested
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'string',
+            'rule' => 'numeric',
         ]
     ],
     [
@@ -81,7 +81,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-7', // sub_asset_type
+        'field_id'  => '44-7', // asset_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -93,7 +93,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-8', // vendor_type
+        'field_id'  => '44-8', // sub_asset_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -105,7 +105,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-9', // vehicle_condition
+        'field_id'  => '44-9', // vendor_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -117,7 +117,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-10', // vehicle_year
+        'field_id'  => '44-10', // vehicle_condition
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -129,7 +129,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-11', // nvic
+        'field_id'  => '44-11', // vehicle_year
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -141,10 +141,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-12', // trade_low
+        'field_id'  => '44-12', // nvic
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
+            'rule' => 'string',
         ]
     ],
     [
@@ -153,7 +153,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-13', // trade_value
+        'field_id'  => '44-13', // trade_low
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
@@ -165,7 +165,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-14', // retail_value
+        'field_id'  => '44-14', // trade_value
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
@@ -177,10 +177,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-15', // applicant_type
+        'field_id'  => '44-15', // retail_value
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'string',
+            'rule' => 'numeric',
         ]
     ],
     [
@@ -189,7 +189,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-16', // residential_status
+        'field_id'  => '44-16', // applicant_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -201,7 +201,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-17', // employment_type
+        'field_id'  => '44-17', // residential_status
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -213,7 +213,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-18', // credit_history
+        'field_id'  => '44-18', // employment_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -225,7 +225,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-19', // requested_broker_fee
+        'field_id'  => '44-19', // credit_history
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -237,7 +237,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-20', // requested_writing_rate
+        'field_id'  => '44-20', // requested_broker_fee
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -249,7 +249,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-21', // term_current_employment
+        'field_id'  => '44-21', // requested_writing_rate
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -261,7 +261,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-22', // previous_bankrupt
+        'field_id'  => '44-22', // term_current_employment
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -273,10 +273,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-23', // vehicle_purchase_price
+        'field_id'  => '44-23', // previous_bankrupt
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
+            'rule' => 'string',
         ]
     ],
     [
@@ -285,7 +285,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-24', // deposit
+        'field_id'  => '44-24', // vehicle_purchase_price
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
@@ -297,7 +297,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-25', // cheapest_payment_id_ref
+        'field_id'  => '44-25', // deposit
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'numeric',
@@ -309,10 +309,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-26', // biggest_earn_id
+        'field_id'  => '44-26', // term_current_residential
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
+            'rule' => 'string',
         ]
     ],
     [
@@ -321,10 +321,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-27', // term_current_residential
+        'field_id'  => '44-27', // payout_amount
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'string',
+            'rule' => 'numeric',
         ]
     ],
     [
@@ -333,10 +333,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-28', // payout_amount
+        'field_id'  => '44-28', // business_in_operation_term
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
+            'rule' => 'string',
         ]
     ],
     [
@@ -345,7 +345,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-29', // business_in_operation_term
+        'field_id'  => '44-29', // abn_registered_term
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -357,7 +357,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-30', // abn_registered_term
+        'field_id'  => '44-30', // gst_registered_term
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -369,7 +369,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-31', // gst_registered_term
+        'field_id'  => '44-31', // term_previous_residential
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -381,7 +381,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-32', // term_previous_residential
+        'field_id'  => '44-32', // term_previous_employment
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -393,7 +393,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-33', // term_previous_employment
+        'field_id'  => '44-33', // gap_between_jobs
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -405,7 +405,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-34', // gap_between_jobs
+        'field_id'  => '44-34', // vehicle_make
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -417,7 +417,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-35', // vehicle_make
+        'field_id'  => '44-35', // vehicle_model
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -429,7 +429,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-36', // vehicle_model
+        'field_id'  => '44-36', // vehicle_variant
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -441,7 +441,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-37', // vehicle_variant
+        'field_id'  => '44-37', // vehicle_series
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -453,7 +453,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-38', // vehicle_series
+        'field_id'  => '44-38', // vehicle_transmission
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -465,7 +465,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-39', // vehicle_transmission
+        'field_id'  => '44-39', // vehicle_fuel_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -477,7 +477,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-40', // vehicle_fuel_type
+        'field_id'  => '44-40', // vehicle_body_type
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -489,7 +489,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-41', // vehicle_body_type
+        'field_id'  => '44-41', // vehicle_glasses_description
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -501,7 +501,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-42', // vehicle_glasses_description
+        'field_id'  => '44-42', // vehicle_doors
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -513,7 +513,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-43', // vehicle_doors
+        'field_id'  => '44-43', // vehicle_gross_mass
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -525,7 +525,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-44', // vehicle_gross_mass
+        'field_id'  => '44-44', // vehicle_rrp
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -537,7 +537,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-45', // vehicle_rrp
+        'field_id'  => '44-45', // business_income_verification_method
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -549,7 +549,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-46', // selected_lender
+        'field_id'  => '44-46', // status
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -561,10 +561,10 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-47', // quoted_alternative_lender
+        'field_id'  => '44-47', // date_of_birth
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'string',
+            'rule' => 'date',
         ]
     ],
     [
@@ -573,7 +573,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-48', // business_income_verification_method
+        'field_id'  => '44-48', // description
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -585,7 +585,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-49', // status
+        'field_id'  => '44-49', // credit_score_range
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -597,7 +597,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-50', // applicant1_firstname
+        'field_id'  => '44-50', // payment_terms
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
@@ -609,127 +609,7 @@ return array(
         'active'    => 1,
         'strict'    => '1',
         'level'     => 'field',
-        'field_id'  => '44-51', // applicant1_lastname
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '52',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-52', // date_of_birth
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'date',
-        ]
-    ],
-    [
-        'id'        => '53',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-53', // legal_entity_name
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '54',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-54', // description
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '55',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-55', // credit_score_range
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '56',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-56', // payment_terms
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '57',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-57', // preferred_call_time
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '58',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-58', // email
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '59',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-59', // mobile
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '60',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-60', // postcode
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ]
-    ],
-    [
-        'id'        => '61',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-61', // customer_discount_rate
+        'field_id'  => '44-51', // customer_discount_rate
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
