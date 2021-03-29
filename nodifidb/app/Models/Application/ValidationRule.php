@@ -72,10 +72,8 @@ class ValidationRule extends Model
 
     public static function strictRules($resourceType)
     {
-        $tableName = Resources::getTable($resourceType);
-
         return self::where([
-            'resource' => $tableName,
+            'resource' => $resourceType,
             'strict' => 1,
         ])->get();
     }
