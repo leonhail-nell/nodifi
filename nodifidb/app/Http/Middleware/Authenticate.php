@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Auth\Middleware\Authenticate as Auth;
+use Illuminate\Auth\AuthenticationException;
 
 class Authenticate extends Auth
 {
@@ -58,7 +59,7 @@ class Authenticate extends Auth
                 return;
             }
             else if (config('auth.token.invalid')) {
-                throw new AuthenticationException('Invalid Token.', $this->guards);
+                throw new AuthenticationException('Invalid Token.', $guards);
             }
         }
 
