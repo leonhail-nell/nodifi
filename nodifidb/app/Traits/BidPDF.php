@@ -38,12 +38,21 @@ trait BidPDF
             $primary_address = $person->occupancies()
                                         ->where('occupancy_situation','Current')
                                         ->first()->address()->first();
-
-            $borrower[] =  ['is_nonBorrower' => $person->isNonBorrorwer(),
+                                        
+            if($person->isNonBorrorwer()){
+                $borrower['non-borrower'] =  [
                             'firstname' => $person->first_name, 
                             'lastname' => $person->last_name,
                             'address' => self::getAddress($primary_address)
                             ];
+            } else {
+                $borrower['borrower'] =  [
+                            'firstname' => $person->first_name, 
+                            'lastname' => $person->last_name,
+                            'address' => self::getAddress($primary_address)
+                            ];
+            }
+            
         }
 
         return $borrower;
