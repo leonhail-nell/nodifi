@@ -39,6 +39,32 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
+
+				// internal admin user2 (for our developers)
+				
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'dev.user1',
+					'email'    			=> 'dev.positivegroup@gmail.com',
+					'password' 			=> '40]LFz9F2w(e',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
+				[
+					'organisation_id'	=> '1',
+					'username' 			=> 'dev.user2',
+					'email'    			=> 'dev2.positivegroup@gmail.com',
+					'password' 			=> 'w!!Lb,b6!9_.',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
 				
 		        // test users 1 - 10
 
