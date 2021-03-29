@@ -46,7 +46,7 @@ trait BidPDF
                             'address' => self::getAddress($primary_address)
                             ];
             } else {
-                $borrower['borrower'] =  [
+                $borrower['borrower'][] =  [
                             'firstname' => $person->first_name, 
                             'lastname' => $person->last_name,
                             'address' => self::getAddress($primary_address)
