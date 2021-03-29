@@ -36,6 +36,7 @@ use App\Models\Flex\Layout;
 use App\Models\Flex\Subscription;
 use App\Models\Flex\Component;
 use App\Models\Flex\Space;
+use App\Http\Helpers\DataHelpers;
 
 class FlowSeeder extends Seeder
 {
@@ -94,7 +95,7 @@ class FlowSeeder extends Seeder
 
 				if (array_key_exists('redirect', $data['config']['flow'])) {
 					// * the properties on the redirect are fields on the redirect resource
-					$redirect = $flow->redirect()->create($data['config']['flow']['redirect']);
+					$redirect = $flow->redirect()->create(DataHelpers::arrayKeysToCase($data['config']['flow']['redirect'], "snake"));
 				}
 
 			    // flow.steps
@@ -103,12 +104,14 @@ class FlowSeeder extends Seeder
 
 			    foreach($data['config']['flow']['steps'] as $stepData) {
 
-					$stepData['icon'] = (isset($stepData['icon'])) ? $stepData['icon'] : null;
+					$stepData['icon'] 	    = (isset($stepData['icon'])) ? $stepData['icon'] : null;
+					$stepData['can-bypass'] = (isset($stepData['can-bypass'])) ? $stepData['can-bypass'] : null;
 
 			    	$step = new Step([
-			    					'name' 	=> $stepData['name'],
-			    					'icon' 	=> $stepData['icon'],
-			    					'index' => $stepIndex++,
+			    					'name' 			=> $stepData['name'],
+			    					'icon' 			=> $stepData['icon'],
+			    					'can_bypass' 	=> $stepData['can-bypass'],
+			    					'index' 		=> $stepIndex++,
 									]);
 					$step->flow()->associate($flow);
 				    $step->save();

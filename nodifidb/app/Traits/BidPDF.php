@@ -38,11 +38,21 @@ trait BidPDF
             $primary_address = $person->occupancies()
                                         ->where('occupancy_situation','Current')
                                         ->first()->address()->first();
-
-            $borrower[] =  ['firstname' => $person->first_name, 
+                                        
+            if($person->isNonBorrorwer()){
+                $borrower['non-borrower'][] =  [
+                            'firstname' => $person->first_name, 
                             'lastname' => $person->last_name,
                             'address' => self::getAddress($primary_address)
                             ];
+            } else {
+                $borrower['borrower'][] =  [
+                            'firstname' => $person->first_name, 
+                            'lastname' => $person->last_name,
+                            'address' => self::getAddress($primary_address)
+                            ];
+            }
+            
         }
 
         return $borrower;
@@ -99,6 +109,8 @@ trait BidPDF
                     ];
                     $total_income += $amount;
                     $return_data[$applicantName][$income->id] = $inc;
+                } else {
+                    $return_data[$primaryPerson][$income->id]['Who'] = $primaryPerson.", ".$applicantName;
                 }
             }
             
@@ -177,6 +189,8 @@ trait BidPDF
                     ];
                     $total_asset += $asset->asset_value;
                     $return_data[$applicantName][$asset->id] = $ass;
+                } else {
+                    $return_data[$primaryPerson][$asset->id]['Who'] = $primaryPerson.", ".$applicantName;
                 }
             }
             
@@ -219,12 +233,15 @@ trait BidPDF
                         "TBPO"                      => $liability->to_be_paid_out
                     ];
                     
-                    $total_amount_owing += $liability->amount_owing;
-                    $total_credit_limit += $liability->credit_limit;
-                    $total_monthly_payment += $monthly_expenses;
-                    
+                    if($liability->to_be_paid_out != "Yes"){
+                        $total_amount_owing += $liability->amount_owing;
+                        $total_credit_limit += $liability->credit_limit;
+                        $total_monthly_payment += $monthly_expenses;
+                    }
                     
                     $return_data[$applicantName][$liability->id] = $data;
+                } else {
+                    $return_data[$primaryPerson][$liability->id]['Who'] = $primaryPerson.", ".$applicantName;
                 }
             
             }
@@ -262,71 +279,90 @@ trait BidPDF
         
         foreach ($people as $person) {
             
-            $occupancies = $person->occupancies()
+            if(!$person->isNonBorrorwer()){
+                $occupancies = $person->occupancies()
                                   ->orderBy('start_date','desc')->get();
-            $incomes = $person->incomes()->get();
-            $name = $person->first_name . ' ' . $person->last_name;
-
-            $borrower[$name]['personal_details'] = [
-                'name' => $name,
-                'dob' => Helpers::getDateFormat($person->date_of_birth),
-                'gender' => $person->gender,
-                'marital_status' => $person->marital_status,
-            ];
-
-            $borrower[$name]['identification'] = [
-                'drivers_licence_number' => $person->drivers_licence_number,
-                // 'bank_account' => $this->case->bank_account_number,
-                'bank_account' => null,
-            ];
-
-            $borrower[$name]['contact'] = [
-                'home' => $person->other_phone,
-                'business' => '',
-                'mobile' => $person->mobile_phone,
-                'email' => $person->email,
-            ];
-
-            $borrower[$name]['citizenship'] = [
-                'citizenship' => $person->primary_country_of_citizenship,
-                'visa' => $person->visa,
-            ];
-
-            $borrower[$name]['dependants'] = [
-                'dependants' => $person->age_of_dependants,
-            ];
-
-            foreach ($occupancies as $occupancy) {
+                $incomes = $person->incomes()->get();
+                $name = $person->first_name . ' ' . $person->last_name;
                 
-                $address = $occupancy->address()->first();
-                
-                $residential_status = $occupancy->occupancy_situation;
-                $date = ($residential_status == "Current") ? Helpers::getDateFormat($occupancy->start_date) : Helpers::getDateFormat($occupancy->start_date) . ' - ' . Helpers::getDateFormat($occupancy->end_date);
-
-                $borrower[$name]['address_history'][] = ['address' => self::getAddress($address), 'date' => $date, 'status' => $residential_status];
-            }
-
-            //employment history
-            $incomes = $person->incomes()->get();
-
-            foreach ($incomes as $income) {
-
-                $address = $income->address()->first();
-
-                $borrower[$name]['employment_history'][] = 
-                [
-                'record_type' => Helpers::getKindNames($income), 
-                'job_title' => $income->job_title, 
-                'employer_name' => $income->employer_name, 
-                'start_date' => Helpers::getDateFormat($income->start_date), 
-                'end_date' => Helpers::getDateFormat($income->end_date), 
-                'employment_situation' => $income->income_situation,
-                'employer_job_status' => $income->employment_job_status,
-                'address' => [
-                        (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
-                    ]
+                $borrower[$name]['is_nonBorrower'] = $person->isNonBorrorwer();
+                $borrower[$name]['personal_details'] = [
+                    'name' => $name,
+                    'dob' => Helpers::getDateFormat($person->date_of_birth),
+                    'gender' => $person->gender,
+                    'marital_status' => $person->marital_status,
                 ];
 
+                $borrower[$name]['identification'] = [
+                    'drivers_licence_number' => $person->drivers_licence_number,
+                    // 'bank_account' => $this->case->bank_account_number,
+                    'bank_account' => null,
+                ];
+
+                $borrower[$name]['contact'] = [
+                    'home' => $person->other_phone,
+                    'business' => '',
+                    'mobile' => $person->mobile_phone,
+                    'email' => $person->email,
+                ];
+
+                $borrower[$name]['citizenship'] = [
+                    'citizenship' => $person->primary_country_of_citizenship,
+                    'visa' => $person->visa,
+                ];
+
+                $borrower[$name]['dependants'] = [
+                    'dependants' => $person->age_of_dependants,
+                ];
+
+                foreach ($occupancies as $occupancy) {
+                    
+                    $address = $occupancy->address()->first();
+                    
+                    $residential_status = $occupancy->occupancy_situation;
+                    $date = ($residential_status == "Current") ? Helpers::getDateFormat($occupancy->start_date) : Helpers::getDateFormat($occupancy->start_date) . ' - ' . Helpers::getDateFormat($occupancy->end_date);
+
+                    $borrower[$name]['address_history'][] = ['address' => self::getAddress($address), 'date' => $date, 'status' => $residential_status];
+                }
+
+                //employment history
+                $incomes = $person->incomes()->orderBy('start_date','desc')->get();
+                
+                $borrower[$name]['employment_history'] = Helpers::getDataArrayFormat('situation');
+
+                foreach ($incomes as $income) {
+
+                    // $address = $income->address()->first();
+                    
+                    $from = null;
+                    
+                    switch($income->income_situation){
+                        case "Current":
+                        case "Secondary":
+                            $from = Helpers::getDateFormat($income->start_date) . " - " . $income->income_situation;
+                        break;
+                        
+                        default:
+                            $from = Helpers::getDateFormat($income->start_date) . " - " . Helpers::getDateFormat($income->end_date);
+                        break;
+                            
+                    }
+                    
+
+                    $borrower[$name]['employment_history'][$income->income_situation][] = 
+                    [
+                    'record_type' => Helpers::getKindNames($income), 
+                    'job_title' => $income->job_title, 
+                    'employer_name' => $income->employer_name, 
+                    'from' => $from, 
+                    'employment_situation' => $income->income_situation,
+                    'employer_job_status' => $income->employment_job_status,
+                    // 'address' => [
+                    //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
+                    //     ]
+                    ];
+
+                }    
             }
             
         }
@@ -436,7 +472,8 @@ trait BidPDF
         $clients = array();
         
         foreach ($people as $person) {
-            array_push($clients,$person->first_name. " " . $person->last_name);
+            if(!$person->isNonBorrorwer())
+                array_push($clients,$person->first_name. " " . $person->last_name);
         }
         
         $return_data['Client Name'] = implode(" and ", $clients);
@@ -525,7 +562,7 @@ trait BidPDF
         
         $return_data['Lender Preference'] = $bid->client_lender_preference;
         $return_data['Why this Lender?'] = $bid->why_this_lender;
-        $return_data['Budgeted Payment Amount'] ="$ ". number_format($bid->client_budgeted_monthly_repayment,2);
+        $return_data['Budgeted Payment Amount'] ="$ ". number_format($loan->budgeted_payment_amount,2);
         $return_data['Repayment Frequency'] = $loan->requested_payment_frequency;
         $return_data['Preferred Loan Term'] = $loan->quoted_term_months." months";
         $return_data['Balloon Amount'] = "$ ".number_format($loan->quoted_balloon,2);
@@ -534,7 +571,6 @@ trait BidPDF
         $return_data['Private sale/dealership sale'] = $loan->sale_type;
         $return_data['Rate your priorities'] = $bid->customer_priorities_ratings;
         $return_data['Other priorities'] = $bid->other_priorities;
-        $return_data['loan_product'] = self::getLoanProductName($kind->name, $loan->personal_loan_reason);
         
         return $return_data;
     }
@@ -554,7 +590,6 @@ trait BidPDF
         $brokerDetails = self::getBrokerDetails($application);
         
         $return_data['Business Name'] = $brokerDetails['legal_entity_name'];
-        $return_data['loan_product'] = $loan->kind()->first()->name;
         
         return $return_data;
     }
@@ -587,7 +622,6 @@ trait BidPDF
         $return_data['Brokerage Commission To']          = "$ ".number_format($broker_to_comm_inc_gst,2);
         $return_data['Partner Name']                     = $bid->referral_partner_name;
         $return_data['Referral Fee Estimate']            = "$ ".number_format($bid->referral_fee_estimate,2);
-        $return_data['loan_product']                     = $loan->kind()->first()->name;
         
         
         return $return_data;
@@ -617,7 +651,6 @@ trait BidPDF
         $return_data['Preferred Supplier Type']     = $loan->sale_type;
         $return_data['Have found the asset?']       = ($bid->client_found_asset == 1) ? "Yes" : "No";
         $return_data['Vehicle Preference Type']     = $bid->asset_preference_type;
-        $return_data['loan_product']                = $loan->kind()->first()->name;
         
         return $return_data;
     }
@@ -629,9 +662,12 @@ trait BidPDF
         return ($people->count()>1) ? "Joint" : $people->first()->first_name;
     }
     
-    private static function getLoanProductName($kindName, $loanReason)
+    private static function getLoanProductName($application)
     {
-        return ($kindName == "Individual" && $loanReason != null) ? "Personal Loan" : "Consumer Asset";
+        $loan = $application->loan()->first();
+        $kind = $loan->kind()->first();
+        
+        return ($kind->name == "Individual" && $loan->personal_loan_reason != null) ? "Personal Loan" : "Consumer Asset";
     }
 
 } 
