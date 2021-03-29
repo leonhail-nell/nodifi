@@ -198,7 +198,7 @@ class QuoteSetting extends Model
 
         else if ($authUser->canRead('own', self::TYPE))
         {
-            $ids = self::whereHas('creator', function($query) use ($authUser) {
+            $ids = self::whereHas('owner', function($query) use ($authUser) {
                 $query->where('id', $authUser->id);
             })->pluck('id')->toArray();
         }
