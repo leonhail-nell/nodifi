@@ -13,21 +13,22 @@ class Adapter extends BaseAdapter
 
     protected function creating($quoteSetting, ResourceObject $resource)
     {
-        $this->attachCreator($quoteSetting);
+        $this->attachOwner($quoteSetting);
     }
 
-    private function attachCreator($quoteSetting)
+    private function attachOwner($quoteSetting)
     {
+        $userInPayload = $quoteSetting->owner();
         $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
 
-        if ($user) {
-        	$quoteSetting->creator()->associate($user)->save();
+        if ($userInPayload->doesntExist() && $user) {
+        	$quoteSetting->owner()->associate($user)->save();
         }
     }
 
     // RELATIONSHIPS
 
-    protected function creator()
+    protected function owner()
     {
         return $this->belongsTo();
     }

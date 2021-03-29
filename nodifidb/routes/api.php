@@ -139,8 +139,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('owner');
             });
 
-            $api->resource('quote-settings')->relationships(function ($relation) {
-                $relation->hasOne('creator');
+            $api->resource('quote-settings')->controller('QuoteSettingsController')->relationships(function ($relation) {
+                $relation->hasOne('owner');
                 $relation->hasOne('quote');
             });
 

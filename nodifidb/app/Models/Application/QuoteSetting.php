@@ -159,7 +159,7 @@ class QuoteSetting extends Model
     public function getRelated()
     {
         return [
-            'creator' => null,
+            'owner' => null,
             'quote'   => null,
         ];
     }
@@ -169,7 +169,7 @@ class QuoteSetting extends Model
         return $this->casts;
     }
 
-    public function creator()
+    public function owner()
     {
         return $this->belongsTo(User::class, 'user_id');
     }

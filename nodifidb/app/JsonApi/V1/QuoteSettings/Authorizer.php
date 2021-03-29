@@ -18,7 +18,7 @@ class Authorizer extends BaseAuthorizer
      */
     protected function hasRecordPermission($record, $action, $resource): bool
     {
-        $creator = $record->creator->id;
+        $owner = $record->owner->id;
 
         if ($this->checkPermissions($action, $resource, 'all')) {
             return $this->accessible();
@@ -36,7 +36,7 @@ class Authorizer extends BaseAuthorizer
 
         if ($this->checkPermissions($action, $resource, 'own'))
         {
-            if ($creator == $this->authUser->id) {
+            if ($owner == $this->authUser->id) {
                 return true;
             }
         }
