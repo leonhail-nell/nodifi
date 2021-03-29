@@ -140,6 +140,11 @@ class User extends Authenticatable
         return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
     }
 
+    public function quoteSetting()
+    {
+        return $this->hasOne('\App\Models\Application\QuoteSetting');
+    }
+
     public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
