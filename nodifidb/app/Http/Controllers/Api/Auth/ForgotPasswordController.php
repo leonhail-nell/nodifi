@@ -61,6 +61,8 @@ class ForgotPasswordController extends Controller
             
             if (!empty($user)) {
                 
+                //$body['tenant'] = 
+                
                 $body['email'] = $input['email'];
                 
                 $url = $input['reset-url'] ? $input['reset-url'] : null;
@@ -70,7 +72,7 @@ class ForgotPasswordController extends Controller
                 $resetPwdData = [
                     "token" => $this->generatePasswordResetToken($user),
                     "user" => $user,
-                    "url" => $url
+                    "url" => $url,
                 ];
                     
                 $body['organisation'] = $organisation;
