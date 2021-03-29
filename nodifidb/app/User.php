@@ -73,7 +73,8 @@ class User extends Authenticatable
             'groups' => null,
             'roles' => null,
             'organisation' => null,
-            'userSettings' => 'user-settings'
+            'userSetting' => 'user-setting',
+            'quoteSettings' => 'quote-settings',
         ];
     }
 
