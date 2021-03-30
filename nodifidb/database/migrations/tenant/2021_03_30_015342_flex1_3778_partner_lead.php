@@ -21,7 +21,6 @@ class Flex13778PartnerLead extends Migration
             $table->string('person_1_address_1_state')->after('person_1_address_1_suburb')->nullable();
             $table->string('person_1_address_1_postcode', 20)->after('person_1_address_1_state')->nullable();
             $table->string('person_1_address_1_country')->after('person_1_address_1_postcode')->nullable();
-            $table->string('person_1_parent_part_kind_id', 30)->after('person_1_address_1_country')->nullable();
 
             $table->decimal('purchase_1_purchase_price', 7, 2)->after('business_1_gst_registered')->nullable();
             $table->string('purchase_1_nvic', 50)->after('purchase_1_purchase_price')->nullable();
@@ -49,7 +48,6 @@ class Flex13778PartnerLead extends Migration
                 'person_1_address_1_state',
                 'person_1_address_1_postcode',
                 'person_1_address_1_country',
-                'person_1_parent_part_kind_id',
                 'purchase_1_purchase_price',
                 'purchase_1_nvic',
                 'purchase_1_year_of_manufacture',
