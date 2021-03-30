@@ -25,10 +25,57 @@ class UsersTableSeeder extends UserSeeder
 			 */
 
 	        return array(
+
+				// jitterbit admin user
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'jitterbit.user1',
+					'email'    			=> 'jitterbit.user1@nodifi.com.au',
+					'password' 			=> 'nW7qXzY16n#D',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// internal admin users (for our developers)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'dev.user1',
+					'email'    			=> 'dev.positivegroup@gmail.com',
+					'password' 			=> 'TrXmnj5lR`V+',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'dev.user2',
+					'email'    			=> 'dev2.positivegroup@gmail.com',
+					'password' 			=> 'n{w?%p^&10K8',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
+				// test users to test user roles and permissions
+				
 				[
 					'organisation_id'   => '1',
+					'active'			=> '1',
 					'username'          => 'admin',
-					'email'             => 'admin3@user.com',
+					'email'             => 'admin@user.com',
 					'password'          => 'MyzEh^Rfo*N1',
 					'roles'    			=> ['1-1', '5-1'], // admin
 					'user_settings'		=> [
@@ -49,6 +96,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'   => '1',
+					'active'			=> '1',
 					'username' 			=> 'tenant_app_viewer',
 					'email'    			=> 'app_viewer@tenant.com',
 					'password' 			=> 'VL!(6DHxb5sz',
@@ -60,6 +108,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'   => '1',
+					'active'			=> '1',
 					'username' 			=> 'tenant_user_manager',
 					'email'    			=> 'user_manager@tenant.com',
 					'password' 			=> 'd1HeuCNg)rOy',
@@ -71,6 +120,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'   => '1',
+					'active'			=> '1',
 					'username' 			=> 'org_user_manager',
 					'email'    			=> 'user_manager@org.com',
 					'password' 			=> 'rzif^Z790N#)',
@@ -82,6 +132,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'   => '1',
+					'active'			=> '1',
 					'username' 			=> 'group_user_manager',
 					'email'    			=> 'user_manager@group.com',
 					'password' 			=> 's7)@&ixr3Xyu',
@@ -90,7 +141,7 @@ class UsersTableSeeder extends UserSeeder
 						'bid' => 0,
 						'b2b' => 1,
 					]
-				]
+				],
 	        );
 	    }
     }
