@@ -569,6 +569,17 @@
 				"name": "Submit",
 				"icon": "mdi-check-decagram",
 				"can-bypass": 1,
+				"states" : {
+					"enabled": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "allPreviousStepsAreValid",
+								"arguments": null
+							}
+						]
+					}
+				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
