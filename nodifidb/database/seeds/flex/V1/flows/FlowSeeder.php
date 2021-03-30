@@ -37,6 +37,8 @@ use App\Models\Flex\Subscription;
 use App\Models\Flex\Component;
 use App\Models\Flex\Space;
 use App\Http\Helpers\DataHelpers;
+use App\Models\Flex\MethodType;
+use App\Models\Flex\StateType;
 
 class FlowSeeder extends Seeder
 {
@@ -116,7 +118,36 @@ class FlowSeeder extends Seeder
 					$step->flow()->associate($flow);
 				    $step->save();
 
-					    // flow.steps.layout
+					// step.states
+
+					if ($states = $stepData['states'] ?? null)
+					{
+						foreach($states as $stateTypeName => $stateData)
+						{
+							$stateType = StateType::where('name', $stateTypeName)->first();
+							$state = $step->states()->updateOrCreate(
+								[ 'step_id' => $step->id ],
+								[ 'state_type_id' => $stateType->id ]
+							);
+
+							foreach($stateData['methods'] as $methodData)
+							{
+								$methodType = MethodType::where(['side' => $methodData['side'], 'name' => $methodData['name']])->first();
+								$method = $state->methods()->updateOrCreate(
+									[
+										'methodable_type' => 'states',
+										'methodable_id' => $state->id
+									],
+									[
+										'method_type_id' => $methodType->id,
+										'arguments' => $methodData['arguments'] ? json_encode($methodData['arguments']) : null,
+									]
+								);
+							}
+						}
+					}
+
+					// flow.steps.layout
 
 						$layout = Layout::where('name', $stepData['layout']['name'])->firstOr(function () use ($data, $stepData) {
 
