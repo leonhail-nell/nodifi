@@ -48,6 +48,7 @@ class Step extends FlexModel
             'flow'     => null,
             'layout'   => null,
             'statuses' => null,
+            'states'   => null,
         ];
     }
 
@@ -66,5 +67,10 @@ class Step extends FlexModel
     public function statuses()
     {
         return $this->hasMany("$this->modelPath\StepStatus");
+    }
+
+    public function states()
+    {
+        return $this->hasMany("$this->modelPath\State");
     }
 }
