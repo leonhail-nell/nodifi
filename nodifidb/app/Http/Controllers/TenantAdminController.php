@@ -242,11 +242,6 @@ class TenantAdminController extends Controller
                 '--class' => $tenantDatabaseSeederClass,
             ]);
         }
-
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$id],
-            '--class' => 'LocalUserSeeder',
-        ]);
     }
 
     private function getTenantDomain($id)

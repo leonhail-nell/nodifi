@@ -61,6 +61,10 @@ $resources = [
         'steps'         => ['Step'        , null, '34'],
         'step-statuses' => ['StepStatus'  , 'step_statuses', '35'],
         'subscriptions' => ['Subscription', null, '36'],
+        'states'        => ['State'       , null, null],
+        'state-types'   => ['StateType'   , 'state_types', null],
+        'methods'       => ['Method'      , null, null],
+        'method-types'  => ['MethodType'  , 'method_types', null],
     ],
 ];
 

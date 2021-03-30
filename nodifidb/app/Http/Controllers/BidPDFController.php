@@ -57,13 +57,14 @@ class BidPDFController extends Controller
        $pdfData['liabilities'] = self::getLiabilities($application);
 
        $pdfData['broker'] = self::getBrokerDetails($application);
+       $pdfData['loan_product'] = self::getLoanProductName($application);
        
-      //  dd($pdfData); // for checking the data
+       // dd($pdfData); // for checking the data
        
       // PDF Generation
        
-       $applicant_firstname = $pdfData['applicants'][0]['firstname'];
-       $applicant_lastname = $pdfData['applicants'][0]['lastname'];
+       $applicant_firstname = $pdfData['applicants']['borrower'][0]['firstname'];
+       $applicant_lastname = $pdfData['applicants']['borrower'][0]['lastname'];
        
        $filename = "GamePlan-".$applicant_firstname." ".$applicant_lastname."-".date('M-d-Y').".pdf";
       //  $filepath = storage_path() . "/app/bid/" . $request->route('guid') . "/".$filename;

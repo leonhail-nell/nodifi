@@ -36,6 +36,7 @@ class UserSeeder extends Seeder
 					'email_verified_at' => date('Y-m-d H:i:s'),
 					'remember_token'    => 'yes',
 					'password'          => bcrypt($data['password']),
+					'active'			=> $data['active'],
 					'organisation_id'   => $data['organisation_id'],
 				]
 			);
