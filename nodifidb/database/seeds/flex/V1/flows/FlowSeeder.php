@@ -118,7 +118,7 @@ class FlowSeeder extends Seeder
 					$step->flow()->associate($flow);
 				    $step->save();
 
-					// step.states
+					// flow.steps.states
 
 					if ($states = $stepData['states'] ?? null)
 					{
