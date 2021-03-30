@@ -85,6 +85,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'   => '1',
+					'active'			=> '1',
 					'username' 			=> 'tenant_app_manager',
 					'email'    			=> 'app_manager@tenant.com',
 					'password' 			=> 'YE%Djwu6s^&P',
