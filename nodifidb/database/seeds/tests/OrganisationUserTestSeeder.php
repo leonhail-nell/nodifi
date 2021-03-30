@@ -12,7 +12,6 @@ class OrganisationUserTestSeeder extends Seeder
      */
     public function run()
     {
-        $this->call(LocalUserSeeder::class);
         $this->call(OrganisationsTableSeeder::class);
 
         DB::table('organisation_user')->insert([

@@ -21,6 +21,7 @@ class UsersTableSeeder extends UserSeeder
 	        return array(
 				[
 					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'jitterbit.user1',
 					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'jitterbit.user1@nodifi.com.au',
@@ -28,6 +29,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'autocx.user1',
 					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'autocx.user1@nodifi.com.au',
@@ -35,6 +37,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'gforces.user1',
 					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'gforces.user1@nodifi.com.au',
@@ -42,6 +45,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'finweb.user1',
 					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'finweb.user1@nodifi.com.au',
@@ -49,6 +53,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'motorscout.user1',
 					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'motorscout.user1@nodifi.com.au',
@@ -56,6 +61,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				[
 					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'acacia.user1',
 					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'acacia.user1@nodifi.com.au',
