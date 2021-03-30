@@ -103,7 +103,7 @@ class BaseData {
         ['name' => 'Appable'],
     ];
 
-    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE STATE TYPES ARRAY.
     //
     // Existing ids must not shift (generated via auto increment).
     // DO NOT insert before or inbetween existing records.
@@ -114,7 +114,7 @@ class BaseData {
         ['name' => 'visible'],
     ];
 
-    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
     //
     // Existing ids must not shift (generated via auto increment).
     // DO NOT insert before or inbetween existing records.
