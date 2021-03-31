@@ -69,6 +69,13 @@
 		background-color: #e7ebf1;
 		float:right;
 	}
+    .btn.btn-danger {
+        color: white;
+        background: #fd5457;
+    }
+    .btn.btn-danger:hover {
+        background: #fd5457;
+    }
 	.version {
 		display: inline-block;
 		font-size: 14px;
@@ -113,7 +120,7 @@
 		color: white !important;
 	}
 	.logo {
-	    background-image: url(https://nodifidata.com/assets/svg/logo.svg);
+	    background-image: url(<?php  echo URL::to('/assets/svg/logo.svg'); ?>);
 	    width: auto;
 	    height: 40px;
 	    background-repeat: no-repeat;
