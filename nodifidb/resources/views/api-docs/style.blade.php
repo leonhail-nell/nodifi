@@ -6,7 +6,7 @@
 	nodifi color pallette:
 
 	light blue: #01a2ff
-	dark blue: #132639
+	dark blue: #201547
 	yellow: #fecc45;
 
 	info : #01a2ff
@@ -14,7 +14,7 @@
 	warning: #fecc45
 	danger : #ff5252
 
-	text: #132639
+	text: #201547
 
 	bg-light: #f6f8fb
 
@@ -24,7 +24,7 @@
 		font-family: 'Hind Madurai', sans-serif;
 		font-size: 16px;
 		line-height: 1.8;
-		color: #132639;
+		color: #201547;
 	}
 	.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
 		font-family: 'Hind Madurai', sans-serif;
@@ -85,10 +85,10 @@
 		background-color: #f6f8fb !important;
 	}
 	.bg-dark {
-		background-color: #132639 !important;
+		background-color: #201547 !important;
 	}
 	.bg-light a {
-		color: #132639;
+		color: #201547;
 	}
 	.bg-dark a {
 		color: white;
@@ -114,13 +114,13 @@
 	}
 	.logo {
 	    background-image: url(https://nodifidata.com/assets/svg/logo.svg);
-	    width: 100px;
+	    width: auto;
 	    height: 40px;
 	    background-repeat: no-repeat;
 	    background-position: 50%;
 	    background-size: contain;
 	    margin: 0;
-	    margin-left: 15px
+	    margin-left: 0;
 	}
 	.navbar {
 		height: 70px;
@@ -149,7 +149,7 @@
 	code {
 /*
 		background-color: #fecc45;
-		color: #132639;
+		color: #201547;
 */
 	}
 	.nav-link {
