@@ -123,16 +123,6 @@
 			<a class="navbar-brand col-md-3 col-lg-2 mr-0 px-3" href="#" alt="Nodifi">
 				<div class="logo"></div>
 			</a>
-	
-			@if (config('app.env') != 'local')
-				<div class="col-md-3 col-lg-2 px-3">
-					<form action="{{ url('logout') }}" method="POST">
-						{{ csrf_field() }}
-						<button type="submit" class="btn submit-btn-tertiary">Logout</button>
-					</form>
-				</div>
-			@endif
-	
 		</nav>
 	    
 		<div class="container-fluid">
