@@ -10,17 +10,13 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return [
+        return $this->formatRelationships([
             'flow-status' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->flowStatus;
                 },
             ],
             'step' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->step;
                 },
@@ -41,6 +37,6 @@ class Schema extends BaseSchema
             //         return $resource->application;
             //     },
             // ],
-        ];
+        ]);
     }
 }
