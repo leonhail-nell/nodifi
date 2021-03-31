@@ -40,14 +40,25 @@ class QuoteController extends NodifiApiController
             $relationship = $data['resource'];
             $field = $data['field'];
             $callFunction = $data['function'];
+            
+            $primaryType = $application->primaryApplicantType();
 
             switch($relationship)
             {
-                case "occupancies":
                 case "incomes":
-                    $resource = $application->primaryApplicant()->{$relationship}()->get();
+                    if($primaryType == "people")
+                        $resource = $application->primaryApplicant()->{$relationship}()->get();
+                    else
+                        $resource = $application->primaryBusiness()->{$relationship}()->get();
                 break;
-
+                
+                case "occupancies":
+                    if($primaryType != "businesses")
+                        $resource = $application->primaryApplicant()->{$relationship}()->get();
+                    else
+                        $resource = null;
+                break;
+                
                 case "people":
                     $resource = $application->primaryApplicant();
                 break;
@@ -56,8 +67,10 @@ class QuoteController extends NodifiApiController
                     $resource = $application->{$relationship}()->first();
                 break;
             }
+            
+            if(!empty($resource))
+                $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction);
 
-            $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction);
 
         }
 

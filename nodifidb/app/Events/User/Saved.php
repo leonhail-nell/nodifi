@@ -42,12 +42,14 @@ class Saved
 
     private function addDefaultSetting($user)
     {
+        if ($user->userSetting()->exists()) return;
+
         // default
         $setting = [
             'bid' => 0,
             'b2b' => 0,
         ];
 
-        $user->userSetting()->updateOrCreate(['settingable_id' => $user->id], $setting);
+        $user->userSetting()->create($setting);
     }
 }
