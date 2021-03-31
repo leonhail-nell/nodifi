@@ -225,7 +225,6 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(self::CRUD, 'own', Resources::FAM),
             $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read', 'update'], 'own', 'quote-settings'),
-            $this->permissions::search('read', 'all', 'quotes'),
         ]);
 
         return $permissions;

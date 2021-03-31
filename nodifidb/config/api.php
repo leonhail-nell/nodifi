@@ -9,6 +9,7 @@ return [
 
 	'messages' => [
 		'excluded-related' => 'Related data has been excluded. Read more here: ',
+		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 
 	'docs' => [
