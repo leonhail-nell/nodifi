@@ -5,11 +5,11 @@
 
 	nodifi color pallette:
 
-	light blue: #15bef0
+	light blue: #01a2ff
 	dark blue: #132639
 	yellow: #fecc45;
 
-	info : #15bef0
+	info : #01a2ff
 	success : #26de91
 	warning: #fecc45
 	danger : #ff5252
@@ -57,8 +57,8 @@
 		font-weight: bold;
 	}
 	.btn.btn-primary {
-		border-color: #15bef0;
-		background-color: #15bef0;
+		border-color: #01a2ff;
+		background-color: #01a2ff;
 	}
 	.btn.btn-tertiary {
 		border-color: #e7ebf1;
@@ -94,10 +94,10 @@
 		color: white;
 	}
 	a {
-		color: #15bef0;
+		color: #01a2ff;
 	}
 	a:hover {
-		color: #15bef0;
+		color: #01a2ff;
 	}
 	strong {
 		font-weight: 700 !important;
@@ -113,7 +113,7 @@
 		color: white !important;
 	}
 	.logo {
-	    background-image: url(https://nodifi.com.au/assets/svg/logo.svg);
+	    background-image: url(https://nodifidata.com/assets/svg/logo.svg);
 	    width: 100px;
 	    height: 40px;
 	    background-repeat: no-repeat;
@@ -157,7 +157,7 @@
 	    padding: .25rem 1rem .25rem 2rem;
 	}
 	.nav-item.active .nav-link {
-		color: #15bef0;
+		color: #01a2ff;
 	}
 	main {
 		padding-top: 40px;
