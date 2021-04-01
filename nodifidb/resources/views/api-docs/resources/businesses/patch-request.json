@@ -113,9 +113,6 @@
                     "id": "1"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/businesses/1"
         }
     }
 }

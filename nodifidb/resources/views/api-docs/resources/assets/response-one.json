@@ -23,20 +23,12 @@
                 "data":{
                     "type": "addresses",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/address",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/address"
                 }
             },
             "application": {
                 "data": {
                     "type": "applications",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/application"
                 }
             },
             "businesses": {
@@ -49,11 +41,7 @@
                         "type": "businesses",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/businesses",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/businesses"
-                }
+                ]
             },
             "expenses": {
                 "data": [
@@ -65,11 +53,7 @@
                         "type": "expenses",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/expenses",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/expenses"
-                }
+                ]
             },
             "incomes": {
                 "data": [
@@ -81,11 +65,7 @@
                         "type": "incomes",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/incomes",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/incomes"
-                }
+                ]
             },
             "liabilities": {
                 "data": [
@@ -97,11 +77,7 @@
                         "type": "liabilities",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/liabilities",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/liabilities"
-                }
+                ]
             },
             "people": {
                 "data": [
@@ -113,25 +89,14 @@
                         "type": "people",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/people",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/people"
-                }
+                ]
             },
             "kind": {
                 "data": {
                     "type": "kinds",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/assets/1/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/assets/1/kind"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/assets/1"
         }
     }
 }

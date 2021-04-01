@@ -38,6 +38,25 @@ abstract class BaseSchema extends SchemaProvider
         return [];
     }
 
+    protected function formatRelationships($relationships)
+    {
+        foreach($relationships as &$data)
+        {
+            $relationshipsConfig = config('json-api-v1.schema.relationships');
+
+            // * Add links
+            $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
+            $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $relationshipsConfig['show_related'];
+        }
+
+        return $relationships;
+    }
+
+    public function getResourceLinks($resource)
+    {
+        return config('json-api-v1.schema.resource.links') ? parent::getResourceLinks($resource) : null;
+    }
+
     protected function getMessage($type)
     {
         $message = config("api.messages.$type");
