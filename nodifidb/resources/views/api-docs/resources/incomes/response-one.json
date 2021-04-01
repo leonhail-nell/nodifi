@@ -47,10 +47,6 @@
                 "data": {
                     "type": "applications",
                     "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/incomes/1/relationships/application",
-                    "related": "http://tenant.domain.com/api/v1/incomes/1/application"
                 }
             },
             "businesses": {
@@ -63,11 +59,7 @@
                         "type": "businesses",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/incomes/1/relationships/businesses",
-                    "related": "http://tenant.domain.com/api/v1/incomes/1/businesses"
-                }
+                ]
             },
             "people": {
                 "data": [
@@ -79,20 +71,12 @@
                         "type": "people",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/incomes/1/relationships/people",
-                    "related": "http://tenant.domain.com/api/v1/incomes/1/people"
-                }
+                ]
             },
             "address": {
                 "data": {
                     "type": "addresses",
                     "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/incomes/1/relationships/address",
-                    "related": "http://tenant.domain.com/api/v1/incomes/1/address"
                 }
             },
             "assets": {
@@ -105,25 +89,14 @@
                         "type": "assets",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/incomes/1/relationships/assets",
-                    "related": "http://tenant.domain.com/api/v1/incomes/1/assets"
-                }
+                ]
             },
             "kind": {
                 "data": {
                     "type": "kinds",
                     "id": "9-3"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/incomes/1/relationships/kind",
-                    "related": "http://tenant.domain.com/api/v1/incomes/1/kind"
                 }
             }
-        },
-        "links": {
-            "self": "http://tenant.domain.com/api/v1/incomes/1"
         }
     }
 }

@@ -32,22 +32,11 @@
                 "data": {
                     "type": "bids",
                     "id": "5"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/bid-lenders/1/relationships/bid",
-                    "related": "https://tenant.domain.com.au/api/v1/bid-lenders/1/bid"
                 }
             },
             "validations": {
-                "data": [],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/bid-lenders/1/relationships/validations",
-                    "related": "https://tenant.domain.com.au/api/v1/bid-lenders/1/validations"
-                }
+                "data": []
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/bid-lenders/1"
         }
     }
 }
