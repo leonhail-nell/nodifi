@@ -22,6 +22,7 @@ class Adapter extends BaseAdapter
         $relationships = $resource->getRelations()->toArray();
 
         $this->checkRoles($relationships['roles'] ?? null);
+        $this->checkUsername($user);
         $this->checkEmails($user);
     }
 
@@ -34,6 +35,7 @@ class Adapter extends BaseAdapter
         $relationships = $resource->getRelations()->toArray();
 
         $this->checkRoles($relationships['roles'] ?? null);
+        $this->checkUsername($user);
         $this->checkEmails($user);
     }
 
@@ -75,13 +77,22 @@ class Adapter extends BaseAdapter
     
     private function checkEmails($user)
     {
-        $activeUsers = User::where("email", $user->email)
-                            ->where("active", 1)
-                            ->get();
-        
-        if($activeUsers->count() > 1)
+        $activeUsers = User::where("active", 1)
+                            ->pluck('email')->toArray();
+                         
+        if(in_array($user->email,$activeUsers))
         {
             abort(400, "User creation failed. Email must be unique for active users. Hint: deactivate the other user with this email if they no longer require access, or use a different email for this user.");
+        }
+    }
+    
+    private function checkUsername($user)
+    {
+        $activeUsers = User::pluck('username')->toArray();
+                         
+        if(in_array($user->username,$activeUsers))
+        {
+            abort(400, "User creation failed. Username must be unique.");
         }
     }
 
