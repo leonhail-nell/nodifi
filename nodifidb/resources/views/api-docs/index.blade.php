@@ -1,3 +1,8 @@
+@php
+	$tenant_url = $data['tenant-url'];
+	$api_url = $data['api-url'];
+@endphp
+
 <!doctype html>
 <html lang="en">
 
