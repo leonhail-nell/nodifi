@@ -12,9 +12,34 @@ class UsersTableSeeder extends UserSeeder
 
 	    if (config('app.env') === "production") {
 
-		    echo "\nNote: Online Loans UsersTableSeeder only runs on dev env (is for testing only)\n\n";
+		    /**
+			 * note:
+			 * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
+			 * * Roles that are here replace the existing roles the user already has if the seeder is re-run
+			 */
 
-	    	return [];
+	        return array(
+		        
+		        // ON PRODUCTION !!! - we will only ever seed the 1 admin user. 
+		        
+		        // We will then use that user to add other uses via the API (either via Postman or integration)
+		        // We will also remove the passwords from this seeder for the production users below, we will instead add them via the forgot password feature once its tested and working
+
+				// dave
+			
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'dave',
+					'email'    			=> 'dave.longbottom@positivegroup.com.au',
+					'password' 			=> 'ohUG9s*BE5aR',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+	        );
 
         } else {
 
