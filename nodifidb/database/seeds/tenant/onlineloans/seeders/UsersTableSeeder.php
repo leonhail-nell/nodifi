@@ -3,6 +3,7 @@
 namespace Database\Seeds\Tenant\Onlineloans\Seeders;
 
 use Database\Seeds\Tenant\UserSeeder;
+use App\Http\Helpers\TenantUserHelpers;
 
 
 class UsersTableSeeder extends UserSeeder
@@ -23,7 +24,12 @@ class UsersTableSeeder extends UserSeeder
 		        // ON PRODUCTION !!! - we will only ever seed the 1 admin user. 
 		        
 		        // We will then use that user to add other uses via the API (either via Postman or integration)
-		        // We will also remove the passwords from this seeder for the production users below, we will instead add them via the forgot password feature once its tested and working
+		        
+		        // This will create the admin (dave) user with a random password that we'll never know.
+		        
+		        // Once seeded, we can use tha password reset API endpoints to set the password outside of the codebase.
+		        
+		        // Note: Reseeding will not reset the password (this is intended behaviour).
 
 				// dave
 			
@@ -32,7 +38,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'dave',
 					'email'    			=> 'dave.longbottom@positivegroup.com.au',
-					'password' 			=> 'ohUG9s*BE5aR',
+					'password' 			=> TenantUserHelpers::randomPassword(), 
 					'roles'				=> ['5-1', '1-1'], // admin
 					'user_settings'		=> [
 						'bid' => 0,
@@ -40,6 +46,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 	        );
+				
 
         } else {
 
