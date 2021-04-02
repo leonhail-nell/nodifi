@@ -84,7 +84,7 @@ trait EmailData
         $url = preg_replace("(^https?://)", "", $url);   
         $app_url = $protocol .$tenant.'.'.$url."/".$group."/invite-landing?app=". $application->guid . '&token='.$token;
 */
-		$app_url = "TO DO: This needs to be provided in the request, maybe something like: applications?invite[email]=some@email.com&invite[url]=https://some.url.com/som/path";	
+		$app_url = "TO DO: This needs to be provided in the request, maybe something like: applications?invite[email]=some@email.com&invite[url]=https://some.url.com/som/path?app=". $application->guid . '&token='.$token;	
 
 
         $data = [
