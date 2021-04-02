@@ -22,6 +22,8 @@ class Adapter extends BaseAdapter
         $relationships = $resource->getRelations()->toArray();
 
         $this->checkRoles($relationships['roles'] ?? null);
+        $this->checkUsername($user);
+        $this->checkEmails($user);
     }
 
     protected function updating($user, ResourceObject $resource)
@@ -33,6 +35,8 @@ class Adapter extends BaseAdapter
         $relationships = $resource->getRelations()->toArray();
 
         $this->checkRoles($relationships['roles'] ?? null);
+        $this->checkUsername($user);
+        $this->checkEmails($user);
     }
 
     protected function updated(User $user, $resource)
@@ -68,6 +72,27 @@ class Adapter extends BaseAdapter
             if ($roles::unassignable($assignee, $assigners)) {
 				abort(403, "Forbidden action. You do not have authorisation to assign the '$roleName' role (id {$data['id']}).");
             }
+        }
+    }
+    
+    private function checkEmails($user)
+    {
+        $activeUsers = User::where("active", 1)
+                            ->pluck('email')->toArray();
+                         
+        if(in_array($user->email,$activeUsers))
+        {
+            abort(400, "User creation failed. Email must be unique for active users. Hint: deactivate the other user with this email if they no longer require access, or use a different email for this user.");
+        }
+    }
+    
+    private function checkUsername($user)
+    {
+        $activeUsers = User::pluck('username')->toArray();
+                         
+        if(in_array($user->username,$activeUsers))
+        {
+            abort(400, "User creation failed. Username must be unique.");
         }
     }
 

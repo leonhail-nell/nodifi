@@ -212,6 +212,10 @@ return [
 						'url'   => "pagination",
 					],
 					[
+						'label' => "Links",
+						'url'   => "links",
+					],
+					[
 						'label' => "Templates",
 						'url'   => "templates",
 					],

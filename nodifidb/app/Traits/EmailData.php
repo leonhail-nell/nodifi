@@ -37,7 +37,8 @@ trait EmailData
         $data = [
             'user-details' => $user_details,
             'token' => $data->token,
-            'reset-url' => $data->url
+            'reset-url' => $data->url,
+            'tenant' => explode(".", tenant()->domains[0])[0],
         ];
         
         return $data;

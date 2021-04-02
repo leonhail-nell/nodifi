@@ -16,10 +16,6 @@
                 "data": {
                     "type": "applications",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/application",
-                    "related": "https://tenant.domain.com/api/v1/addresses/1/application"
                 }
             },
             "assets": {
@@ -32,11 +28,7 @@
                         "type": "assets",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/assets",
-                    "related": "https://tenant.domain.com/api/v1/addresses/1/assets"
-                }
+                ]
             },
             "businesses": {
                 "data": [
@@ -48,11 +40,7 @@
                         "type": "businesses",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/businesses",
-                    "related": "https://tenant.domain.com/api/v1/addresses/1/businesses"
-                }
+                ]
             },
             "expenses": {
                 "data": [
@@ -64,11 +52,7 @@
                         "type": "expenses",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/expenses",
-                    "related": "https://tenant.domain.com/api/v1/addresses/1/expenses"
-                }
+                ]
             },
             "incomes": {
                 "data": [
@@ -80,12 +64,8 @@
                         "type": "incomes",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/incomes",
-                    "related": "https://tenant.domain.com/api/v1/addresses/1/incomes"
-                }
-            }
+                ]
+            },
             "occupancies": {
                 "data": [
                     {
@@ -96,11 +76,7 @@
                         "type": "occupancies",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/occupancies",
-                    "related": "https://tenant.domain.com/api/v1/addresses/1/occupancies"
-                }
+                ]
             },
             "references": {
                 "data": [
@@ -112,15 +88,7 @@
                         "type": "references",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/addresses/1/relationships/references",
-                    "related": "https://tenant.domain.com/api/v1/addresses/1/references"
-                }
+                ]
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com/api/v1/addresses/1"
-        }
-    }
+
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL;
 
 class ApiDocsController extends Controller
 {
@@ -47,6 +48,8 @@ class ApiDocsController extends Controller
 		    'next-page'		=> self::getNextPage($page),
 		    'prev-page'		=> self::getPrevPage($page),
 		    'values'		=> self::getValues(),
+			'tenant-url'	=> URL::to('/'),
+			'api-url'		=> URL::to('/api/'.config('api.version')),
 	    ];
 
 	    $data['resource'] = $this->getResourceForPage($page);

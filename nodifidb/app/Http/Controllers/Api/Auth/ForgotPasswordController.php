@@ -65,15 +65,18 @@ class ForgotPasswordController extends Controller
             
             if (!empty($user)) {
                 
+                //$body['tenant'] = 
+                
                 $body['email'] = $input['email'];
-                $url = ($input['reset-url']) ? URL::to('password/reset') : null;
+                
+                $url = $input['reset-url'] ? $input['reset-url'] : null;
                 
                 $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
                 $resetPwdData = [
                     "token" => $this->generatePasswordResetToken($user),
                     "user" => $user,
-                    "url" => $url
+                    "url" => $url,
                 ];
                     
                 $body['organisation'] = $organisation;
@@ -88,7 +91,7 @@ class ForgotPasswordController extends Controller
                 $email = new EmailController((object) $emailData);
                 $email->sendMail();
                 
-                $jsonData = array("status"=>"success", "message" => "We have emailed your pasword reset link.");
+                $jsonData = array("status"=>"success", "message" => "We have emailed your password reset link.");
                 $code = 200;
                 
             } else {
