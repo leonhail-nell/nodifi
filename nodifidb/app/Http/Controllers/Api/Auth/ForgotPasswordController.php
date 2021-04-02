@@ -82,11 +82,11 @@ class ForgotPasswordController extends Controller
                 $body['organisation'] = $organisation;
                 
                 $emailData = [
-                        'to' => $input['email'],
-                        'subject' => $organisation . " Password Setup",
-                        'body' =>  $body,
-                        'template' => 'emails/templates/bits/forgot-password'
-                ];
+                    'to' => $user->email,
+                    'subject' => $organisation . " Password Setup",
+                    'body' =>  $this->getForgotPasswordUserEmailBody((object) $resetPwdData),
+                    'template' => 'emails/templates/bits/forgot-password'
+            ];
                 
                 $email = new EmailController((object) $emailData);
                 $email->sendMail();
