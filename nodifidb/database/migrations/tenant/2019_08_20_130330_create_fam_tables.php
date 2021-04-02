@@ -30,7 +30,7 @@ class CreateFamTables extends Migration
             $table->increments('id');
             $table->integer('organisation_id')->unsigned()->nullable();
             $table->string('username', 255)->unique();
-            $table->string('email')->unique();
+            $table->string('email');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password', 255)->nullable();
             $table->rememberToken();
