@@ -29,8 +29,10 @@ class EmailEventSubscriber implements ShouldQueue
         $user = $event->user;
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
+		$to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
+		
         $emailData = [
-            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'to' => $to,
             'subject' => $organisation . " Application Form Completed",
             'body' => $this->getsubmittedAppEmailBody($event, "Salesforce Support"),
             'template' => 'emails/templates/internal/sales-support/completed-flow'
@@ -39,7 +41,11 @@ class EmailEventSubscriber implements ShouldQueue
         $email = new EmailController((object) $emailData);
         $email->sendMail();
 
-        Log::info('LISTEN sendSubmittedAppEmail', ['application: ' . $event->application->guid, 'email: ' . $event->user->email]);
+        Log::info('LISTEN sendSubmittedAppEmail', [
+        	'sent to: '.$to, 
+        	'user: '. $event->application->guid, 
+        	'email: ' . $event->user->email
+        	]);
     }
 
     
@@ -53,9 +59,11 @@ class EmailEventSubscriber implements ShouldQueue
 
         $domain = tenant()->domains;
         $tenant = explode('.', array_pop($domain))[0];
-
+		
+		$to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
+		
         $emailData = [
-            'to' => (config('app.env') == 'testing' || config('app.env') == 'local') ? config('mail.test.address') : $user->email,
+            'to' => $to,
             'subject' => "Welcome to " . ucwords($tenant),
             'body' =>  $this->getInviteApplicantEmailBody($event),
             'template' => 'emails/templates/users/applicant/invite-to-edit',
@@ -64,8 +72,14 @@ class EmailEventSubscriber implements ShouldQueue
         $email = new EmailController((object) $emailData);
         $email->sendMail();
         
-        Log::info('LISTEN sendUsersApplicantInviteToEditEmail' , ['user: '. $event->user->username, 'email: '. $event->user->email]);
-
+        
+        
+        Log::info('LISTEN sendUsersApplicantInviteToEditEmail' , [
+        	'sent to: '.$to, 
+        	'user: '. $event->user->username, 
+        	'email: '. $event->user->email
+        	]);
+			
     }
     
 

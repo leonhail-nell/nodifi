@@ -27,6 +27,7 @@ trait EmailData
     
     public function getForgotPasswordUserEmailBody($data)
     {
+	    
         $user = $data->user;
 
         $user_details = [
@@ -78,9 +79,13 @@ trait EmailData
         $reset = new ResetPasswordController();
         $token = $reset->generatePasswordResetToken($user->email);
 
+/*
         $protocol = stripos($_SERVER['SERVER_PROTOCOL'], 'https') === 0 ? 'https://' : 'http://';
         $url = preg_replace("(^https?://)", "", $url);   
         $app_url = $protocol .$tenant.'.'.$url."/".$group."/invite-landing?app=". $application->guid . '&token='.$token;
+*/
+		$app_url = "TO DO: This needs to be provided in the request, maybe something like: applications?invite[email]=some@email.com&invite[url]=https://some.url.com/som/path";	
+
 
         $data = [
             'title'             => $title,
