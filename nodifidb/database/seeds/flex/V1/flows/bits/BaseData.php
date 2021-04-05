@@ -111,6 +111,107 @@ class BaseData
 			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components.",
 			'config' => 'b2c/flow-3.json',
 		],
+		[
+			'slug' => 'menu-test-1',
+			'description' => "Clone of the b2b-consumer-personal flow. Menu button settings changed to test single toggle.",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'flow-4',
+			'description' => "B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check.",
+			'config' => 'b2c/flow-4.json',
+		],
+		[
+			'slug' => 'flow-3-1',
+			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1).",
+			'config' => 'b2c/flow-3-1.json',
+		],
+		[
+			'slug' => 'flow-4-1',
+			'description' => "B2C flow 4 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Designed to obtain details needed for Equifax credit check. Apply step only has 1 block/component (CallToAction2).",
+			'config' => 'b2c/flow-4-1.json',
+		],
+		[
+			'slug' => 'flow-5-1',
+			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1.",
+			'config' => 'b2c/flow-5-1.json',
+		],
+		[
+			'slug' => 'flow-5',
+			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3.",
+			'config' => 'b2c/flow-5.json',
+		],
+		[
+			'slug' => 'paul-test-6',
+			'description' => "Paul Test. B2B full application for consumer asset loans with Applicant Editor.",
+			'config' => 'test/paul-test-6.json',
+		],
+		[
+			'slug' => 'b2b-commercial-asset',
+			'description' => "B2B full application for commercial asset loans.",
+			'config' => 'b2b/b2b-commercial-asset.json',
+		],
+		[
+			'slug' => 'b2b-commercial-funding',
+			'description' => "B2B full application for commercial business funding loans.",
+			'config' => 'b2b/b2b-commercial-funding.json',
+		],
+		//JOY: Temporarily used the menu-test-1.json for seeder
+		[
+			'slug' => 'quick-quote-1',
+			'description' => "Quick Quote Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'pre-approval-1',
+			'description' => "Pre Approval Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'credit-check-1',
+			'description' => "Credit Check Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'start-quote-1',
+			'description' => "Start Quote Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'tick-n-flick-1',
+			'description' => "Tick n Flick Form",
+			'config' => 'test/menu-test-1.json',
+		],
+		[
+			'slug' => 'scenario-1',
+			'description' => "Scenario Form",
+			'config' => 'test/menu-test-1.json'
+		],
+		[
+			'slug' => 'b2b-consumer-asset-bid',
+			'description' => "B2B full application for consumer asset loans (BID).",
+			'config' => 'b2b/b2b-consumer-asset-bid.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid',
+			'description' => "B2B full application for consumer personal loans (BID).",
+			'config' => 'b2b/b2b-consumer-personal-bid.json',
+		],
+		[
+			'slug' => 'leon-test-1',
+			'description' => "Leon Test. Based off paul test 6. With AppSubmitter1 as final step component",
+			'config' => 'test/leon-test-1.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset',
+			'description' => "B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2b/b2b-commercial-individual-asset.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-funding',
+			'description' => "B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2b/b2b-commercial-individual-funding.json',
+		],
 	];
 
 	public static function flows()

@@ -3,41 +3,34 @@
 namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\Console;
-use App\Http\Helpers\GroupTenantHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\Application;
-use App\Models\Application\Group;
-use App\User;
-use CloudCreativity\LaravelJsonApi\Document\Error;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class Resources
 {
-    protected $groupIds = [];
+    const CORE = ['users', 'roles', 'organisations', 'groups'];
+    const FAM = [
+        'addresses', 'assets', 'boxes',
+        'businesses', 'expenses', 'incomes', 'liabilities',
+        'loans', 'locations', 'occupancies', 'parts',
+        'people', 'purchases', 'references', 'bids', 'bid-lenders',
+        'leads'
+    ];
 
-    public function __construct()
-    {
-        if(request()->user() && isset(request()->user()->groups)) {
-            $this->groupIds = request()->user()->groups()->get()->map(function($item, $key) {
-                return $item->id;
-            })->toArray();
-        }
-    }
+    const FAM_SYSTEM = [
+        'subs', 'user-settings'
+    ];
 
-    private function query($query, $model, $groupIds)
-    {
-        if($model instanceof Application)
-            $query = $query->whereIn('group_id', $groupIds);
-        elseif($model instanceof User)
-            $query = $query->whereHas('groups', function($q) use ($groupIds) { $q->whereIn('group_id', $groupIds); });
-        elseif($model instanceof Group)
-            $query = $query->whereIn('id', $groupIds);
-
-        return $query;
-    }
+    const FAM_REFERENCE = [
+        'fields', 'kinds', 'themes',
+        'validation-rules', 'visas'
+    ];
+    const FLEX = [
+        'blocks', 'components', 'flows',
+        'layouts', 'settings', 'spaces', 'steps', 'subscriptions',
+    ];
 
     static function getConfig($name)
     {
@@ -106,6 +99,15 @@ class Resources
         {
             $exclude = array_merge($exclude, self::getFkFields($name));
             $exclude[] = 'id';
+        }
+
+        // special exclusion
+        if ($name == 'calculations') {
+            foreach ($exclude as $key => $value) {
+                if ($value == 'primary_applicant_id') {
+                    unset($exclude[$key]);
+                }
+            }
         }
 
         $fields = array_filter($fields, function($field) use ($exclude) {
@@ -193,5 +195,33 @@ class Resources
         $records = $resourceClass::whereIn('id', $randomIds)->get()->all();
 
         return $count == 1 ? array_pop($records) : $records;
+    }
+
+    static function filterToLevel($resource, $query)
+    {
+        $authUser = Auth::user();
+        $hasBasePermissions = function ($action, $level = null) use ($resource) {
+            return self::hasBasePermissions($action, $resource, $level);
+        };
+
+        /**
+         * note:
+         * * if user can read all records of a resource, do not filter out
+         */
+        if ($authUser && $authUser->canRead('all', $resource)) {
+            return $query;
+        }
+
+        $class = self::getClass($resource);
+
+        if (method_exists($class, 'filterToLevel')) {
+            $query = $class::filterToLevel($authUser, $query, $hasBasePermissions);
+        }
+
+        return $query ?? null;
+    }
+
+    static function hasBasePermissions($action, $resource, $level = null) {
+        return self::getClass('roles')::basePermissions($action, $resource, $level)->exists();
     }
 }

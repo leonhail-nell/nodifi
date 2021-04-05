@@ -40,7 +40,7 @@ Add this code:
 ],
 ```
 ###3. For Article - Update Article Adapter
-In this file: `/app/JsonApi/V1/Article/Schema.php`
+In this file: `/app/JsonApi/V1/Article/Adapter.php`
 
 
 Add this code:
@@ -173,8 +173,3 @@ $api->resource('articles')->relationships(function ($relation) {
     //...
 })
 ```
-
-
-
-
-

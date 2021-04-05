@@ -9,6 +9,9 @@
 - ## Resources
     - [New Resource Setup](/{{route}}/{{version}}/resources/new)
     - [Reference Resources](/{{route}}/{{version}}/resources/reference)
+    - [Adding a New Field](/{{route}}/{{version}}/new_field)
+- ## Tenants
+    - [Database](/{{route}}/{{version}}/tenants/database)
 - ## JSON API
     - [Resources](/{{route}}/{{version}}/json-api/resources)
     - [Relationships](/{{route}}/{{version}}/json-api/relationships)

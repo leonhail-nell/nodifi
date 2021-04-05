@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Flex\Flow;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redirect;
+use Laravel\Passport\Passport;
 
 class TenantAdminController extends Controller
 {
@@ -52,6 +53,7 @@ class TenantAdminController extends Controller
 
         Artisan::call('tenants:migrate', [
             '--tenants' => [$uuid],
+            '--force' => true,
         ]);
 
         return Redirect::action('TenantAdminController@index');
@@ -66,17 +68,38 @@ class TenantAdminController extends Controller
     {
         $uuid = $request->input('tenant_uuid');
 
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'DatabaseSeeder',
-        ]);
-
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'LocalUserSeeder',
-        ]);
+        $this->seedTenant($uuid);
 
         return Redirect::action('TenantAdminController@index');
+    }
+
+    /**
+     * run seeders for a tenant
+     *
+     * @return Response
+     */
+    public function apiSeed(Request $request)
+    {
+        $uuid = $request->input('tenant_uuid');
+        $className = $request->input('class_name');
+
+		if (is_null($className)) {
+            $response['message'] = "Missing form-data 'class_name'. Cannot seed.";
+        }
+        else if (class_exists($className)) {
+            Artisan::call('tenants:seed', [
+                '--tenants' => [$uuid],
+                '--class' => $className,
+                '--force' => true,
+            ]);
+
+            $response['message'] = "$className successfully seeded!";
+        }
+        else {
+            $response['message'] = "Seeder $className does not exist. Please check name or run composer dump-autoload.";
+        }
+
+        return response()->json($response);
     }
 
     /**
@@ -105,6 +128,7 @@ class TenantAdminController extends Controller
         Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'QuotesTestSeeder',
+            '--force' => true,
         ]);
 
         return Redirect::action('TenantAdminController@index');
@@ -130,7 +154,9 @@ class TenantAdminController extends Controller
 
         $this->refreshAndSeed($uuid);
 
-        return;
+        $response = config('app.env') == 'local' ? [ 'client_secret' => Passport::client()->first()->secret ] : [ 'message' => 'Only available for local environments' ];
+
+        return response()->json($response);
     }
 
     /**
@@ -146,7 +172,8 @@ class TenantAdminController extends Controller
             '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
             '--database' => true,
             '--no-interaction' => true,
-            '--force' => true,
+            // --force : DO NOT USE FORCE on this, you only need --force to bypass production warning prompts, and this command should never be run on production as it will DELETE ALL TENANT DATA
+            // IF for some reason you do want to delete the tenant on production, you should do it via the command line
         ]);
 
         return Redirect::action('TenantAdminController@index');
@@ -159,11 +186,13 @@ class TenantAdminController extends Controller
         Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'FlexSeeder',
+            '--force' => true,
         ]);
 
         Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'FlowSeeder',
+            '--force' => true,
         ]);
 
         // generate flow configs
@@ -192,20 +221,51 @@ class TenantAdminController extends Controller
 
         Artisan::call('tenants:migrate-fresh', [
             '--tenants' => [$id],
+            // --force : DO NOT USE FORCE on this, you only need --force to bypass production warning prompts, and this command should never be run on production as it will DELETE ALL TENANT DATA
+            // IF for some reason you do want to refresh the tenant on production, you should do it via the command line
         ]);
 
         // seed
 
+        $this->seedTenant($id);
+
+		$this->goSetupFlex($id);
+    }
+
+    private function seedTenant($id)
+    {
         Artisan::call('tenants:seed', [
             '--tenants' => [$id],
             '--class' => 'DatabaseSeeder',
+            '--force' => true,
         ]);
 
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$id],
-            '--class' => 'LocalUserSeeder',
-        ]);
+        $domain = $this->getTenantDomain($id);
 
-		$this->goSetupFlex($id);
+		$tenantDatabaseSeederClass = "{$domain}DatabaseSeeder";
+
+		if (class_exists($tenantDatabaseSeederClass)) {
+
+            Artisan::call('tenants:seed', [
+                '--tenants' => [$id],
+                '--class' => $tenantDatabaseSeederClass,
+                '--force' => true,
+            ]);
+        }
+    }
+
+    private function getTenantDomain($id)
+    {
+        $tenant = $this->getTenant($id);
+
+        $domain = array_pop($tenant->domains);
+        $domain = explode('.', $domain)[0];
+        $domain = str_replace('-', '', ucwords($domain, '-'));
+
+        return $domain;
+    }
+
+    private function getTenant($id) {
+        return tenancy()->all($id)->first();
     }
 }

@@ -580,5 +580,53 @@ return [
     'genders' => [
         'Male',
         'Female'
-    ]
+    ],
+    'personal_loan_reasons' => [
+        'Debt Consolidation',
+        'Education',
+        'Funeral Expenses',
+        'Furniture and Appliances',
+        'Home Improvements',
+        'Medical Expenses',
+        'Motor or Leisure Vehicle',
+        'Other',
+        'Solar Energy',
+        'Tax Debt',
+        'Travel Vehicle',
+        'Repairs',
+        'Wedding',
+    ],
+    'residential_situations' => [
+        'Boarder',
+        'Employer Provided',
+        'Living With Parents',
+        'Mortgage - Owner Occupied',
+        'Own Outright',
+        'Renter - Agent',
+        'Renter - Private'
+    ],
+    'application_types' => [
+        'Consumer - Individual',
+        'Consumer - Joint',
+        'Commercial - Company',
+        'Commercial - Partnership',
+        'Commercial - PAYG Chattel Mortgage',
+        'Commercial - Sole Trader',
+        'Commercial - Trust - Individual Trustee',
+        'Commercial - Trust - Company Trustee'
+    ],
+    'loan_types' => [
+        'Asset Finance',
+        'Unsecured Personal Loan',
+        'Property Finance',
+        'Business Funding'
+    ],
+    'forms' => [
+        'Start Quote',
+        'Quick Quote',
+        'Pre-Approval',
+        'Credit Check',
+        'Tick n Flick',
+        'Scenario'
+    ],
 ];

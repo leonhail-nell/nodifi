@@ -29,6 +29,13 @@ class Loan extends Model
         'bank_bsb_number',
         'bank_account_name',
         'bank_account_number',
+        'personal_loan_reason',
+        'requested_broker_fee',
+        'requested_writing_rate',
+        'customer_discount_rate',
+        'quoted_results',
+        'budgeted_payment_amount',
+        'finance_for_business_purposes'
     ];
 
     /**
@@ -50,6 +57,7 @@ class Loan extends Model
         'lead_loan_amount'                 => 'double',
         'client_ideal_repayment'           => 'double',
         'requested_payment_frequency'      => 'string',
+        'budgeted_payment_amount'          => 'double',
         'quoted_lender_selected'           => 'string',
         'quoted_term_months'               => 'string',
         'quoted_monthly_payments'          => 'double',
@@ -68,6 +76,12 @@ class Loan extends Model
         'bank_bsb_number'                  => 'string',
         'bank_account_name'                => 'string',
         'bank_account_number'              => 'string',
+        'personal_loan_reason'             => 'string',
+        'requested_broker_fee'             => 'double',
+        'requested_writing_rate'           => 'decimal:2',
+        'customer_discount_rate'           => 'decimal:2',
+        'quoted_results'                   => 'string',
+        'finance_for_business_purposes'    => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];

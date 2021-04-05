@@ -30,7 +30,6 @@ $factory->define(Person::class, function (Faker $faker) {
         'email'                            => $faker->unique()->safeEmail,
         'primary_country_of_citizenship'   => $faker->country,
         'secondary_country_of_citizenship' => $faker->country,
-        'visa_sub_class_id'                => $faker->ean8,
         'visa_expiry_date'                 => $faker->date(),
         'previous_bankrupt'                => $faker->randomElement(['yes', 'no']),
         'bankruptcy_status'                => $faker->randomElement(['n/a', 'in progress']),
@@ -45,6 +44,7 @@ $factory->define(Person::class, function (Faker $faker) {
         'passport_expiry'                  => $faker->date(),
         'gender'                           => $faker->randomElement(['Male', 'Female']),
         'credit_status'                    => $faker->word,
+        'visa'                             => $faker->ean8
     ];
 });
 

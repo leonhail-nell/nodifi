@@ -71,7 +71,7 @@ return array(
         "field_id" => "7-3", // residential_situation"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "max:255"
+            "rule" => "in:" . implode(',', config('values.residential_situations'))
         ]
     ],
     [

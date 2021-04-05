@@ -1,0 +1,58 @@
+{
+    "data": {
+        "type": "subs",
+        "id": "1",
+        "attributes": {
+            "account-name": "Sample Account",
+            "application-type": "Individual Application",
+            "status": "New",
+            "stage": "Open",
+            "required-loan-amount": 5000,
+            "case-number": "00753878",
+            "case-owner-name": "Sample Case Owner",
+            "settlor-name": "Sample Settlor",
+            "sale-type": "Dealer",
+            "asset-type": "Motor Vehicles",
+            "asset-sub-type": "Sample",
+            "lender": "Macquarie",
+            "loan-reference": "LR 123",
+            "loan-product": "Consumer Loan",
+            "loan-term": "60",
+            "new-used": "New",
+            "vehicle-purchase-price": 5000,
+            "cash-deposit": 1000,
+            "trade-in-amount": 500,
+            "payout-amount": 750,
+            "quoted-bank-fees": 6000,
+            "balloon": 500,
+            "origination-fee": 2500,
+            "regular-monthly-payment": 1000,
+            "requested-payment-frequency": "Monthly",
+            "total-amount-financed": 150000,
+            "base-rate": "5.24",
+            "loan-rate": "6.75",
+            "brokerage-inc-gst": 1500,
+            "settlement-date": null,
+            "case-created-date": null,
+            "approval-date": "2020-02-02",
+            "total-income": 1500000,
+            "total-expenses": 100000,
+            "total-surplus": 50000,
+            "total-assets": 250000,
+            "total-liabilities": 25000,
+            "total-net-position": 3500,
+            "approval-conditions": "Sample Approval Conditions",
+            "settlement-docs-req": "Sample Settlement Docs Required",
+            "created-at": "2021-02-08 03:50:35",
+            "updated-at": "2021-02-08 03:50:35"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

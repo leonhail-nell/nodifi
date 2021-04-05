@@ -5,7 +5,7 @@
         "attributes": {
             "start-date": "2019-08-07",
             "end-date": "2007-11-24",
-            "residential-situation": "Renting",
+            "residential-situation": "Renter - Private",
             "occupancy-situation": "Previous",
             "estimated-term-in-months": 10
         },
@@ -14,35 +14,20 @@
                 "data": {
                     "type": "applications",
                     "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/occupancies/1/relationships/application",
-                    "related": "http://tenant.domain.com/api/v1/occupancies/1/application"
                 }
             },
             "address": {
                 "data": {
                     "type": "addresses",
                     "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/occupancies/1/relationships/address",
-                    "related": "http://tenant.domain.com/api/v1/occupancies/1/address"
                 }
             },
             "person": {
                 "data": {
                     "type": "people",
                     "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/occupancies/1/relationships/person",
-                    "related": "http://tenant.domain.com/api/v1/occupancies/1/person"
                 }
             }
-        },
-        "links": {
-            "self": "http://tenant.domain.com/api/v1/occupancies/1"
         }
     }
 }

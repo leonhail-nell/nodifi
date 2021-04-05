@@ -1,18 +1,24 @@
+@php
+	$tenant_url = $data['tenant-url'];
+	$api_url = $data['api-url'];
+@endphp
+
 <!doctype html>
 <html lang="en">
 
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<title>Dashboard Template · Bootstrap</title>
+	<meta name="robots" content="noindex, nofollow">
 
+	<title>Nodifi - API Docs</title>
 
 	<!-- Bootstrap core CSS -->
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
 
 	<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-	@include('api-docs.style')
+	@include('style')
 
 	<!-- Custom styles for this template -->
 
@@ -24,6 +30,16 @@
 		<a class="navbar-brand col-md-3 col-lg-2 mr-0 px-3" href="#" alt="Nodifi">
 			<div class="logo"></div>
 		</a>
+
+		@if (config('app.env') != 'local')
+			<div class="col-md-3 col-lg-2 px-3">
+				<form action="{{ url('logout') }}" method="POST">
+					{{ csrf_field() }}
+					<button type="submit" class="btn submit-btn-tertiary">Logout</button>
+				</form>
+			</div>
+		@endif
+
 	</nav>
 
 <div class="container-fluid">

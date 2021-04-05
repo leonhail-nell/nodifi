@@ -1,0 +1,138 @@
+<?php
+
+namespace App\Models\Application;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+
+class Lead extends Model
+{
+    protected $fillable = [
+        'application_type',
+        'loan_type',
+        'form',
+        'form_version',
+        'finance_for_business_purposes',
+        'person_1_first_name',
+        'person_1_middle_name',
+        'person_1_last_name',
+        'person_1_email',
+        'person_1_mobile',
+        'person_1_other_phone',
+        'person_1_address_1_street_number',
+        'person_1_address_1_street_name',
+        'person_1_address_1_street_type',
+        'person_1_address_1_suburb',
+        'person_1_address_1_state',
+        'person_1_address_1_postcode',
+        'person_1_address_1_country',
+        'person_1_parent_part_kind_id',
+        'business_1_abn_number',
+        'business_1_gst_registered',
+        'purchase_1_purchase_price',
+        'purchase_1_nvic',
+        'purchase_1_year_of_manufacture',
+        'purchase_1_make',
+        'purchase_1_model',
+        'purchase_1_variant',
+        'notes',
+        'name',
+        'description',
+        'strengths',
+        'concerns',
+    ];
+
+    /**
+     * Primary key type.
+     *
+     * @var string
+     */
+    protected $keyType = 'bigInteger';
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'                               => 'integer',
+        'application_type'                 => 'string',
+        'loan_type'                        => 'string',
+        'form'                             => 'string',
+        'form_version'                     => 'integer',
+        'finance_for_business_purposes'    => 'string',
+        'person_1_first_name'              => 'string',
+        'person_1_middle_name'             => 'string',
+        'person_1_last_name'               => 'string',
+        'person_1_email'                   => 'string',
+        'person_1_mobile'                  => 'string',
+        'person_1_other_phone'             => 'string',
+        'person_1_address_1_street_number' => 'string',
+        'person_1_address_1_street_name'   => 'string',
+        'person_1_address_1_street_type'   => 'string',
+        'person_1_address_1_suburb'        => 'string',
+        'person_1_address_1_state'         => 'string',
+        'person_1_address_1_postcode'      => 'string',
+        'person_1_address_1_country'       => 'string',
+        'person_1_parent_part_kind_id'     => 'string',
+        'business_1_abn_number'            => 'string',
+        'business_1_gst_registered'        => 'string',
+        'purchase_1_purchase_price'        => 'double',
+        'purchase_1_nvic'                  => 'string',
+        'purchase_1_year_of_manufacture'   => 'string',
+        'purchase_1_make'                  => 'string',
+        'purchase_1_model'                 => 'string',
+        'purchase_1_variant'               => 'string',
+        'notes'                            => 'string',
+        'name'                             => 'string',
+        'description'                      => 'string',
+        'strengths'                        => 'string',
+        'concerns'                         => 'string',
+        'created_at'                       => 'datetime',
+        'updated_at'                       => 'datetime',
+    ];
+
+    // default `type`
+    //public $type = 'leads';
+    // base `route`
+    //public $baseRoute = 'leads';
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'lead_id';
+
+    public static function foreignKeyName()
+    {
+        return Lead::FOREIGN_KEY_NAME;
+    }
+
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
+    public function getRelated()
+    {
+        return [
+            'application' => null
+        ];
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
+    /**
+     * Return Application attached
+     */
+
+    public function application()
+    {
+        return $this->belongsTo('\App\Models\Application\Application');
+    }
+
+    public static function createdEvent()
+    {
+        return 'leads.created';
+    }
+}

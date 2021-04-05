@@ -20,7 +20,6 @@ class Person extends Model
         'email',
         'primary_country_of_citizenship',
         'secondary_country_of_citizenship',
-        'visa_sub_class_id',
         'visa_expiry_date',
         'previous_bankrupt',
         'bankruptcy_status',
@@ -35,6 +34,8 @@ class Person extends Model
         'passport_expiry',
         'gender',
         'credit_status',
+        'comprehensive_credit_score',
+        'visa'
     ];
 
     /**
@@ -64,7 +65,6 @@ class Person extends Model
         'email'                                 => 'string',
         'primary_country_of_citizenship'        => 'string',
         'secondary_country_of_citizenship'      => 'string',
-        'visa_sub_class_id'                     => 'integer',
         'visa_expiry_date'                      => 'datetime:Y-m-d',
         'previous_bankrupt'                     => 'string',
         'bankruptcy_status'                     => 'string',
@@ -79,6 +79,8 @@ class Person extends Model
         'passport_expiry'                       => 'datetime:Y-m-d',
         'gender'                                => 'string',
         'credit_status'                         => 'string',
+        'comprehensive_credit_score'            => 'integer',
+        'visa'                                  => 'string',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
     ];
@@ -222,5 +224,13 @@ class Person extends Model
         $kind = $part->kind()->first();
 
         return $kind->name == 'Applicant' && $part->priority == 1;
+    }
+    
+    public function isNonBorrorwer()
+    {
+        $part = $this->parentParts()->first();
+        $kind = $part->kind()->first();
+        
+        return $kind->name == "Non-Borrowing Spouse";
     }
 }

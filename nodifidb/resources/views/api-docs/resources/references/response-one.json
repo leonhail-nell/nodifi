@@ -16,20 +16,12 @@
                 "data": {
                     "type": "applications",
                     "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/references/1/relationships/application",
-                    "related": "http://tenant.domain.com/api/v1/references/1/application"
                 }
             },
             "address": {
                 "data": {
                     "type": "addresses",
                     "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/references/1/relationships/address",
-                    "related": "http://tenant.domain.com/api/v1/references/1/address"
                 }
             },
             "parent-parts": {
@@ -42,25 +34,14 @@
                         "type": "parts",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/references/1/relationships/parent-parts",
-                    "related": "http://tenant.domain.com/api/v1/references/1/parent-parts"
-                }
+                ]
             },
             "kind": {
                 "data": {
                     "type": "kinds",
                     "id": "11-31"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/references/1/relationships/kind",
-                    "related": "http://tenant.domain.com/api/v1/references/1/kind"
                 }
             }
-        },
-        "links": {
-            "self": "http://tenant.domain.com/api/v1/references/1"
         }
     }
 }

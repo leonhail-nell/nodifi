@@ -12,7 +12,22 @@
 		
 		<div class="item-content">
 			
-			<p>Documentation in progress. For now, you can check the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification for hints.</p>
+			<p>Requests will be paginated by default. You will see information about the pagination in the <code>meta</code> object in the response document e.g.</p>
+			
+			<pre><code>
+"meta": {
+    "page": {
+        "current-page": 2,
+        "per-page": 15,
+        "from": 16,
+        "to": 30,
+        "total": 42,
+        "last-page": 3
+    }
+},
+			</code></pre>
+			
+			<p>You can specify the pagination info using the <code>page[size]</code> and <code>page[number]</code> queries e.g. <code>applications?page[size]=30&page[number]=3</code></p>
 			
 		</div>
 	
