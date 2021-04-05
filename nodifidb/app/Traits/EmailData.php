@@ -70,7 +70,7 @@ trait EmailData
     {
         $title = 'Invite to edit - Applicant';
         $domain = tenant()->domains;
-        $url = config('app.web_url');
+        $url = (empty($data->url)) ? config('app.web_url') : $data->url;
         $tenant = explode('.', array_pop($domain))[0];
         $application = $data->application;
         $user = $data->user;
@@ -84,7 +84,7 @@ trait EmailData
         $url = preg_replace("(^https?://)", "", $url);   
         $app_url = $protocol .$tenant.'.'.$url."/".$group."/invite-landing?app=". $application->guid . '&token='.$token;
 */
-		$app_url = "TO DO: This needs to be provided in the request, maybe something like: applications?invite[email]=some@email.com&invite[url]=https://some.url.com/som/path?app=". $application->guid . '&token='.$token;	
+		$app_url = $url."?app=". $application->guid . '&token='.$token;	
 
 
         $data = [

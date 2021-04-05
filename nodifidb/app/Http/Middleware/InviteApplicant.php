@@ -18,9 +18,9 @@ class InviteApplicant
      */
     public function handle($request, Closure $next)
     {
-        if($request->exists('invite')){
+        if($request->exists('run-invite')){
 
-            $param = $request->query('invite');
+            $param = $request->query('run-invite');
             $application = $request->route('record');
             $user = User::where('email', $param['email'])->where('active', 1)->first();
 

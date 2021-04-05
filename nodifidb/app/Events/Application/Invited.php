@@ -8,7 +8,7 @@ use App\User;
 
 class Invited
 {
-    public $user, $application;
+    public $user, $application, $url;
 
     /**
      * Create a new event instance.
@@ -39,6 +39,7 @@ class Invited
 
         $this->application = $application;
         $this->user = $user;
+        $this->url = $param['url'] ?? null;
 
         Log::info('EVENT applicant invited to edit', ['application' => $application, 'user' => $user, 'param' => $param]);
 
