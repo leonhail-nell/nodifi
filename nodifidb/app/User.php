@@ -74,7 +74,8 @@ class User extends Authenticatable
             'groups' => null,
             'roles' => null,
             'organisation' => null,
-            'userSetting' => 'user-setting'
+            'userSetting' => 'user-setting',
+            'quoteSettings' => 'quote-settings',
         ];
     }
 
@@ -139,6 +140,11 @@ class User extends Authenticatable
     public function userSetting()
     {
         return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
+    }
+
+    public function quoteSettings()
+    {
+        return $this->hasMany('\App\Models\Application\QuoteSetting');
     }
 
     public function eventLogs()
