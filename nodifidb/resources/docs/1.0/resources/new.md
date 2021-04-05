@@ -12,61 +12,46 @@ This contains steps on creating a new resource
 
 ## Step 1 - Migration
 
-Create migration for the new resource's database table(s) and relationship(s).
+Create tenant migration for the new resource's database table(s) and relationship(s).
 
 ---
 
-**(Pre-initial Deployment Process)** If the new resource is a tenant resource, add the new resource in either FAM or FLEX migration. Otherwise, please follow the Post Development process below.
-- 2019_08_20_130330_create_fam_tables
-- 2020_06_03_005423_create_flex_tables
+```bash
+php artisan make:migration create_developers_table --path=database\migrations\tenant
+```
+
+Then just add the fields you need. Foreign keys must be dropped in the `down()` function before the table is dropped. Your migration may look something similar to this:
 
 ```php
-// Add something like this in function up()
+...
 Schema::create('developers', function (Blueprint $table) {
     $table->increments('id');
     $table->string('name', 80)->unique();
-    $table->integer('team_lead_id', 30)->nullable();
     $table->boolean('active')->default(true);
     $table->unsignedInteger('role_id');
+    $table->integer('team_lead_id', 30)->nullable();
     $table->timestamps();
 
     $table->foreign('role_id')->references('id')->on('roles');
 });
 
-// Add something like this in function dropForeignKeys()
 Schema::table('developers', function (Blueprint $table) {
     $table->dropForeign(['role_id']);
 });
-
-// Add something like this in function down()
-Schema::dropIfExists('developers');
-```
----
-**(Post Deployment Process)** Create a new migration file for the new resource by running this in your console:
-
-```bash
-php artisan make:migration create_[resource]_table
-```
-
-Then just add the columns you need. Foreign keys must be dropped in the `down()` function before the table is dropped using code similar to this:
-
-```php
-Schema::table('developers', function (Blueprint $table) {
-    $table->dropForeign(['role_id']);
-});
+...
 ```
 
 > {info}
-> If you're generating a migration for all tenants to use please add the following parameter to the command:
->
-> `--path=database\migrations\tenant`
+> For more information on migration,
+
+> See **[link](https://laravel.com/docs/6.x/migrations)**
 
 ---
 
 > {danger}
 > Table Names must be **PLURAL** and underscore delimited.
 >
-> For more info on table/column naming convention, see **[here](https://tenancyforlaravel.com/docs/v2/central-app/#central-domains)**.
+> For more info on table/column naming convention, see **[here](https://laravel.com/docs/6.x/eloquent#eloquent-model-conventions)**.
 
 ---
 
@@ -149,7 +134,7 @@ class Developer extends Model
         return [
             'role'        => null,
             'teamLead'    => 'team-lead',
-            'teamMembers'    => 'team-members',
+            'teamMembers' => 'team-members',
         ];
     }
 
@@ -197,7 +182,7 @@ Add it under the `$resources` variable. It follows this format:
 ```php
 $resources = [
   'model_path' => [
-    'resource-name' => ['model_classname', 'resource_name', 'reference_prefix']
+    'resource-name' => ['model_classname', 'resource_name', 'last_reference_prefix + 1']
   ]
 ];
 
@@ -207,7 +192,7 @@ $resources = [
   // ...
   'App\Models\Application' => [
     // ...
-    'developers' => ['Developer', 'developers', null]
+    'developers' => ['Developer', 'developers', 29]
   ]
 ];
 ```
@@ -217,9 +202,17 @@ $resources = [
 
 ---
 
+<a name="json_api"></a>
+
+## Step 4 - JSON API
+
+If the resource is to be exposed in an API, please refer to **[this](/{{route}}/{{version}}/json-api/resources)**
+
+---
+
 <a name="factory"></a>
 
-## Step 4 - Factory
+## Step 5 - Factory (Optional for now)
 
 Factories are used to generate dummy data. Create a factory file using this code:
 
@@ -282,11 +275,3 @@ $factory->afterCreating(Developer::class, function ($resource) {
 });
 
 ```
-
----
-
-<a name="json_api"></a>
-
-## Step 4 - JSON API
-
-If the resource is to be exposed in an API, please refer to **[this](/{{route}}/{{version}}/json-api/resources)**
