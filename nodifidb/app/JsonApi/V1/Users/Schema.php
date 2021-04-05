@@ -48,6 +48,6 @@ class Schema extends BaseSchema
                     return $resource->quoteSettings;
                 },
             ],
-        ];
+        ]);
     }
 }

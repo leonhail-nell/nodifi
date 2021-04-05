@@ -141,6 +141,6 @@ class Schema extends BaseSchema
                     return $resource->quote()->get();
                 },
             ],
-        ];
+        ]);
     }
 }
