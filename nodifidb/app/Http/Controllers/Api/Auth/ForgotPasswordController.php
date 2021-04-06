@@ -45,7 +45,11 @@ class ForgotPasswordController extends Controller
     public function forgotPassword(Request $request)
     {
         $data = $request->input()['data'];
+        
         $input = $data['attributes'];
+        
+        $query = (array_key_exists("query",$input)) ? $input['query'] : null;
+        
         $rules = array(
             'email' => "required|email",
         );
@@ -81,7 +85,7 @@ class ForgotPasswordController extends Controller
                     'to' => $user->email,
                     'subject' => $organisation . " Password Setup",
                     'body' =>  $this->getForgotPasswordUserEmailBody((object) $resetPwdData),
-                    'template' => $this->getEmailTemplate('forgot.password')
+                    'template' => 'emails/templates/bits/forgot-password'
             ];
                 
                 $email = new EmailController((object) $emailData);

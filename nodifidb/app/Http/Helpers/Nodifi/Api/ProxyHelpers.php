@@ -142,6 +142,13 @@ class ProxyHelpers
 
         return $keys;
     }
+    
+    public static function isNotExclude($column)
+    {
+        $exclude = ['id','user_id','active','created_at','updated_at','owner','name'];
+        
+        return (!in_array($column,$exclude));
+    }
 
     public static function getFieldValue($field,$resource,$callFunction)
     {
