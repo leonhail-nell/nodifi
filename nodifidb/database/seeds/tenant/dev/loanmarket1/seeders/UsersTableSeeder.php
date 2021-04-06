@@ -21,10 +21,27 @@ class UsersTableSeeder extends UserSeeder
 	        return array(
 				[
 					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'loanmarket1.user1',
-					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'nodifi.loanmarket1.user1@loanmarket1.com.au',
 					'password' 			=> 'cw3MHzKN',
+					'roles'				=> ['5-1'], // registered
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'loanmarket1.user2',
+					'email'    			=> 'nodifi.loanmarket1.user2@loanmarket1.com.au',
+					'password' 			=> 'oA|_NA9}',
+					'roles'				=> ['5-1'], // registered
+					'user_settings'		=> [
+						'bid' => 1,
+						'b2b' => 1,
+					]
 				],
 	        );
 	    }
