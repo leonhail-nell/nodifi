@@ -46,7 +46,7 @@ class ValidatorsHelpers
 
     static function getStrictRules($resourceType)
     {
-        $rulesRecords = ValidationRule::strictRules($resourceType);
+        $rulesRecords = ValidationRule::strictRules($resourceType)->get();
 
         $rules = [];
         foreach($rulesRecords as $rule)

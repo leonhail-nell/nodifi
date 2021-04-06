@@ -181,16 +181,15 @@ class User extends Authenticatable
 
     public static function filterToLevel($authUser, $query, $hasBasePermission)
     {
-        if (is_null($authUser))
-        {
+        if (is_null($authUser)) {
+            
             if ($hasBasePermission('read')) {
                 /**
                  * note:
                  * * if ever in the future we'll allow the base role to have access to the users resource
                  * * add that filter here
                  */
-            }
-            else {
+            } else {
                 /**
                  * note:
                  * * because this filterToLevel is also called upon resource creation (e.g. application has a relationship with users),
