@@ -15,7 +15,7 @@ class AddAdditionalFieldsInLeadsTable extends Migration
     {
         Schema::table('leads', function (Blueprint $table) {
             $table->unsignedTinyInteger('expanded')->after('form_version')->nullable();
-            $table->string('person_1_parent_part_kind_id', 30)->after('business_1_gst_registered')->nullable();
+            $table->string('person_1_parent_part_kind_id', 30)->after('person_1_address_1_country')->nullable();
         });
     }
 
