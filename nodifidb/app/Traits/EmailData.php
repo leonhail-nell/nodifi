@@ -86,7 +86,8 @@ trait EmailData
             'url' => $url,
             'tenant' => explode(".", tenant()->domains[0])[0],
             'applicant-details' => [
-                        'email' =>  $user->email
+                        'email' =>  $user->email,
+                        'username' =>  $user->username
                     ]
         ];
         

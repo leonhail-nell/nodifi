@@ -5,9 +5,17 @@
 		<img src="{{ URL::to('/assets/tenant/'.$body['tenant'].'/img/logo.png') }}" style="width:200px; margin-bottom: 26px;">
 	                                              
 		<h1 style="margin-bottom: 10px;">Welcome to Nodifi</h1>
-		<h2 style="margin-bottom: 30px;">Your Finance Application is Ready to Begin</h2>
-		<p>Hello. You have been invited to contribute to your finance application on the Nodifi platform. Please click the button below to get started. The link will expire in 48 hours.</p>
+		<h2>Your Finance Application is Ready to Begin</h2>
+		<p>Hello. You have been invited to contribute to your finance application on the Nodifi platform.<p>
+		<h3>Your Account Details</h3>
+		<p>
+			Username: <strong>{{ $body['applicant-details']['username'] }}</strong>
+			<br>
+			Email: <strong>{{ $body['applicant-details']['email'] }}</strong>
+		</p>
+		<p>Please click the button below to get started. The link will expire in 48 hours.</p>
 		<div>
+			
 			
 		    @if(!isset($body['url'])) 
 			    
