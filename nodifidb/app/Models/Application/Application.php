@@ -94,6 +94,7 @@ class Application extends Model
             'bidLenders'     => 'bid-lenders',
             'leads'          => null,
             'calculation'    => null,
+            'quote'          => null,
         ];
     }
 
@@ -286,6 +287,11 @@ class Application extends Model
     public function calculation()
     {
         return $this->hasOne('\App\Models\Application\Calculation');
+    }
+
+    public function quote()
+    {
+        return $this->morphOne(Quote::class, 'quoteable');
     }
 
     /**

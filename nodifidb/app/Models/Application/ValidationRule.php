@@ -72,10 +72,8 @@ class ValidationRule extends Model
 
     public function scopeStrictRules($query, $resourceType)
     {
-        $tableName = Resources::getTable($resourceType);
-
-        return $query->where([
-            'resource' => $tableName,
+        return self::where([
+            'resource' => $resourceType,
             'strict' => 1,
         ]);
     }

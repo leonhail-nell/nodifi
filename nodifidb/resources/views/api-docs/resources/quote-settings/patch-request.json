@@ -1,0 +1,17 @@
+{
+    "data": {
+        "type": "quote-settings",
+        "id": "1",
+        "attributes": {
+            // see POST request payload
+        },
+        "relationships": {
+            "owner": {
+                "data": {
+                    "type": "users",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

@@ -40,7 +40,14 @@ class Schema extends BaseSchema
                 self::DATA => function () use ($resource) {
                     return $resource->userSetting;
                 },
-            ]
+            ],
+            'quote-settings' => [
+                self::SHOW_SELF => true,
+                self::SHOW_RELATED => true,
+                self::DATA => function () use ($resource) {
+                    return $resource->quoteSettings;
+                },
+            ],
         ]);
     }
 }
