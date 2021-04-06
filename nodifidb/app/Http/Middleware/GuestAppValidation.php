@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAuthorizer;
+use App\Permission;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 
@@ -34,23 +35,24 @@ class GuestAppValidation
             }
 
             if (isset($app)) {
-                $this->validateGuid($app, $request);
+                $this->validateGuid($app, $request, $resourceType);
             }
         }
 
         return $next($request);
     }
 
-    private function validateGuid($app, $request)
+    private function validateGuid($app, $request, $resourceType)
     {
         try
         {
             (new BaseAuthorizer)->authenticate();
 
             $user = Auth::user();
+            $method = strtolower($request->method());
+            $action = Permission::HTTP_METHOD_ACTIONS[$method] ?? null;
 
-            // todo - update to permission key
-            if ($user->hasRoles(['1-1', '2-1', '2-2'])) return;
+            if (is_null($action) || $user->hasPermission($action, $resourceType, 'all')) return;
         }
         catch (\Throwable $th) {
             //throw $th;
