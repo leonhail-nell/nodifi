@@ -17,6 +17,7 @@ class Registered
     public function __construct($user)
     {
         $this->user = $user;
+
         Log::info('EVENT user registered', ['user' => $user]);
     }
 }

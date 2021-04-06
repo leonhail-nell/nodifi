@@ -133,8 +133,6 @@ abstract class TenancyTestCase extends BaseTestCase
     {
         $this->artisan('tenants:seed', ['--tenants' => $tenantId]); // default DatabaseSeeder
 
-        $this->seeders = array_merge($this->seeders, ['LocalUserSeeder']);
-
         foreach($this->seeders as $seeder) {
             $this->artisan('tenants:seed', ['--class' => $seeder, '--tenants' => $tenantId]);
         }

@@ -202,6 +202,16 @@ class BaseData
 			'description' => "Leon Test. Based off paul test 6. With AppSubmitter1 as final step component",
 			'config' => 'test/leon-test-1.json',
 		],
+		[
+			'slug' => 'b2b-commercial-individual-asset',
+			'description' => "B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2b/b2b-commercial-individual-asset.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-funding',
+			'description' => "B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2b/b2b-commercial-individual-funding.json',
+		],
 	];
 
 	public static function flows()

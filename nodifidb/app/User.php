@@ -19,7 +19,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'username', 'email', 'password',
+        'active','username', 'email', 'password',
     ];
 
     /**
@@ -39,6 +39,7 @@ class User extends Authenticatable
     protected $casts = [
         'id'=>'integer',
         'organisation_id'=>'integer',
+        'active'=>'integer',
         'username'=>'string',
         'password'=>'string',
         'email'=>'string',
@@ -73,7 +74,8 @@ class User extends Authenticatable
             'groups' => null,
             'roles' => null,
             'organisation' => null,
-            'userSetting' => 'user-setting'
+            'userSetting' => 'user-setting',
+            'quoteSettings' => 'quote-settings',
         ];
     }
 
@@ -140,6 +142,11 @@ class User extends Authenticatable
         return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
     }
 
+    public function quoteSettings()
+    {
+        return $this->hasMany('\App\Models\Application\QuoteSetting');
+    }
+
     public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
@@ -165,6 +172,11 @@ class User extends Authenticatable
     public function registeredEvent()
     {
         return 'users.registered';
+    }
+    
+    public function forgotPasswordEvent()
+    {
+        return 'users.forgotPassword';
     }
 
     public static function filterToLevel($authUser, $query, $hasBasePermission)

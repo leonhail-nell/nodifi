@@ -85,6 +85,8 @@ return [
         'subs'             => \App\Models\Application\Sub::class,
         'calculations'     => \App\Models\Application\Calculation::class,
         'user-settings'    => \App\Models\Application\UserSetting::class,
+        'quotes'           => \App\Models\Application\Quote::class,
+        'quote-settings'   => \App\Models\Application\QuoteSetting::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
@@ -242,5 +244,19 @@ return [
     |
     */
     'providers' => [],
+
+    /**
+     * Schema Global Configs
+     */
+
+    'schema' => [
+        'resource' => [
+            'links' => false, // by default hide resource link
+        ],
+        'relationships' => [
+            'show_self' => false, // by default, hide self links
+            'show_related' => false, // by default, hide related links
+        ],
+    ],
 
 ];

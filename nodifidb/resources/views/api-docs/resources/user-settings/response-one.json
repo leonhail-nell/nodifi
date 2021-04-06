@@ -11,15 +11,8 @@
                 "data": {
                     "type": "users",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/user-settings/1/relationships/owner",
-                    "related": "https://tenant.domain.com.au/api/v1/user-settings/1/owner"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/user-settings/1"
         }
     }
 }

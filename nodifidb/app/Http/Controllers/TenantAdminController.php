@@ -53,6 +53,7 @@ class TenantAdminController extends Controller
 
         Artisan::call('tenants:migrate', [
             '--tenants' => [$uuid],
+            '--force' => true,
         ]);
 
         return Redirect::action('TenantAdminController@index');
@@ -89,6 +90,7 @@ class TenantAdminController extends Controller
             Artisan::call('tenants:seed', [
                 '--tenants' => [$uuid],
                 '--class' => $className,
+                '--force' => true,
             ]);
 
             $response['message'] = "$className successfully seeded!";
@@ -126,6 +128,7 @@ class TenantAdminController extends Controller
         Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'QuotesTestSeeder',
+            '--force' => true,
         ]);
 
         return Redirect::action('TenantAdminController@index');
@@ -169,7 +172,8 @@ class TenantAdminController extends Controller
             '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
             '--database' => true,
             '--no-interaction' => true,
-            '--force' => true,
+            // --force : DO NOT USE FORCE on this, you only need --force to bypass production warning prompts, and this command should never be run on production as it will DELETE ALL TENANT DATA
+            // IF for some reason you do want to delete the tenant on production, you should do it via the command line
         ]);
 
         return Redirect::action('TenantAdminController@index');
@@ -182,11 +186,13 @@ class TenantAdminController extends Controller
         Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'FlexSeeder',
+            '--force' => true,
         ]);
 
         Artisan::call('tenants:seed', [
             '--tenants' => [$uuid],
             '--class' => 'FlowSeeder',
+            '--force' => true,
         ]);
 
         // generate flow configs
@@ -215,6 +221,8 @@ class TenantAdminController extends Controller
 
         Artisan::call('tenants:migrate-fresh', [
             '--tenants' => [$id],
+            // --force : DO NOT USE FORCE on this, you only need --force to bypass production warning prompts, and this command should never be run on production as it will DELETE ALL TENANT DATA
+            // IF for some reason you do want to refresh the tenant on production, you should do it via the command line
         ]);
 
         // seed
@@ -229,6 +237,7 @@ class TenantAdminController extends Controller
         Artisan::call('tenants:seed', [
             '--tenants' => [$id],
             '--class' => 'DatabaseSeeder',
+            '--force' => true,
         ]);
 
         $domain = $this->getTenantDomain($id);
@@ -240,13 +249,9 @@ class TenantAdminController extends Controller
             Artisan::call('tenants:seed', [
                 '--tenants' => [$id],
                 '--class' => $tenantDatabaseSeederClass,
+                '--force' => true,
             ]);
         }
-
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$id],
-            '--class' => 'LocalUserSeeder',
-        ]);
     }
 
     private function getTenantDomain($id)

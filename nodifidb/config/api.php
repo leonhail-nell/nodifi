@@ -9,6 +9,7 @@ return [
 
 	'messages' => [
 		'excluded-related' => 'Related data has been excluded. Read more here: ',
+		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 
 	'docs' => [
@@ -166,6 +167,12 @@ return [
 				'plural'         => "user-settings",
 				'singular'       => "user-setting",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
+			],
+			[
+				'page'           => 'resource-quote-settings',
+				'plural'         => "quote-settings",
+				'singular'       => "quote-setting",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
 			]
 		],
 
@@ -210,6 +217,10 @@ return [
 					[
 						'label' => "Pagination",
 						'url'   => "pagination",
+					],
+					[
+						'label' => "Links",
+						'url'   => "links",
 					],
 					[
 						'label' => "Templates",
@@ -326,6 +337,10 @@ return [
 					[
 						'label' => "User Settings",
 						'url'   => "resource-user-settings"
+					],
+					[
+						'label' => "Quote Settings",
+						'url'   => "resource-quote-settings"
 					]
 				]
 			],

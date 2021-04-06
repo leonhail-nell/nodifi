@@ -31,15 +31,8 @@
                 "data": {
                     "type": "applications",
                     "id": "121"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/leads/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/leads/1/application"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/leads/1"
         }
     }
 }

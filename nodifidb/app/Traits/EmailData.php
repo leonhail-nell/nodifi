@@ -27,6 +27,12 @@ trait EmailData
                 return 'emails/templates/users/staff/welcome';
                 break;
                 
+            case 'forgot.password':
+
+                return 'emails/templates/users/forgot-password';
+                break;
+            case 'submitted.app.sales':
+                
             // sales-support
                 
             case 'sales-support.completed-flow':
@@ -60,6 +66,25 @@ trait EmailData
         $data = [
             'title' => $title,
             'user-details' => $user_details
+        ];
+        
+        return $data;
+    }
+    
+    public function getForgotPasswordUserEmailBody($data)
+    {
+        $user = $data->user;
+
+        $user_details = [
+            'username' => $user->username,
+            'email' => $user->email,
+        ];
+
+        $data = [
+            'user-details' => $user_details,
+            'token' => $data->token,
+            'reset-url' => $data->url,
+            'tenant' => explode(".", tenant()->domains[0])[0],
         ];
         
         return $data;
