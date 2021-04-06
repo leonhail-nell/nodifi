@@ -1,3 +1,8 @@
+@php
+	$tenant_url = $data['tenant-url'];
+	$api_url = $data['api-url'];
+@endphp
+
 <!doctype html>
 <html lang="en">
 
@@ -13,7 +18,7 @@
 
 	<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-	@include('api-docs.style')
+	@include('style')
 
 	<!-- Custom styles for this template -->
 

@@ -55,7 +55,7 @@ class CreateFlexTables extends Migration
             $table->string('name', 255)->nullable();
             $table->timestamps();
 
-            $table->foreign('flow_id')->references('id')->on("{$this->prefix}flows")->onDelete('cascade');;
+            $table->foreign('flow_id')->references('id')->on("{$this->prefix}flows")->onDelete('cascade');
             $table->foreign('layout_id')->references('id')->on("{$this->prefix}layouts");
         });
 

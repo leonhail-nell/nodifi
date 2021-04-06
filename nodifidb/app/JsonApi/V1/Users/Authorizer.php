@@ -8,6 +8,44 @@ class Authorizer extends BaseAuthorizer
 {
     protected $resourceType = 'users';
 
+    public function index($type, $request)
+    {
+        /**
+         * note:
+         * * allow read of user if bypassed
+         * * additional protection is added in SchemaHelper and the users/Schema itself
+         * * 1) No Attributes are returned
+         * * 2) No relationships are returned
+         * * 3) Only the IDs are exposed
+         */
+        $isBypass = config('auth.bypass');
+
+        if ($isBypass) {
+            return $this->accessible();
+        } else {
+            parent::index($type, $request);
+        }
+    }
+
+    public function read($record, $request)
+    {
+        /**
+         * note:
+         * * allow read of user if bypassed
+         * * additional protection is added in SchemaHelper and the users/Schema itself
+         * * 1) No Attributes are returned
+         * * 2) No relationships are returned
+         */
+        $isBypass = config('auth.bypass');
+
+        if ($isBypass) {
+            return $this->accessible();
+        } else {
+            parent::read($record, $request);
+        }
+    }
+
+
     /**
      * note:
      * * overwrote the parent's function to be able to check record level

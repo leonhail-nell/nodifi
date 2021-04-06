@@ -49,6 +49,54 @@ class DataHelpers
         return implode('-', $str);
     }
     
+    public static function arrayValuesToCase(array $input, string $case) {
+	    
+	    $output = [];
+	    
+	    foreach($input as $key => $value) {
+	    
+		    switch ($case) {
+			    
+			    case "kebab":
+			    	$output[$key] = self::toKebabCase($value);
+			    	break;
+			    case "snake":
+			    	$output[$key] = self::toSnakeCase($value);
+			    	break;
+			    case "title":
+			    	$output[$key] = self::toTitleCase($value);
+			    	break;
+		    }
+	    }
+	    
+	    return $output;
+	    
+    }
+    
+    public static function arrayKeysToCase(array $input, string $case) {
+	    
+	    $output = [];
+	    
+	    foreach($input as $key => $value) {
+	    
+		    switch ($case) {
+			    
+			    case "kebab":
+			    	$output[self::toKebabCase($key)] = $value;
+			    	break;
+			    case "snake":
+			    	$output[self::toSnakeCase($key)] = $value;
+			    	break;
+			    case "title":
+			    	$output[self::toTitleCase($key)] = $value;
+			    	break;
+		    }
+	    }
+	    
+	    return $output;
+	    
+    }
+    
     public static function toKebabCase(string $string)
     {
 	    $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
@@ -62,6 +110,19 @@ class DataHelpers
 	    return $string;
     }
     
+    public static function toSnakeCase(string $string)
+    {
+	    $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
+	    
+	    //Clean up multiple underscores or whitespaces
+	    $string = preg_replace("/[\s_]+/", " ", $string);
+	    
+	    //Convert whitespaces and dash to underscore
+	    $string = preg_replace("/[\s-]/", "_", $string);
+	    
+	    return $string;
+    }
+    
     public static function toTitleCase(string $string)
     {
 	    $string = self::toKebabCase($string);
@@ -71,6 +132,20 @@ class DataHelpers
 	    return $string;
     }
     
+    public static function sanitiseConfirmPasswordPayload($payload)
+    {
+        $dataArray = array();
+        
+        foreach($payload['data']['attributes'] as $key => $data){
+            if($key == "password-confirmation")
+                $key = str_replace("-","_",$key);
+            
+            $dataArray['data']['attributes'][$key] = $data;
+        }
+        
+        return $dataArray;
+    } 
+    
     public static function sanitizePicklistValues(string $string)
     {
         $string = str_replace(" - ", "_", $string);
@@ -79,5 +154,24 @@ class DataHelpers
         
         return $string;
     }
+    
+    public static function readableRandomString($length = 6)
+	{  
+	    $string = '';
+	    $vowels = array("a","e","i","o","u");  
+	    $consonants = array(
+	        'b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 
+	        'n', 'p', 'r', 's', 't', 'v', 'w', 'x', 'y', 'z'
+	    );  
+	
+	    $max = $length / 2;
+	    for ($i = 1; $i <= $max; $i++)
+	    {
+	        $string .= $consonants[rand(0,19)];
+	        $string .= $vowels[rand(0,4)];
+	    }
+	
+	    return $string;
+	}
     
 }

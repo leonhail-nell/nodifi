@@ -1,13 +1,14 @@
 {
 	"flow": {
 	    "redirect": {
-	      "on_complete_flow": "completed-flows/b2b/on-complete/{flow}/{application}",
-	      "on_request_completed_flow": "completed-flows/b2b/completed/{flow}/{application}"
+	      "on-complete-flow": "completed-flows/b2b/on-complete/{flow}/{application}",
+	      "on-request-completed-flow": "completed-flows/b2b/completed/{flow}/{application}"
 	    },
 		"steps": [
 			{
 				"name": "Loan Requirements",
 				"icon": "mdi-file-document-edit-outline",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -86,6 +87,8 @@
 			},
 			{
 				"name": "Roles",
+				"icon": "mdi-account-group",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -165,6 +168,7 @@
 			{
 				"name": "Address History",
 				"icon": "mdi-map-marker",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -244,6 +248,7 @@
 			{
 				"name": "Financial Objects",
 				"icon": "mdi-widgets",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -323,6 +328,7 @@
 			{
 				"name": "References",
 				"icon": "mdi-account-check",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -402,6 +408,18 @@
 			{
 				"name": "Indicative Quote",
 				"icon": "mdi-comment-quote-outline",
+				"can-bypass": 1,
+				"states" : {
+					"enabled": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "allPreviousStepsAreValid",
+								"arguments": null
+							}
+						]
+					}
+				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -472,6 +490,18 @@
 			{
 				"name": "Submit",
 				"icon": "mdi-check-decagram",
+				"can-bypass": 1,
+				"states" : {
+					"enabled": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "allPreviousStepsAreValid",
+								"arguments": null
+							}
+						]
+					}
+				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [

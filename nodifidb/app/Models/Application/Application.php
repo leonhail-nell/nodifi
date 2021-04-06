@@ -94,6 +94,7 @@ class Application extends Model
             'bidLenders'     => 'bid-lenders',
             'leads'          => null,
             'calculation'    => null,
+            'quote'          => null,
         ];
     }
 
@@ -286,6 +287,11 @@ class Application extends Model
     public function calculation()
     {
         return $this->hasOne('\App\Models\Application\Calculation');
+    }
+
+    public function quote()
+    {
+        return $this->morphOne(Quote::class, 'quoteable');
     }
 
     /**
@@ -597,6 +603,11 @@ class Application extends Model
         }
 
         return $total_loan_amount;
+    }
+    
+    public static function invitedEvent()
+    {
+        return 'applications.invited';
     }
 
     public function getlastFlowStep()

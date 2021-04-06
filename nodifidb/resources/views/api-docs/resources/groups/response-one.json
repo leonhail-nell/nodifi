@@ -17,11 +17,7 @@
                         "type": "users",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/users",
-                    "related": "http://tenant.domain.com/api/v1/groups/1/users"
-                }
+                ]
             },
             "applications": {
                 "data": [
@@ -33,25 +29,14 @@
                         "type": "applications",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/applications",
-                    "related": "http://tenant.domain.com/api/v1/groups/1/applications"
-                }
+                ]
             },
             "creator": {
                 "data": {
                     "type": "users",
                     "id": "1"
-                },
-                "links": {
-                    "self": "http://tenant.domain.com/api/v1/groups/1/relationships/creator",
-                    "related": "http://tenant.domain.com/api/v1/groups/1/creator"
                 }
             }
-        },
-        "links": {
-            "self": "http://tenant.domain.com/api/v1/groups/1"
         }
     }
 }

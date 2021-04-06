@@ -51,15 +51,8 @@
                 "data": {
                     "type": "applications",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/subs/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/subs/1/application"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/subs/1"
         }
     }
 }

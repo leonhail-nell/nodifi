@@ -2,11 +2,11 @@
 
 namespace Database\Seeds\Flex\V1\Bits;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
 use Database\Seeds\Flex\V1\Bits\BaseData;
-use App\Models\Flex\Component;
 
-class ComponentsSeeder extends Seeder
+class BaseDataSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -16,11 +16,19 @@ class ComponentsSeeder extends Seeder
     public function run()
     {
     	// IMPORTANT : DO NOT EVER TRUNCATE DATA OR DELETE RECORDS ON PRODUCTION - IDS MAY MISALIGN WITH REFERENCES. See Database\Seeds\Flex\V1\Bits\BaseData for details.
-    	
-        $components = BaseData::COMPONENTS;
 
-        foreach ($components as $component) {
-            (Component::firstOrNew($component))->save();
+        $constants = BaseData::getConstants();
+
+        foreach($constants as $type => $data)
+        {
+            $resource = Resources::getClass($type);
+
+            foreach($data as $record)
+            {
+                $resource::firstOrNew($record)->save();
+            }
         }
+
+        BaseData::setLayoutSpace();
     }
 }

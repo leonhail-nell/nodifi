@@ -6,6 +6,7 @@ use App\Events\FlowStatus\Created as FlowStatusCreated;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
 use App\Events\User\Registered as UserRegistered;
+use App\Events\User\ForgotPassword as UserForgotPassword;
 
 use App\Http\Helpers\EventHelpers;
 use App\Http\Controllers\EventLogController;

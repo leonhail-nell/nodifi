@@ -48,14 +48,17 @@
 
     $title = array();   
 
-    foreach( $pdfData['applicants'] as $applicant) {
+    foreach( $pdfData['applicants']['borrower'] as $applicant) {
         array_push($title, $applicant['firstname']);
     };
 
     if($applicants_count > 1){
         $title = implode(" & ", $title);
     } else {
-        $title = implode("", $title);
+        if( isset($pdfData['applicants']['non-borrower']) )
+            $title = implode(" & ", $title);
+        else
+            $title = implode("", $title);
     }
 
 
@@ -510,12 +513,14 @@
                                     <div>{{$pdfData['loan_preferences']['Preferred Loan Term']}}</div>
                                 </td>
                             </tr>
+                            @if($pdfData['loan_product'] != 'Personal Loan')
                             <tr>
                                 <td>                            
                                     <div class="text-gray"> Balloon Amount </div> 
                                     <div>{{$pdfData['loan_preferences']['Balloon Amount']}}</div>
                                 </td>
                             </tr>
+                            @endif
                             <tr>
                                 <td>                            
                                     <div class="text-gray"> Additional Payments </div> 
@@ -530,17 +535,23 @@
                         <h5>Other Requirements</h5>
                         <table class="tbl-basic">
                             <tr>
-                                <td>                            
-                                    <div class="text-gray"> When do you need the money/vehicle  </div> 
+                                <td>                  
+                                    @if($pdfData['loan_product'] == 'Personal Loan')
+                                        <div class="text-gray"> When do you need the money  </div> 
+                                        @else
+                                        <div class="text-gray"> When do you need the money/vehicle  </div> 
+                                    @endif          
                                     <div>{{ $pdfData['loan_preferences']['When do you need the money/vehicle'] }}</div>
                                 </td>
                             </tr>
-                            <tr>
-                                <td>                            
-                                    <div class="text-gray"> Private sale or dealership sale </div> 
-                                    <div>{{ $pdfData['loan_preferences']["Private sale/dealership sale"] }}</div>
-                                </td>
-                            </tr>
+                            @if($pdfData['loan_product'] != 'Personal Loan')
+                                <tr>
+                                    <td>                            
+                                        <div class="text-gray"> Private sale or dealership sale </div> 
+                                        <div>{{ $pdfData['loan_preferences']["Private sale/dealership sale"] }}</div>
+                                    </td>
+                                </tr>
+                            @endif
                         </table>
                     </div>
                 </td>
@@ -642,8 +653,10 @@
 
         <div class="body-1 px-3">
 
-            <p class="text-blue mb-0">What is a balloon?</p>
-            <p>A balloon payment is a lump sum payment to the lender at the end of a loan term after all regular monthly repayments have been made. This allows you to repay only part of the principal of your loan over its term, reducing your monthly repayments in exchange for owing the lender a lump sum at the end of the loan term. Please be aware that balloon payments will accrue interest for the life of the loan until they are paid in full.</p>
+            @if($pdfData['loan_product'] != 'Personal Loan')                              
+                <p class="text-blue mb-0">What is a balloon?</p>
+                <p>A balloon payment is a lump sum payment to the lender at the end of a loan term after all regular monthly repayments have been made. This allows you to repay only part of the principal of your loan over its term, reducing your monthly repayments in exchange for owing the lender a lump sum at the end of the loan term. Please be aware that balloon payments will accrue interest for the life of the loan until they are paid in full.</p>
+            @endif
 
             <p class="text-blue mb-0">What is a break fee?</p>
             <p>A break fee is a lender charge that may occur when a fixed-rate loan is paid out early, or where additional payments have been made onto the loan outside of the contract amounts. In some circumstances, they may be quite high. Generally speaking, a break fee is payable when the financier's cost of funds has come down since the inception of the loan. Break fees are different from early termination fees and discharge fees.</p>
@@ -690,14 +703,16 @@
                                     {{ $pdfData['full_transparency_p2']['Setup and Risk Fees'] }}
                                 </td>
                             </tr>
-                            <tr>
-                                <td>
-                                    PPSR Fee
-                                </td>
-                                <td>
-                                {{ $pdfData['full_transparency_p2']['PPSR Fee'] }}
-                                </td>
-                            </tr>
+                            @if($pdfData['loan_product'] != 'Personal Loan')
+                                <tr>
+                                    <td>
+                                        PPSR Fee
+                                    </td>
+                                    <td>
+                                    {{ $pdfData['full_transparency_p2']['PPSR Fee'] }}
+                                    </td>
+                                </tr>
+                            @endif
                             <tr>
                                 <td>
                                 <strong class="title-2">Total Bank Fees</strong>
@@ -855,38 +870,38 @@
         </header>
 
         <div class="mb-4"> <!-- Spacer --> </div>
-
-        <table width="100%">
-            <tr>
-                <td class="text-blue">
-                    <div class="pr-3">
-                        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="80px" height="80px" viewBox="0 0 140 140" enable-background="new 0 0 140 140" xml:space="preserve">
-                        <g> <path fill="{{$base_color}}" d="M94.375,23.937h-54.25c-2.688,0-4.875,2.188-4.875,4.875v81.375c0,2.688,2.187,4.877,4.875,4.877h54.25 c2.688,0,4.875-2.188,4.875-4.877V28.812C99.25,26.124,97.063,23.937,94.375,23.937z M97.25,110.188 c0,1.586-1.29,2.877-2.875,2.877h-54.25c-1.585,0-2.875-1.291-2.875-2.877V28.812c0-1.585,1.29-2.875,2.875-2.875h54.25 c1.585,0,2.875,1.29,2.875,2.875V110.188z"/> <path fill="{{$base_color}}" d="M90.501,31.688h-46.5c-0.553,0-1,0.447-1,1v19.374c0,0.553,0.447,1,1,1h46.5c0.554,0,1-0.447,1-1V32.688 C91.501,32.135,91.055,31.688,90.501,31.688z M89.501,51.062h-44.5V33.688h44.5V51.062z"/> <path fill="{{$base_color}}" d="M82.752,45.313c0.553,0,1-0.448,1-1v-3.876c0-0.552-0.447-1-1-1s-1,0.448-1,1v3.876 C81.752,44.864,82.199,45.313,82.752,45.313z"/> <path fill="{{$base_color}}" d="M51.749,66.562h-3.875c-0.553,0-1,0.448-1,1c0,0.553,0.447,1,1,1h3.875c0.553,0,1-0.447,1-1 C52.749,67.01,52.302,66.562,51.749,66.562z"/> <path fill="{{$base_color}}" d="M63.374,66.562H59.5c-0.553,0-1,0.448-1,1c0,0.553,0.447,1,1,1h3.874c0.553,0,1-0.447,1-1 C64.374,67.01,63.927,66.562,63.374,66.562z"/> <path fill="{{$base_color}}" d="M71.125,68.562H75c0.553,0,1-0.447,1-1c0-0.552-0.447-1-1-1h-3.875c-0.553,0-1,0.448-1,1 S70.572,68.562,71.125,68.562z"/> <path fill="{{$base_color}}" d="M86.625,66.562h-3.873c-0.553,0-1,0.448-1,1c0,0.553,0.447,1,1,1h3.873c0.553,0,1-0.447,1-1 C87.625,67.01,87.178,66.562,86.625,66.562z"/> <path fill="{{$base_color}}" d="M51.749,78.188h-3.875c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.875c0.553,0,1-0.446,1-1 C52.749,78.636,52.302,78.188,51.749,78.188z"/> <path fill="{{$base_color}}" d="M63.374,78.188H59.5c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.874c0.553,0,1-0.446,1-1 C64.374,78.636,63.927,78.188,63.374,78.188z"/> <path fill="{{$base_color}}" d="M71.125,80.188H75c0.553,0,1-0.446,1-1c0-0.552-0.447-1-1-1h-3.875c-0.553,0-1,0.448-1,1 C70.125,79.74,70.572,80.188,71.125,80.188z"/> <path fill="{{$base_color}}" d="M86.625,78.188h-3.873c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.873c0.553,0,1-0.446,1-1 C87.625,78.636,87.178,78.188,86.625,78.188z"/> <path fill="{{$base_color}}" d="M51.749,89.813h-3.875c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.875c0.553,0,1-0.446,1-1 C52.749,90.261,52.302,89.813,51.749,89.813z"/> <path fill="{{$base_color}}" d="M63.374,89.813H59.5c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.874c0.553,0,1-0.446,1-1 C64.374,90.261,63.927,89.813,63.374,89.813z"/> <path fill="{{$base_color}}" d="M71.125,91.813H75c0.553,0,1-0.446,1-1c0-0.552-0.447-1-1-1h-3.875c-0.553,0-1,0.448-1,1 C70.125,91.365,70.572,91.813,71.125,91.813z"/> <path fill="{{$base_color}}" d="M86.625,89.813h-3.873c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.873c0.553,0,1-0.446,1-1 C87.625,90.261,87.178,89.813,86.625,89.813z"/> <path fill="{{$base_color}}" d="M51.749,101.438h-3.875c-0.553,0-1,0.447-1,1s0.447,1,1,1h3.875c0.553,0,1-0.447,1-1 C52.749,101.886,52.302,101.438,51.749,101.438z"/> <path fill="{{$base_color}}" d="M63.374,101.438H59.5c-0.553,0-1,0.447-1,1s0.447,1,1,1h3.874c0.553,0,1-0.447,1-1 C64.374,101.886,63.927,101.438,63.374,101.438z"/> <path fill="{{$base_color}}" d="M86.625,101.438h-15.5c-0.553,0-1,0.447-1,1s0.447,1,1,1h15.5c0.553,0,1-0.447,1-1 C87.625,101.886,87.178,101.438,86.625,101.438z"/> </g>
-                        </svg>
-                    </div>
-                </td>
-                <td>
-                    <div class="body-1 text-blue">Purchase & Payment Amount</div>
-                    <div class="body-2 text-bold">{{$pdfData['how_we_calculated']['Purchase & Payout Amount']}}</div>
-                </td>
-                <td>
-                    <div class="px-3 text-bolder dash">__</div>
-                </td>
-                <td>
-                    <div class="body-1 text-blue">Deposit & Trade In Amount</div>
-                    <div class="body-2 text-bold">{{$pdfData['how_we_calculated']['Deposit & Trade in Amount']}}</div>
-                </td>
-                <td>
-                    <div class="px-3 text-bolder dash" style="line-height: 8px;">__</div>
-                    <div class="px-3 text-bolder dash" style="line-height: 8px;">__</div>
-                </td>
-                <td>
-                    <div class="body-1 text-blue">Required Loan Amount</div>
-                    <div class="body-2 text-bold">{{$pdfData['how_we_calculated']['Required Loan Amount']}}</div>
-                </td>
-            </tr>
-        </table> 
-
+        @if($pdfData['loan_product'] != 'Personal Loan')
+            <table width="100%">
+                <tr>
+                    <td class="text-blue">
+                        <div class="pr-3">
+                            <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="80px" height="80px" viewBox="0 0 140 140" enable-background="new 0 0 140 140" xml:space="preserve">
+                            <g> <path fill="{{$base_color}}" d="M94.375,23.937h-54.25c-2.688,0-4.875,2.188-4.875,4.875v81.375c0,2.688,2.187,4.877,4.875,4.877h54.25 c2.688,0,4.875-2.188,4.875-4.877V28.812C99.25,26.124,97.063,23.937,94.375,23.937z M97.25,110.188 c0,1.586-1.29,2.877-2.875,2.877h-54.25c-1.585,0-2.875-1.291-2.875-2.877V28.812c0-1.585,1.29-2.875,2.875-2.875h54.25 c1.585,0,2.875,1.29,2.875,2.875V110.188z"/> <path fill="{{$base_color}}" d="M90.501,31.688h-46.5c-0.553,0-1,0.447-1,1v19.374c0,0.553,0.447,1,1,1h46.5c0.554,0,1-0.447,1-1V32.688 C91.501,32.135,91.055,31.688,90.501,31.688z M89.501,51.062h-44.5V33.688h44.5V51.062z"/> <path fill="{{$base_color}}" d="M82.752,45.313c0.553,0,1-0.448,1-1v-3.876c0-0.552-0.447-1-1-1s-1,0.448-1,1v3.876 C81.752,44.864,82.199,45.313,82.752,45.313z"/> <path fill="{{$base_color}}" d="M51.749,66.562h-3.875c-0.553,0-1,0.448-1,1c0,0.553,0.447,1,1,1h3.875c0.553,0,1-0.447,1-1 C52.749,67.01,52.302,66.562,51.749,66.562z"/> <path fill="{{$base_color}}" d="M63.374,66.562H59.5c-0.553,0-1,0.448-1,1c0,0.553,0.447,1,1,1h3.874c0.553,0,1-0.447,1-1 C64.374,67.01,63.927,66.562,63.374,66.562z"/> <path fill="{{$base_color}}" d="M71.125,68.562H75c0.553,0,1-0.447,1-1c0-0.552-0.447-1-1-1h-3.875c-0.553,0-1,0.448-1,1 S70.572,68.562,71.125,68.562z"/> <path fill="{{$base_color}}" d="M86.625,66.562h-3.873c-0.553,0-1,0.448-1,1c0,0.553,0.447,1,1,1h3.873c0.553,0,1-0.447,1-1 C87.625,67.01,87.178,66.562,86.625,66.562z"/> <path fill="{{$base_color}}" d="M51.749,78.188h-3.875c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.875c0.553,0,1-0.446,1-1 C52.749,78.636,52.302,78.188,51.749,78.188z"/> <path fill="{{$base_color}}" d="M63.374,78.188H59.5c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.874c0.553,0,1-0.446,1-1 C64.374,78.636,63.927,78.188,63.374,78.188z"/> <path fill="{{$base_color}}" d="M71.125,80.188H75c0.553,0,1-0.446,1-1c0-0.552-0.447-1-1-1h-3.875c-0.553,0-1,0.448-1,1 C70.125,79.74,70.572,80.188,71.125,80.188z"/> <path fill="{{$base_color}}" d="M86.625,78.188h-3.873c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.873c0.553,0,1-0.446,1-1 C87.625,78.636,87.178,78.188,86.625,78.188z"/> <path fill="{{$base_color}}" d="M51.749,89.813h-3.875c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.875c0.553,0,1-0.446,1-1 C52.749,90.261,52.302,89.813,51.749,89.813z"/> <path fill="{{$base_color}}" d="M63.374,89.813H59.5c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.874c0.553,0,1-0.446,1-1 C64.374,90.261,63.927,89.813,63.374,89.813z"/> <path fill="{{$base_color}}" d="M71.125,91.813H75c0.553,0,1-0.446,1-1c0-0.552-0.447-1-1-1h-3.875c-0.553,0-1,0.448-1,1 C70.125,91.365,70.572,91.813,71.125,91.813z"/> <path fill="{{$base_color}}" d="M86.625,89.813h-3.873c-0.553,0-1,0.448-1,1c0,0.554,0.447,1,1,1h3.873c0.553,0,1-0.446,1-1 C87.625,90.261,87.178,89.813,86.625,89.813z"/> <path fill="{{$base_color}}" d="M51.749,101.438h-3.875c-0.553,0-1,0.447-1,1s0.447,1,1,1h3.875c0.553,0,1-0.447,1-1 C52.749,101.886,52.302,101.438,51.749,101.438z"/> <path fill="{{$base_color}}" d="M63.374,101.438H59.5c-0.553,0-1,0.447-1,1s0.447,1,1,1h3.874c0.553,0,1-0.447,1-1 C64.374,101.886,63.927,101.438,63.374,101.438z"/> <path fill="{{$base_color}}" d="M86.625,101.438h-15.5c-0.553,0-1,0.447-1,1s0.447,1,1,1h15.5c0.553,0,1-0.447,1-1 C87.625,101.886,87.178,101.438,86.625,101.438z"/> </g>
+                            </svg>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="body-1 text-blue">Purchase & Payment Amount</div>
+                        <div class="body-2 text-bold">{{$pdfData['how_we_calculated']['Purchase & Payout Amount']}}</div>
+                    </td>
+                    <td>
+                        <div class="px-3 text-bolder dash">__</div>
+                    </td>
+                    <td>
+                        <div class="body-1 text-blue">Deposit & Trade In Amount</div>
+                        <div class="body-2 text-bold">{{$pdfData['how_we_calculated']['Deposit & Trade in Amount']}}</div>
+                    </td>
+                    <td>
+                        <div class="px-3 text-bolder dash" style="line-height: 8px;">__</div>
+                        <div class="px-3 text-bolder dash" style="line-height: 8px;">__</div>
+                    </td>
+                    <td>
+                        <div class="body-1 text-blue">Required Loan Amount</div>
+                        <div class="body-2 text-bold">{{$pdfData['how_we_calculated']['Required Loan Amount']}}</div>
+                    </td>
+                </tr>
+            </table> 
+        @endif
         <div class="mb-4"> <!-- Spacer --> </div>
 
         <?php 
@@ -900,7 +915,7 @@
                 "body2" => array(
                     "Preferred supplier type" => $pdfData['how_we_calculated']['Preferred Supplier Type'],
                     "Have found the asset?" => $pdfData['how_we_calculated']['Have found the asset?'],
-                    "Vehicle type preference" => $pdfData['how_we_calculated']['Vehicle Preference Type'],
+                   // "Vehicle type preference" => $pdfData['how_we_calculated']['Vehicle Preference Type'],
                 )
             );
         ?>
@@ -926,28 +941,30 @@
                     </div>
                 </td>
             </tr> 
-            <tr>
-                <td class="box light-gray">
-                    <div class="inner">
-                        <h5 class="mb-1">Asset to fund</h5>
-                        <div class="white pa-1">
-                            <table class="tbl-basic-2 white">
-                                @foreach($summary['body2'] as $key =>  $value)
-                                <tr>
-                                    <td class="text-gray" style="width: 50%; padding:6px;">
-                                        {{ ucwords($key) }}
-                                    </td>
-                                    <td style="width: 40%">
-                                        {{ $value }}
-                                    </td>
-                                    <td style="width: 10%"></td>
-                                </tr>
-                                @endforeach
-                            </table>
+            @if($pdfData['loan_product'] != 'Personal Loan')
+                <tr>
+                    <td class="box light-gray">
+                        <div class="inner">
+                            <h5 class="mb-1">Asset to fund</h5>
+                            <div class="white pa-1">
+                                <table class="tbl-basic-2 white">
+                                    @foreach($summary['body2'] as $key =>  $value)
+                                    <tr>
+                                        <td class="text-gray" style="width: 50%; padding:6px;">
+                                            {{ ucwords($key) }}
+                                        </td>
+                                        <td style="width: 40%">
+                                            {{ $value }}
+                                        </td>
+                                        <td style="width: 10%"></td>
+                                    </tr>
+                                    @endforeach
+                                </table>
+                            </div>
                         </div>
-                    </div>
-                </td>
-            </tr> 
+                    </td>
+                </tr> 
+            @endif
             <tr>
                 <td class="box light-gray">
                     <div class="inner">
@@ -1014,14 +1031,14 @@
         <div class="mb-4"> <!-- Spacer --> </div>
 
         <p class="text-blue body-2">The applicants</p>
-
+            
         <table class="tbl-fancy">
             <tr>
                 <td class="box light-blue" colspan="2">
                     <div class="inner">
                         <h5>Borrowers</h5>
                         <table class="tbl-basic">
-                            @foreach($pdfData['applicants'] as $key =>  $borrower)
+                            @foreach($pdfData['applicants']['borrower'] as $key =>  $borrower)
                             <tr>
                                 <td style="width:18%">
                                     {{ $borrower['firstname'] . ' ' . $borrower['lastname']  }}
@@ -1036,7 +1053,29 @@
                 </td>
             </tr> 
         </table>
-
+        @if(isset($pdfData['applicants']['non-borrower']))
+            <table class="tbl-fancy">
+                <tr>
+                    <td class="box light-blue" colspan="2">
+                        <div class="inner">
+                            <h5>Non-Borrowing Spousing</h5>
+                            <table class="tbl-basic">
+                                @foreach($pdfData['applicants']['non-borrower'] as $key =>  $non_borrower)
+                                <tr>
+                                    <td style="width:18%">
+                                        {{ $non_borrower['firstname'] . ' ' . $non_borrower['lastname']  }}
+                                    </td>
+                                    <td>
+                                        {{ $non_borrower['address'] }}
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </table>
+                        </div>
+                    </td>
+                </tr> 
+            </table>
+        @endif
         <div class="mb-4"> <!-- Spacer --> </div>
 
         <p class="text-blue body-2">Broker details</p>
@@ -1275,6 +1314,7 @@
             </tr> 
         </table>
     </div>
+    
     <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
         <header class="mb-2">
             <div class="overline text-light-blue">{{ $applicants_count == 1 ? 'Borrower Summary' : 'Borrower '. $applicant_index .' Summary'}}</div>
@@ -1286,25 +1326,26 @@
                     <div class="inner">
                         <h5>Employment History</h5>
                         <table class="tbl-basic">
-                            @foreach($borrower['employment_history'] as $employment)
-                                <tr>
-                                    <td>
-                                        @foreach($employment['address'] as $address)
-                                            {{ $address }} <br/>
-                                        @endforeach
-                                        <span class="text-gray">Income Situation: </span>{{ $employment['employment_situation'] }}<br/>
-                                        <span class="text-gray">Role: </span>{{ $employment['job_title'] }}<br/>
-                                        <span class="text-gray">Type: </span>{{ $employment['record_type'] }}<br/>
-                                        <span class="text-gray">Employer Name: </span>{{ $employment['employer_name'] }}<br/>
-                                        <span class="text-gray">Job Status: </span>{{ $employment['employer_job_status'] }}<br/>
-                                        <!-- On Probation: No. -->
-                                    </td>
-                                    <td>          
-                                        From: {{$employment['employment_situation'] == 'Current' ? $employment['start_date'] . ' - Current' : $employment['start_date'] . ' - ' . $employment['end_date'] }}<br/>
-                                        <!-- Status: Primary Employment<br/>
-                                        Employer type: Private -->
-                                    </td>
-                                </tr>
+                            @foreach($borrower['employment_history'] as $employments)
+                                @foreach ($employments as $employment)
+                                    <tr>
+                                        <td>
+                                            {{-- @foreach($employment['address'] as $address)
+                                                {{ $address }} <br/>
+                                            @endforeach --}}
+                                            <span class="text-gray">Income Situation: </span>{{ $employment['employment_situation'] }}<br/>
+                                            <span class="text-gray">Type: </span>{{ $employment['record_type'] }}<br/>
+                                            <span class="text-gray">Employer Name: </span>{{ $employment['employer_name'] }}<br/>
+                                            <!-- On Probation: No. -->
+                                        </td>
+                                        <td>
+                                            <span class="text-gray">From: </span>{{ $employment['from'] }}<br/>          
+                                            <span class="text-gray">Job Status: </span>{{ ($employment['employer_job_status']!=null) ? $employment['employer_job_status'] : "N/A" }}<br/>
+                                            <!-- Status: Primary Employment<br/>
+                                            Employer type: Private -->
+                                        </td>
+                                    </tr>
+                                @endforeach
                             @endforeach
                         </table>
                     </div>
@@ -1312,6 +1353,7 @@
             </tr> 
         </table>
     </div>
+
     @endforeach
 
     <!-- Page 19 -->
@@ -1333,8 +1375,7 @@
 
                         $arr = array(
                             $income['Type'],
-                            $income['Income Situation'],
-                            $income['Ownership'],
+                            $income['Who'],
                             $income['Frequency'],
                             $income['Amount']
                         );
@@ -1352,21 +1393,22 @@
             if($applicants_count > 1){
                 $title = implode(" & ", $title);
             } else {
-                $title = implode("", $title);
+                if( isset($pdfData['applicants']['non-borrower']) )
+                    $title = implode(" & ", $title);
+                else
+                    $title = implode("", $title);
             }
 
             $income = array(
                 "size" => array(
-                    "30%",
-                    "20%",
+                    "50%",
                     "20%",
                     "15%",
                     "15%"
                 ),
                 "header" => array(
                     "Type",
-                    "Details",
-                    "Ownership",
+                    "Who",
                     "Frequency",
                     "Amount",
                 ),
@@ -1405,7 +1447,7 @@
                             </tr>
                             @endforeach
                             <tr>
-                                <td colspan="3">
+                                <td colspan="2">
                                 </td>
                                 <td>
                                     <strong>Monthly total </strong>
@@ -1420,60 +1462,51 @@
             </tr> 
         </table>
 
-        <!-- Expenses -->
+    </div>
+
+    <!-- Page 20 -->
+    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
+    <!-- Expenses -->
         <?php
 
             $body = array();
             $total = '0';
-
-            foreach( $pdfData['expenses'] as $key => $expenses) {
+            $count = 0;
+            $arrs = array();
+        
+            $total = $pdfData['expenses']['Monthly Total'];
+            unset($pdfData['expenses']['Monthly Total']);
+            
+            foreach( $pdfData['expenses'] as $key => $expense) {
                 
-                if($key == '0' || $key != 'Monthly Total'){
-
-                    foreach( $expenses as $expense) {
-
-                        $arr = array(
-                            $expense['Type'],
-                            $expense['Ownership'],
-                            $expense['Frequency'],
-                            $expense['Amount']
-                        );
+                $arr = array(
+                    $expense['Type'],
+                    $expense['Amount']
+                );
     
-                        array_push($body, $arr);
-    
-                    }
-                    
-                } else {
-
-                    $total = $expenses;
-
-                }
-
-            };
+                array_push($body, $arr);
+                
+            }
 
             $expenses = array(
                 "size" => array(
-                    "40%",
-                    "30%",
-                    "15%",
+                    "85%",
                     "15%"
                 ),
                 "header" => array(
                     "Type",
-                    "Ownership",
-                    "Frequency",
                     "Amount",
                 ),
                 "body" => $body
 
             );
 
-        ?>
-        <table class="tbl-fancy">
+            ?>
+            <table class="tbl-fancy">
             <tr>
                 <td colspan="2" class="box light-gray">
                     <div class="inner">
-                        <h5>Household Living Expenses</h5>
+                        <h5>Monthly Household Living Expenses</h5>
                         <table class="tbl-basic">
                             <tr>
                                 @foreach($expenses['header'] as $key => $item)
@@ -1493,9 +1526,7 @@
                             </tr>
                             @endforeach
                             <tr>
-                                <td colspan="2">
-                                </td>
-                                <td>
+                                <td style="text-align: right;">
                                     <strong>Monthly total</strong>
                                 </td>
                                 <td>
@@ -1525,8 +1556,7 @@
 
                         $arr = array(
                             $asset['Type'],
-                            $asset['Details'],
-                            $asset['Ownership'],
+                            $asset['Who'],
                             $asset['Value']
                         );
 
@@ -1541,15 +1571,13 @@
 
             $assets = array(
                 "size" => array(
-                    "30%",
-                    "40%",
-                    "15%",
+                    "60%",
+                    "25%",
                     "15%"
                 ),
                 "header" => array(
                     "Type",
-                    "Details",
-                    "Ownership",
+                    "Who",
                     "Value"
                 ),
                 "body" => $body
@@ -1580,9 +1608,9 @@
                             </tr>
                             @endforeach
                             <tr>
-                                <td colspan="2">
-                                </td>
                                 <td>
+                                </td>
+                                <td style="text-align: right;">
                                     <strong>Total</strong>
                                 </td>
                                 <td>
@@ -1596,145 +1624,104 @@
         </table>
     </div>
 
-
-
-
     <!-- Page 20 -->
-    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
+    
+    <!-- Liabilities -->
+    <?php
 
-        <!-- Liabilities -->
-        <?php
+        $body = array();
+        $owners = array();
+        $total_amount_owing = '0';
+        $total_credit_limit = '0';
+        $total_monthly_payment = '0';
+        
+        foreach( $pdfData['liabilities'] as $key => $liabilities) {
 
-            $body = array();
-            $owners = array();
-            $total = '0';
+            if($key != 'Total Amount Owing' || $key != 'Total Credit Limit' || $key != 'Monthly Total Expense'){
+                
+                if(is_array($liabilities)){
+                    foreach($liabilities as $liability) {                            
+                        $arr = array(
+                            "Type" => $liability['Type'],
+                            "Who" => $liability['Who'],
+                            "Financial Institution" => $liability['Financial Institution'],
+                            "Amount Owing" => $liability['Amount Owing'],
+                            "Credit Limit" => $liability['Credit Limit'],
+                            "Monthly Payment" => $liability['Monthly Payment'],
+                            "TBPO" => $liability['TBPO']
+                        );
 
-            foreach( $pdfData['liabilities'] as $key => $liabilities) {
-
-                array_push($owners, $key);
-
-                if($key != 'Monthly Total'){
-
-                    foreach($liabilities as $liability) {
-                        
-                        $liability["Ownership"] = $key;
-                        if(count($liability) > 3){
-                            $rows = array_chunk($liability, ceil(count($liability)/3),true);
-                            array_push($body, $rows);
-                        } else {
-                            $row[0] = $liability;
-                            array_push($body, $row);
-                        }
-                        
+                        array_push($body, $arr);
                     };
-
-                } else {
-                    $total = $liabilities;
                 }
+                
 
-            };
+            }
 
-            $liabilities = array(
-                "size" => array(
-                    "20%",
-                    "15%",
-                    "20%",
-                    "10%",
-                    "20%",
-                    "15%"
-                ),
-                "body" => $body
-            );
+        };
+        
+        $total_amount_owing = $pdfData['liabilities']['Total Amount Owing'];
+        $total_credit_limit = $pdfData['liabilities']['Total Credit Limit'];
+        $total_monthly_payment = $pdfData['liabilities']['Monthly Total Expense'];
 
-        ?>
-        <table class="tbl-fancy">
-            <tr>
-                <td colspan="2" class="box light-gray">
-                    <div class="inner">
-                        <h5>Liabilities</h5>
-                        
-                        @foreach($liabilities['body'] as $key => $rows)
-                            <table class="tbl-basic mt-1">
-                                @foreach($rows as $row)
-                                    <tr class="no-hr">
-                                        @foreach($row as $key => $value)
-                                            <td style="width: 18%; font-size:12px; padding:2px;" class="text-gray">{{$key}}</td>
-                                            <td style="width: 20%; text-align:left; font-size:12px;">
-                                                {{ $value }}
-                                            </td>
-                                        @endforeach
+        $liabilities = array(
+            "body" => array_chunk($body,10)
+        );
+        
+        $lastKey = array_key_last($liabilities['body']);
+        
+        // dd($liabilities);
+
+    ?>
+    
+    @foreach($liabilities['body'] as $mainKey => $body)
+        <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
+            <table class="tbl-fancy">
+                <tr>
+                    <td colspan="2" class="box light-gray">
+                        <div class="inner">
+                            <h5>Liabilities</h5>
+                            <table class="tbl-basic">
+                                @foreach($body as $key => $item)
+                                    <tr>
+                                        <td colspan="6">
+                                            <span class="text-gray">Type: </span>{{ $item['Type'] }}<br/> 
+                                            <span class="text-gray">Who: </span>{{ $item['Who'] }}<br/>
+                                            <span class="text-gray">Financial Institution: </span>{{ $item['Financial Institution'] }}<br/> 
+                                            <span class="text-gray">TBPO: </span>{{ $item['TBPO'] }}<br/> 
+                                        </td>
+                                        <td colspan="2">
+                                            <span class="text-gray">Amount Owing: </span>{{ $item['Amount Owing'] }}<br/>
+                                            <span class="text-gray">Credit Limit: </span>{{ $item['Credit Limit'] }}<br/>
+                                            <span class="text-gray">Monthly Payment: </span>{{ $item['Monthly Payment'] }}<br/>
+                                        </td>
                                     </tr>
                                 @endforeach
+                                @if($lastKey == $mainKey)
+                                    <tr class="mb-0">
+                                        <td colspan="3">
+                                            <small><strong>Total Amount Owing: </strong>{{$total_amount_owing}}</small>
+                                        </td>
+                                        <td colspan="3" style="text-align: center">
+                                            <small><strong>Total Credit Limit: </strong>{{$total_credit_limit}}</small>
+                                        </td>
+                                        <td colspan="2">
+                                            <small><strong>Monthly Total Expense: </strong>{{$total_monthly_payment}}</small>
+                                        </td>
+                                    </tr>
+                                @endif
                             </table>
-                            <hr class="tbl-line">
-                        @endforeach
-
-                        {{-- @foreach($liabilities['body'] as $key => $row)
-                            <table class="tbl-basic mt-1">
-                                <tr class="no-hr">
-                                    <td style="width: 20%" class="text-gray">Type</td>
-                                    <td style="width:15%">
-                                        {{ $row['Type'] }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Amount Financed</td>
-                                    <td style="width: 10%">
-                                        {{ "$ ".number_format($row['Amount Financed'],2) }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Amount Owing</td>
-                                    <td style="width: 15%">
-                                        {{ "$ ".number_format($row['Amount Owing'],2) }}
-                                    </td>
-                                </tr>
-                                <tr class="no-hr">
-                                    <td style="width: 20%" class="text-gray">Lender</td>
-                                    <td style="width:15%">
-                                        {{ $row['Financial Institution'] }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Credit Limit</td>
-                                    <td style="width: 15%">
-                                        {{ "$ ".number_format($row['Credit Limit'],2) }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Monthly Payment</td>
-                                    <td style="width: 15%">
-                                        {{ "$ ".number_format($row['Monthly Payment'],2) }}
-                                    </td>
-                                </tr>
-                                <tr class="no-hr">
-                                    <td style="width: 20%" class="text-gray">Ownership</td>
-                                    <td style="width:15%">
-                                        {{ $owners[$key] }}
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">Interest Rate</td>
-                                    <td style="width: 10%">
-                                        {{ $row['Interest Rate'] }}%
-                                    </td>
-                                    <td style="width: 20%" class="text-gray">To Be Paid Out?</td>
-                                    <td style="width: 15%">
-                                        {{ $row['Clear From This Account'] }}
-                                    </td>
-                                </tr>
-                            </table>
-                            <hr class="tbl-line">
-                        @endforeach --}}
-
-                        <table class="tbl-basic">
-                            <tr class="no-hr">
-                                <td colspan="4">
-                                </td>
-                                <td style="width: 20%;">
-                                    <strong>Monthly Total</strong>
-                                </td>
-                                <td style="width: 15%;">
-                                    <strong>{{$total}}</strong>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </td>
-            </tr> 
-        </table>
-    </div>
-
+                        </div>
+                    </td>
+                </tr> 
+            </table>
+            @if($lastKey == $mainKey)
+                <div class="text-center mt-0">
+                    <p style="font-size: 12px;">*TBPO means To Be Paid Out. These figures are excluded from the total as these liabilities will be paid out as part of this loan</p>
+                </div>
+            @endif
+        </div>
+    @endforeach
 
     <!-- Page 21 -->
     <div class="document light-blue">
@@ -1824,7 +1811,7 @@
 
             <table class="tbl-fancy">
                 <tr>
-                    @foreach( $pdfData['applicants'] as $key => $borrower)
+                    @foreach( $pdfData['applicants']['borrower'] as $key => $borrower)
                     <td class="box light-blue left pb-2">
                         <div class="inner">
                             <h5 class="mb-2">{{ $borrower['firstname'] . ' ' . $borrower['lastname']  }}</h5>

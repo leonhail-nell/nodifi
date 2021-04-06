@@ -96,17 +96,38 @@ class Flow extends FlexModel
 
             $steps = $flow->steps()->orderBy('index')->get();
 
-            foreach ($steps as $step) {
+            foreach ($steps as $step)
+            {
                 $layout = $step->layout()->first();
+
                 $step_config = [
                     'id' => $step->id,
                     'name' => $step->name,
                     'icon' => $step->icon,
+                    'can-bypass' => $step->can_bypass,
                     'layout' => [
                         'name' => $layout->name,
                         'spaces' => []
                     ]
                 ];
+
+                $states = $step->states()->get();
+
+                foreach($states as $state)
+                {
+                    $stateTypeName = $state->stateType()->first()->name;
+                    $methods = $state->methods()->get();
+
+                    foreach($methods as $method)
+                    {
+                        $methodType = $method->methodType()->first();
+                        $step_config['states'][$stateTypeName]['methods'][] = [
+                            'side' => $methodType->side,
+                            'name' => $methodType->name,
+                            'arguments' => $method->arguments,
+                        ];
+                    }
+                }
 
                 $spaces = $layout->spaces()->get();
 
