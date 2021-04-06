@@ -68,7 +68,6 @@ trait EmailData
     
     public function getInviteApplicantEmailBody($data)
     {
-        $title = 'Invite to edit - Applicant';
         $domain = tenant()->domains;
         $url = (empty($data->url)) ? config('app.web_url') : $data->url;
         $tenant = explode('.', array_pop($domain))[0];
@@ -78,19 +77,14 @@ trait EmailData
         
         $reset = new ResetPasswordController();
         $token = $reset->generatePasswordResetToken($user->email);
-
-/*
-        $protocol = stripos($_SERVER['SERVER_PROTOCOL'], 'https') === 0 ? 'https://' : 'http://';
-        $url = preg_replace("(^https?://)", "", $url);   
-        $app_url = $protocol .$tenant.'.'.$url."/".$group."/invite-landing?app=". $application->guid . '&token='.$token;
-*/
-		$app_url = $url."?app=". $application->guid . '&token='.$token;	
-
+		
+		$url = empty($data->url) ? null : $data->url."?app=". $application->guid . '&token='.$token;	
 
         $data = [
-            'title'             => $title,
-            'guid'              => $application->guid,
-            'app-url'           => $app_url,
+	        'token' => $token,
+            'guid' => $application->guid,
+            'url' => $url,
+            'tenant' => explode(".", tenant()->domains[0])[0],
             'applicant-details' => [
                         'email' =>  $user->email
                     ]
