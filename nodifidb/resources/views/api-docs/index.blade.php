@@ -1,3 +1,8 @@
+@php
+	$tenant_url = $data['tenant-url'];
+	$api_url = $data['api-url'];
+@endphp
+
 <!doctype html>
 <html lang="en">
 
@@ -13,7 +18,7 @@
 
 	<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-	@include('api-docs.style')
+	@include('style')
 
 	<!-- Custom styles for this template -->
 
@@ -25,12 +30,16 @@
 		<a class="navbar-brand col-md-3 col-lg-2 mr-0 px-3" href="#" alt="Nodifi">
 			<div class="logo"></div>
 		</a>
-		<div class="col-md-3 col-lg-2 px-3">
-			<form action="{{ url('logout') }}" method="POST">
-				{{ csrf_field() }}
-				<button type="submit" class="btn submit-btn-tertiary">Logout</button>
-			</form>
-		</div>
+
+		@if (config('app.env') != 'local')
+			<div class="col-md-3 col-lg-2 px-3">
+				<form action="{{ url('logout') }}" method="POST">
+					{{ csrf_field() }}
+					<button type="submit" class="btn submit-btn-tertiary">Logout</button>
+				</form>
+			</div>
+		@endif
+
 	</nav>
 
 <div class="container-fluid">

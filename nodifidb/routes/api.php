@@ -22,8 +22,9 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
-Route::middleware(['env.not.prod', 'internal.only'])->group(function () {
+Route::middleware(['internal.only'])->group(function () {
     Route::post('/tenant-api/refresh', 'TenantAdminController@apiRefresh');
+    Route::post('/tenant-api/seed', 'TenantAdminController@apiSeed');
 });
 
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
@@ -34,6 +35,13 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
     // Auth : Logout
     Route::delete('/api/v1/auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
 
+    // Auth : Forgot Password
+    Route::middleware(['auth.token','auth:api'])->group(function(){
+        Route::post('/api/v1/password/forgot-password', 'Api\Auth\ForgotPasswordController@forgotPassword');
+        Route::post('/api/v1/password/reset', 'Api\Auth\ResetPasswordController@resetPassword');
+        Route::get('/password/reset', 'Api\Auth\ResetPasswordController@showForm')->name('password.reset');
+    });
+
     // Proxies
     if (!Helpers::isCLI()) {
         Route::post('/api/v1/quotes', 'Api\Proxies\Nodifi\QuoteController@run'); // note: the quote proxy is also used via applications resource. See {id}/quote route
@@ -41,7 +49,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         Route::post('/api/v1/abn-lookups', 'Api\Proxies\Nodifi\AbnController@run');
     }
 
-    Route::middleware(['auth.token', 'application.guid', 'users.me', 'guest.app.validation'])->group(function()
+    Route::middleware(['auth.token', 'application.guid', 'users.me', 'guest.app.validation', 'resource.links'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -52,6 +60,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('groups');
                 $relation->hasMany('roles');
                 $relation->hasOne('organisation');
+                $relation->hasOne('user-setting');
             });
 
             $api->resource('roles')->relationships(function ($relation) {
@@ -71,6 +80,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('organisations')->relationships(function ($relation) {
                 $relation->hasMany('themes');
                 $relation->hasMany('users');
+                $relation->hasOne('user-setting');
             })->readOnly();
 
             $api->resource('themes')->relationships(function ($relation) {
@@ -121,6 +131,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('application');
             })->readOnly();
 
+            $api->resource('user-settings')->relationships(function ($relation) {
+                $relation->hasOne('owner');
+            });
+
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
@@ -157,7 +171,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     if (!Helpers::isCLI()) {
                         $applications->get('{id}/quotes', 'Api\Proxies\Nodifi\QuoteController@runFullApp');
                     }
-                })->middleware('app.template', 'resource.calculate');
+                })->middleware('app.template', 'resource.calculate', 'generate.bid');
+
 
                 $api->resource('loans')->relationships(function ($relation) {
                     $relation->hasOne('application');

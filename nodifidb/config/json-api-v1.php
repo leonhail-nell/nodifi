@@ -84,6 +84,7 @@ return [
         'themes'           => \App\Models\Application\Theme::class,
         'subs'             => \App\Models\Application\Sub::class,
         'calculations'     => \App\Models\Application\Calculation::class,
+        'user-settings'    => \App\Models\Application\UserSetting::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
@@ -241,5 +242,19 @@ return [
     |
     */
     'providers' => [],
+
+    /**
+     * Schema Global Configs
+     */
+
+    'schema' => [
+        'resource' => [
+            'links' => false, // by default hide resource link
+        ],
+        'relationships' => [
+            'show_self' => false, // by default, hide self links
+            'show_related' => false, // by default, hide related links
+        ],
+    ],
 
 ];

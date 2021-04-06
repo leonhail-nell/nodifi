@@ -77,23 +77,57 @@ class Flow extends FlexModel
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
+    public function redirect() {
+        return $this->hasOne("$this->modelPath\Redirect");
+    }
+
     public static function configuration($id = null) {
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
 
-        foreach ($flows as $flow) {
+        foreach ($flows as $flow)
+        {
+            $redirect = $flow->redirect()->first();
+
+            $config['flow']['redirect'] = [
+                'on-complete-flow' => $redirect->on_complete_flow ?? null,
+                'on-request-completed-flow'   => $redirect->on_request_completed_flow ?? null,
+            ];
+
             $steps = $flow->steps()->orderBy('index')->get();
 
-            foreach ($steps as $step) {
+            foreach ($steps as $step)
+            {
                 $layout = $step->layout()->first();
+
                 $step_config = [
                     'id' => $step->id,
                     'name' => $step->name,
+                    'icon' => $step->icon,
+                    'can-bypass' => $step->can_bypass,
                     'layout' => [
                         'name' => $layout->name,
                         'spaces' => []
                     ]
                 ];
+
+                $states = $step->states()->get();
+
+                foreach($states as $state)
+                {
+                    $stateTypeName = $state->stateType()->first()->name;
+                    $methods = $state->methods()->get();
+
+                    foreach($methods as $method)
+                    {
+                        $methodType = $method->methodType()->first();
+                        $step_config['states'][$stateTypeName]['methods'][] = [
+                            'side' => $methodType->side,
+                            'name' => $methodType->name,
+                            'arguments' => $method->arguments,
+                        ];
+                    }
+                }
 
                 $spaces = $layout->spaces()->get();
 

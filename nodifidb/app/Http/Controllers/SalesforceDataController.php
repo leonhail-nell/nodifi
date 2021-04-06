@@ -1,0 +1,347 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Salesforce;
+use Illuminate\Http\Request;
+
+use Illuminate\Support\Facades\Log;
+
+ini_set("soap.wsdl_cache_enabled", 0);
+
+class SalesforceDataController extends Controller
+{
+    
+    public static function getBrokerContactFieldList()
+    {
+         return [
+                'sf_object_id' => 'Id',
+                'firstname' => 'Contact_First_Name__c',
+                'lastname' => 'Contact_Last_Name__c',
+                'Email' => 'Contact_Email1__c',
+                'Role' => 'Relationship_Type__c',
+                'connective_broker_id' => 'Partner_Contact_Reference_Number1__c',
+                'phone' => 'Contact_Other_Phone1__c',
+                'mobile' => 'Contact_Mobile1__c',
+                'sf_partner_id' => 'Partner__c',
+            ];
+    }
+
+    public static function fetchBrokerContactById($email)
+    {
+
+        $query_input_data = array(
+            'object' => 'Relationship__c',
+            'fields_list' => self::getBrokerContactFieldList(),
+            'conditions' => [
+                "Active__c = true",
+                "Contact_Email1__c='$email'"
+            ],
+        );
+
+        return self::tryFetchData($query_input_data);
+    }
+    
+    public static function getReferralCompanyContactFieldList()
+    { 
+        return [
+                'salesforce_id' => 'Id',
+			    'email' => 'Contact_Email1__c',
+			    'division' => 'Partner_Name__c',
+			    'first_name' => 'Contact_First_Name__c',
+			    'last_name' => 'Contact_Last_Name__c',
+                'mobile' => 'Contact_Mobile1__c',
+                'sf_nodifi_tenancy' => 'Nodifi_Tenancy__c',
+                'sf_nodifi_role' => 'Nodifi_User_Role__c',
+			    'sf_partner_id' => 'Partner__c',
+                'sf_account_id' => 'Associated_Account__c',
+                'active' => 'Active__c',
+                'mercury_id' => 'Partner_Contact_Reference_Number1__c',
+                'credit_rep_or_employee' => 'Credit_Rep_or_Employee__c',
+                'acr_number' => 'ACR_Number__c',
+                'sf_relationship_type' => 'Relationship_Type__c'
+                ];
+    }
+    
+    public static function fetchReferralCompanyContactById($sf_object_id)
+    {
+        $query_input_data = array(
+            'object' => 'Relationship__c',
+            'fields_list' => self::getReferralCompanyContactFieldList(),
+            'conditions' => [
+                "Id='$sf_object_id'",
+            ],
+        );
+        
+        return self::tryFetchData($query_input_data);
+        
+    }
+    
+    public static function getPartnerFieldList()
+    {
+        return [
+            'id' => 'Id',
+            'name' => 'Name',
+            'legal_entity_name' => 'Legal_Entity_Name__c',
+            'address' => 'Full_Address__c',
+            'credit_auth_type' => 'Credit_Authority_Type__c',
+            'credit_auth_number' => 'Credit_Authority_Number__c',
+            'abn' => 'Partner_ABN1__c',
+            'licensee' => 'Licensee__c',
+            'licensee_name' => 'Licensee_Name__c',
+            'licensee_full_address' => 'Licensee_Full_Address__c',
+            'licensee_acl' => 'Licensee_ACL__c',
+            'licensee_abn' => 'Licensee_ABN__c',
+            'licensee_email' => 'Licensee_Email__c',
+            'branding_color' => 'BrandingColour_Primary__c',
+            'logo_url' => 'LogoURL__c'
+        ];
+    }
+
+    public function fetchPartnerById($partner_id) {
+
+        $query_input_data = array(
+            'object' => 'Partner__c',
+            'fields_list' => self::getPartnerFieldList(),
+            'conditions' => [
+                "Id='$partner_id'",
+            ],
+        );
+
+        return self::tryFetchData($query_input_data);
+
+    }
+    
+    public function fetchLegalEntityName($partner_id)
+    {
+
+        $query_input_data = array(
+            'object' => 'ABN__c',
+            'fields_list' => ['id'=>'Id','name' => 'Name'],
+            'conditions' => [
+                "Id='$partner_id'",
+            ],
+        );
+
+        return self::tryFetchData($query_input_data);
+    }
+    
+    public static function fetchAccountById($sf_account_name_id) {
+        
+        $query_input_data = array(
+            'object' => 'Account',
+            'fields_list' => [
+                'Name',
+            ],
+            'conditions' => [
+                "Id='$sf_account_name_id'",
+            ],
+        );
+        
+        return self::tryFetchData($query_input_data);
+        
+    }
+    
+    public static function generateQueryString($query_input_data)
+    {
+        $object = $query_input_data['object'];
+        $fields_list = $query_input_data['fields_list'];
+        $conditions = $query_input_data['conditions'];
+        $query_string = '';
+        $n = 0;
+        foreach ($fields_list as $field)
+        {
+            if ($n === 0)
+            {
+                $query_string .= $field;
+            } else
+            {
+                $query_string .= ', ' . $field;
+            }
+            $n++;
+        }
+        $n = 0;
+
+
+        $condition_string = '';
+        if (!empty($conditions))
+        {
+            foreach ($conditions as $condition)
+            {
+                if ($n === 0)
+                {
+                    $condition_string .= $condition;
+                } else
+                {
+                    $condition_string .= " AND " . $condition;
+                }
+                $n++;
+            }
+        }
+        if (!empty($condition_string))
+        {
+            $query_string = "SELECT $query_string FROM $object WHERE $condition_string";
+        } else
+        {
+            $query_string = "SELECT $query_string FROM $object";
+        }
+        return $query_string;
+    }
+    
+    public function queryRecords($query_input_data)
+    {
+        $return_data = [];
+        $mapping = $query_input_data['fields_list'];
+        $query_input_data['conditions']['additional'] = '';
+        $query_input_data['fields_list']['extra_created_date'] = 'CreatedDate';
+
+
+        $repeat = true;
+        $all_info = [];
+        $start_created_date = '2010-01-01T01:46:49.000Z';  //initial created_date: all records were created after 2010;
+        $n = 1;
+
+        $max_fetch = 10;  //set max_fetch to avoid excessive API calls; It's a maximum of 10*2000 = 20000 records
+        while ($repeat && $n < $max_fetch)
+        {
+
+            //following Workaround for Offset 2000 limit on SOQL Query: https://help.salesforce.com/articleView?id=000232691&type=1
+            $query_input_data['conditions']['additional'] = "CreatedDate > $start_created_date ORDER BY CreatedDate LIMIT 2000";
+            $fetched_info = self::tryFetchData($query_input_data);
+
+            if (!empty($fetched_info))
+            {
+                foreach ($fetched_info as $r)
+                {
+                    $new_row = [];
+                    foreach ($mapping as $key => $map)
+                    {
+                        if (isset($r->$map))
+                        {
+                            $new_row[$key] = $r->$map;
+                        } else
+                        {
+                            $new_row[$key] = null;
+                        }
+                    }
+                    $return_data[] = $new_row;
+                }
+
+                $last_record = $fetched_info[count($fetched_info) - 1];
+                $start_created_date = $last_record->CreatedDate;
+                if (count($fetched_info) < 2000)
+                {
+                    $repeat = false;
+                }
+            } else
+            {
+                $repeat = false;
+            }
+            $n++;
+        }
+        return $return_data;
+    }
+    
+    public static function tryFetchData($query_input_data)
+    {
+        $query_string = self::generateQueryString($query_input_data);
+        
+        try
+        {
+            $result = Salesforce::Query(sprintf($query_string));
+            if (!empty($result->records[0]))
+            {
+                Log::info('Complete Fetch Data From Salesforce: '.$query_string);
+                return $result->records;
+            } else
+            {
+                Log::info('Failed to Fetch Data From Salesforce: '.$query_string);
+                return false;
+            }
+        } catch (Exception $e)
+        {
+            Log::info('Exception Error: Fetch Salesforce Data Error (QUERY: '.$query_string.')'.$e->getMessage());
+            return false;
+        }
+    }
+    
+    private function getUserInfo()
+    {
+        $user_data = [];
+        $query_input_data = array(
+            'object' => 'User',
+            'fields_list' => [
+                'sf_object_id' => 'Id',
+                'firstname' => 'FirstName',
+                'lastname' => 'LastName',
+                'email' => 'Email',
+                'division' => 'Division',
+                'phone' => 'Phone',
+                'mobile' => 'MobilePhone',
+            ],
+            'conditions' => [
+                "IsActive=true",
+            ],
+        );
+
+        $user_data = $this->queryRecords($query_input_data);
+        
+        foreach($user_data as $key => $user)
+        {
+            if(!empty($user['firstname']) && !empty($user['lastname']))
+            {
+                $user_data[$key]['name'] = $user['firstname'] . " " . $user['lastname'];
+            }
+            else
+            {
+                $user_data[$key]['name'] = "";
+            }
+        }
+        return $user_data;
+    }
+    
+    private function go($data, $title) {
+	    
+	    // if (Auth::user()->hasRole("admin")) {
+		    
+		    $title = explode('->', $title);
+	        $title = implode('<span style="color:#22c0f1; font-weight:bold; letter-spacing:-0.15em; display:inline-block; padding:0 5px;">-></span>', $title);
+	       
+	        echo '<html><head><link rel="stylesheet" type="text/css" href="'.URL::asset(config('settings.style')).'" /></head>';
+	       
+	        echo '<body><div class="container">';
+	        
+	        echo '<div class="row">';
+	        echo '<div class="col-xs-12 col-md-8">';
+	        echo '<h3>Salesforce API Test</h3>';
+	        echo "API User: <strong>".Config("salesforce.username")."</strong>";
+	        echo '<br>';
+	        echo "Processing Platform: <strong>".Config("app.processing_platform")."</strong>";
+	        echo '</div>';
+	        
+	        
+	        echo '<div class="row">';
+	        echo '<div class="col-xs-12 col-md-8">';
+	       
+	        echo '<h4><strong>'.$title.'</strong></h4>';
+	        echo '<pre><code style="color:#aaa;">';
+	        echo implode('</span>[<span style="color:black;" >', explode('[', implode('</span>] =><span style="color:#0599d6;">', explode('] =>', print_r($data, true))))).'</span>';
+	        echo '</code></pre>';
+	       
+	        echo '</div><div class="col-xs-12 col-md-4">';
+	        echo '<h4><strong>Test Routes</strong></h4>';
+	        echo '<pre><code style="color:#aaa;">';
+	        echo '<ol style="margin-top:10px;">';
+			echo "<li style='margin-top:10px;'><a href='/salesforce-api-test/'>home (no test)</a></li>";
+	        echo "";
+	        echo '</ol>';
+	        echo '</code></pre>';
+	        echo '</div>';
+	        echo '</div></div></div></body></html>';
+		    
+		// } else {
+			
+        // 	dd("Error: authenticated user '".Auth::user()->name."' does not have permissions to access this url");
+		// }
+	}
+}

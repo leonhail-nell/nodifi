@@ -1,8 +1,14 @@
 {
 	"flow": {
+	    "redirect": {
+	      "on-complete-flow": "completed-flows/b2b/on-complete/{flow}/{application}",
+	      "on-request-completed-flow": "completed-flows/b2b/completed/{flow}/{application}"
+	    },
 		"steps": [
 			{
 				"name": "Preferences and Priorities",
+				"icon": "mdi-scale-balance",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -81,6 +87,8 @@
 			},
 			{
 				"name": "Loan Requirements",
+				"icon": "mdi-file-document-edit-outline",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -159,6 +167,8 @@
 			},
 			{
 				"name": "Applicants",
+				"icon": "mdi-account-group",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -237,6 +247,8 @@
 			},
 			{
 				"name": "Address History",
+				"icon": "mdi-map-marker",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -315,6 +327,8 @@
 			},
 			{
 				"name": "Financial Objects",
+				"icon": "mdi-widgets",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -393,6 +407,8 @@
 			},
 			{
 				"name": "References",
+				"icon": "mdi-account-check",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -470,85 +486,9 @@
 				}
 			},
 			{
-				"name": "Direct Debit",
-				"layout": {
-					"name": "LeftSideBar1",
-					"spaces": [
-						{
-							"name": "Header",
-							"blocks": [{
-								"component": {
-									"name": "Header1"
-								},
-								"subscriptions": [],
-								"settings": [
-									{
-										"name": "showLeftSideBarToggleButton",
-										"value": 1,
-										"context": "component"
-									}
-								]
-							}]
-						},
-						{
-							"name": "Footer",
-							"blocks": [{
-								"component": {
-									"name": "Footer1"
-								},
-								"subscriptions": [],
-								"settings": []
-							}]
-						},
-						{
-							"name": "Page",
-							"blocks": [
-								{
-									"component": {
-										"name": "StepHeader1"
-									},
-									"subscriptions": [],
-									"settings": []
-								},
-								{
-									"component": {
-										"name": "DirectDebitEditor1"
-									},
-									"subscriptions": [
-										"Stepable"
-									],
-									"settings": []
-								},
-								{
-									"component": {
-										"name": "StepIncrementer1"
-									},
-									"subscriptions": [
-										"Navable"
-									],
-									"settings": []
-								}
-							]
-						},
-						{
-							"name": "LeftSideBar",
-							"blocks": [
-								{
-									"component": {
-										"name": "StepSelector1"
-									},
-									"subscriptions": [
-										"Navable"
-									],
-									"settings": []
-								}
-							]
-						}
-					]
-				}
-			},
-			{
 				"name": "Lender Options",
+				"icon": "mdi-routes",
+				"can-bypass": 1,
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -627,6 +567,19 @@
 			},
 			{
 				"name": "Submit",
+				"icon": "mdi-check-decagram",
+				"can-bypass": 1,
+				"states" : {
+					"enabled": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "allPreviousStepsAreValid",
+								"arguments": null
+							}
+						]
+					}
+				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -668,7 +621,7 @@
 								},
 								{
 									"component": {
-										"name": "ReferenceEditor1"
+										"name": "AppSubmitter1"
 									},
 									"subscriptions": [
 										"Stepable"

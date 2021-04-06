@@ -2,10 +2,9 @@
 
 namespace Database\Seeds\Flex\V1\Bits;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Layout;
 use App\Models\Flex\Space;
-use App\Models\Flex\Component;
-use App\Models\Flex\Subscription;
 
 class BaseData {
 
@@ -89,9 +88,10 @@ class BaseData {
         ['name' => 'QuoteToolBid1'],
         ['name' => 'LenderOptionsBid1'],
         ['name' => 'AppSubmitter1'],
+        ['name' => 'ApplicantEditor2'],
     ];
 
-    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
     //
     // Existing ids must not shift (generated via auto increment).
     // DO NOT insert before or inbetween existing records.
@@ -103,36 +103,37 @@ class BaseData {
         ['name' => 'Appable'],
     ];
 
-    static function layout($idx)
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE STATE TYPES ARRAY.
+    //
+    // Existing ids must not shift (generated via auto increment).
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+
+    const STATE_TYPES = [
+        ['name' => 'enabled'],
+        ['name' => 'visible'],
+    ];
+
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
+    //
+    // Existing ids must not shift (generated via auto increment).
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+
+    const METHOD_TYPES = [
+        [ 'side' => 'client', 'name' => 'allPreviousStepsAreValid' ],
+    ];
+
+    static function getConstants()
     {
-        if (is_null($idx)) return null;
-
-        $name = SELF::LAYOUTS[$idx]['name'];
-        return Layout::where('name', $name)->first();
-    }
-
-    static function space($idx)
-    {
-        if (is_null($idx)) return null;
-
-        $name = SELF::SPACES[$idx]['name'];
-        return Space::where('name', $name)->first();
-    }
-
-    static function component($idx)
-    {
-        if (is_null($idx)) return null;
-
-        $name = SELF::COMPONENTS[$idx]['name'];
-        return Component::where('name', $name)->first();
-    }
-
-    static function subscription($idx)
-    {
-        if (is_null($idx)) return null;
-
-        $name = SELF::SUBSCRIPTIONS[$idx]['name'];
-        return Subscription::where('name', $name)->first();
+        return [
+            'components' => SELF::COMPONENTS,
+            'layouts' => SELF::LAYOUTS,
+            'spaces' => SELF::SPACES,
+            'subscriptions' => SELF::SUBSCRIPTIONS,
+            'state-types' => SELF::STATE_TYPES,
+            'method-types' => SELF::METHOD_TYPES,
+        ];
     }
 
     static function setLayoutSpace()

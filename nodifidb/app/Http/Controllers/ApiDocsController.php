@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL;
 
 class ApiDocsController extends Controller
 {
@@ -40,18 +41,6 @@ class ApiDocsController extends Controller
 
     public function page($page)
     {
-		$user = Auth::user();
-		if ( !$user ) {
-			return redirect('login');
-		}
-		/**
-		 * note:
-		 * * uncomment when roles are applied
-		 */
-		// else if ($user->roles()->whereIn('id', ['1-1', '7-1'])->doesntExist()) {
-			// return redirect('api');
-		// }
-
 	    $data = [
 		    'menu' 			=> $this->getMenuWithClass(self::$MENU, $page),
 		    'path' 			=> self::$PATH,
@@ -59,6 +48,8 @@ class ApiDocsController extends Controller
 		    'next-page'		=> self::getNextPage($page),
 		    'prev-page'		=> self::getPrevPage($page),
 		    'values'		=> self::getValues(),
+			'tenant-url'	=> URL::to('/'),
+			'api-url'		=> URL::to('/api/'.config('api.version')),
 	    ];
 
 	    $data['resource'] = $this->getResourceForPage($page);

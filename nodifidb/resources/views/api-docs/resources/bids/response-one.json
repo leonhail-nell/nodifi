@@ -29,29 +29,14 @@
                 "data": {
                     "type": "applications",
                     "id": "2"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/bids/4/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/bids/4/application"
                 }
             },
             "bid-lenders": {
-                "data": [],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/bids/4/relationships/bid-lenders",
-                    "related": "https://tenant.domain.com.au/api/v1/bids/4/bid-lenders"
-                }
+                "data": []
             },
             "validations": {
-                "data": [],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/bids/4/relationships/validations",
-                    "related": "https://tenant.domain.com.au/api/v1/bids/4/validations"
-                }
+                "data": []
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/bids/4"
         }
     }
 }

@@ -24,6 +24,7 @@ class Step extends FlexModel
         'layout_id'           => 'integer',
         'index'               => 'integer',
         'name'                => 'string',
+        'can_bypass'          => 'integer',
         'created_at'          => 'datetime',
         'updated_at'          => 'datetime',
     ];
@@ -47,6 +48,7 @@ class Step extends FlexModel
             'flow'     => null,
             'layout'   => null,
             'statuses' => null,
+            'states'   => null,
         ];
     }
 
@@ -65,5 +67,10 @@ class Step extends FlexModel
     public function statuses()
     {
         return $this->hasMany("$this->modelPath\StepStatus");
+    }
+
+    public function states()
+    {
+        return $this->hasMany("$this->modelPath\State");
     }
 }

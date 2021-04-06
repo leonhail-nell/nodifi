@@ -15,10 +15,8 @@ class Schema extends BaseSchema
             'excluded_related_message' => $this->getMessage('excluded-related')
         ];
 
-        return [
+        return $this->formatRelationships([
             'loans' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -26,8 +24,6 @@ class Schema extends BaseSchema
                 },
             ],
             'people' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -35,8 +31,6 @@ class Schema extends BaseSchema
                 },
             ],
             'businesses' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -44,8 +38,6 @@ class Schema extends BaseSchema
                 },
             ],
             'purchases' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -53,8 +45,6 @@ class Schema extends BaseSchema
                 },
             ],
             'assets' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -62,8 +52,6 @@ class Schema extends BaseSchema
                 },
             ],
             'liabilities' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -71,8 +59,6 @@ class Schema extends BaseSchema
                 },
             ],
             'incomes' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -80,8 +66,6 @@ class Schema extends BaseSchema
                 },
             ],
             'expenses' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -89,8 +73,6 @@ class Schema extends BaseSchema
                 },
             ],
             'references' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -98,8 +80,6 @@ class Schema extends BaseSchema
                 },
             ],
             'parts' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -107,19 +87,15 @@ class Schema extends BaseSchema
                 },
             ],
             'children' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::DATA => function () use ($resource) {
                     return $resource->children;
                 },
             ],
             'parent' => [
-                self::SHOW_SELF => false,
-                self::SHOW_RELATED => false,
                 self::DATA => function () use ($resource) {
                     return $resource->parent;
                 },
             ],
-        ];
+        ]);
     }
 }
