@@ -84,9 +84,10 @@ class User extends Authenticatable
         return $this->casts;
     }
 
-    public function findForPassport($username)
+    // - source: https://laravel.com/docs/6.x/passport#customizing-the-username-field
+    public function findForPassport($value)
     {
-        return $this->where('username', $username)->first();
+        return $this->where('username', $value)->orWhere('email', $value)->where('active', 1)->first();
     }
 
     public function createdApplications()
@@ -173,7 +174,7 @@ class User extends Authenticatable
     {
         return 'users.registered';
     }
-    
+
     public function forgotPasswordEvent()
     {
         return 'users.forgotPassword';
@@ -182,7 +183,7 @@ class User extends Authenticatable
     public static function filterToLevel($authUser, $query, $hasBasePermission)
     {
         if (is_null($authUser)) {
-            
+
             if ($hasBasePermission('read')) {
                 /**
                  * note:
