@@ -47,17 +47,19 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             Route::post('forgot-password', 'Api\Auth\ForgotPasswordController@forgotPassword');
             Route::post('reset', 'Api\Auth\ResetPasswordController@resetPassword');
         });
-
+		
         // Proxies
-        if (!Helpers::isCLI())
-        {
-            Route::prefix('run')->group(function()
-            {
-                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
-                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
-                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
-            });
-        }
+        Route::middleware(['auth:api'])->group(function() {
+	        if (!Helpers::isCLI())
+	        {
+	            Route::prefix('run')->group(function()
+	            {
+	                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
+	                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
+	                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
+	            });
+	        }
+        });
     });
 
     Route::middleware(['auth.token', 'users.me', 'resource.links'])->group(function()
