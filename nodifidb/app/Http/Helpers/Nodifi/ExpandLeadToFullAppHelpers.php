@@ -13,7 +13,7 @@ class ExpandLeadToFullAppHelpers
     // templates path
     CONST TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
     CONST TEMPLATE_PATH_LINUX 	= 'app/Http/Templates';
-    
+
     CONST TEMPLATE_APPLICATION_TYPES = [
         'consumer-individual',
         'consumer-joint',
@@ -24,55 +24,55 @@ class ExpandLeadToFullAppHelpers
         'commercial-trust-individual-trustee',
         'commercial-trust-company-trustee'
     ];
-    
+
     CONST LEAD_REQUIRED_FIELDS = [
         'finance_for_business_purposes',
-        'person_1_first_name', 
+        'person_1_first_name',
         'person_1_last_name',
         'person_1_email',
         'person_1_mobile',
         'person_1_other_phone'
     ];
-    
+
     CONST APP_TYPES_FOR_INDIVIDUAL_APPLICANTS = [
         'ConsumerIndividual',
         'ConsumerJoint',
         'CommercialPaygChattelMortgage',
         'CommercialSoleTrader'
     ];
-    
+
     CONST APP_TYPES_FOR_BUSINESS_APPLICANTS = [
         'CommercialCompany',
         'CommercialPartnership',
         'CommercialTrustIndividualTrustee',
         'CommercialTrustCompanyTrustee'
     ];
-    
+
     CONST APP_TYPES_FOR_COMPANY = [
         'CommercialCompany',
         'CommercialTrustCompanyTrustee'
     ];
-    
+
     // loans resource kinds
     CONST COMPANY_LOANS_RESOURCE_KIND = '2-2';
     CONST PARTNERSHIP_LOANS_RESOURCE_KIND = '2-3';
     CONST TRUST_LOANS_RESOURCE_KIND = '2-4';
     CONST INDIVIDUAL_LOANS_RESOURCE_KIND = '2-5';
     CONST SOLE_TRADER_LOANS_RESOURCE_KIND = '2-6';
-    
+
     // parts resource kinds
     CONST APPLICANT_PARTS_RESOURCE_KIND = '3-2';
     CONST PARTNER_PARTS_RESOURCE_KIND = '3-7';
     CONST TRUSTEE_PARTS_RESOURCE_KIND = '3-13';
-    
+
     // people resource kinds
     CONST INDIVIDUAL_PEOPLE_RESOURCE_KIND = '4-2';
-    
+
     // businesses resource kinds
     CONST COMPANY_BUSINESSES_RESOURCE_KIND = '5-2';
     CONST PARTNERSHIP_BUSINESSES_RESOURCE_KIND = '5-3';
     CONST TRUST_BUSINESSES_RESOURCE_KIND = '5-4';
-    
+
     /**
      * Expands the lead to a corresponding full app type
      *
@@ -81,155 +81,155 @@ class ExpandLeadToFullAppHelpers
      * @return void
      */
     public static function expandTo($app_type, $lead_id)
-    {   
+    {
         self::checkInputs($app_type, $lead_id);
         $lead = Lead::where('id', $lead_id)->first();
-        
+
         $application = self::getApplicationThroughLead($lead);
-        
+
         $app_type = self::sanitizeAppType($app_type);
-        
+
         self::makeTemplate($app_type, $application);
-        
+
         self::mapLeadDataToFam($lead, $application, $app_type);
     }
-    
+
     private static function mapLeadDataToFam($lead, $application, $app_type)
     {
         self::isLeadFieldsSufficient($app_type, $lead);
-        
+
         switch ($app_type) {
             case 'ConsumerIndividual' :
             case 'ConsumerJoint' :
             case 'CommercialPaygChattelMortgage' :
-                
+
                 self::attachLoan($application, self::INDIVIDUAL_LOANS_RESOURCE_KIND, [
                     'finance_for_business_purposes' => $lead->finance_for_business_purposes
                 ]);
-                
+
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
-                    'first_name' => $lead->person_1_first_name, 
+                    'first_name' => $lead->person_1_first_name,
                     'last_name' => $lead->person_1_last_name,
                     'email' => $lead->person_1_email,
                     'mobile_phone' => $lead->person_1_mobile,
                     'other_phone' => $lead->person_1_other_phone
                 ]);
-                
+
                 break;
             case 'CommercialSoleTrader' :
-                
+
                 self::attachLoan($application, self::SOLE_TRADER_LOANS_RESOURCE_KIND, [
                     'finance_for_business_purposes' => $lead->finance_for_business_purposes
                 ]);
-                
+
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
-                    'first_name' => $lead->person_1_first_name, 
+                    'first_name' => $lead->person_1_first_name,
                     'last_name' => $lead->person_1_last_name,
                     'email' => $lead->person_1_email,
                     'mobile_phone' => $lead->person_1_mobile,
                     'other_phone' => $lead->person_1_other_phone
                 ]);
-                
+
                 break;
             case 'CommercialCompany' :
-                
+
                 self::attachLoan($application, self::COMPANY_LOANS_RESOURCE_KIND, [
                     'finance_for_business_purposes' => $lead->finance_for_business_purposes
                 ]);
-                
+
                 $company_business = self::attachBusiness($application, self::COMPANY_BUSINESSES_RESOURCE_KIND, [
                     'abn_number' => $lead->business_1_abn_number,
                     'gst_registered' => $lead->business_1_gst_registered
                 ]);
-                
+
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
-                    'first_name' => $lead->person_1_first_name, 
+                    'first_name' => $lead->person_1_first_name,
                     'last_name' => $lead->person_1_last_name,
                     'email' => $lead->person_1_email,
                     'mobile_phone' => $lead->person_1_mobile,
                     'other_phone' => $lead->person_1_other_phone
                 ]);
-                
-                TemplateHelpers::relateParts($application, $lead->person_1_parent_part_kind_id, $company_business, $individual_person);
-                
+
+                TemplateHelpers::relateParts($application, $lead->person_1_part, $company_business, $individual_person);
+
                 break;
             case 'CommercialPartnership' :
-                
+
                 self::attachLoan($application, self::PARTNERSHIP_LOANS_RESOURCE_KIND, [
                     'finance_for_business_purposes' => $lead->finance_for_business_purposes
                 ]);
-                
+
                 $partnership_business = self::attachBusiness($application, self::PARTNERSHIP_BUSINESSES_RESOURCE_KIND, [
                     'abn_number' => $lead->business_1_abn_number,
                     'gst_registered' => $lead->business_1_gst_registered
                 ]);
-                
+
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
-                    'first_name' => $lead->person_1_first_name, 
+                    'first_name' => $lead->person_1_first_name,
                     'last_name' => $lead->person_1_last_name,
                     'email' => $lead->person_1_email,
                     'mobile_phone' => $lead->person_1_mobile,
                     'other_phone' => $lead->person_1_other_phone
                 ]);
-                
+
                 TemplateHelpers::relateParts($application, self::PARTNER_PARTS_RESOURCE_KIND, $partnership_business, $individual_person);
-                
+
                 break;
             case 'CommercialTrustIndividualTrustee' :
-                
+
                 self::attachLoan($application, self::TRUST_LOANS_RESOURCE_KIND, [
                     'finance_for_business_purposes' => $lead->finance_for_business_purposes
                 ]);
-                
+
                 $trust_business = self::attachBusiness($application, self::TRUST_BUSINESSES_RESOURCE_KIND, [
                     'abn_number' => $lead->business_1_abn_number,
                     'gst_registered' => $lead->business_1_gst_registered
                 ]);
-                
+
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
-                    'first_name' => $lead->person_1_first_name, 
+                    'first_name' => $lead->person_1_first_name,
                     'last_name' => $lead->person_1_last_name,
                     'email' => $lead->person_1_email,
                     'mobile_phone' => $lead->person_1_mobile,
                     'other_phone' => $lead->person_1_other_phone
                 ]);
-                
+
                 TemplateHelpers::relateParts($application, self::TRUSTEE_PARTS_RESOURCE_KIND, $trust_business, $individual_person);
-                
+
                 break;
             case 'CommercialTrustCompanyTrustee' :
-                
+
                 self::attachLoan($application, self::TRUST_LOANS_RESOURCE_KIND, [
                     'finance_for_business_purposes' => $lead->finance_for_business_purposes
                 ]);
-                
+
                 $company_business = self::attachBusiness($application, self::TRUST_BUSINESSES_RESOURCE_KIND, [
                     'abn_number' => $lead->business_1_abn_number,
                     'gst_registered' => $lead->business_1_gst_registered
                 ]);
-                
+
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
-                    'first_name' => $lead->person_1_first_name, 
+                    'first_name' => $lead->person_1_first_name,
                     'last_name' => $lead->person_1_last_name,
                     'email' => $lead->person_1_email,
                     'mobile_phone' => $lead->person_1_mobile,
                     'other_phone' => $lead->person_1_other_phone
                 ]);
-                
-                TemplateHelpers::relateParts($application, $lead->person_1_parent_part_kind_id, $company_business, $individual_person);
-                
+
+                TemplateHelpers::relateParts($application, $lead->person_1_part, $company_business, $individual_person);
+
                 break;
         }
-        
+
         $lead->expanded = 1;
-        $lead->save();   
-        
+        $lead->save();
+
     }
-    
+
     private static function attachApplicationResourceToResource($app, $appResource, $appResourceType, $kindId, $attributes)
     {
         $kind = Resources::getClass('kinds')::find($kindId);
-        
+
         $resource = $appResource->exists() ? $appResource->first() : Resources::getModel($appResourceType);
 
         $resource->kind()->associate($kind);
@@ -246,44 +246,44 @@ class ExpandLeadToFullAppHelpers
 
         return $resource;
     }
-    
+
     private static function attachPerson($app, $kindId, $attributes = [])
     {
         $people = $app->people();
         $person = $people->where('kind_id', $kindId);
         return self::attachApplicationResourceToResource($app, $person, 'people', $kindId, $attributes);
     }
-    
+
     private static function attachLoan($app, $kindId, $attributes = [])
     {
         $loan = $app->loan();
-        
+
         return self::attachAttributes($app, $loan, 'loans', $kindId, $attributes);
-        
+
     }
-    
+
     private static function attachBusiness($app, $kindId, $attributes = [])
     {
         $businesses = $app->businesses();
         $business = $businesses->where('kind_id', $kindId);
         return self::attachAttributes($app, $business, 'businesses', $kindId, $attributes);
     }
-    
+
     private static function attachAttributes($app, $appResource, $appResourceType, $kindId, $attributes)
     {
         $kind = Resources::getClass('kinds')::find($kindId);
-        
+
         return self::attachApplicationResource($app, $appResource, $appResourceType, $kind, $attributes);
     }
-    
+
     private static function attachApplicationResource($app, $appResource, $appResourceType, $kind, $attributes)
     {
         $resource = $appResource->first();
-        
+
         $resource->kind()->associate($kind);
-        
+
         $resource->application()->associate($app);
-        
+
         if ($attributes) {
             foreach($attributes as $field => $value) {
                 $resource->$field = $value;
@@ -294,7 +294,7 @@ class ExpandLeadToFullAppHelpers
 
         return $resource;
     }
-    
+
     /**
      * Checks if the required lead fields (based on application type) are met to expand to a full app
      *
@@ -321,7 +321,7 @@ class ExpandLeadToFullAppHelpers
                 $commercial_business_required_fields = self::LEAD_REQUIRED_FIELDS;
                 array_push($commercial_business_required_fields,'business_1_abn_number','business_1_gst_registered');
                 if ($app_type == 'CommercialCompany') {
-                    array_push($commercial_business_required_fields,'person_1_parent_part_kind_id');
+                    array_push($commercial_business_required_fields,'person_1_part');
                 }
                 foreach ($commercial_business_required_fields as $required_field) {
                     if (!isset($lead->$required_field)) {
@@ -331,7 +331,7 @@ class ExpandLeadToFullAppHelpers
                 break;
         }
     }
-    
+
     // build the application template
     private static function makeTemplate($template, $application)
     {
@@ -345,8 +345,8 @@ class ExpandLeadToFullAppHelpers
 
         $build($application);
     }
-    
-    
+
+
     /**
      * Verifies inputs if they are valid
      *
@@ -358,16 +358,16 @@ class ExpandLeadToFullAppHelpers
     {
         // retrieve lead record
         $lead = Lead::where('id', $lead_id)->first();
-        
+
         if (!$lead) {
             abort(400, "Lead record with id ".$lead_id." is not existing.");
         }
-        
+
         if (!in_array($app_type, self::TEMPLATE_APPLICATION_TYPES)) {
             abort(400, "Application Type ".$app_type." is invalid.");
         }
     }
-    
+
     /**
      * Retrieves the application record through the lead record
      *
@@ -375,10 +375,10 @@ class ExpandLeadToFullAppHelpers
      * @return application
      */
     private static function getApplicationThroughLead($lead)
-    {   
+    {
         return $lead->application()->first() ?? abort(400, 'Application for lead id '.$lead->id.' is not existing.');
     }
-    
+
     private static function sanitizeAppType($app_type)
     {
         return str_replace('-', '', ucwords($app_type, '-'));

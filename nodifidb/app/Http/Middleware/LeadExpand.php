@@ -22,12 +22,12 @@ class LeadExpand
 
     private function expandLead($request)
     {
-        if (!$request->has('expand')) return;
+        if (!$request->has('run-expand')) return;
 
         $this->checkMethod($request);
 
         config([
-            'lead.expand' => $request->input('expand')
+            'lead.expand' => $request->input('run-expand')
         ]);
     }
 
@@ -37,7 +37,7 @@ class LeadExpand
         $isAllowedMethod = in_array($method, ['PATCH']);
 
         if (!$isAllowedMethod) {
-            abort(400, "Expand query is not allowed for $method requests");
+            abort(400, "Run-expand query is not allowed for $method requests");
         }
     }
 }

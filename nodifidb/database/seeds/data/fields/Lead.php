@@ -130,8 +130,8 @@ return array(
     [
         'id' => '26',
         'active' => 1,
-        'name' => 'person_1_parent_part_kind_id'
-    ],  
+        'name' => 'person_1_part'
+    ],
     [
         'id' => '27',
         'active' => 1,
