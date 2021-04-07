@@ -81,7 +81,7 @@
 			<h4>Examples</h4>
 
 			<div class="example" id="example-post">
-				<h6><span class="example-method">Post</span> <code>quotes</code></span></h6>
+				<h6><span class="example-method">Post</span> <code>run/quote</code></span></h6>
 				<p>
 
 					See sample request body in QuoteSetting Resource

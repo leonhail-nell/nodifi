@@ -27,7 +27,7 @@
 				   	<tbody>
 					  <tr>
 				         <td><span class="resource-method">Post</span></td>
-				         <td><span class="resource-endpoint"><code>abn-lookups</code></span></td>
+				         <td><span class="resource-endpoint"><code>run/abn-lookup</code></span></td>
 				         <td><span class="resource-description">Runs the ABN lookup from a configuration supplied in the request body.</span></td>
 				         <td><a class="btn btn-tertiary" href="#example-post">Go to Example</a></td>
 				      </tr>
@@ -38,7 +38,7 @@
 			<h4>Examples</h4>
 
 			<div class="example" id="example-post">
-				<h6><span class="example-method">Post</span> <code>abn-lookups</code></span></h6>
+				<h6><span class="example-method">Post</span> <code>run/abn-lookup</code></span></h6>
 				<p>
 					
 				Request body: 
@@ -66,7 +66,7 @@
 			</div>
 			
 			<div class="example" id="example-post-2">
-				<h6><span class="example-method">Post</span> <code>abn-lookups</code></span></h6>
+				<h6><span class="example-method">Post</span> <code>run/abn-lookup</code></span></h6>
 				
 				<p>Request body:</p>
 						
