@@ -62,7 +62,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
     });
 
-    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links'])->group(function()
+    //Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links'])->group(function() // disable application.id middleware (until bug fixed)
+    
+    Route::middleware(['auth.token', 'users.me', 'resource.links'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
