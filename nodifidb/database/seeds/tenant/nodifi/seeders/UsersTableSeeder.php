@@ -75,6 +75,21 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 
+				// pink panda registered user
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'pinkpanda.user1',
+					'email'    			=> 'pinkpanda.user1@nodifi.com.au',
+					'password' 			=> 'J:ekt4XLkKjy',
+					'roles'				=> ['5-1'], // registered
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
 				// internal admin users (for our developers)
 				
 				[
