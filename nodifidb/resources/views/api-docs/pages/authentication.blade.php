@@ -96,7 +96,7 @@
 					  <tr>
 				         <td><span class="resource-header-key">username</span></td>
 				         <td><span class="resource-header-value"><code>{username}</code></span></td>
-				         <td><span class="resource-header-description">Your username. This will be provided by Nodifi.</span></td>
+				         <td><span class="resource-header-description">Your username. This will be provided by Nodifi.<br><strong>Note:</strong> You can also use your user <strong>email</strong> for this value.</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="resource-header-key">password</span></td>

@@ -23,3 +23,16 @@ if (! function_exists('debug'))
         }
     }
 }
+
+if (! function_exists('parseUrl'))
+{
+    function parseUrl($request)
+    {
+        $namespace = config('json-api-v1.url.namespace');
+        $resourceUrl = \Illuminate\Support\Str::after($request->url(), $namespace);
+
+        list($resourceType, $id) = array_pad(explode('/', $resourceUrl), 2, null);
+
+        return [$resourceType, $id, $request->fullUrl()];
+    }
+}
