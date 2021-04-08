@@ -349,7 +349,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
                 $api->resource('leads')->relationships(function ($relation) {
                     $relation->hasOne('application');
-                });
+                })->middleware('lead.expand');;
             });
 
         // FLEX -----------------------------------------------------------------------------------------

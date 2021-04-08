@@ -230,7 +230,10 @@ return [
 						'label' => "Calculating",
 						'url'   => "calculating",
 					],
-
+					[
+						'label' => "Lead Expansion",
+						'url'   => "lead-expansion",
+					]
 				]
 			],
 

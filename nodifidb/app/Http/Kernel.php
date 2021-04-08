@@ -74,7 +74,9 @@ class Kernel extends HttpKernel
         'users.me'           => \App\Http\Middleware\UsersMe::class,
         'generate.bid'       => \App\Http\Middleware\GenerateBid::class,
         'resource.calculate' => \App\Http\Middleware\Calculation::class,
+        'lead.expand' => \App\Http\Middleware\LeadExpand::class,
         'resource.links' => \App\Http\Middleware\ResourceLinks::class,
+        'invite.applicant' => \App\Http\Middleware\InviteApplicant::class,
         'invite.applicant' => \App\Http\Middleware\InviteApplicant::class,
         'application.id' => \App\Http\Middleware\ApplicationId::class,
     ];

@@ -6,6 +6,7 @@ use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\Lead;
 use Illuminate\Support\Facades\Auth;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
