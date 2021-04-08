@@ -80,10 +80,9 @@ class ExpandLeadToFullAppHelpers
      * @param integer $lead_id
      * @return void
      */
-    public static function expandTo($app_type, $lead_id)
+    public static function expandTo($app_type, $lead)
     {
-        self::checkInputs($app_type, $lead_id);
-        $lead = Lead::where('id', $lead_id)->first();
+        self::checkInputs($app_type);
 
         $application = self::getApplicationThroughLead($lead);
 
@@ -223,7 +222,6 @@ class ExpandLeadToFullAppHelpers
 
         $lead->expanded = 1;
         $lead->save();
-
     }
 
     private static function attachApplicationResourceToResource($app, $appResource, $appResourceType, $kindId, $attributes)
@@ -354,15 +352,8 @@ class ExpandLeadToFullAppHelpers
      * @param integer $lead_id
      * @return void
      */
-    private static function checkInputs($app_type, $lead_id)
+    private static function checkInputs($app_type)
     {
-        // retrieve lead record
-        $lead = Lead::where('id', $lead_id)->first();
-
-        if (!$lead) {
-            abort(400, "Lead record with id ".$lead_id." is not existing.");
-        }
-
         if (!in_array($app_type, self::TEMPLATE_APPLICATION_TYPES)) {
             abort(400, "Application Type ".$app_type." is invalid.");
         }

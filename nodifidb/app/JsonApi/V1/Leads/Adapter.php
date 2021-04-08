@@ -21,20 +21,20 @@ class Adapter extends FamAdapter
     {
 
         event(new Created($leads, $leads->createdEvent()));
-       
+
     }
-    
-    protected function updated(Lead $lead)
+
+    protected function updated($record, $resource)
     {
-        $this->expand($lead);
+        $this->expand($record);
     }
-    
-    private function expand($lead)
+
+    private function expand($record)
     {
         $expand_input = config('lead.expand');
-        
+
         if (!isset($expand_input)) return;
-    
-        ExpandLeadToFullAppHelpers::expandTo($expand_input, $lead->id);
+
+        ExpandLeadToFullAppHelpers::expandTo($expand_input, $record);
     }
 }
