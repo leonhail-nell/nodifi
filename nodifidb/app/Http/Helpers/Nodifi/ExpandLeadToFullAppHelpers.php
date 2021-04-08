@@ -53,6 +53,11 @@ class ExpandLeadToFullAppHelpers
         'CommercialTrustCompanyTrustee'
     ];
 
+    CONST CONSUMER_APP_TYPES = [
+        'ConsumerIndividual',
+        'ConsumerJoint'
+    ];
+
     // loans resource kinds
     CONST COMPANY_LOANS_RESOURCE_KIND = '2-2';
     CONST PARTNERSHIP_LOANS_RESOURCE_KIND = '2-3';
@@ -82,7 +87,7 @@ class ExpandLeadToFullAppHelpers
      */
     public static function expandTo($app_type, $lead)
     {
-        self::checkInputs($app_type);
+        self::checkInputs($app_type, $lead);
 
         $application = self::getApplicationThroughLead($lead);
 
@@ -348,14 +353,26 @@ class ExpandLeadToFullAppHelpers
     /**
      * Verifies inputs if they are valid
      *
-     * @param string $template
-     * @param integer $lead_id
+     * @param string $app_type
+     * @param Lead $lead
      * @return void
      */
-    private static function checkInputs($app_type)
+    private static function checkInputs($app_type, $lead)
     {
+        // check if provided app type is valid
         if (!in_array($app_type, self::TEMPLATE_APPLICATION_TYPES)) {
             abort(400, "Application Type ".$app_type." is invalid.");
+        }
+
+        // check if provided app type is different from the lead app type
+        if (in_array(self::sanitizeAppType($app_type), self::CONSUMER_APP_TYPES)) {
+            if ($lead->finance_for_business_purposes === 'Yes') {
+                abort(400, "Expansion Failed. Conflict found. Can not expand a commercial lead ( finance-for-business-purposes = ‘Yes’ ) into a consumer application.");
+            }
+        } else if (!in_array(self::sanitizeAppType($app_type), self::CONSUMER_APP_TYPES)) {
+            if ($lead->finance_for_business_purposes === 'No') {
+                abort(400, "Expansion Failed. Conflict found. Can not expand a consumer lead ( finance-for-business-purposes = ‘No’ ) into a commercial application.");
+            }
         }
     }
 
