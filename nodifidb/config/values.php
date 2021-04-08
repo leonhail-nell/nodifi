@@ -607,6 +607,7 @@ return [
     ],
     'application_types' => [
         'Consumer - Individual',
+        'Consumer - Individual - Non Borrowing Spouse',
         'Consumer - Joint',
         'Commercial - Company',
         'Commercial - Partnership',
