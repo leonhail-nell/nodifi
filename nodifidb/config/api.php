@@ -319,10 +319,10 @@ return [
 				]
 			],
 			
-			// Resource Modifiers
+			// Modifiers
 
 			[
-				'heading' => "Resource Modifiers",
+				'heading' => "Modifiers",
 				'items'   => [
 					[
 						'label' => "Filtering",

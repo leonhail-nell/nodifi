@@ -12,7 +12,13 @@
 		
 		<div class="item-content">
 			
-			<p>Resource modifiers perform standard operations on resource requests. They modify response data but do not alter the data in the database. They include functions for filtering, pagination, sorting and linking.</p>
+			<p style="margin-bottom: 20px;">Modifiers perform standard operations on resource requests. They modify response data but do not alter the data in the database. They include functions for:</p>
+			<ul>
+				<li>Filtering</li>
+				<li>Sorting</li>
+				<li>Pagination</li>
+				<li>Links</li>
+			</ul>
 			
 			<h4 class="item-title">More Info on Modifiers</h3>
 				
