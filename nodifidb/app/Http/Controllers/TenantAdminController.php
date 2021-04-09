@@ -172,7 +172,7 @@ class TenantAdminController extends Controller
             '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
             '--database' => true,
             '--no-interaction' => true,
-            // --force : DO NOT USE FORCE on this, you only need --force to bypass production warning prompts, and this command should never be run on production as it will DELETE ALL TENANT DATA
+            '--force' => true, // note: will not run in production env since the feature will be hidden from the admin dashboard
             // IF for some reason you do want to delete the tenant on production, you should do it via the command line
         ]);
 
@@ -221,7 +221,7 @@ class TenantAdminController extends Controller
 
         Artisan::call('tenants:migrate-fresh', [
             '--tenants' => [$id],
-            // --force : DO NOT USE FORCE on this, you only need --force to bypass production warning prompts, and this command should never be run on production as it will DELETE ALL TENANT DATA
+            '--force' => true, // note: will not run in production env since the feature will be hidden from the admin dashboard
             // IF for some reason you do want to refresh the tenant on production, you should do it via the command line
         ]);
 
