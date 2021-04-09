@@ -37,16 +37,17 @@ class User extends Authenticatable
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'organisation_id'=>'integer',
-        'active'=>'integer',
-        'username'=>'string',
-        'password'=>'string',
-        'email'=>'string',
-        'email_verified_at'=>'datetime',
-        'remember_token'=>'string',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'id'                 => 'integer',
+        'organisation_id'    => 'integer',
+        'created_by_user_id' => 'integer',
+        'active'             => 'integer',
+        'username'           => 'string',
+        'password'           => 'string',
+        'email'              => 'string',
+        'email_verified_at'  => 'datetime',
+        'remember_token'     => 'string',
+        'created_at'         => 'datetime',
+        'updated_at'         => 'datetime',
     ];
 
     static $excludeFromSchemaAttributes = [
@@ -61,21 +62,21 @@ class User extends Authenticatable
     protected const FOREIGN_KEY_NAME = 'user_id';
 
     //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
-    protected $dispatchesEvents  = [
+    protected $dispatchesEvents = [
         'created' => Registered::class,
-        'saved' => Saved::class,
+        'saved'   => Saved::class,
     ];
 
     public function getRelated()
     {
         return [
             'createdApplications' => 'created-applications',
-            'applications' => null,
-            'groups' => null,
-            'roles' => null,
-            'organisation' => null,
-            'userSetting' => 'user-setting',
-            'quoteSettings' => 'quote-settings',
+            'applications'        => null,
+            'groups'              => null,
+            'roles'               => null,
+            'organisation'        => null,
+            'userSetting'         => 'user-setting',
+            'quoteSettings'       => 'quote-settings',
         ];
     }
 
@@ -88,6 +89,11 @@ class User extends Authenticatable
     public function findForPassport($value)
     {
         return $this->where('username', $value)->orWhere('email', $value)->where('active', 1)->first();
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(self::class, 'created_by_user_id');
     }
 
     public function createdApplications()
