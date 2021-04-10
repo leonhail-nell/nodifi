@@ -222,6 +222,26 @@ class BaseData
 			'description' => "B2C full application for consumer personal loans.",
 			'config' => 'b2c/b2c-consumer-personal.json',
 		],
+		[
+			'slug' => 'b2c-commercial-asset',
+			'description' => "B2C full application for commercial asset loans.",
+			'config' => 'b2c/b2c-commercial-asset.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding',
+			'description' => "B2C full application for commercial business funding loans.",
+			'config' => 'b2c/b2c-commercial-funding.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset',
+			'description' => "B2C full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2c/b2c-commercial-individual-asset.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding',
+			'description' => "B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2c/b2c-commercial-individual-funding.json',
+		],
 	];
 
 	public static function flows()
