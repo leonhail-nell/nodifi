@@ -62,7 +62,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
     });
 
-    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links'])->group(function() 
+    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links','wildcard.include'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -161,7 +161,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
-            Route::middleware('resource.validate')->group(function () use ($api)
+            Route::middleware(['resource.validate'])->group(function () use ($api)
             {
                 // Primary Objects ----------------------------------------------------------------------
                 $api->resource('applications')->controller('ApplicationsController')->relationships(function ($relation) {

@@ -79,6 +79,7 @@ class Kernel extends HttpKernel
         'invite.applicant' => \App\Http\Middleware\InviteApplicant::class,
         'invite.applicant' => \App\Http\Middleware\InviteApplicant::class,
         'application.id' => \App\Http\Middleware\ApplicationId::class,
+        'wildcard.include' => \App\Http\Middleware\WildcardInclude::class
     ];
 
     /**
