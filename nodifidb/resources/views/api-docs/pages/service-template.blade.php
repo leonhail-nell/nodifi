@@ -8,11 +8,12 @@
 	
 	<div class="item" id="introduction">
 	
-		<h3 class="item-title">Templates</h3>
+		<h3 class="item-title">Template</h3>
 		
 		<div class="item-content">
 			
-			<p>Templates are a way of easily creating the initial scaffolding of common finance application structures, in a single request. This can be achieved via using the <code>template</code> query in a <strong>post</strong> request e.g. <code>applications?template={slug}</code> where <code>{slug}</code> is the slug for one of the predefined templates listed below.</p>
+			<h4>Description</h4>
+			<p>The template service is a way of easily creating the initial scaffolding of common finance application structures, in a single request. This can be achieved via using the <code>run-template</code> query in a <strong>post</strong> request e.g. <code>applications?run-template={slug}</code> where <code>{slug}</code> is the slug for one of the predefined templates listed below.</p>
 			<p>When this query is used, the API will build out the supporting records and relationships defined in the template. This can be used in combination with the <code>include</code> query to retrieve the data for the additional records along with the application in the 1 request (see <a href="relationships" target="self">relationships</a> for more about that).
 			
 			<h4 class="pb-5">List of Available Templates</h4>
