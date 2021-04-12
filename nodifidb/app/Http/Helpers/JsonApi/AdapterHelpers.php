@@ -101,7 +101,7 @@ class AdapterHelpers
             {
                 // filter[relationship]=null - only resources with no relationship
                 // filter[relationship]=!null - only resources with relationship
-                // filter[relationships]=id,null - onluy resources with either the id or null
+                // filter[relationship]=id,null - onluy resources with either the id or null
 
                 $filteredIds = [];
 
