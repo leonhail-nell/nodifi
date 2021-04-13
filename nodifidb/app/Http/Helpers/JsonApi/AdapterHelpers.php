@@ -107,7 +107,7 @@ class AdapterHelpers
 
                 $relationshipIds = array_filter(explode(',', $data));
 
-                if (in_array('!null', $relationshipIds))
+                if (in_array('[!null]', $relationshipIds))
                 {
                     $filteredIds = $resource::has($relationship)->pluck('id')->toArray();
                 }
