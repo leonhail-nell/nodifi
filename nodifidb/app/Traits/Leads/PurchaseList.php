@@ -16,16 +16,18 @@ trait PurchaseList
         
         $mapping = $this->getPurchaseMapping();
         
+        // $recordType = Helpers::getRecordTypeMapping('Agricultural Machinery');
+        
         $list[] = array_map(function($purchase) use (&$mapping){
             
             $kind = $purchase['relationships']['kind']['data']['id'];
             $assetType = Helpers::getKindName($this->resource, $kind)['parent'];
             $subAssetType = (Helpers::getKindName($this->resource, $kind)['child']) ?? "";
+            $recordType = Helpers::getRecordTypeMapping($assetType,$subAssetType);
                 
             $mapping['Asset_Type__c'] = $assetType;
             $mapping['Asset_Sub_Type__c'] = $subAssetType;
-            // $mapping['Has_Asset_and_or_do_they_know_Vendor__c'] = $purchase['attributes']['required-loan-amount'];
-            // $mapping['Vehicle_Year__c'] = $purchase['attributes']['required-loan-amount'];
+            $mapping['RecordTypeId'] = $recordType;
             $mapping['Vehicle_Make__c'] = $purchase['attributes']['make'];
             $mapping['Vehicle_Model__c'] = $purchase['attributes']['model'];
             $mapping['Purchase_Price__c'] = $purchase['attributes']['purchase-price'];
@@ -63,7 +65,7 @@ trait PurchaseList
             "Payout_Amount__c" => 0,
             "Payout_To__c" => "",
             "Required_Loan_Amount__c" => 0,
-            "RecordTypeId" => "0122N000000dbg8QAA",
+            "RecordTypeId" => "",
             "Application__c" => "levin-".$this->levin."-Application__c-0"
         ];
     }
