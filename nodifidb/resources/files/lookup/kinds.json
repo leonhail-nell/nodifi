@@ -1,0 +1,1107 @@
+[
+  {
+    "name": "Loan",
+    "id": "2-1",
+    "children": [
+      {
+        "name": "Company",
+        "id": "2-2",
+        "children": []
+      },
+      {
+        "name": "Partnership",
+        "id": "2-3",
+        "children": []
+      },
+      {
+        "name": "Trust",
+        "id": "2-4",
+        "children": []
+      },
+      {
+        "name": "Individual",
+        "id": "2-5",
+        "children": []
+      },
+      {
+        "name": "Sole Trader",
+        "id": "2-6",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Part",
+    "id": "3-1",
+    "children": [
+      {
+        "name": "Applicant",
+        "id": "3-2",
+        "children": []
+      },
+      {
+        "name": "Beneficial Owner",
+        "id": "3-3",
+        "children": []
+      },
+      {
+        "name": "Director",
+        "id": "3-4",
+        "children": []
+      },
+      {
+        "name": "Guarantor",
+        "id": "3-5",
+        "children": []
+      },
+      {
+        "name": "Non-Borrowing Spouse",
+        "id": "3-6",
+        "children": []
+      },
+      {
+        "name": "Partner",
+        "id": "3-7",
+        "children": []
+      },
+      {
+        "name": "Purchaser - Sourcing",
+        "id": "3-8",
+        "children": []
+      },
+      {
+        "name": "Reference - Accountant",
+        "id": "3-9",
+        "children": []
+      },
+      {
+        "name": "Reference - Business",
+        "id": "3-10",
+        "children": []
+      },
+      {
+        "name": "Reference - Landlord",
+        "id": "3-11",
+        "children": []
+      },
+      {
+        "name": "Reference - Personal",
+        "id": "3-12",
+        "children": []
+      },
+      {
+        "name": "Trustee",
+        "id": "3-13",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Person",
+    "id": "4-1",
+    "children": [
+      {
+        "name": "Individual",
+        "id": "4-2",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Business",
+    "id": "5-1",
+    "children": [
+      {
+        "name": "Company",
+        "id": "5-2",
+        "children": []
+      },
+      {
+        "name": "Partnership",
+        "id": "5-3",
+        "children": []
+      },
+      {
+        "name": "Trust",
+        "id": "5-4",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Reference",
+    "id": "6-1",
+    "children": [
+      {
+        "name": "Accountant",
+        "id": "6-2",
+        "children": []
+      },
+      {
+        "name": "Business",
+        "id": "6-3",
+        "children": []
+      },
+      {
+        "name": "Landlord",
+        "id": "6-4",
+        "children": []
+      },
+      {
+        "name": "Personal",
+        "id": "6-5",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Purchase",
+    "id": "9-1",
+    "children": [
+      {
+        "name": "Motor Vehicle",
+        "id": "9-2",
+        "children": []
+      },
+      {
+        "name": "Leisure Goods", 
+        "id": "9-3",
+        "children": [
+          {
+            "name": "Boat (Moared)",  
+            "id": "9-4",
+            "children": []
+          },
+          {
+            "name": "Boat (Trailered)",
+            "id": "9-5",
+            "children": []
+          },
+          {
+            "name": "Camper Trailer",
+            "id": "9-6",
+            "children": []
+          },
+          {
+            "name": "Caravan",
+            "id": "9-7",
+            "children": []
+          },
+          {
+            "name": "Horse Float",
+            "id": "9-8",
+            "children": []
+          },
+          {
+            "name": "Jetski",
+            "id": "9-9",
+            "children": []
+          },
+          {
+            "name": "Light Trailer",
+            "id": "9-10",
+            "children": []
+          },
+          {
+            "name": "Marine Engine",
+            "id": "9-11",
+            "children": []
+          },
+          {
+            "name": "Motorbike (Road Registered)",
+            "id": "9-12",
+            "children": []
+          },
+          {
+            "name": "Motorhome",
+            "id": "9-13",
+            "children": []
+          },
+          {
+            "name": "Trail Bike (Unregistered)",
+            "id": "9-14",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Heavy Vehicles",
+        "id": "9-15",
+        "children": [
+          {
+            "name": "Bus",
+            "id": "9-16",
+            "children": []
+          },
+          {
+            "name": "Crane",
+            "id": "9-17",
+            "children": []
+          },
+          {
+            "name": "Prime Mover",
+            "id": "9-18",
+            "children": []
+          },
+          {
+            "name": "Rigid Truck (> 4.5t)",
+            "id": "9-19",
+            "children": []
+          },
+          {
+            "name": "Trailer (Truck)",
+            "id": "9-20",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Agricultural Machinery",
+        "id": "9-21",
+        "children": [
+          {
+            "name": "Agricultural Machinery",
+            "id": "9-22",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Yellow Goods",
+        "id": "9-23",
+        "children": [
+          {
+            "name": "Yellow Goods",
+            "id": "9-24",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Other Equipment",
+        "id": "9-25",
+        "children": [
+          {
+            "name": "Computer Hardware",
+            "id": "9-26",
+            "children": []
+          },
+          {
+            "name": "Industrial Plant (Lathes etc)",
+            "id": "9-27",
+            "children": []
+          },
+          {
+            "name": "Material Handling (Fork Lifts etc)",
+            "id": "9-28",
+            "children": []
+          },
+          {
+            "name": "Medical Equipment",
+            "id": "9-29",
+            "children": []
+          },
+          {
+            "name": "Office Equipment (Copiers etc)",
+            "id": "9-30",
+            "children": []
+          },
+          {
+            "name": "Other (Not Listed)",
+            "id": "9-31",
+            "children": []
+          },
+          {
+            "name": "POS Systems",
+            "id": "9-32",
+            "children": []
+          },
+          {
+            "name": "Solar Equipment ",
+            "id": "9-33",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Real Estate - Established",
+        "id": "9-34",
+        "children": [
+          {
+            "name": "Apartment/Unit/Flat",
+            "id": "9-35",
+            "children": []
+          },
+          {
+            "name": "Display Home",
+            "id": "9-36",
+            "children": []
+          },
+          {
+            "name": "Duplex",
+            "id": "9-37",
+            "children": []
+          },
+          {
+            "name": "Fully-Detached House",
+            "id": "9-38",
+            "children": []
+          },
+          {
+            "name": "Hobby Farm",
+            "id": "9-39",
+            "children": []
+          },
+          {
+            "name": "Kit Home",
+            "id": "9-40",
+            "children": []
+          },
+          {
+            "name": "Semi-Detached House",
+            "id": "9-41",
+            "children": []
+          },
+          {
+            "name": "Serviced Apartment",
+            "id": "9-42",
+            "children": []
+          },
+          {
+            "name": "Townhouse",
+            "id": "9-43",
+            "children": []
+          },
+          {
+            "name": "Vacant Land",
+            "id": "9-44",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Real Estate - Construction",
+        "id": "9-45",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Asset",
+    "id": "10-1",
+    "children": [
+      {
+        "name": "Cash in Bank",
+        "id": "10-2",
+        "children": [
+          {
+            "name": "Business Account",
+            "id": "10-3",
+            "children": []
+          },
+          {
+            "name": "Personal Account",
+            "id": "10-4",
+            "children": []
+          },
+          {
+            "name": "Term Deposit",
+            "id": "10-5",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Home Contents",
+        "id": "10-6",
+        "children": []
+      },
+      {
+        "name": "Other Investment",
+        "id": "10-7",
+        "children": [
+          {
+            "name": "Business Equity",
+            "id": "10-8",
+            "children": []
+          },
+          {
+            "name": "Goodwill of Business",
+            "id": "10-9",
+            "children": []
+          },
+          {
+            "name": "Managed Funds",
+            "id": "10-10",
+            "children": []
+          },
+          {
+            "name": "Shares",
+            "id": "10-11",
+            "children": []
+          },
+          {
+            "name": "Superannuation",
+            "id": "10-12",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Property - Investment",
+        "id": "10-13",
+        "children": [
+          {
+            "name": "Investment Property",
+            "id": "10-14",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Property - Owner Occupied",
+        "id": "10-15",
+        "children": [
+          {
+            "name": "Owner Occupied",
+            "id": "10-16",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Stock & Equipment",
+        "id": "10-17",
+        "children": [
+          {
+            "name": "Equipment",
+            "id": "10-18",
+            "children": [
+              {
+                "name": "Industrial Plant (Lathes etc)",
+                "id": "10-19",
+                "children": []
+              },
+              {
+                "name": "Material Handling (Fork Lifts etc)",
+                "id": "10-20",
+                "children": []
+              },
+              {
+                "name": "Medical Equipment",
+                "id": "10-21",
+                "children": []
+              },
+              {
+                "name": "Office Equipment (Copiers etc)",
+                "id": "10-22",
+                "children": []
+              },
+              {
+                "name": "Computer Hardware",
+                "id": "10-23",
+                "children": []
+              },
+              {
+                "name": "POS Systems",
+                "id": "10-24",
+                "children": []
+              },
+              {
+                "name": "Solar Equipment",
+                "id": "10-25",
+                "children": []
+              },
+              {
+                "name": "Other (Not Listed)",
+                "id": "10-26",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Machinery",
+            "id": "10-27",
+            "children": [
+              {
+                "name": "Agricultural Machinery",
+                "id": "10-28",
+                "children": []
+              },
+              {
+                "name": "Yellow Goods",
+                "id": "10-29",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Stock",
+            "id": "10-30",
+            "children": []
+          },
+          {
+            "name": "Tools of Trade",
+            "id": "10-31",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Vehicle - Motor",
+        "id": "10-32",
+        "children": [
+          {
+            "name": "Motor Vehicle",
+            "id": "10-33",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Vehicle - Other",
+        "id": "10-34",
+        "children": [
+          {
+            "name": "Boat",
+            "id": "10-35",
+            "children": []
+          },
+          {
+            "name": "Camper Trailer",
+            "id": "10-36",
+            "children": []
+          },
+          {
+            "name": "Caravan",
+            "id": "10-37",
+            "children": []
+          },
+          {
+            "name": "Heavy Vehicles",
+            "id": "10-38",
+            "children": [
+              {
+                "name": "Prime Mover",
+                "id": "10-39",
+                "children": []
+              },
+              {
+                "name": "Rigid Truck (>4.5t)",
+                "id": "10-40",
+                "children": []
+              },
+              {
+                "name": "Trailer (Truck)",
+                "id": "10-41",
+                "children": []
+              },
+              {
+                "name": "Bus",
+                "id": "10-42",
+                "children": []
+              },
+              {
+                "name": "Crane",
+                "id": "10-43",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Motor Bike",
+            "id": "10-44",
+            "children": []
+          },
+          {
+            "name": "Other Vehicle",
+            "id": "10-45",
+            "children": []
+          },
+          {
+            "name": "Jetski",
+            "id": "10-46",
+            "children": []
+          },
+          {
+            "name": "Motor Home",
+            "id": "10-47",
+            "children": []
+          },
+          {
+            "name": "Light Trailer",
+            "id": "10-48",
+            "children": []
+          },
+          {
+            "name": "Horse Float",
+            "id": "10-49",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Expense",
+    "id": "11-1",
+    "children": [
+      {
+        "name": "Accommodation Expense",
+        "id": "11-2",
+        "children": [
+          {
+            "name": "Boarder",
+            "id": "11-3",
+            "children": []
+          },
+          {
+            "name": "Employer Provided",
+            "id": "11-4",
+            "children": []
+          },
+          {
+            "name": "Living With Parents",
+            "id": "11-5",
+            "children": []
+          },
+          {
+            "name": "Mortgage - Owner Occupied",
+            "id": "11-6",
+            "children": []
+          },
+          {
+            "name": "Own Outright",
+            "id": "11-7",
+            "children": []
+          },
+          {
+            "name": "Renter - Agent",
+            "id": "11-8",
+            "children": []
+          },
+          {
+            "name": "Renter - Private",
+            "id": "11-9",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Card & Credit Payment",
+        "id": "11-10",
+        "children": [
+          {
+            "name": "Credit Card",
+            "id": "11-11",
+            "children": []
+          },
+          {
+            "name": "Fuel Card",
+            "id": "11-12",
+            "children": []
+          },
+          {
+            "name": "Line Of Credit - Unsecured",
+            "id": "11-13",
+            "children": []
+          },
+          {
+            "name": "Overdraft",
+            "id": "11-14",
+            "children": []
+          },
+          {
+            "name": "Store Card",
+            "id": "11-15",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Living Expenses",
+        "id": "11-16",
+        "children": []
+      },
+      {
+        "name": "Loan Payment - Asset Finance",
+        "id": "11-17",
+        "children": [
+          {
+            "name": "Car Loan",
+            "id": "11-18",
+            "children": []
+          },
+          {
+            "name": "Equipment Finance",
+            "id": "11-19",
+            "children": []
+          },
+          {
+            "name": "Novated Lease",
+            "id": "11-20",
+            "children": []
+          },
+          {
+            "name": "Other Asset Loan",
+            "id": "11-21",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Loan Payment - Other",
+        "id": "11-22",
+        "children": [
+          {
+            "name": "Interest-Free Finance",
+            "id": "11-23",
+            "children": []
+          },
+          {
+            "name": "Loan as Guarantor",
+            "id": "11-24",
+            "children": []
+          },
+          {
+            "name": "Other Loan",
+            "id": "11-25",
+            "children": []
+          },
+          {
+            "name": "Pay-Day Loan",
+            "id": "11-26",
+            "children": []
+          },
+          {
+            "name": "Unsecured Personal Loan",
+            "id": "11-27",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Loan Payment - Property Investment",
+        "id": "11-28",
+        "children": [
+          {
+            "name": "Line of Credit - Secured",
+            "id": "11-29",
+            "children": []
+          },
+          {
+            "name": "Mortgage - Investment",
+            "id": "11-30",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Other Expense",
+        "id": "11-31",
+        "children": [
+          {
+            "name": "HECS-Help",
+            "id": "11-32",
+            "children": []
+          },
+          {
+            "name": "Other Expense",
+            "id": "11-33",
+            "children": []
+          },
+          {
+            "name": "Outstanding Taxation",
+            "id": "11-34",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Income",
+    "id": "12-1",
+    "children": [
+      {
+        "name": "Centrelink",
+        "id": "12-2",
+        "children": [
+          {
+            "name": "Age Pension",
+            "id": "12-3",
+            "children": []
+          },
+          {
+            "name": "Carer Allowance",
+            "id": "12-4",
+            "children": []
+          },
+          {
+            "name": "Child Care Benefit",
+            "id": "12-5",
+            "children": []
+          },
+          {
+            "name": "Defence Service Pension",
+            "id": "12-6",
+            "children": []
+          },
+          {
+            "name": "Disability Support Pension",
+            "id": "12-7",
+            "children": []
+          },
+          {
+            "name": "Family Allowance",
+            "id": "12-8",
+            "children": []
+          },
+          {
+            "name": "Family Tax Benefit",
+            "id": "12-9",
+            "children": []
+          },
+          {
+            "name": "Newstart",
+            "id": "12-10",
+            "children": []
+          },
+          {
+            "name": "Other Benefits",
+            "id": "12-11",
+            "children": []
+          },
+          {
+            "name": "Parenting Payments",
+            "id": "12-12",
+            "children": []
+          },
+          {
+            "name": "Widows Allowance",
+            "id": "12-13",
+            "children": []
+          },
+          {
+            "name": "Youth Allowance",
+            "id": "12-14",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Child Support",
+        "id": "12-15",
+        "children": []
+      },
+      {
+        "name": "Company Director",
+        "id": "12-16",
+        "children": []
+      },
+      {
+        "name": "Investment Income",
+        "id": "12-17",
+        "children": [
+          {
+            "name": "Dividends",
+            "id": "12-18",
+            "children": []
+          },
+          {
+            "name": "Other Investment",
+            "id": "12-19",
+            "children": []
+          },
+          {
+            "name": "Private Pension",
+            "id": "12-20",
+            "children": []
+          },
+          {
+            "name": "Rental Income",
+            "id": "12-21",
+            "children": []
+          },
+          {
+            "name": "Superannuation",
+            "id": "12-22",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "No Income",
+        "id": "12-23",
+        "children": []
+      },
+      {
+        "name": "Other Income",
+        "id": "12-24",
+        "children": [
+          {
+            "name": "Income Protection Payment",
+            "id": "12-25",
+            "children": []
+          },
+          {
+            "name": "Other Income",
+            "id": "12-26",
+            "children": []
+          },
+          {
+            "name": "Workers Compensation",
+            "id": "12-27",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "PAYG Employment",
+        "id": "12-28",
+        "children": []
+      },
+      {
+        "name": "Self-Employed",
+        "id": "12-29",
+        "children": []
+      },
+      {
+        "name": "Business Income",
+        "id": "12-30",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Liability",
+    "id": "13-1",
+    "children": [
+      {
+        "name": "Cards & Credit",
+        "id": "13-2",
+        "children": [
+          {
+            "name": "Credit Card",
+            "id": "13-3",
+            "children": []
+          },
+          {
+            "name": "Fuel Card",
+            "id": "13-4",
+            "children": []
+          },
+          {
+            "name": "Line of Credit - Unsecured",
+            "id": "13-5",
+            "children": []
+          },
+          {
+            "name": "Overdraft",
+            "id": "13-6",
+            "children": []
+          },
+          {
+            "name": "Store Card",
+            "id": "13-7",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Loan - Asset",
+        "id": "13-8",
+        "children": [
+          {
+            "name": "Car Loan",
+            "id": "13-9",
+            "children": []
+          },
+          {
+            "name": "Novated Lease",
+            "id": "13-10",
+            "children": []
+          },
+          {
+            "name": "Other Asset Loan",
+            "id": "13-11",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Loan - Other",
+        "id": "13-12",
+        "children": [
+          {
+            "name": "Interest-Free (non-card)",
+            "id": "13-13",
+            "children": []
+          },
+          {
+            "name": "Loan as Guarantor",
+            "id": "13-14",
+            "children": []
+          },
+          {
+            "name": "Other Loan",
+            "id": "13-15",
+            "children": []
+          },
+          {
+            "name": "Pay-Day Loan",
+            "id": "13-16",
+            "children": []
+          },
+          {
+            "name": "Unsecured Personal Loan",
+            "id": "13-17",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Loan - Real Estate",
+        "id": "13-18",
+        "children": [
+          {
+            "name": "Line of Credit - Secured",
+            "id": "13-19",
+            "children": []
+          },
+          {
+            "name": "Mortgage - Investment",
+            "id": "13-20",
+            "children": []
+          },
+          {
+            "name": "Mortgage - Owner Occupied",
+            "id": "13-21",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Other Liability",
+        "id": "13-22",
+        "children": [
+          {
+            "name": "HECS-HELP",
+            "id": "13-23",
+            "children": []
+          },
+          {
+            "name": "Other Liability",
+            "id": "13-24",
+            "children": []
+          },
+          {
+            "name": "Outstanding Taxation",
+            "id": "13-25",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+]

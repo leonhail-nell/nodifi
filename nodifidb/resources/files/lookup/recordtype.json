@@ -1,0 +1,95 @@
+{
+    "Role__c" : {
+        "0126F000000vf35QAA" : "Guarantor Commercial Trust",
+        "0126F000000vf9NQAQ" : "Guarantor Commercial Company",
+        "0126F000000vf9SQAQ" : "Guarantor Commercial Individual",
+        "0126F00000175xpQAA" : "Applicant Company",
+        "0126F00000175xqQAA" : "Applicant Individual",
+        "0126F00000175xrQAA" : "Applicant Partnership",
+        "0126F00000175xsQAA" : "Applicant Sole Trader",
+        "0126F00000175xtQAA" : "Applicant Trust",
+        "0126F00000175xuQAA" : "Beneficial Owner Business",
+        "0126F00000175xvQAA" : "Beneficial Owner Individual",
+        "0126F00000175xxQAA" : "Guarantor Mortgage",
+        "0126F00000175xyQAA" : "NonBorrowing Spouse",
+        "0126F00000175y0QAA" : "Partner Individual",
+        "0126F00000175y1QAA" : "Purchaser Insurance Only",
+        "0126F00000175y2QAA" : "Purchaser Sourcing",
+        "0126F00000175y3QAA" : "Trustee Company",
+        "0126F00000175y4QAA" : "Trustee Individual",
+        "0126F00000198k2QAA" : "Company Director",
+        "0126F00000198k3QAA" : "Partner Company",
+        "0126F00000198k4QAA" : "Partner Trust"
+    },
+    "Account" : {
+        "0126F00000175bWQAQ" : "nm: Individual",
+        "0126F00000175i3QAA" : "nm: Company",
+        "0126F00000175i8QAA" : "nm: Partnership",
+        "0126F000001gBVVQA2" : "nm: Trust"
+    },
+    "Reference__c" : {
+        "0122e0000004NVpAAM" : "Accountant",
+        "0122e0000004NVqAAM" : "Business",
+        "0122e0000004NVrAAM" : "Landlord",
+        "0122e0000004NVsAAM" : "Personal"
+    },
+    "Relationship__c" : {
+        "0122e0000004KyYAAU" : "Lender Contact",
+        "0126F00000198jsQAA" : "Business Relationship",
+        "0126F00000198jtQAA" : "Partner Contact",
+        "0126F00000198juQAA" : "Spouse",
+        "0126F000001j1N4QAI" : "Dealer Directory Contact"
+    },
+    "Purchase__c" : {
+        "0122e0000004NVZAA2" : "Agricultural Machinery",
+        "0122e0000004NVaAAM" : "Asset Insurance CCI Cover",
+        "0122e0000004NVbAAM" : "Asset Insurance GAP Cover",
+        "0122e0000004NVcAAM" : "Asset Insurance Warranty",
+        "0122e0000004NVeAAM" : "Marine Engine",
+        "0122e0000004NVfAAM" : "Marine Vessel",
+        "0122e0000004NVgAAM" : "Motor Vehicle",
+        "0122e0000004NViAAM" : "Other Serial Numbered Asset",
+        "0122e0000004NVjAAM" : "Real Estate",
+        "0122e0000004NVlAAM" : "Vehicle Heavy",
+        "0122e0000004NVmAAM" : "Vehicle Leisure",
+        "0122e0000004NVnAAM" : "Vehicle Light Trailer",
+        "0122e0000004NVoAAM" : "Yellow Goods"
+    },
+    "Income1__c" : {
+        "0126F00000175j1QAA" : "Business Income",
+        "0126F00000175j2QAA" : "Centrelink",
+        "0126F00000175j3QAA" : "Child Support",
+        "0126F00000175j4QAA" : "Company Director",
+        "0126F00000175j5QAA" : "Investment Income",
+        "0126F00000175j6QAA" : "No Income",
+        "0126F00000175j7QAA" : "Other Income",
+        "0126F00000175j8QAA" : "PAYG Employment",
+        "0126F00000175j9QAA" : "SelfEmployed"
+    },
+    "Expense1__c" : {
+        "0126F00000175inQAA" : "Accommodation Expense",
+        "0126F00000175ioQAA" : "Card & Credit Payment",
+        "0126F00000175irQAA" : "Living Expenses",
+        "0126F00000175isQAA" : "Loan Payment Asset Finance",
+        "0126F00000175itQAA" : "Loan Payment Other",
+        "0126F00000175iuQAA" : "Loan Payment Property Investment",
+        "0126F00000175ivQAA" : "Other Expense"
+    },
+    "Asset1__c" : {
+        "0126F00000175iKQAQ" : "Cash in Bank",
+        "0126F00000175iLQAQ" : "Home Contents",
+        "0126F00000175iMQAQ" : "Other Investment",
+        "0126F00000175iNQAQ" : "Property Investment",
+        "0126F00000175iOQAQ" : "Property Owner Occupied",
+        "0126F00000175iPQAQ" : "Stock & Equipment",
+        "0126F00000175iQQAQ" : "Vehicle Motor",
+        "0126F00000175iRQAQ" : "Vehicle Other"
+    },
+    "Liability1__c" : {
+        "0126F00000175jFQAQ" : "Cards & Credit",
+        "0126F00000175jHQAQ" : "Loan Asset",
+        "0126F00000175jIQAQ" : "Loan Other",
+        "0126F00000175jKQAQ" : "Loan Real Estate",
+        "0126F00000175jNQAQ" : "Other Liability"
+    }
+}
