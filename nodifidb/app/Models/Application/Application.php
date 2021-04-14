@@ -525,6 +525,7 @@ class Application extends Model
         if ($this->isConsumer()) {
             if ($this->people()->exists() && $this->people()->count() > 1) {
                 foreach ($this->people()->get() as $person) {
+                    dd($person->parentParts()->first());
                     if ($person->parentParts()->first()->kind()->exists() && $person->parentParts()->first()->kind->id == "3-6") {
                         return "Consumer - Individual - Non Borrowing Spouse";
                     }

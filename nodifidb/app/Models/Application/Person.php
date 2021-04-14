@@ -220,17 +220,17 @@ class Person extends Model
 
     public function isPrimaryApplicant()
     {
-        $part = $this->parentParts()->first();
+        $part = $this->parentParts()->where('priority', 1)->first(); // added where clause to look for priority 1
         $kind = $part->kind()->first();
 
         return $kind->name == 'Applicant' && $part->priority == 1;
     }
-    
+
     public function isNonBorrorwer()
     {
         $part = $this->parentParts()->first();
         $kind = $part->kind()->first();
-        
+
         return $kind->name == "Non-Borrowing Spouse";
     }
 }
