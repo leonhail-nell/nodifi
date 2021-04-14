@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Traits\Leads;
+use App\Http\Helpers\LeadRelatedDataHelpers;
 
 
 trait AccountRoleList
@@ -20,32 +21,42 @@ trait AccountRoleList
 
         foreach ($this->accounts as $key => $value) {
 
+
             $attributes = $value['attributes'];
             $relationships = $value['relationships'];
 
             if ($value['type'] == 'people') {
 
+                // echo $value['id'];
+                // echo "<br>";
+
                 //people
                 $accountList[] = $this->getAccountPeopleMapping($attributes, $relationships, $count);
+
+                // echo "<br>";
+                // echo "role count => " . count($relationships['parent-parts']['data']);
+                // // dd($relationships['parent-parts']['data'][1]['id']);
+                // echo "<br>";
               
                 $y = 1;
                 $part_key = 0;
-                while($y <= count($relationships['parent-parts']) ) {
+                while($y <= count($relationships['parent-parts']['data']) ) {
 
                     $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
 
-                    $roleList[] = $this->getRolePeopleMapping($attributes, $role_count, $count, $parent_part);
+                    $roleList[] = $this->getRolePeopleMapping($value['id'],$attributes, $role_count, $count, $parent_part);
 
                     $role_count++;
 
                     $part_key++;
-                    $y++;
+                    $y++; 
                 }
-
 
             }else{
 
-                //businesses
+                // echo $value['id']; echo "<br>";
+
+                // //businesses
                 $accountList[] = $this->getAccountBusinessMapping($attributes, $relationships, $count);
              
                 $y = 1;
@@ -54,7 +65,7 @@ trait AccountRoleList
 
                     $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
 
-                    $roleList[] = $this->getRoleBusinessMapping($attributes, $role_count, $count, $parent_part);
+                    $roleList[] = $this->getRoleBusinessMapping($value['id'], $attributes, $role_count, $count, $parent_part);
 
                     $role_count++;
                     $part_key++;
@@ -79,10 +90,14 @@ trait AccountRoleList
 
     private function getAccountPeopleMapping($attributes, $relationships, $count)
     {
+        $related_kind = $relationships['kind']['data']['id'];
+        //echo  $related_kind; echo "<br>";
+        $account_type = LeadRelatedDataHelpers::getKindName('Person', $related_kind);
+
         return [
             "Account_External_Id__c" => "levin-$this->levin-Account-$count",
             "Name" => $attributes['first-name'] . ' ' . $attributes['last-name'],
-            "RecordTypeId" => $relationships['kind']['data']['id'],
+            "RecordTypeId" => $account_type,
             "Gender1__pc" => $attributes['gender'],
             "Partition__c" => $this->partition, // hardcoded for the mean time
             "FirstName" => $attributes['first-name'],
@@ -96,12 +111,14 @@ trait AccountRoleList
 
     private function getAccountBusinessMapping($attributes, $relationships, $count)
     {
+        $related_kind = $relationships['kind']['data']['id'];
+        $account_type = LeadRelatedDataHelpers::getKindName('Business', $related_kind);
 
         return [
 
             "Account_External_Id__c" => "levin-$this->levin-Account-$count",
             "Name" => $attributes['business-legal-name'],
-            "RecordTypeId" => $relationships['kind']['data']['id'],
+            "RecordTypeId" => $account_type,
             "Business_Legal_Name__c" => $attributes['business-legal-name'],
             "ABN__c" => $attributes['abn-number'],
             "ACN__c" => $attributes['acn-number'],
@@ -114,14 +131,18 @@ trait AccountRoleList
         ];
     }
 
-    private function getRolePeopleMapping($attributes, $role_count, $count, $parent_part)
+    private function getRolePeopleMapping($id, $attributes, $role_count, $count, $parent_part)
     {
+        $related_kind = $this->getRoleType($parent_part);
+        $role_type = LeadRelatedDataHelpers::getKindName('Part', $related_kind);
+
         return [
 
+            "id" => $id,
             "Role_External_Id__c" => "levin-$this->levin-Role__c-$role_count",
             "RecordTypeId" =>  $this->getRoleType($parent_part),
             "Account__c" => "levin-$this->levin-Account-$count",
-            "Role_Type__c" => $this->getRoleType($parent_part),
+            "Role_Type__c" => $role_type,
             "Mobile_Phone__c" =>  $attributes['mobile-phone'],
             "Marital_Status__c" => $attributes['marital-status'],
             "Number_of_Dependants__c" => $attributes['number-of-dependants'],
@@ -135,15 +156,18 @@ trait AccountRoleList
         ];
     }
 
-    private function getRoleBusinessMapping($attributes, $role_count, $count, $parent_part)
+    private function getRoleBusinessMapping($id, $attributes, $role_count, $count, $parent_part)
     {
+        $related_kind = $this->getRoleType($parent_part);
+        $role_type = LeadRelatedDataHelpers::getKindName('Part', $related_kind);
 
         return [
 
+            "id" => $id,
             "Role_External_Id__c" => "levin-$this->levin-Role__c-$role_count",
-            "RecordTypeId" => $this->getRoleType($parent_part),
+            "RecordTypeId" => $role_type,
             "Account__c" => "levin-$this->levin-Account-$count",
-            "Role_Type__c" => $this->getRoleType($parent_part),
+            "Role_Type__c" => $role_type,
             "Business_Legal_Name__c" => $attributes['business-legal-name'],
             "Business_ABN__c" => $attributes['abn-number'],
             "Business_ACN__c" => $attributes['acn-number'],

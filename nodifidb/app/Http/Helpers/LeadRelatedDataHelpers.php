@@ -37,5 +37,14 @@ class LeadRelatedDataHelpers
         return $kindName;
         
     }
+
+
+    public function getRelatedRelationshipId($array_search, $relationship)
+    {
+
+        $key = array_search($array_search, array_column($this->parts, 'id'));
+
+        return $this->parts[$key]['relationships'][$relationship]['data']['id'];
+    }
     
 }

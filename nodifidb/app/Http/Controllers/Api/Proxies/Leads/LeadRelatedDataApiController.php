@@ -7,11 +7,12 @@ use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Traits\Leads\AccountRoleList;
 use App\Traits\Leads\PurchaseList;
+use App\Traits\Leads\RelationshipList;
 
 class LeadRelatedDataApiController extends ApiController
 {
 
-    use AccountRoleList,PurchaseList;
+    use AccountRoleList, PurchaseList, RelationshipList;
 
     public function __construct(Request $request = null)
     {
@@ -55,8 +56,9 @@ class LeadRelatedDataApiController extends ApiController
 
         $accountRoleList = $this->getAccountRoleList($accounts, $parts, $partition, $levin);
         $purchaseList = $this->getPurchaseList($purchases);
+        $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
 
         // dd($accountRoleList);
-        dd($purchaseList);
+        dd( $accountRoleList['roleList'], $relationshipList);
     }
 }
