@@ -14,22 +14,28 @@ class LeadRelatedDataHelpers
         array_walk($kinds, function($item, $key) use (&$kindName, &$kindId, &$resource){
             if($item['name'] == ucfirst($resource)){
                 $kindName = self::getChildren($item['children'],$kindId);
-            }
+            } 
         });
         
         return $kindName;
         
     }
     
-    private static function getChildren($array, $kindId, $kindName=null){
+    private static function getChildren($array, $kindId, $kindName=array(),$parent=null){
         
         foreach ($array as $item) {
             if($item['id'] != $kindId){
                 if(!empty($item['children'])){
-                    $kindName = self::getChildren($item['children'],$kindId,$kindName);
+                    $kindName = self::getChildren($item['children'],$kindId,$kindName,$item['name']);
                 }
             } else {
-                $kindName = $item['name'];
+                if(empty($parent)){
+                    $kindName['parent'] = $item['name'];
+                } else {
+                    $kindName['parent'] = $parent;
+                    $kindName['child'] = $item['name'];
+                }
+                
                 break;
             }
         }

@@ -54,7 +54,7 @@ class LeadRelatedDataApiController extends ApiController
         }
 
         $accountRoleList = $this->getAccountRoleList($accounts, $parts, $partition, $levin);
-        $purchaseList = $this->getPurchaseList($purchases);
+        $purchaseList = $this->getPurchaseList($purchases,$levin);
 
         // dd($accountRoleList);
         dd($purchaseList);
