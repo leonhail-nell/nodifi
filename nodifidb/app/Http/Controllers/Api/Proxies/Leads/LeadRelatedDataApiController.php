@@ -59,6 +59,7 @@ class LeadRelatedDataApiController extends ApiController
         $purchaseList = $this->getPurchaseList($purchases,$levin);
 
         // dd($accountRoleList);
+        // dd($purchaseList);
         dd( $accountRoleList['roleList'], $relationshipList);
     }
 }

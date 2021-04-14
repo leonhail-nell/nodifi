@@ -6,19 +6,28 @@ use Carbon\Carbon;
 
 class LeadRelatedDataHelpers
 {
-    public static function getKindName($resource, $kindId)
+    public static function getKindName($resource, $kindId, $is_child=false)
+    {
+        $parentChildKind = self::getParentChildKind($resource,$kindId);
+        
+        if($is_child)
+            return ($parentChildKind['child']) ?? "";
+        else
+            return ($parentChildKind['parent']) ?? $parentChildKind;
+    }
+    
+    public static function getParentChildKind($resource, $kindId)
     {
         $kindsPath = base_path() . "\\" . "resources\\files\\lookup\\kinds.json";
         $kinds = json_decode(file_get_contents($kindsPath), true);
         
-        array_walk($kinds, function($item, $key) use (&$kindName, &$kindId, &$resource){
+        array_walk($kinds, function($item, $key) use (&$kind, &$kindId, &$resource){
             if($item['name'] == ucfirst($resource)){
-                $kindName = self::getChildren($item['children'],$kindId);
+                $kind = self::getChildren($item['children'],$kindId);
             } 
         });
         
-        return $kindName;
-        
+        return $kind;
     }
     
     private static function getChildren($array, $kindId, $kindName=array(),$parent=null)
