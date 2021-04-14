@@ -27,11 +27,9 @@ class LeadRelatedDataApiController extends ApiController
         /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
 
         $fullPath = base_path() . "\\" . "storage\app\dat\\tests\application_117.json";
-        $kindsPath = base_path() . "\\" . "storage\app\dat\\tests\kinds-nested-json-array.json";
 
         // dd($fullPath);
         $json = json_decode(file_get_contents($fullPath), true);
-        $jsonKinds = json_decode(file_get_contents($kindsPath), true);
 
         $json = $json;
         $partition = "Nodifi";
@@ -56,7 +54,7 @@ class LeadRelatedDataApiController extends ApiController
         }
 
         $accountRoleList = $this->getAccountRoleList($accounts, $parts, $partition, $levin);
-        $purchaseList = $this->getPurchaseList($purchases, $jsonKinds);
+        $purchaseList = $this->getPurchaseList($purchases);
 
         // dd($accountRoleList);
         dd($purchaseList);

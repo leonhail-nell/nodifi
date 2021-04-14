@@ -8,16 +8,18 @@ use App\Http\Helpers\DataHelpers;
 
 class RelatedDataJSONHelpers
 {
-    public static function getKindName($kinds, $resource, $kindId)
+    public static function getKindName($resource, $kindId)
     {
+        $kindsPath = base_path() . "\\" . "storage\app\dat\\tests\kinds-nested-json-array.json";
+        $kinds = json_decode(file_get_contents($kindsPath), true);
         
-        array_walk($kinds, function($item, $key) use (&$dataKeys, &$kindId, &$resource){
+        array_walk($kinds, function($item, $key) use (&$kindName, &$kindId, &$resource){
             if($item['name'] == ucfirst($resource)){
-                $dataKeys = self::getChildren($item['children'],$kindId);
+                $kindName = self::getChildren($item['children'],$kindId);
             }
         });
         
-        return $dataKeys;
+        return $kindName;
         
     }
     

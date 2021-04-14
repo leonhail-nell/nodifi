@@ -8,12 +8,11 @@ trait PurchaseList
 {
     private $purchases, $kinds;
 
-    private function getPurchaseList($purchases, $kinds)
+    private function getPurchaseList($purchases)
     {
         $this->purchases = $purchases;
-        $this->kinds = $kinds;
         
-        return RelatedDataJSONHelpers::getKindName($kinds,'Purchase','9-27');
+        return RelatedDataJSONHelpers::getKindName('Purchase','9-27');
         
     }
 
