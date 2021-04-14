@@ -31,7 +31,7 @@ class LeadRelatedDataHelpers
                 }
             } else {
                 if(empty($parent)){
-                    $kindName['parent'] = $item['name'];
+                    $kindName = $item['name'];
                 } else {
                     $kindName['parent'] = $parent;
                     $kindName['child'] = $item['name'];

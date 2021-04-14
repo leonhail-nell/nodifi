@@ -22,7 +22,7 @@ trait PurchaseList
         $list[] = array_map(function($purchase) use (&$mapping){
             
             $kind = $purchase['relationships']['kind']['data']['id'];
-            $assetType = Helpers::getKindName($this->resource, $kind)['parent'];
+            $assetType = (Helpers::getKindName($this->resource, $kind)['parent']) ?? Helpers::getKindName($this->resource, $kind);
             $subAssetType = (Helpers::getKindName($this->resource, $kind)['child']) ?? "";
             $recordType = Helpers::getRecordTypeMapping($this->object,$assetType,$subAssetType);
                 
