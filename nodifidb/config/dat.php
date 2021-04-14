@@ -10,4 +10,12 @@ return [
     'nodifi_jwt_token' => env('NODIFI_JWT_URL', ''),
     'nodifi_username' => env('NODIFI_USERNAME', ''),
     'nodifi_password' => env('NODIFI_PASSWORD', ''),
+
+    'dat_api_url' => 'https://nodifi.dev-nodifidata.com',
+    'dat_username' => 'jitterbit.user1',
+    'dat_password' => 'R84j%rg?O\ZG',
+    'dat_grant_type' => 'password',
+    'dat_client_id' => 4,
+    'dat_client_secret' => 'ntdSkKKMEsGn7eQAqNhKVWkJ48FftK2zCzCm1Uco'
+
 ];
