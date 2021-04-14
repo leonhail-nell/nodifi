@@ -85,7 +85,6 @@ abstract class CalculationEngine
         // Create a calculation record in the database.
         $calculation = new Calculation();
         $calculation->application_type       = $record->applicationType();
-        $calculation->loan_type              = $record->loanType();
         $calculation->loan_amount            = $record->loanAmount();
         $calculation->primary_applicant_id   = $record->primaryApplicantId();
         $calculation->primary_applicant_type = $record->primaryApplicantType();
