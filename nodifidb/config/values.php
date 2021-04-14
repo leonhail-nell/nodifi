@@ -618,9 +618,8 @@ return [
     ],
     'loan_types' => [
         'Asset Finance',
-        'Unsecured Personal Loan',
         'Property Finance',
-        'Business Funding'
+        'Unsecured',
     ],
     'forms' => [
         'Start Quote',
