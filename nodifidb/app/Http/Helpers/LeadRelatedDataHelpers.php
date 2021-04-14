@@ -45,19 +45,26 @@ class LeadRelatedDataHelpers
         
     }
     
-    public static function getRecordTypeMapping($assetType, $subAssetType)
+    public static function getRecordTypeMapping($object, $assetType, $subAssetType=null)
     {
         $recordTypePath = base_path() . "\\" . "resources\\files\\lookup\\recordtype.json";
         $recordTypes = json_decode(file_get_contents($recordTypePath), true);
         
-        $transformRecordType = self::getTransformRecordType($assetType, $subAssetType);
+        switch ($object){
+            case 'Purchase__c':
+                $recordType = self::getTransformRecordType($assetType, $subAssetType);
+                break;
+            default:
+                $recordType = $assetType;
+                break;
+        }
         
-        array_walk_recursive($recordTypes, function($item, $key) use (&$recordType,&$transformRecordType){
-            if($item === $transformRecordType)
-                $recordType = $key;
+        array_walk_recursive($recordTypes, function($item, $key) use (&$recordTypeId,&$recordType){
+            if($item === $recordType)
+                $recordTypeId = $key;
         });
         
-        return $recordType;
+        return $recordTypeId;
     }
     
     private static function getTransformRecordType($assetType,$subAssetType,$is_null=false)

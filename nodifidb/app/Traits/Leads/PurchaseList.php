@@ -7,6 +7,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 trait PurchaseList
 {
     private $resource = "Purchase";
+    private $object = "Purchase__c";
     private $purchases, $levin;
 
     private function getPurchaseList($purchases, $levin)
@@ -23,7 +24,7 @@ trait PurchaseList
             $kind = $purchase['relationships']['kind']['data']['id'];
             $assetType = Helpers::getKindName($this->resource, $kind)['parent'];
             $subAssetType = (Helpers::getKindName($this->resource, $kind)['child']) ?? "";
-            $recordType = Helpers::getRecordTypeMapping($assetType,$subAssetType);
+            $recordType = Helpers::getRecordTypeMapping($this->object,$assetType,$subAssetType);
                 
             $mapping['Asset_Type__c'] = $assetType;
             $mapping['Asset_Sub_Type__c'] = $subAssetType;
