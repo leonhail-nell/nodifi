@@ -2,7 +2,7 @@
 
 namespace App\Traits\Leads;
 
-use App\Http\Helpers\RelatedDataJSONHelpers;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait PurchaseList
 {
@@ -12,7 +12,7 @@ trait PurchaseList
     {
         $this->purchases = $purchases;
         
-        return RelatedDataJSONHelpers::getKindName('Purchase','9-27');
+        return Helpers::getKindName('Purchase','9-27');
         
     }
 

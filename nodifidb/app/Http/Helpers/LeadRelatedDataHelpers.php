@@ -4,9 +4,7 @@ namespace App\Http\Helpers;
 
 use Carbon\Carbon;
 
-use App\Http\Helpers\DataHelpers;
-
-class RelatedDataJSONHelpers
+class LeadRelatedDataHelpers
 {
     public static function getKindName($resource, $kindId)
     {
