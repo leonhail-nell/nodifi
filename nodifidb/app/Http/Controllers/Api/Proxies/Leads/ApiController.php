@@ -1,16 +1,15 @@
 <?php
 
-namespace App\Http\Controllers\Api\Proxies;
+namespace App\Http\Controllers\Api\Proxies\Leads;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
-use App\Traits\RelatedDataJSON;
 
-class DATApiController extends Controller
+
+class ApiController extends Controller
 {
-    
-    use RelatedDataJSON;
+
 
     protected $headers = [
         'Accept' => 'application/json',
@@ -26,14 +25,6 @@ class DATApiController extends Controller
     {
         // $this->nodifi_api_url = config('dat.dat_api_url');
         // $this->access_token   = $this->getAuthToken();
-
-        /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
-
-        $fullPath = base_path()."\\" . "storage\application_117.json";
-        $json = json_decode(file_get_contents($fullPath), true); 
-
-        $this->getRelatedDataJSON($json);
-
     }
 
 
