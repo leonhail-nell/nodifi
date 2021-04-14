@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Helpers\Nodifi\Api;
+namespace App\Http\Helpers;
 
 use Carbon\Carbon;
 

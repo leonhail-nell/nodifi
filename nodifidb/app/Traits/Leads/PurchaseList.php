@@ -2,7 +2,7 @@
 
 namespace App\Traits\Leads;
 
-use App\Http\Helpers\Nodifi\Api\RelatedDataJSONHelpers;
+use App\Http\Helpers\RelatedDataJSONHelpers;
 
 trait PurchaseList
 {
@@ -16,7 +16,7 @@ trait PurchaseList
         
     }
 
-    // private function getAccountPeopleMapping($attributes, $relationships, $count)
+    // private function getPurchaseMapping($attributes, $relationships, $count)
     // {
     //     return [
     //         "Account_External_Id__c" => "levin-$this->levin-Account-$count",
