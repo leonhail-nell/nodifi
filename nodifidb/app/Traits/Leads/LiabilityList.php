@@ -20,7 +20,7 @@ trait LiabilityList
                 $attributes = $value['attributes'];
                 $relationships = $value['relationships'];
                 $related_kind = $relationships['kind']['data']['id'];
-                $related_kind_name = Helpers::getParentChildKind('Expense', $related_kind);
+                list($related_kind_name) = Helpers::getParentChildKind('Liability', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                 $liability_list[] = [

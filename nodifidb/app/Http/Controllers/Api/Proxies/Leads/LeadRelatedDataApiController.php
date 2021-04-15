@@ -55,7 +55,9 @@ class LeadRelatedDataApiController extends ApiController
         $purchaseList = $this->getPurchaseList($purchases,$levin);
         $expenseList = $this->getExpenseList($expenses, $accountRoleList['roleList'], $partition, $levin);
         $liabilityList = $this->getLiabilityList($liabilities, $accountRoleList['roleList'], $partition, $levin);
-        $incomeList = $this->getIncomeList($incomes,$levin);
-
+        $incomeList = $this->getIncomeList($incomes, $accountRoleList['roleList'],$levin);
+        
+        
+        
     }
 }

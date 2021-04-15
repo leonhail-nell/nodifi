@@ -16,7 +16,7 @@ trait PurchaseList
         
         return array_map(function($purchase) {
             
-            $kind       = $purchase['relationships']['kind']['data']['id'];
+            $kind       = '9-28';
             $attributes = $purchase['attributes'];
             
             return $this->getPurchaseMapping($attributes,$kind);
@@ -29,9 +29,9 @@ trait PurchaseList
     {
         
         $is_child = true;
-            
-        $assetType = Helpers::getKindName($this->resource, $kind);
-        $subAssetType = Helpers::getKindName($this->resource, $kind, $is_child);
+        
+        list($assetType, $subAssetType) = Helpers::getParentChildKind($this->resource, $kind);
+        
         $recordType = Helpers::getRecordTypeId($this->sf_object,$assetType,$subAssetType);
         
         return [
