@@ -40,7 +40,7 @@ trait RelationshipList
                     //Master_Account__c
 
                     //get the related parent
-                    $related_parent = $this->getRelatedRelationship($child_parts, 'parent');
+                    $related_parent = LeadRelatedDataHelpers::getRelatedRelationshipId($child_parts, 'parent', $this->parts);
                     //get the account of related child
                     $related_parent_account = $this->getAccountAssigned($related_parent);
 
@@ -48,7 +48,8 @@ trait RelationshipList
                     //Associated_Account__c
 
                     //get the related child
-                    $related_child = $this->getRelatedRelationship($child_parts, 'child');
+                    $related_child = LeadRelatedDataHelpers::getRelatedRelationshipId($child_parts, 'child', $this->parts);                    
+
                     //get the account of related child
                     $related_child_account = $this->getAccountAssigned($related_child);
 
@@ -79,16 +80,6 @@ trait RelationshipList
 
 
     }
-
-    private function getRelatedRelationship($child_parts, $relationships)
-    {
-
-        $key = array_search($child_parts, array_column($this->parts, 'id'));
-
-        return $this->parts[$key]['relationships'][$relationships]['data']['id'];
-
-    }
-
 
     private function getAccountAssigned($account)
     {

@@ -123,12 +123,12 @@ class LeadRelatedDataHelpers
         return $recordType;
     }
 
-    public function getRelatedRelationshipId($array_search, $relationship)
+    public static function getRelatedRelationshipId($array_search, $relationship, $resource)
     {
 
-        $key = array_search($array_search, array_column($this->parts, 'id'));
+        $key = array_search($array_search, array_column($resource, 'id'));
 
-        return $this->parts[$key]['relationships'][$relationship]['data']['id'];
+        return $resource[$key]['relationships'][$relationship]['data']['id'];
     }
     
 }
