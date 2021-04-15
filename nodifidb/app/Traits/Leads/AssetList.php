@@ -11,6 +11,8 @@ trait AssetList
 
     public function getAssetList($assets, $role_list, $partition, $levin)
     {
+
+        dd($assets);
         if (is_array($assets)) {
 
             $count=0;
@@ -25,12 +27,9 @@ trait AssetList
                 $mostParent = Helpers::getMostParentKindName('Asset', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
-                // list($parent, $child) = Helpers::getParentChildKind('Asset', '10-19');
-                // dd($parent, $child);
-                
-
                 $asset_list[] = [
 
+                    "Asset_External_ID__c" =>  "levin-$levin-Asset1__c-$count",
                     "RecordTypeId" =>  Helpers::getRecordTypeId('Asset1__c', $mostParent),
                     "Application1__c" =>  "levin-$levin-Application__c-0",
                     "Asset_Type__c" =>  $parent_kind,
@@ -51,15 +50,13 @@ trait AssetList
                     "Year_of_Manufacture__c" => $attributes['year-of-manufacture'],
                     "h_FO_Share_Role_IDs__c" => Helpers::getRoleBelongsToFO($accounts, $role_list),
                     "h_Auto_Create_FO_Share__c" =>  true,
-                    "Asset_External_ID__c" =>  "levin-1606790157-Asset1__c-0"
+                   
 
                 ];
 
                 $count++;
 
             }
-
-            // dd($asset_list);
 
             return $asset_list;
 
