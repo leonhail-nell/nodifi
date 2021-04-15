@@ -12,7 +12,6 @@ trait AssetList
     public function getAssetList($assets, $role_list, $partition, $levin)
     {
 
-        dd($assets);
         if (is_array($assets)) {
 
             $count=0;

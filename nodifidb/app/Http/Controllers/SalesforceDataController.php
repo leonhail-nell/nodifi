@@ -41,20 +41,21 @@ class SalesforceDataController extends Controller
         foreach ($address as $key => $value) {
             ${$key} = $value;
         }
+        
+        $conditions = [
+            ($street_number!=null) ? "Street_Number__c = '$street_number'" : null,
+            ($street_name!=null) ? "Street_Name__c = '$street_name'" : null,
+            ($street_type!=null) ? "Street_Type__c='$street_type'" : null,
+            ($suburb!=null) ? "Suburb__c='$suburb'" : null,
+            ($state!=null) ? "State__c='$state'" : null,
+            ($postcode!=null) ? "Postcode__c='$postcode'" : null,
+            ($country!=null) ? "Country__c='$country'" : null
+        ];
 
-    //NOTE: DONT FORGOT TO ADD LOGIC IF ONE THE $ADDRESS FIELD HAS NO VALUE, REMOVE FROM CONDITIONS SO IT WONT RETURN AN ERROR
         $query_input_data = array(
             'object' => 'Address__c',
             'fields_list' => self::getAddressList(),
-            'conditions' => [
-                "Street_Number__c = '$street_number'",
-                "Street_Name__c = '$street_name'",
-                "Street_Type__c='$street_type'",
-                "Suburb__c='$suburb'",
-                "State__c='$state'",
-                "Postcode__c='$postcode'",
-                // "Country__c='$country'",
-            ],
+            'conditions' => array_filter($conditions)
         );
 
         return self::tryFetchData($query_input_data);

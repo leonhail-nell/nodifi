@@ -34,6 +34,8 @@ trait AddressList
 
             $salesforce = new SalesforceDataController();
             $address = $salesforce::fetchAddress($addresses_arr);
+            
+            dd($address);
 
             if (empty($address)) {
                 

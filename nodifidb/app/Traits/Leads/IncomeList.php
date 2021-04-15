@@ -18,20 +18,23 @@ trait IncomeList
         $this->calculations = $calculations;
         $this->loans = $loans;
         
-        // dd($roleList);
+        if(is_array($incomes)){
+            
+            return array_map(function($income) {
+            
+                $relationships  = $income['relationships'];
+                $attributes     = $income['attributes'];
+                $kind           = $relationships['kind']['data']['id'];
+                $accounts       = array($relationships['businesses']['data'],$relationships['people']['data']);
+                
+                $this->count++;
+                
+                return $this->getIncomeMapping($attributes, $kind, $accounts);
+            
+            }, $incomes);
+            
+        }
         
-        return array_map(function($income) {
-            
-            $relationships  = $income['relationships'];
-            $attributes     = $income['attributes'];
-            $kind           = $relationships['kind']['data']['id'];
-            $accounts       = array($relationships['businesses']['data'],$relationships['people']['data']);
-            
-            $this->count++;
-            
-            return $this->getIncomeMapping($attributes, $kind, $accounts);
-        
-        }, $incomes);
         
     }
 
