@@ -21,10 +21,8 @@ trait AssetList
                 $attributes = $value['attributes'];
                 $relationships = $value['relationships'];
                 $related_kind = $relationships['kind']['data']['id'];
-
-                // echo $related_kind; echo "<br>";
-
                 list($parent_kind, $child_kind) = Helpers::getParentChildKind('Asset', $related_kind);
+                $mostParent = Helpers::getMostParentKindName('Asset', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                 // list($parent, $child) = Helpers::getParentChildKind('Asset', '10-19');
@@ -33,7 +31,7 @@ trait AssetList
 
                 $asset_list[] = [
 
-                    "RecordTypeId" =>  Helpers::getRecordTypeId('Asset1__c', $parent_kind),
+                    "RecordTypeId" =>  Helpers::getRecordTypeId('Asset1__c', $mostParent),
                     "Application1__c" =>  "levin-$levin-Application__c-0",
                     "Asset_Type__c" =>  $parent_kind,
                     "Sub_Asset_Type__c" => $child_kind,

@@ -6,79 +6,121 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait IncomeList
 {
-    private $resource, $object, $levin;
+    private $resource, $object, $levin, $count, $roleList, $calculations, $loans;
     
-    private function getIncomeList($incomes, $roleList, $levin)
+    private function getIncomeList($incomes, $calculations, $loans, $roleList, $levin)
     {
         $this->resource = "Income";
         $this->sf_object = "Income1__c";
         $this->levin = $levin;
+        $this->count = 0;
+        $this->roleList = $roleList;
+        $this->calculations = $calculations;
+        $this->loans = $loans;
         
-        // return array_map(function($income) {
-            
-        //     $kind       = $income['relationships']['kind']['data']['id'];
-        //     $attributes = $income['attributes'];
-            
-        //     return $this->getIncomeMapping($attributes,$kind);
+        // dd($roleList);
         
-        // }, $incomes);
+        return array_map(function($income) {
+            
+            $relationships  = $income['relationships'];
+            $attributes     = $income['attributes'];
+            $kind           = $relationships['kind']['data']['id'];
+            $accounts       = array($relationships['businesses']['data'],$relationships['people']['data']);
+            
+            $this->count++;
+            
+            return $this->getIncomeMapping($attributes, $kind, $accounts);
+        
+        }, $incomes);
         
     }
 
-    private function getIncomeMapping($attributes, $kind)
+    private function getIncomeMapping($attributes, $kind, $accounts)
     {
-        
-        $is_child = true;
             
-        $assetType = Helpers::getKindName($this->resource, $kind);
-        $subAssetType = Helpers::getKindName($this->resource, $kind, $is_child);
-        $recordType = Helpers::getRecordTypeId($this->sf_object,$assetType,$subAssetType);
+        list($related_kind_name) = Helpers::getParentChildKind($this->resource, $kind);
+        
+        $relatedRole = $this->getRelatedRole($accounts);
         
         return [
-            "RecordTypeId" => "0126F00000175j3QAA",
-            "Income_Type__c" => "Child Support",
-            "Role__c" => "levin-1606790157-Role__c-0",
-            "Application1__c" => "levin-1606790157-Application__c-0",
-            "Income_Situation__c" => "Current Income",
-            "Income_Period__c" => "Fortnightly",
-            "Benefit_Amount__c" => "1234",
-            "Income_External_Id__c" => "levin-1606790157-Income1__c-0",
-            "h_Auto_Create_FO_Share__c" => true,
-                
-                
-            "RecordTypeId" => $recordType,
-            "Application__c" => "levin-".$this->levin."-Application__c-0",
-            "Asset_Type__c" => $assetType,
-            "Asset_Sub_Type__c" => $subAssetType,
-            "Has_Asset_and_or_do_they_know_Vendor__c" => "",
-            "Vehicle_Year__c" => "",
-            'Vehicle_Make__c' => $attributes['make'],
-            'Vehicle_Model__c' => $attributes['model'],
-            'Purchase_Price__c' => $attributes['purchase-price'],
-            'Vehicle_Variant__c' => $attributes['variant'],
-            'Cash_Deposit__c' => $attributes['cash-deposit'],
-            'Trade_in_Amount__c' => $attributes['trade-in-amount'],
-            'Trade_In_Description__c' => $attributes['trade-in-description'],
-            'Payout_Amount__c' => $attributes['payout-amount'],
-            'Payout_To__c' => $attributes['payout-to'],
-            'Required_Loan_Amount__c' => $attributes['required-loan-amount'],
-            'Description__c' => $attributes['description'],
-            'Condition__c' => $attributes['condition'],
-            'Year_Of_Manufacture__c' => $attributes['year-of-manufacture'],
-            'Vehicle_VIN__c' => $attributes['vin'],
-            'HIN__c' => $attributes['hin'],
-            'Serial_Number__c' => $attributes['serial-number'],
-            'Engine_Number__c' => $attributes['engine-number'],
-            'Registration_Number__c' => $attributes['registration-number'],
-            'Registration_State__c' => $attributes['registration-state'],
-            'Vehicle_NVIC__c' => $attributes['nvic'],
-            'Vehicle_Transmission__c' => $attributes['transmission'],
-            'Vehicle_Fuel_Type__c' => $attributes['fuel-type'],
-            'Vehicle_Body_Type__c' => $attributes['body-type'],
-            'Vehicle_Colour__c' => $attributes['colour'],
-            'Vehicle_Odometer_Reading__c' => $attributes['odometer'],
-            'Hours__c' => $attributes['hours']
+            "RecordTypeId"                          => Helpers::getRecordTypeId($this->sf_object, $related_kind_name),
+            "Income_Type__c"                        => $related_kind_name,
+            "Role__c"                               => $relatedRole,
+            "Application1__c"                       => "levin-".$this->levin."-Application__c-0",
+            "Income_Situation__c"                   => $attributes['income-situation'],
+            "Income_Period__c"                      => $attributes['income-period'],
+            "Benefit_Amount__c"                     => $attributes['benefit-amount'],
+            "Lead_Employment_Type__c"               => $this->getLeadEmploymentType($kind),
+            "ABN_manual__c"                         => $attributes['abn'],
+            "Additional_Notes__c"                   => $attributes['additional-notes'],
+            "Bonus_monthly_net__c"                  => $attributes['bonus-monthly-net'],
+            "Business_Name__c"                      => $attributes['business-name'],
+            "Commission_monthly_net__c"             => $attributes['commission-monthly-net'],
+            "Contact_Person_Direct_Mobile_Phone__c" => $attributes['contact-person-direct-mobile'],
+            "Depreciation__c"                       => $attributes['depreciation'],
+            "Employer_Name__c"                      => $attributes['employer-name'],
+            "Employment_Contact_Person__c"          => $attributes['employment-contact-person'],
+            "Employment_Job_Status__c"              => $attributes['employment-job-status'],
+            "Employment_On_Probation__c"            => $attributes['employment-on-probation'],
+            "End_Date__c"                           => $attributes['end-date'],
+            "Gross_Annual_Income__c"                => $attributes['gross-annual-income'],
+            "Income_Additional_Comments__c"         => $attributes['income-additional-comments'],
+            "Income_Verification_Method__c"         => $attributes['income-verification-method'],
+            "Investment_Income__c"                  => $attributes['investment-income'],
+            "Job_Title__c"                          => $attributes['job-title'],
+            "Lead_Employment_Situation__c"          => $attributes['income-situation'],
+            "Nature_of_Business__c"                 => $attributes['nature-of-business'],
+            "Net_Income__c"                         => $attributes['net-income'],
+            "Net_Monthly_Amount__c"                 => $attributes['net-monthly-amount'],
+            "Net_Standard_Pay__c"                   => $attributes['net-standard-pay'],
+            "No_Income_Reason__c"                   => $attributes['no-income-reason'],
+            "Other_Benefit_Description__c"          => $attributes['other-benefit-description'],
+            "Overtime_Pay_monthly_net__c"           => $attributes['overtime-pay-monthly-net'],
+            "Profit_Before_Tax_Annual__c"           => $attributes['profit-before-tax-annual'],
+            "Reporting_Period__c"                   => $attributes['reporting-period'],
+            "Revenue__c"                            => $attributes['revenue'],
+            "Same_Industry__c"                      => $attributes['same-industry'],
+            "Self_Employed_Date_Registered_ABN__c"  => $attributes['self-employed-date-registered-abn'],
+            "Self_Employed_Date_Registered_GST__c"  => $attributes['self-employed-date-registered-gst'],
+            "Self_Employed_GST_Registered__c"       => $attributes['self-employed-gst-registered'],
+            "Start_Date__c"                         => $attributes['start-date'],
+            "Work_Allowance_net_monthly__c"         => $attributes['work-allowance-net-monthly'],
+            "Income_External_Id__c"                 => "levin-".$this->levin."-".$this->sf_object."-".$this->count,
+            "h_Auto_Create_FO_Share__c"             => true
         ];
+    }
+    
+    private function getRelatedRole($accounts)
+    {
+        $relatedRole = Helpers::getRoleBelongsToFO($accounts, $this->roleList);
+        $countRelatedRole = count(explode('; ',$relatedRole));
+        
+        if($countRelatedRole > 1){
+        
+            $primaryApplicantId = $this->calculations['attributes']['primary-applicant-id'];
+            return Helpers::getPrimaryRole($this->roleList, $primaryApplicantId);
+        
+        } else {
+        
+            return $relatedRole;
+        
+        }
+        
+    }
+    
+    private function getLeadEmploymentType($incomeKindId)
+    {
+        $loanKindId = $this->loans['relationships']['kind']['data']['id'];
+        
+        if($loanKindId == "2-5"){
+            if($incomeKindId == "12-28" || $incomeKindId == "12-29")
+                return Helpers::getKindName($this->resource, $incomeKindId);
+            else
+                return "Not Gainfully Employed";
+        } else {
+            return "Self-Employed";
+        }
+        
     }
 
 }

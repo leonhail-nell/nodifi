@@ -42,14 +42,25 @@ class LeadRelatedDataApiController extends ApiController
         $levin = time();
 
         foreach ($json['included'] as $key => $value) {
-
-            ${$value['type']}[] = $value;
-
-            if ($value['type'] == 'businesses' || $value['type'] == 'people') {
-
-               $accounts[] = $value;
-
+            
+            switch($value['type']){
+                
+                case 'businesses':
+                case 'people':
+                    $accounts[] = $value;
+                    break;
+                
+                case 'calculations':
+                case 'loans':
+                    ${$value['type']} = $value;
+                    break;
+                    
+                default:
+                    ${$value['type']}[] = $value;
+                    break;
+                    
             }
+            
         }
 
         $accountRoleList = $this->getAccountRoleList($accounts, $parts, $partition, $levin);
@@ -57,7 +68,7 @@ class LeadRelatedDataApiController extends ApiController
         $purchaseList = $this->getPurchaseList($purchases,$levin);
         $expenseList = $this->getExpenseList($expenses, $accountRoleList['roleList'], $partition, $levin);
         $liabilityList = $this->getLiabilityList($liabilities, $accountRoleList['roleList'], $partition, $levin);
-        $incomeList = $this->getIncomeList($incomes, $accountRoleList['roleList'],$levin);
+        $incomeList = $this->getIncomeList($incomes, $calculations, $loans, $accountRoleList['roleList'],$levin);
         $assetList = $this->getAssetList($assets, $accountRoleList['roleList'], $partition, $levin);
         $addressList = $this->getAdressList($addresses, $accountRoleList['roleList'], $partition, $levin);
         
