@@ -9,11 +9,13 @@ use App\Traits\Leads\AccountRoleList;
 use App\Traits\Leads\PurchaseList;
 use App\Traits\Leads\RelationshipList;
 use App\Traits\Leads\ExpenseList;
+use App\Traits\Leads\IncomeList;
 
 class LeadRelatedDataApiController extends ApiController
 {
 
-    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList;
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList,
+    IncomeList;
 
     public function __construct(Request $request = null)
     {
@@ -52,9 +54,12 @@ class LeadRelatedDataApiController extends ApiController
         $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
         $purchaseList = $this->getPurchaseList($purchases,$levin);
         $expenseList = $this->getExpenseList($expenses, $accountRoleList['roleList'], $partition, $levin);
+        $incomeList = $this->getIncomeList($incomes,$levin);
 
-        dd($expenseList);
-        // dd($purchaseList);
+        // dd($expenseList);
+        dd($purchaseList);
         
+        // dd( $accountRoleList['roleList'], $relationshipList);
+        dd($incomeList);
     }
 }
