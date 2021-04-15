@@ -6,70 +6,68 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait PurchaseList
 {
-    private $resource = "Purchase";
-    private $object = "Purchase__c";
-    private $purchases, $levin;
+    private $resource, $object, $levin;
 
     private function getPurchaseList($purchases, $levin)
     {
-        $this->purchases = $purchases;
+        $this->resource = "Purchase";
+        $this->object = "Purchase__c";
         $this->levin = $levin;
         
-        $mapping = $this->getPurchaseMapping();
-        
-        // $recordType = Helpers::getRecordTypeMapping('Agricultural Machinery');
-        
-        $list[] = array_map(function($purchase) use (&$mapping){
+        return array_map(function($purchase) {
             
-            $kind = $purchase['relationships']['kind']['data']['id'];
-            $is_child = true;
+            $kind       = $purchase['relationships']['kind']['data']['id'];
+            $attributes = $purchase['attributes'];
             
-            $assetType = Helpers::getKindName($this->resource, $kind);
-            $subAssetType = Helpers::getKindName($this->resource, $kind, $is_child);
-            $recordType = Helpers::getRecordTypeMapping($this->object,$assetType,$subAssetType);
-                
-            $mapping['Asset_Type__c'] = $assetType;
-            $mapping['Asset_Sub_Type__c'] = $subAssetType;
-            $mapping['RecordTypeId'] = $recordType;
-            $mapping['Vehicle_Make__c'] = $purchase['attributes']['make'];
-            $mapping['Vehicle_Model__c'] = $purchase['attributes']['model'];
-            $mapping['Purchase_Price__c'] = $purchase['attributes']['purchase-price'];
-            $mapping['Vehicle_Variant__c'] = $purchase['attributes']['variant'];
-            $mapping['Cash_Deposit__c'] = $purchase['attributes']['cash-deposit'];
-            $mapping['Trade_in_Amount__c'] = $purchase['attributes']['trade-in-amount'];
-            $mapping['Trade_In_Description__c'] = $purchase['attributes']['trade-in-description'];
-            $mapping['Payout_Amount__c'] = $purchase['attributes']['payout-amount'];
-            $mapping['Payout_To__c'] = $purchase['attributes']['payout-to'];
-            $mapping['Required_Loan_Amount__c'] = $purchase['attributes']['required-loan-amount'];
-            
-            return $mapping;
+            return $this->getPurchaseMapping($attributes,$kind);
         
         }, $purchases);
         
-        return $list;
-        
     }
 
-    private function getPurchaseMapping()
+    private function getPurchaseMapping($attributes, $kind)
     {
+        
+        $is_child = true;
+            
+        $assetType = Helpers::getKindName($this->resource, $kind);
+        $subAssetType = Helpers::getKindName($this->resource, $kind, $is_child);
+        $recordType = Helpers::getRecordTypeId($this->object,$assetType,$subAssetType);
+        
         return [
             "Id" => "0",
-            "Asset_Type__c" => "",
-            "Asset_Sub_Type__c" => "",
+            "RecordTypeId" => $recordType,
+            "Application__c" => "levin-".$this->levin."-Application__c-0",
+            "Asset_Type__c" => $assetType,
+            "Asset_Sub_Type__c" => $subAssetType,
             "Has_Asset_and_or_do_they_know_Vendor__c" => "",
             "Vehicle_Year__c" => "",
-            "Vehicle_Make__c" => "",
-            "Vehicle_Model__c" => "",
-            "Purchase_Price__c" => "",
-            "Vehicle_Variant__c" => "",
-            "Cash_Deposit__c" => 0,
-            "Trade_in_Amount__c" => 0,
-            "Trade_In_Description__c" => "",
-            "Payout_Amount__c" => 0,
-            "Payout_To__c" => "",
-            "Required_Loan_Amount__c" => 0,
-            "RecordTypeId" => "",
-            "Application__c" => "levin-".$this->levin."-Application__c-0"
+            'Vehicle_Make__c' => $attributes['make'],
+            'Vehicle_Model__c' => $attributes['model'],
+            'Purchase_Price__c' => $attributes['purchase-price'],
+            'Vehicle_Variant__c' => $attributes['variant'],
+            'Cash_Deposit__c' => $attributes['cash-deposit'],
+            'Trade_in_Amount__c' => $attributes['trade-in-amount'],
+            'Trade_In_Description__c' => $attributes['trade-in-description'],
+            'Payout_Amount__c' => $attributes['payout-amount'],
+            'Payout_To__c' => $attributes['payout-to'],
+            'Required_Loan_Amount__c' => $attributes['required-loan-amount'],
+            'Description__c' => $attributes['description'],
+            'Condition__c' => $attributes['condition'],
+            'Year_Of_Manufacture__c' => $attributes['year-of-manufacture'],
+            'Vehicle_VIN__c' => $attributes['vin'],
+            'HIN__c' => $attributes['hin'],
+            'Serial_Number__c' => $attributes['serial-number'],
+            'Engine_Number__c' => $attributes['engine-number'],
+            'Registration_Number__c' => $attributes['registration-number'],
+            'Registration_State__c' => $attributes['registration-state'],
+            'Vehicle_NVIC__c' => $attributes['nvic'],
+            'Vehicle_Transmission__c' => $attributes['transmission'],
+            'Vehicle_Fuel_Type__c' => $attributes['fuel-type'],
+            'Vehicle_Body_Type__c' => $attributes['body-type'],
+            'Vehicle_Colour__c' => $attributes['colour'],
+            'Vehicle_Odometer_Reading__c' => $attributes['odometer'],
+            'Hours__c' => $attributes['hours']
         ];
     }
 
