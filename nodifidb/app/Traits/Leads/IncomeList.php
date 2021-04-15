@@ -12,7 +12,7 @@ trait IncomeList
     {
         // dd($incomes);
         $this->resource = "Income";
-        $this->object = "Income1__c";
+        $this->sf_object = "Income1__c";
         $this->levin = $levin;
         $this->levin = $levin;
         
@@ -34,7 +34,7 @@ trait IncomeList
             
         $assetType = Helpers::getKindName($this->resource, $kind);
         $subAssetType = Helpers::getKindName($this->resource, $kind, $is_child);
-        $recordType = Helpers::getRecordTypeId($this->object,$assetType,$subAssetType);
+        $recordType = Helpers::getRecordTypeId($this->sf_object,$assetType,$subAssetType);
         
         return [
             "Id" => "0",
