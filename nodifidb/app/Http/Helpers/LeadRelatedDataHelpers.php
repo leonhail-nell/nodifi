@@ -55,7 +55,7 @@ class LeadRelatedDataHelpers
     }
 
     
-    public static function getRecordTypeMapping($object, $assetType, $subAssetType=null)
+    public static function getRecordTypeId($object, $assetType, $subAssetType=null)
     {
         $recordTypePath = base_path() . "\\" . "resources\\files\\lookup\\recordtype.json";
         $recordTypes = json_decode(file_get_contents($recordTypePath), true);

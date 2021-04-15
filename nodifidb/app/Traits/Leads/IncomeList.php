@@ -34,7 +34,7 @@ trait IncomeList
             
         $assetType = Helpers::getKindName($this->resource, $kind);
         $subAssetType = Helpers::getKindName($this->resource, $kind, $is_child);
-        $recordType = Helpers::getRecordTypeMapping($this->object,$assetType,$subAssetType);
+        $recordType = Helpers::getRecordTypeId($this->object,$assetType,$subAssetType);
         
         return [
             "Id" => "0",
