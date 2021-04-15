@@ -227,4 +227,17 @@ class LeadRelatedDataHelpers
 
     }
     
+    
+    public static function getPrimaryRole($roleList,$primaryApplicantId)
+    {
+        
+        foreach ($roleList  as $role) {
+            if ($role['id'] == $primaryApplicantId) {
+                $primaryRole = $role['Role_External_Id__c'];
+            }
+        }
+        
+        return $primaryRole;
+    }
+    
 }
