@@ -6,7 +6,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait ExpenseList
 {
-private $role_list;
+    private $role_list;
 
 public function getExpenseList($expenses, $role_list, $partition, $levin)
 {
@@ -83,7 +83,7 @@ public function getExpenseList($expenses, $role_list, $partition, $levin)
         }
 
         // change the array to comma dilimited
-        $roles = implode(', ', $roles);
+        $roles = implode('; ', $roles);
 
         return $roles;
     }
