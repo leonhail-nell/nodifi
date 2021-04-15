@@ -6,14 +6,36 @@ use Carbon\Carbon;
 
 class LeadRelatedDataHelpers
 {
-    public static function getKindName($resource, $kindId, $is_child=false)
+    public static function getKindName($resource, $kindId)
     {
-        $parentChildKind = self::getParentChildKind($resource,$kindId);
+        $kindsPath = base_path() . "\\" . "resources\\files\\lookup\\kinds.json";
+        $kinds = json_decode(file_get_contents($kindsPath), true);
+       
+        array_walk($kinds, function($item, $key) use (&$name, &$kindId, &$resource){
+            if($item['name'] == ucfirst($resource)){
+                $name = self::getName($item['children'],$kindId);
+            }
+        });
         
-        if($is_child)
-            return ($parentChildKind['child']) ?? "";
-        else
-            return ($parentChildKind['parent']) ?? $parentChildKind;
+        return $name;
+    }
+    
+    private static function getName($array, $kindId, $kindName=null)
+    {
+        
+        foreach ($array as $item) {
+            if($item['id'] != $kindId){
+                if(!empty($item['children'])){
+                    $kindName = self::getName($item['children'],$kindId,$kindName);
+                }
+            } else {
+                $kindName = $item['name'];
+                break;
+            }
+        }
+        
+        return $kindName;
+        
     }
     
     public static function getParentChildKind($resource, $kindId)
@@ -27,7 +49,10 @@ class LeadRelatedDataHelpers
             } 
         });
         
-        return $kind;
+        $parent = ($kind['parent']) ?? $kind;
+        $child = ($kind['child']) ?? "";
+        
+        return array($parent,$child);
     }
     
     private static function getChildren($array, $kindId, $kindName=array(),$parent=null)

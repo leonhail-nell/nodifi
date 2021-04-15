@@ -29,9 +29,9 @@ trait PurchaseList
     {
         
         $is_child = true;
-            
-        $assetType = Helpers::getKindName($this->resource, $kind);
-        $subAssetType = Helpers::getKindName($this->resource, $kind, $is_child);
+        
+        list($assetType, $subAssetType) = Helpers::getParentChildKind($this->resource, $kind);
+        
         $recordType = Helpers::getRecordTypeId($this->sf_object,$assetType,$subAssetType);
         
         return [

@@ -21,13 +21,13 @@ trait LiabilityList
                 $attributes = $value['attributes'];
                 $relationships = $value['relationships'];
                 $related_kind = $relationships['kind']['data']['id'];
-                $related_kind_name = Helpers::getParentChildKind('Liability', $related_kind);
+                list($related_kind_name) = Helpers::getParentChildKind('Liability', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                 $liability_list[] = [
 
                     "Liability_External_ID__c" => "levin-$levin-Liability1__c-$count",
-                    "RecordTypeId" => Helpers::getRecordTypeId('Liability1__c', $related_kind_name['parent']),
+                    "RecordTypeId" => Helpers::getRecordTypeId('Liability1__c', $related_kind_name),
                     "Description_Other__c" => $attributes['description-other'],
                     "Description__c" => $attributes['liability-description'],
                     "Financial_Institution__c" => $attributes['financial-institution'],

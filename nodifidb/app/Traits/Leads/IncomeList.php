@@ -8,12 +8,10 @@ trait IncomeList
 {
     private $resource, $object, $levin;
     
-    private function getIncomeList($incomes, $levin)
+    private function getIncomeList($incomes, $roleList, $levin)
     {
-        // dd($incomes);
         $this->resource = "Income";
         $this->sf_object = "Income1__c";
-        $this->levin = $levin;
         $this->levin = $levin;
         
         // return array_map(function($income) {
@@ -37,7 +35,17 @@ trait IncomeList
         $recordType = Helpers::getRecordTypeId($this->sf_object,$assetType,$subAssetType);
         
         return [
-            "Id" => "0",
+            "RecordTypeId" => "0126F00000175j3QAA",
+            "Income_Type__c" => "Child Support",
+            "Role__c" => "levin-1606790157-Role__c-0",
+            "Application1__c" => "levin-1606790157-Application__c-0",
+            "Income_Situation__c" => "Current Income",
+            "Income_Period__c" => "Fortnightly",
+            "Benefit_Amount__c" => "1234",
+            "Income_External_Id__c" => "levin-1606790157-Income1__c-0",
+            "h_Auto_Create_FO_Share__c" => true,
+                
+                
             "RecordTypeId" => $recordType,
             "Application__c" => "levin-".$this->levin."-Application__c-0",
             "Asset_Type__c" => $assetType,

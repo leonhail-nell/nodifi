@@ -19,14 +19,14 @@ public function getExpenseList($expenses, $role_list, $partition, $levin)
         $attributes = $value['attributes'];
         $relationships = $value['relationships'];
         $related_kind = $relationships['kind']['data']['id'];
-        $related_kind_name = Helpers::getParentChildKind('Expense', $related_kind);
+        list($related_kind_name) = Helpers::getParentChildKind('Expense', $related_kind);
         $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
     
         $expenses_list[] = [
 
                 "Expense_External_ID__c" => "levin-$levin-Expense1__c-$count",
-                "RecordTypeId" => Helpers::getRecordTypeId('Expense1__c', $related_kind_name['parent']),
-                "Expense_Type__c" => $related_kind_name['parent'],
+                "RecordTypeId" => Helpers::getRecordTypeId('Expense1__c', $related_kind_name),
+                "Expense_Type__c" => $related_kind_name,
                 "Application1__c" => "levin-$levin-Application__c-0",
                 "Payment_Frequency__c" => $attributes['payment-frequency'],
                 "Lead_Expense_Group__c" => $attributes['expense-group'],
