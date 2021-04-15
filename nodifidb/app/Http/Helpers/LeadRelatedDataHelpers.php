@@ -55,17 +55,17 @@ class LeadRelatedDataHelpers
     }
 
     
-    public static function getRecordTypeId($object, $assetType, $subAssetType=null)
+    public static function getRecordTypeId($sf_object, $name, $subName=null)
     {
         $recordTypePath = base_path() . "\\" . "resources\\files\\lookup\\recordtype.json";
         $recordTypes = json_decode(file_get_contents($recordTypePath), true);
         
-        switch ($object){
+        switch ($sf_object){
             case 'Purchase__c':
-                $recordType = self::getTransformRecordType($assetType, $subAssetType);
+                $recordType = self::getTransformRecordType($name, $subName);
                 break;
             default:
-                $recordType = $assetType;
+                $recordType = $name;
                 break;
         }
         
@@ -77,16 +77,16 @@ class LeadRelatedDataHelpers
         return $recordTypeId;
     }
     
-    private static function getTransformRecordType($assetType,$subAssetType,$is_null=false)
+    private static function getTransformRecordType($name,$subName,$is_null=false)
     {
         $recordType = null;
         
-        switch($assetType){
+        switch($name){
             
             case "Motor Vehicle":
             case "Agricultural Machinery":
             case "Yellow Goods":
-                $recordType = $assetType;
+                $recordType = $name;
                 break;
                 
             case "Heavy Vehicles":
@@ -116,7 +116,7 @@ class LeadRelatedDataHelpers
                 break;
 
             default:
-                $recordType = (!$is_null) ? self::getTransformRecordType($subAssetType,true) : "";
+                $recordType = (!$is_null) ? self::getTransformRecordType($subName,true) : "";
                 break;   
         }
         

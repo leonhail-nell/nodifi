@@ -11,7 +11,7 @@ trait PurchaseList
     private function getPurchaseList($purchases, $levin)
     {
         $this->resource = "Purchase";
-        $this->object = "Purchase__c";
+        $this->sf_object = "Purchase__c";
         $this->levin = $levin;
         
         return array_map(function($purchase) {
@@ -32,7 +32,7 @@ trait PurchaseList
             
         $assetType = Helpers::getKindName($this->resource, $kind);
         $subAssetType = Helpers::getKindName($this->resource, $kind, $is_child);
-        $recordType = Helpers::getRecordTypeId($this->object,$assetType,$subAssetType);
+        $recordType = Helpers::getRecordTypeId($this->sf_object,$assetType,$subAssetType);
         
         return [
             "Id" => "0",
