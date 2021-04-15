@@ -115,7 +115,7 @@ class LeadRelatedDataHelpers
                 break;
                 
             case "Heavy Vehicles":
-                $recordType = "Vehicle Heavy";
+                $recordType = "Vehicle - Heavy";
                 break;
                 
             case "Other Equipment":
@@ -126,18 +126,18 @@ class LeadRelatedDataHelpers
             case "Trail Bike (Unregistered)":
             case "Motorhome":
             case "Other Leisure":
-                $recordType   = "Vehicle Leisure";
+                $recordType   = "Vehicle - Leisure";
                 break;
                 
             case "Caravan":
             case "Camper Trailer":
-                $recordType   = "Vehicle Light Trailer";
+                $recordType   = "Vehicle - Light Trailer";
                 break;
                 
             case "Boat (Trailered)":
             case "Boat (Moared)":
             case "Jetski":
-                $recordType   = "Marine Vessel";
+                $recordType   = "Marine - Vessel";
                 break;
 
             default:
