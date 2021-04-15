@@ -173,5 +173,19 @@ class DataHelpers
 	
 	    return $string;
 	}
+
+    public static function removeEmptyItemsFromArray($arr)
+    {
+        if (is_array($arr)) {
+            $new_arr = [];
+            foreach ($arr as $key => $item) {
+                if (isset($item) && $item !== '') {
+                    $new_arr[$key] = $item;
+                }
+            }
+            return $new_arr;
+        }
+        return $arr;
+    }
     
 }

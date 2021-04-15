@@ -21,15 +21,22 @@ trait AssetList
                 $attributes = $value['attributes'];
                 $relationships = $value['relationships'];
                 $related_kind = $relationships['kind']['data']['id'];
-                $related_kind_name = Helpers::getParentChildKind('Liability', $related_kind);
+
+                // echo $related_kind; echo "<br>";
+
+                list($parent_kind, $child_kind) = Helpers::getParentChildKind('Asset', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
+
+                // list($parent, $child) = Helpers::getParentChildKind('Asset', '10-19');
+                // dd($parent, $child);
+                
 
                 $asset_list[] = [
 
-                    "RecordTypeId" =>  "",
+                    "RecordTypeId" =>  Helpers::getRecordTypeId('Asset1__c', $parent_kind),
                     "Application1__c" =>  "levin-$levin-Application__c-0",
-                    "Asset_Type__c" =>  "",
-                    "Sub_Asset_Type__c" =>  "",
+                    "Asset_Type__c" =>  $parent_kind,
+                    "Sub_Asset_Type__c" => $child_kind,
                     "Asset_Description__c" =>  $attributes['asset-description'],
                     "Asset_Value__c" =>  $attributes['asset-value'],
                     "Bank_Account_Name__c" =>  $attributes['bank-account-name'],
@@ -54,7 +61,7 @@ trait AssetList
 
             }
 
-            dd($asset_list);
+            // dd($asset_list);
 
             return $asset_list;
 

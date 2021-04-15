@@ -4,14 +4,77 @@ namespace App\Http\Controllers;
 
 use Salesforce;
 use Illuminate\Http\Request;
-
+use App\Http\Helpers\DataHelpers;
 use Illuminate\Support\Facades\Log;
 
 ini_set("soap.wsdl_cache_enabled", 0);
 
 class SalesforceDataController extends Controller
 {
-    
+
+    public static function insertAddress($address)
+    {
+        foreach ($address as $key => $value) {
+            ${$key} = $value;
+        }
+
+        $query_input_data = [
+            'Street_Number__c' => $street_number,
+            'Street_Name__c' => $street_name,
+            'Street_Type__c' => $street_type,
+            'Suburb__c' => $suburb,
+            'State__c' => $state,
+            'Postcode__c' => $postcode,
+            'Country__c' => $country,
+        ];
+
+        $query_input_data = DataHelpers::removeEmptyItemsFromArray($query_input_data);
+
+        $salesforce_address_id = self::handleCreateObject('Address__c', $query_input_data, '', null);
+
+        return $salesforce_address_id;
+
+    }
+   
+   public static function fetchAddress($address)
+   {
+        foreach ($address as $key => $value) {
+            ${$key} = $value;
+        }
+
+    //NOTE: DONT FORGOT TO ADD LOGIC IF ONE THE $ADDRESS FIELD HAS NO VALUE, REMOVE FROM CONDITIONS SO IT WONT RETURN AN ERROR
+        $query_input_data = array(
+            'object' => 'Address__c',
+            'fields_list' => self::getAddressList(),
+            'conditions' => [
+                "Street_Number__c = '$street_number'",
+                "Street_Name__c = '$street_name'",
+                "Street_Type__c='$street_type'",
+                "Suburb__c='$suburb'",
+                "State__c='$state'",
+                "Postcode__c='$postcode'",
+                // "Country__c='$country'",
+            ],
+        );
+
+        return self::tryFetchData($query_input_data);
+
+   }
+
+   public static function getAddressList()
+   {
+        return [
+            'sf_object_id' => 'Id',
+            'street_number' => 'Street_Number__c',
+            'street_name' => 'Street_Name__c',
+            'suburb' => 'Suburb__c',
+            'state' => 'State__c',
+            'postcode' => 'Postcode__c',
+            // 'country' => 'Country__c'
+        ];
+    }
+   
+   
     public static function getBrokerContactFieldList()
     {
          return [
@@ -344,4 +407,24 @@ class SalesforceDataController extends Controller
         // 	dd("Error: authenticated user '".Auth::user()->name."' does not have permissions to access this url");
 		// }
 	}
+
+
+    public static function handleCreateObject($object_api, $data_array)
+    {
+        try {
+
+            $data_array = DataHelpers::removeEmptyItemsFromArray($data_array);
+            $result = Salesforce::Create([$data_array], $object_api);
+
+            if (!empty($result) && is_array($result)) {
+  
+                return $result[0]->id;
+            }
+            
+        } catch (Exception $e) {
+
+            Log::info('Salesforce Exception Error', ['SF Object ' => $object_api, 'Data ' => $data_array]);
+        }
+
+    }
 }
