@@ -16,7 +16,7 @@ trait PurchaseList
         
         return array_map(function($purchase) {
             
-            $kind       = '9-28';
+            $kind       = $purchase['relationships']['kind']['data']['id'];
             $attributes = $purchase['attributes'];
             
             return $this->getPurchaseMapping($attributes,$kind);

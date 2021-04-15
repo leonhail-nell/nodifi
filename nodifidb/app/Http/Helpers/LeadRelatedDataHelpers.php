@@ -49,7 +49,7 @@ class LeadRelatedDataHelpers
             } 
         });
         
-        $parent = ($kind['parent']) ?? "";
+        $parent = ($kind['parent']) ?? $kind;
         $child = ($kind['child']) ?? "";
         
         return array($parent,$child);
