@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Traits\Leads;
+
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+
+trait LiabilityList
+{
+    private $role_list;
+
+    public function getLiabilityList($liabilities, $role_list, $partition, $levin)
+    {
+        if (is_array($liabilities)) {
+
+            $count=0;
+
+            foreach ($liabilities as $key => $value) {
+
+                unset($accounts);
+                $attributes = $value['attributes'];
+                $relationships = $value['relationships'];
+                $related_kind = $relationships['kind']['data']['id'];
+                $related_kind_name = Helpers::getParentChildKind('Expense', $related_kind);
+                $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
+
+                $liability_list[] = [
+
+                    "Liability_External_ID__c" => "levin-$levin-Liability1__c-$count",
+                    "RecordTypeId" => "",
+                    "Description_Other__c" => $attributes['description-other'],
+                    "Description__c" => $attributes['liability-description'],
+                    "Financial_Institution__c" => $attributes['financial-institution'],
+                    "Other_Institution__c" => $attributes['other-institution'],
+                    "Amount_Owing__c" => $attributes['amount-owing'],
+                    "To_Be_Paid_Out__c" => $attributes['amount-owing'],
+                    "Loan_Account_Number__c" => $attributes['loan-account-number'],
+                    "Amount_Financed__c" => $attributes['amount-financed'],
+                    "Interest_Rate__c" => $attributes['interest-rate'],
+                    "End_Date__c" => $attributes['end-date'],
+                    "h_FO_Share_Role_IDs__c" => Helpers::getRoleBelongsToFO($accounts, $role_list),
+                    "Application1__c" => "levin-$levin-Application__c-0",
+                    "h_Auto_Create_FO_Share__c" => true,
+
+                ];
+
+                $count++;
+
+            }
+
+            return $liability_list;
+
+        }
+    
+
+    }
+
+
+}
+
+
+?>
