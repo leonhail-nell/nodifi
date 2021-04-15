@@ -53,8 +53,6 @@ public function getExpenseList($expenses, $role_list, $partition, $levin)
        
         }
 
-        dd($expenses_list);
-
         return $expenses_list;
 
     }
