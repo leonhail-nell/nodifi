@@ -38,16 +38,21 @@ class LeadRelatedDataHelpers
         
     }
     
-    public static function getParentChildKind($resource, $kindId)
+    public static function getParentChildKind($resource, $kindId, $isMostParent=false)
     {
         $kindsPath = base_path() . "\\" . "resources\\files\\lookup\\kinds.json";
         $kinds = json_decode(file_get_contents($kindsPath), true);
         
-        array_walk($kinds, function($item, $key) use (&$kind, &$kindId, &$resource){
+        array_walk($kinds, function($item, $key) use (&$kind, &$kindId, &$resource, &$mostParentsList, &$isMostParent){
             if($item['name'] == ucfirst($resource)){
-                $kind = self::getChildren($item['children'],$kindId);
+                $kind = self::getChildren($item['children'],$kindId,$isMostParent);
+                $mostParentsList = array_column($item['children'],'name');
             } 
         });
+        
+        if($isMostParent){
+            return array($mostParentsList, $kind);
+        }
         
         $parent = ($kind['parent']) ?? $kind;
         $child = ($kind['child']) ?? "";
@@ -55,19 +60,21 @@ class LeadRelatedDataHelpers
         return array($parent,$child);
     }
     
-    private static function getChildren($array, $kindId, $kindName=array(),$parent=null)
+    private static function getChildren($children, $kindId, $isMostParent,$kindName = null,$parent=null,$kindWithNoChild=true,$parents=array())
     {
         
-        foreach ($array as $item) {
+        foreach ($children as $item) {
             if($item['id'] != $kindId){
                 if(!empty($item['children'])){
-                    $kindName = self::getChildren($item['children'],$kindId,$kindName,$item['name']);
+                    if($isMostParent)
+                        array_push($parents,$item['name']);
+                    $kindName = self::getChildren($item['children'],$kindId,$isMostParent,$kindName,$item['name'],false,$parents);
                 }
             } else {
-                if(empty($parent)){
+                if($kindWithNoChild){
                     $kindName = $item['name'];
                 } else {
-                    $kindName['parent'] = $parent;
+                    $kindName['parent'] = (empty($parents)) ? $parent : $parents;
                     $kindName['child'] = $item['name'];
                 }
                 
@@ -77,6 +84,36 @@ class LeadRelatedDataHelpers
         
         return $kindName;
         
+    }
+    
+    public static function getMostParentKindName($resource, $kindId)
+    {
+        list($mostParentsList, $kind) = self::getParentChildKind($resource, $kindId, true);
+        
+        if(isset($kind['parent'])){
+            
+            $parents = $kind['parent'];
+            
+            krsort($parents);
+            $ctr = (count($parents) -1 );
+            $loop = true;
+            $mostParent = null;
+            
+            while($loop){
+                if(in_array($parents[$ctr], $mostParentsList) ){
+                    $mostParent = $parents[$ctr];
+                    $loop = false;
+                }
+                
+                $ctr--;
+            }
+        } else {
+            $mostParent = $kind;
+        }
+        
+        
+        
+        return $mostParent;
     }
 
     

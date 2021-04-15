@@ -21,7 +21,8 @@ trait AssetList
                 $attributes = $value['attributes'];
                 $relationships = $value['relationships'];
                 $related_kind = $relationships['kind']['data']['id'];
-                $related_kind_name = Helpers::getParentChildKind('Liability', $related_kind);
+                list($assetType,$subAssetType) = Helpers::getParentChildKind('Asset', $related_kind);
+                $mostParent = Helpers::getMostParentKindName('Asset', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                 $asset_list[] = [
@@ -54,7 +55,7 @@ trait AssetList
 
             }
 
-            dd($asset_list);
+            // dd($asset_list);
 
             return $asset_list;
 
