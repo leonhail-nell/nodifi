@@ -130,5 +130,29 @@ class LeadRelatedDataHelpers
 
         return $resource[$key]['relationships'][$relationship]['data']['id'];
     }
+
+    public static function getRoleBelongsToFO($accounts, $resource)
+    {
+
+        //get the role ids
+        $ids = [];
+        array_walk_recursive($accounts, function ($item, $key) use (&$ids) {
+            if ($key === 'id') {
+                $ids[] = $item;
+            }
+        });
+
+        foreach ($resource  as $key => $value) {
+
+            if (in_array($value['id'], $ids, TRUE)) {
+                $roles[] = $value['Role_External_Id__c'];
+            }
+        }
+
+        // change the array to semicolon delimited
+        $roles = implode('; ', $roles);
+
+        return $roles;
+    }
     
 }

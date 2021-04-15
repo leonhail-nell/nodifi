@@ -6,13 +6,9 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait ExpenseList
 {
-private $role_list;
 
 public function getExpenseList($expenses, $role_list, $partition, $levin)
 {
-
-    $this->role_list = $role_list;
-
     $count = 0;
 
     if (is_array($expenses)) {
@@ -48,7 +44,7 @@ public function getExpenseList($expenses, $role_list, $partition, $levin)
                 "Living_Education__c" => $attributes['living-education'],
                 "Living_TV_Communications__c" => $attributes['living-tv-and-communications'],
                 "Living_Other_Living_Expense__c" => $attributes['living-other-living-expenses'],
-                "h_FO_Share_Role_IDs__c" => $this->getRolesHasExpenses($accounts),
+                "h_FO_Share_Role_IDs__c" => Helpers::getRoleBelongsToFO($accounts, $role_list),
                 "h_Auto_Create_FO_Share__c" => true,
                 
         ];
@@ -61,34 +57,6 @@ public function getExpenseList($expenses, $role_list, $partition, $levin)
 
     }
 }
-
-
-
-    private function getRolesHasExpenses($accounts)
-    {
-
-        //get the role ids
-        $ids = [];
-        array_walk_recursive($accounts, function ($item, $key) use (&$ids) {
-            if ($key === 'id') {
-                $ids[] = $item;
-            }
-        });
-
-        foreach ($this->role_list  as $key => $value) {
-
-            if (in_array($value['id'], $ids, TRUE)) {
-                $roles[] = $value['Role_External_Id__c'];
-            }
-        }
-
-        // change the array to comma dilimited
-        $roles = implode(', ', $roles);
-
-        return $roles;
-    }
-
-
 
 }
 
