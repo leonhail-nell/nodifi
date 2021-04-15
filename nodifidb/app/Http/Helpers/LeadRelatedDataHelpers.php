@@ -179,5 +179,15 @@ class LeadRelatedDataHelpers
 
         return $roles;
     }
+
+    public static function transformYesNo($value)
+    {
+        if ($value == "Yes") {
+            return 'true';
+        }else{
+            return 'false';
+        }
+
+    }
     
 }
