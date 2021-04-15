@@ -2,6 +2,7 @@
 
 namespace App\Traits\Leads;
 
+use App\Http\Helpers\BoxHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait LiabilityList
@@ -20,13 +21,13 @@ trait LiabilityList
                 $attributes = $value['attributes'];
                 $relationships = $value['relationships'];
                 $related_kind = $relationships['kind']['data']['id'];
-                $related_kind_name = Helpers::getParentChildKind('Expense', $related_kind);
+                $related_kind_name = Helpers::getParentChildKind('Liability', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                 $liability_list[] = [
 
                     "Liability_External_ID__c" => "levin-$levin-Liability1__c-$count",
-                    "RecordTypeId" => "",
+                    "RecordTypeId" => Helpers::getRecordTypeId('Liability1__c', $related_kind_name['parent']),
                     "Description_Other__c" => $attributes['description-other'],
                     "Description__c" => $attributes['liability-description'],
                     "Financial_Institution__c" => $attributes['financial-institution'],
@@ -35,6 +36,8 @@ trait LiabilityList
                     "To_Be_Paid_Out__c" => $attributes['amount-owing'],
                     "Loan_Account_Number__c" => $attributes['loan-account-number'],
                     "Amount_Financed__c" => $attributes['amount-financed'],
+                    "Mortgage_Structure__c" => $attributes['mortgage-structure'],
+                    "Credit_Limit__c" => $attributes['credit-limit'],
                     "Interest_Rate__c" => $attributes['interest-rate'],
                     "End_Date__c" => $attributes['end-date'],
                     "h_FO_Share_Role_IDs__c" => Helpers::getRoleBelongsToFO($accounts, $role_list),

@@ -25,7 +25,7 @@ public function getExpenseList($expenses, $role_list, $partition, $levin)
         $expenses_list[] = [
 
                 "Expense_External_ID__c" => "levin-$levin-Expense1__c-$count",
-                "RecordTypeId" => "",
+                "RecordTypeId" => Helpers::getRecordTypeId('Expense1__c', $related_kind_name['parent']),
                 "Expense_Type__c" => $related_kind_name['parent'],
                 "Application1__c" => "levin-$levin-Application__c-0",
                 "Payment_Frequency__c" => $attributes['payment-frequency'],
@@ -52,6 +52,8 @@ public function getExpenseList($expenses, $role_list, $partition, $levin)
         $count++;
        
         }
+
+        dd($expenses_list);
 
         return $expenses_list;
 
