@@ -209,7 +209,7 @@ class Business extends Model
     }
 
     public function isPrimaryBusiness() {
-        $part = $this->parentParts()->first();
+        $part = $this->parentParts()->where('priority', 1)->first(); // added where clause to look for priority 1
         $kind = $part->kind()->first();
 
         return $kind->name == 'Applicant';
