@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Traits\Leads;
-use App\Http\Helpers\LeadRelatedDataHelpers;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 
 trait RelationshipList
@@ -40,7 +40,7 @@ trait RelationshipList
                     //Master_Account__c
 
                     //get the related parent
-                    $related_parent = LeadRelatedDataHelpers::getRelatedRelationshipId($child_parts, 'parent', $this->parts);
+                    $related_parent = Helpers::getRelatedRelationshipId($child_parts, 'parent', $this->parts);
                     //get the account of related child
                     $related_parent_account = $this->getAccountAssigned($related_parent);
 
@@ -48,14 +48,14 @@ trait RelationshipList
                     //Associated_Account__c
 
                     //get the related child
-                    $related_child = LeadRelatedDataHelpers::getRelatedRelationshipId($child_parts, 'child', $this->parts);                    
+                    $related_child = Helpers::getRelatedRelationshipId($child_parts, 'child', $this->parts);                    
 
                     //get the account of related child
                     $related_child_account = $this->getAccountAssigned($related_child);
 
                     // ======================================================
 
-                    $role_type = LeadRelatedDataHelpers::getKindName('Part', $related_kind);
+                    $role_type = Helpers::getKindName('Part', $related_kind);
 
                     $relationship_list[] = [
 

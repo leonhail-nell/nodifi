@@ -8,11 +8,12 @@ use GuzzleHttp\Client;
 use App\Traits\Leads\AccountRoleList;
 use App\Traits\Leads\PurchaseList;
 use App\Traits\Leads\RelationshipList;
+use App\Traits\Leads\ExpenseList;
 
 class LeadRelatedDataApiController extends ApiController
 {
 
-    use AccountRoleList, PurchaseList, RelationshipList;
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList;
 
     public function __construct(Request $request = null)
     {
@@ -38,28 +39,22 @@ class LeadRelatedDataApiController extends ApiController
 
         foreach ($json['included'] as $key => $value) {
 
-            switch ($value['type']) {
-                case 'businesses':
-                case 'people':
-                    $accounts[] = $value;
-                    break;
-                case 'parts':
-                    $parts[] = $value;
-                    break;
-                case 'purchases':
-                    $purchases[] = $value;
-                default:
-                    # code...
-                    break;
+            ${$value['type']}[] = $value;
+
+            if ($value['type'] == 'businesses' || $value['type'] == 'people') {
+
+               $accounts[] = $value;
+
             }
         }
 
         $accountRoleList = $this->getAccountRoleList($accounts, $parts, $partition, $levin);
         $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
         $purchaseList = $this->getPurchaseList($purchases,$levin);
+        $expenseList = $this->getExpenseList($expenses, $accountRoleList['roleList'], $partition, $levin);
 
-        // dd($accountRoleList);
+        dd($expenseList);
         // dd($purchaseList);
-        dd( $accountRoleList['roleList'], $relationshipList);
+        
     }
 }
