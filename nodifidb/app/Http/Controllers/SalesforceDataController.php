@@ -71,7 +71,7 @@ class SalesforceDataController extends Controller
             'suburb' => 'Suburb__c',
             'state' => 'State__c',
             'postcode' => 'Postcode__c',
-            // 'country' => 'Country__c'
+            'country' => 'Country__c'
         ];
     }
    
