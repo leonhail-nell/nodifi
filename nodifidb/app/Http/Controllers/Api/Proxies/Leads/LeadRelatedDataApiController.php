@@ -15,11 +15,16 @@ use App\Traits\Leads\AssetList;
 use App\Traits\Leads\AddressList;
 use App\Traits\Leads\RoleAddressList;
 use App\Traits\Leads\ReferenceList;
+use App\Traits\Leads\FoLinkList;
 
 class LeadRelatedDataApiController extends ApiController
 {
 
+<<<<<<< Updated upstream
     use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList;
+=======
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, ReferenceList, FoLinkList;
+>>>>>>> Stashed changes
 
     public function __construct(Request $request = null)
     {
@@ -64,6 +69,8 @@ class LeadRelatedDataApiController extends ApiController
             }
             
         }
+        $foLinkList = $this->getFoLinkList($json['included'], $levin);
+        dd($foLinkList);
 
         //accounts, roles, addresses
         $addressList = $this->getAdressList($addresses, $occupancies);
@@ -79,7 +86,7 @@ class LeadRelatedDataApiController extends ApiController
         $assetList = $this->getAssetList($assets, $accountRoleList['roleList'], $addressList, $levin);
         $referenceList = $this->getReferenceList($references,$addressList, $levin);
                
-        dd($roleAddressList, $assetList);
-         
+        // dd($referenceList);
+        
     }
 }
