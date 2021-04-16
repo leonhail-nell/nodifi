@@ -9,8 +9,9 @@ use Illuminate\Support\Facades\Log;
 trait AddressList
 {
 
-    public function getAdressList($addresses, $role_list, $partition, $levin)
+    public function getAdressList($addresses, $occupancies)
     {
+
         // get the address data
         foreach($addresses as $key => $value){
 
@@ -36,12 +37,30 @@ trait AddressList
                 $sf_address_id = $salesforce::insertAddress($addresses_arr);
             }
 
-            $address_list[] = ['id' => $value['id'] , 'sf_address_id' => ($sf_address_id != null) ? $sf_address_id[0]->Id : null ];
+            $address_list[] = [ 'id'            =>   $value['id'] , 
+                                'sf_address_id' =>   ($sf_address_id != null) ? $sf_address_id[0]->Id : null,
+                                // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data']) 
+            ];
 
         }
 
+
         return $address_list;
 
+    }
+
+    private function flatOccupancies($occupancies)
+    {
+        if ($occupancies) {
+            $array = array_map(function ($arr) {
+                return $arr['id'];
+            }, $occupancies);
+
+            return $array;
+        }
+      
+        return null;
+        
     }
 
 }

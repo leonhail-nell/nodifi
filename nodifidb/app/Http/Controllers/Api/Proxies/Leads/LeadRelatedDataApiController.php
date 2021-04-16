@@ -13,11 +13,12 @@ use App\Traits\Leads\LiabilityList;
 use App\Traits\Leads\IncomeList;
 use App\Traits\Leads\AssetList;
 use App\Traits\Leads\AddressList;
+use App\Traits\Leads\RoleAddressList;
 
 class LeadRelatedDataApiController extends ApiController
 {
 
-    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList;
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList;
 
     public function __construct(Request $request = null)
     {
@@ -63,16 +64,20 @@ class LeadRelatedDataApiController extends ApiController
             
         }
 
+        //accounts, roles, addresses
+        $addressList = $this->getAdressList($addresses, $occupancies);
         $accountRoleList = $this->getAccountRoleList($accounts, $parts, $partition, $levin);
         $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
-        $addressList = $this->getAdressList($addresses, $accountRoleList['roleList'], $partition, $levin);
+        $roleAddressList = $this->getRoleAddressList($occupancies, $addressList, $accountRoleList['roleList'], $levin);
+
+        //financial objects
         $purchaseList = $this->getPurchaseList($purchases,$levin);
         $expenseList = $this->getExpenseList($expenses, $accountRoleList['roleList'], $addressList, $levin);
         $liabilityList = $this->getLiabilityList($liabilities, $accountRoleList['roleList'], $partition, $levin);
         $incomeList = $this->getIncomeList($incomes, $calculations, $loans, $accountRoleList['roleList'], $addressList, $levin);
         $assetList = $this->getAssetList($assets, $accountRoleList['roleList'], $addressList, $levin);
                
-        dd($assetList);
+        dd($roleAddressList, $assetList);
          
     }
 }

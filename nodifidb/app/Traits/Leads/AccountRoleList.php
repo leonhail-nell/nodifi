@@ -8,7 +8,7 @@ trait AccountRoleList
 {
     private $accounts, $parts, $partition, $levin;
 
-    private function getAccountRoleList($accounts, $parts, $partition, $levin)
+    public function getAccountRoleList($accounts, $parts, $partition, $levin)
     {
         $this->accounts = $accounts;
         $this->parts = $parts;
