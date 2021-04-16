@@ -9,31 +9,43 @@ abstract class Service
     // * Data is set in NodifiServices middleware
     static $requestQueries;
 
-    private const PREFIX = 'run-';
+    private const PARAM_PREFIX = 'run-';
 
-    protected $serviceName = null;
     protected $data;
+    protected $isQueryService;
+    protected $paramName = null;
 
-    public function __construct($data)
+    public function __construct($data, $isQueryService = true)
     {
         $this->data = $data;
+        $this->isQueryService = $isQueryService;
     }
 
-    public function commandName()
+    private function isQueryAndParamNotFound()
     {
-        // ! Set $serviceName in your service class
-        if ( !isset($this->serviceName) ) throw new Exception("Service Name not set.");
+        return $this->isQueryService && !array_key_exists($this->paramName(), self::$requestQueries);
+    }
 
-        // return self::PREFIX . $this->serviceName; // - use this in API refactoring
-        return $this->serviceName;
+    protected function paramName()
+    {
+        // ! Set $paramName in your service class
+        if ( !isset($this->paramName) ) throw new Exception("Parameter Name not set in your Service Class.");
+
+        // return self::PARAM_PREFIX . $this->paramName; // - use this in API refactoring
+        return $this->paramName;
+    }
+
+    protected function paramValue()
+    {
+        return self::$requestQueries[$this->paramName()] ?? null;
     }
 
     public function run()
     {
-        if ( !array_key_exists($this->commandName(), self::$requestQueries) ) return;
+        if ( $this->isQueryAndParamNotFound() ) return;
 
-        $this->runService(self::$requestQueries[$this->commandName()]);
+        $this->runService();
     }
 
-	abstract protected function runService($queryParamValue);
+	abstract protected function runService();
 }
