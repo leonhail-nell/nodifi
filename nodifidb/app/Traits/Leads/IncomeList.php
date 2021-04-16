@@ -6,9 +6,9 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait IncomeList
 {
-    private $resource, $object, $levin, $count, $roleList, $calculations, $loans;
+    private $resource, $object, $levin, $count, $roleList, $calculations, $loans, $address_list;
     
-    private function getIncomeList($incomes, $calculations, $loans, $roleList, $levin)
+    private function getIncomeList($incomes, $calculations, $loans, $roleList, $address_list, $levin)
     {
         $this->resource = "Income";
         $this->sf_object = "Income1__c";
@@ -17,19 +17,25 @@ trait IncomeList
         $this->roleList = $roleList;
         $this->calculations = $calculations;
         $this->loans = $loans;
+        $this->address_list = $address_list;
         
         if(is_array($incomes)){
-            
+
             return array_map(function($income) {
-            
+
+                $address_id     = "";
                 $relationships  = $income['relationships'];
                 $attributes     = $income['attributes'];
                 $kind           = $relationships['kind']['data']['id'];
                 $accounts       = array($relationships['businesses']['data'],$relationships['people']['data']);
+
+                if (!empty($relationships['address']['data'])) {
+                    $address_id  = $relationships['address']['data']['id'];
+                }
                 
                 $this->count++;
                 
-                return $this->getIncomeMapping($attributes, $kind, $accounts);
+                return $this->getIncomeMapping($attributes, $kind, $accounts, $address_id);
             
             }, $incomes);
             
@@ -38,18 +44,21 @@ trait IncomeList
         
     }
 
-    private function getIncomeMapping($attributes, $kind, $accounts)
+    private function getIncomeMapping($attributes, $kind, $accounts, $address_id)
     {
             
         list($related_kind_name) = Helpers::getParentChildKind($this->resource, $kind);
         
         $relatedRole = $this->getRelatedRole($accounts);
-        
+
+        $sf_address_id = Helpers::getRelatedAddress(null, $this->address_list);
+
         return [
             "RecordTypeId"                          => Helpers::getRecordTypeId($this->sf_object, $related_kind_name),
             "Income_Type__c"                        => $related_kind_name,
             "Role__c"                               => $relatedRole,
             "Application1__c"                       => "levin-".$this->levin."-Application__c-0",
+            "Address__c"                            => $sf_address_id,
             "Income_Situation__c"                   => $attributes['income-situation'],
             "Income_Period__c"                      => $attributes['income-period'],
             "Benefit_Amount__c"                     => $attributes['benefit-amount'],

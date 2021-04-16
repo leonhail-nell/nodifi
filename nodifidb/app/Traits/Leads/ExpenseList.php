@@ -7,10 +7,10 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 trait ExpenseList
 {
 
-public function getExpenseList($expenses, $role_list, $partition, $levin)
+public function getExpenseList($expenses, $role_list, $address_list, $levin)
 {
     $count = 0;
-
+    $sf_address_id = "";
     if (is_array($expenses)) {
 
         foreach ($expenses as $key => $value) {
@@ -21,11 +21,19 @@ public function getExpenseList($expenses, $role_list, $partition, $levin)
         $related_kind = $relationships['kind']['data']['id'];
         list($related_kind_name) = Helpers::getParentChildKind('Expense', $related_kind);
         $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
+
+        // get related address
+        if (!empty($relationships['address']['data'])) {
+            
+            $address_id = $relationships['address']['data']['id'];
+            $sf_address_id = Helpers::getRelatedAddress($address_id, $address_list);
+        }
     
         $expenses_list[] = [
 
                 "Expense_External_ID__c" => "levin-$levin-Expense1__c-$count",
                 "RecordTypeId" => Helpers::getRecordTypeId('Expense1__c', $related_kind_name),
+                "Address__c" => $sf_address_id,
                 "Expense_Type__c" => $related_kind_name,
                 "Application1__c" => "levin-$levin-Application__c-0",
                 "Payment_Frequency__c" => $attributes['payment-frequency'],

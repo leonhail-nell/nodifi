@@ -239,5 +239,18 @@ class LeadRelatedDataHelpers
         
         return $primaryRole;
     }
+
+    public static function getRelatedAddress($address_id, $address_list)
+    {
+        $key = array_search($address_id, array_column($address_list, 'id'));
+        
+        if ($key >= 0 && $key != false) {
+
+            return $address_list[$key]['sf_address_id'];
+        }
+       
+        return null;
+
+    }
     
 }

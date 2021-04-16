@@ -2,20 +2,21 @@
 
 namespace App\Traits\Leads;
 
-use App\Http\Helpers\BoxHelpers;
+
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use Symfony\Component\Console\Helper\Helper;
 
 trait AssetList
 {
     private $role_list;
 
-    public function getAssetList($assets, $role_list, $partition, $levin)
+    public function getAssetList($assets, $role_list, $address_list, $levin)
     {
 
         if (is_array($assets)) {
 
             $count=0;
-
+            $sf_address_id = "";
             foreach ($assets as $key => $value) {
 
                 unset($accounts);
@@ -26,11 +27,19 @@ trait AssetList
                 $mostParent = Helpers::getMostParentKindName('Asset', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
+                // get related address
+                if (!empty($relationships['address']['data'])) {
+                    $address_id = $relationships['address']['data']['id'];
+
+                    $sf_address_id = Helpers::getRelatedAddress($address_id, $address_list);
+                }
+
                 $asset_list[] = [
 
                     "Asset_External_ID__c" =>  "levin-$levin-Asset1__c-$count",
                     "RecordTypeId" =>  Helpers::getRecordTypeId('Asset1__c', $mostParent),
                     "Application1__c" =>  "levin-$levin-Application__c-0",
+                    "Address__c" => $sf_address_id,
                     "Asset_Type__c" =>  $parent_kind,
                     "Sub_Asset_Type__c" => $child_kind,
                     "Asset_Description__c" =>  $attributes['asset-description'],
@@ -48,9 +57,7 @@ trait AssetList
                     "Other_Institution__c" => $attributes['other-institution'],
                     "Year_of_Manufacture__c" => $attributes['year-of-manufacture'],
                     "h_FO_Share_Role_IDs__c" => Helpers::getRoleBelongsToFO($accounts, $role_list),
-                    "h_Auto_Create_FO_Share__c" =>  true,
-                   
-
+                    "h_Auto_Create_FO_Share__c" =>  true
                 ];
 
                 $count++;

@@ -4,73 +4,44 @@ namespace App\Traits\Leads;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Controllers\SalesforceDataController;
-
+use Illuminate\Support\Facades\Log;
 
 trait AddressList
 {
 
-
     public function getAdressList($addresses, $role_list, $partition, $levin)
     {
-
-        // dd($addresses);
-
         // get the address data
         foreach($addresses as $key => $value){
-
-           
 
             $attributes = $value['attributes'];
             $relationships = $value['relationships'];
 
-            $addresses_arr = ['street_number' => $attributes['street-number'],
-                'street_name' => $attributes['street-name'],
-                'street_type' => $attributes['street-type'],
-                'suburb' => $attributes['suburb'],
-                'state' => $attributes['state'],
-                'country' => $attributes['country'],
-                'postcode' => $attributes['postcode'],
-            ];
+            foreach($attributes as $k => $at){
 
-            $salesforce = new SalesforceDataController();
-            $address = $salesforce::fetchAddress($addresses_arr);
-            
-            dd($address);
-
-            if (empty($address)) {
+                $ky = str_replace("-", "_", $k);
+                $addresses_arr[$ky] = $at;
                 
-                // assign the address
-
-                // get the related FO except for people and business
-                foreach ($relationships as $k => $rel) {
-                    
-                    if (!empty($rel['data'])) {
-                        
-                        
-
-                        print_r($rel); echo "<br />";
-                    }
-
-                }
-
-
-
-            }else{
-
-                //create a new address
-                // $sf_address = $salesforce::insertAddress($addresses_arr);
-
-
             }
 
-           
+            $salesforce = new SalesforceDataController();
+            $sf_address_id = $salesforce::fetchAddress($addresses_arr);
+            
+            if (empty($sf_address_id)){
+
+                Log::info('Create Address in Salesforce for Application : ' . $relationships['application']['data']['id']);
+                Log::info('Address ID : ' . $value['id']);
+
+                //create a new address
+                $sf_address_id = $salesforce::insertAddress($addresses_arr);
+            }
+
+            $address_list[] = ['id' => $value['id'] , 'sf_address_id' => ($sf_address_id != null) ? $sf_address_id[0]->Id : null ];
 
         }
 
+        return $address_list;
+
     }
-
-
-
-
 
 }
