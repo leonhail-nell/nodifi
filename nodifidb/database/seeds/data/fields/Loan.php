@@ -146,5 +146,10 @@ return array(
         'id'          => '29',
         'active'      => 1,
         'name'        => 'finance_for_business_purposes',
-    ]
+    ],
+    [
+        'id'          => '30',
+        'active'      => 1,
+        'name'        => 'loan_type',
+    ],
 );
