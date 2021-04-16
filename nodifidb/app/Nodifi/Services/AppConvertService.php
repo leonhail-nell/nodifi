@@ -1,22 +1,14 @@
 <?php
 
-namespace App\Nodifi;
+namespace App\Nodifi\Services;
 
-use App\Models\Application\Application;
-use App\Http\Helpers\Business\TemplateHelpers;
 use App\CalculationEngine\CalculationEngine;
+use App\Http\Helpers\Business\TemplateHelpers;
+use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Service;
 
-class Convert
+class AppConvertService extends Service
 {
-    public function __construct($to, $app_id, $app_1_id, $attributes = null)
-    {
-        // values passed from the front-end
-        $this->to    = $to;
-        $this->application_id = $app_id;
-        $this->applicant_1_id = $app_1_id;
-        $this->attributes = $attributes;
-    }
-
     protected const PART_KIND_IDS_TO_REMOVE = [
         '3-2', // Applicant
         '3-6', // Non-Borrowing Spouse
@@ -28,9 +20,28 @@ class Convert
     protected const NON_BORROWING_SPOUSE_PART_KIND_ID = '3-6';
     protected const TRUSTEE_PART_KIND_ID = '3-13';
 
-    public function convertTo()
+    public function runService()
     {
-        $app = Application::where('id', $this->application_id)->first();
+        $this->setClassVars();
+
+        $this->convert();
+    }
+
+    private function setClassVars()
+    {
+        $data = $this->data['data'] ?? $this->data;
+
+        foreach($data as $key => $value)
+        {
+            $key = str_replace('-', '_', $key);
+
+            $this->$key = $value;
+        }
+    }
+
+    private function convert()
+    {
+        $app = Resources::getClass('applications')::where('id', $this->application_id)->first();
 
         $this->dismantle($app);
 
@@ -132,7 +143,7 @@ class Convert
 
 	We're basically dismantling any top-level applicant, partnership or trust structures. We don't dismantle companies as the entire company entity can be reassigned to a new role with all its sub structure in tact.
 	*/
-    public function dismantle($app)
+    private function dismantle($app)
     {
         $parts = $app->parts()->whereIn('kind_id', self::PART_KIND_IDS_TO_REMOVE);
 
@@ -143,7 +154,7 @@ class Convert
         }
     }
 
-    public function calculate($app)
+    private function calculate($app)
     {
         CalculationEngine::calculateValuesInApplication($app);
     }
