@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 trait AddressList
 {
 
-    public function getAdressList($addresses, $role_list, $partition, $levin)
+    public function getAddressList($addresses, $role_list, $partition, $levin)
     {
         // get the address data
         foreach($addresses as $key => $value){
