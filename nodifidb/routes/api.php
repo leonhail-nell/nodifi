@@ -49,18 +49,20 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
 
         // Proxies
-        if (!Helpers::isCLI())
-        {
-            Route::prefix('run')->group(function()
-            {
-                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
-                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
-                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
-            });
-        }
+        Route::middleware(['auth.token', 'auth:api'])->group(function() {
+	        if (!Helpers::isCLI())
+	        {
+	            Route::prefix('run')->group(function()
+	            {
+	                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
+	                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
+	                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
+	            });
+	        }
+        });
     });
 
-    Route::middleware(['auth.token', 'users.me', 'guest.app.validation', 'resource.links'])->group(function()
+    Route::middleware(['auth.token', 'application.id', 'users.me', 'guest.app.validation', 'resource.links'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -347,7 +349,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
                 $api->resource('leads')->relationships(function ($relation) {
                     $relation->hasOne('application');
-                });
+                })->middleware('lead.expand');;
             });
 
         // FLEX -----------------------------------------------------------------------------------------

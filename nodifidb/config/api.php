@@ -230,7 +230,10 @@ return [
 						'label' => "Calculating",
 						'url'   => "calculating",
 					],
-
+					[
+						'label' => "Lead Expansion",
+						'url'   => "lead-expansion",
+					]
 				]
 			],
 
@@ -346,16 +349,16 @@ return [
 				'heading' => "Services",
 				'items'   => [
 					[
-						'label' => "ABN Lookups",
-						'url'   => "resource-abn-lookups"
+						'label' => "ABN Lookup",
+						'url'   => "service-abn-lookup"
 					],
 					[
-						'label' => "Glasses Guides",
-						'url'   => "resource-glasses-guides"
+						'label' => "Glasses Guide",
+						'url'   => "service-glasses-guide"
 					],
 					[
-						'label' => "Quotes",
-						'url'   => "resource-quotes"
+						'label' => "Quote",
+						'url'   => "service-quote"
 					],
 				]
 			],
@@ -374,7 +377,6 @@ return [
 
 			'Calculations' => [
 				'application_type' => 'application_types',
-				'loan_type'		   => 'loan_types'
 			],
 
 			'Businesses' => [
@@ -412,7 +414,8 @@ return [
 				'financial_institution' => 'financial_institutions',
 			],
 
-			'Loan' => [
+			'Loans' => [
+				'loan_type'		   				=> 'loan_types',
 				'lead_purpose'                  => 'lead_purposes',
 				'requested_payment_frequency'   => 'limited_frequencies',
 				'sale_type'                     => 'sale_types',
@@ -424,7 +427,7 @@ return [
 				'residential_situation'        => 'residential_situations'
 			],
 
-			'Person' => [
+			'People' => [
 				'gender'                           => 'genders',
 				'secondary_country_of_citizenship' => 'countries',
 				'drivers_licence_state'            => 'states',
@@ -434,12 +437,12 @@ return [
 				'visa'							   => 'visas'
 			],
 
-			'Purchase' => [
+			'Purchases' => [
 				'condition'          => 'conditions',
 				'registration_state' => 'states',
 			],
 
-			'Reference' => [
+			'References' => [
 				'relationship' => 'relationships',
 			],
 		],

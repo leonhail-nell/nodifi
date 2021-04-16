@@ -2,12 +2,12 @@
 
 	<div class="item">
 
-		<h3 class="item-title">{{ ucfirst($data['resource']['plural']) }}</h3>
+		<h3 class="item-title">Quote</h3>
 
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>Operations for the {{ $data['resource']['plural'] }} service. There are a number of ways to run a quote. These are
+			<p>Operations for the quote service. There are a number of ways to run a quote. These are
 				detailed in the <a href="#resource-request">requests</a> section.</p>
 
 			@include('api-docs.bits.resource-headers', ['data' => $data])
@@ -81,7 +81,7 @@
 			<h4>Examples</h4>
 
 			<div class="example" id="example-post">
-				<h6><span class="example-method">Post</span> <code>quotes</code></span></h6>
+				<h6><span class="example-method">Post</span> <code>run/quote</code></span></h6>
 				<p>
 
 					See sample request body in QuoteSetting Resource
