@@ -15,17 +15,19 @@ trait ReferenceList
         $this->levin = $levin;
         $this->addressList = $addressList;
         
-        return array_map(function($reference) {
+        if(is_array($references)){
+            return array_map(function($reference) {
             
-            $attributes    = $reference['attributes'];
-            $relationships = $reference['relationships'];
-            $kind          = $relationships['kind']['data']['id'];
-            $address_id    = $relationships['address']['data']['id'];
+                $attributes    = $reference['attributes'];
+                $relationships = $reference['relationships'];
+                $kind          = $relationships['kind']['data']['id'];
+                $address_id    = ($relationships['address']['data']['id']) ?? null;
+                
+                return $this->getReferenceMapping($attributes,$kind, $address_id);
             
-            
-            return $this->getReferenceMapping($attributes,$kind, $address_id);
+            }, $references);
+        }
         
-        }, $references);
         
     }
 
