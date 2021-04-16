@@ -905,7 +905,7 @@ return array(
         "field_id" => "2-30", // finance_for_business_purposes
         "validator" => "Laravel",
         "data" => [
-            "rule" => "string|required"
+            "rule" => "string"
         ],
     ],
     [
@@ -918,6 +918,18 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "in:" . implode(',', config('values.loan_types'))
+        ],
+    ],
+    [
+        "id" => "74",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "2-30", // finance_for_business_purposes
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required"
         ],
     ],
 );
