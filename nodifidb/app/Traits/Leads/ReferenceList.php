@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Traits\Leads;
+
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+
+trait ReferenceList
+{
+    private $resource, $object, $levin, $addressList;
+
+    private function getReferenceList($references, $addressList, $levin)
+    {
+        $this->resource = "Reference";
+        $this->sf_object = "Reference__c";
+        $this->levin = $levin;
+        $this->addressList = $addressList;
+        
+        if(is_array($references)){
+            return array_map(function($reference) {
+            
+                $attributes    = $reference['attributes'];
+                $relationships = $reference['relationships'];
+                $kind          = $relationships['kind']['data']['id'];
+                $address_id    = ($relationships['address']['data']['id']) ?? null;
+                
+                return $this->getReferenceMapping($attributes,$kind, $address_id);
+            
+            }, $references);
+        }
+        
+        
+    }
+
+    private function getReferenceMapping($attributes, $kind, $address_id)
+    {   
+        $kindName = Helpers::getKindName($this->resource, $kind);
+        $recordType = Helpers::getRecordTypeId($this->sf_object,$kindName);
+        $sf_address_id = Helpers::getRelatedAddress($address_id, $this->addressList);
+        
+        return [
+            "Application__c" => "levin-1606790157-Application__c-0",
+            "RecordTypeId" => $recordType,
+            "Reference_Type__c" => $kindName,
+            "Business_Name__c" => $attributes['business-name'],
+            "Email__c" => $attributes['email'],
+            "Address__c" => $sf_address_id,
+            "Reference_Name__c" => $attributes['name'],
+            // "Opportunity__c" => $attributes[''],
+            "Is_Business__c" => $attributes['is-business'],
+            "Phone1__c" => $attributes['phone'],
+            "Reference_Date__c" => $attributes['date'],
+            "Relationship__c" => $attributes['relationship']
+        ];
+    }
+
+}
+
+?>

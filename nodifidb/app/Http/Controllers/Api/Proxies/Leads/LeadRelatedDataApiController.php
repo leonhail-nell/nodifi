@@ -14,11 +14,12 @@ use App\Traits\Leads\IncomeList;
 use App\Traits\Leads\AssetList;
 use App\Traits\Leads\AddressList;
 use App\Traits\Leads\RoleAddressList;
+use App\Traits\Leads\ReferenceList;
 
 class LeadRelatedDataApiController extends ApiController
 {
 
-    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList;
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList;
 
     public function __construct(Request $request = null)
     {
@@ -76,6 +77,7 @@ class LeadRelatedDataApiController extends ApiController
         $liabilityList = $this->getLiabilityList($liabilities, $accountRoleList['roleList'], $partition, $levin);
         $incomeList = $this->getIncomeList($incomes, $calculations, $loans, $accountRoleList['roleList'], $addressList, $levin);
         $assetList = $this->getAssetList($assets, $accountRoleList['roleList'], $addressList, $levin);
+        $referenceList = $this->getReferenceList($references,$addressList, $levin);
                
         dd($roleAddressList, $assetList);
          
