@@ -19,12 +19,13 @@ use App\Traits\Leads\AssetList;
 use App\Traits\Leads\AddressList;
 use App\Traits\Leads\RoleAddressList;
 use App\Traits\Leads\ReferenceList;
+use App\Traits\Leads\FoLinkList;
 
 class LeadRelatedDataApiController extends ApiController
 {
     private $levin, $primary_applicant;
 
-    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList;
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList;
 
     public function __construct(Request $request = null)
     {
@@ -69,6 +70,8 @@ class LeadRelatedDataApiController extends ApiController
             }
             
         }
+        $foLinkList = $this->getFoLinkList($json['included'], $levin);
+        dd($foLinkList);
 
         //initialize variables for all objects
         $loan_type = Helpers::getLoanType($loans);
