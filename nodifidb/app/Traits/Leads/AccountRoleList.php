@@ -6,9 +6,9 @@ use Symfony\Component\Console\Helper\Helper;
 
 trait AccountRoleList
 {
-    private $accounts, $parts, $partition, $levin, $loan_type, $primary_role, $occupancies;
+    private $accounts, $parts, $partition, $levin, $loan_type, $primary_role, $occupancies, $residential_situation;
 
-    public function getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $partition, $levin)
+    public function getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $residential_situation, $partition, $levin)
     {
         $this->accounts = $accounts;
         $this->parts = $parts;
@@ -17,6 +17,7 @@ trait AccountRoleList
         $this->loan_type = $loan_type;
         $this->primary_role = $primary_role;
         $this->occupancies = $occupancies;
+        $this->residential_situation = $residential_situation;
 
 
         $count = 0;
@@ -162,7 +163,7 @@ trait AccountRoleList
             "Drivers_Licence_Card_Number__c"        =>          $attributes['drivers-licence-card-number'],
             "Drivers_Licence_Expiry__c"             =>          $attributes['drivers-licence-expiry'],
             "Passport_No__c"                        =>          $attributes['passport-number'],
-            "Residential_Situation__c"              =>          Helpers::getCurrentResidentialSituation($this->occupancies),
+            "Residential_Situation__c"              =>          $this->residential_situation,
             "Visa_Sub_Class__c"                     =>          $attributes['visa'],
             "Visa_Expiry_Date__c"                   =>          $attributes['visa-expiry-date']
         ];

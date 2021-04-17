@@ -12,6 +12,70 @@ ini_set("soap.wsdl_cache_enabled", 0);
 class SalesforceDataController extends Controller
 {
 
+    public static function fetchLocation($attributes)
+    {
+        $loc = $attributes['postcode'] . '-' . $attributes['suburb'] ;
+
+        $query_input_data = array(
+            'object' => 'Location__c',
+            'fields_list' => [
+                'id' => 'Id'
+            ],
+            'conditions' => [
+                "Name  = '$loc'",
+            ],
+        );
+
+        return self::tryFetchData($query_input_data);
+        
+    }
+
+    public static function insertABN($attributes)
+    {
+
+        $abn = $attributes['abn-number'];
+        
+        $query_input_data = array(
+            'object' => 'ABN__c',
+            'fields_list' => [
+                'id' => 'Id'
+            ],
+            'conditions' => [
+                "Registered_ABN__c = '$abn'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if (empty($result)) {
+
+            if (!is_numeric($abn)) {
+
+                Log::info('Error. Failed to create ABN__c to Salesforce: ' . $abn);
+
+                return null;
+            }
+
+            $query_insert_data = [
+                'Name'                   => $attributes['business-legal-name'],
+                'Registered_ABN__c'      => $abn,
+            ];
+
+            $salesforce_abn_id = self::handleCreateObject('ABN__c', $query_insert_data, '', null);
+
+            if ($salesforce_abn_id) {
+               return $salesforce_abn_id;
+            }
+
+        }else{
+
+            return $result[0]->Id;
+
+        }
+
+    }
+
+
     public static function insertAddress($address)
     {
         foreach ($address as $key => $value) {
@@ -428,4 +492,6 @@ class SalesforceDataController extends Controller
         }
 
     }
+
+
 }

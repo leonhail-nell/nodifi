@@ -20,12 +20,13 @@ use App\Traits\Leads\AddressList;
 use App\Traits\Leads\RoleAddressList;
 use App\Traits\Leads\ReferenceList;
 use App\Traits\Leads\FoLinkList;
+use App\Traits\Leads\LeadData;
 
 class LeadRelatedDataApiController extends ApiController
 {
     private $levin, $primary_applicant;
 
-    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList;
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList, LeadData;
 
     public function __construct(Request $request = null)
     {
@@ -70,16 +71,18 @@ class LeadRelatedDataApiController extends ApiController
             }
             
         }
+
         $foLinkList = $this->getFoLinkList($json['included'], $levin);
-        dd($foLinkList);
 
         //initialize variables for all objects
         $loan_type = Helpers::getLoanType($loans);
         $primary_role = Helpers::getPrimaryRole($calculations, $accounts);
-
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses);
+        
         //accounts, roles, addresses
         $addressList = $this->getAdressList($addresses, $occupancies);
-        $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $partition, $levin);
+        //$accounts, $loan_type, $primary_role, $occupancies, $parts, $residential_situation, $partition, $levin
+        $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $partition, $levin);
         $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
         $roleAddressList = $this->getRoleAddressList($occupancies, $addressList, $accountRoleList['roleList'], $levin);
        
@@ -92,7 +95,6 @@ class LeadRelatedDataApiController extends ApiController
         $incomeList = $this->getIncomeList($incomes, $calculations, $loans, $accountRoleList['roleList'], $addressList, $levin);
         $assetList = $this->getAssetList($assets, $accountRoleList['roleList'], $addressList, $levin);
         $referenceList = $this->getReferenceList($references,$addressList, $levin);
-
 
         $relatedDataJSON = [
 
@@ -112,7 +114,11 @@ class LeadRelatedDataApiController extends ApiController
             
         ];
 
-        return response()->json($relatedDataJSON);
+        $leadData = $this->getLeadData($accounts, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies);
+
+        dd($leadData);
+
+        // return response()->json($relatedDataJSON);
 
     }
 

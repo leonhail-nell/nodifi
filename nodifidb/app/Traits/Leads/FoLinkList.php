@@ -28,7 +28,7 @@ trait FoLinkList
             }
         });  
         
-        dd($result);
+        // dd($result);
         
         
         // if(is_array($results)){

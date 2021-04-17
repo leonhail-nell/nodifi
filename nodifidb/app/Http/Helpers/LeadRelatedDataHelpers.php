@@ -428,15 +428,35 @@ class LeadRelatedDataHelpers
 
     }
 
-    public static function getCurrentResidentialSituation($occupancies)
+    public static function getCurrentOccupancy($occupancies, $addresses, $key=null)
     {
+        //Logic need to resolve: if occupancy has no relationship with business (primary applicant),
+        //how to know the primary occupancy if Joint account?
+        //I might need to change the logic of this tomorrow
 
         foreach ($occupancies as $key => $value) {
             $attributes = $value['attributes'];
+           
+            $relationships = $value['relationships'];
             if ($attributes['occupancy-situation'] == 'Current') {
-                return $attributes['residential-situation'];
+
+                // if ($key) {
+                //    $occupancies[$key];
+                // }
+                
+                // print_r($attributes);
+                // echo "<br>";
+                //get the related address
+                $address = $relationships['address'];
+                $current_occupancy = $attributes;
+
+                $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
+                $current_address = $addresses[$key]['attributes'];
+
             }
         }
+
+        return [$current_address, $current_occupancy];
     }
 
     public static function getRelationshipRecordType($role)
@@ -459,5 +479,6 @@ class LeadRelatedDataHelpers
 
         return self::getRecordTypeId('Relationship__c', $record_type);
     }
+
 
 }
