@@ -25,7 +25,10 @@ trait LiabilityList
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                 $liability_list[] = [
-
+                    
+                    "attributes" => [
+                        "type" => "Liability1__c"
+                    ],
                     "Liability_External_ID__c" => "levin-$levin-Liability1__c-$count",
                     "RecordTypeId" => Helpers::getRecordTypeId('Liability1__c', $parent_kind),
                     "Description_Other__c" => $attributes['description-other'],

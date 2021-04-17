@@ -54,6 +54,9 @@ trait IncomeList
         $sf_address_id = Helpers::getRelatedAddress(null, $this->address_list);
 
         return [
+            "attributes" => [
+                "type" => "Income1__c"
+            ],
             "RecordTypeId"                          => Helpers::getRecordTypeId($this->sf_object, $related_kind_name),
             "Income_Type__c"                        => $related_kind_name,
             "Role__c"                               => $relatedRole,
@@ -109,8 +112,8 @@ trait IncomeList
         
         if($countRelatedRole > 1){
         
-            $primaryApplicantId = $this->calculations['attributes']['primary-applicant-id'];
-            return Helpers::getPrimaryRole($this->roleList, $primaryApplicantId);
+            $primary_role = Helpers::getPrimaryRole($this->calculations, $this->roleList);
+            return $primary_role['Role_External_Id__c'];
         
         } else {
         

@@ -38,6 +38,9 @@ trait ReferenceList
         $sf_address_id = Helpers::getRelatedAddress($address_id, $this->addressList);
         
         return [
+            "attributes" => [
+                "type" => "Reference__c"
+            ],
             "Application__c" => "levin-1606790157-Application__c-0",
             "RecordTypeId" => $recordType,
             "Reference_Type__c" => $kindName,
@@ -45,7 +48,6 @@ trait ReferenceList
             "Email__c" => $attributes['email'],
             "Address__c" => $sf_address_id,
             "Reference_Name__c" => $attributes['name'],
-            // "Opportunity__c" => $attributes[''],
             "Is_Business__c" => $attributes['is-business'],
             "Phone1__c" => $attributes['phone'],
             "Reference_Date__c" => $attributes['date'],

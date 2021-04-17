@@ -35,7 +35,9 @@ trait AssetList
                 }
 
                 $asset_list[] = [
-
+                    "attributes" => [
+                        "type" => "Asset1__c"
+                    ],
                     "Asset_External_ID__c" =>  "levin-$levin-Asset1__c-$count",
                     "RecordTypeId" =>  Helpers::getRecordTypeId('Asset1__c', $mostParent),
                     "Application1__c" =>  "levin-$levin-Application__c-0",

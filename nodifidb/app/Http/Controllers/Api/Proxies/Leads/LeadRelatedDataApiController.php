@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Api\Proxies\Leads;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
+
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Http\Helpers\DataHelpers;
+
 use App\Traits\Leads\AccountRoleList;
 use App\Traits\Leads\PurchaseList;
 use App\Traits\Leads\RelationshipList;
@@ -18,6 +22,7 @@ use App\Traits\Leads\ReferenceList;
 
 class LeadRelatedDataApiController extends ApiController
 {
+    private $levin, $primary_applicant;
 
     use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList;
 
@@ -51,7 +56,7 @@ class LeadRelatedDataApiController extends ApiController
                 case 'people':
                     $accounts[] = $value;
                     break;
-                
+
                 case 'calculations':
                 case 'loans':
                     ${$value['type']} = $value;
@@ -65,11 +70,17 @@ class LeadRelatedDataApiController extends ApiController
             
         }
 
+        //initialize variables for all objects
+        $loan_type = Helpers::getLoanType($loans);
+        $primary_role = Helpers::getPrimaryRole($calculations, $accounts);
+
         //accounts, roles, addresses
         $addressList = $this->getAdressList($addresses, $occupancies);
-        $accountRoleList = $this->getAccountRoleList($accounts, $parts, $partition, $levin);
+        $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $partition, $levin);
         $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
         $roleAddressList = $this->getRoleAddressList($occupancies, $addressList, $accountRoleList['roleList'], $levin);
+       
+        $application = $this->getApplication($calculations, $accountRoleList);
 
         //financial objects
         $purchaseList = $this->getPurchaseList($purchases,$levin);
@@ -78,8 +89,59 @@ class LeadRelatedDataApiController extends ApiController
         $incomeList = $this->getIncomeList($incomes, $calculations, $loans, $accountRoleList['roleList'], $addressList, $levin);
         $assetList = $this->getAssetList($assets, $accountRoleList['roleList'], $addressList, $levin);
         $referenceList = $this->getReferenceList($references,$addressList, $levin);
-               
-        dd($roleAddressList, $assetList);
-         
+
+
+        $relatedDataJSON = [
+
+            'application'       =>     $application,
+            'roleList'          =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['roleList']),
+            'accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList']),
+            'opportunityList'   =>     $this->getOpporunityList(),
+            'relationshipList'  =>     $relationshipList,
+            'purchaseList'      =>     $purchaseList,
+            'incomeList'        =>     $incomeList,
+            'foLinkList'        =>     "",
+            'expenseList'       =>     $expenseList,
+            'liabilityList'     =>     $liabilityList,
+            'assetList'         =>     $assetList,
+            'referenceList'     =>     $referenceList,
+            'roleAddressList'   =>     $roleAddressList
+            
+        ];
+
+        return response()->json($relatedDataJSON);
+
+    }
+
+    
+
+
+    private function getOpporunityList()
+    {
+        return [
+            "opportunity" => [
+                "attributes" => [
+                    "type" => "Opportunity",
+                ],
+                "Has_Investment_Prop__c" => false,
+                "Has_Owner_Occupied__c" => false
+            ]
+        ];
+    }
+
+    private function getApplication($calculations, $role_list)
+    {
+        $primary_account_id = Helpers::getPrimaryRole($calculations, $role_list['roleList']);
+        $this->primary_applicant = Helpers::getPrimaryApplicantName($role_list['accountList'], $primary_account_id['Account__c']);
+
+        return [
+            "attributes" => [
+                "type" => "Application__c"
+            ],
+            "Application_External_Id__c" => "levin-$this->levin-Application__c-0",
+            "Primary_Applicant__c" => $this->primary_applicant
+
+        ];
+
     }
 }

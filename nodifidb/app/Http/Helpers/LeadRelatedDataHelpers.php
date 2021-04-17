@@ -3,6 +3,8 @@
 namespace App\Http\Helpers;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
+
 
 class LeadRelatedDataHelpers
 {
@@ -227,17 +229,23 @@ class LeadRelatedDataHelpers
 
     }
     
-    
-    public static function getPrimaryRole($roleList,$primaryApplicantId)
+    public static function getPrimaryApplicantName($account, $account_external_id)
     {
+        $key = array_search($account_external_id, array_column($account, 'Account_External_Id__c'));
+        $primary_applicant = $account[$key]['Name'];
+
+        return $primary_applicant;
+    }
+
+    
+    public static function getPrimaryRole($calculations, $roleList)
+    {
+        $primaryApplicantId = $calculations['attributes']['primary-applicant-id'];
+        $key = array_search($primaryApplicantId, array_column($roleList, 'id'));
+
+        $primary_role = $roleList[$key];
         
-        foreach ($roleList  as $role) {
-            if ($role['id'] == $primaryApplicantId) {
-                $primaryRole = $role['Role_External_Id__c'];
-            }
-        }
-        
-        return $primaryRole;
+        return $primary_role;
     }
 
     public static function getRelatedAddress($address_id, $address_list)
@@ -252,5 +260,204 @@ class LeadRelatedDataHelpers
         return null;
 
     }
+
+
+    public static function getLoanType($loans)
+    {
+        $loan_kind = $loans['relationships']['kind']['data']['id'];
+        $loan_type = self::getKindName('Loan', $loan_kind);
+
+        return $loan_type;
+
+    }
+
+    public static function getBusinessRoleRecordType($role,$loan_type,$child_parts)
+    {
+
+        if ($role == 'Applicant') {
+
+            switch ($loan_type) {
+                case 'Company':
+                    $record_type =  'Applicant - Company';
+                    break;
+                case 'Partnership':
+                    $record_type =  'Applicant - Partnership';
+                    break;
+                case 'Trust':
+                    $record_type =  'Applicant - Trust';
+                    break;
+                default:
+                    $record_type =  'Applicant - Sole Trader';
+                    break;
+            }
+
+        }
+
+        if ($role == 'Guarantor') {
+
+            switch ($loan_type) {
+                case 'Company':
+                    $record_type =  'Guarantor - Commercial - Company';
+                    break;
+                default:
+                    case 'Trust':
+                    $record_type =  'Guarantor - Commercial - Trust';
+                    break;
+            }
+        }
+
+        if ($role == 'Partner') {
+
+            switch ($loan_type) {
+                case 'Company':
+                    $record_type =  'Partner - Company';
+                    break;
+                default:
+                case 'Partner':
+                    $record_type =  'Partner - Trust';
+                    break;
+            }
+
+        }
+
+        if ($role == 'Trustee' && $loan_type == 'Company') {
+
+                $record_type =  'Trustee - Company';
+        }
+
+        if ($role == 'Beneficial Owner' && $loan_type != 'Individual') {
+
+                $record_type =  'Beneficial Owner - Business';
+        }
+
+        if (empty($child_parts)) {
+            
+            switch ($role) {
+                case 'Non-Borrowing Spouse':
+                    $record_type = 'Non-Borrowing Spouse';
+                    break;
+                
+                case 'Director':
+                    $record_type = 'Company Director';
+                    break;
+
+                case 'Purchaser - Sourcing':
+                    $record_type = 'Purchaser - Sourcing';
+                    break;
+                
+                default:
+
+                    Log::info('RecordType Not Found. ', ['Role ' => $role]);
+
+                    break;
+            }
+
+        }  
+
+        return self::getRecordTypeId('Role__c', $record_type);
+
+    }
+
+    public static function getPeopleRoleRecordType($role)
+    {
     
+        switch ($role) {
+
+            case 'Guarantor':
+                $record_type = 'Guarantor - Commercial - Individual';
+                break;
+
+            case 'Beneficial Owner':
+                $record_type = 'Beneficial Owner - Individual';
+                break;
+                
+            case 'Partner':
+                $record_type = 'Partner - Individual';
+                break;
+
+            case 'Non-Borrowing Spouse':
+                $record_type = 'Non-Borrowing Spouse';
+                break;
+
+            case 'Director':
+                $record_type = 'Company Director';
+                break;
+
+            case 'Purchaser - Sourcing':
+                $record_type = 'Purchaser - Sourcing';
+                break;
+
+            default:
+
+                Log::info('RecordType Not Found. ', ['Role ' => $role]);
+
+                break;
+        }
+
+        return self::getRecordTypeId('Role__c', $record_type);
+
+    }
+
+
+    /**
+     * $role_type - role e.g Applicant
+     * $primary_role - Helpers::getPrimaryRole($this->calculations, $this->accounts);
+     * $id - businesses / people id
+     */
+
+    public static function getRoleType($role_type, $primary_role, $id)
+    {
+        if ($role_type == 'Applicant' && $primary_role['id'] == $id) {
+
+            $role_type = 'Primary Applicant';
+
+        } elseif ($role_type == 'Applicant' && $primary_role['id'] != $id) {
+
+            $role_type = 'Co-Applicant';
+
+        } elseif ($role_type == 'Purchaser Sourcing'){
+
+            $role_type = 'Purchaser';
+        
+        } else {
+
+            $role_type = $role_type;
+        }
+
+        return $role_type;
+
+    }
+
+    public static function getCurrentResidentialSituation($occupancies)
+    {
+
+        foreach ($occupancies as $key => $value) {
+            $attributes = $value['attributes'];
+            if ($attributes['occupancy-situation'] == 'Current') {
+                return $attributes['residential-situation'];
+            }
+        }
+    }
+
+    public static function getRelationshipRecordType($role)
+    {
+
+        switch ($role) {
+
+            case 'Non-Borrowing Spouse':
+                $record_type = 'Spouse';
+                break;
+            
+            case 'Partner':
+                $record_type = 'Partner Contact';
+                break;
+        
+            default:
+                $record_type = 'Business Relationship';
+                break;
+        }
+
+        return self::getRecordTypeId('Relationship__c', $record_type);
+    }
+
 }

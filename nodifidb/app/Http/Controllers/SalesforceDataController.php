@@ -424,7 +424,7 @@ class SalesforceDataController extends Controller
             
         } catch (Exception $e) {
 
-            Log::info('Salesforce Exception Error', ['SF Object ' => $object_api, 'Data ' => $data_array]);
+            Log::info('Exception Error: Fetch Salesforce Data Error (SF Object: ' . $object_api . ')' . $e->getMessage(), ['Data ' => $data_array]);
         }
 
     }

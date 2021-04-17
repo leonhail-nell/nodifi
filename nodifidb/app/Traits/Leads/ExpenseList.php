@@ -31,6 +31,9 @@ public function getExpenseList($expenses, $role_list, $address_list, $levin)
     
         $expenses_list[] = [
 
+                "attributes" => [
+                    "type" => "Expense1__c"
+                ],
                 "Expense_External_ID__c" => "levin-$levin-Expense1__c-$count",
                 "RecordTypeId" => Helpers::getRecordTypeId('Expense1__c', $related_kind_name),
                 "Address__c" => $sf_address_id,

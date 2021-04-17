@@ -187,5 +187,20 @@ class DataHelpers
         }
         return $arr;
     }
+
+    public static function removeItemByKeyFromArray($key, $arr)
+    {
+
+        $array = array_map(
+            function (array $elem) use($key) {
+                unset($elem[$key]);        
+                return $elem;             
+            },
+            $arr
+        );
+
+        return $array;
+
+    }
     
 }

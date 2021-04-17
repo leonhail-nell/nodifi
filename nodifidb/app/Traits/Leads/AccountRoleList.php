@@ -1,19 +1,23 @@
 <?php
 
 namespace App\Traits\Leads;
-use App\Http\Helpers\LeadRelatedDataHelpers;
-
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use Symfony\Component\Console\Helper\Helper;
 
 trait AccountRoleList
 {
-    private $accounts, $parts, $partition, $levin;
+    private $accounts, $parts, $partition, $levin, $loan_type, $primary_role, $occupancies;
 
-    public function getAccountRoleList($accounts, $parts, $partition, $levin)
+    public function getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $partition, $levin)
     {
         $this->accounts = $accounts;
         $this->parts = $parts;
         $this->partition = $partition;
         $this->levin = $levin;
+        $this->loan_type = $loan_type;
+        $this->primary_role = $primary_role;
+        $this->occupancies = $occupancies;
+
 
         $count = 0;
         $parent_part = null;
@@ -27,16 +31,7 @@ trait AccountRoleList
 
             if ($value['type'] == 'people') {
 
-                // echo $value['id'];
-                // echo "<br>";
-
-                //people
                 $accountList[] = $this->getAccountPeopleMapping($attributes, $relationships, $count);
-
-                // echo "<br>";
-                // echo "role count => " . count($relationships['parent-parts']['data']);
-                // // dd($relationships['parent-parts']['data'][1]['id']);
-                // echo "<br>";
               
                 $y = 1;
                 $part_key = 0;
@@ -53,9 +48,6 @@ trait AccountRoleList
                 }
 
             }else{
-
-                // echo $value['id']; echo "<br>";
-
                 // //businesses
                 $accountList[] = $this->getAccountBusinessMapping($attributes, $relationships, $count);
              
@@ -64,8 +56,9 @@ trait AccountRoleList
                 while ($y <= count($relationships['parent-parts']['data'])) {
 
                     $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
+                    $child_part = $relationships['child-parts']['data'];
 
-                    $roleList[] = $this->getRoleBusinessMapping($value['id'], $attributes, $role_count, $count, $parent_part);
+                    $roleList[] = $this->getRoleBusinessMapping($value['id'], $attributes, $role_count, $count, $parent_part, $child_part);
 
                     $role_count++;
                     $part_key++;
@@ -75,7 +68,7 @@ trait AccountRoleList
 
             $count++;
 
-        } // end of foreach
+        }
 
         return ['accountList' => $accountList, 'roleList' => $roleList];
 
@@ -91,42 +84,45 @@ trait AccountRoleList
     private function getAccountPeopleMapping($attributes, $relationships, $count)
     {
         $related_kind = $relationships['kind']['data']['id'];
-        //echo  $related_kind; echo "<br>";
-        $account_type = LeadRelatedDataHelpers::getKindName('Person', $related_kind);
+        $account_type = Helpers::getKindName('Person', $related_kind);
 
         return [
-            "Account_External_Id__c" => "levin-$this->levin-Account-$count",
-            "Name" => $attributes['first-name'] . ' ' . $attributes['last-name'],
-            "RecordTypeId" => $account_type,
-            "Gender1__pc" => $attributes['gender'],
-            "Partition__c" => $this->partition, // hardcoded for the mean time
-            "FirstName" => $attributes['first-name'],
-            "MiddleName" => $attributes['middle-name'],
-            "LastName" => $attributes['last-name'],
-            "PersonBirthdate" => $attributes['date-of-birth'],
-            "Age_of_Dependants__c" => $attributes['age-of-dependants'],
-            "PersonEmail" =>  $attributes['email'],
+            "attributes" => [
+                "type" => "Account"
+            ],
+            "Account_External_Id__c"            =>      "levin-$this->levin-Account-$count",
+            "Name"                              =>      $attributes['first-name'] . ' ' . $attributes['last-name'],
+            "RecordTypeId"                      =>      Helpers::getRecordTypeId('Account', 'nm: ' . $account_type),
+            "Gender1__pc"                       =>      $attributes['gender'],
+            "Partition__c"                      =>      $this->partition,
+            "FirstName"                         =>      $attributes['first-name'],
+            "MiddleName"                        =>      $attributes['middle-name'],
+            "LastName"                          =>      $attributes['last-name'],
+            "PersonBirthdate"                   =>      $attributes['date-of-birth'],
+            "PersonEmail"                       =>      $attributes['email'],
         ];
     }
 
     private function getAccountBusinessMapping($attributes, $relationships, $count)
     {
         $related_kind = $relationships['kind']['data']['id'];
-        $account_type = LeadRelatedDataHelpers::getKindName('Business', $related_kind);
+        $account_type = Helpers::getKindName('Business', $related_kind);
 
         return [
-
-            "Account_External_Id__c" => "levin-$this->levin-Account-$count",
-            "Name" => $attributes['business-legal-name'],
-            "RecordTypeId" => $account_type,
-            "Business_Legal_Name__c" => $attributes['business-legal-name'],
-            "ABN__c" => $attributes['abn-number'],
-            "ACN__c" => $attributes['acn-number'],
-            "Business_name__c" => $attributes['registered-business-name'],
-            "Nature_of_Business__c" => $attributes['nature-of-business'],
-            "Date_Registered_ABN__c" => $attributes['date-registered-abn'],
-            "Date_Registered_GST__c" => $attributes['date-registered-gst'],
-            "GST_Registered__c" => $attributes['gst-registered'], // check if need to tranform the value
+            "attributes" => [
+                "type" => "Account"
+            ],
+            "Account_External_Id__c"            =>      "levin-$this->levin-Account-$count",
+            "Name"                              =>      $attributes['business-legal-name'],
+            "RecordTypeId"                      =>      Helpers::getRecordTypeId('Account', 'nm: ' . $account_type),
+            "Business_Legal_Name__c"            =>      $attributes['business-legal-name'],
+            "ABN__c"                            =>      $attributes['abn-number'],
+            "ACN__c"                            =>      $attributes['acn-number'],
+            "Business_name__c"                  =>      $attributes['registered-business-name'],
+            "Nature_of_Business__c"             =>      $attributes['nature-of-business'],
+            "Date_Registered_ABN__c"            =>      $attributes['date-registered-abn'],
+            "Date_Registered_GST__c"            =>      $attributes['date-registered-gst'],
+            "GST_Registered__c"                 =>      ($attributes['gst-registered'] == 'Yes') ? true : false
 
         ];
     }
@@ -134,52 +130,73 @@ trait AccountRoleList
     private function getRolePeopleMapping($id, $attributes, $role_count, $count, $parent_part)
     {
         $related_kind = $this->getRoleType($parent_part);
-        $role_type = LeadRelatedDataHelpers::getKindName('Part', $related_kind);
+        $role_type = Helpers::getKindName('Part', $related_kind);
 
         return [
-
-            "id" => $id,
-            "Role_External_Id__c" => "levin-$this->levin-Role__c-$role_count",
-            "RecordTypeId" =>  $this->getRoleType($parent_part),
-            "Account__c" => "levin-$this->levin-Account-$count",
-            "Role_Type__c" => $role_type,
-            "Mobile_Phone__c" =>  $attributes['mobile-phone'],
-            "Marital_Status__c" => $attributes['marital-status'],
-            "Number_of_Dependants__c" => $attributes['number-of-dependants'],
-            "Partition__c" => $this->partition,
-            "Credit_Status__c" => $attributes['credit-status'],
-            "Application__c" => "levin-$this->levin-Application__c-0",
-            "Primary_Country_of_Citizenship__c" => $attributes['primary-country-of-citizenship'],
-            "Previous_Bankrupt__c" => $attributes['previous-bankrupt'],
-            "Email__c" => $attributes['email'],
-
+            "attributes" => [
+                "type" => "Role__c"
+            ],
+            "id"                                    =>          $id,
+            "Role_External_Id__c"                   =>          "levin-$this->levin-Role__c-$role_count",
+            "Application__c"                        =>          "levin-$this->levin-Application__c-0",
+            "RecordTypeId"                          =>          Helpers::getPeopleRoleRecordType($role_type),
+            "Account__c"                            =>          "levin-$this->levin-Account-$count",
+            "Role_Type__c"                          =>          Helpers::getRoleType($role_type, $this->primary_role, $id),
+            "Mobile_Phone__c"                       =>          $attributes['mobile-phone'],
+            "Other_Phone__c"                        =>          $attributes['other-phone'],
+            "Email__c"                              =>          $attributes['email'],
+            "Marital_Status__c"                     =>          $attributes['marital-status'],
+            "Number_of_Dependants__c"               =>          $attributes['number-of-dependants'],
+            "Age_of_Dependants__c"                  =>          $attributes['age-of-dependants'],
+            "Partition__c"                          =>          $this->partition,
+            "Credit_Status__c"                      =>          $attributes['credit-status'],
+            "Primary_Country_of_Citizenship__c"     =>          $attributes['primary-country-of-citizenship'],
+            "Secondary_Country_of_Citizenship__c"   =>          $attributes['secondary-country-of-citizenship'],
+            "Previous_Bankrupt__c"                  =>          $attributes['previous-bankrupt'],
+            "Bankruptcy_Status__c"                  =>          $attributes['bankruptcy-status'],
+            "Bankruptcy_Declared_Date__c"           =>          $attributes['bankruptcy-declared-date'],
+            "Bankruptcy_Discharge_Date__c"          =>          $attributes['bankruptcy-discharge-date'],
+            "Medicare_Number__c"                    =>          $attributes['medicare-number'],
+            "Drivers_Licence_Number__c"             =>          $attributes['drivers-licence-number'],
+            "Drivers_Licence_State__c"              =>          $attributes['drivers-licence-state'],
+            "Drivers_Licence_Card_Number__c"        =>          $attributes['drivers-licence-card-number'],
+            "Drivers_Licence_Expiry__c"             =>          $attributes['drivers-licence-expiry'],
+            "Passport_No__c"                        =>          $attributes['passport-number'],
+            "Residential_Situation__c"              =>          Helpers::getCurrentResidentialSituation($this->occupancies),
+            "Visa_Sub_Class__c"                     =>          $attributes['visa'],
+            "Visa_Expiry_Date__c"                   =>          $attributes['visa-expiry-date']
         ];
     }
 
-    private function getRoleBusinessMapping($id, $attributes, $role_count, $count, $parent_part)
+    private function getRoleBusinessMapping($id, $attributes, $role_count, $count, $parent_part, $child_part)
     {
         $related_kind = $this->getRoleType($parent_part);
-        $role_type = LeadRelatedDataHelpers::getKindName('Part', $related_kind);
-
+        $role_type = Helpers::getKindName('Part', $related_kind);
+        
+        
         return [
-
-            "id" => $id,
-            "Role_External_Id__c" => "levin-$this->levin-Role__c-$role_count",
-            "RecordTypeId" => $role_type,
-            "Account__c" => "levin-$this->levin-Account-$count",
-            "Role_Type__c" => $role_type,
-            "Business_Legal_Name__c" => $attributes['business-legal-name'],
-            "Business_ABN__c" => $attributes['abn-number'],
-            "Business_ACN__c" => $attributes['acn-number'],
-            "Phone__c" => $attributes['business-phone-number'], // 
-            "Registered_Business_Name__c" => $attributes['registered-business-name'],
-            "Nature_of_Business__c" => $attributes['nature-of-business'],
-            "Date_Registered_ABN__c" => $attributes['date-registered-abn'],
-            "Date_Registered_GST__c" => $attributes['date-registered-gst'],
+            "attributes" => [
+                "type" => "Role__c"
+            ],
+            "id"                                    =>      $id,
+            "Role_External_Id__c"                   =>      "levin-$this->levin-Role__c-$role_count",
+            "RecordTypeId"                          =>      Helpers::getBusinessRoleRecordType($role_type, $this->loan_type, $child_part),
+            "Account__c"                            =>      "levin-$this->levin-Account-$count",
+            "Role_Type__c"                          =>      Helpers::getRoleType($role_type, $this->primary_role, $id),
+            "Business_Legal_Name__c"                =>      $attributes['business-legal-name'],
+            "Business_ABN__c"                       =>      $attributes['abn-number'],
+            "Business_ACN__c"                       =>      $attributes['acn-number'],
+            "Phone__c"                              =>      $attributes['business-phone-number'],
+            "Registered_Business_Name__c"           =>      $attributes['registered-business-name'],
+            "Deposit_Available__c"                  =>      $attributes['deposit-available'],
+            "Last_Income_Tax_Return_Available__c"   =>      $attributes['last-tax-return-available'],
+            "Cash_Flow_Forecast_Available__c"       =>      $attributes['cash-flow-forecast-available'],
+            "Nature_of_Business__c"                 =>      $attributes['nature-of-business'],
+            "Date_Registered_ABN__c"                =>      $attributes['date-registered-abn'],
+            "Date_Registered_GST__c"                =>      $attributes['date-registered-gst'],
 
         ];
     }
-
 
 }
 

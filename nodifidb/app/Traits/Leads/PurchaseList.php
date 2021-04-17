@@ -35,6 +35,9 @@ trait PurchaseList
         $recordType = Helpers::getRecordTypeId($this->sf_object,$assetType,$subAssetType);
         
         return [
+            "attributes" => [
+                "type" => "Purchase__c"
+            ],
             "Id" => "0",
             "RecordTypeId" => $recordType,
             "Application__c" => "levin-".$this->levin."-Application__c-0",

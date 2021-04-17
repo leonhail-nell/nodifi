@@ -31,7 +31,9 @@ trait RoleAddressList
             }
 
             $role_address_list[] = [
-
+                "attributes" => [
+                    "type" => "Role_Address__c"
+                ],
                 "Role__c" => $role ,
                 "Application__c" => "levin-$levin-Application__c-0",
                 "Address__c" => $sf_address_id,
