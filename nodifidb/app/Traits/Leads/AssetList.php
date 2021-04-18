@@ -36,35 +36,34 @@ trait AssetList
                     $sf_address_id = Helpers::getRelatedAddress($address_id, $address_list);
                 }
                 
-                
 
                 $asset_list[$value['id']] = [
                     "attributes" => [
                         "type" => "Asset1__c"
                     ],
-                    "relationships" => Helpers::getRelFoLinks($relationships,$fo_resource),
-                    "Asset_External_ID__c" =>  "levin-$levin-Asset1__c-$count",
-                    "RecordTypeId" =>  Helpers::getRecordTypeId('Asset1__c', $mostParent),
-                    "Application1__c" =>  "levin-$levin-Application__c-0",
-                    "Address__c" => $sf_address_id,
-                    "Asset_Type__c" =>  $parent_kind,
-                    "Sub_Asset_Type__c" => $child_kind,
-                    "Asset_Description__c" =>  $attributes['asset-description'],
-                    "Asset_Value__c" =>  $attributes['asset-value'],
-                    "Bank_Account_Name__c" =>  $attributes['bank-account-name'],
-                    "Bank_Account_Number__c" =>  $attributes['bank-account-number'],
-                    "Being_Refinanced__c" =>  Helpers::transformYesNo($attributes['being-refinanced']),
-                    "Being_Sold_Traded__c" =>  Helpers::transformYesNo($attributes['being-sold-traded']),
-                    "Bsb_Number__c" =>  $attributes['bsb-number'],
-                    "Covered_by_Insurance__c" =>  $attributes['covered-by-insurance'],
-                    "Description_Other__c" =>  $attributes['description-other'],
-                    "Financial_Institution__c" =>  $attributes['financial-institution'],
-                    "Make__c" =>  $attributes['make'],
-                    "Model__c" => $attributes['model'],
-                    "Other_Institution__c" => $attributes['other-institution'],
-                    "Year_of_Manufacture__c" => $attributes['year-of-manufacture'],
-                    "h_FO_Share_Role_IDs__c" => Helpers::getRoleBelongsToFO($accounts, $role_list),
-                    "h_Auto_Create_FO_Share__c" =>  true
+                    "relationships"                 =>      Helpers::getRelFoLinks($relationships,$fo_resource),
+                    "Asset_External_ID__c"          =>      "levin-$levin-Asset1__c-$count",
+                    "RecordTypeId"                  =>      Helpers::getRecordTypeId('Asset1__c', $mostParent),
+                    "Application1__c"               =>      "levin-$levin-Application__c-0",
+                    "Address__c"                    =>      $sf_address_id,
+                    "Asset_Type__c"                 =>      $parent_kind,
+                    "Sub_Asset_Type__c"             =>      $child_kind,
+                    "Asset_Description__c"          =>      $attributes['asset-description'],
+                    "Asset_Value__c"                =>      $attributes['asset-value'],
+                    "Bank_Account_Name__c"          =>      $attributes['bank-account-name'],
+                    "Bank_Account_Number__c"        =>      $attributes['bank-account-number'],
+                    "Being_Refinanced__c"           =>      Helpers::transformYesNo($attributes['being-refinanced']),
+                    "Being_Sold_Traded__c"          =>      Helpers::transformYesNo($attributes['being-sold-traded']),
+                    "Bsb_Number__c"                 =>      $attributes['bsb-number'],
+                    "Covered_by_Insurance__c"       =>      $attributes['covered-by-insurance'],
+                    "Description_Other__c"          =>      $attributes['description-other'],
+                    "Financial_Institution__c"      =>      $attributes['financial-institution'],
+                    "Make__c"                       =>      $attributes['make'],
+                    "Model__c"                      =>      $attributes['model'],
+                    "Other_Institution__c"          =>      $attributes['other-institution'],
+                    "Year_of_Manufacture__c"        =>      $attributes['year-of-manufacture'],
+                    "h_FO_Share_Role_IDs__c"        =>      Helpers::getRoleBelongsToFO($accounts, $role_list),
+                    "h_Auto_Create_FO_Share__c"     =>      true
                 ];
 
                 $count++;

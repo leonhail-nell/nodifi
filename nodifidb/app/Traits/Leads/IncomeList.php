@@ -37,7 +37,7 @@ trait IncomeList
                         $address_id  = $relationships['address']['data']['id'];
                     }
 
-                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $relationships, $kind, $accounts, $address_id);
+                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $relationships, $kind, $accounts);
                     
                     $this->count++;
                 }
@@ -50,7 +50,7 @@ trait IncomeList
         
     }
 
-    private function getIncomeMapping($attributes, $relationships, $kind, $accounts, $address_id)
+    private function getIncomeMapping($attributes, $relationships, $kind, $accounts)
     {
             
         list($related_kind_name) = Helpers::getParentChildKind($this->resource, $kind);
@@ -63,52 +63,52 @@ trait IncomeList
             "attributes" => [
                 "type" => "Income1__c"
             ],
-            "relationships"                         => Helpers::getRelFoLinks($relationships,$this->fo_resource),
-            "RecordTypeId"                          => Helpers::getRecordTypeId($this->sf_object, $related_kind_name),
-            "Income_Type__c"                        => $related_kind_name,
-            "Role__c"                               => $relatedRole,
-            "Application1__c"                       => "levin-".$this->levin."-Application__c-0",
-            "Address__c"                            => $sf_address_id,
-            "Income_Situation__c"                   => $attributes['income-situation'],
-            "Income_Period__c"                      => $attributes['income-period'],
-            "Benefit_Amount__c"                     => $attributes['benefit-amount'],
-            "Lead_Employment_Type__c"               => $this->getLeadEmploymentType($kind),
-            "ABN_manual__c"                         => $attributes['abn'],
-            "Additional_Notes__c"                   => $attributes['additional-notes'],
-            "Bonus_monthly_net__c"                  => $attributes['bonus-monthly-net'],
-            "Business_Name__c"                      => $attributes['business-name'],
-            "Commission_monthly_net__c"             => $attributes['commission-monthly-net'],
-            "Contact_Person_Direct_Mobile_Phone__c" => $attributes['contact-person-direct-mobile'],
-            "Depreciation__c"                       => $attributes['depreciation'],
-            "Employer_Name__c"                      => $attributes['employer-name'],
-            "Employment_Contact_Person__c"          => $attributes['employment-contact-person'],
-            "Employment_Job_Status__c"              => $attributes['employment-job-status'],
-            "Employment_On_Probation__c"            => $attributes['employment-on-probation'],
-            "End_Date__c"                           => $attributes['end-date'],
-            "Gross_Annual_Income__c"                => $attributes['gross-annual-income'],
-            "Income_Additional_Comments__c"         => $attributes['income-additional-comments'],
-            "Income_Verification_Method__c"         => $attributes['income-verification-method'],
-            "Investment_Income__c"                  => $attributes['investment-income'],
-            "Job_Title__c"                          => $attributes['job-title'],
-            "Lead_Employment_Situation__c"          => $attributes['income-situation'],
-            "Nature_of_Business__c"                 => $attributes['nature-of-business'],
-            "Net_Income__c"                         => $attributes['net-income'],
-            "Net_Monthly_Amount__c"                 => $attributes['net-monthly-amount'],
-            "Net_Standard_Pay__c"                   => $attributes['net-standard-pay'],
-            "No_Income_Reason__c"                   => $attributes['no-income-reason'],
-            "Other_Benefit_Description__c"          => $attributes['other-benefit-description'],
-            "Overtime_Pay_monthly_net__c"           => $attributes['overtime-pay-monthly-net'],
-            "Profit_Before_Tax_Annual__c"           => $attributes['profit-before-tax-annual'],
-            "Reporting_Period__c"                   => $attributes['reporting-period'],
-            "Revenue__c"                            => $attributes['revenue'],
-            "Same_Industry__c"                      => $attributes['same-industry'],
-            "Self_Employed_Date_Registered_ABN__c"  => $attributes['self-employed-date-registered-abn'],
-            "Self_Employed_Date_Registered_GST__c"  => $attributes['self-employed-date-registered-gst'],
-            "Self_Employed_GST_Registered__c"       => $attributes['self-employed-gst-registered'],
-            "Start_Date__c"                         => $attributes['start-date'],
-            "Work_Allowance_net_monthly__c"         => $attributes['work-allowance-net-monthly'],
-            "Income_External_Id__c"                 => "levin-".$this->levin."-".$this->sf_object."-".$this->count,
-            "h_Auto_Create_FO_Share__c"             => true
+            "relationships"                         =>      Helpers::getRelFoLinks($relationships,$this->fo_resource),
+            "RecordTypeId"                          =>      Helpers::getRecordTypeId($this->sf_object, $related_kind_name),
+            "Income_Type__c"                        =>      $related_kind_name,
+            "Role__c"                               =>      $relatedRole,
+            "Application1__c"                       =>      "levin-".$this->levin."-Application__c-0",
+            "Address__c"                            =>      $sf_address_id,
+            "Income_Situation__c"                   =>      $attributes['income-situation'],
+            "Income_Period__c"                      =>      $attributes['income-period'],
+            "Benefit_Amount__c"                     =>      $attributes['benefit-amount'],
+            "Lead_Employment_Type__c"               =>      $this->getLeadEmploymentType($kind),
+            "ABN_manual__c"                         =>      $attributes['abn'],
+            "Additional_Notes__c"                   =>      $attributes['additional-notes'],
+            "Bonus_monthly_net__c"                  =>      $attributes['bonus-monthly-net'],
+            "Business_Name__c"                      =>      $attributes['business-name'],
+            "Commission_monthly_net__c"             =>      $attributes['commission-monthly-net'],
+            "Contact_Person_Direct_Mobile_Phone__c" =>      $attributes['contact-person-direct-mobile'],
+            "Depreciation__c"                       =>      $attributes['depreciation'],
+            "Employer_Name__c"                      =>      $attributes['employer-name'],
+            "Employment_Contact_Person__c"          =>      $attributes['employment-contact-person'],
+            "Employment_Job_Status__c"              =>      $attributes['employment-job-status'],
+            "Employment_On_Probation__c"            =>      $attributes['employment-on-probation'],
+            "End_Date__c"                           =>      $attributes['end-date'],
+            "Gross_Annual_Income__c"                =>      $attributes['gross-annual-income'],
+            "Income_Additional_Comments__c"         =>      $attributes['income-additional-comments'],
+            "Income_Verification_Method__c"         =>      $attributes['income-verification-method'],
+            "Investment_Income__c"                  =>      $attributes['investment-income'],
+            "Job_Title__c"                          =>      $attributes['job-title'],
+            "Lead_Employment_Situation__c"          =>      $attributes['income-situation'],
+            "Nature_of_Business__c"                 =>      $attributes['nature-of-business'],
+            "Net_Income__c"                         =>      $attributes['net-income'],
+            "Net_Monthly_Amount__c"                 =>      $attributes['net-monthly-amount'],
+            "Net_Standard_Pay__c"                   =>      $attributes['net-standard-pay'],
+            "No_Income_Reason__c"                   =>      $attributes['no-income-reason'],
+            "Other_Benefit_Description__c"          =>      $attributes['other-benefit-description'],
+            "Overtime_Pay_monthly_net__c"           =>      $attributes['overtime-pay-monthly-net'],
+            "Profit_Before_Tax_Annual__c"           =>      $attributes['profit-before-tax-annual'],
+            "Reporting_Period__c"                   =>      $attributes['reporting-period'],
+            "Revenue__c"                            =>      $attributes['revenue'],
+            "Same_Industry__c"                      =>      $attributes['same-industry'],
+            "Self_Employed_Date_Registered_ABN__c"  =>      $attributes['self-employed-date-registered-abn'],
+            "Self_Employed_Date_Registered_GST__c"  =>      $attributes['self-employed-date-registered-gst'],
+            "Self_Employed_GST_Registered__c"       =>      $attributes['self-employed-gst-registered'],
+            "Start_Date__c"                         =>      $attributes['start-date'],
+            "Work_Allowance_net_monthly__c"         =>      $attributes['work-allowance-net-monthly'],
+            "Income_External_Id__c"                 =>      "levin-".$this->levin."-".$this->sf_object."-".$this->count,
+            "h_Auto_Create_FO_Share__c"             =>      true
         ];
     }
     

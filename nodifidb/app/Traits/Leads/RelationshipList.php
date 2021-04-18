@@ -61,12 +61,12 @@ trait RelationshipList
                         "attributes" => [
                             "type" => "Relationship__c"
                         ],
-                        "Partition__c" => $this->partition,
-                        "Relationship_External_Id__c" => "levin-$this->levin-Relationship__c-$rel_count",
-                        "RecordTypeId" => Helpers::getRelationshipRecordType($role_type),
-                        "Relationship_Type__c" => $role_type,
-                        "Master_Account__c" => $related_parent_account,
-                        "Associated_Account__c" => $related_child_account
+                        "Partition__c"                  =>      $this->partition,
+                        "Relationship_External_Id__c"   =>      "levin-$this->levin-Relationship__c-$rel_count",
+                        "RecordTypeId"                  =>       Helpers::getRelationshipRecordType($role_type),
+                        "Relationship_Type__c"          =>       $role_type,
+                        "Master_Account__c"             =>       $related_parent_account,
+                        "Associated_Account__c"         =>       $related_child_account
 
                     ];
                     

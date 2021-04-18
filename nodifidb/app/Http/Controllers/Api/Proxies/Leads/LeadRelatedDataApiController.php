@@ -46,6 +46,7 @@ class LeadRelatedDataApiController extends ApiController
 
         $json = json_decode(file_get_contents($fullPath), true);
 
+        $application_id = 177; //temporary
         $json = $json;
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
@@ -86,9 +87,8 @@ class LeadRelatedDataApiController extends ApiController
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses, $primary_person['id']);
         
         //accounts, roles, addresses
-        $addressList = $this->getAdressList($addresses, $occupancies);
+        $addressList = $this->getAdressList($addresses);
         $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $partition, $levin);
-        
         $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
         $roleAddressList = $this->getRoleAddressList($occupancies, $addressList, $accountRoleList['roleList'], $levin);
        
@@ -127,7 +127,7 @@ class LeadRelatedDataApiController extends ApiController
         ];
 
         
-        $leadDataJSON = $this->getLeadData($accounts, $incomes, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
+        $leadDataJSON = $this->getLeadData($accounts, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
 
         $leadData = [
 
@@ -137,7 +137,7 @@ class LeadRelatedDataApiController extends ApiController
         ];
 
         $salesforce = new SalesforceDataController();
-        $sf_object_id = $salesforce->insertLead($leadDataJSON += $leadData);
+        $sf_object_id = $salesforce->insertLead($leadDataJSON += $leadData, $application_id);
 
         if ($sf_object_id) {
             

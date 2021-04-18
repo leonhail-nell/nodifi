@@ -7,9 +7,11 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait LeadData
 {
-    private $partition, $channel, $calculations;
+    private $partition, $channel, $calculations, $accounts, $incomes, $primary_role, $loans,
+        $boxes, $current_address, $purchase_list, $addresses, $occupancies, $primary_income, 
+        $secondary_income;
 
-    public function getLeadData($accounts, $incomes, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchase_list, $addresses, $occupancies, $partition, $channel)
+    public function getLeadData($accounts, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchase_list, $addresses, $occupancies, $partition, $channel)
     {
         $business = array();
         $lead_data = array();
@@ -18,6 +20,11 @@ trait LeadData
         $this->partition = $partition;
         $this->channel   = $channel;
         $this->calculations = $calculations;
+        $this->boxes = $boxes;
+        $this->current_address = $current_address;
+        $this->purchase_list = $purchase_list;
+        $this->addresses = $addresses;
+        $this->occupancies = $occupancies;
 
 
         $lead_data = $this->getLoansLeadMapping($loans);
@@ -28,17 +35,15 @@ trait LeadData
 
             if ($value['type'] == 'people') {
 
-                //get the first created person as primary person if primary applicant is business
-
-                $primary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
-                $primary_person = $this->getLeadPrimaryPersonMapping($attributes, $boxes, $current_address, $purchase_list, $primary_income);
+                $this->primary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
+                $primary_person = $this->getLeadPrimaryPersonMapping($attributes);
 
                 $lead_data += $primary_person;
                 
-               if ($person_count == 1) { // DONT FORGET : change this to greater than 1
+               if ($person_count > 1) {
 
-                    $secondary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
-                    $secondary_person = $this->getSecondaryLeadMapping($value['id'], $attributes, $occupancies, $addresses, $secondary_income);
+                    $this->secondary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
+                    $secondary_person = $this->getSecondaryLeadMapping($value['id'], $attributes);
 
                     $lead_data += $secondary_person;
                     
@@ -86,12 +91,9 @@ trait LeadData
 
     }
 
-    /* 
-    * Planning to reuse this method in creation of lead so I dont use private variables
-    */
-
-    public function getLeadPrimaryPersonMapping($attributes, $boxes, $current_address, $purchase_list, $primary_income)
+    public function getLeadPrimaryPersonMapping($attributes)
     {
+
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
         $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
@@ -103,14 +105,14 @@ trait LeadData
             'LastName'                                  =>      $attributes['last-name'],
             'MiddleName'                                =>      $attributes['middle-name'],
             'MobilePhone'                               =>      $attributes['mobile-phone'],
-            'Box_Folder_ID__c'                          =>      $boxes[0]['attributes']['folder'],
+            'Box_Folder_ID__c'                          =>      $this->boxes[0]['attributes']['folder'],
             'Primary_Age_of_Dependants__c'              =>      $attributes['age-of-dependants'],
             'Primary_Bankruptcy_Status__c'              =>      $attributes['bankruptcy-status'],
             'Primary_Birthdate__c'                      =>      $attributes['date-of-birth'],
             'Primary_Credit_Status__c'                  =>      $attributes['credit-status'],
             'Primary_Declared_Date__c'                  =>      $attributes['bankruptcy-declared-date'],
             'Primary_Discharge_Date__c'                 =>      $attributes['bankruptcy-discharge-date'],
-            'Primary_Location__c'                       =>      $this->setLocation($current_address, null),
+            'Primary_Location__c'                       =>      $this->setLocation($this->current_address, null),
             'Primary_Gender__c'                         =>      $attributes['gender'],
             'Primary_Marital_Status__c'                 =>      $attributes['marital-status'],
             'Primary_Number_of_Dependants__c'           =>      $attributes['number-of-dependants'],
@@ -119,16 +121,16 @@ trait LeadData
             'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Primary_Visa_Expiry_Date__c'               =>      $visa_expiry_date,
             'Primary_Visa_Sub_Class__c'                 =>      $salesforce->fetchVisaSubClass($attributes['visa']),
-            'Primary_Purchase_Asset_Type__c'            =>      $purchase_list[0]['Asset_Type__c'],
-            'Primary_Purchase_Asset_Sub_Type__c'        =>      $purchase_list[0]['Asset_Sub_Type__c'],
-            "Primary_Employment_Start_Date__c"          =>      $primary_income['attributes']['start-date'],
-            "Primary_Employment_Situation__c"           =>      $primary_income['attributes']['income-situation'],
+            'Primary_Purchase_Asset_Type__c'            =>      $this->purchase_list[0]['Asset_Type__c'],
+            'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'],
+            "Primary_Employment_Start_Date__c"          =>      $this->primary_income['attributes']['start-date'],
+            "Primary_Employment_Situation__c"           =>      $this->primary_income['attributes']['income-situation'],
 
         ];
 
     }
 
-    public function getSecondaryLeadMapping($id, $attributes, $occupancies, $addresses, $secondary_income)
+    public function getSecondaryLeadMapping($id, $attributes)
     {
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
@@ -147,7 +149,7 @@ trait LeadData
             'Secondary_Credit_Status__c'                =>      $attributes['credit-status'],
             'Secondary_Declared_Date__c'                =>      $attributes['bankruptcy-declared-date'],
             'Secondary_Discharge_Date__c'               =>      $attributes['bankruptcy-discharge-date'],
-            'Secondary_Location__c'                     =>      $this->setLocation(null, $id, $occupancies, $addresses),
+            'Secondary_Location__c'                     =>      $this->setLocation(null, $id, $this->occupancies, $this->addresses),
             'Secondary_Gender__c'                       =>      $attributes['gender'],
             'Secondary_Marital_Status__c'               =>      $attributes['marital-status'],
             'Secondary_Number_of_Dependants__c'         =>      $attributes['number-of-dependants'],
@@ -156,21 +158,20 @@ trait LeadData
             'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Secondary_Visa_Expiry_Date__c'             =>      $visa_expiry_date,
             'Secondary_Visa_Sub_Class__c'               =>      $salesforce->fetchVisaSubClass($attributes['visa']),
-            "Secondary_Employment_Start_Date__c"        =>      $secondary_income['attributes']['start-date'],
-            "Secondary_Employment_Situation__c"         =>      $secondary_income['attributes']['income-situation'],
+            "Secondary_Employment_Start_Date__c"        =>      $this->secondary_income['attributes']['start-date'],
+            "Secondary_Employment_Situation__c"         =>      $this->secondary_income['attributes']['income-situation'],
 
         ];
     }
 
-    public function getLoansLeadMapping($loans)
+    public function getLoansLeadMapping()
     {
-        $related_kind = $loans['relationships']['kind']['data']['id'];
-        $attributes = $loans['attributes'];
+        $attributes = $this->loans['attributes'];
 
         return  [
 
             "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
-            "Loan_Type__c"                      =>      $this->getLeadLoanType($loans),
+            "Loan_Type__c"                      =>      $this->getLeadLoanType($this->loans),
             "Bypass_Dupecheck__c"               =>      true,
             "Lead_Application_Type__c"          =>      $this->calculations['attributes']['application-type'],
             "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],

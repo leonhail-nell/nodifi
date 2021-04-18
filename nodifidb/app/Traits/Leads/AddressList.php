@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 trait AddressList
 {
 
-    public function getAdressList($addresses, $occupancies)
+    public function getAdressList($addresses)
     {
 
         // get the address data
