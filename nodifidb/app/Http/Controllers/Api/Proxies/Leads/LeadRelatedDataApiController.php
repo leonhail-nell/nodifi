@@ -101,14 +101,12 @@ class LeadRelatedDataApiController extends ApiController
         $incomeList = $this->getIncomeList($incomes, $calculations, $loans, $accountRoleList['roleList'], $addressList, $levin);
         $assetList = $this->getAssetList($assets, $accountRoleList['roleList'], $addressList, $levin);
         $referenceList = $this->getReferenceList($references,$addressList, $levin);
-        
-        // dd($assetList,$expenseList,$liabilityList,$incomeList);
+    
         $foLinks = ['assets'      => $assetList,
                     'expenses'    => $expenseList,
                     'liabilities' => $liabilityList,
                     'incomes'     => $incomeList];
         $foLinkList = $this->getFoLinkList($foLinks, $levin);
-        // dd($foLinkList);
 
         $relatedDataJSON = [
 
@@ -141,7 +139,16 @@ class LeadRelatedDataApiController extends ApiController
         $salesforce = new SalesforceDataController();
         $sf_object_id = $salesforce->insertLead($leadDataJSON += $leadData);
 
-        return response()->json($sf_object_id);
+        if ($sf_object_id) {
+            
+            $message = [
+                "Success" => true,
+                "Salesforce Lead Id" => $sf_object_id
+            ];
+
+        }
+
+        return response()->json($message);
 
     }
 
