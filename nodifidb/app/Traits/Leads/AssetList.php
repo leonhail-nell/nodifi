@@ -17,6 +17,8 @@ trait AssetList
 
             $count=0;
             $sf_address_id = "";
+            $fo_resource = ['expenses','liabilities','incomes'];
+            
             foreach ($assets as $key => $value) {
 
                 unset($accounts);
@@ -33,11 +35,14 @@ trait AssetList
 
                     $sf_address_id = Helpers::getRelatedAddress($address_id, $address_list);
                 }
+                
+                
 
-                $asset_list[] = [
+                $asset_list[$value['id']] = [
                     "attributes" => [
                         "type" => "Asset1__c"
                     ],
+                    "relationships" => Helpers::getRelFoLinks($relationships,$fo_resource),
                     "Asset_External_ID__c" =>  "levin-$levin-Asset1__c-$count",
                     "RecordTypeId" =>  Helpers::getRecordTypeId('Asset1__c', $mostParent),
                     "Application1__c" =>  "levin-$levin-Application__c-0",

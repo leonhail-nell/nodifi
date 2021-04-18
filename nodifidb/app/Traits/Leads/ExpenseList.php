@@ -11,6 +11,7 @@ public function getExpenseList($expenses, $role_list, $address_list, $levin)
 {
     $count = 0;
     $sf_address_id = "";
+    $fo_resource = ['assets','liabilities','incomes'];
     if (is_array($expenses)) {
 
         foreach ($expenses as $key => $value) {
@@ -29,11 +30,12 @@ public function getExpenseList($expenses, $role_list, $address_list, $levin)
             $sf_address_id = Helpers::getRelatedAddress($address_id, $address_list);
         }
     
-        $expenses_list[] = [
+        $expenses_list[$value['id']] = [
 
                 "attributes" => [
                     "type" => "Expense1__c"
                 ],
+                "relationships" => Helpers::getRelFoLinks($relationships,$fo_resource),
                 "Expense_External_ID__c" => "levin-$levin-Expense1__c-$count",
                 "RecordTypeId" => Helpers::getRecordTypeId('Expense1__c', $related_kind_name),
                 "Address__c" => $sf_address_id,

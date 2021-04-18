@@ -3,73 +3,98 @@
 namespace App\Traits\Leads;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use Str;
 
 trait FoLinkList
 {
-    private $levin;
+    private $levin, $foLinks, $ids;
     
-    private function getFoLinkList($included, $levin)
+    private function getFoLinkList($foLinks, $levin)
     {
         $this->levin = $levin;
+        $this->foLinks = $foLinks;
+        $this->ids = [];
         
-        $fo_resource = ['assets','incomes','expenses','liabilities'];
+        $fo_resources = ['assets','incomes','expenses','liabilities'];
+        // dd($foLinks);
         
+        $foLinkList = [];
+        $resSFObject = [];
         
-        array_walk($included, function($parentItem, $parentKey) use (&$result, &$fo_resource){
-            if(in_array($parentItem['type'],$fo_resource)){
-                
-                array_walk($parentItem['relationships'], function($item, $key) use (&$result2, &$fo_resource){
-                    if(in_array($key,$fo_resource) && !empty($item['data'])){
-                        $result2[$key] = $item['data']; 
-                    }
-                });
-                $result[$parentItem['type']] = $result2;
-    
+        foreach ($fo_resources as $resource) {
+            $resSFObject[] = $this->getResourceSFObjectMapping($resource);
+        }
+        
+        foreach ($resSFObject as $fo) {
+            foreach ($fo as $sf_object => $object_data) {
+                foreach ($object_data as $data) {
+                    $foLinkList[] = $this->getFoLinkMapping($data, $sf_object);
+                }
             }
-        });  
-        
-        // dd($result);
+        }
         
         
-        // if(is_array($results)){
-        //     return array_map(function($result) {
-            
-        //         $attributes    = $reference['attributes'];
-        //         $relationships = $reference['relationships'];
-        //         $kind          = $relationships['kind']['data']['id'];
-        //         $address_id    = ($relationships['address']['data']['id']) ?? null;
-                
-        //         return $this->getFoLinkMapping($attributes,$kind, $address_id);
-            
-        //     }, $results);
-        // }
+        // dd($foLinkList);
         
+        return $foLinkList;
         
     }
-   
-
-    private function getFoLinkMapping($attributes, $kind, $address_id)
+    
+    private function getFoLinkMapping($data, $fo_source)
     {   
-        
+        // return $data;
         return [
-            "Income__c"        => "levin-1606790157-Income1__c-0",
-            "Expense__c"       => "",
-            "Liability__c"     => "",
-            "Asset__c"         => "",
-            "FO_Source__c"     => "Income",
-            "h_Application__c" => "levin-".$this->levind."-Application__c-0"
+            "attributes" => [
+                "type" => "FO_Link__c"
+            ],
+            "Income__c"        => (isset($data['incomes'])) ? implode('; ',$data['incomes']) : "",
+            "Expense__c"       => (isset($data['expenses'])) ? implode('; ',$data['expenses']) : "",
+            "Liability__c"     => (isset($data['liabilities'])) ? implode('; ',$data['liabilities']) : "",
+            "Asset__c"         => (isset($data['assets'])) ? implode('; ',$data['assets']) : "",
+            "FO_Source__c"     => $fo_source,
+            "h_Application__c" => "levin-".$this->levin."-Application__c-0"
         ];
     }
     
-    // private function getResourceSFObjectMapping($resources)
-    // {
-    //     return array_map(function($resource) {
-            
-            
-    //         return $resource;
+    
+    
+    private function getResourceSFObjectMapping($resource)
+    {
+        $result = [];
         
-    //     }, $resources);
-    // }
+        foreach($this->foLinks[$resource] as $foId => $fo){
+            $sf_object = $fo['attributes']['type'];
+            if(!empty($fo['relationships'])){
+                
+                $external_ids = [];
+                foreach ($fo['relationships'] as $resource => $data) {
+                    
+                    foreach ($data as $key => $value) {
+                        
+                        if( isset($this->foLinks[$value['type']][$value['id']]) ){
+                            
+                            if(!in_array($value['type']."-".$value['id'],$this->ids)){
+                                $external_ids[$value['type']][] = $this->foLinks[$value['type']][$value['id']][Str::singular(ucfirst($value['type'])).'_External_ID__c'];
+                            }
+                            
+                            array_push($this->ids,$value['type']."-".$value['id']);
+                            
+                        }
+                        
+                            
+                    }
+                    
+                    if(!empty($external_ids))
+                        $result[$sf_object][$foId] = $external_ids;
+                    
+                }
+                
+            }
+            
+        }
+        
+        return $result;
+    }
 
 }
 

@@ -14,6 +14,7 @@ trait LiabilityList
         if (is_array($liabilities)) {
 
             $count=0;
+            $fo_resource = ['assets','expenses','incomes'];
 
             foreach ($liabilities as $key => $value) {
 
@@ -24,11 +25,12 @@ trait LiabilityList
                 list($parent_kind) = Helpers::getParentChildKind('Liability', $related_kind);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
-                $liability_list[] = [
+                $liability_list[$value['id']] = [
                     
                     "attributes" => [
                         "type" => "Liability1__c"
                     ],
+                    "relationships" => Helpers::getRelFoLinks($relationships,$fo_resource),
                     "Liability_External_ID__c" => "levin-$levin-Liability1__c-$count",
                     "RecordTypeId" => Helpers::getRecordTypeId('Liability1__c', $parent_kind),
                     "Description_Other__c" => $attributes['description-other'],

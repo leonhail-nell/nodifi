@@ -6,7 +6,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait IncomeList
 {
-    private $resource, $object, $levin, $count, $roleList, $calculations, $loans, $address_list;
+    private $resource, $object, $levin, $count, $roleList, $calculations, $loans, $address_list, $fo_resource;
     
     private function getIncomeList($incomes, $calculations, $loans, $roleList, $address_list, $levin)
     {
@@ -18,11 +18,12 @@ trait IncomeList
         $this->calculations = $calculations;
         $this->loans = $loans;
         $this->address_list = $address_list;
+        $this->fo_resource = ['assets','expenses','liabilities'];
         
         if(is_array($incomes)){
 
-            return array_map(function($income) {
-
+            foreach ($incomes as $income) {
+                
                 if ($income['attributes']['income-situation'] == 'Current') {
 
                     $address_id     = "";
@@ -36,21 +37,20 @@ trait IncomeList
                         $address_id  = $relationships['address']['data']['id'];
                     }
 
+                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $relationships, $kind, $accounts, $address_id);
+                    
                     $this->count++;
-
-                    return $this->getIncomeMapping($attributes, $kind, $accounts, $address_id);
                 }
-
-              
+            }
             
-            }, $incomes);
+            return $incomeList;
             
         }
         
         
     }
 
-    private function getIncomeMapping($attributes, $kind, $accounts, $address_id)
+    private function getIncomeMapping($attributes, $relationships, $kind, $accounts, $address_id)
     {
             
         list($related_kind_name) = Helpers::getParentChildKind($this->resource, $kind);
@@ -63,6 +63,7 @@ trait IncomeList
             "attributes" => [
                 "type" => "Income1__c"
             ],
+            "relationships"                         => Helpers::getRelFoLinks($relationships,$this->fo_resource),
             "RecordTypeId"                          => Helpers::getRecordTypeId($this->sf_object, $related_kind_name),
             "Income_Type__c"                        => $related_kind_name,
             "Role__c"                               => $relatedRole,

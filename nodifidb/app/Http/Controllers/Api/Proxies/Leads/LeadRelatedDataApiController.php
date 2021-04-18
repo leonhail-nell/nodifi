@@ -79,8 +79,6 @@ class LeadRelatedDataApiController extends ApiController
             
         }
 
-        $foLinkList = $this->getFoLinkList($json['included'], $levin);
-
         //initialize variables for all objects
         $loan_type = Helpers::getLoanType($loans);
         $primary_role = Helpers::getPrimaryRole($calculations, $accounts);
@@ -102,6 +100,14 @@ class LeadRelatedDataApiController extends ApiController
         $incomeList = $this->getIncomeList($incomes, $calculations, $loans, $accountRoleList['roleList'], $addressList, $levin);
         $assetList = $this->getAssetList($assets, $accountRoleList['roleList'], $addressList, $levin);
         $referenceList = $this->getReferenceList($references,$addressList, $levin);
+        
+        // dd($assetList,$expenseList,$liabilityList,$incomeList);
+        $foLinks = ['assets'      => $assetList,
+                    'expenses'    => $expenseList,
+                    'liabilities' => $liabilityList,
+                    'incomes'     => $incomeList];
+        $foLinkList = $this->getFoLinkList($foLinks, $levin);
+        // dd($foLinkList);
 
         $relatedDataJSON = [
 
@@ -111,19 +117,22 @@ class LeadRelatedDataApiController extends ApiController
             'opportunityList'   =>     $this->getOpporunityList(),
             'relationshipList'  =>     $relationshipList,
             'purchaseList'      =>     $purchaseList,
-            'incomeList'        =>     $incomeList,
-            'foLinkList'        =>     "",
-            'expenseList'       =>     $expenseList,
-            'liabilityList'     =>     $liabilityList,
-            'assetList'         =>     $assetList,
+            'incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $incomeList)),
+            'expenseList'       =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $expenseList)),
+            'liabilityList'     =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $liabilityList)),
+            'assetList'         =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $assetList)),
+            'foLinkList'        =>     $foLinkList,
             'referenceList'     =>     $referenceList,
             'roleAddressList'   =>     $roleAddressList
             
         ];
 
+        dd(response()->json($relatedDataJSON));
+        
         $leadDataJSON = $this->getLeadData($accounts, $incomes, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
 
         $result = [
+        // dd($leadData);
 
             'related_lead_data' =>   $relatedDataJSON,
             'lead_lead_data'    =>   $leadDataJSON,

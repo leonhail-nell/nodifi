@@ -555,6 +555,19 @@ class LeadRelatedDataHelpers
 
     }
     
+    public static function getRelFoLinks($relationships, $fo_resource)
+    {
+        $relFoLinks = [];
+        
+        foreach ($relationships as $relKey => $relVal) {
+            if(in_array($relKey,$fo_resource) && !empty($relVal['data'])){
+                $relFoLinks[$relKey] = $relVal['data'];
+            }  
+        }
+        
+        return $relFoLinks;
+    }
+    
 
 
 }
