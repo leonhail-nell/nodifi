@@ -14,9 +14,10 @@ trait FoLinkList
         $this->levin = $levin;
         $this->foLinks = $foLinks;
         $this->ids = [];
+        $ctr = 0;
         
         $fo_resources = ['assets','incomes','expenses','liabilities'];
-        // dd($foLinks);
+        // dd($foLinks['incomes']);
         
         $foLinkList = [];
         $resSFObject = [];
@@ -25,12 +26,20 @@ trait FoLinkList
             $resSFObject[] = $this->getResourceSFObjectMapping($resource);
         }
         
+        // dd($resSFObject);
+        
         foreach ($resSFObject as $fo) {
-            foreach ($fo as $sf_object => $object_data) {
-                foreach ($object_data as $data) {
-                    $foLinkList[] = $this->getFoLinkMapping($data, $sf_object);
+            if(!empty($fo)){
+                foreach ($fo as $sf_object => $object_data) {
+                    foreach ($object_data as $data) {
+                        $foLinkList[$ctr] = $this->getFoLinkMapping($data, $sf_object);
+                        $source_resource = str_replace('1','',$sf_object);
+                        $foLinkList[$ctr][$source_resource] = $data['source_id'];
+                        $ctr++;
+                    }
                 }
             }
+            
         }
         
         
@@ -43,6 +52,7 @@ trait FoLinkList
     private function getFoLinkMapping($data, $fo_source)
     {   
         // return $data;
+        
         return [
             "attributes" => [
                 "type" => "FO_Link__c"
@@ -64,9 +74,9 @@ trait FoLinkList
         
         foreach($this->foLinks[$resource] as $foId => $fo){
             $sf_object = $fo['attributes']['type'];
+            $source_resource = ucfirst(str_replace('1__c','',$sf_object));
+            $external_ids = [];
             if(!empty($fo['relationships'])){
-                
-                $external_ids = [];
                 foreach ($fo['relationships'] as $resource => $data) {
                     
                     foreach ($data as $key => $value) {
@@ -74,21 +84,35 @@ trait FoLinkList
                         if( isset($this->foLinks[$value['type']][$value['id']]) ){
                             
                             if(!in_array($value['type']."-".$value['id'],$this->ids)){
-                                $external_ids[$value['type']][] = $this->foLinks[$value['type']][$value['id']][Str::singular(ucfirst($value['type'])).'_External_ID__c'];
+                                $external_ids[$value['type']][] = ($this->foLinks[$value['type']][$value['id']][Str::singular(ucfirst($value['type'])).'_External_ID__c']) ?? $this->foLinks[$value['type']][$value['id']][Str::singular(ucfirst($value['type'])).'_External_Id__c'];
                             }
                             
                             array_push($this->ids,$value['type']."-".$value['id']);
+                            array_push($this->ids,Str::plural(strtolower($source_resource))."-".$foId);
                             
                         }
                         
                             
                     }
                     
-                    if(!empty($external_ids))
+                    if(!empty($external_ids)){
                         $result[$sf_object][$foId] = $external_ids;
+                        $result[$sf_object][$foId]['source_id'] = ($fo[$source_resource.'_External_ID__c']) ?? $fo[$source_resource.'_External_Id__c'];
+                    } else {
+                        if(!in_array(Str::plural(strtolower($source_resource))."-".$foId,$this->ids)){
+                            $result[$sf_object][$foId] = $external_ids;
+                            $result[$sf_object][$foId]['source_id'] = ($fo[$source_resource.'_External_ID__c']) ?? $fo[$source_resource.'_External_Id__c'];
+                        }
+                    }
                     
                 }
+            } else {
+                if(!in_array(Str::plural(strtolower($source_resource))."-".$foId,$this->ids)){
+                    $result[$sf_object][$foId] = $external_ids;
+                    $result[$sf_object][$foId]['source_id'] = ($fo[$source_resource.'_External_ID__c']) ?? $fo[$source_resource.'_External_Id__c'];
+                }
                 
+                array_push($this->ids,Str::plural(strtolower($source_resource))."-".$foId);
             }
             
         }
