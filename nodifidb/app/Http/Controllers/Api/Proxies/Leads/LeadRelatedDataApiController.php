@@ -43,22 +43,29 @@ class LeadRelatedDataApiController extends ApiController
 
         $fullPath = base_path() . "\\" . "storage\app\dat\\tests\application_117.json";
 
-        // dd($fullPath);
         $json = json_decode(file_get_contents($fullPath), true);
 
         $json = $json;
-        $partition = "Nodifi";
+        $channel = Helpers::getChannel();
+        $partition = Helpers::getPartition($channel);
         $levin = time();
 
+        
         foreach ($json['included'] as $key => $value) {
-            
+
+            $count = 0;
+            if ($value['type'] == 'people' && $count == 0) {
+                $primary_person = $value;
+                $count++;
+            }
+
+
             switch($value['type']){
                 
                 case 'businesses':
                 case 'people':
                     $accounts[] = $value;
                     break;
-
                 case 'calculations':
                 case 'loans':
                     ${$value['type']} = $value;
@@ -77,7 +84,7 @@ class LeadRelatedDataApiController extends ApiController
         //initialize variables for all objects
         $loan_type = Helpers::getLoanType($loans);
         $primary_role = Helpers::getPrimaryRole($calculations, $accounts);
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses);
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses, $primary_person['id']);
         
         //accounts, roles, addresses
         $addressList = $this->getAdressList($addresses, $occupancies);
@@ -114,17 +121,20 @@ class LeadRelatedDataApiController extends ApiController
             
         ];
 
-        $leadData = $this->getLeadData($accounts, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies);
+        $leadDataJSON = $this->getLeadData($accounts, $incomes, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
 
-        dd($leadData);
+        $result = [
 
-        // return response()->json($relatedDataJSON);
+            'related_lead_data' =>   $relatedDataJSON,
+            'lead_lead_data'    =>   $leadDataJSON,
+
+        ];
+
+        return response()->json($result);
 
     }
 
     
-
-
     private function getOpporunityList()
     {
         return [

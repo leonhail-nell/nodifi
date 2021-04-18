@@ -8,33 +8,39 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait LeadData
 {
+    private $partition, $channel;
 
-    public function getLeadData($accounts, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchase_list, $addresses, $occupancies)
+    public function getLeadData($accounts, $incomes, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchase_list, $addresses, $occupancies, $partition, $channel)
     {
         $business = array();
         $lead_data = array();
-        $count = 1;
+        $person_count = 1;
+
+        $lead_data = $this->getLoansLeadMapping($loans);
+
         foreach ($accounts as $key => $value) {
-            // echo $count; echo "<br>";
+
             $attributes = $value['attributes'];
-            $relationships = $value['relationships'];
 
             if ($value['type'] == 'people') {
 
-                $lead_data = $this->getLeadPrimaryPersonMapping($attributes, $boxes, $current_address, $purchase_list);
+                //get the first created person as primary person if primary applicant is business
+
+                $primary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
+                $primary_person = $this->getLeadPrimaryPersonMapping($attributes, $boxes, $current_address, $purchase_list, $primary_income);
+
+                $lead_data += $primary_person;
                 
-                if ($count > 1) {
-                   
-                    echo "heresadasd";
-                    //Map the secondary person
-                    $secondary_person = $this->getSecondaryLeadMapping($value['id'], $attributes, $relationships, $occupancies, $addresses);
+               if ($person_count == 1) {
 
-                    dd($secondary_person);
-                    // $lead_data = $primary_person += $secondary_person;
+                    $secondary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
+                    $secondary_person = $this->getSecondaryLeadMapping($value['id'], $attributes, $occupancies, $addresses, $secondary_income);
 
+                    $lead_data += $secondary_person;
+                    
                 }
 
-                
+                $person_count++;
 
             }elseif($value['id'] == $primary_role['id']){
 
@@ -42,21 +48,13 @@ trait LeadData
 
             }
 
-            $count++;
-
         }
 
         if (!empty($business)) {
             $lead_data = $lead_data += $business;
         }
 
-        
-
-        dd($lead_data);
-
         return $lead_data;
-
-    
 
     }
 
@@ -84,16 +82,12 @@ trait LeadData
 
     }
 
-    public function getLeadPrimaryPersonMapping($attributes, $boxes, $current_address, $purchase_list)
+    /* 
+    * Planning to reuse this method in creation of lead so I dont use private variables
+    */
+
+    public function getLeadPrimaryPersonMapping($attributes, $boxes, $current_address, $purchase_list, $primary_income)
     {
-
-        $primary_loc = "";
-        $salesforce = new SalesforceDataController();
-        $address = $salesforce->fetchLocation($current_address);
-        if ($address) {
-           $primary_loc = $address[0]->Id; 
-        }
-
         return [
 
             'Email'                                     =>      $attributes['email'],
@@ -108,7 +102,7 @@ trait LeadData
             'Primary_Credit_Status__c'                  =>      $attributes['credit-status'],
             'Primary_Declared_Date__c'                  =>      $attributes['bankruptcy-declared-date'],
             'Primary_Discharge_Date__c'                 =>      $attributes['bankruptcy-discharge-date'],
-            'Primary_Location__c'                       =>      $primary_loc,
+            'Primary_Location__c'                       =>      $this->setLocation($current_address, null),
             'Primary_Gender__c'                         =>      $attributes['gender'],
             'Primary_Marital_Status__c'                 =>      $attributes['marital-status'],
             'Primary_Number_of_Dependants__c'           =>      $attributes['number-of-dependants'],
@@ -119,41 +113,16 @@ trait LeadData
             'Primary_Visa_Sub_Class__c'                 =>      $attributes['visa'],
             'Primary_Purchase_Asset_Type__c'            =>      $purchase_list[0]['Asset_Type__c'],
             'Primary_Purchase_Asset_Sub_Type__c'        =>      $purchase_list[0]['Asset_Sub_Type__c'],
+            "Primary_Employment_Start_Date__c"          =>      $primary_income['attributes']['start-date'],
+            "Primary_Employment_Situation__c"           =>      $primary_income['attributes']['income-situation'],
 
         ];
 
     }
 
-    public function getSecondaryLeadMapping($id, $attributes, $relationships, $occupancies, $addresses)
+    public function getSecondaryLeadMapping($id, $attributes, $occupancies, $addresses, $secondary_income)
     {
-        $related_occupancies = $relationships['occupancies']['data'];
 
-        // dd($occupancies);
-
-        if (!empty($related_occupancies)) {
-
-            foreach ($occupancies as $key => $value) {
-
-                $occ = $value['attributes'];
-
-                if ($occ['occupancy-situation'] == 'Current') {
-                    $person = $value['relationships']['person']['data']['id'];
-
-                    if ($person == $id) {
-
-                        // list($current_address) = Helpers::getCurrentOccupancy($value, $addresses);
-                        $occ_key = $key;
-                    }
-                }
-            }
-
-            // dd($occupancies[$occ_key]);
-
-            // $occu = $occupancies[$occ_key];
-
-            // list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $key);
-        }
-        
         return [
 
             'Secondary_Email__c'                        =>      $attributes['email'],
@@ -167,7 +136,7 @@ trait LeadData
             'Secondary_Credit_Status__c'                =>      $attributes['credit-status'],
             'Secondary_Declared_Date__c'                =>      $attributes['bankruptcy-declared-date'],
             'Secondary_Discharge_Date__c'               =>      $attributes['bankruptcy-discharge-date'],
-            'Secondary_Location__c'                     =>      "",
+            'Secondary_Location__c'                     =>      $this->setLocation(null, $id, $occupancies, $addresses),
             'Secondary_Gender__c'                       =>      $attributes['gender'],
             'Secondary_Marital_Status__c'               =>      $attributes['marital-status'],
             'Secondary_Number_of_Dependants__c'         =>      $attributes['number-of-dependants'],
@@ -176,12 +145,77 @@ trait LeadData
             'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Secondary_Visa_Expiry_Date__c'             =>      $attributes['visa-expiry-date'],
             'Secondary_Visa_Sub_Class__c'               =>      $attributes['visa'],
+            "Secondary_Employment_Start_Date__c"        =>      $secondary_income['attributes']['start-date'],
+            "Secondary_Employment_Situation__c"         =>      $secondary_income['attributes']['income-situation'],
+
+        ];
+    }
+
+    public function getLoansLeadMapping($loans)
+    {
+        $related_kind = $loans['relationships']['kind']['data']['id'];
+        $attributes = $loans['attributes'];
+
+        return  [
+
+            "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
+            "Lead_Application_Type__c"          =>      $this->getLeadApplicationType($loans),
+            "Lead_Application_Type__c"          =>      $attributes['lead-loan-amount'],
+            "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],
+            "Loan_Purpose__c"                   =>      $attributes['lead-purpose'],
+            "Loan_Type__c"                      =>      $attributes['loan-type'],
+            "Primary_Purchase_Sale_Type__c"     =>      $attributes['sale-type'],
+            "Purchase_Price__c"                 =>      $attributes['sum-purchase-price'],
+            "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
+            "Channel__c"                        =>      $this->channel,
+            "Partition__c"                      =>      $this->partition,
+            "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
+            "Closed_Reason__c"                  =>      null,
+            "From_Positive_Path__c"             =>      false,
+            "Latest_Comment__c"                 =>      null,
+            "Lead_Creation_Method__c"           =>      "Frontend Load",
+            "Positive_Path_Latest_Screen__c"    =>      "LPA - Roles",
+            "Selected_Path__c"                  =>      "Lead Preliminary Assessment",
+            "Stage__c"                          =>      "Open",
+            "Status"                            =>      "New",
 
         ];
 
 
     }
 
+    private function setLocation($current_address, $person_id, $occupancies = null, $addresses = null)
+    {
+        if (empty($current_address)) {
+            list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
+        }
+   
+        $loc = "";
+        $salesforce = new SalesforceDataController();
+        $address = $salesforce->fetchLocation($current_address);
+        if ($address) {
+            $loc = $address[0]->Id;
+        }
+
+        return $loc;
+    }
+
+    private function getLeadApplicationType($loans)
+    {
+        $loan = $loans['attributes'];
+
+        if ($loan['loan-type'] == "Unsecured") {
+            if ($loan['finance-for-business-purposes'] == "Yes") {
+                return "Business Funding";
+            } else {
+                return "Unsecured Personal Loan";
+            }
+
+            return $loan['loan-type'];
+        }
+    } 
+
+  
 
 
 }

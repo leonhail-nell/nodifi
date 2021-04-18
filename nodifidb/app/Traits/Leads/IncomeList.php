@@ -23,19 +23,25 @@ trait IncomeList
 
             return array_map(function($income) {
 
-                $address_id     = "";
-                $relationships  = $income['relationships'];
-                $attributes     = $income['attributes'];
-                $kind           = $relationships['kind']['data']['id'];
-                $accounts       = array($relationships['businesses']['data'],$relationships['people']['data']);
+                if ($income['attributes']['income-situation'] == 'Current') {
 
-                if (!empty($relationships['address']['data'])) {
-                    $address_id  = $relationships['address']['data']['id'];
+                    $address_id     = "";
+                    $relationships  = $income['relationships'];
+                    $attributes     = $income['attributes'];
+
+                    $kind           = $relationships['kind']['data']['id'];
+                    $accounts       = array($relationships['businesses']['data'], $relationships['people']['data']);
+
+                    if (!empty($relationships['address']['data'])) {
+                        $address_id  = $relationships['address']['data']['id'];
+                    }
+
+                    $this->count++;
+
+                    return $this->getIncomeMapping($attributes, $kind, $accounts, $address_id);
                 }
-                
-                $this->count++;
-                
-                return $this->getIncomeMapping($attributes, $kind, $accounts, $address_id);
+
+              
             
             }, $incomes);
             

@@ -428,7 +428,7 @@ class LeadRelatedDataHelpers
 
     }
 
-    public static function getCurrentOccupancy($occupancies, $addresses, $key=null)
+    public static function getCurrentOccupancy($occupancies, $addresses, $person=null)
     {
         //Logic need to resolve: if occupancy has no relationship with business (primary applicant),
         //how to know the primary occupancy if Joint account?
@@ -440,18 +440,17 @@ class LeadRelatedDataHelpers
             $relationships = $value['relationships'];
             if ($attributes['occupancy-situation'] == 'Current') {
 
-                // if ($key) {
-                //    $occupancies[$key];
-                // }
-                
-                // print_r($attributes);
-                // echo "<br>";
-                //get the related address
-                $address = $relationships['address'];
-                $current_occupancy = $attributes;
+                $related_person = $value['relationships']['person']['data']['id'];
 
-                $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
-                $current_address = $addresses[$key]['attributes'];
+                if ($related_person == $person) {
+
+                    $address = $relationships['address'];
+                    $current_occupancy = $attributes;
+
+                    $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
+                    $current_address = $addresses[$key]['attributes'];
+
+                }
 
             }
         }
@@ -479,6 +478,83 @@ class LeadRelatedDataHelpers
 
         return self::getRecordTypeId('Relationship__c', $record_type);
     }
+
+    public static function getPartition($channel)
+    {
+        switch ($channel) {
+            case 'OLOANS':
+                return 'Online Loans';
+                break;
+            default:
+                return 'Nodifi';
+                break;
+        }
+
+    }
+
+    public static function getChannel()
+    {
+        $domain = tenant()->domains;
+        $tenant = explode('.', array_pop($domain))[0];
+
+        switch ($tenant) {
+            case 'onlineloans':
+                return 'OLOANS';
+                break;
+            case 'loanmarket':
+                return 'LMAF';
+                break;
+            default:
+                return 'NODIFI';
+                break;
+        }
+    }
+
+    public static function getLeadRecordType($loan_type)
+    {
+    
+        switch ($loan_type) {
+            case 'Unsecured Personal Loan':
+                $record_type = 'Unsecured';
+                break;
+            
+            case 'Property Finance':
+                $record_type = 'Mortgage';
+                break;
+
+            default:
+                $record_type = 'Asset'; 
+                break;
+        }
+    
+       return self::getRecordTypeId('Lead', $record_type);
+
+    }
+
+    public static function getRelatedIncomeByPersonId($incomes, $person_id)
+    {
+
+        foreach ($incomes as $key => $inc) {
+
+            if ($inc['attributes']['income-situation'] == 'Current') {
+
+                $related_person = $inc['relationships']['people']['data'];
+
+                foreach ($related_person as $k => $person) {
+
+                    if ($person['id'] == $person_id) {
+
+                        return $inc;
+                    }
+                }
+            }
+        }
+
+        return null;
+
+
+    }
+    
 
 
 }
