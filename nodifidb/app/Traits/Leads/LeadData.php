@@ -5,16 +5,20 @@ namespace App\Traits\Leads;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
-
 trait LeadData
 {
-    private $partition, $channel;
+    private $partition, $channel, $calculations;
 
     public function getLeadData($accounts, $incomes, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchase_list, $addresses, $occupancies, $partition, $channel)
     {
         $business = array();
         $lead_data = array();
         $person_count = 1;
+
+        $this->partition = $partition;
+        $this->channel   = $channel;
+        $this->calculations = $calculations;
+
 
         $lead_data = $this->getLoansLeadMapping($loans);
 
@@ -31,7 +35,7 @@ trait LeadData
 
                 $lead_data += $primary_person;
                 
-               if ($person_count == 1) {
+               if ($person_count == 1) { // DONT FORGET : change this to greater than 1
 
                     $secondary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
                     $secondary_person = $this->getSecondaryLeadMapping($value['id'], $attributes, $occupancies, $addresses, $secondary_income);
@@ -88,6 +92,10 @@ trait LeadData
 
     public function getLeadPrimaryPersonMapping($attributes, $boxes, $current_address, $purchase_list, $primary_income)
     {
+        $salesforce = new SalesforceDataController();
+        date_default_timezone_set('Australia/Adelaide');
+        $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+
         return [
 
             'Email'                                     =>      $attributes['email'],
@@ -109,8 +117,8 @@ trait LeadData
             'Primary_Previous_Bankrupt__c'              =>      $attributes['previous-bankrupt'],
             'Primary_Primary_Country_of_Citizenship__c' =>      $attributes['primary-country-of-citizenship'],
             'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
-            'Primary_Visa_Expiry_Date__c'               =>      $attributes['visa-expiry-date'],
-            'Primary_Visa_Sub_Class__c'                 =>      $attributes['visa'],
+            'Primary_Visa_Expiry_Date__c'               =>      $visa_expiry_date,
+            'Primary_Visa_Sub_Class__c'                 =>      $salesforce->fetchVisaSubClass($attributes['visa']),
             'Primary_Purchase_Asset_Type__c'            =>      $purchase_list[0]['Asset_Type__c'],
             'Primary_Purchase_Asset_Sub_Type__c'        =>      $purchase_list[0]['Asset_Sub_Type__c'],
             "Primary_Employment_Start_Date__c"          =>      $primary_income['attributes']['start-date'],
@@ -122,6 +130,9 @@ trait LeadData
 
     public function getSecondaryLeadMapping($id, $attributes, $occupancies, $addresses, $secondary_income)
     {
+        $salesforce = new SalesforceDataController();
+        date_default_timezone_set('Australia/Adelaide');
+        $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
 
         return [
 
@@ -143,8 +154,8 @@ trait LeadData
             'Secondary_Previous_Bankrupt__c'            =>      $attributes['previous-bankrupt'],
             'Secondary_Primary_Country_of_Citizen__c'   =>      $attributes['primary-country-of-citizenship'],
             'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
-            'Secondary_Visa_Expiry_Date__c'             =>      $attributes['visa-expiry-date'],
-            'Secondary_Visa_Sub_Class__c'               =>      $attributes['visa'],
+            'Secondary_Visa_Expiry_Date__c'             =>      $visa_expiry_date,
+            'Secondary_Visa_Sub_Class__c'               =>      $salesforce->fetchVisaSubClass($attributes['visa']),
             "Secondary_Employment_Start_Date__c"        =>      $secondary_income['attributes']['start-date'],
             "Secondary_Employment_Situation__c"         =>      $secondary_income['attributes']['income-situation'],
 
@@ -159,8 +170,9 @@ trait LeadData
         return  [
 
             "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
-            "Lead_Application_Type__c"          =>      $this->getLeadApplicationType($loans),
-            "Lead_Application_Type__c"          =>      $attributes['lead-loan-amount'],
+            "Loan_Type__c"                      =>      $this->getLeadLoanType($loans),
+            "Bypass_Dupecheck__c"               =>      true,
+            "Lead_Application_Type__c"          =>      $this->calculations['attributes']['application-type'],
             "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],
             "Loan_Purpose__c"                   =>      $attributes['lead-purpose'],
             "Loan_Type__c"                      =>      $attributes['loan-type'],
@@ -200,7 +212,7 @@ trait LeadData
         return $loc;
     }
 
-    private function getLeadApplicationType($loans)
+    private function getLeadLoanType($loans)
     {
         $loan = $loans['attributes'];
 

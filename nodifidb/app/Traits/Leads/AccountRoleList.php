@@ -3,6 +3,7 @@
 namespace App\Traits\Leads;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use Symfony\Component\Console\Helper\Helper;
+use App\Http\Controllers\SalesforceDataController;
 
 trait AccountRoleList
 {
@@ -132,6 +133,10 @@ trait AccountRoleList
     {
         $related_kind = $this->getRoleType($parent_part);
         $role_type = Helpers::getKindName('Part', $related_kind);
+        $salesforce = new SalesforceDataController();
+        date_default_timezone_set('Australia/Adelaide');
+        $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+        
 
         return [
             "attributes" => [
@@ -164,8 +169,8 @@ trait AccountRoleList
             "Drivers_Licence_Expiry__c"             =>          $attributes['drivers-licence-expiry'],
             "Passport_No__c"                        =>          $attributes['passport-number'],
             "Residential_Situation__c"              =>          $this->residential_situation,
-            "Visa_Sub_Class__c"                     =>          $attributes['visa'],
-            "Visa_Expiry_Date__c"                   =>          $attributes['visa-expiry-date']
+            "Visa_Sub_Class__c"                     =>          $salesforce->fetchVisaSubClass($attributes['visa']),
+            "Visa_Expiry_Date__c"                   =>          $visa_expiry_date
         ];
     }
 

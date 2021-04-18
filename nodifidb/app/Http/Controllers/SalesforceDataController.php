@@ -12,6 +12,36 @@ ini_set("soap.wsdl_cache_enabled", 0);
 class SalesforceDataController extends Controller
 {
 
+    public static function insertLead($lead_data)
+    {
+        $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
+        return self::handleCreateObject('Lead', $query_input_data, '', null);
+    }
+
+    public static function fetchVisaSubClass($visa)
+    {
+
+        $query_input_data = array(
+            'object' => 'Visa__c',
+            'fields_list' => [
+                'id' => 'Id'
+            ],
+            'conditions' => [
+                "Name  = '$visa'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Id;
+        }
+
+        return null;
+
+    }
+
+
     public static function fetchLocation($attributes)
     {
         $loc = $attributes['postcode'] . '-' . $attributes['suburb'] ;
@@ -481,14 +511,31 @@ class SalesforceDataController extends Controller
             $data_array = DataHelpers::removeEmptyItemsFromArray($data_array);
             $result = Salesforce::Create([$data_array], $object_api);
 
-            if (!empty($result) && is_array($result)) {
-  
+            if (!empty($result) && $result[0]->success) {
+
+                Log::info("Success. Create Salesforce Record in $object_api", [$result[0]->id]);
+
                 return $result[0]->id;
+
+            }elseif(!$result[0]->success || $result[0]->id == null){
+
+                $error = [
+
+                    'message' => $result[0]->errors[0]->{'message'},
+                    'statusCode' => $result[0]->errors[0]->{'statusCode'}
+
+                ];
+
+                Log::info('Exception Error: Create Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
+
+            }else{
+
+                Log::info('Exception Error: No Response From Salesforce (SF Object: ' . $object_api .')', ['Data ' => $data_array]);
             }
             
         } catch (Exception $e) {
 
-            Log::info('Exception Error: Fetch Salesforce Data Error (SF Object: ' . $object_api . ')' . $e->getMessage(), ['Data ' => $data_array]);
+            Log::info('Exception Error: Create Salesforce Data Error (SF Object: ' . $object_api . ')' . $e->getMessage(), ['Data ' => $data_array]);
         }
 
     }

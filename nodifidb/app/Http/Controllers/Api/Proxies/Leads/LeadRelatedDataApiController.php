@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Proxies\Leads;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\SalesforceDataController;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 
@@ -88,8 +89,8 @@ class LeadRelatedDataApiController extends ApiController
         
         //accounts, roles, addresses
         $addressList = $this->getAdressList($addresses, $occupancies);
-        //$accounts, $loan_type, $primary_role, $occupancies, $parts, $residential_situation, $partition, $levin
         $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $partition, $levin);
+        
         $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
         $roleAddressList = $this->getRoleAddressList($occupancies, $addressList, $accountRoleList['roleList'], $levin);
        
@@ -123,14 +124,17 @@ class LeadRelatedDataApiController extends ApiController
 
         $leadDataJSON = $this->getLeadData($accounts, $incomes, $primary_role, $loans, $purchases, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
 
-        $result = [
+        $leadData = [
 
-            'related_lead_data' =>   $relatedDataJSON,
-            'lead_lead_data'    =>   $leadDataJSON,
+            'Lead_Data__c'         =>   json_encode($leadDataJSON),
+            'Lead_Related_Data__c' =>   json_encode($relatedDataJSON),
 
         ];
 
-        return response()->json($result);
+        $salesforce = new SalesforceDataController();
+        $sf_object_id = $salesforce->insertLead($leadDataJSON += $leadData);
+
+        return response()->json($sf_object_id);
 
     }
 

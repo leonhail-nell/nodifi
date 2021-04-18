@@ -330,7 +330,7 @@ class LeadRelatedDataHelpers
                 $record_type =  'Beneficial Owner - Business';
         }
 
-        if (empty($child_parts)) {
+        if (empty($child_parts) && $record_type == '') {
             
             switch ($role) {
                 case 'Non-Borrowing Spouse':
@@ -554,7 +554,54 @@ class LeadRelatedDataHelpers
 
 
     }
-    
 
+    public static function getLeadPurpose($asset_type, $asset_sub_type, $loan_type)
+    {
+        if ($asset_type == 'Motor Vehicle') {
+            
+            $lead_purpose = 'Car Loan';
+
+        }else if ($asset_type == 'Agricultural Machinery' || $asset_type = 'Yellow Goods') {
+
+            $lead_purpose = $asset_type;
+
+        }else if ($asset_type == 'Heavy Vehicles') {
+
+            $lead_purpose = 'Heavy Vehicle';
+
+        }else if ($asset_type == 'Other Equipment') {
+
+            $lead_purpose = 'Equipment';
+
+        }else if ($asset_type == 'Leisure Goods') {
+
+            switch ($asset_sub_type) {
+                case 'Motorbike (Road Registered)':
+                    $lead_purpose = 'Bike';
+                    break;
+                case 'Caravan':
+                    $lead_purpose = 'Caravan';
+                    break;
+                case 'Boat (Trailered)':
+                case 'Boat - Moared':
+                    $lead_purpose = 'Boat';
+                    break;
+                default:
+                    break;
+            }
+            
+        }else if($loan_type == 'Unsecured Personal Loan') {
+
+            $lead_purpose = 'Personal';
+
+        }else{
+
+            $lead_purpose = 'Other';
+
+        }
+
+       return $lead_purpose; 
+
+    }
 
 }
