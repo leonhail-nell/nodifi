@@ -9,6 +9,8 @@ use App\Nodifi\Service;
 
 class AppConvertService extends Service
 {
+    protected $paramName = 'convert';
+    
     protected const PART_KIND_IDS_TO_REMOVE = [
         '3-2', // Applicant
         '3-6', // Non-Borrowing Spouse
@@ -49,7 +51,7 @@ class AppConvertService extends Service
             $loan = $app->loan()->first();
             switch ($this->to) {
                 case 'consumer-individual' :
-                case 'consuner-joint' :
+                case 'consumer-joint' :
                 case 'consumer-individual-non-borrowing-spouse' :
                     $loan->kind_id = '2-5'; // Individual
                     $loan->finance_for_business_purposes = 'No';
@@ -91,46 +93,44 @@ class AppConvertService extends Service
                 $people = $app->people()->get();
                 $primary_applicant = $people->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $primary_applicant, ['priority' => 1]);
-                $secondary_applicant = $people->where('id', $this->attributes['applicant-2-id'])->first();
+                $secondary_applicant = $people->where('id', $this->applicant_2_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $secondary_applicant, ['priority' => 2]);
             break;
             case 'consumer-individual-non-borrowing-spouse' :
                 $people = $app->people()->get();
                 $primary_applicant = $people->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $primary_applicant, ['priority' => 1]);
-                $secondary_applicant = $people->where('id', $this->attributes['non-borrowing-spouse-1-id'])->first();
+                $secondary_applicant = $people->where('id', $this->non_borrowing_spouse_1_id)->first();
                 TemplateHelpers::relateParts($app, self::NON_BORROWING_SPOUSE_PART_KIND_ID, $loan, $secondary_applicant, ['priority' => 2]);
             break;
             case 'commercial-company' :
-                $businesses = $app->business()->get();
+                $businesses = $app->businesses()->get();
                 $business = $businesses->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1]);
             break;
             case 'commercial-partnership' :
-                $businesses = $app->business()->get();
+                $businesses = $app->businesses()->get();
                 $business = $businesses->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1]);
             break;
             case 'commercial-trust-individual-trustee' :
-                $businesses = $app->business()->get();
+                $businesses = $app->businesses()->get();
                 $people = $app->people()->get();
                 $business = $businesses->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1]);
-                $trustee = $people->where('id', $this->attributes['trustee-1-id'])->first();
+                $trustee = $people->where('id', $this->trustee_1_id)->first();
                 TemplateHelpers::relateParts($app, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
             break;
             case 'commercial-trust-company-trustee' :
-                $businesses = $app->business()->get();
+                $businesses = $app->businesses()->get();
                 $business = $businesses->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1]);
-                $trustee = $business->where('id', $this->attributes['trustee-1-id'])->first();
+                $trustee = $business->where('id', $this->trustee_1_id)->first();
                 TemplateHelpers::relateParts($app, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
             break;
         }
 
         $this->calculate($app);
-
-        return 'App converted successfully.';
     }
 
     /*
