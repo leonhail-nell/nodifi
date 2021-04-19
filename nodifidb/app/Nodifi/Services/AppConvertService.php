@@ -10,7 +10,7 @@ use App\Nodifi\Service;
 class AppConvertService extends Service
 {
     protected $paramName = 'convert';
-    
+
     protected const PART_KIND_IDS_TO_REMOVE = [
         '3-2', // Applicant
         '3-6', // Non-Borrowing Spouse
@@ -44,6 +44,11 @@ class AppConvertService extends Service
     private function convert()
     {
         $app = Resources::getClass('applications')::where('id', $this->application_id)->first();
+
+        if ( !$app->accessible('update') )
+        {
+            abort(403, "You have no access to this application.");
+        }
 
         $this->dismantle($app);
 
