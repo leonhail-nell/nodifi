@@ -10,11 +10,12 @@ class AppTemplateService extends Service
     CONST TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
     CONST TEMPLATE_PATH_LINUX 	= 'app/Http/Templates';
 
-    protected $serviceName = 'template';
+    protected $paramName = 'template';
 
-    protected function runService($template)
+    protected function runService()
     {
         $application = $this->data;
+        $template = $this->paramValue();
 
         $this->makeTemplate($application, $template);
     }
