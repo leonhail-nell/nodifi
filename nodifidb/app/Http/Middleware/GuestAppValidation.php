@@ -61,14 +61,14 @@ class GuestAppValidation
         if ($app->exists() && $app->isGuest())
         {
             if ($request->missing('key')) {
-                abort(403, 'Cannot access guest resources without App GUID.');
+                abort(403, 'Key is required for access to this record.');
             }
 
             $data = $request->input('key');
             $guid = $data['guid'];
 
             if ($app->guid !== $guid) {
-                abort(403, "GUID does not match Guest App's");
+                abort(403, "Key is incorrect for this record.");
             }
         }
     }
