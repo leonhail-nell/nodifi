@@ -169,7 +169,7 @@ trait AccountRoleList
             "Drivers_Licence_Expiry__c"             =>          $attributes['drivers-licence-expiry'],
             "Passport_No__c"                        =>          $attributes['passport-number'],
             "Residential_Situation__c"              =>          $this->residential_situation,
-            "Visa_Sub_Class__c"                     =>          $salesforce->fetchVisaSubClass($attributes['visa']),
+            "Visa_Sub_Class__c"                     =>          Helpers::getVisa($attributes['visa']),
             "Visa_Expiry_Date__c"                   =>          $visa_expiry_date
         ];
     }

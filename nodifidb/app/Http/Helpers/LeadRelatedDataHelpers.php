@@ -644,5 +644,36 @@ class LeadRelatedDataHelpers
 
         return $primary_person;
     }
+    
+    public static function getLocation($attributes)
+    {
+        $locationsPath = base_path() . "\\resources\\files\\lookup\\locations.json";
+        $locations = json_decode(file_get_contents($locationsPath), true);
+        
+        $loc = $attributes['postcode'] . '-' . $attributes['suburb'];
+        $sf_object_id = null;
+        
+        foreach ($locations as $location) {
+            if($location['Name'] === strtoupper($loc))
+                $sf_object_id = $location['Id'];
+        }
+        
+        return $sf_object_id;
+    }
+    
+    public static function getVisa($name)
+    {
+        $visasPath = base_path() . "\\resources\\files\\lookup\\visas.json";
+        $visas = json_decode(file_get_contents($visasPath), true);
+        
+        $sf_object_id = null;
+        
+        foreach ($visas as $visa) {
+            if($visa['Name'] === $name)
+                $sf_object_id = $visa['Id'];
+        }
+        
+        return $sf_object_id;
+    }
 
 }
