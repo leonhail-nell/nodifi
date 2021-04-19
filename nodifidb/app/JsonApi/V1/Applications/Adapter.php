@@ -175,4 +175,9 @@ class Adapter extends BaseAdapter
     {
         return $this->hasOne();
     }
+
+    protected function quote()
+    {
+        return $this->hasOne();
+    }
 }

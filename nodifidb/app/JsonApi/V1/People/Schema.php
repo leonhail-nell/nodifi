@@ -43,15 +43,11 @@ class Schema extends BaseSchema
             ],
             // ! [FLEX1-569]
             // 'parent-loans' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
             //     self::DATA => function () use ($resource) {
             //         return $resource->parentLoans;
             //     },
             // ],
             // 'parent-businesses' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
             //     self::DATA => function () use ($resource) {
             //         return $resource->parentBusinesses;
             //     },
