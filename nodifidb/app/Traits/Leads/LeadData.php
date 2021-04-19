@@ -11,11 +11,10 @@ trait LeadData
         $boxes, $current_address, $purchase_list, $addresses, $occupancies, $primary_income, 
         $secondary_income;
 
-    public function getLeadData($accounts, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchase_list, $addresses, $occupancies, $partition, $channel)
+    public function getLeadData($accounts, $primary_people, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchase_list, $addresses, $occupancies, $partition, $channel)
     {
         $business = array();
         $lead_data = array();
-        $person_count = 1;
 
         $this->partition = $partition;
         $this->channel   = $channel;
@@ -33,23 +32,24 @@ trait LeadData
 
             $attributes = $value['attributes'];
 
-            if ($value['type'] == 'people') {
+            if ($value['type'] == 'people') { 
 
-                $this->primary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
-                $primary_person = $this->getLeadPrimaryPersonMapping($attributes);
+                if ($primary_people['id'] == $value['id']) {
 
-                $lead_data += $primary_person;
-                
-               if ($person_count > 1) {
+                    $this->primary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
+                    $primary_person = $this->getLeadPrimaryPersonMapping($attributes);
+
+                    $lead_data += $primary_person;
+
+                }else{
 
                     $this->secondary_income = Helpers::getRelatedIncomeByPersonId($incomes, $value['id']);
                     $secondary_person = $this->getSecondaryLeadMapping($value['id'], $attributes);
 
                     $lead_data += $secondary_person;
-                    
-                }
 
-                $person_count++;
+                }
+                
 
             }elseif($value['id'] == $primary_role['id']){
 
@@ -62,7 +62,8 @@ trait LeadData
         if (!empty($business)) {
             $lead_data = $lead_data += $business;
         }
-
+        
+        dd($lead_data);
         return $lead_data;
 
     }

@@ -127,7 +127,7 @@ class LeadRelatedDataApiController extends ApiController
 
         // dd(response()->json($relatedDataJSON));
         
-        $leadDataJSON = $this->getLeadData($accounts, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
+        $leadDataJSON = $this->getLeadData($accounts, $primary_person, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
 
         $leadData = [
 
