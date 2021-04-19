@@ -14,10 +14,8 @@ class Schema extends BaseSchema
             'excluded_related_message' => $this->getMessage('excluded-related')
         ];
 
-        return [
+        return $this->formatRelationships([
             'validations' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::META => function () use ($resource, $metaData) {
                     return [
 	                    "message" => $metaData['excluded_related_message'],
@@ -25,19 +23,15 @@ class Schema extends BaseSchema
                 },
             ],
             'field' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->field;
                 },
             ],
             'flows' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->flows;
                 },
             ],
-        ];
+        ]);
     }
 }

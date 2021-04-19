@@ -27,20 +27,12 @@
                         "type": "addresses",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/addresses",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/addresses"
-                }
+                ]
             },
             "application": {
                 "data": {
                     "type": "applications",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/application"
                 }
             },
             "assets": {
@@ -53,11 +45,7 @@
                         "type": "assets",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/assets",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/assets"
-                }
+                ]
             },
             "expenses": {
                 "data": [
@@ -69,11 +57,7 @@
                         "type": "expenses",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/expenses",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/expenses"
-                }
+                ]
             },
             "incomes": {
                 "data": [
@@ -85,11 +69,7 @@
                         "type": "incomes",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/incomes",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/incomes"
-                }
+                ]
             },
             "liabilities": {
                 "data": [
@@ -101,11 +81,7 @@
                         "type": "liabilities",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/liabilities",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/liabilities"
-                }
+                ]
             },
             "parent-parts": {
                 "data": [
@@ -117,11 +93,7 @@
                         "type": "parts",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/parent-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/parent-parts"
-                }
+                ]
             },
             "child-parts": {
                 "data": [
@@ -133,25 +105,14 @@
                         "type": "parts",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/child-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/child-parts"
-                }
+                ]
             },
             "kind": {
                 "data": {
                     "type": "kinds",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/businesses/1/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/businesses/1/kind"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/businesses/1"
         }
     }
 }

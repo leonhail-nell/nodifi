@@ -37,10 +37,6 @@
                 "data": {
                     "type": "applications",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/people/1/application"
                 }
             },
             "incomes": {
@@ -53,11 +49,7 @@
                         "type": "incomes",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/incomes",
-                    "related": "https://tenant.domain.com.au/api/v1/people/1/incomes"
-                }
+                ]
             },
             "assets": {
                 "data": [
@@ -69,11 +61,7 @@
                         "type": "assets",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/assets",
-                    "related": "https://tenant.domain.com.au/api/v1/people/1/assets"
-                }
+                ]
             },
             "liabilities": {
                 "data": [
@@ -85,11 +73,7 @@
                         "type": "liabilities",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/liabilities",
-                    "related": "https://tenant.domain.com.au/api/v1/people/1/liabilities"
-                }
+                ]
             },
             "expenses": {
                 "data": [
@@ -101,11 +85,7 @@
                         "type": "expenses",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/expenses",
-                    "related": "https://tenant.domain.com.au/api/v1/people/1/expenses"
-                }
+                ]
             },
             "occupancies": {
                 "data": [
@@ -117,11 +97,7 @@
                         "type": "occupancies",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/occupancies",
-                    "related": "https://tenant.domain.com.au/api/v1/people/1/occupancies"
-                }
+                ]
             },
             "parent-parts": {
                 "data": [
@@ -133,25 +109,14 @@
                         "type": "parts",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/parent-parts",
-                    "related": "https://tenant.domain.com.au/api/v1/people/1/parent-parts"
-                }
+                ]
             },
             "kind": {
                 "data": {
                     "type": "kinds",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/people/1/relationships/kind",
-                    "related": "https://tenant.domain.com.au/api/v1/people/1/kind"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/people/1"
         }
     }
 }

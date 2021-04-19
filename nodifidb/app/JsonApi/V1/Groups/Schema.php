@@ -12,10 +12,8 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return [
+        return $this->formatRelationships([
             'users' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     $users = Resources::filterToLevel('users', $resource->users());
                     return $users ? $users->get() : [];
@@ -23,8 +21,6 @@ class Schema extends BaseSchema
             ],
 
             'applications' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     $apps = Resources::filterToLevel('applications', $resource->applications());
                     return $apps ? $apps->get() : [];
@@ -32,28 +28,22 @@ class Schema extends BaseSchema
             ],
 
             // 'creator' => [
-            //     self::SHOW_SELF => true,
-            //     self::SHOW_RELATED => true,
             //     self::DATA => function () use ($resource) {
             //         return $resource->creator;
             //     },
             // ],
 
             'themes' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->themes;
                 },
             ],
 
             'active-theme' => [
-                self::SHOW_SELF => true,
-                self::SHOW_RELATED => true,
                 self::DATA => function () use ($resource) {
                     return $resource->activeTheme;
                 },
             ],
-        ];
+        ]);
     }
 }

@@ -17,11 +17,7 @@
                         "type": "applications",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/created-applications",
-                    "related": "https://tenant.domain.com/api/v1/users/1/created-applications"
-                }
+                ]
             },
             "applications": {
                 "data": [
@@ -33,20 +29,12 @@
                         "type": "applications",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/applications",
-                    "related": "https://tenant.domain.com/api/v1/users/1/applications"
-                }
+                ]
             },
             "role": {
                 "data": {
                     "type": "roles",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/role",
-                    "related": "https://tenant.domain.com/api/v1/users/1/role"
                 }
             },
             "groups": {
@@ -59,25 +47,14 @@
                         "type": "groups",
                         "id": "2"
                     }
-                ],
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/groups",
-                    "related": "https://tenant.domain.com/api/v1/users/1/groups"
-                }
+                ]
             },
             "organisation": {
                 "data": {
                     "type": "organisations",
                     "id": "1"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com/api/v1/users/1/relationships/organisation",
-                    "related": "https://tenant.domain.com/api/v1/users/1/organisation"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com/api/v1/users/1"
         }
     }
 }

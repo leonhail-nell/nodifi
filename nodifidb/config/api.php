@@ -9,6 +9,7 @@ return [
 
 	'messages' => [
 		'excluded-related' => 'Related data has been excluded. Read more here: ',
+		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 
 	'docs' => [
@@ -161,7 +162,18 @@ return [
 				'singular'       => "user",
 				'build-examples' => ['get-all', 'get-one'],
 			],
-
+			[
+				'page'           => 'resource-user-settings',
+				'plural'         => "user-settings",
+				'singular'       => "user-setting",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
+			],
+			[
+				'page'           => 'resource-quote-settings',
+				'plural'         => "quote-settings",
+				'singular'       => "quote-setting",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
+			]
 		],
 
 		'menu' => [
@@ -207,6 +219,10 @@ return [
 						'url'   => "pagination",
 					],
 					[
+						'label' => "Links",
+						'url'   => "links",
+					],
+					[
 						'label' => "Templates",
 						'url'   => "templates",
 					],
@@ -214,7 +230,10 @@ return [
 						'label' => "Calculating",
 						'url'   => "calculating",
 					],
-
+					[
+						'label' => "Lead Expansion",
+						'url'   => "lead-expansion",
+					]
 				]
 			],
 
@@ -315,6 +334,14 @@ return [
 						'label' => "Users",
 						'url'   => "resource-users"
 					],
+					[
+						'label' => "User Settings",
+						'url'   => "resource-user-settings"
+					],
+					[
+						'label' => "Quote Settings",
+						'url'   => "resource-quote-settings"
+					]
 				]
 			],
 
@@ -322,16 +349,16 @@ return [
 				'heading' => "Services",
 				'items'   => [
 					[
-						'label' => "ABN Lookups",
-						'url'   => "resource-abn-lookups"
+						'label' => "ABN Lookup",
+						'url'   => "service-abn-lookup"
 					],
 					[
-						'label' => "Glasses Guides",
-						'url'   => "resource-glasses-guides"
+						'label' => "Glasses Guide",
+						'url'   => "service-glasses-guide"
 					],
 					[
-						'label' => "Quotes",
-						'url'   => "resource-quotes"
+						'label' => "Quote",
+						'url'   => "service-quote"
 					],
 				]
 			],
@@ -350,7 +377,6 @@ return [
 
 			'Calculations' => [
 				'application_type' => 'application_types',
-				'loan_type'		   => 'loan_types'
 			],
 
 			'Businesses' => [
@@ -388,7 +414,8 @@ return [
 				'financial_institution' => 'financial_institutions',
 			],
 
-			'Loan' => [
+			'Loans' => [
+				'loan_type'		   				=> 'loan_types',
 				'lead_purpose'                  => 'lead_purposes',
 				'requested_payment_frequency'   => 'limited_frequencies',
 				'sale_type'                     => 'sale_types',
@@ -400,7 +427,7 @@ return [
 				'residential_situation'        => 'residential_situations'
 			],
 
-			'Person' => [
+			'People' => [
 				'gender'                           => 'genders',
 				'secondary_country_of_citizenship' => 'countries',
 				'drivers_licence_state'            => 'states',
@@ -410,12 +437,12 @@ return [
 				'visa'							   => 'visas'
 			],
 
-			'Purchase' => [
+			'Purchases' => [
 				'condition'          => 'conditions',
 				'registration_state' => 'states',
 			],
 
-			'Reference' => [
+			'References' => [
 				'relationship' => 'relationships',
 			],
 		],

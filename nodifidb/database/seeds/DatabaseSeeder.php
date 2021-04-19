@@ -11,8 +11,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call(PermissionsTableSeeder::class);
-        $this->call(RolesTableSeeder::class);
+	    $this->call(PermissionsTableSeeder::class);
+	    $this->call(RolesTableSeeder::class);
         $this->call(KindsTableSeeder::class);
         $this->call(FieldsTableSeeder::class);
         $this->call(ValidationRulesTableSeeder::class);

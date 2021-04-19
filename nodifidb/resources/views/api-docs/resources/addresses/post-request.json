@@ -89,9 +89,6 @@
                     }
                 ]
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com/api/v1/addresses/1"
         }
     }
 }

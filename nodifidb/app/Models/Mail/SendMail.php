@@ -39,14 +39,21 @@ class SendMail extends Mailable
         
         $body = $data->body;
 
-        //NOTE: We cannot use "from" property because its being used in Mailable
-        ((isset($data->sender)) ? $this->cc($data->sender) : "");
         ((isset($data->cc)) ? $this->cc($data->cc) : "");
 
-        return $this->view($data->template, compact("body"))
+        //get sender according to tenant
+        $domain = tenant()->domains;
+        $tenant = explode('.', array_pop($domain))[0];
+
+        $from = config('mail.from.'. $tenant . '.address');
+        $from_name = config('mail.from.'.$tenant. '.name');
+        
+        return  $this->from($from, $from_name)
+        ->view($data->template, compact("body"))
         ->subject($data->subject);
         
     }
+
     
 }
 

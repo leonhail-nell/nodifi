@@ -7,6 +7,7 @@
             "loan-type": "Asset Finance",
             "form": "Start Quote",
             "form-version": 1,
+            "expanded": 0,
             "finance-for-business-purposes": "No",
             "person-1-first-name": "Juan",
             "person-1-middle-name": "Miguel",
@@ -16,6 +17,7 @@
             "person-1-other-phone": "0646464",
             "business-1-abn-number": "39405035345",
             "business-1-gst-registered": "39405035345",
+            "person-1-part": "3-3",
             "notes": "Sample Notes.",
             "name": "Sample",
             "description": "This is a sample description",
@@ -29,15 +31,8 @@
                 "data": {
                     "type": "applications",
                     "id": "121"
-                },
-                "links": {
-                    "self": "https://tenant.domain.com.au/api/v1/leads/1/relationships/application",
-                    "related": "https://tenant.domain.com.au/api/v1/leads/1/application"
                 }
             }
-        },
-        "links": {
-            "self": "https://tenant.domain.com.au/api/v1/leads/1"
         }
     }
 }

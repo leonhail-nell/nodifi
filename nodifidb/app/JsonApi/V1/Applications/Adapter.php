@@ -6,6 +6,7 @@ use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\Lead;
 use Illuminate\Support\Facades\Auth;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
@@ -15,6 +16,7 @@ class Adapter extends BaseAdapter
     CONST TEMPLATE_PATH_LINUX 	= 'app/Http/Templates';
 
     protected $resourceType = 'applications';
+    private $currentUsers;
 
     protected function creating($application, ResourceObject $resource)
     {
@@ -188,6 +190,11 @@ class Adapter extends BaseAdapter
     }
 
     protected function calculation()
+    {
+        return $this->hasOne();
+    }
+
+    protected function quote()
     {
         return $this->hasOne();
     }

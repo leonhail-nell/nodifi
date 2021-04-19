@@ -27,7 +27,13 @@ class ThemesTableSeeder extends ThemeSeeder
                 'name'            => 'iSelect B',
                 'slug'            => 'iselect-b',
                 'organisation_id' => 1
-            ]
+            ],
+            [
+                'id'              => 3,
+                'name'            => 'Nodifi Default',
+                'slug'            => 'nodifi-default',
+                'organisation_id' => 1
+            ],
         );
     }
 }

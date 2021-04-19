@@ -225,4 +225,12 @@ class Person extends Model
 
         return $kind->name == 'Applicant' && $part->priority == 1;
     }
+    
+    public function isNonBorrorwer()
+    {
+        $part = $this->parentParts()->first();
+        $kind = $part->kind()->first();
+        
+        return $kind->name == "Non-Borrowing Spouse";
+    }
 }

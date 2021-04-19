@@ -19,7 +19,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'username', 'email', 'password',
+        'active','username', 'email', 'password',
     ];
 
     /**
@@ -37,15 +37,17 @@ class User extends Authenticatable
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'organisation_id'=>'integer',
-        'username'=>'string',
-        'password'=>'string',
-        'email'=>'string',
-        'email_verified_at'=>'datetime',
-        'remember_token'=>'string',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
+        'id'                 => 'integer',
+        'organisation_id'    => 'integer',
+        'created_by_user_id' => 'integer',
+        'active'             => 'integer',
+        'username'           => 'string',
+        'password'           => 'string',
+        'email'              => 'string',
+        'email_verified_at'  => 'datetime',
+        'remember_token'     => 'string',
+        'created_at'         => 'datetime',
+        'updated_at'         => 'datetime',
     ];
 
     static $excludeFromSchemaAttributes = [
@@ -60,19 +62,21 @@ class User extends Authenticatable
     protected const FOREIGN_KEY_NAME = 'user_id';
 
     //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
-    protected $dispatchesEvents  = [
+    protected $dispatchesEvents = [
         'created' => Registered::class,
-        'saved' => Saved::class,
+        'saved'   => Saved::class,
     ];
 
     public function getRelated()
     {
         return [
             'createdApplications' => 'created-applications',
-            'applications' => null,
-            'groups' => null,
-            'roles' => null,
-            'organisation' => null
+            'applications'        => null,
+            'groups'              => null,
+            'roles'               => null,
+            'organisation'        => null,
+            'userSetting'         => 'user-setting',
+            'quoteSettings'       => 'quote-settings',
         ];
     }
 
@@ -81,9 +85,15 @@ class User extends Authenticatable
         return $this->casts;
     }
 
-    public function findForPassport($username)
+    // - source: https://laravel.com/docs/6.x/passport#customizing-the-username-field
+    public function findForPassport($value)
     {
-        return $this->where('username', $username)->first();
+        return $this->where('username', $value)->orWhere('email', $value)->where('active', 1)->first();
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(self::class, 'created_by_user_id');
     }
 
     public function createdApplications()
@@ -134,6 +144,16 @@ class User extends Authenticatable
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
+    public function userSetting()
+    {
+        return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
+    }
+
+    public function quoteSettings()
+    {
+        return $this->hasMany('\App\Models\Application\QuoteSetting');
+    }
+
     public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
@@ -161,18 +181,22 @@ class User extends Authenticatable
         return 'users.registered';
     }
 
+    public function forgotPasswordEvent()
+    {
+        return 'users.forgotPassword';
+    }
+
     public static function filterToLevel($authUser, $query, $hasBasePermission)
     {
-        if (is_null($authUser))
-        {
+        if (is_null($authUser)) {
+
             if ($hasBasePermission('read')) {
                 /**
                  * note:
                  * * if ever in the future we'll allow the base role to have access to the users resource
                  * * add that filter here
                  */
-            }
-            else {
+            } else {
                 /**
                  * note:
                  * * because this filterToLevel is also called upon resource creation (e.g. application has a relationship with users),
