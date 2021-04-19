@@ -527,6 +527,7 @@ class SalesforceDataController extends Controller
                 ];
 
                 Log::info('Exception Error: Create Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
+                return $error;
 
             }else{
 

@@ -37,6 +37,7 @@ trait AddressList
                 $sf_address_id = $salesforce::insertAddress($addresses_arr);
             }
 
+            // dd($sf_address_id[0]->Id);
             $address_list[] = [ 'id'            =>   $value['id'] , 
                                 'sf_address_id' =>   ($sf_address_id != null) ? $sf_address_id[0]->Id : null,
                                 // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data']) 

@@ -42,7 +42,8 @@ class LeadRelatedDataApiController extends ApiController
 
         /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
 
-        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\application_117.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-individual.json";
+        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-joint.json";
 
         $json = json_decode(file_get_contents($fullPath), true);
 
@@ -110,22 +111,23 @@ class LeadRelatedDataApiController extends ApiController
 
         $relatedDataJSON = [
 
-            'application'       =>     $application,
-            'roleList'          =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['roleList']),
-            'accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList']),
-            'opportunityList'   =>     $this->getOpporunityList(),
-            'relationshipList'  =>     $relationshipList,
-            'purchaseList'      =>     $purchaseList,
-            'incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $incomeList)),
-            'expenseList'       =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $expenseList)),
-            'liabilityList'     =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $liabilityList)),
-            'assetList'         =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $assetList)),
-            'foLinkList'        =>     $foLinkList,
-            'referenceList'     =>     $referenceList,
-            'roleAddressList'   =>     $roleAddressList
+            ['application'       =>     $application],
+            ['roleList'          =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['roleList'])],
+            ['accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList'])],
+            ['opportunityList'   =>     $this->getOpporunityList()],
+            ['relationshipList'  =>     $relationshipList],
+            ['purchaseList'      =>     $purchaseList],
+            ['incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $incomeList))],
+            ['expenseList'       =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $expenseList))],
+            ['liabilityList'     =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $liabilityList))],
+            ['assetList'         =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $assetList))],
+            ['foLinkList'        =>     $foLinkList],
+            ['referenceList'     =>     $referenceList],
+            ['roleAddressList'   =>     $roleAddressList]
             
         ];
 
+        // dd(response()->json($relatedDataJSON));
         
         $leadDataJSON = $this->getLeadData($accounts, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
 
@@ -139,13 +141,20 @@ class LeadRelatedDataApiController extends ApiController
         $salesforce = new SalesforceDataController();
         $sf_object_id = $salesforce->insertLead($leadDataJSON += $leadData, $application_id);
 
-        if ($sf_object_id) {
+        if (is_array($sf_object_id)) {
+            
+            $message = [
+                "Success" => false,
+                "Error Message" => $sf_object_id['message']
+            ];
+
+        } else {
             
             $message = [
                 "Success" => true,
                 "Salesforce Lead Id" => $sf_object_id
             ];
-
+            
         }
 
         return response()->json($message);

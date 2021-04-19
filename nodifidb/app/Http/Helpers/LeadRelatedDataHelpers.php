@@ -386,6 +386,10 @@ class LeadRelatedDataHelpers
             case 'Purchaser - Sourcing':
                 $record_type = 'Purchaser - Sourcing';
                 break;
+                
+            case 'Applicant':
+                $record_type = 'Applicant - Individual';
+                break;
 
             default:
 

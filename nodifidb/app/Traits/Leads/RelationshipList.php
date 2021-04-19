@@ -19,6 +19,7 @@ trait RelationshipList
         $this->role_list = $role_list;
 
         $rel_count = 0;
+        $relationship_list = [];
 
         foreach ($this->accounts as $key => $value) {
 
