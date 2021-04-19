@@ -468,6 +468,7 @@ class LeadRelatedDataHelpers
         switch ($role) {
 
             case 'Non-Borrowing Spouse':
+            case 'Spouse':
                 $record_type = 'Spouse';
                 break;
             

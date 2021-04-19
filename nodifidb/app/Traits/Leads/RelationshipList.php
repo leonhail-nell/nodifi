@@ -7,12 +7,13 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 trait RelationshipList
 {
 
-    private $accounts, $parts, $partition, $levin, $account_list, $role_list;
+    private $accounts, $parts, $partition, $levin, $account_list, $role_list, $people;
 
-    public function getRelationshipList($accounts, $parts, $partition, $levin, $role_list)
+    public function getRelationshipList($accounts, $people, $calculations, $parts, $partition, $levin, $role_list)
     {
 
         $this->accounts = $accounts;
+        $this->people = $people;
         $this->parts = $parts;
         $this->partition = $partition;
         $this->levin = $levin;
@@ -58,30 +59,55 @@ trait RelationshipList
 
                     $role_type = Helpers::getKindName('Part', $related_kind);
 
-                    $relationship_list[] = [
-                        "attributes" => [
-                            "type" => "Relationship__c"
-                        ],
-                        "Partition__c"                  =>      $this->partition,
-                        "Relationship_External_Id__c"   =>      "levin-$this->levin-Relationship__c-$rel_count",
-                        "RecordTypeId"                  =>       Helpers::getRelationshipRecordType($role_type),
-                        "Relationship_Type__c"          =>       $role_type,
-                        "Master_Account__c"             =>       $related_parent_account,
-                        "Associated_Account__c"         =>       $related_child_account
-
-                    ];
-                    
+                    $relationship_list[] = $this->getRelationshipMapping($related_parent_account, $related_child_account, $role_type, $rel_count);
+                   
                     $rel_count++;
                     $part_key++;
                     $y++;
                 }
-            }
 
+            }
+        }        
+        
+        if (empty($relationship_list)) {
+
+            if (count($people) > 1) { // Joint Account
+
+                foreach ($people as $key => $person) {
+
+                    if ($calculations['attributes']['primary-applicant-id'] == $person['id']) {
+                        //Master Account
+                        $related_parent_account = $this->getAccountAssigned($person['id']);
+                    } else {
+                        //Associated_Account__c
+                        $related_child_account = $this->getAccountAssigned($person['id']);
+                    }
+                }
+
+                $relationship_list[] = $this->getRelationshipMapping($related_parent_account, $related_child_account, 'Spouse', 0);
+            }
+        
         }
 
         return $relationship_list;
+    }
 
+    private function getRelationshipMapping($related_parent_account, $related_child_account, $role_type, $rel_count)
+    {
 
+        return [
+            "attributes" => [
+                "type" => "Relationship__c"
+            ],
+            "Partition__c"                  =>      $this->partition,
+            "Relationship_External_Id__c"   =>      "levin-$this->levin-Relationship__c-$rel_count",
+            "RecordTypeId"                  =>       Helpers::getRelationshipRecordType($role_type),
+            "Relationship_Type__c"          =>       $role_type,
+            "Master_Account__c"             =>       $related_parent_account,
+            "Associated_Account__c"         =>       $related_child_account
+
+        ];
+                    
     }
 
     private function getAccountAssigned($account)

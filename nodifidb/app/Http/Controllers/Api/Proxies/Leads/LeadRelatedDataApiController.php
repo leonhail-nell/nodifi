@@ -42,8 +42,8 @@ class LeadRelatedDataApiController extends ApiController
 
         /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
 
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-individual.json";
         $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-joint.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\application_117.json";
 
         $json = json_decode(file_get_contents($fullPath), true);
 
@@ -62,12 +62,14 @@ class LeadRelatedDataApiController extends ApiController
                 $count++;
             }
 
-
             switch($value['type']){
                 
                 case 'businesses':
                 case 'people':
                     $accounts[] = $value;
+                    if ($value['type'] == 'people') {
+                        $people[] = $value;
+                    }
                     break;
                 case 'calculations':
                 case 'loans':
@@ -82,6 +84,8 @@ class LeadRelatedDataApiController extends ApiController
             
         }
 
+        // dd($people);
+
         //initialize variables for all objects
         $loan_type = Helpers::getLoanType($loans);
         $primary_role = Helpers::getPrimaryRole($calculations, $accounts);
@@ -90,9 +94,8 @@ class LeadRelatedDataApiController extends ApiController
         //accounts, roles, addresses
         $addressList = $this->getAdressList($addresses);
         $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $partition, $levin);
-        $relationshipList = $this->getRelationshipList($accounts, $parts, $partition, $levin, $accountRoleList['roleList']);
+        $relationshipList = $this->getRelationshipList($accounts, $people, $calculations, $parts, $partition, $levin, $accountRoleList['roleList'], $calculations);
         $roleAddressList = $this->getRoleAddressList($occupancies, $addressList, $accountRoleList['roleList'], $levin);
-       
         $application = $this->getApplication($calculations, $accountRoleList);
 
         //financial objects
