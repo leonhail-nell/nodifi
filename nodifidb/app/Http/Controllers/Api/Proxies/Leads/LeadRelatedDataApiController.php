@@ -56,12 +56,6 @@ class LeadRelatedDataApiController extends ApiController
         
         foreach ($json['included'] as $key => $value) {
 
-            $count = 0;
-            if ($value['type'] == 'people' && $count == 0) {
-                $primary_person = $value;
-                $count++;
-            }
-
             switch($value['type']){
                 
                 case 'businesses':
@@ -84,11 +78,12 @@ class LeadRelatedDataApiController extends ApiController
             
         }
 
-        // dd($people);
-
         //initialize variables for all objects
         $loan_type = Helpers::getLoanType($loans);
         $primary_role = Helpers::getPrimaryRole($calculations, $accounts);
+        $primary_person = Helpers::getLeadPrimaryPerson($calculations, $people);
+
+        //occupancy of primary person
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses, $primary_person['id']);
         
         //accounts, roles, addresses

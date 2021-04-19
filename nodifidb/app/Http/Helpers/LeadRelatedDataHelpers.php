@@ -247,6 +247,7 @@ class LeadRelatedDataHelpers
         
         return $primary_role;
     }
+    
 
     public static function getRelatedAddress($address_id, $address_list)
     {
@@ -621,6 +622,27 @@ class LeadRelatedDataHelpers
 
        return $lead_purpose; 
 
+    }
+
+    public static function getLeadPrimaryPerson($calculations, $people)
+    {
+        $primaryApplicantType = $calculations['attributes']['primary-applicant-type'];
+
+        if ($primaryApplicantType == 'people') {
+            
+            $primaryApplicantId = $calculations['attributes']['primary-applicant-id'];           
+            $key = array_search($primaryApplicantId, array_column($people, 'id'));
+
+            if ($key >= 0 || $key != false) {
+                $primary_person = $people[$key];
+            }
+        }else{
+
+            $primary_person = $people[0];
+
+        }
+
+        return $primary_person;
     }
 
 }
