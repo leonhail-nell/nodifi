@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Events\User\Registered;
 use App\Http\Controllers\EventLogController;
+use Illuminate\Support\Facades\Auth;
 
 class UserEventSubscriber
 {
@@ -46,6 +47,17 @@ class UserEventSubscriber
         $user->userSetting()->create($setting);
     }
 
+    public function attachCreator($event)
+    {
+        $authUser = Auth::user();
+
+        if (is_null($authUser)) return;
+
+        $user = $event->user;
+
+        $user->creator()->associate($authUser)->save();
+    }
+
     /**
      * Register the listeners for the subscriber.
      *
@@ -61,6 +73,11 @@ class UserEventSubscriber
         $events->listen(
             Registered::class,
             UserEventSubscriber::class . '@addDefaultSetting'
+        );
+
+        $events->listen(
+            Registered::class,
+            UserEventSubscriber::class . '@attachCreator'
         );
     }
 }

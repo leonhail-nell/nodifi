@@ -207,10 +207,12 @@ class ExpandLeadToFullAppHelpers
                     'finance_for_business_purposes' => $lead->finance_for_business_purposes
                 ]);
 
-                $company_business = self::attachBusiness($application, self::TRUST_BUSINESSES_RESOURCE_KIND, [
+                $trust_business = self::attachBusiness($application, self::TRUST_BUSINESSES_RESOURCE_KIND, [
                     'abn_number' => $lead->business_1_abn_number,
                     'gst_registered' => $lead->business_1_gst_registered
                 ]);
+
+                $company_business = self::attachBusiness($application, self::COMPANY_BUSINESSES_RESOURCE_KIND);
 
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
                     'first_name' => $lead->person_1_first_name,
