@@ -12,6 +12,7 @@ use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\GreetingService;
+use App\Nodifi\Services\LeadExpandService;
 
 class JsonApiController extends JAC
 {
@@ -43,6 +44,14 @@ class JsonApiController extends JAC
     protected function updated($record, $request) {
 
         $this->runValidations($record, $request);
+
+        $resource = $request->getResourceType();
+        $leadExpandService = new LeadExpandService([
+            'resource' => $resource,
+            'record'   => $record,
+        ]);
+
+        $leadExpandService->run();
     }
 
     protected function searching($request) {
