@@ -374,6 +374,18 @@ return [
 					],
 				]
 			],
+			
+			// Help
+			
+			[
+				'heading' => "Help",
+				'items'   => [
+					[
+						'label' => "Glossary",
+						'url'   => "help-glossary"
+					],
+				]
+			],
 		],
 
 		'picklist-mapping' => [

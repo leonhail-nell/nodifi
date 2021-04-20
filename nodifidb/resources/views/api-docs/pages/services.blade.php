@@ -12,16 +12,18 @@
 		
 		<div class="item-content">
 			
-			<p>Services are custom endpoints that perform specific tasks. They include things like running quotes, fetching data from third-party proxy services (like Glasses Guide or ABN lookups) and useful tools to calculate and transform your finance application data.</p>
+			<p>Services are custom routes or queries that perform specific tasks. They include things like running quotes, fetching data from third-party proxy services (like Glasses Guide or ABN lookups) and useful tools to calculate and transform your finance application data.</p>
 			
-			<p>Services may be run via query on a resource, and/or directly via their dedicated endpoint.</p>
+			<p>Services may be run via query on a resource, and/or directly via their dedicated route.</p>
 			
 			<ul>
-				<li>When used via their dedicated endpoints, they are found in the <code>run/</code> sub-path e.g. <code>run/{service}</code></li>
+				<li>When used via their dedicated route, they are found in the <code>run/</code> sub-path e.g. <code>run/{service}</code></li>
 				<li>When used via their query, the query is prefixed with <code>run-</code> e.g. <code>applications/1?run-{service}</code>.</li>
 			</ul>
 			
-			<h4 class="item-title">Endpoint Service Examples</h3>
+			<h3 class="item-title">Examples</h3>
+		
+			<h4 class="item-title">Route Services</h3>
 			
 			<div class="table-responsive mb-5">
 			    <table class="table table-striped table-sm">
@@ -44,7 +46,7 @@
 			    </table>
 			 </div>
 			
-			<h4 class="item-title">Query Service Examples</h3>
+			<h4 class="item-title">Query Services</h3>
 			
 			<div class="table-responsive mb-5">
 			    <table class="table table-striped table-sm">

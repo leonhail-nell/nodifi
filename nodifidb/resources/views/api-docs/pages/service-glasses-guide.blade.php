@@ -42,39 +42,41 @@
 
 				Request body:
 				<pre>
-				{
-					"data": {
-						"type": "glasses-guides",
-						"attributes": {
-							"input": {
-								"end-point" : "GetKilometerAdjustment",
-								"params" : {
-									"actual-km": "8900",
-									"average-km": 19000,
-									"model-type-code": "A",
-									"nvic": "04FW20"
-								}
-							}
-						}
-					}
+					
+{
+	"data": {
+		"type": "glasses-guides",
+		"attributes": {
+			"input": {
+				"end-point" : "GetKilometerAdjustment",
+				"params" : {
+					"actual-km": "8900",
+					"average-km": 19000,
+					"model-type-code": "A",
+					"nvic": "04FW20"
 				}
+			}
+		}
+	}
+}
 				</pre>
 				</p>
 				<p>Response status: <code>200 OK</code></p>
 
 				<p>Response body:
 				<pre>
-				{
-					"data": {
-						"type": "glasses-guides",
-						"attributes": {
-							"output": {
-								"adjustment-amount": "500",
-								"adjusted-actual-km": "9000"
-							}
-						}
-					}
-				}
+					
+{
+	"data": {
+		"type": "glasses-guides",
+		"attributes": {
+			"output": {
+				"adjustment-amount": "500",
+				"adjusted-actual-km": "9000"
+			}
+		}
+	}
+}
 				</pre>
 				</p>
 

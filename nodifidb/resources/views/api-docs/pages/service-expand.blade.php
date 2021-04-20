@@ -8,7 +8,7 @@
 
 			<h4>Description</h4>
 			<p>The Expand service is an easy way to transform leads to full apps. This can be achieved via using the <code>run-expand</code> query in a <strong>patch</strong> request e.g. <code>leads/{lead id}?run-expand={slug}</code> where <code>{lead id}</code> is the id of the lead and <code>{slug}</code> is the slug for one of the predefined templates listed below.</p>
-			<p>When this query is used, the API will build out the supporting records and relationships defined in the template. This will also map the exisitng lead fields to the corresponding fields in the fam resources. This can be used in combination with the <code>include</code> query to retrieve the data for the additional records along with the application in the 1 request (see <a href="relationships" target="self">relationships</a> for more about that).
+			<p>When this query is used, the API will build out the supporting records and relationships defined in the template. This will also map the existing lead fields to the corresponding fields in the <a href="<?php echo url(config('api.docs.path').'/help-glossary#fam') ?>">FAM</a> resources. This can be used in combination with the <code>include</code> query to retrieve the data for the additional records along with the application in the 1 request (see <a href="relationships" target="self">relationships</a> for more about that).
 			
 			<p>The list of available templates (for full apps) that we can expand to can be seen here <a href="<?php echo url(config('api.docs.path').'/service-template') ?>">templates</a></p>
 
