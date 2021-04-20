@@ -133,7 +133,6 @@ trait AccountRoleList
     {
         $related_kind = $this->getRoleType($parent_part);
         $role_type = Helpers::getKindName('Part', $related_kind);
-        $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
         $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
         
@@ -170,7 +169,7 @@ trait AccountRoleList
             "Passport_No__c"                        =>          $attributes['passport-number'],
             "Residential_Situation__c"              =>          $this->residential_situation,
             "Visa_Sub_Class__c"                     =>          Helpers::getVisa($attributes['visa']),
-            "Visa_Expiry_Date__c"                   =>          $visa_expiry_date
+            "Visa_Expiry_Date__c"                   =>          "",//$visa_expiry_date
         ];
     }
 
@@ -189,6 +188,7 @@ trait AccountRoleList
             "RecordTypeId"                          =>      Helpers::getBusinessRoleRecordType($role_type, $this->loan_type, $child_part),
             "Account__c"                            =>      "levin-$this->levin-Account-$count",
             "Role_Type__c"                          =>      Helpers::getRoleType($role_type, $this->primary_role, $id),
+            "Application__c"                        =>      "levin-$this->levin-Application__c-0",
             "Business_Legal_Name__c"                =>      $attributes['business-legal-name'],
             "Business_ABN__c"                       =>      $attributes['abn-number'],
             "Business_ACN__c"                       =>      $attributes['acn-number'],
