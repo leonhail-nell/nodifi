@@ -389,7 +389,6 @@ return [
 
 			'Calculations' => [
 				'application_type' => 'application_types',
-				'loan_type'		   => 'loan_types'
 			],
 
 			'Businesses' => [
@@ -428,6 +427,7 @@ return [
 			],
 
 			'Loans' => [
+				'loan_type'		   				=> 'loan_types',
 				'lead_purpose'                  => 'lead_purposes',
 				'requested_payment_frequency'   => 'limited_frequencies',
 				'sale_type'                     => 'sale_types',

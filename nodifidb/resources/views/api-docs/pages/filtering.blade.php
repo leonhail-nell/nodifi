@@ -18,7 +18,14 @@
 
 			<h4>Filtering by Related Records</h4>
 
-			<p>Requests can be filtered by related records e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id}</code>. You can filter by multiple relationships (just like attributes) and for multiple records in each relationship using comma separated values e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id},{related record id},{related record id}</code>.</p>
+			<p class="mb-3">Requests can be filtered by related records e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id}</code>. You can filter by multiple relationships (just like attributes) and for multiple records in each relationship using comma separated values e.g. <strong>get</strong> <code>assets?filter[{relationship}]={related record id},{related record id},{related record id}</code>.</p>
+
+			<p class="mb-3">Requests can also be filtered by related records like these:</p>
+
+			<ul>
+				<li><code>assets?filter[{relationship}]=null</code>, which gets all resources that <b>DOES NOT HAVE</b> a related record(s) with that relationship.</li>
+				<li><code>assets?filter[{relationship}]=!null</code>, which gets all resources that <b>DOES HAVE</b> a related record(s) with that relationship.</li>
+			</ul>
 
 			<h4>Filtering by Attributes on Related Record</h4>
 
@@ -122,6 +129,10 @@
 					  <tr>
 				         <td><span class="filter-example-request"><code>people?filter[credit-status]=[%Infringements]&filter[first-name]=[%John]</code></span></td>
 				         <td><span class="filter-example-description">Filters for people where credit-status is <strong>LIKE</strong> Infringements <strong>and</strong> first-name is <strong>LIKE</strong> John</span></td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>applications?filter[assets]=null,1,2</code></span></td>
+				         <td><span class="filter-example-description">Filters for applications with related records with the id of 1 or 2 OR applications WITHOUT assets</td>
 				      </tr>
 					</tbody>
 			    </table>

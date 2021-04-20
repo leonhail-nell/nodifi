@@ -108,7 +108,8 @@ class ExpandLeadToFullAppHelpers
             case 'CommercialPaygChattelMortgage' :
 
                 self::attachLoan($application, self::INDIVIDUAL_LOANS_RESOURCE_KIND, [
-                    'finance_for_business_purposes' => $lead->finance_for_business_purposes
+                    'loan_type' => $lead->loan_type,
+                    'finance_for_business_purposes' => $lead->finance_for_business_purposes,
                 ]);
 
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
@@ -123,7 +124,8 @@ class ExpandLeadToFullAppHelpers
             case 'CommercialSoleTrader' :
 
                 self::attachLoan($application, self::SOLE_TRADER_LOANS_RESOURCE_KIND, [
-                    'finance_for_business_purposes' => $lead->finance_for_business_purposes
+                    'loan_type' => $lead->loan_type,
+                    'finance_for_business_purposes' => $lead->finance_for_business_purposes,
                 ]);
 
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
@@ -138,7 +140,8 @@ class ExpandLeadToFullAppHelpers
             case 'CommercialCompany' :
 
                 self::attachLoan($application, self::COMPANY_LOANS_RESOURCE_KIND, [
-                    'finance_for_business_purposes' => $lead->finance_for_business_purposes
+                    'loan_type' => $lead->loan_type,
+                    'finance_for_business_purposes' => $lead->finance_for_business_purposes,
                 ]);
 
                 $company_business = self::attachBusiness($application, self::COMPANY_BUSINESSES_RESOURCE_KIND, [
@@ -160,7 +163,8 @@ class ExpandLeadToFullAppHelpers
             case 'CommercialPartnership' :
 
                 self::attachLoan($application, self::PARTNERSHIP_LOANS_RESOURCE_KIND, [
-                    'finance_for_business_purposes' => $lead->finance_for_business_purposes
+                    'loan_type' => $lead->loan_type,
+                    'finance_for_business_purposes' => $lead->finance_for_business_purposes,
                 ]);
 
                 $partnership_business = self::attachBusiness($application, self::PARTNERSHIP_BUSINESSES_RESOURCE_KIND, [
@@ -182,7 +186,8 @@ class ExpandLeadToFullAppHelpers
             case 'CommercialTrustIndividualTrustee' :
 
                 self::attachLoan($application, self::TRUST_LOANS_RESOURCE_KIND, [
-                    'finance_for_business_purposes' => $lead->finance_for_business_purposes
+                    'loan_type' => $lead->loan_type,
+                    'finance_for_business_purposes' => $lead->finance_for_business_purposes,
                 ]);
 
                 $trust_business = self::attachBusiness($application, self::TRUST_BUSINESSES_RESOURCE_KIND, [
@@ -204,13 +209,16 @@ class ExpandLeadToFullAppHelpers
             case 'CommercialTrustCompanyTrustee' :
 
                 self::attachLoan($application, self::TRUST_LOANS_RESOURCE_KIND, [
-                    'finance_for_business_purposes' => $lead->finance_for_business_purposes
+                    'loan_type' => $lead->loan_type,
+                    'finance_for_business_purposes' => $lead->finance_for_business_purposes,
                 ]);
 
-                $company_business = self::attachBusiness($application, self::TRUST_BUSINESSES_RESOURCE_KIND, [
+                $trust_business = self::attachBusiness($application, self::TRUST_BUSINESSES_RESOURCE_KIND, [
                     'abn_number' => $lead->business_1_abn_number,
                     'gst_registered' => $lead->business_1_gst_registered
                 ]);
+
+                $company_business = self::attachBusiness($application, self::COMPANY_BUSINESSES_RESOURCE_KIND);
 
                 $individual_person = self::attachPerson($application, self::INDIVIDUAL_PEOPLE_RESOURCE_KIND, [
                     'first_name' => $lead->person_1_first_name,

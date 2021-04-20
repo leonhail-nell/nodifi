@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Loan extends Model
 {
     protected $fillable = [
+        'loan_type',
         'lead_purpose',
         'lead_loan_amount',
         'client_ideal_repayment',
@@ -53,6 +54,8 @@ class Loan extends Model
     protected $casts = [
         'id'                               => 'integer',
         'kind_id'                          => 'string',
+        'loan_type'                        => 'string',
+        'finance_for_business_purposes'    => 'string',
         'lead_purpose'                     => 'string',
         'lead_loan_amount'                 => 'double',
         'client_ideal_repayment'           => 'double',
@@ -81,7 +84,6 @@ class Loan extends Model
         'requested_writing_rate'           => 'decimal:2',
         'customer_discount_rate'           => 'decimal:2',
         'quoted_results'                   => 'string',
-        'finance_for_business_purposes'    => 'string',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime',
     ];
