@@ -24,8 +24,6 @@ trait IncomeList
 
             foreach ($incomes as $income) {
                 
-                if ($income['attributes']['income-situation'] == 'Current') {
-
                     $address_id     = "";
                     $relationships  = $income['relationships'];
                     $attributes     = $income['attributes'];
@@ -40,7 +38,6 @@ trait IncomeList
                     $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $relationships, $kind, $accounts);
                     
                     $this->count++;
-                }
             }
             
             return $incomeList;
@@ -90,7 +87,7 @@ trait IncomeList
             "Income_Verification_Method__c"         =>      $attributes['income-verification-method'],
             "Investment_Income__c"                  =>      $attributes['investment-income'],
             "Job_Title__c"                          =>      $attributes['job-title'],
-            "Lead_Employment_Situation__c"          =>      $attributes['income-situation'],
+            "Lead_Employment_Situation__c"          =>      $attributes['income-situation'] . 'Income',
             "Nature_of_Business__c"                 =>      $attributes['nature-of-business'],
             "Net_Income__c"                         =>      $attributes['net-income'],
             "Net_Monthly_Amount__c"                 =>      $attributes['net-monthly-amount'],
@@ -144,6 +141,7 @@ trait IncomeList
         }
         
     }
+
 
 }
 

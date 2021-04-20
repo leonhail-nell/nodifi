@@ -43,7 +43,7 @@ public function getExpenseList($expenses, $role_list, $address_list, $levin)
                 "Payment_Frequency__c"              =>          $attributes['payment-frequency'],
                 "Lead_Expense_Group__c"             =>          $attributes['expense-group'],
                 "Payment_Amount__c"                 =>          $attributes['payment-amount'],
-                "To_Be_Paid_Out__c"                 =>          $attributes['to-be-paid-out'],
+                "To_Be_Paid_Out__c"                 =>          ($attributes['to-be-paid-out'] == 'Yes') ? true : false,
                 "Financial_Institution__c"          =>          $attributes['financial-institution'],
                 "Other_Institution__c"              =>          $attributes['other-institution'],
                 "Living_Food_Clothing__c"           =>          $attributes['living-food-and-clothing'],
