@@ -88,7 +88,7 @@
 
 				<pre>
 					<code>
-						@include('api-docs.resources.quotes.blade.post-request')
+@include('api-docs.resources.quotes.blade.post-request')
 					</code>
 				</pre>
 
@@ -100,7 +100,7 @@
 
 				<pre>
 					<code>
-						@include('api-docs.resources.quotes.blade.response')
+@include('api-docs.resources.quotes.blade.response')
 					</code>
 				</pre>
 
@@ -123,7 +123,7 @@
 
 				<pre>
 					<code>
-						@include('api-docs.resources.quotes.blade.from-quote-settings')
+@include('api-docs.resources.quotes.blade.from-quote-settings')
 					</code>
 				</pre>
 
@@ -146,7 +146,7 @@
 
 				<pre>
 					<code>
-						@include('api-docs.resources.quotes.blade.from-quote-settings')
+@include('api-docs.resources.quotes.blade.from-quote-settings')
 					</code>
 				</pre>
 
@@ -169,7 +169,7 @@
 
 				<pre>
 					<code>
-						@include('api-docs.resources.quotes.blade.from-quote-settings')
+@include('api-docs.resources.quotes.blade.from-quote-settings')
 					</code>
 				</pre>
 
