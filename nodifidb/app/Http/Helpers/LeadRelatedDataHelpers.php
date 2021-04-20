@@ -132,6 +132,7 @@ class LeadRelatedDataHelpers
                 $recordType = $name;
                 break;
         }
+        
 
         array_walk_recursive($recordTypes[$sf_object], function($item, $key) use (&$recordTypeId,&$recordType){
             if($item === $recordType)
@@ -232,7 +233,7 @@ class LeadRelatedDataHelpers
     public static function getPrimaryApplicantName($account, $account_external_id)
     {
         $key = array_search($account_external_id, array_column($account, 'Account_External_Id__c'));
-        $primary_applicant = $account[$key]['Name'];
+        $primary_applicant = ($account[$key]['Name']) ?? $account[$key]['FirstName'] . " " . $account[$key]['LastName'];
 
         return $primary_applicant;
     }
