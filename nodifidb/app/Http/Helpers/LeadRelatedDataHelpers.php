@@ -132,8 +132,8 @@ class LeadRelatedDataHelpers
                 $recordType = $name;
                 break;
         }
-        
-        array_walk_recursive($recordTypes, function($item, $key) use (&$recordTypeId,&$recordType){
+
+        array_walk_recursive($recordTypes[$sf_object], function($item, $key) use (&$recordTypeId,&$recordType){
             if($item === $recordType)
                 $recordTypeId = $key;
         });
