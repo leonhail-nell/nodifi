@@ -63,7 +63,7 @@ trait LeadData
             $lead_data = $lead_data += $business;
         }
         
-        dd($lead_data);
+        // dd($lead_data);
         return $lead_data;
 
     }
@@ -121,7 +121,7 @@ trait LeadData
             'Primary_Primary_Country_of_Citizenship__c' =>      $attributes['primary-country-of-citizenship'],
             'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Primary_Visa_Expiry_Date__c'               =>      $visa_expiry_date,
-            'Primary_Visa_Sub_Class__c'                 =>      $salesforce->fetchVisaSubClass($attributes['visa']),
+            'Primary_Visa_Sub_Class__c'                 =>      Helpers::getVisa($attributes['visa']),
             'Primary_Purchase_Asset_Type__c'            =>      $this->purchase_list[0]['Asset_Type__c'],
             'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'],
             "Primary_Employment_Start_Date__c"          =>      $this->primary_income['attributes']['start-date'],
@@ -158,7 +158,7 @@ trait LeadData
             'Secondary_Primary_Country_of_Citizen__c'   =>      $attributes['primary-country-of-citizenship'],
             'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Secondary_Visa_Expiry_Date__c'             =>      $visa_expiry_date,
-            'Secondary_Visa_Sub_Class__c'               =>      $salesforce->fetchVisaSubClass($attributes['visa']),
+            'Secondary_Visa_Sub_Class__c'               =>      Helpers::getVisa($attributes['visa']),
             "Secondary_Employment_Start_Date__c"        =>      $this->secondary_income['attributes']['start-date'],
             "Secondary_Employment_Situation__c"         =>      $this->secondary_income['attributes']['income-situation'],
 
@@ -204,13 +204,8 @@ trait LeadData
             list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
         }
    
-        $loc = "";
-        $salesforce = new SalesforceDataController();
-        $address = $salesforce->fetchLocation($current_address);
-        if ($address) {
-            $loc = $address[0]->Id;
-        }
-
+        $loc = Helpers::getLocation($current_address);
+        
         return $loc;
     }
 
