@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Nodifi\Service;
 use Exception;
 use Illuminate\Http\Request;
 
@@ -11,22 +12,28 @@ class NodifiServicesController extends Controller
     private const SERVICES_PATH = 'App\Nodifi\Services\\';
 
     // * Add your class services here
-    private const SERVICE_CLASS_ALIAS = [
-        // alias => class
-        // 'convert' => 'AppConvertService', // Add when AppConvertService is Deployed
+    private const ROUTE_SERVICES = [
+        //'AppConvertService', // Add when AppConvertService is Deployed
     ];
 
-    public function run(Request $request, $serviceAlias)
+    public function run(Request $request, $serviceName)
     {
-        if ( !isset(self::SERVICE_CLASS_ALIAS[$serviceAlias]) ) throw new Exception("Service Alias '$serviceAlias' not defined.");
+        Service::$routeName = $serviceName;
 
-        $serviceClass = self::SERVICES_PATH . self::SERVICE_CLASS_ALIAS[$serviceAlias];
+        foreach(self::ROUTE_SERVICES as $serviceClass)
+        {
+            $serviceClass = self::SERVICES_PATH . $serviceClass;
 
-        if ( !class_exists($serviceClass) ) throw new Exception("'$serviceClass' does not exist.");
+            if ( !class_exists($serviceClass) ) throw new Exception("$serviceClass does not exist.");
 
-        $data = $request->input();
+            $data = $request->input();
+            $service = new $serviceClass($data, false);
 
-        $service = new $serviceClass($data, false);
-        $service->run();
+            if ($service->run()) {
+                return;
+            }
+        }
+
+        abort(404, "Service $serviceName not found. It may not yet be implemented for the route service.");
     }
 }
