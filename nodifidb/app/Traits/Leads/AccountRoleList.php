@@ -93,7 +93,7 @@ trait AccountRoleList
                 "type" => "Account"
             ],
             "Account_External_Id__c"            =>      "levin-$this->levin-Account-$count",
-            "Name"                              =>      $attributes['first-name'] . ' ' . $attributes['last-name'],
+            // "Name"                              =>      $attributes['first-name'] . ' ' . $attributes['last-name'],
             "RecordTypeId"                      =>      Helpers::getRecordTypeId('Account', 'nm: ' . $account_type),
             "Gender1__pc"                       =>      $attributes['gender'],
             "Partition__c"                      =>      $this->partition,
