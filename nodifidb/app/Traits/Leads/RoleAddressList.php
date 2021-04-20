@@ -34,14 +34,14 @@ trait RoleAddressList
                 "attributes" => [
                     "type" => "Role_Address__c"
                 ],
-                "Role__c" => $role ,
-                "Application__c" => "levin-$levin-Application__c-0",
-                "Address__c" => $sf_address_id,
-                "Active_Address__c" => $attributes['occupancy-situation'],
-                "Residential_Situation__c" =>  $attributes['residential-situation'],
-                "RecordTypeId" =>  Helpers::getRecordTypeId('Role_Address__c', 'Full Address'),
-                "Start_Date__c" =>  $attributes['start-date'],
-                "End_Date__c" =>  $attributes['end-date'],
+                "Role__c"                   =>        $role ,
+                "Application__c"            =>       "levin-$levin-Application__c-0",
+                "Address__c"                =>        $sf_address_id,
+                "Active_Address__c"         =>        $attributes['occupancy-situation'],
+                "Residential_Situation__c"  =>        $attributes['residential-situation'],
+                "RecordTypeId"              =>        Helpers::getRecordTypeId('Role_Address__c', 'Full Address'),
+                "Start_Date__c"             =>        $attributes['start-date'],
+                "End_Date__c"               =>        $attributes['end-date'],
 
             ];
 
