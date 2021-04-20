@@ -677,4 +677,26 @@ class LeadRelatedDataHelpers
         return $sf_object_id;
     }
 
+    public static function getAssetSubAssetType($parent_kind, $child_kind, $mostParent)
+    {
+
+        if ($mostParent == $parent_kind) {
+
+            if ($child_kind == null) {
+                $asset_type = $parent_kind;
+                $sub_asset_type = null;
+            } else {
+                $asset_type = $child_kind;
+                $sub_asset_type = null;
+            }
+        } else {
+
+            $asset_type = $parent_kind;
+            $sub_asset_type = $child_kind;
+        }
+
+        return [$asset_type, $sub_asset_type];
+    }
+
+
 }

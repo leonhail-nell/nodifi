@@ -38,7 +38,7 @@ public function getExpenseList($expenses, $role_list, $address_list, $levin)
                 "Expense_External_ID__c"            =>          "levin-$levin-Expense1__c-$count",
                 "RecordTypeId"                      =>          Helpers::getRecordTypeId('Expense1__c', $related_kind_name),
                 "Address__c"                        =>          $sf_address_id,
-                "Expense_Type__c"                   =>          $related_kind_name,
+                "Lead_Expense_Type__c"              =>          $related_kind_name,
                 "Application1__c"                   =>          "levin-$levin-Application__c-0",
                 "Payment_Frequency__c"              =>          $attributes['payment-frequency'],
                 "Lead_Expense_Group__c"             =>          $attributes['expense-group'],

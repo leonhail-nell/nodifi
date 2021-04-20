@@ -39,7 +39,7 @@ trait IncomeList
                     
                     $this->count++;
             }
-            
+
             return $incomeList;
             
         }
@@ -51,22 +51,24 @@ trait IncomeList
     {
             
         list($related_kind_name) = Helpers::getParentChildKind($this->resource, $kind);
-        
         $relatedRole = $this->getRelatedRole($accounts);
-
         $sf_address_id = Helpers::getRelatedAddress(null, $this->address_list);
+
+        list($parent_kind, $child_kind) = Helpers::getParentChildKind('Income', $kind);
+        $mostParent = Helpers::getMostParentKindName('Income', $kind);
+        list($asset_type, $sub_asset_type) = Helpers::getAssetSubAssetType($parent_kind, $child_kind, $mostParent);
 
         return [
             "attributes" => [
                 "type" => "Income1__c"
             ],
             "relationships"                         =>      Helpers::getRelFoLinks($relationships,$this->fo_resource),
-            "RecordTypeId"                          =>      Helpers::getRecordTypeId($this->sf_object, $related_kind_name),
-            "Income_Type__c"                        =>      $related_kind_name,
+            "RecordTypeId"                          =>      Helpers::getRecordTypeId($this->sf_object, $mostParent),
+            "Income_Type__c"                        =>      $asset_type,
             "Role__c"                               =>      $relatedRole,
             "Application1__c"                       =>      "levin-".$this->levin."-Application__c-0",
             "Address__c"                            =>      $sf_address_id,
-            "Income_Situation__c"                   =>      $attributes['income-situation'],
+            "Income_Situation__c"                   =>      $attributes['income-situation'] . ' Income',
             "Income_Period__c"                      =>      $attributes['income-period'],
             "Benefit_Amount__c"                     =>      $attributes['benefit-amount'],
             "Lead_Employment_Type__c"               =>      $this->getLeadEmploymentType($kind),
@@ -87,7 +89,7 @@ trait IncomeList
             "Income_Verification_Method__c"         =>      $attributes['income-verification-method'],
             "Investment_Income__c"                  =>      $attributes['investment-income'],
             "Job_Title__c"                          =>      $attributes['job-title'],
-            "Lead_Employment_Situation__c"          =>      $attributes['income-situation'] . 'Income',
+            "Lead_Employment_Situation__c"          =>      $attributes['income-situation'],
             "Nature_of_Business__c"                 =>      $attributes['nature-of-business'],
             "Net_Income__c"                         =>      $attributes['net-income'],
             "Net_Monthly_Amount__c"                 =>      $attributes['net-monthly-amount'],
@@ -126,11 +128,11 @@ trait IncomeList
         }
         
     }
-    
+
     private function getLeadEmploymentType($incomeKindId)
     {
         $loanKindId = $this->loans['relationships']['kind']['data']['id'];
-        
+
         if($loanKindId == "2-5"){
             if($incomeKindId == "12-28" || $incomeKindId == "12-29")
                 return Helpers::getKindName($this->resource, $incomeKindId);
@@ -141,7 +143,6 @@ trait IncomeList
         }
         
     }
-
 
 }
 
