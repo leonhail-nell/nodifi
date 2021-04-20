@@ -52,18 +52,6 @@
 							<td><span class="resource-description">Calculates the application in the backend <b>and</b> includes the calculation in the payload.</span></td>
 							<td><a class="btn btn-tertiary" href="#example-get-2">Go to Example</a></td>
 						</tr>
-						<tr>
-							<td><span class="resource-method">Get</span></td>
-							<td><span class="resource-endpoint"><code>applications?calculate&filter[calculation][primary-applicant-id]=999&include=calculation</code></span></td>
-							<td><span class="resource-description">Calculate the application's data, filter the results by the application's calculated primary applicant's id and includes the calculation in the payload. This works just like any related resource filtering. The <code>[calculations]</code> is the name of the relationship on the requested resource <code>applications</code> and the <code>[primary-applicant-id]</code> is the field on the related resource. Read more about filtering on the <a href="<?php echo url(config('api.docs.path').'/filtering') ?>">filtering</a> page.</span></td>
-							<td><a class="btn btn-tertiary" href="#example-get-3">Go to Example</a></td>
-						</tr>
-						<tr>
-							<td><span class="resource-method">Get</span></td>
-							<td><span class="resource-endpoint"><code>applications?calculate&filter[calculation][loan-amount]=10000&include=calculation</code></span></td>
-							<td><span class="resource-description">Same as above, but this time, filtering the results by the application's calculated loan amount and includes the calculation in the payload.</span></td>
-							<td><a class="btn btn-tertiary" href="#example-get-4">Go to Example</a></td>
-						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -97,38 +85,6 @@
 				<p>Response body:
 
 				@include('api-docs.resources.applications.blade.get-application-calculate-include')
-
-				</p>
-
-			</div>
-			
-			<div class="example" id="example-get-3">
-				<h6><span class="example-method">Get</span> <code>applications?calculate&filter[calculation][primary-applicant-id]=999&include=calculation</code></span></h6>
-				<p>
-
-				Request body: N/A
-
-				<p>Response status: <code>200 OK</code></p>
-
-				<p>Response body:
-
-				@include('api-docs.resources.applications.blade.get-application-calculate-filter-calculations-one')
-
-				</p>
-
-			</div>
-			
-			<div class="example" id="example-get-4">
-				<h6><span class="example-method">Get</span> <code>applications?calculate&filter[calculation][loan-amount]=10000&include=calculation</code></span></h6>
-				<p>
-
-				Request body: N/A
-
-				<p>Response status: <code>200 OK</code></p>
-
-				<p>Response body:
-
-				@include('api-docs.resources.applications.blade.get-application-calculate-filter-calculations-two')
 
 				</p>
 
