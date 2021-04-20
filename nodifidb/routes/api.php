@@ -192,7 +192,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('leads');
                     $relation->hasOne('calculation');
                     $relation->hasOne('quote');
-                })->middleware('resource.calculate', 'generate.bid', 'invite.applicant');
+                })->middleware('generate.bid', 'invite.applicant');
 
 
                 $api->resource('loans')->relationships(function ($relation) {

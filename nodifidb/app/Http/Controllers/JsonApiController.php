@@ -7,10 +7,10 @@ use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
 use App\Nodifi\ValidationEngine\ValidationEngine;
-use App\CalculationEngine\CalculationEngine;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\GreetingService;
 
 class JsonApiController extends JAC
@@ -41,6 +41,7 @@ class JsonApiController extends JAC
 
     // runs this after the record is updated
     protected function updated($record, $request) {
+
         $this->runValidations($record, $request);
     }
 
@@ -51,8 +52,16 @@ class JsonApiController extends JAC
 
     // for fetching of specific record in a resource
     protected function reading($record, $request) {
+
         $this->runValidations($record, $request);
-        $this->runCalculations($record, $request);
+
+        $resource = $request->getResourceType();
+        $calculateService = new CalculateService([
+            'resource' => $resource,
+            'record'   => $record,
+        ]);
+
+        $calculateService->run();
     }
 
     private function runValidations($record, ValidatedRequest $request)
@@ -84,18 +93,6 @@ class JsonApiController extends JAC
         else if ($validate == 'this') {
             ValidationEngine::validateResource($application, $resource, $record->id);
         }
-    }
-
-    private function runCalculations($record, $request)
-    {
-        $calculate = config('models.calculate');
-        $resource = $request->getResourceType();
-
-        $allowedResources = CalculationEngine::getCalculableResources();
-
-        if (!isset($calculate) || !in_array($resource, $allowedResources)) return;
-
-        CalculationEngine::calculateValuesInApplication($record);
     }
 
     private function runRequestValidations($request)
