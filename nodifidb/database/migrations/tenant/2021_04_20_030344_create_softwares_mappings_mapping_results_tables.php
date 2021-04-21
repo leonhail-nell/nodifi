@@ -14,14 +14,14 @@ class CreateSoftwaresMappingsMappingResultsTables extends Migration
     public function up()
     {
         Schema::create('softwares', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->increments('id');
             $table->string('name')->nullable();
             $table->string('description')->nullable();
         });
         
         Schema::create('mappings', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->integer('software_id')->unsigned();
+            $table->string('id', 30)->primary();
+            $table->unsignedInteger('software_id');
             $table->text('method')->nullable();
             $table->string('description')->nullable();
             $table->timestamps();
@@ -31,15 +31,14 @@ class CreateSoftwaresMappingsMappingResultsTables extends Migration
         });
         
         Schema::create('mapping_results', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->integer('application_id')->unsigned();
-            $table->integer('mapping_id')->unsigned();
+            $table->increments('id');
+            $table->unsignedInteger('application_id');
+            $table->string('mapping_id',30)->nullable();
             $table->text('output')->nullable();
             $table->timestamps();
             
             // foreign keys
             $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
-            $table->foreign('mapping_id')->references('id')->on('mappings')->onDelete('cascade');
         });
     }
 
@@ -55,7 +54,7 @@ class CreateSoftwaresMappingsMappingResultsTables extends Migration
         });
         
         Schema::table('mapping_results', function(Blueprint $table) {
-            $table->dropForeign(['application_id','mapping_id']);
+            $table->dropForeign(['application_id']);
         });
         
         Schema::dropIfExists('softwares');
