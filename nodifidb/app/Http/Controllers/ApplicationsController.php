@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Controllers\JsonApiController;
+use App\Nodifi\Services\CalculateService;
 
 class ApplicationsController extends JsonApiController
 {
@@ -18,5 +19,17 @@ class ApplicationsController extends JsonApiController
         }
 
         parent::reading($application, $request);
+    }
+
+    protected function updated($application, $request) {
+
+        parent::updated($application, $request);
+
+        $calculateService = new CalculateService([
+            'resource' => 'applications',
+            'record'   => $application,
+        ]);
+
+        $calculateService->run();
     }
 }

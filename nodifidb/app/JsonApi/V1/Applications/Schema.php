@@ -45,7 +45,7 @@ class Schema extends BaseSchema
             ],
             'calculation' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->calculation;
+                    return $resource->calculation()->first();
                 },
             ],
             'expenses' => [

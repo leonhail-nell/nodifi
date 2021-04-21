@@ -10,7 +10,6 @@ use App\Nodifi\ValidationEngine\ValidationEngine;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\GreetingService;
 
 class JsonApiController extends JAC
@@ -51,16 +50,7 @@ class JsonApiController extends JAC
 
     // for fetching of specific record in a resource
     protected function reading($record, $request) {
-
         $this->runValidations($record, $request);
-
-        $resource = $request->getResourceType();
-        $calculateService = new CalculateService([
-            'resource' => $resource,
-            'record'   => $record,
-        ]);
-
-        $calculateService->run();
     }
 
     private function runValidations($record, ValidatedRequest $request)
