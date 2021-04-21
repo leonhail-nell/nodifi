@@ -5,7 +5,7 @@ use App\Models\Application\Software;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class SoftwaresSeeeder extends Seeder
+class MappingsTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -14,19 +14,23 @@ class SoftwaresSeeeder extends Seeder
      */
     public function run()
     {
-       // truncate the organisations table
+    //    truncate the organisations table
        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-       DB::table('mappings')->truncate();
+       DB::table(Resources::getTable('mappings'))->truncate();
        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
        $records = $this->data();
        
        foreach($records as $record) {
+           
+           $mapping = new Mapping($record);
+           
            $id = explode("-",$record['id']);
            $software = Software::find($id[0]);
            
-           $mapping = Mapping::create($record);
-           $mapping->software()->associate($software)->save();
+           $mapping->software()->associate($software);
+           
+           $mapping->save();
        }
     }
     
@@ -40,12 +44,12 @@ class SoftwaresSeeeder extends Seeder
 	    
         return array(
             [
-                "id"          => "1-1"
+                "id"          => "1-1",
                 "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToLeadData@map",
                 "description" => "Application lead data for Nodifi Salesforce."
             ],
             [
-                "id"          => "1-2"
+                "id"          => "1-2",
                 "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData@map",
                 "description" => "Application related data for Nodifi Salesforce."
             ],

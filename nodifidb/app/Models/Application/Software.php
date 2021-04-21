@@ -6,10 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Software extends Model
 {
+    
+    public $timestamps = false;
+    
     protected $fillable = [
         'name',
         'description'
     ];
+    
+    protected $table = 'softwares';
     
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'software_id';

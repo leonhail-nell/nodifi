@@ -293,6 +293,11 @@ class Application extends Model
     {
         return $this->morphOne(Quote::class, 'quoteable');
     }
+    
+    public function mappingResults()
+    {
+        return $this->hasMany('\App\Models\Application\MappingResult');
+    }
 
     /**
      * Return all members as a Collection (or just those specified in filter)
