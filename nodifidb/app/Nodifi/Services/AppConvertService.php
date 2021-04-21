@@ -9,7 +9,7 @@ use App\Nodifi\Service;
 
 class AppConvertService extends Service
 {
-    protected $paramName = 'convert';
+    protected $name = 'convert';
 
     protected const PART_KIND_IDS_TO_REMOVE = [
         '3-2', // Applicant
@@ -31,7 +31,8 @@ class AppConvertService extends Service
 
     private function setClassVars()
     {
-        $data = $this->data['data'] ?? $this->data;
+        $data = $this->data();
+        $data = $data['data'] ?? $data;
 
         foreach($data as $key => $value)
         {
