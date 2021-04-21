@@ -349,7 +349,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('validations');
                 });
 
-                $api->resource('leads')->relationships(function ($relation) {
+                $api->resource('leads')->controller('LeadsController')->relationships(function ($relation) {
                     $relation->hasOne('application');
                 });
             });
