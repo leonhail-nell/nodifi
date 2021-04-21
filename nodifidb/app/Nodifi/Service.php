@@ -120,6 +120,16 @@ abstract class Service
     }
 
     /**
+     * @param Array<Service>
+     */
+    static function runMany(Array $services) {
+
+        foreach($services as $service) {
+            $service->run();
+        }
+    }
+
+    /**
      * @required in your service implementation. This is where your service logic will be located in.
      */
 	abstract protected function runService();
