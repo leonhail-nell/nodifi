@@ -136,7 +136,7 @@ class Schema extends BaseSchema
             ],
             'quote' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->quote;
+                    return $resource->quote()->first();
                 },
             ],
         ]);
