@@ -64,7 +64,7 @@
 
 				Request body:
 
-				@include('api-docs.resources.applications.blade.patch-application-calculate-request-body')
+				@include('api-docs.resources.applications.blade.empty-attributes-request-body')
 
 				<p>Response status: <code>200 OK</code></p>
 
@@ -82,7 +82,7 @@
 
 				Request body:
 
-				@include('api-docs.resources.applications.blade.patch-application-calculate-request-body')
+				@include('api-docs.resources.applications.blade.empty-attributes-request-body')
 
 				<p>Response status: <code>200 OK</code></p>
 

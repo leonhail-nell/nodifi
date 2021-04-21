@@ -45,16 +45,6 @@
 						</tr>
 
 						<tr>
-							<td><span class="resource-method">Get</span></td>
-							<td><span
-									class="resource-endpoint"><code>quote-settings/{id}?run-quote&include=quote</code></span>
-							</td>
-							<td><span class="resource-description">Runs a quote from the values existing in the quote
-									setting specified by <code>{id}</code>.</span></td>
-							<td><a class="btn btn-tertiary" href="#example-get-quote-setting">Go to Example</a></td>
-						</tr>
-
-						<tr>
 							<td><span class="resource-method">Patch</span></td>
 							<td><span
 									class="resource-endpoint"><code>quote-settings/{id}?run-quote&include=quote</code></span>
@@ -65,12 +55,11 @@
 						</tr>
 
 						<tr>
-							<td><span class="resource-method">Get</span></td>
+							<td><span class="resource-method">Patch</span></td>
 							<td><span
 									class="resource-endpoint"><code>applications/{id}?run-quote&include=quote</code></span>
 							</td>
-							<td><span class="resource-description">Runs a quote from the values existing in the
-									application and supporting FAM records, specified by <code>{id}</code>.</span></td>
+							<td><span class="resource-description">Runs a quote in the applications after its updated as specified by <code>{id}</code>. It gets its values from the application and supporting FAM records.</span></td>
 							<td><a class="btn btn-tertiary" href="#example-get-application">Go to Example</a></td>
 						</tr>
 
@@ -131,35 +120,14 @@
 
 			</div>
 
-			<div class="example" id="example-get-quote-setting">
-				<h6><span class="example-method">Get</span>
-					<code>quote-settings/{id}?run-quote&include=quote</code></span></h6>
-				<p>
-
-					Request body: N/A
-
-				</p>
-
-				<p>Response status: <code>200 OK</code></p>
-
-				<p>Response body:
-
-				<pre>
-					<code>
-@include('api-docs.resources.quotes.blade.from-quote-settings')
-					</code>
-				</pre>
-
-				</p>
-
-			</div>
-
 			<div class="example" id="example-patch-quote-settings">
 				<h6><span class="example-method">Patch</span>
 					<code>quote-settings/{id}?run-quote&include=quote</code></span></h6>
 				<p>
 
-					Request body: N/A
+					Request body:
+
+					@include('api-docs.resources.quote-settings.blade.empty-attributes-request-body')
 
 				</p>
 
@@ -178,11 +146,13 @@
 			</div>
 
 			<div class="example" id="example-get-application">
-				<h6><span class="example-method">Get</span>
+				<h6><span class="example-method">Patch</span>
 					<code>applications/{id}?run-quote&include=quote</code></span></h6>
 				<p>
 
-					Request body: N/A
+					Request body:
+
+					@include('api-docs.resources.applications.blade.empty-attributes-request-body')
 
 				</p>
 
