@@ -49,7 +49,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
 
         // Proxies
-        Route::middleware(['auth.token', 'auth:api'])->group(function() {
+        Route::middleware(['auth.token', 'auth:api', 'nodifi.services'])->group(function() {
 	        if (!Helpers::isCLI())
 	        {
 	            Route::prefix('run')->group(function()
@@ -58,12 +58,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 	                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
 	                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
 	                Route::post('related-data-json', 'Api\Proxies\Leads\LeadRelatedDataApiController@run');
+
+	                Route::post('{serviceName}', 'Api\NodifiServicesController@run');
 	            });
 	        }
         });
     });
 
-    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links'])->group(function() 
+    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links', 'nodifi.services'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -191,7 +193,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('leads');
                     $relation->hasOne('calculation');
                     $relation->hasOne('quote');
-                })->middleware('app.template', 'resource.calculate', 'generate.bid', 'invite.applicant');
+                })->middleware('resource.calculate', 'generate.bid', 'invite.applicant');
 
 
                 $api->resource('loans')->relationships(function ($relation) {

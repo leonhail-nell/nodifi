@@ -19,12 +19,46 @@ class UsersTableSeeder extends UserSeeder
         } else {
 	    
 	        return array(
+		        
 				[
 					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'iselect1.user1',
-					'role_id'  			=> '5-1', // 'registered' role
 					'email'    			=> 'nodifi.iselect1.user1@iselect.com.au',
 					'password' 			=> 'KAxMYb21',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 0,
+					]
+				],
+
+				// internal admin users (for our developers)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'dev.user1',
+					'email'    			=> 'dev.positivegroup@gmail.com',
+					'password' 			=> 'VTm;p<M4yme+',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'dev.user2',
+					'email'    			=> 'dev2.positivegroup@gmail.com',
+					'password' 			=> 'F2MbqXh-0Q^-',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
 				],
 	        );
 	    }

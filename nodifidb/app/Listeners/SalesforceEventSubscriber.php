@@ -5,6 +5,7 @@ namespace App\Listeners;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use Illuminate\Support\Facades\Log;
+use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 
 class SalesforceEventSubscriber implements ShouldQueue
 {
@@ -12,16 +13,21 @@ class SalesforceEventSubscriber implements ShouldQueue
     /**
      * Handle application submitted events.
      */
-    public function sendApplicationToSalesforce($event)
+    public function sendFlowCompletedToSalesforce($event)
     {
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
         $application = $flowStatus->application;
 
-        //call JB process TEMPORARY: logging the application and flow
-        Log::info('LISTEN sendApplicationToSalesforce ',
-        ['application : ' . $application->id,
-        'flow : ' . $flow->slug]);
+        Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
+
+        dispatch(new JitterbitFlowCompleted($application->id));
+    }
+
+    public function sendLeadCreatedToSalesforce($event)
+    {
+        //dispatch jitterbit lead created
+
     }
 
     /**
@@ -34,7 +40,7 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         $events->listen(
             FlowStatusCompleted::class,
-            'App\Listeners\SalesforceEventSubscriber@sendApplicationToSalesforce'
+            'App\Listeners\SalesforceEventSubscriber@sendFlowCompletedToSalesforce'
         );
 
     }

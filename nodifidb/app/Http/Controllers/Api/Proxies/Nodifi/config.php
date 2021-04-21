@@ -271,6 +271,7 @@ $dropdown = [
             "Part-Time" => "Part Time",
             "Self-Employed - Sole-Trader" => "Self Employed - Sole Trader",
             "Self-Employed - Company" => "Self Employed - Company",
+            "Self-Employed - Other" => "Self Employed - Company",
         ],
         "sale_type" => [
             "Sale & Buyback" => "Sale & Buy Back",
