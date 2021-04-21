@@ -22,12 +22,13 @@ use App\Traits\Leads\RoleAddressList;
 use App\Traits\Leads\ReferenceList;
 use App\Traits\Leads\FoLinkList;
 use App\Traits\Leads\LeadData;
+use App\Traits\Leads\OpportunityList;
 
 class LeadRelatedDataApiController extends ApiController
 {
     private $levin, $primary_applicant;
 
-    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList, LeadData;
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList, OpportunityList, LeadData;
 
     public function __construct(Request $request = null)
     {
@@ -109,19 +110,20 @@ class LeadRelatedDataApiController extends ApiController
                     'liabilities' => $liabilityList,
                     'incomes'     => $incomeList];
         $foLinkList = $this->getFoLinkList($foLinks, $levin);
+        $opportunityList = $this->getOpportunityList($loans, $assetList);
 
         $relatedDataJSON = [
 
             ['application'       =>     $application],
             ['roleList'          =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['roleList'])],
-            ['accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList'])],
-            ['opportunityList'   =>     $this->getOpportunityList($loans)],
+            ['accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList'])], 
             ['relationshipList'  =>     $relationshipList],
             ['purchaseList'      =>     $purchaseList],
             ['incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $incomeList))],
             ['expenseList'       =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $expenseList))],
             ['liabilityList'     =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $liabilityList))],
             ['assetList'         =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $assetList))],
+            ['opportunityList'   =>     $opportunityList],
             ['foLinkList'        =>     $foLinkList],
             ['referenceList'     =>     $referenceList],
             ['roleAddressList'   =>     $roleAddressList]
@@ -160,20 +162,6 @@ class LeadRelatedDataApiController extends ApiController
 
     }
 
-    
-    private function getOpportunityList($loans)
-    {
-        return [
-            "opportunity" => [
-                "attributes" => [
-                    "type" => "Opportunity",
-                ],
-                "Has_Investment_Prop__c" => false,
-                "Has_Investment_Prop__c" => false,
-                "Required_Loan_Amount__c" => $loans['attributes']['lead-loan-amount']
-            ]
-        ];
-    }
 
     private function getApplication($calculations, $role_list)
     {
@@ -185,7 +173,8 @@ class LeadRelatedDataApiController extends ApiController
                 "type" => "Application__c"
             ],
             "Application_External_Id__c" => "levin-$this->levin-Application__c-0",
-            "Primary_Applicant__c" => $this->primary_applicant
+            "Primary_Applicant__c" => $this->primary_applicant,
+            "RecordTypeId" => Helpers::getRecordTypeId('Application__c', $calculations['attributes']['application-type'])
 
         ];
 

@@ -47,6 +47,23 @@ trait IncomeList
         
     }
 
+
+    private function getaddressMapping($asset_type, $sf_address_id)
+    {
+        switch ($asset_type) {
+            case 'PAYG Employment':
+                return  ["Employer_Address__c" => $sf_address_id];
+                break;
+            case 'Rental Income':
+                return  ["Investment_Property_Address__c" => $sf_address_id];
+                break;
+            default:
+                return  ["Address__c" => $sf_address_id];
+                break;
+        }
+
+    }
+
     private function getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts)
     {
 
@@ -58,7 +75,7 @@ trait IncomeList
         $mostParent = Helpers::getMostParentKindName('Income', $kind);
         list($asset_type, $sub_asset_type) = Helpers::getAssetSubAssetType($parent_kind, $child_kind, $mostParent);
 
-        return [
+        $income_list = [
             "attributes" => [
                 "type" => "Income1__c"
             ],
@@ -66,8 +83,8 @@ trait IncomeList
             "RecordTypeId"                          =>      Helpers::getRecordTypeId($this->sf_object, $mostParent),
             "Income_Type__c"                        =>      $asset_type,
             "Role__c"                               =>      $relatedRole,
-            "Application1__c"                       =>      "levin-".$this->levin."-Application__c-0",
-            "Address__c"                            =>      $sf_address_id,
+            "Application1__c"                       =>      "levin-".$this->levin."-Application__c-0",    
+            //"Address__c"                            =>      $sf_address_id,
             "Income_Situation__c"                   =>      $attributes['income-situation'] . ' Income',
             "Income_Period__c"                      =>      $attributes['income-period'],
             "Benefit_Amount__c"                     =>      $attributes['benefit-amount'],
@@ -109,6 +126,9 @@ trait IncomeList
             "Income_External_Id__c"                 =>      "levin-".$this->levin."-".$this->sf_object."-".$this->count,
             "h_Auto_Create_FO_Share__c"             =>      true
         ];
+
+        $address = $this->getaddressMapping($asset_type, $sf_address_id);
+        return $income_list += $address;
     }
     
     private function getRelatedRole($accounts)
