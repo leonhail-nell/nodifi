@@ -63,9 +63,7 @@ class SalesforceDataController extends Controller
 
     public static function insertABN($attributes)
     {
-
         $abn = $attributes['abn-number'];
-        
         $query_input_data = array(
             'object' => 'ABN__c',
             'fields_list' => [

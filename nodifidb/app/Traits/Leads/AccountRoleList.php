@@ -7,9 +7,12 @@ use App\Http\Controllers\SalesforceDataController;
 
 trait AccountRoleList
 {
-    private $accounts, $parts, $partition, $levin, $loan_type, $primary_role, $occupancies, $residential_situation;
+    private $accounts, $parts, $partition, 
+    $levin, $loan_type, $primary_role, 
+    $occupancies, $residential_situation, 
+    $primary_person;
 
-    public function getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $residential_situation, $partition, $levin)
+    public function getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $residential_situation, $primary_person, $partition, $levin)
     {
         $this->accounts = $accounts;
         $this->parts = $parts;
@@ -19,6 +22,7 @@ trait AccountRoleList
         $this->primary_role = $primary_role;
         $this->occupancies = $occupancies;
         $this->residential_situation = $residential_situation;
+        $this->primary_person = $primary_person;
 
 
         $count = 0;
@@ -109,6 +113,7 @@ trait AccountRoleList
     {
         $related_kind = $relationships['kind']['data']['id'];
         $account_type = Helpers::getKindName('Business', $related_kind);
+        $salesforce = new SalesforceDataController();
 
         return [
             "attributes" => [
@@ -118,7 +123,7 @@ trait AccountRoleList
             "Name"                              =>      $attributes['business-legal-name'],
             "RecordTypeId"                      =>      Helpers::getRecordTypeId('Account', 'nm: ' . $account_type),
             "Business_Legal_Name__c"            =>      $attributes['business-legal-name'],
-            "ABN__c"                            =>      $attributes['abn-number'],
+            "ABN__c"                            =>      $salesforce->insertABN($attributes),
             "ACN__c"                            =>      $attributes['acn-number'],
             "Business_name__c"                  =>      $attributes['registered-business-name'],
             "Nature_of_Business__c"             =>      $attributes['nature-of-business'],
@@ -151,7 +156,7 @@ trait AccountRoleList
             "Other_Phone__c"                        =>          $attributes['other-phone'],
             "Email__c"                              =>          $attributes['email'],
             "Marital_Status__c"                     =>          $attributes['marital-status'],
-            "Number_of_Dependants__c"               =>          $attributes['number-of-dependants'],
+            "Number_of_Dependants__c"               =>          (empty($attributes['number-of-dependants'])) ? 0 : $attributes['number-of-dependants'],
             "Age_of_Dependants__c"                  =>          $attributes['age-of-dependants'],
             "Partition__c"                          =>          $this->partition,
             "Credit_Status__c"                      =>          $attributes['credit-status'],
@@ -169,7 +174,8 @@ trait AccountRoleList
             "Passport_No__c"                        =>          $attributes['passport-number'],
             "Residential_Situation__c"              =>          $this->residential_situation,
             "Visa_Sub_Class__c"                     =>          Helpers::getVisa($attributes['visa']),
-            "Visa_Expiry_Date__c"                   =>          "",//$visa_expiry_date
+            "Visa_Expiry_Date__c"                   =>          $visa_expiry_date,
+            "Primary_Contact_for_Application__c"    =>          ($this->primary_person == $id) ? true : false
         ];
     }
 

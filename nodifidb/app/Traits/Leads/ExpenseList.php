@@ -20,7 +20,11 @@ public function getExpenseList($expenses, $role_list, $address_list, $levin)
         $attributes = $value['attributes'];
         $relationships = $value['relationships'];
         $related_kind = $relationships['kind']['data']['id'];
-        list($related_kind_name) = Helpers::getParentChildKind('Expense', $related_kind);
+        list($parent_kind, $child_kind) = Helpers::getParentChildKind('Expense', $related_kind);
+
+        $mostParent = Helpers::getMostParentKindName('Asset', $related_kind);
+        list($asset_type, $sub_asset_type) = Helpers::getAssetSubAssetType($parent_kind, $child_kind, $mostParent);
+
         $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
         if (!empty($relationships['address']['data'])) {
@@ -36,9 +40,10 @@ public function getExpenseList($expenses, $role_list, $address_list, $levin)
                 ],
                 "relationships"                     =>          Helpers::getRelFoLinks($relationships,$fo_resource),
                 "Expense_External_ID__c"            =>          "levin-$levin-Expense1__c-$count",
-                "RecordTypeId"                      =>          Helpers::getRecordTypeId('Expense1__c', $related_kind_name),
+                "RecordTypeId"                      =>          Helpers::getRecordTypeId('Expense1__c', $parent_kind),
                 "Address__c"                        =>          $sf_address_id,
-                "Lead_Expense_Type__c"              =>          $related_kind_name,
+                "Lead_Expense_Type__c"              =>          $parent_kind,
+                "Expense_Type__c"                   =>          ($sub_asset_type == "") ? $parent_kind : $sub_asset_type,
                 "Application1__c"                   =>          "levin-$levin-Application__c-0",
                 "Payment_Frequency__c"              =>          $attributes['payment-frequency'],
                 "Lead_Expense_Group__c"             =>          $attributes['expense-group'],

@@ -223,9 +223,9 @@ class LeadRelatedDataHelpers
     public static function transformYesNo($value)
     {
         if ($value == "Yes") {
-            return 'true';
+            return true;
         }else{
-            return 'false';
+            return false;
         }
 
     }
@@ -250,11 +250,15 @@ class LeadRelatedDataHelpers
     }
     
 
-    public static function getRelatedAddress($address_id, $address_list)
+    public static function getRelatedAddress($address_id, $address_list, $loc = null)
     {
         $key = array_search($address_id, array_column($address_list, 'id'));
         
-        if ($key >= 0 && $key != false) {
+        if (is_int($key)) {
+
+            if ($loc) {
+               return $address_list[$key];
+            }
 
             return $address_list[$key]['sf_address_id'];
         }
@@ -634,7 +638,7 @@ class LeadRelatedDataHelpers
             $primaryApplicantId = $calculations['attributes']['primary-applicant-id'];           
             $key = array_search($primaryApplicantId, array_column($people, 'id'));
 
-            if ($key >= 0 || $key != false) {
+            if (is_int($key)) {
                 $primary_person = $people[$key];
             }
         }else{

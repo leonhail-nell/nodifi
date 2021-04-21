@@ -73,10 +73,9 @@ trait LeadData
     {
 
         $salesforce = new SalesforceDataController();
-        $abn = $salesforce->insertABN($attributes);
 
         return [ 
-                'ABN__c'                                =>      $abn,
+                'ABN__c'                                =>      $salesforce->insertABN($attributes),
                 'ACN__c'                                =>      $attributes['acn-number'],
                 'Business_Legal_Name__c'                =>      $attributes['business-legal-name'],
                 'Business_Name__c'                      =>      $attributes['registered-business-name'],
@@ -120,7 +119,7 @@ trait LeadData
             'Primary_Previous_Bankrupt__c'              =>      $attributes['previous-bankrupt'],
             'Primary_Primary_Country_of_Citizenship__c' =>      $attributes['primary-country-of-citizenship'],
             'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
-            'Primary_Visa_Expiry_Date__c'               =>      "",//$visa_expiry_date,
+            'Primary_Visa_Expiry_Date__c'               =>      $visa_expiry_date,
             'Primary_Visa_Sub_Class__c'                 =>      Helpers::getVisa($attributes['visa']),
             'Primary_Purchase_Asset_Type__c'            =>      $this->purchase_list[0]['Asset_Type__c'],
             'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'],

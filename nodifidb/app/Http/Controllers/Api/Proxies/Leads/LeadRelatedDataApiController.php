@@ -42,15 +42,15 @@ class LeadRelatedDataApiController extends ApiController
 
         /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
 
-        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\commercial-company-guarantor.json";
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\application_117.json";
+        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\chris_1.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\commercial-company-guarantor.json";
 
         $json = json_decode(file_get_contents($fullPath), true);
 
         $application_id = 177; //temporary
         $json = $json;
-        $channel = Helpers::getChannel();
-        $partition = Helpers::getPartition($channel);
+        $channel = "NODIFI";//Helpers::getChannel();
+        $partition = "Nodifi";//Helpers::getPartition($channel);
         $levin = time();
 
         
@@ -88,9 +88,12 @@ class LeadRelatedDataApiController extends ApiController
         
         //accounts, roles, addresses
         $addressList = $this->getAdressList($addresses);
-        $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $partition, $levin);
+        $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $primary_person['id'], $partition, $levin);
         $relationshipList = $this->getRelationshipList($accounts, $people, $calculations, $parts, $partition, $levin, $accountRoleList['roleList'], $calculations);
-        $roleAddressList = $this->getRoleAddressList($occupancies, $addressList, $accountRoleList['roleList'], $levin);
+        $roleAddressList = $this->getRoleAddressList($accounts, $occupancies, $addressList, $accountRoleList['roleList'], $levin);
+       
+        
+
         $application = $this->getApplication($calculations, $accountRoleList);
 
         //financial objects
@@ -112,7 +115,7 @@ class LeadRelatedDataApiController extends ApiController
             ['application'       =>     $application],
             ['roleList'          =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['roleList'])],
             ['accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList'])],
-            ['opportunityList'   =>     $this->getOpporunityList()],
+            ['opportunityList'   =>     $this->getOpportunityList($loans)],
             ['relationshipList'  =>     $relationshipList],
             ['purchaseList'      =>     $purchaseList],
             ['incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $incomeList))],
@@ -124,7 +127,6 @@ class LeadRelatedDataApiController extends ApiController
             ['roleAddressList'   =>     $roleAddressList]
             
         ];
-
         
         $leadDataJSON = $this->getLeadData($accounts, $primary_person, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
 
@@ -159,7 +161,7 @@ class LeadRelatedDataApiController extends ApiController
     }
 
     
-    private function getOpporunityList()
+    private function getOpportunityList($loans)
     {
         return [
             "opportunity" => [
@@ -167,7 +169,8 @@ class LeadRelatedDataApiController extends ApiController
                     "type" => "Opportunity",
                 ],
                 "Has_Investment_Prop__c" => false,
-                "Has_Owner_Occupied__c" => false
+                "Has_Investment_Prop__c" => false,
+                "Required_Loan_Amount__c" => $loans['attributes']['lead-loan-amount']
             ]
         ];
     }

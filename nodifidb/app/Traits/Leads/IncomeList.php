@@ -35,7 +35,7 @@ trait IncomeList
                         $address_id  = $relationships['address']['data']['id'];
                     }
 
-                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $relationships, $kind, $accounts);
+                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts);
                     
                     $this->count++;
             }
@@ -47,12 +47,12 @@ trait IncomeList
         
     }
 
-    private function getIncomeMapping($attributes, $relationships, $kind, $accounts)
+    private function getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts)
     {
-            
-        list($related_kind_name) = Helpers::getParentChildKind($this->resource, $kind);
+
         $relatedRole = $this->getRelatedRole($accounts);
-        $sf_address_id = Helpers::getRelatedAddress(null, $this->address_list);
+        $sf_address_id = Helpers::getRelatedAddress($address_id, $this->address_list);
+
 
         list($parent_kind, $child_kind) = Helpers::getParentChildKind('Income', $kind);
         $mostParent = Helpers::getMostParentKindName('Income', $kind);
