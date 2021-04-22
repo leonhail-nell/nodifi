@@ -28,6 +28,7 @@ trait LeadData
 
         $lead_data = $this->getLoansLeadMapping($loans);
 
+
         foreach ($accounts as $key => $value) {
 
             $attributes = $value['attributes'];
@@ -62,8 +63,23 @@ trait LeadData
         if (!empty($business)) {
             $lead_data = $lead_data += $business;
         }
+
+        //get introducer
+        $intoducer_email = "tran.zha@loanmarket.com.au";//"john@motorhut.com.au"; // sample email only
+        $introducer = Helpers::getIntroducer($intoducer_email);
+
+        if (is_array($introducer)) {
+            $lead_data += $introducer;
+        }
+
+        //get broker support
+        $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
+        $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
+
+        if (is_array($introducer_support)) {
+            $lead_data += $introducer_support;
+        }
         
-        // dd($lead_data);
         return $lead_data;
 
     }

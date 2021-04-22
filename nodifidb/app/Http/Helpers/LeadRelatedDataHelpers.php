@@ -4,6 +4,7 @@ namespace App\Http\Helpers;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\SalesforceDataController;
 
 
 class LeadRelatedDataHelpers
@@ -702,5 +703,34 @@ class LeadRelatedDataHelpers
         return [$asset_type, $sub_asset_type];
     }
 
+    public static function getIntroducer($email, $isSupport = false)
+    {
+
+        $salesforce = new SalesforceDataController();
+        $broker = $salesforce->fetchBrokerContactById($email);
+        
+        if ($broker != null) {
+
+            if ($isSupport) {
+
+                return [
+                    "Introducer_Support__c"  => $broker[0]->Id,
+                ];
+
+            } else {
+
+                $parent_partner = "";
+                if(isset($broker[0]->Partner__r->Partner_Parent__c)){
+                    $parent_partner = $broker[0]->Partner__r->Partner_Parent__c;
+                }
+
+                return [
+                    "Introducer__c"       => $broker[0]->Id,
+                    "Referral_Partner__c" => $broker[0]->Partner__c,
+                    "Partner_Group__c"    => $parent_partner,
+                ];
+            }
+        }
+    }
 
 }

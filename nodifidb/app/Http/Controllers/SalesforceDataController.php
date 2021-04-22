@@ -181,6 +181,7 @@ class SalesforceDataController extends Controller
                 'phone' => 'Contact_Other_Phone1__c',
                 'mobile' => 'Contact_Mobile1__c',
                 'sf_partner_id' => 'Partner__c',
+                'parent_partner_id' => 'Partner__r.Partner_Parent__c'
             ];
     }
 
