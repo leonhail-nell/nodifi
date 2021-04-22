@@ -95,6 +95,7 @@ class Application extends Model
             'leads'          => null,
             'calculation'    => null,
             'quote'          => null,
+            'mappingResults' => 'mapping-results',
         ];
     }
 

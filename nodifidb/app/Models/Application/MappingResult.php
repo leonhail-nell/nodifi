@@ -55,7 +55,7 @@ class MappingResult extends Model
         return $this->belongsTo('\App\Models\Application\Application');
     }
     
-    public function mappings()
+    public function mapping()
     {
         return $this->belongsTo('\App\Models\Application\Mapping');
     }

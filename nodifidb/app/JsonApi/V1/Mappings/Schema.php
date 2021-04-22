@@ -18,7 +18,6 @@ class Schema extends BaseSchema
                     return $resource->software;
                 },
             ],
-            [
             'mapping-results' => [
                 self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,

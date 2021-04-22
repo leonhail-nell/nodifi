@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Nodifi\Service;
+use App\Nodifi\Services\MappingService;
 use Closure;
 
 class NodifiServices
@@ -17,6 +18,9 @@ class NodifiServices
     public function handle($request, Closure $next)
     {
         Service::$queryParams = $request->query();
+        
+        $mappinggService = new MappingService($request->route('record'));
+        $mappinggService->run();
 
         return $next($request);
     }
