@@ -75,6 +75,11 @@ return [
             'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com'),
             'name' => env('MAIL_FROM_NAME', 'Nodifi'),  
         ],
+        
+        'iselect1' => [
+            'address' => env('MAIL_FROM_IS1_ADDRESS', 'iselect1@nodifi.com'),
+            'name' => env('MAIL_FROM_IS1_NAME', 'iSelect1'),
+        ],
        
     ],
     
