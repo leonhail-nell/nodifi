@@ -35,6 +35,13 @@ class Permission extends Model
         'updated_at' => 'datetime',
     ];
 
+    public const HTTP_METHOD_ACTIONS = [
+        'post'   => 'create',
+        'get'    => 'read',
+        'patch'  => 'update',
+        'delete' => 'delete',
+    ];
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'permission_id';
 
