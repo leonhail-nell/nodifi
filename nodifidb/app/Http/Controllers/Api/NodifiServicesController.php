@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Nodifi\Service;
+use Exception;
+use Illuminate\Http\Request;
+
+class NodifiServicesController extends Controller
+{
+    private const SERVICES_PATH = 'App\Nodifi\Services\\';
+
+    // * Add your class services here
+    private const ROUTE_SERVICES = [
+        'GreetingService',
+        //'AppConvertService', // Add when AppConvertService is Deployed
+    ];
+
+    public function run(Request $request, $serviceName)
+    {
+        Service::$routeName = $serviceName;
+
+        foreach(self::ROUTE_SERVICES as $serviceClass)
+        {
+            $serviceClass = self::SERVICES_PATH . $serviceClass;
+
+            if ( !class_exists($serviceClass) ) throw new Exception("$serviceClass does not exist.");
+
+            $data = $request->input();
+            $service = new $serviceClass($data, false);
+
+            if ($service->run()) {
+                return;
+            }
+        }
+
+        abort(404, "Service $serviceName not found. It may not yet be implemented for the route service.");
+    }
+}

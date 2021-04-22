@@ -6,17 +6,11 @@ use Neomerx\JsonApi\Exceptions\JsonApiException;
 use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
 use CloudCreativity\LaravelJsonApi\Document\Error;
 use CloudCreativity\LaravelJsonApi\Http\Requests\ValidatedRequest;
-use App\Http\Helpers\RouteHelpers;
 use App\Nodifi\ValidationEngine\ValidationEngine;
-use App\CalculationEngine\CalculationEngine;
-use App\Events\Application\Created;
-use App\Events\Application\Submitted;
-use CloudCreativity\LaravelJsonApi\Http\Requests\CreateResource;
-use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
-use CloudCreativity\LaravelJsonApi\Http\Requests\UpdateResource;
+use App\Nodifi\Services\GreetingService;
 
 class JsonApiController extends JAC
 {
@@ -49,10 +43,14 @@ class JsonApiController extends JAC
         $this->runValidations($record, $request);
     }
 
+    protected function searching($request) {
+        $greetingService = new GreetingService('Hello');
+        $greetingService->run();
+    }
+
     // for fetching of specific record in a resource
     protected function reading($record, $request) {
         $this->runValidations($record, $request);
-        $this->runCalculations($record, $request);
     }
 
     private function runValidations($record, ValidatedRequest $request)
@@ -84,18 +82,6 @@ class JsonApiController extends JAC
         else if ($validate == 'this') {
             ValidationEngine::validateResource($application, $resource, $record->id);
         }
-    }
-
-    private function runCalculations($record, $request)
-    {
-        $calculate = config('models.calculate');
-        $resource = $request->getResourceType();
-
-        $allowedResources = CalculationEngine::getCalculableResources();
-
-        if (!isset($calculate) || !in_array($resource, $allowedResources)) return;
-
-        CalculationEngine::calculateValuesInApplication($record);
     }
 
     private function runRequestValidations($request)
