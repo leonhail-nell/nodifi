@@ -43,7 +43,7 @@ class BaseValidators extends AbstractValidators
     protected $queryRules = [];
 
     // - source: https://laravel-json-api.readthedocs.io/en/latest/basics/validators/ [Disabling or Customising Existing Values]
-    protected $validateExisting = false;
+    // protected $validateExisting = false;
 
     /**
      * Get resource validation rules.
