@@ -92,34 +92,6 @@ class ApplicationToLeadData extends ApiController
         
         return json_encode($leadDataJSON);
 
-        // $leadData = [
-
-        //     'Lead_Data__c'         =>   json_encode($leadDataJSON),
-        //     'Lead_Related_Data__c' =>   json_encode($relatedDataJSON),
-
-        // ];
-
-        // $salesforce = new SalesforceDataController();
-        // $sf_object_id = $salesforce->insertLead($leadDataJSON += $leadData, $application_id);
-
-        // if (is_array($sf_object_id)) {
-            
-        //     $message = [
-        //         "Success" => false,
-        //         "Error Message" => $sf_object_id['message']
-        //     ];
-
-        // } else {
-            
-        //     $message = [
-        //         "Success" => true,
-        //         "Salesforce Lead Id" => $sf_object_id
-        //     ];
-            
-        // }
-
-        // return response()->json($message);
-
     }
 
 }
