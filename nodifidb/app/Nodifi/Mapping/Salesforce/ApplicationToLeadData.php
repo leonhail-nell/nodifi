@@ -122,33 +122,4 @@ class ApplicationToLeadData extends ApiController
 
     }
 
-    
-    private function getOpporunityList()
-    {
-        return [
-            "opportunity" => [
-                "attributes" => [
-                    "type" => "Opportunity",
-                ],
-                "Has_Investment_Prop__c" => false,
-                "Has_Owner_Occupied__c" => false
-            ]
-        ];
-    }
-
-    private function getApplication($calculations, $role_list)
-    {
-        $primary_account_id = Helpers::getPrimaryRole($calculations, $role_list['roleList']);
-        $this->primary_applicant = Helpers::getPrimaryApplicantName($role_list['accountList'], $primary_account_id['Account__c']);
-
-        return [
-            "attributes" => [
-                "type" => "Application__c"
-            ],
-            "Application_External_Id__c" => "levin-$this->levin-Application__c-0",
-            "Primary_Applicant__c" => $this->primary_applicant
-
-        ];
-
-    }
 }
