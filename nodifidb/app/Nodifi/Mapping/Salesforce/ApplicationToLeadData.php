@@ -10,24 +10,14 @@ use GuzzleHttp\Client;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\DataHelpers;
 
-use App\Traits\Leads\AccountRoleList;
 use App\Traits\Leads\PurchaseList;
-use App\Traits\Leads\RelationshipList;
-use App\Traits\Leads\ExpenseList;
-use App\Traits\Leads\LiabilityList;
-use App\Traits\Leads\IncomeList;
-use App\Traits\Leads\AssetList;
-use App\Traits\Leads\AddressList;
-use App\Traits\Leads\RoleAddressList;
-use App\Traits\Leads\ReferenceList;
-use App\Traits\Leads\FoLinkList;
 use App\Traits\Leads\LeadData;
 
 class ApplicationToLeadData extends ApiController
 {
     private $levin, $primary_applicant;
 
-    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList, LeadData;
+    use PurchaseList, LeadData;
 
     public function __construct(Request $request = null)
     {
