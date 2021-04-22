@@ -7,7 +7,7 @@
 	$accent = '#685bc7';
 
 
-	if($body['tenant'] == 'iselect'){
+	if($body['tenant'] == 'iselect1'){
 
 		$primary = '#ff7f00';
 		$secondary = '#464646';
