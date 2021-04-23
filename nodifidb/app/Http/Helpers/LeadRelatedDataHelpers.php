@@ -4,6 +4,7 @@ namespace App\Http\Helpers;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\SalesforceDataController;
 
 
 class LeadRelatedDataHelpers
@@ -675,5 +676,58 @@ class LeadRelatedDataHelpers
         
         return $sf_object_id;
     }
+    
+    public static function getAddressList($addresses)
+    {
+
+        // get the address data
+        foreach($addresses as $key => $value){
+
+            $attributes = $value['attributes'];
+            $relationships = $value['relationships'];
+
+            foreach($attributes as $k => $at){
+
+                $ky = str_replace("-", "_", $k);
+                $addresses_arr[$ky] = $at;
+                
+            }
+
+            $salesforce = new SalesforceDataController();
+            $sf_address_id = $salesforce::fetchAddress($addresses_arr);
+            
+            if (empty($sf_address_id)){
+
+                Log::info('Create Address in Salesforce for Application : ' . $relationships['application']['data']['id']);
+                Log::info('Address ID : ' . $value['id']);
+
+                $sf_address_id = $salesforce::insertAddress($addresses_arr);
+            }
+
+            $address_list[] = [ 'id'            =>   $value['id'] , 
+                                'sf_address_id' =>   ($sf_address_id != null) ? $sf_address_id[0]->Id : null,
+                                // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data']) 
+            ];
+
+        }
+
+
+        return $address_list;
+
+    }
+
+    // private function flatOccupancies($occupancies)
+    // {
+    //     if ($occupancies) {
+    //         $array = array_map(function ($arr) {
+    //             return $arr['id'];
+    //         }, $occupancies);
+
+    //         return $array;
+    //     }
+      
+    //     return null;
+        
+    // }
 
 }

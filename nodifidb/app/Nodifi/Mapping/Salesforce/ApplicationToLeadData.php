@@ -13,72 +13,29 @@ use App\Http\Helpers\DataHelpers;
 use App\Traits\Leads\PurchaseList;
 use App\Traits\Leads\LeadData;
 
-class ApplicationToLeadData extends ApiController
+class ApplicationToLeadData extends ApplicationData
 {
     private $levin, $primary_applicant;
 
     use PurchaseList, LeadData;
 
-    public function __construct(Request $request = null)
+    public function mapData()
     {
-        $this->apiRouteNOD = 'applications/177?calculate&include=parts,loan,businesses,people,references,purchases,assets,liabilities,expenses,incomes,occupancies,addresses,calculation,box';
-       
-        parent::__construct($request);
-    }
-
-    public function map()
-    {
-        //$this->datAPICall();
-
-        /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
-
-        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-individual.json";
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\application_117.json";
-
-        $json = json_decode(file_get_contents($fullPath), true);
-
-        $application_id = 177; //temporary
-        $json = $json;
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
         $levin = time();
-
-        
-        foreach ($json['included'] as $key => $value) {
-
-            switch($value['type']){
-                
-                case 'businesses':
-                case 'people':
-                    $accounts[] = $value;
-                    if ($value['type'] == 'people') {
-                        $people[] = $value;
-                    }
-                    break;
-                case 'calculations':
-                case 'loans':
-                    ${$value['type']} = $value;
-                    break;
-                    
-                default:
-                    ${$value['type']}[] = $value;
-                    break;
-                    
-            }
-            
-        }
+        $data = $this->data();
 
         //initialize variables for all objects
-        $loan_type = Helpers::getLoanType($loans);
-        $primary_role = Helpers::getPrimaryRole($calculations, $accounts);
-        $primary_person = Helpers::getLeadPrimaryPerson($calculations, $people);
+        $primary_role = Helpers::getPrimaryRole($data['calculations'], $data['accounts']);
+        $primary_person = Helpers::getLeadPrimaryPerson($data['calculations'], $data['people']);
 
         //occupancy of primary person
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses, $primary_person['id']);
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($data['occupancies'], $data['addresses'], $primary_person['id']);
         
-        $purchaseList = $this->getPurchaseList($purchases,$levin);
+        $purchaseList = $this->getPurchaseList($data['purchases'],$levin);
         
-        $leadDataJSON = $this->getLeadData($accounts, $primary_person, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
+        $leadDataJSON = $this->getLeadData($data['accounts'], $primary_person, $data['incomes'], $primary_role, $data['loans'], $data['calculations'], $data['boxes'], $current_address, $purchaseList, $data['addresses'], $data['occupancies'], $partition, $channel);
         
         return json_encode($leadDataJSON);
 
