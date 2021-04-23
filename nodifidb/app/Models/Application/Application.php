@@ -717,9 +717,9 @@ class Application extends Model
         //  * note:
         //  * * Get all guest app regardless of app group (since guest users don't have groups)
         //  */
-        // if (is_null($authUser) && $hasBasePermission('read', 'guest')) {
-        //     $appIds = self::whereDoesntHave('users')->pluck('id')->toArray();
-        // }
+        if (is_null($authUser) && $hasBasePermission('read', 'guest')) {
+            $appIds = self::whereDoesntHave('users')->pluck('id')->toArray();
+        }
         // else
         if ($authUser)
         {
@@ -746,12 +746,12 @@ class Application extends Model
 
                 $appIds = array_merge($creatorApps, $userApps);
 
-                // if ($authUser->canRead('guest', self::TYPE))
-                // {
-                //     $guestApps = self::whereDoesntHave('users')->pluck('id')->toArray();
+                if ($authUser->canRead('guest', self::TYPE))
+                {
+                    $guestApps = self::whereDoesntHave('users')->pluck('id')->toArray();
 
-                //     $appIds = array_merge($appIds, $guestApps);
-                // }
+                    $appIds = array_merge($appIds, $guestApps);
+                }
             }
         }
 
