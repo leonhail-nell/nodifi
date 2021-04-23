@@ -242,6 +242,11 @@ class BaseData
 			'description' => "B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
 			'config' => 'b2c/b2c-commercial-individual-funding.json',
 		],
+		[
+			'slug' => 'paul-test-7',
+			'description' => "NEW Online Loans Theme. B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator2. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1).",
+			'config' => 'test/paul-test-7.json',
+		],
 	];
 
 	public static function flows()

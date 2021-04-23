@@ -49,7 +49,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
 
         // Proxies
-        Route::middleware(['auth.token', 'auth:api'])->group(function() {
+        Route::middleware(['auth.token', 'auth:api', 'nodifi.services'])->group(function() {
 	        if (!Helpers::isCLI())
 	        {
 	            Route::prefix('run')->group(function()
@@ -57,12 +57,20 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 	                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
 	                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
 	                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
+
+	                Route::post('{serviceName}', 'Api\NodifiServicesController@run');
 	            });
 	        }
         });
     });
 
-    Route::middleware(['auth.token', 'application.id', 'users.me', 'guest.app.validation', 'resource.links'])->group(function()
+
+	// Dave Note: I'm temporarilly disabling the guest middleware until we resolve it in full
+	
+	// Route::middleware(['auth.token', 'application.id', 'users.me', 'guest.app.validation', 'resource.links', 'nodifi.services'])->group(function()
+    
+    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links', 'nodifi.services'])->group(function()
+    
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -190,7 +198,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('leads');
                     $relation->hasOne('calculation');
                     $relation->hasOne('quote');
-                })->middleware('app.template', 'resource.calculate', 'generate.bid', 'invite.applicant');
+                })->middleware('generate.bid', 'invite.applicant');
 
 
                 $api->resource('loans')->relationships(function ($relation) {
@@ -347,9 +355,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('validations');
                 });
 
-                $api->resource('leads')->relationships(function ($relation) {
+                $api->resource('leads')->controller('LeadsController')->relationships(function ($relation) {
                     $relation->hasOne('application');
-                })->middleware('lead.expand');;
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------

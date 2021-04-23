@@ -1118,5 +1118,125 @@ return array(
         'data' => [
             'rule' => 'nullable',
         ]
+    ],
+    [
+        'id'        => '94',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-1', // active
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '95',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-4', // amount_required
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '96',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-6', // balloon_requested
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '97',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-13', // trade_low
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '98',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-14', // trade_value
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '99',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-15', // retail_value
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '100',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-24', // vehicle_purchase_price
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '101',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-25', // deposit
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '102',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-27', // payout_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
+    ],
+    [
+        'id'        => '103',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-47', // date_of_birth
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ]
     ]
 );
