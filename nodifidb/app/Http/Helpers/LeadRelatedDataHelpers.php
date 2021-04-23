@@ -253,15 +253,18 @@ class LeadRelatedDataHelpers
 
     public static function getRelatedAddress($address_id, $address_list, $loc = null)
     {
-        $key = array_search($address_id, array_column($address_list, 'id'));
-        
-        if (is_int($key)) {
+        if ($address_list) {
+            
+            $key = array_search($address_id, array_column($address_list, 'id'));
 
-            if ($loc) {
-               return $address_list[$key];
+            if (is_int($key)) {
+
+                if ($loc) {
+                    return $address_list[$key];
+                }
+
+                return $address_list[$key]['sf_address_id'];
             }
-
-            return $address_list[$key]['sf_address_id'];
         }
        
         return null;
@@ -444,6 +447,7 @@ class LeadRelatedDataHelpers
         //Logic need to resolve: if occupancy has no relationship with business (primary applicant),
         //how to know the primary occupancy if Joint account?
         //I might need to change the logic of this tomorrow
+        $current_address = "";
 
         foreach ($occupancies as $key => $value) {
             $attributes = $value['attributes'];
@@ -458,8 +462,11 @@ class LeadRelatedDataHelpers
                     $address = $relationships['address'];
                     $current_occupancy = $attributes;
 
-                    $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
-                    $current_address = $addresses[$key]['attributes'];
+                    if (is_array($addresses)) {
+                        $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
+                        $current_address = $addresses[$key]['attributes'];
+                    }
+
 
                 }
 

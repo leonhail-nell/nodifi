@@ -11,15 +11,17 @@ trait OpportunityList
         $has_owner_occupied = false;
         $has_investment_prop = false;
 
-        foreach ($asset_list as $key => $value) {
-            if ($value['Asset_Type__c'] == 'Owner Occupied') {
-                $has_owner_occupied = true;
-            }
-            if ($value['Asset_Type__c'] == 'Investment Property') {
-                $has_investment_prop = true;
+        if ($asset_list) {
+            foreach ($asset_list as $key => $value) {
+                if ($value['Asset_Type__c'] == 'Owner Occupied') {
+                    $has_owner_occupied = true;
+                }
+                if ($value['Asset_Type__c'] == 'Investment Property') {
+                    $has_investment_prop = true;
+                }
             }
         }
-
+        
         return [$has_owner_occupied, $has_investment_prop];
     }
 

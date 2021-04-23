@@ -121,7 +121,7 @@ trait LeadData
             'LastName'                                  =>      $attributes['last-name'],
             'MiddleName'                                =>      $attributes['middle-name'],
             'MobilePhone'                               =>      $attributes['mobile-phone'],
-            'Box_Folder_ID__c'                          =>      $this->boxes[0]['attributes']['folder'],
+            'Box_Folder_ID__c'                          =>      isset($this->boxes[0]['attributes']['folder']) ? $this->boxes[0]['attributes']['folder'] : null,
             'Primary_Age_of_Dependants__c'              =>      $attributes['age-of-dependants'],
             'Primary_Bankruptcy_Status__c'              =>      $attributes['bankruptcy-status'],
             'Primary_Birthdate__c'                      =>      $attributes['date-of-birth'],
@@ -216,13 +216,12 @@ trait LeadData
 
     private function setLocation($current_address, $person_id, $occupancies = null, $addresses = null)
     {
-        if (empty($current_address)) {
+        if (!empty($current_address)) {
             list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
+            return Helpers::getLocation($current_address);
         }
-   
-        $loc = Helpers::getLocation($current_address);
-        
-        return $loc;
+
+        return null;
     }
 
     private function getLeadLoanType($loans)

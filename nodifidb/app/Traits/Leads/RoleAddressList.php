@@ -9,10 +9,11 @@ trait RoleAddressList
     private $levin;
     public function getRoleAddressList($businesses,$occupancies, $address_list, $role_list, $levin)
     {
+
         $this->levin = $levin;
 
         $count = 0;
-        $sf_address_id = "";
+        $sf_address = "";
         $role = "";
         foreach ($occupancies as $key => $value) {
 
@@ -54,6 +55,7 @@ trait RoleAddressList
 
         $role = "";
         $role_address_business_list = array();
+        $sf_address = "";
 
         foreach ($businesses as $key => $val) {
 

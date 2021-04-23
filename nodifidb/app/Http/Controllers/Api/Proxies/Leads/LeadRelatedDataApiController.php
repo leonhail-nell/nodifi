@@ -43,8 +43,8 @@ class LeadRelatedDataApiController extends ApiController
 
         /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
 
-        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\chris_1.json";
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\commercial-company-guarantor.json";
+        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\commercial-company-guarantor.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\ol-ub.json";
 
         $json = json_decode(file_get_contents($fullPath), true);
 
@@ -92,8 +92,7 @@ class LeadRelatedDataApiController extends ApiController
         $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $primary_person['id'], $partition, $levin);
         $relationshipList = $this->getRelationshipList($accounts, $people, $calculations, $parts, $partition, $levin, $accountRoleList['roleList'], $calculations);
         $roleAddressList = $this->getRoleAddressList($accounts, $occupancies, $addressList, $accountRoleList['roleList'], $levin);
-       
-        
+
 
         $application = $this->getApplication($calculations, $accountRoleList);
 
@@ -119,7 +118,7 @@ class LeadRelatedDataApiController extends ApiController
             ['accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList'])], 
             ['relationshipList'  =>     $relationshipList],
             ['purchaseList'      =>     $purchaseList],
-            ['incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $incomeList))],
+            ['incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray(['relationships', 'Estimated_Term_in_Months', 'Estimated_Gap_Before_Weeks'], $incomeList))],
             ['expenseList'       =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $expenseList))],
             ['liabilityList'     =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $liabilityList))],
             ['assetList'         =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $assetList))],
@@ -140,7 +139,7 @@ class LeadRelatedDataApiController extends ApiController
         ];
 
         $salesforce = new SalesforceDataController();
-        $sf_object_id = $salesforce->insertLead($leadDataJSON += $leadData, $application_id);
+        $sf_object_id = $salesforce->insertSalesforceObj('Lead',$leadDataJSON += $leadData, $application_id);
 
         if (is_array($sf_object_id)) {
             

@@ -124,7 +124,9 @@ trait IncomeList
             "Start_Date__c"                         =>      $attributes['start-date'],
             "Work_Allowance_net_monthly__c"         =>      $attributes['work-allowance-net-monthly'],
             "Income_External_Id__c"                 =>      "levin-".$this->levin."-".$this->sf_object."-".$this->count,
-            "h_Auto_Create_FO_Share__c"             =>      true
+            "h_Auto_Create_FO_Share__c"             =>      true,
+            "Estimated_Term_in_Months"              =>      $attributes['estimated-term-in-months'],
+            "Estimated_Gap_Before_Weeks"            =>      $attributes['estimated-gap-before-in-weeks'],
         ];
 
         $address = $this->getaddressMapping($asset_type, $sf_address_id);
