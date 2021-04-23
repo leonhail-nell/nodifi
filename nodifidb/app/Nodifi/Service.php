@@ -3,9 +3,12 @@
 namespace App\Nodifi;
 
 use Exception;
+use Illuminate\Support\Str;
 
 abstract class Service
 {
+    private const SERVICES_PATH = '\App\Nodifi\Services\\';
+
     /**
      * @type Array
      *
@@ -42,10 +45,27 @@ abstract class Service
      */
     protected $name = null;
 
+    protected $forbiddenHttpMethods = ['get'];
+
     public function __construct($data, $isQueryService = true) {
 
         $this->data = $data;
         $this->isQueryService = $isQueryService;
+    }
+
+    static function list() {
+
+        $classFiles = glob(base_path() . self::SERVICES_PATH . '*');
+
+        $classes = array_map(function($file) {
+
+            $class = self::SERVICES_PATH . Str::before(Str::afterLast($file, '\\'), '.php');
+
+            return new $class([]);
+
+        }, $classFiles);
+
+        return $classes;
     }
 
     // * get your service data through this function
@@ -57,7 +77,7 @@ abstract class Service
 
         if ( !isset($this->name) ) throw new Exception("Service Name not set in your Service Class.");
 
-        return $this->isQueryService() ? self::PARAM_PREFIX . $this->name : $this->name; // todo: use this in API refactoring
+        return $this->isQueryService() ? self::PARAM_PREFIX . $this->name : $this->name;
     }
 
     // * Gets the query param's value. Not found will return -> null
@@ -100,7 +120,18 @@ abstract class Service
         return $this->isQueryService;
     }
 
-    private function cannotRun() {
+    public function forbiddenHttpMethods() {
+        return $this->forbiddenHttpMethods;
+    }
+
+    public function isMethodForbidden($method)
+    {
+        $isForbidden = in_array(strtolower($method), $this->forbiddenHttpMethods());
+
+        return $this->isQueryService() && $isForbidden;
+    }
+
+    public function cannotRun() {
 
         // * DOES NOT run service if it is a Query Service and doesn't have the Service's Query Param i.e. $this->paramName
         $queryServiceValidation = !array_key_exists($this->name(), self::$queryParams);

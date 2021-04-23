@@ -8,10 +8,14 @@ class GreetingService extends Service
 {
     protected $name = 'greet';
 
+    private function isNotLocalEnv() {
+        return config('app.env') != 'local';
+    }
+
     // * Query
     // protected function runService()
     // {
-        // if (config('app.env') != 'local') return;
+        // if ($this->isNotLocalEnv()) return;
 
     //     $greeting = $this->data();
     //     $name = $this->paramValue() ?? 'there';
@@ -22,7 +26,7 @@ class GreetingService extends Service
     // * Route
     // protected function runService()
     // {
-    //     if (config('app.env') != 'local') return;
+    //     if ($this->isNotLocalEnv()) return;
 
     //     $data = $this->data();
 
@@ -35,7 +39,7 @@ class GreetingService extends Service
     // * Both Query and Route
     protected function runService() {
 
-        if (config('app.env') != 'local') return;
+        if ($this->isNotLocalEnv()) return;
 
         if ($this->isQueryService()) {
             $this->runQueryService();
