@@ -5,14 +5,13 @@ namespace App\Http\Middleware;
 use Closure;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\DataHelpers as helper;
-use CloudCreativity\LaravelJsonApi\Client\GuzzleClient;
-use GuzzleHttp\RedirectMiddleware;
 use Illuminate\Support\Str;
+
 
 class WildcardInclude
 {
     /**
-     * @param  \Illuminate\Http\Reqadadauest  $request
+     * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next
      * @return mixed
      */
@@ -37,7 +36,8 @@ class WildcardInclude
             }
 
             $url = str_replace("include=%2A", "include=$includeStr", $requestFullUrl);
-            return redirect($url, 201, ['Accept' => 'application/json']);
+
+            return redirect($url);
         }
         return $next($request);
     }
