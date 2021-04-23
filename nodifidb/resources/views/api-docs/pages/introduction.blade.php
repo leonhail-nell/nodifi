@@ -12,12 +12,18 @@
 		
 		<div class="item-content">
 			
-			<p>Nodifi API is designed to facilitate finance applications. It's a RESTful API that conforms to the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification.</p>
+			<p>Nodifi API is designed to facilitate finance applications. It's a combination of RESTful resources and custom services. The RESTful resources conforms to the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification.</p>
 			
 			<h3>Reading these Docs</h3>
-			<h4>Endpoints</h4>
-			<p>All endpoints listed throughout these docs are relative to the base url: <code>{tenant}.{domain}/api/v1/</code>
-			<br>The values of <code>{tenant}</code> and <code>{domain}</code> will be supplied by Nodifi.</p>
+			
+			<h4>Authentication Endpoints</h4>
+			<p>Authentication endpoints are relative to the base url: <code>{tenant}.{domain}/</code> e.g. the <code>oauth/token</code> endpoint is found at <code>{tenant}.{domain}/oauth/token</code>
+				
+			<h4>All Other Endpoints</h4>
+			<p>All other endpoints listed throughout these docs are relative to the <code>api/v1</code> url: <code>{tenant}.{domain}/api/v1/</code> e.g. the <code>applications</code> resource is found at <code>{tenant}.{domain}/api/v1/applications</code> and the quote service endpoint (<code>run/quote</code>) is found at <code>{tenant}.{domain}/api/v1/run/quote</code></p>
+				
+			<h4>Tenant and Domain Values</h4>
+			<p>The values of <code>{tenant}</code> and <code>{domain}</code> will be supplied by Nodifi.</p>
 			
 		</div>
 	

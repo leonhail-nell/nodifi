@@ -12,7 +12,6 @@ class Calculation extends Model
     protected $casts = [
         'application_id'         => 'integer',
         'application_type'       => 'string',
-        'loan_type'              => 'string',
         'loan_amount'            => 'double',
         'primary_applicant_id'   => 'integer',
         'primary_applicant_type' => 'string',

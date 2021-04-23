@@ -196,46 +196,18 @@ return [
 						'label' => "Resources",
 						'url'   => "resources",
 					],
-/*
 					[
-						'label' => "Attributes",
-						'url'   => "attributes",
-					],
-*/
-					[
-						'label' => "Relationships",
-						'url'   => "relationships",
+						'label' => "Modifiers",
+						'url'   => "modifiers",
 					],
 					[
-						'label' => "Filtering",
-						'url'   => "filtering",
+						'label' => "Services",
+						'url'   => "services",
 					],
-					[
-						'label' => "Sorting",
-						'url'   => "sorting",
-					],
-					[
-						'label' => "Pagination",
-						'url'   => "pagination",
-					],
-					[
-						'label' => "Links",
-						'url'   => "links",
-					],
-					[
-						'label' => "Templates",
-						'url'   => "templates",
-					],
-					[
-						'label' => "Calculating",
-						'url'   => "calculating",
-					],
-					[
-						'label' => "Lead Expansion",
-						'url'   => "lead-expansion",
-					]
 				]
 			],
+			
+			// Validation
 
 			[
 				'heading' => "Validation",
@@ -246,7 +218,9 @@ return [
 					],
 				]
 			],
-
+			
+			// Resources
+			
 			[
 				'heading' => "Resources",
 				'items'   => [
@@ -344,6 +318,32 @@ return [
 					]
 				]
 			],
+			
+			// Modifiers
+
+			[
+				'heading' => "Modifiers",
+				'items'   => [
+					[
+						'label' => "Filtering",
+						'url'   => "filtering",
+					],
+					[
+						'label' => "Sorting",
+						'url'   => "sorting",
+					],
+					[
+						'label' => "Pagination",
+						'url'   => "pagination",
+					],
+					[
+						'label' => "Links",
+						'url'   => "links",
+					],
+				]
+			],
+			
+			// Services
 
 			[
 				'heading' => "Services",
@@ -353,12 +353,36 @@ return [
 						'url'   => "service-abn-lookup"
 					],
 					[
+						'label' => "Calculate",
+						'url'   => "service-calculate",
+					],
+					[
+						'label' => "Expand",
+						'url'   => "service-expand",
+					],
+					[
 						'label' => "Glasses Guide",
 						'url'   => "service-glasses-guide"
 					],
 					[
 						'label' => "Quote",
 						'url'   => "service-quote"
+					],
+					[
+						'label' => "Template",
+						'url'   => "service-template",
+					],
+				]
+			],
+			
+			// Help
+			
+			[
+				'heading' => "Help",
+				'items'   => [
+					[
+						'label' => "Glossary",
+						'url'   => "help-glossary"
 					],
 				]
 			],
@@ -377,7 +401,6 @@ return [
 
 			'Calculations' => [
 				'application_type' => 'application_types',
-				'loan_type'		   => 'loan_types'
 			],
 
 			'Businesses' => [
@@ -416,6 +439,7 @@ return [
 			],
 
 			'Loans' => [
+				'loan_type'		   				=> 'loan_types',
 				'lead_purpose'                  => 'lead_purposes',
 				'requested_payment_frequency'   => 'limited_frequencies',
 				'sale_type'                     => 'sale_types',
