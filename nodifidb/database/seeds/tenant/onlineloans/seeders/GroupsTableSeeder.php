@@ -10,10 +10,10 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return array(
             [
-                'active_theme_id'    => 1,
+                'active_theme_id'    => 5,
                 'name'               => 'Leads',
                 'slug'               => 'leads',
-                'themes'             => [1,2,3],
+                'themes'             => [1,2,3,4,5],
             ]
         );
     }
