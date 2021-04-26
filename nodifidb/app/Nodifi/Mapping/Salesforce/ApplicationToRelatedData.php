@@ -19,7 +19,6 @@ use App\Nodifi\Mapping\Salesforce\Lists\IncomeList;
 use App\Nodifi\Mapping\Salesforce\Lists\AssetList;
 use App\Nodifi\Mapping\Salesforce\Lists\ReferenceList;
 use App\Nodifi\Mapping\Salesforce\Lists\FoLinkList;
-use App\Traits\Leads\LeadData;
 
 use Str;
 
@@ -42,8 +41,6 @@ class ApplicationToRelatedData extends ApplicationData
         'ReferenceList',
         'FoLinkList',
     ];
-
-    // use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList, LeadData;
 
     protected function mapData()
     {
