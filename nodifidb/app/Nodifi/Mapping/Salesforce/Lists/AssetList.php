@@ -1,17 +1,25 @@
 <?php
 
-namespace App\Traits\Leads;
+namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use Symfony\Component\Console\Helper\Helper;
+use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-trait AssetList
+class AssetList extends ApplicationToRelatedData
 {
-    private $role_list;
-
-    public function getAssetList($assets, $role_list, $address_list, $levin)
+ 
+    public function getList()
     {
+        $assets = $this->resources['assets'];
+        $levin = time();
+        
+        $address_list = Helpers::getAddressList($this->resources['addresses']);
+        
+        $accountRoleList = new AccountRoleList();
+        list($account_list,$role_list) = $accountRoleList->getList();
+        
 
         if (is_array($assets)) {
 

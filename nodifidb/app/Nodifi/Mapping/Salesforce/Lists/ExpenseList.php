@@ -1,17 +1,26 @@
 <?php
 
-namespace App\Traits\Leads;
+namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-trait ExpenseList
+class ExpenseList extends ApplicationToRelatedData
 {
 
-public function getExpenseList($expenses, $role_list, $address_list, $levin)
+public function getList()
 {
     $count = 0;
     $sf_address_id = "";
     $fo_resource = ['assets','liabilities','incomes'];
+    
+    $levin = time();
+    $expenses = $this->resources['expenses'];
+    $address_list = Helpers::getAddressList($this->resources['addresses']);
+        
+    $accountRoleList = new AccountRoleList();
+    list($account_list,$role_list) = $accountRoleList->getList();
+    
     if (is_array($expenses)) {
 
         foreach ($expenses as $key => $value) {

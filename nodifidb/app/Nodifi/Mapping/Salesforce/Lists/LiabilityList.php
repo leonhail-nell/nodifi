@@ -1,16 +1,23 @@
 <?php
 
-namespace App\Traits\Leads;
+namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\BoxHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-trait LiabilityList
+class LiabilityList extends ApplicationToRelatedData
 {
-    private $role_list;
 
-    public function getLiabilityList($liabilities, $role_list, $partition, $levin)
+    public function getList()
     {
+        
+        $levin = time();
+        $liabilities = $this->resources['liabilities'];
+        
+        $accountRoleList = new AccountRoleList();
+        list($account_list,$role_list) = $accountRoleList->getList();
+        
         if (is_array($liabilities)) {
 
             $count=0;

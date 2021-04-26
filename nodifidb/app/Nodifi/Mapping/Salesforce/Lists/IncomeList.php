@@ -1,24 +1,33 @@
 <?php
 
-namespace App\Traits\Leads;
+namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-trait IncomeList
+class IncomeList extends ApplicationToRelatedData
 {
     private $resource, $object, $levin, $count, $roleList, $calculations, $loans, $address_list, $fo_resource;
     
-    private function getIncomeList($incomes, $calculations, $loans, $roleList, $address_list, $levin)
+    public function getList()
     {
         $this->resource = "Income";
         $this->sf_object = "Income1__c";
-        $this->levin = $levin;
+        $this->levin = time();
         $this->count = 0;
-        $this->roleList = $roleList;
-        $this->calculations = $calculations;
-        $this->loans = $loans;
+        
+        $address_list = Helpers::getAddressList($this->resources['addresses']);
+        
+        $accountRoleList = new AccountRoleList();
+        list($account_list,$role_list) = $accountRoleList->getList();
+        
+        $this->roleList = $role_list;
+        $this->calculations = $this->resources['calculations'];
+        $this->loans = $this->resources['loans'];
         $this->address_list = $address_list;
         $this->fo_resource = ['assets','expenses','liabilities'];
+        
+        $incomes = $this->resources['incomes'];
         
         if(is_array($incomes)){
 

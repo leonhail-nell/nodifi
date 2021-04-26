@@ -1,17 +1,18 @@
 <?php
 
-namespace App\Traits\Leads;
+namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use Str;
+use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-trait FoLinkList
+class FoLinkList extends ApplicationToRelatedData
 {
     private $levin, $foLinks, $ids;
     
-    private function getFoLinkList($foLinks, $levin)
+    public function getList($foLinks)
     {
-        $this->levin = $levin;
+        $this->levin = time();
         $this->foLinks = $foLinks;
         $this->ids = [];
         $ctr = 0;

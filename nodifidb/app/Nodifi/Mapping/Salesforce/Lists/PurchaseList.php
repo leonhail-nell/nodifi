@@ -1,18 +1,19 @@
 <?php
 
-namespace App\Traits\Leads;
+namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-trait PurchaseList
+class PurchaseList extends ApplicationToRelatedData
 {
     private $resource, $object, $levin;
 
-    private function getPurchaseList($purchases, $levin)
+    public function getList()
     {
         $this->resource = "Purchase";
         $this->sf_object = "Purchase__c";
-        $this->levin = $levin;
+        $this->levin = time();
         
         return array_map(function($purchase) {
             
@@ -21,7 +22,7 @@ trait PurchaseList
             
             return $this->getPurchaseMapping($attributes,$kind);
         
-        }, $purchases);
+        }, $this->resources['purchases']);
         
     }
 
