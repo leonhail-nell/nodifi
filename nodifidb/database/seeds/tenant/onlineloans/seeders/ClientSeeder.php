@@ -13,6 +13,7 @@ class ClientSeeder extends PassportClientSeeder
             'onlineloans-com-au',
 	        'jitterbit',
 	        'salesforce',
+	        'process-pga-shared-com-au',
         ];
     }
 }
