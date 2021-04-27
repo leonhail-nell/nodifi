@@ -3,13 +3,12 @@
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-class IncomeList extends ApplicationToRelatedData
+class IncomeList
 {
     private $resource, $object, $levin, $count, $roleList, $calculations, $loans, $address_list, $fo_resource;
     
-    public function getList()
+    public function getList($resources)
     {
         $this->resource = "Income";
         $this->sf_object = "Income1__c";
@@ -17,15 +16,15 @@ class IncomeList extends ApplicationToRelatedData
         $this->count = 0;
         
         $accountRoleList = new AccountRoleList();
-        list($accountList,$roleList) = $accountRoleList->getList();
+        list($accountList,$roleList) = $accountRoleList->getList($resources);
         
         $this->roleList = $roleList;
-        $this->calculations = $this->resources['calculations'];
-        $this->loans = $this->resources['loans'];
-        $addresses = ($this->resources['addresses']) ?? null;
+        $this->calculations = $resources['calculations'];
+        $this->loans = $resources['loans'];
+        $addresses = ($resources['addresses']) ?? null;
         $this->address_list = Helpers::getAddressList($addresses);
         $this->fo_resource = ['assets','expenses','liabilities'];
-        $incomes = $this->resources['incomes'];
+        $incomes = $resources['incomes'];
         
         if(is_array($incomes)){
 

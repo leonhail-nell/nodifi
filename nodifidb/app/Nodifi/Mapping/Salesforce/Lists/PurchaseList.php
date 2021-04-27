@@ -3,13 +3,12 @@
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-class PurchaseList extends ApplicationToRelatedData
+class PurchaseList
 {
     private $resource, $object, $levin;
 
-    public function getList()
+    public function getList($resources)
     {
         $this->resource = "Purchase";
         $this->sf_object = "Purchase__c";
@@ -22,7 +21,7 @@ class PurchaseList extends ApplicationToRelatedData
             
             return $this->getPurchaseMapping($attributes,$kind);
         
-        }, $this->resources['purchases']);
+        }, $resources['purchases']);
         
     }
 

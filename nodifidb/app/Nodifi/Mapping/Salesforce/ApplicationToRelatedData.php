@@ -43,6 +43,11 @@ class ApplicationToRelatedData extends ApplicationData
         'FoLinkList',
         'OpportunityList',
     ];
+    
+    public function __construct($app_id)
+    {
+        parent::__construct($app_id);
+    }
 
     protected function mapData()
     {
@@ -58,7 +63,7 @@ class ApplicationToRelatedData extends ApplicationData
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
             $lists = new $listsClass();
-            $listData = ($className == 'FoLinkList') ? $lists->getList($foLinks) : $listData = $lists->getList();
+            $listData = ($className == 'FoLinkList') ? $lists->getList($foLinks) : $listData = $lists->getList($this->resources);
                 
             if(!empty($listData)){
                 switch($className){
@@ -108,7 +113,7 @@ class ApplicationToRelatedData extends ApplicationData
     private function getApplication()
     {
         $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList();
+        list($account_list,$role_list) = $accountRoleList->getList($this->resources);
         $calculations = $this->resources['calculations'];
         $levin = time();
         

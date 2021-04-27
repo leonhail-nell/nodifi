@@ -27,6 +27,11 @@ class UnbounceToFileNoteBodyData extends ApplicationData
         'PurchaseList',
         'RoleAddressList',
     ];
+    
+    public function __construct($app_id)
+    {
+        parent::__construct($app_id);
+    }
 
     protected function mapData()
     {
@@ -38,7 +43,7 @@ class UnbounceToFileNoteBodyData extends ApplicationData
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
             $lists = new $listsClass();
-            $listData = $listData = $lists->getList();
+            $listData = $listData = $lists->getList($this->resources);
                 
             if(!empty($listData)){
                 $listData = DataHelpers::removeNullValues($listData);

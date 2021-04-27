@@ -4,9 +4,8 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use Str;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-class FoLinkList extends ApplicationToRelatedData
+class FoLinkList
 {
     private $levin, $foLinks, $ids;
     

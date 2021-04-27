@@ -5,21 +5,20 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use Symfony\Component\Console\Helper\Helper;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-class AssetList extends ApplicationToRelatedData
+class AssetList
 {
  
-    public function getList()
+    public function getList($resources)
     {
-        $assets = ($this->resources['assets']) ?? null;
+        $assets = ($resources['assets']) ?? null;
         $levin = time();
         
-        $addresses = ($this->resources['addresses']) ?? null;
+        $addresses = ($resources['addresses']) ?? null;
         $address_list = Helpers::getAddressList($addresses);
         
         $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList();
+        list($account_list,$role_list) = $accountRoleList->getList($resources);
         
 
         if (is_array($assets)) {
