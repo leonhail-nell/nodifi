@@ -61,7 +61,7 @@ class GuestAppValidation
 
             if (is_null($action)) abort(400, "Undefined HTTP Method [$action]");
 
-            if ($user->hasPermission($action, $resourceType, 'all')) return;
+            if ($user->hasPermission($action, $resourceType, 'all')) return true;
         }
         catch (\Throwable $th) {
             //throw $th;
