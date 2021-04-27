@@ -22,8 +22,11 @@ trait LiabilityList
                 $attributes = $value['attributes'];
                 $relationships = $value['relationships'];
                 $related_kind = $relationships['kind']['data']['id'];
-                list($parent_kind) = Helpers::getParentChildKind('Liability', $related_kind);
+                list($parent_kind, $child_kind) = Helpers::getParentChildKind('Liability', $related_kind);
+                $mostParent = Helpers::getMostParentKindName('Asset', $related_kind);
+                list($asset_type, $sub_asset_type) = Helpers::getAssetSubAssetType($parent_kind, $child_kind, $mostParent);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
+
 
                 $liability_list[$value['id']] = [
                     
@@ -33,12 +36,13 @@ trait LiabilityList
                     "relationships"                 =>          Helpers::getRelFoLinks($relationships,$fo_resource),
                     "Liability_External_ID__c"      =>          "levin-$levin-Liability1__c-$count",
                     "RecordTypeId"                  =>          Helpers::getRecordTypeId('Liability1__c', $parent_kind),
+                    "Liability_Type__c"             =>          $child_kind,
                     "Description_Other__c"          =>          $attributes['description-other'],
                     "Description__c"                =>          $attributes['liability-description'],
                     "Financial_Institution__c"      =>          $attributes['financial-institution'],
                     "Other_Institution__c"          =>          $attributes['other-institution'],
                     "Amount_Owing__c"               =>          $attributes['amount-owing'],
-                    "To_Be_Paid_Out__c"             =>          $attributes['amount-owing'],
+                    "To_Be_Paid_Out__c"             =>          ($attributes['to-be-paid-out'] == 'Yes') ? true : false,
                     "Loan_Account_Number__c"        =>          $attributes['loan-account-number'],
                     "Amount_Financed__c"            =>          $attributes['amount-financed'],
                     "Mortgage_Structure__c"         =>          $attributes['mortgage-structure'],

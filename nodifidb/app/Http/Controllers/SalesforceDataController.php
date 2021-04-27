@@ -12,12 +12,22 @@ ini_set("soap.wsdl_cache_enabled", 0);
 class SalesforceDataController extends Controller
 {
 
-    public static function insertLead($lead_data, $application_id)
+    public static function insertSalesforceObj($sf_object,$lead_data, $application_id)
     {
+
         $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
-        
-        return self::handleCreateObject('Lead', $query_input_data, $application_id, null);
+
+        return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
+
     }
+
+
+    // public static function insertLead($lead_data, $application_id)
+    // {
+    //     $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
+        
+    //     return self::handleCreateObject('Lead', $query_input_data, $application_id, null);
+    // }
 
     public static function fetchVisaSubClass($visa)
     {
@@ -63,9 +73,7 @@ class SalesforceDataController extends Controller
 
     public static function insertABN($attributes)
     {
-
         $abn = $attributes['abn-number'];
-        
         $query_input_data = array(
             'object' => 'ABN__c',
             'fields_list' => [
@@ -183,6 +191,7 @@ class SalesforceDataController extends Controller
                 'phone' => 'Contact_Other_Phone1__c',
                 'mobile' => 'Contact_Mobile1__c',
                 'sf_partner_id' => 'Partner__c',
+                'parent_partner_id' => 'Partner__r.Partner_Parent__c'
             ];
     }
 

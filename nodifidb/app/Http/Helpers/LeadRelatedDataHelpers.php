@@ -134,7 +134,8 @@ class LeadRelatedDataHelpers
                 break;
         }
         
-        array_walk_recursive($recordTypes, function($item, $key) use (&$recordTypeId,&$recordType){
+
+        array_walk_recursive($recordTypes[$sf_object], function($item, $key) use (&$recordTypeId,&$recordType){
             if($item === $recordType)
                 $recordTypeId = $key;
         });
@@ -223,9 +224,9 @@ class LeadRelatedDataHelpers
     public static function transformYesNo($value)
     {
         if ($value == "Yes") {
-            return 'true';
+            return true;
         }else{
-            return 'false';
+            return false;
         }
 
     }
@@ -233,7 +234,7 @@ class LeadRelatedDataHelpers
     public static function getPrimaryApplicantName($account, $account_external_id)
     {
         $key = array_search($account_external_id, array_column($account, 'Account_External_Id__c'));
-        $primary_applicant = $account[$key]['Name'];
+        $primary_applicant = ($account[$key]['Name']) ?? $account[$key]['FirstName'] . " " . $account[$key]['LastName'];
 
         return $primary_applicant;
     }
@@ -250,13 +251,20 @@ class LeadRelatedDataHelpers
     }
     
 
-    public static function getRelatedAddress($address_id, $address_list)
+    public static function getRelatedAddress($address_id, $address_list, $loc = null)
     {
-        $key = array_search($address_id, array_column($address_list, 'id'));
-        
-        if ($key >= 0 && $key != false) {
+        if ($address_list) {
+            
+            $key = array_search($address_id, array_column($address_list, 'id'));
 
-            return $address_list[$key]['sf_address_id'];
+            if (is_int($key)) {
+
+                if ($loc) {
+                    return $address_list[$key];
+                }
+
+                return $address_list[$key]['sf_address_id'];
+            }
         }
        
         return null;
@@ -439,6 +447,7 @@ class LeadRelatedDataHelpers
         //Logic need to resolve: if occupancy has no relationship with business (primary applicant),
         //how to know the primary occupancy if Joint account?
         //I might need to change the logic of this tomorrow
+        $current_address = "";
 
         foreach ($occupancies as $key => $value) {
             $attributes = $value['attributes'];
@@ -453,8 +462,11 @@ class LeadRelatedDataHelpers
                     $address = $relationships['address'];
                     $current_occupancy = $attributes;
 
-                    $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
-                    $current_address = $addresses[$key]['attributes'];
+                    if (is_array($addresses)) {
+                        $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
+                        $current_address = $addresses[$key]['attributes'];
+                    }
+
 
                 }
 
@@ -634,7 +646,7 @@ class LeadRelatedDataHelpers
             $primaryApplicantId = $calculations['attributes']['primary-applicant-id'];           
             $key = array_search($primaryApplicantId, array_column($people, 'id'));
 
-            if ($key >= 0 || $key != false) {
+            if (is_int($key)) {
                 $primary_person = $people[$key];
             }
         }else{
@@ -701,16 +713,21 @@ class LeadRelatedDataHelpers
                 Log::info('Create Address in Salesforce for Application : ' . $relationships['application']['data']['id']);
                 Log::info('Address ID : ' . $value['id']);
 
+                //create a new address
                 $sf_address_id = $salesforce::insertAddress($addresses_arr);
+            }else{
+                $sf_address_id = $sf_address_id[0]->Id;
             }
 
+            // print_r($sf_address_id) ; echo "<br>";
+            // dd($sf_address_id[0]->Id);
             $address_list[] = [ 'id'            =>   $value['id'] , 
-                                'sf_address_id' =>   ($sf_address_id != null) ? $sf_address_id[0]->Id : null,
+                                'sf_address_id' =>   ($sf_address_id != null) ? $sf_address_id : null,
+                                'location'      =>   self::getLocation($value['attributes'])
                                 // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data']) 
             ];
 
         }
-
 
         return $address_list;
 
@@ -729,5 +746,56 @@ class LeadRelatedDataHelpers
     //     return null;
         
     // }
+
+    public static function getAssetSubAssetType($parent_kind, $child_kind, $mostParent)
+    {
+
+        if ($mostParent == $parent_kind) {
+
+            if ($child_kind == null) {
+                $asset_type = $parent_kind;
+                $sub_asset_type = null;
+            } else {
+                $asset_type = $child_kind;
+                $sub_asset_type = null;
+            }
+        } else {
+
+            $asset_type = $parent_kind;
+            $sub_asset_type = $child_kind;
+        }
+
+        return [$asset_type, $sub_asset_type];
+    }
+
+    public static function getIntroducer($email, $isSupport = false)
+    {
+
+        $salesforce = new SalesforceDataController();
+        $broker = $salesforce->fetchBrokerContactById($email);
+        
+        if ($broker != null) {
+
+            if ($isSupport) {
+
+                return [
+                    "Introducer_Support__c"  => $broker[0]->Id,
+                ];
+
+            } else {
+
+                $parent_partner = "";
+                if(isset($broker[0]->Partner__r->Partner_Parent__c)){
+                    $parent_partner = $broker[0]->Partner__r->Partner_Parent__c;
+                }
+
+                return [
+                    "Introducer__c"       => $broker[0]->Id,
+                    "Referral_Partner__c" => $broker[0]->Partner__c,
+                    "Partner_Group__c"    => $parent_partner,
+                ];
+            }
+        }
+    }
 
 }

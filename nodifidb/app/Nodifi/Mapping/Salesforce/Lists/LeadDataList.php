@@ -4,9 +4,9 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
+use App\Nodifi\Mapping\Salesforce\ApplicationToLeadData;
 
-class LeadData extends ApplicationToRelatedData
+class LeadDataList extends ApplicationToLeadData
 {
     private $partition, $channel, $calculations, $accounts, $incomes, $primary_role, $loans,
         $boxes, $current_address, $purchase_list, $addresses, $occupancies, $primary_income, 
@@ -74,8 +74,23 @@ class LeadData extends ApplicationToRelatedData
         if (!empty($business)) {
             $lead_data = $lead_data += $business;
         }
+
+        //get introducer
+        $intoducer_email = "tran.zha@loanmarket.com.au";//"john@motorhut.com.au"; // sample email only
+        $introducer = Helpers::getIntroducer($intoducer_email);
+
+        if (is_array($introducer)) {
+            $lead_data += $introducer;
+        }
+
+        //get broker support
+        $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
+        $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
+
+        if (is_array($introducer_support)) {
+            $lead_data += $introducer_support;
+        }
         
-        // dd($lead_data);
         return $lead_data;
 
     }
@@ -85,10 +100,9 @@ class LeadData extends ApplicationToRelatedData
     {
 
         $salesforce = new SalesforceDataController();
-        $abn = $salesforce->insertABN($attributes);
 
         return [ 
-                'ABN__c'                                =>      $abn,
+                'ABN__c'                                =>      $salesforce->insertABN($attributes),
                 'ACN__c'                                =>      $attributes['acn-number'],
                 'Business_Legal_Name__c'                =>      $attributes['business-legal-name'],
                 'Business_Name__c'                      =>      $attributes['registered-business-name'],
@@ -118,7 +132,7 @@ class LeadData extends ApplicationToRelatedData
             'LastName'                                  =>      $attributes['last-name'],
             'MiddleName'                                =>      $attributes['middle-name'],
             'MobilePhone'                               =>      $attributes['mobile-phone'],
-            'Box_Folder_ID__c'                          =>      $this->boxes[0]['attributes']['folder'],
+            'Box_Folder_ID__c'                          =>      isset($this->boxes[0]['attributes']['folder']) ? $this->boxes[0]['attributes']['folder'] : null,
             'Primary_Age_of_Dependants__c'              =>      $attributes['age-of-dependants'],
             'Primary_Bankruptcy_Status__c'              =>      $attributes['bankruptcy-status'],
             'Primary_Birthdate__c'                      =>      $attributes['date-of-birth'],
@@ -195,6 +209,7 @@ class LeadData extends ApplicationToRelatedData
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
             "Channel__c"                        =>      $this->channel,
             "Partition__c"                      =>      $this->partition,
+            "NODIFI_Submission_Type__c"         =>      "Full Application",
             "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             "Closed_Reason__c"                  =>      null,
             "From_Positive_Path__c"             =>      false,

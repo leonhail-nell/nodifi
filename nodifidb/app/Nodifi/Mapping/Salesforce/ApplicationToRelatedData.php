@@ -19,6 +19,7 @@ use App\Nodifi\Mapping\Salesforce\Lists\IncomeList;
 use App\Nodifi\Mapping\Salesforce\Lists\AssetList;
 use App\Nodifi\Mapping\Salesforce\Lists\ReferenceList;
 use App\Nodifi\Mapping\Salesforce\Lists\FoLinkList;
+use App\Nodifi\Mapping\Salesforce\Lists\OpportunityList;
 
 use Str;
 
@@ -40,6 +41,7 @@ class ApplicationToRelatedData extends ApplicationData
         'AssetList',
         'ReferenceList',
         'FoLinkList',
+        'OpportunityList',
     ];
 
     protected function mapData()
@@ -71,13 +73,21 @@ class ApplicationToRelatedData extends ApplicationData
                         break;
                     case "ExpenseList":
                     case "LiabilityList":
-                    case "IncomeList":
                     case "AssetList":
                         
                         $key = strtolower(Str::plural(str_replace('List','',$className)));
                         $foLinks[$key] = $listData;
                         
                         array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray('relationships',$listData))]);
+                        
+                        break;
+                    
+                    case "IncomeList":
+                        
+                        $key = strtolower(Str::plural(str_replace('List','',$className)));
+                        $foLinks[$key] = $listData;
+                        
+                        array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray(['relationships', 'Estimated_Term_in_Months', 'Estimated_Gap_Before_Weeks'],$listData))]);
                         
                         break;
                         
@@ -113,16 +123,19 @@ class ApplicationToRelatedData extends ApplicationData
     {
         $accountRoleList = new AccountRoleList();
         list($account_list,$role_list) = $accountRoleList->getList();
+        $calculations = $this->resources['calculations'];
+        $levin = time();
         
-        $primary_account_id = Helpers::getPrimaryRole($this->resources['calculations'], $role_list);
+        $primary_account_id = Helpers::getPrimaryRole($calculations, $role_list);
         $this->primary_applicant = Helpers::getPrimaryApplicantName($account_list, $primary_account_id['Account__c']);
 
         return [
             "attributes" => [
                 "type" => "Application__c"
             ],
-            "Application_External_Id__c" => "levin-$this->levin-Application__c-0",
-            "Primary_Applicant__c" => $this->primary_applicant
+            "Application_External_Id__c"    => "levin-$levin-Application__c-0",
+            "Primary_Applicant__c"          => $this->primary_applicant,
+            "RecordTypeId"                  =>  Helpers::getRecordTypeId('Application__c', $calculations['attributes']['application-type'])
 
         ];
 

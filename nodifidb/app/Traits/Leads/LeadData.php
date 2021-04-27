@@ -28,6 +28,7 @@ trait LeadData
 
         $lead_data = $this->getLoansLeadMapping($loans);
 
+
         foreach ($accounts as $key => $value) {
 
             $attributes = $value['attributes'];
@@ -62,8 +63,23 @@ trait LeadData
         if (!empty($business)) {
             $lead_data = $lead_data += $business;
         }
+
+        //get introducer
+        $intoducer_email = "tran.zha@loanmarket.com.au";//"john@motorhut.com.au"; // sample email only
+        $introducer = Helpers::getIntroducer($intoducer_email);
+
+        if (is_array($introducer)) {
+            $lead_data += $introducer;
+        }
+
+        //get broker support
+        $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
+        $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
+
+        if (is_array($introducer_support)) {
+            $lead_data += $introducer_support;
+        }
         
-        // dd($lead_data);
         return $lead_data;
 
     }
@@ -73,10 +89,9 @@ trait LeadData
     {
 
         $salesforce = new SalesforceDataController();
-        $abn = $salesforce->insertABN($attributes);
 
         return [ 
-                'ABN__c'                                =>      $abn,
+                'ABN__c'                                =>      $salesforce->insertABN($attributes),
                 'ACN__c'                                =>      $attributes['acn-number'],
                 'Business_Legal_Name__c'                =>      $attributes['business-legal-name'],
                 'Business_Name__c'                      =>      $attributes['registered-business-name'],
@@ -106,7 +121,7 @@ trait LeadData
             'LastName'                                  =>      $attributes['last-name'],
             'MiddleName'                                =>      $attributes['middle-name'],
             'MobilePhone'                               =>      $attributes['mobile-phone'],
-            'Box_Folder_ID__c'                          =>      $this->boxes[0]['attributes']['folder'],
+            'Box_Folder_ID__c'                          =>      isset($this->boxes[0]['attributes']['folder']) ? $this->boxes[0]['attributes']['folder'] : null,
             'Primary_Age_of_Dependants__c'              =>      $attributes['age-of-dependants'],
             'Primary_Bankruptcy_Status__c'              =>      $attributes['bankruptcy-status'],
             'Primary_Birthdate__c'                      =>      $attributes['date-of-birth'],
@@ -183,6 +198,7 @@ trait LeadData
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
             "Channel__c"                        =>      $this->channel,
             "Partition__c"                      =>      $this->partition,
+            "NODIFI_Submission_Type__c"         =>      "Full Application",
             "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             "Closed_Reason__c"                  =>      null,
             "From_Positive_Path__c"             =>      false,
@@ -200,13 +216,12 @@ trait LeadData
 
     private function setLocation($current_address, $person_id, $occupancies = null, $addresses = null)
     {
-        if (empty($current_address)) {
+        if (!empty($current_address)) {
             list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
+            return Helpers::getLocation($current_address);
         }
-   
-        $loc = Helpers::getLocation($current_address);
-        
-        return $loc;
+
+        return null;
     }
 
     private function getLeadLoanType($loans)

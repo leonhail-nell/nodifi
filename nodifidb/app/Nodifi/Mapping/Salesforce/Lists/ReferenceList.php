@@ -50,7 +50,7 @@ class ReferenceList extends ApplicationToRelatedData
             "Email__c"              =>      $attributes['email'],
             "Address__c"            =>      $sf_address_id,
             "Reference_Name__c"     =>      $attributes['name'],
-            "Is_Business__c"        =>      $attributes['is-business'],
+            "Is_Business__c"        =>      ($attributes['is-business'] == 'Yes') ? true : false,
             "Phone1__c"             =>      $attributes['phone'],
             "Reference_Date__c"     =>      $attributes['date'],
             "Relationship__c"       =>      $attributes['relationship']

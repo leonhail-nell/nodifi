@@ -35,6 +35,7 @@ class AssetList extends ApplicationToRelatedData
                 $related_kind = $relationships['kind']['data']['id'];
                 list($parent_kind, $child_kind) = Helpers::getParentChildKind('Asset', $related_kind);
                 $mostParent = Helpers::getMostParentKindName('Asset', $related_kind);
+                list($asset_type, $sub_asset_type) = Helpers::getAssetSubAssetType($parent_kind, $child_kind, $mostParent);
                 $accounts[] = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                 // get related address
@@ -54,8 +55,8 @@ class AssetList extends ApplicationToRelatedData
                     "RecordTypeId"                  =>      Helpers::getRecordTypeId('Asset1__c', $mostParent),
                     "Application1__c"               =>      "levin-$levin-Application__c-0",
                     "Address__c"                    =>      $sf_address_id,
-                    "Asset_Type__c"                 =>      $parent_kind,
-                    "Sub_Asset_Type__c"             =>      $child_kind,
+                    "Asset_Type__c"                 =>      $asset_type,
+                    "Sub_Asset_Type__c"             =>      $sub_asset_type,
                     "Asset_Description__c"          =>      $attributes['asset-description'],
                     "Asset_Value__c"                =>      $attributes['asset-value'],
                     "Bank_Account_Name__c"          =>      $attributes['bank-account-name'],

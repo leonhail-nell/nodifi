@@ -27,6 +27,7 @@ class AccountRoleList extends ApplicationToRelatedData
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies, $this->resources['addresses'], $primary_person['id']);
         
         $this->residential_situation = $current_occupancy['residential-situation'];
+        $this->primary_person = $primary_person;
 
 
         $count = 0;
@@ -101,7 +102,7 @@ class AccountRoleList extends ApplicationToRelatedData
                 "type" => "Account"
             ],
             "Account_External_Id__c"            =>      "levin-$this->levin-Account-$count",
-            "Name"                              =>      $attributes['first-name'] . ' ' . $attributes['last-name'],
+            // "Name"                              =>      $attributes['first-name'] . ' ' . $attributes['last-name'],
             "RecordTypeId"                      =>      Helpers::getRecordTypeId('Account', 'nm: ' . $account_type),
             "Gender1__pc"                       =>      $attributes['gender'],
             "Partition__c"                      =>      $this->partition,
@@ -117,6 +118,7 @@ class AccountRoleList extends ApplicationToRelatedData
     {
         $related_kind = $relationships['kind']['data']['id'];
         $account_type = Helpers::getKindName('Business', $related_kind);
+        $salesforce = new SalesforceDataController();
 
         return [
             "attributes" => [
@@ -126,7 +128,7 @@ class AccountRoleList extends ApplicationToRelatedData
             "Name"                              =>      $attributes['business-legal-name'],
             "RecordTypeId"                      =>      Helpers::getRecordTypeId('Account', 'nm: ' . $account_type),
             "Business_Legal_Name__c"            =>      $attributes['business-legal-name'],
-            "ABN__c"                            =>      $attributes['abn-number'],
+            "ABN__c"                            =>      $salesforce->insertABN($attributes),
             "ACN__c"                            =>      $attributes['acn-number'],
             "Business_name__c"                  =>      $attributes['registered-business-name'],
             "Nature_of_Business__c"             =>      $attributes['nature-of-business'],
@@ -141,7 +143,6 @@ class AccountRoleList extends ApplicationToRelatedData
     {
         $related_kind = $this->getRoleType($parent_part);
         $role_type = Helpers::getKindName('Part', $related_kind);
-        $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
         $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
         
@@ -156,11 +157,12 @@ class AccountRoleList extends ApplicationToRelatedData
             "RecordTypeId"                          =>          Helpers::getPeopleRoleRecordType($role_type),
             "Account__c"                            =>          "levin-$this->levin-Account-$count",
             "Role_Type__c"                          =>          Helpers::getRoleType($role_type, $this->primary_role, $id),
+            "Application__c"                        =>      "levin-$this->levin-Application__c-0",
             "Mobile_Phone__c"                       =>          $attributes['mobile-phone'],
             "Other_Phone__c"                        =>          $attributes['other-phone'],
             "Email__c"                              =>          $attributes['email'],
             "Marital_Status__c"                     =>          $attributes['marital-status'],
-            "Number_of_Dependants__c"               =>          $attributes['number-of-dependants'],
+            "Number_of_Dependants__c"               =>          (empty($attributes['number-of-dependants'])) ? 0 : $attributes['number-of-dependants'],
             "Age_of_Dependants__c"                  =>          $attributes['age-of-dependants'],
             "Partition__c"                          =>          $this->partition,
             "Credit_Status__c"                      =>          $attributes['credit-status'],
@@ -178,7 +180,8 @@ class AccountRoleList extends ApplicationToRelatedData
             "Passport_No__c"                        =>          $attributes['passport-number'],
             "Residential_Situation__c"              =>          $this->residential_situation,
             "Visa_Sub_Class__c"                     =>          Helpers::getVisa($attributes['visa']),
-            "Visa_Expiry_Date__c"                   =>          $visa_expiry_date
+            "Visa_Expiry_Date__c"                   =>          $visa_expiry_date,
+            "Primary_Contact_for_Application__c"    =>          ($this->primary_person == $id) ? true : false
         ];
     }
 

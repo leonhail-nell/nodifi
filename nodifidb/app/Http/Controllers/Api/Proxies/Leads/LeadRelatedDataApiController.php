@@ -22,12 +22,13 @@ use App\Traits\Leads\RoleAddressList;
 use App\Traits\Leads\ReferenceList;
 use App\Traits\Leads\FoLinkList;
 use App\Traits\Leads\LeadData;
+use App\Traits\Leads\OpportunityList;
 
 class LeadRelatedDataApiController extends ApiController
 {
     private $levin, $primary_applicant;
 
-    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList, LeadData;
+    use AccountRoleList, PurchaseList, RelationshipList, ExpenseList, LiabilityList, IncomeList, AssetList, AddressList, RoleAddressList, ReferenceList, FoLinkList, OpportunityList, LeadData;
 
     public function __construct(Request $request = null)
     {
@@ -42,15 +43,15 @@ class LeadRelatedDataApiController extends ApiController
 
         /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
 
-        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-joint.json";
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\application_117.json";
+        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\commercial-company-guarantor.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\ol-ub.json";
 
         $json = json_decode(file_get_contents($fullPath), true);
 
         $application_id = 177; //temporary
         $json = $json;
-        $channel = Helpers::getChannel();
-        $partition = Helpers::getPartition($channel);
+        $channel = "NODIFI";//Helpers::getChannel();
+        $partition = "Nodifi";//Helpers::getPartition($channel);
         $levin = time();
 
         
@@ -88,9 +89,11 @@ class LeadRelatedDataApiController extends ApiController
         
         //accounts, roles, addresses
         $addressList = $this->getAdressList($addresses);
-        $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $partition, $levin);
+        $accountRoleList = $this->getAccountRoleList($accounts, $loan_type, $primary_role, $occupancies, $parts, $current_occupancy['residential-situation'], $primary_person['id'], $partition, $levin);
         $relationshipList = $this->getRelationshipList($accounts, $people, $calculations, $parts, $partition, $levin, $accountRoleList['roleList'], $calculations);
-        $roleAddressList = $this->getRoleAddressList($occupancies, $addressList, $accountRoleList['roleList'], $levin);
+        $roleAddressList = $this->getRoleAddressList($accounts, $occupancies, $addressList, $accountRoleList['roleList'], $levin);
+
+
         $application = $this->getApplication($calculations, $accountRoleList);
 
         //financial objects
@@ -106,26 +109,25 @@ class LeadRelatedDataApiController extends ApiController
                     'liabilities' => $liabilityList,
                     'incomes'     => $incomeList];
         $foLinkList = $this->getFoLinkList($foLinks, $levin);
+        $opportunityList = $this->getOpportunityList($loans, $assetList);
 
         $relatedDataJSON = [
 
             ['application'       =>     $application],
             ['roleList'          =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['roleList'])],
-            ['accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList'])],
-            ['opportunityList'   =>     $this->getOpporunityList()],
+            ['accountList'       =>     DataHelpers::removeItemByKeyFromArray('id', $accountRoleList['accountList'])], 
             ['relationshipList'  =>     $relationshipList],
             ['purchaseList'      =>     $purchaseList],
-            ['incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $incomeList))],
+            ['incomeList'        =>     array_values(DataHelpers::removeItemByKeyFromArray(['relationships', 'Estimated_Term_in_Months', 'Estimated_Gap_Before_Weeks'], $incomeList))],
             ['expenseList'       =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $expenseList))],
             ['liabilityList'     =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $liabilityList))],
             ['assetList'         =>     array_values(DataHelpers::removeItemByKeyFromArray('relationships', $assetList))],
+            ['opportunityList'   =>     $opportunityList],
             ['foLinkList'        =>     $foLinkList],
             ['referenceList'     =>     $referenceList],
             ['roleAddressList'   =>     $roleAddressList]
             
         ];
-
-        // dd(response()->json($relatedDataJSON));
         
         $leadDataJSON = $this->getLeadData($accounts, $primary_person, $incomes, $primary_role, $loans, $calculations, $boxes, $current_address, $purchaseList, $addresses, $occupancies, $partition, $channel);
 
@@ -137,7 +139,7 @@ class LeadRelatedDataApiController extends ApiController
         ];
 
         $salesforce = new SalesforceDataController();
-        $sf_object_id = $salesforce->insertLead($leadDataJSON += $leadData, $application_id);
+        $sf_object_id = $salesforce->insertSalesforceObj('Lead',$leadDataJSON += $leadData, $application_id);
 
         if (is_array($sf_object_id)) {
             
@@ -160,18 +162,6 @@ class LeadRelatedDataApiController extends ApiController
     }
 
     
-    private function getOpporunityList()
-    {
-        return [
-            "opportunity" => [
-                "attributes" => [
-                    "type" => "Opportunity",
-                ],
-                "Has_Investment_Prop__c" => false,
-                "Has_Owner_Occupied__c" => false
-            ]
-        ];
-    }
 
     private function getApplication($calculations, $role_list)
     {
@@ -182,8 +172,9 @@ class LeadRelatedDataApiController extends ApiController
             "attributes" => [
                 "type" => "Application__c"
             ],
-            "Application_External_Id__c" => "levin-$this->levin-Application__c-0",
-            "Primary_Applicant__c" => $this->primary_applicant
+            "Application_External_Id__c"    =>  "levin-$this->levin-Application__c-0",
+            "Primary_Applicant__c"          =>  $this->primary_applicant,
+            "RecordTypeId"                  =>  Helpers::getRecordTypeId('Application__c', $calculations['attributes']['application-type'])
 
         ];
 

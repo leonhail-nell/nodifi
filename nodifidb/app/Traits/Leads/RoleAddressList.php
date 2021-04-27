@@ -6,11 +6,14 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait RoleAddressList
 {
-
-    public function getRoleAddressList($occupancies, $address_list, $role_list, $levin)
+    private $levin;
+    public function getRoleAddressList($businesses,$occupancies, $address_list, $role_list, $levin)
     {
+
+        $this->levin = $levin;
+
         $count = 0;
-        $sf_address_id = "";
+        $sf_address = "";
         $role = "";
         foreach ($occupancies as $key => $value) {
 
@@ -27,30 +30,92 @@ trait RoleAddressList
             if (!empty($relationships['address']['data'])) {
                 $address_id = $relationships['address']['data']['id'];
 
-                $sf_address_id = Helpers::getRelatedAddress($address_id, $address_list);
+                $sf_address = Helpers::getRelatedAddress($address_id, $address_list, 1);
+                // echo $address_id; echo "<br>";
             }
 
-            $role_address_list[] = [
-                "attributes" => [
-                    "type" => "Role_Address__c"
-                ],
-                "Role__c"                   =>        $role ,
-                "Application__c"            =>       "levin-$levin-Application__c-0",
-                "Address__c"                =>        $sf_address_id,
-                "Active_Address__c"         =>        $attributes['occupancy-situation'],
-                "Residential_Situation__c"  =>        $attributes['residential-situation'],
-                "RecordTypeId"              =>        Helpers::getRecordTypeId('Role_Address__c', 'Full Address'),
-                "Start_Date__c"             =>        $attributes['start-date'],
-                "End_Date__c"               =>        $attributes['end-date'],
-
-            ];
-
+            $role_address_list[] = $this->getRoleAddressMapping($role, $sf_address, $attributes);
+           
             $count++;
 
         }
 
+        /*
+        *NOTE: THIS METHOD CAN ONLY PROCESS 1 ACCOUNT 1 ADDRESS SO NEED TO CHANGE THIS LOGIC AS ROLE ADDRESS SHOULD BE PER ROLE NOT PER ACCOUNT
+        *AND ACCOUNT CAN HAVE MULTIPLE ROLES
+        */
+        $role_address_business_list = $this->getBusinessRoleMapping($businesses, $address_list, $role_list);
+        $role_address_list =  array_merge($role_address_list, $role_address_business_list);
+
         return $role_address_list;
     }
+
+    private function getBusinessRoleMapping($businesses, $address_list, $role_list)
+    {
+
+        $role = "";
+        $role_address_business_list = array();
+        $sf_address = "";
+
+        foreach ($businesses as $key => $val) {
+
+            $attributes = $val['attributes'];
+
+            if ($val['type'] == 'businesses') {
+
+                //get the related address
+                $relationships = $val['relationships'];
+                $addreses = $val['relationships']['addresses']['data'];
+
+                if (!empty($addreses)) {
+
+                    $x = 1;
+                    $address_key = 0;
+                    while ($x <= count($addreses)) {
+
+                        $sf_address = Helpers::getRelatedAddress($addreses[$address_key]['id'], $address_list, 1);
+
+                        if (!empty($val['id'])) {
+
+                            $role = Helpers::getRoleBelongsToFO($val, $role_list);
+
+                            $role_address_business_list[] = $this->getRoleAddressMapping($role, $sf_address, $attributes, 1);
+                        }
+
+                        $address_key++;
+                        $x++;
+                    }
+                }
+               
+            }
+        }
+
+        return $role_address_business_list;
+
+    }
+
+    private function getRoleAddressMapping($role, $sf_address, $attributes, $isbusiness = null)
+    {
+
+        return [
+            "attributes" => [
+                "type" => "Role_Address__c"
+            ],
+            "Role__c"                   =>        $role,
+            "Application__c"            =>       "levin-$this->levin-Application__c-0",
+            "Address__c"                =>        (is_array($sf_address)) ? $sf_address['sf_address_id'] : null,
+            "Active_Address__c"         =>        ($isbusiness) ? null : $attributes['occupancy-situation'],
+            "Residential_Situation__c"  =>        ($isbusiness) ? null : $attributes['residential-situation'],
+            "RecordTypeId"              =>        Helpers::getRecordTypeId('Role_Address__c', 'Full Address'),
+            "Start_Date__c"             =>        ($isbusiness) ? null : $attributes['start-date'],
+            "End_Date__c"               =>        ($isbusiness) ? null : $attributes['end-date'],
+            "Location__c"               =>        (is_array($sf_address)) ? $sf_address['location'] : null,
+        ];
+        
+
+    }
+
+
 }
 
 

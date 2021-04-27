@@ -10,7 +10,7 @@ use GuzzleHttp\Client;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\DataHelpers;
 
-use App\Nodifi\Mapping\Salesforce\Lists\LeadData;
+use App\Nodifi\Mapping\Salesforce\Lists\LeadDataList;
 
 class ApplicationToLeadData extends ApplicationData
 {
@@ -19,7 +19,7 @@ class ApplicationToLeadData extends ApplicationData
     public function mapData()
     {
         
-        $leadData = new LeadData();
+        $leadData = new LeadDataList();
         $leadDataJSON = $leadData->getList();
         
         return json_encode($leadDataJSON);

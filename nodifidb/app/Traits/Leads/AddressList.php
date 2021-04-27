@@ -35,16 +35,19 @@ trait AddressList
 
                 //create a new address
                 $sf_address_id = $salesforce::insertAddress($addresses_arr);
+            }else{
+                $sf_address_id = $sf_address_id[0]->Id;
             }
 
+            // print_r($sf_address_id) ; echo "<br>";
             // dd($sf_address_id[0]->Id);
             $address_list[] = [ 'id'            =>   $value['id'] , 
-                                'sf_address_id' =>   ($sf_address_id != null) ? $sf_address_id[0]->Id : null,
+                                'sf_address_id' =>   ($sf_address_id != null) ? $sf_address_id : null,
+                                'location'      =>   Helpers::getLocation($value['attributes'])
                                 // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data']) 
             ];
 
         }
-
 
         return $address_list;
 
