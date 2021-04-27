@@ -20,21 +20,22 @@ class LeadDataList extends ApplicationToLeadData
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
         $levin = time();
-
+        
+        $this->addresses = ($this->resources['addresses']) ?? null;
+        
         $primary_role = Helpers::getPrimaryRole($this->resources['calculations'], $this->resources['accounts']);
         $primary_people = Helpers::getLeadPrimaryPerson($this->resources['calculations'], $this->resources['people']);
 
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->resources['occupancies'], $this->resources['addresses'], $primary_people['id']);
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->resources['occupancies'],  $this->addresses, $primary_people['id']);
         
         $purchaseList = new PurchaseList();
 
         $this->partition = $partition;
         $this->channel   = $channel;
         $this->calculations = $this->resources['calculations'];
-        $this->boxes = $this->resources['boxes'];
+        $this->boxes = ($this->resources['boxes']) ?? null;
         $this->current_address = $current_address;
         $this->purchase_list = $purchaseList->getList();
-        $this->addresses = $this->resources['addresses'];
         $this->occupancies = $this->resources['occupancies'];
 
 
@@ -226,14 +227,17 @@ class LeadDataList extends ApplicationToLeadData
     }
 
     private function setLocation($current_address, $person_id, $occupancies = null, $addresses = null)
-    {
-        if (empty($current_address)) {
-            list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
+    {   
+        if (!empty($current_address)) {
+            
+            if($occupancies!=null){
+                list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
+            }
+            
+            return Helpers::getLocation($current_address);
         }
-   
-        $loc = Helpers::getLocation($current_address);
-        
-        return $loc;
+
+        return null;
     }
 
     private function getLeadLoanType($loans)

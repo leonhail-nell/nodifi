@@ -12,10 +12,11 @@ class AssetList extends ApplicationToRelatedData
  
     public function getList()
     {
-        $assets = $this->resources['assets'];
+        $assets = ($this->resources['assets']) ?? null;
         $levin = time();
         
-        $address_list = Helpers::getAddressList($this->resources['addresses']);
+        $addresses = ($this->resources['addresses']) ?? null;
+        $address_list = Helpers::getAddressList($addresses);
         
         $accountRoleList = new AccountRoleList();
         list($account_list,$role_list) = $accountRoleList->getList();
@@ -82,6 +83,8 @@ class AssetList extends ApplicationToRelatedData
             return $asset_list;
 
         }
+        
+        return null;
     
 
     }

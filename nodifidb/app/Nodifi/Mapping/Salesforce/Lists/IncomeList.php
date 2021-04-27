@@ -22,7 +22,8 @@ class IncomeList extends ApplicationToRelatedData
         $this->roleList = $roleList;
         $this->calculations = $this->resources['calculations'];
         $this->loans = $this->resources['loans'];
-        $this->address_list = Helpers::getAddressList($this->resources['addresses']);
+        $addresses = ($this->resources['addresses']) ?? null;
+        $this->address_list = Helpers::getAddressList($addresses);
         $this->fo_resource = ['assets','expenses','liabilities'];
         $incomes = $this->resources['incomes'];
         

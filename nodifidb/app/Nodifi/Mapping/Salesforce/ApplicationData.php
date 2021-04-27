@@ -26,7 +26,9 @@ abstract class ApplicationData extends ApiController
 
         /*** TEMPORARY LOAD THE JSON FILE FROM STORAGE */
 
-        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-individual.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-individual.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-joint.json";
+        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\dump1-flow-5-2.json";
         // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\application_117.json";
 
         $json = json_decode(file_get_contents($fullPath), true);

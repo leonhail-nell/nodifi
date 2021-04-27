@@ -16,7 +16,8 @@ class RoleAddressList extends ApplicationToRelatedData
         $this->levin = time();
         $businesses = $this->resources['accounts'];
         $occupancies = $this->resources['occupancies'];
-        $address_list = Helpers::getAddressList($this->resources['addresses']);
+        $addresses = ($this->resources['addresses']) ?? null;
+        $address_list = Helpers::getAddressList($addresses);
         
         $accountRoleList = new AccountRoleList();
         list($account_list,$role_list) = $accountRoleList->getList();

@@ -24,7 +24,9 @@ class AccountRoleList extends ApplicationToRelatedData
         $this->occupancies = $this->resources['occupancies'];
         $primary_person = Helpers::getLeadPrimaryPerson($this->resources['calculations'], $this->resources['people']);
         
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies, $this->resources['addresses'], $primary_person['id']);
+        $addresses = ($this->resources['addresses']) ?? null;
+        
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies, $addresses, $primary_person['id']);
         
         $this->residential_situation = $current_occupancy['residential-situation'];
         $this->primary_person = $primary_person;
