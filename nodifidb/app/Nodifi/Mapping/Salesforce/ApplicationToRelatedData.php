@@ -105,20 +105,6 @@ class ApplicationToRelatedData extends ApplicationData
         
     }
 
-    
-    private function getOpporunityList()
-    {
-        return [
-            "opportunity" => [
-                "attributes" => [
-                    "type" => "Opportunity",
-                ],
-                "Has_Investment_Prop__c" => false,
-                "Has_Owner_Occupied__c" => false
-            ]
-        ];
-    }
-
     private function getApplication()
     {
         $accountRoleList = new AccountRoleList();
