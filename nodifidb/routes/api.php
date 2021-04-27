@@ -63,14 +63,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 	        }
         });
     });
-
-
-	// Dave Note: I'm temporarilly disabling the guest middleware until we resolve it in full
 	
-	// Route::middleware(['auth.token', 'application.id', 'users.me', 'guest.app.validation', 'resource.links', 'nodifi.services'])->group(function()
-    
-    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links', 'nodifi.services'])->group(function()
-    
+	Route::middleware(['auth.token', 'application.id', 'users.me', 'guest.app.validation', 'resource.links', 'nodifi.services'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
