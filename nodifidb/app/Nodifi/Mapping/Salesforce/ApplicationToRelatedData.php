@@ -144,6 +144,22 @@ class ApplicationToRelatedData extends ApplicationData
         array_unshift($finalJSONList, 
             ['application' => $this->getApplication($account_list,$role_list)]
         );
+
+        /*
+        * Uncomment this to push lead in SF (testing to check if related data json has no errors)
+        */
+
+        /*$leadData = new LeadDataList();
+        $leadDataJSON = $leadData->getList();
+        $leadData = [
+
+            'Lead_Data__c'         =>   json_encode($leadDataJSON),
+            'Lead_Related_Data__c' =>   json_encode($finalJSONList),
+
+        ];
+        $salesforce = new SalesforceDataController();
+        $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, null);
+        dd($sf_object_id);*/
         
         return json_encode($finalJSONList);
         
