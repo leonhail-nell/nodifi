@@ -5,13 +5,16 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\BoxHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class LiabilityList
 {
 
-    public function getList($resources,$role_list)
+    public function getList($role_list)
     {
         
-        $levin = time();
+        $levin = ApplicationData::$levin;
+        $resources = ApplicationData::$resources;
         $liabilities = $resources['liabilities'];
         
         if (is_array($liabilities)) {

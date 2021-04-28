@@ -4,18 +4,21 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class ExpenseList
 {
 
-public function getList($resources,$role_list)
+public function getList($role_list)
 {
     $count = 0;
     $sf_address_id = "";
     $fo_resource = ['assets','liabilities','incomes'];
     
-    $levin = time();
+    $resources = ApplicationData::$resources;
+    $levin = ApplicationData::$levin;
     $expenses = $resources['expenses'];
-    $address_list = Helpers::getAddressList($resources['addresses']);
+    $address_list = ApplicationData::$address_list;
         
     if (is_array($expenses)) {
 

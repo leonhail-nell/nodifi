@@ -18,7 +18,6 @@ use Str;
 
 class UnbounceToRelatedData extends ApplicationData
 {
-    private $levin, $primary_applicant;
     
     private const LISTS_PATH = 'App\Nodifi\Mapping\Salesforce\Lists\\';
 
@@ -38,11 +37,12 @@ class UnbounceToRelatedData extends ApplicationData
 
     protected function mapData()
     {
+        $account_list = [];
         $role_list = [];
         $asset_list = [];
-        $finalJSONList = [
-            ['application' => $this->getApplication()]
-        ];
+        $finalJSONList = [];
+        $addresses = (self::$resources['addresses']) ?? null;
+        self::$address_list = Helpers::getAddressList($addresses);
         
         foreach(self::LISTS as $listsClass)
         {
@@ -55,7 +55,7 @@ class UnbounceToRelatedData extends ApplicationData
             switch($className){
                 case "AccountRoleList":
                     
-                    $listData = $lists->getList($this->resources);
+                    $listData = $lists->getList();
                     
                     if(!empty($listData)){
                         list($account_list,$role_list) = $listData;
@@ -63,19 +63,19 @@ class UnbounceToRelatedData extends ApplicationData
                     
                     break;
                 case "AssetList":
-                    $asset_list = $lists->getList($this->resources,$role_list);
+                    $asset_list = $lists->getList($role_list);
                     break;
                     
                 case "RoleAddressList":
-                    $listData = $lists->getList($this->resources,$role_list);
+                    $listData = $lists->getList($role_list);
                     break;
                     
                 case "OpportunityList":
-                    $listData = $lists->getList($this->resources,$asset_list);
+                    $listData = $lists->getList($asset_list);
                     break;
                     
                 default:
-                    $listData = $lists->getList($this->resources);
+                    $listData = $lists->getList();
                     break;
                     
             }
@@ -89,26 +89,29 @@ class UnbounceToRelatedData extends ApplicationData
             
         }
         
+        array_unshift($finalJSONList, 
+            ['Application' => $this->getApplication($account_list,$role_list)]
+        );
+        
         return json_encode($finalJSONList);
         
     }
 
-    private function getApplication()
+    private function getApplication($account_list,$role_list)
     {
-        $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList($this->resources);
-        $calculations = $this->resources['calculations'];
+        
+        $calculations = self::$resources['calculations'];
         $levin = time();
         
         $primary_account_id = Helpers::getPrimaryRole($calculations, $role_list);
-        $this->primary_applicant = Helpers::getPrimaryApplicantName($account_list, $primary_account_id['Account__c']);
+        $primary_applicant = Helpers::getPrimaryApplicantName($account_list, $primary_account_id['Account__c']);
 
         return [
             "attributes" => [
                 "type" => "Application__c"
             ],
-            "Application_External_Id__c"    => "levin-$levin-Application__c-0",
-            "Primary_Applicant__c"          => $this->primary_applicant,
+            "Application_External_Id__c"    => "levin-".self::$levin."-Application__c-0",
+            "Primary_Applicant__c"          => $primary_applicant,
             "RecordTypeId"                  =>  Helpers::getRecordTypeId('Application__c', $calculations['attributes']['application-type'])
 
         ];

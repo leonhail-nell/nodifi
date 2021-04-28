@@ -4,16 +4,19 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class ReferenceList
 {
     private $resource, $sf_object, $levin, $addressList;
 
-    public function getList($resources)
+    public function getList()
     {
         $this->resource = "Reference";
         $this->sf_object = "Reference__c";
-        $this->levin = time();
-        $this->addressList = Helpers::getAddressList($resources['addresses']);
+        $this->levin = ApplicationData::$levin;
+        $this->addressList = ApplicationData::$address_list;
+        $resources = ApplicationData::$resources;
         $references = $resources['references'];
         
         if(is_array($references)){

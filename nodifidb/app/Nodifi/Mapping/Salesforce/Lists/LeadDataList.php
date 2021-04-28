@@ -6,20 +6,24 @@ use App\Models\Application\Application;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class LeadDataList
 {
     private $partition, $channel, $calculations, $accounts, $incomes, $primary_role, $loans,
         $boxes, $current_address, $purchase_list, $addresses, $occupancies, $primary_income, 
         $secondary_income;
 
-    public function getList($resources)
+    public function getList()
     {
         $business = array();
         $lead_data = array();
         
+        $levin = ApplicationData::$levin;
+        $resources = ApplicationData::$resources;
+        
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
-        $levin = time();
         
         $this->addresses = ($resources['addresses']) ?? null;
         
@@ -37,6 +41,7 @@ class LeadDataList
         $this->current_address = $current_address;
         $this->purchase_list = $purchaseList->getList($resources);
         $this->occupancies = $resources['occupancies'];
+        $this->loans = $resources['loans'];
 
 
         $lead_data = $this->getLoansLeadMapping($resources['loans']);
@@ -80,13 +85,20 @@ class LeadDataList
         $id = $resources['calculations']['relationships']['application']['data']['id'];
         $application = Application::find($id);
         
-        $intoducer_email = $application->creator()->first()->email;
-        // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
-        $introducer = Helpers::getIntroducer($intoducer_email);
+        if(!empty($application)){
+            $intoducer_email = $application->creator()->first()->email;
+            // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
+            
+            if($intoducer_email != null) {
+                $introducer = Helpers::getIntroducer($intoducer_email);
 
-        if (is_array($introducer)) {
-            $lead_data += $introducer;
+                if (is_array($introducer)) {
+                    $lead_data += $introducer;
+                }
+            }
+            
         }
+        
 
         //get broker support
         $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
@@ -254,9 +266,9 @@ class LeadDataList
             } else {
                 return "Unsecured Personal Loan";
             }
-
-            return $loan['loan-type'];
         }
+        
+        return $loan['loan-type'];
     } 
 
   

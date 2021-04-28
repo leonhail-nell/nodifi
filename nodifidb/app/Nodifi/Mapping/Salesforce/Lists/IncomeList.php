@@ -4,22 +4,24 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class IncomeList
 {
     private $resource, $object, $levin, $count, $roleList, $calculations, $loans, $address_list, $fo_resource;
     
-    public function getList($resources,$roleList)
+    public function getList($roleList)
     {
         $this->resource = "Income";
         $this->sf_object = "Income1__c";
-        $this->levin = time();
+        $this->levin = ApplicationData::$levin;
         $this->count = 0;
+        $resources = ApplicationData::$resources;
         
         $this->roleList = $roleList;
         $this->calculations = $resources['calculations'];
         $this->loans = $resources['loans'];
-        $addresses = ($resources['addresses']) ?? null;
-        $this->address_list = Helpers::getAddressList($addresses);
+        $this->address_list = ApplicationData::$address_list;
         $this->fo_resource = ['assets','expenses','liabilities'];
         $incomes = $resources['incomes'];
         

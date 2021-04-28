@@ -3,6 +3,8 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class OpportunityList
 {
 
@@ -26,9 +28,9 @@ class OpportunityList
     }
 
 
-    public function getList($resources,$asset_list)
+    public function getList($asset_list)
     {
-        
+        $resources = ApplicationData::$resources;
         $loans = $resources['loans'];
         
         $attributes = $loans['attributes'];

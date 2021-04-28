@@ -5,15 +5,19 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Controllers\SalesforceDataController;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class AccountRoleList
 {
     private $accounts, $parts, $partition, $levin, $loan_type, $primary_role, $occupancies, $residential_situation;
 
-    public function getList($resources)
+    public function getList()
     {
+        
+        $resources = ApplicationData::$resources;
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
-        $this->levin = time();
+        $this->levin = ApplicationData::$levin;
         
         $this->accounts = $resources['accounts'];
         $this->parts = $resources['parts'];

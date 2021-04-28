@@ -25,7 +25,6 @@ use Str;
 
 class ApplicationToRelatedData extends ApplicationData
 {
-    private $levin, $primary_applicant;
     
     private const LISTS_PATH = 'App\Nodifi\Mapping\Salesforce\Lists\\';
 
@@ -52,10 +51,12 @@ class ApplicationToRelatedData extends ApplicationData
     protected function mapData()
     {
         $foLinks = [];
-        $finalJSONList = [
-            ['application' => $this->getApplication()]
-        ];
+        $finalJSONList = [];
+        $account_list = [];
         $role_list = [];
+        
+        $addresses = (self::$resources['addresses']) ?? null;
+        self::$address_list = Helpers::getAddressList($addresses);
         
         foreach(self::LISTS as $listsClass)
         {
@@ -64,11 +65,12 @@ class ApplicationToRelatedData extends ApplicationData
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
             
+            $lists = new $listsClass();
+            
             switch($className){
                 case "AccountRoleList":
                     
-                    $lists = new $listsClass();
-                    $listData = $lists->getList($this->resources);
+                    $listData = $lists->getList();
                     
                     if(!empty($listData)){
                         list($account_list,$role_list) = $listData;
@@ -80,7 +82,6 @@ class ApplicationToRelatedData extends ApplicationData
                     break;
                     
                 case "FoLinkList":
-                        $lists = new $listsClass();
                         $listData = $lists->getList($foLinks);
                         
                         if(!empty($listData)){
@@ -89,8 +90,7 @@ class ApplicationToRelatedData extends ApplicationData
                     break;
                 
                 case "OpportunityList":
-                        $lists = new $listsClass();
-                        $listData = $lists->getList($this->resources,$foLinks['assets']);
+                        $listData = $lists->getList($foLinks['assets']);
                         
                         if(!empty($listData)){
                             array_push($finalJSONList,["$className" => $listData]);
@@ -104,8 +104,7 @@ class ApplicationToRelatedData extends ApplicationData
                 case "RelationshipList":
                 case "RoleAddressList":
                     
-                    $lists = new $listsClass();
-                    $listData = $lists->getList($this->resources,$role_list);
+                    $listData = $lists->getList($role_list);
                     
                     if(!empty($listData)){
                         if($className != "RelationshipList" && $className != "RoleAddressList"){
@@ -133,8 +132,7 @@ class ApplicationToRelatedData extends ApplicationData
                     break;
               
                 default:
-                    $lists = new $listsClass();
-                    $listData = $lists->getList($this->resources);
+                    $listData = $lists->getList();
                     
                     if(!empty($listData))
                         array_push($finalJSONList,["$className" => $listData]);
@@ -143,26 +141,27 @@ class ApplicationToRelatedData extends ApplicationData
             
         }
         
+        array_unshift($finalJSONList, 
+            ['Application' => $this->getApplication($account_list,$role_list)]
+        );
+        
         return json_encode($finalJSONList);
         
     }
 
-    private function getApplication()
+    private function getApplication($account_list,$role_list)
     {
-        $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList($this->resources);
-        $calculations = $this->resources['calculations'];
-        $levin = time();
+        $calculations = self::$resources['calculations'];
         
         $primary_account_id = Helpers::getPrimaryRole($calculations, $role_list);
-        $this->primary_applicant = Helpers::getPrimaryApplicantName($account_list, $primary_account_id['Account__c']);
+        $primary_applicant = Helpers::getPrimaryApplicantName($account_list, $primary_account_id['Account__c']);
 
         return [
             "attributes" => [
                 "type" => "Application__c"
             ],
-            "Application_External_Id__c"    => "levin-$levin-Application__c-0",
-            "Primary_Applicant__c"          => $this->primary_applicant,
+            "Application_External_Id__c"    => "levin-".self::$levin."-Application__c-0",
+            "Primary_Applicant__c"          => $primary_applicant,
             "RecordTypeId"                  =>  Helpers::getRecordTypeId('Application__c', $calculations['attributes']['application-type'])
 
         ];

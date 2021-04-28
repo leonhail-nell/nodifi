@@ -16,9 +16,7 @@ use App\Nodifi\Mapping\Salesforce\Lists\IncomeList;
 use Str;
 
 class UnbounceToFileNoteBodyData extends ApplicationData
-{
-    private $levin, $primary_applicant;
-    
+{   
     private const LISTS_PATH = 'App\Nodifi\Mapping\Salesforce\Lists\\';
 
     // * Add your class mapping lists here
@@ -38,6 +36,8 @@ class UnbounceToFileNoteBodyData extends ApplicationData
     {
        $body = [];
        $role_list = [];
+       $addresses = (self::$resources['addresses']) ?? null;
+       self::$address_list = Helpers::getAddressList($addresses);
        
         foreach(self::LISTS as $listsClass)
         {
@@ -51,7 +51,7 @@ class UnbounceToFileNoteBodyData extends ApplicationData
             switch($className){
                 case "AccountRoleList":
                     
-                    $listData = $lists->getList($this->resources);
+                    $listData = $lists->getList();
                     
                     if(!empty($listData)){
                         list($account_list,$role_list) = $listData;
@@ -59,11 +59,11 @@ class UnbounceToFileNoteBodyData extends ApplicationData
                     
                     break;
                 case "PurchaseList":
-                    $listData = $lists->getList($this->resources);
+                    $listData = $lists->getList();
                     break;
                     
                 default:
-                    $listData = $lists->getList($this->resources,$role_list);
+                    $listData = $lists->getList($role_list);
                     break;
                     
             }

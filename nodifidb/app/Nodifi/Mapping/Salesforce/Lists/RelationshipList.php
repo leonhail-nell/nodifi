@@ -4,17 +4,20 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class RelationshipList
 {
 
     private $accounts, $parts, $partition, $levin, $account_list, $role_list, $people, $calculations;
 
-    public function getList($resources, $role_list)
+    public function getList($role_list)
     {
         
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
-        $this->levin = time();
+        $this->levin = ApplicationData::$levin;
+        $resources = ApplicationData::$resources;
         
         $this->accounts     = $resources['accounts'];
         $this->people       = $resources['people'];

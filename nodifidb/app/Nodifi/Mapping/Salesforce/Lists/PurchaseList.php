@@ -4,15 +4,18 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class PurchaseList
 {
     private $resource, $object, $levin;
 
-    public function getList($resources)
+    public function getList()
     {
         $this->resource = "Purchase";
         $this->sf_object = "Purchase__c";
-        $this->levin = time();
+        $this->levin = ApplicationData::$levin;
+        $resources = ApplicationData::$resources;
         
         return array_map(function($purchase) {
             

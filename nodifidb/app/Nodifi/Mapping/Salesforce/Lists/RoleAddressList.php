@@ -4,19 +4,20 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class RoleAddressList
 {
     private $levin;
     
-    public function getList($resources,$role_list)
+    public function getList($role_list)
     {
 
-        $this->levin = time();
+        $this->levin = ApplicationData::$levin;
+        $resources = ApplicationData::$resources;
         $businesses = $resources['accounts'];
         $occupancies = $resources['occupancies'];
-        $addresses = ($resources['addresses']) ?? null;
-        $address_list = Helpers::getAddressList($addresses);
+        $address_list = ApplicationData::$address_list;
         
         $count = 0;
         $sf_address = "";

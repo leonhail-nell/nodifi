@@ -10,7 +10,8 @@ use Exception;
 
 abstract class ApplicationData extends AuthenticateController
 {
-    private $resource;
+    
+    public static $levin, $address_list,$resources;
     
     private $include_resources = ['parts','loan','businesses','people','references','purchases','assets','liabilities','expenses','incomes','occupancies','addresses','calculation','box'];
     
@@ -20,7 +21,8 @@ abstract class ApplicationData extends AuthenticateController
     {
         parent::__construct();
         $this->apiRouteNOD = 'applications/'.$app_id.'?calculate&include='.implode(',',$this->include_resources);
-        $this->resources = $this->data();   
+        self::$resources = $this->data();
+        self::$levin = time();  
     }
 
     // * get your application data through this function
@@ -66,19 +68,12 @@ abstract class ApplicationData extends AuthenticateController
         return $resources;
     }
 
-    // private function cannotRun() {
-
-    //     $queryServiceValidation = !array_key_exists($this->name(), self::$queryParams);
-    //     $routeServiceValidation = $this->name() != self::$routeName;
-
-    //     return $this->isQueryService() ? $queryServiceValidation : $routeServiceValidation;
-    // }
+    
 
     public function map() {
-
-        // if ( $this->cannotRun() ) return false;
-
+        
         return $this->mapData();
+        
     }
 
 	abstract protected function mapData();

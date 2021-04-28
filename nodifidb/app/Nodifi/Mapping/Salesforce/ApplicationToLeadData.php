@@ -14,7 +14,6 @@ use App\Nodifi\Mapping\Salesforce\Lists\LeadDataList;
 
 class ApplicationToLeadData extends ApplicationData
 {
-    private $levin, $primary_applicant;
     
     public function __construct($app_id)
     {
@@ -25,7 +24,7 @@ class ApplicationToLeadData extends ApplicationData
     {
         
         $leadData = new LeadDataList();
-        $leadDataJSON = $leadData->getList($this->resources);
+        $leadDataJSON = $leadData->getList();
         
         return json_encode($leadDataJSON);
 

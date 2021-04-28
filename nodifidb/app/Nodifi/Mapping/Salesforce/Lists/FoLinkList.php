@@ -5,13 +5,15 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use Str;
 
+use App\Nodifi\Mapping\Salesforce\ApplicationData;
+
 class FoLinkList
 {
     private $levin, $foLinks, $ids;
     
     public function getList($foLinks)
     {
-        $this->levin = time();
+        $this->levin = ApplicationData::$levin;
         $this->foLinks = $foLinks;
         $this->ids = [];
         $ctr = 0;
