@@ -21,14 +21,6 @@ class SalesforceDataController extends Controller
 
     }
 
-
-    // public static function insertLead($lead_data, $application_id)
-    // {
-    //     $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
-        
-    //     return self::handleCreateObject('Lead', $query_input_data, $application_id, null);
-    // }
-
     public static function fetchVisaSubClass($visa)
     {
 

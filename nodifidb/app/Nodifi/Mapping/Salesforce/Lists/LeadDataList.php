@@ -100,13 +100,13 @@ class LeadDataList
         }
         
 
-        //get broker support
-        $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
-        $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
+        // //get broker support
+        // $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
+        // $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
 
-        if (is_array($introducer_support)) {
-            $lead_data += $introducer_support;
-        }
+        // if (is_array($introducer_support)) {
+        //     $lead_data += $introducer_support;
+        // }
         
         return $lead_data;
 
