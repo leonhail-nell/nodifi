@@ -46,14 +46,14 @@ class UnbounceToRelatedData extends ApplicationData
         
         foreach(self::LISTS as $listsClass)
         {
-            $className = $listsClass;
+            $className = lcfirst($listsClass);
             $listsClass = self::LISTS_PATH . $listsClass;
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
             $lists = new $listsClass();
             
             switch($className){
-                case "AccountRoleList":
+                case "accountRoleList":
                     
                     $listData = $lists->getList();
                     
@@ -62,15 +62,15 @@ class UnbounceToRelatedData extends ApplicationData
                     }
                     
                     break;
-                case "AssetList":
+                case "assetList":
                     $asset_list = $lists->getList($role_list);
                     break;
                     
-                case "RoleAddressList":
+                case "roleAddressList":
                     $listData = $lists->getList($role_list);
                     break;
                     
-                case "OpportunityList":
+                case "opportunityList":
                     $listData = $lists->getList($asset_list);
                     break;
                     
@@ -80,7 +80,7 @@ class UnbounceToRelatedData extends ApplicationData
                     
             }
                 
-            if(!empty($listData) && $className!="AccountRoleList" && $className!="AssetList"){
+            if(!empty($listData) && $className!="accountRoleList" && $className!="assetList"){
                 
                 $key = strtolower(Str::plural(str_replace('List','',$className)));
                 array_push($finalJSONList,["$className" => $listData]);
@@ -90,7 +90,7 @@ class UnbounceToRelatedData extends ApplicationData
         }
         
         array_unshift($finalJSONList, 
-            ['Application' => $this->getApplication($account_list,$role_list)]
+            ['application' => $this->getApplication($account_list,$role_list)]
         );
         
         return json_encode($finalJSONList);

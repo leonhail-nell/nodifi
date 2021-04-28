@@ -60,7 +60,7 @@ class ApplicationToRelatedData extends ApplicationData
         
         foreach(self::LISTS as $listsClass)
         {
-            $className = $listsClass;
+            $className = lcfirst($listsClass);
             $listsClass = self::LISTS_PATH . $listsClass;
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
@@ -68,20 +68,20 @@ class ApplicationToRelatedData extends ApplicationData
             $lists = new $listsClass();
             
             switch($className){
-                case "AccountRoleList":
+                case "accountRoleList":
                     
                     $listData = $lists->getList();
                     
                     if(!empty($listData)){
                         list($account_list,$role_list) = $listData;
                     
-                        array_push($finalJSONList,['AccountList' => DataHelpers::removeItemByKeyFromArray('id',$account_list)]);
-                        array_push($finalJSONList,['RoleList' => DataHelpers::removeItemByKeyFromArray('id',$role_list)]);
+                        array_push($finalJSONList,['accountList' => DataHelpers::removeItemByKeyFromArray('id',$account_list)]);
+                        array_push($finalJSONList,['roleList' => DataHelpers::removeItemByKeyFromArray('id',$role_list)]);
                     }
                     
                     break;
                     
-                case "FoLinkList":
+                case "foLinkList":
                         $listData = $lists->getList($foLinks);
                         
                         if(!empty($listData)){
@@ -89,7 +89,7 @@ class ApplicationToRelatedData extends ApplicationData
                         }
                     break;
                 
-                case "OpportunityList":
+                case "opportunityList":
                         $listData = $lists->getList($foLinks['assets']);
                         
                         if(!empty($listData)){
@@ -97,22 +97,22 @@ class ApplicationToRelatedData extends ApplicationData
                         }
                     break;
                     
-                case "ExpenseList":
-                case "LiabilityList":
-                case "AssetList":
-                case "IncomeList":
-                case "RelationshipList":
-                case "RoleAddressList":
+                case "expenseList":
+                case "liabilityList":
+                case "assetList":
+                case "incomeList":
+                case "relationshipList":
+                case "roleAddressList":
                     
                     $listData = $lists->getList($role_list);
                     
                     if(!empty($listData)){
-                        if($className != "RelationshipList" && $className != "RoleAddressList"){
+                        if($className != "relationshipList" && $className != "roleAddressList"){
                             
                             $key = strtolower(Str::plural(str_replace('List','',$className)));
                             $foLinks[$key] = $listData;
                             
-                            if($className=="IncomeList"){
+                            if($className=="incomeList"){
                                 
                                 array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray(['relationships', 'Estimated_Term_in_Months', 'Estimated_Gap_Before_Weeks'],$listData))]);
                                 
@@ -142,7 +142,7 @@ class ApplicationToRelatedData extends ApplicationData
         }
         
         array_unshift($finalJSONList, 
-            ['Application' => $this->getApplication($account_list,$role_list)]
+            ['application' => $this->getApplication($account_list,$role_list)]
         );
         
         return json_encode($finalJSONList);

@@ -41,7 +41,7 @@ class UnbounceToFileNoteBodyData extends ApplicationData
        
         foreach(self::LISTS as $listsClass)
         {
-            $className = $listsClass;
+            $className = lcfirst($listsClass);
             $listsClass = self::LISTS_PATH . $listsClass;
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
@@ -49,7 +49,7 @@ class UnbounceToFileNoteBodyData extends ApplicationData
             
             
             switch($className){
-                case "AccountRoleList":
+                case "accountRoleList":
                     
                     $listData = $lists->getList();
                     
@@ -58,7 +58,7 @@ class UnbounceToFileNoteBodyData extends ApplicationData
                     }
                     
                     break;
-                case "PurchaseList":
+                case "purchaseList":
                     $listData = $lists->getList();
                     break;
                     
@@ -68,7 +68,7 @@ class UnbounceToFileNoteBodyData extends ApplicationData
                     
             }
                 
-            if(!empty($listData) && $className!="AccountRoleList") {
+            if(!empty($listData) && $className!="accountRoleList") {
                 $listData = DataHelpers::removeNullValues($listData);
                 foreach ($listData as $data) {
                     array_push($body, $data);
