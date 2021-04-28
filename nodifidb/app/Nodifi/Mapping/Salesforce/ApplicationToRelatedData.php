@@ -55,6 +55,7 @@ class ApplicationToRelatedData extends ApplicationData
         $finalJSONList = [
             ['application' => $this->getApplication()]
         ];
+        $role_list = [];
         
         foreach(self::LISTS as $listsClass)
         {
@@ -62,46 +63,82 @@ class ApplicationToRelatedData extends ApplicationData
             $listsClass = self::LISTS_PATH . $listsClass;
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
-            $lists = new $listsClass();
-            $listData = ($className == 'FoLinkList') ? $lists->getList($foLinks) : $listData = $lists->getList($this->resources);
-                
-            if(!empty($listData)){
-                switch($className){
-                    case "AccountRoleList":
-                        
-                        list($account_list,$role_list) = $listData;
-                        
-                        array_push($finalJSONList,['AccountList' => DataHelpers::removeItemByKeyFromArray('id',$account_list)]);
-                        
-                        array_push($finalJSONList,['RoleList' => DataHelpers::removeItemByKeyFromArray('id',$role_list)]);
-                        
-                        break;
-                    case "ExpenseList":
-                    case "LiabilityList":
-                    case "AssetList":
-                        
-                        $key = strtolower(Str::plural(str_replace('List','',$className)));
-                        $foLinks[$key] = $listData;
-                        
-                        array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray('relationships',$listData))]);
-                        
-                        break;
+            
+            switch($className){
+                case "AccountRoleList":
                     
-                    case "IncomeList":
+                    $lists = new $listsClass();
+                    $listData = $lists->getList($this->resources);
+                    
+                    if(!empty($listData)){
+                        list($account_list,$role_list) = $listData;
+                    
+                        array_push($finalJSONList,['AccountList' => DataHelpers::removeItemByKeyFromArray('id',$account_list)]);
+                        array_push($finalJSONList,['RoleList' => DataHelpers::removeItemByKeyFromArray('id',$role_list)]);
+                    }
+                    
+                    break;
+                    
+                case "FoLinkList":
+                        $lists = new $listsClass();
+                        $listData = $lists->getList($foLinks);
                         
-                        $key = strtolower(Str::plural(str_replace('List','',$className)));
-                        $foLinks[$key] = $listData;
+                        if(!empty($listData)){
+                            array_push($finalJSONList,["$className" => $listData]);
+                        }
+                    break;
+                
+                case "OpportunityList":
+                        $lists = new $listsClass();
+                        $listData = $lists->getList($this->resources,$foLinks['assets']);
                         
-                        array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray(['relationships', 'Estimated_Term_in_Months', 'Estimated_Gap_Before_Weeks'],$listData))]);
+                        if(!empty($listData)){
+                            array_push($finalJSONList,["$className" => $listData]);
+                        }
+                    break;
+                    
+                case "ExpenseList":
+                case "LiabilityList":
+                case "AssetList":
+                case "IncomeList":
+                case "RelationshipList":
+                case "RoleAddressList":
+                    
+                    $lists = new $listsClass();
+                    $listData = $lists->getList($this->resources,$role_list);
+                    
+                    if(!empty($listData)){
+                        if($className != "RelationshipList" && $className != "RoleAddressList"){
+                            
+                            $key = strtolower(Str::plural(str_replace('List','',$className)));
+                            $foLinks[$key] = $listData;
+                            
+                            if($className=="IncomeList"){
+                                
+                                array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray(['relationships', 'Estimated_Term_in_Months', 'Estimated_Gap_Before_Weeks'],$listData))]);
+                                
+                            } else {
+                                array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray('relationships',$listData))]);
+                            }
+                            
                         
-                        break;
+                        } else {
                         
-                    default:
-                        $key = strtolower(Str::plural(str_replace('List','',$className)));
+                            array_push($finalJSONList,["$className" => $listData]);
                         
+                        }
+                        
+                    } 
+                    
+                    break;
+              
+                default:
+                    $lists = new $listsClass();
+                    $listData = $lists->getList($this->resources);
+                    
+                    if(!empty($listData))
                         array_push($finalJSONList,["$className" => $listData]);
-                        break;
-                }
+                    break;
             }
             
         }

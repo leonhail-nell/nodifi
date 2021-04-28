@@ -7,7 +7,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 class ExpenseList
 {
 
-public function getList($resources)
+public function getList($resources,$role_list)
 {
     $count = 0;
     $sf_address_id = "";
@@ -17,9 +17,6 @@ public function getList($resources)
     $expenses = $resources['expenses'];
     $address_list = Helpers::getAddressList($resources['addresses']);
         
-    $accountRoleList = new AccountRoleList();
-    list($account_list,$role_list) = $accountRoleList->getList($resources);
-    
     if (is_array($expenses)) {
 
         foreach ($expenses as $key => $value) {

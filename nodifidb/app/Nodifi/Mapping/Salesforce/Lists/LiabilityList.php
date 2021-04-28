@@ -8,14 +8,11 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 class LiabilityList
 {
 
-    public function getList($resources)
+    public function getList($resources,$role_list)
     {
         
         $levin = time();
         $liabilities = $resources['liabilities'];
-        
-        $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList($resources);
         
         if (is_array($liabilities)) {
 

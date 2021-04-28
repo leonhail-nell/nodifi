@@ -24,6 +24,8 @@ class UnbounceToRelatedData extends ApplicationData
 
     // * Add your class mapping lists here
     private const LISTS = [
+        'AccountRoleList',
+        'AssetList',
         'RoleAddressList',
         'PurchaseList',
         'OpportunityList',
@@ -36,7 +38,8 @@ class UnbounceToRelatedData extends ApplicationData
 
     protected function mapData()
     {
-        $foLinks = [];
+        $role_list = [];
+        $asset_list = [];
         $finalJSONList = [
             ['application' => $this->getApplication()]
         ];
@@ -48,9 +51,36 @@ class UnbounceToRelatedData extends ApplicationData
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
             $lists = new $listsClass();
-            $listData = $lists->getList($this->resources);
+            
+            switch($className){
+                case "AccountRoleList":
+                    
+                    $listData = $lists->getList($this->resources);
+                    
+                    if(!empty($listData)){
+                        list($account_list,$role_list) = $listData;
+                    }
+                    
+                    break;
+                case "AssetList":
+                    $asset_list = $lists->getList($this->resources,$role_list);
+                    break;
+                    
+                case "RoleAddressList":
+                    $listData = $lists->getList($this->resources,$role_list);
+                    break;
+                    
+                case "OpportunityList":
+                    $listData = $lists->getList($this->resources,$asset_list);
+                    break;
+                    
+                default:
+                    $listData = $lists->getList($this->resources);
+                    break;
+                    
+            }
                 
-            if(!empty($listData)){
+            if(!empty($listData) && $className!="AccountRoleList" && $className!="AssetList"){
                 
                 $key = strtolower(Str::plural(str_replace('List','',$className)));
                 array_push($finalJSONList,["$className" => $listData]);

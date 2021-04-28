@@ -9,7 +9,7 @@ use Symfony\Component\Console\Helper\Helper;
 class AssetList
 {
  
-    public function getList($resources)
+    public function getList($resources,$role_list)
     {
         $assets = ($resources['assets']) ?? null;
         $levin = time();
@@ -17,10 +17,6 @@ class AssetList
         $addresses = ($resources['addresses']) ?? null;
         $address_list = Helpers::getAddressList($addresses);
         
-        $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList($resources);
-        
-
         if (is_array($assets)) {
 
             $count=0;

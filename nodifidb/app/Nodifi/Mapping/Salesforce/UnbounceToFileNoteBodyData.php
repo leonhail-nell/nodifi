@@ -23,6 +23,7 @@ class UnbounceToFileNoteBodyData extends ApplicationData
 
     // * Add your class mapping lists here
     private const LISTS = [
+        'AccountRoleList',
         'IncomeList',
         'PurchaseList',
         'RoleAddressList',
@@ -36,6 +37,8 @@ class UnbounceToFileNoteBodyData extends ApplicationData
     protected function mapData()
     {
        $body = [];
+       $role_list = [];
+       
         foreach(self::LISTS as $listsClass)
         {
             $className = $listsClass;
@@ -43,9 +46,29 @@ class UnbounceToFileNoteBodyData extends ApplicationData
 
             if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
             $lists = new $listsClass();
-            $listData = $listData = $lists->getList($this->resources);
+            
+            
+            switch($className){
+                case "AccountRoleList":
+                    
+                    $listData = $lists->getList($this->resources);
+                    
+                    if(!empty($listData)){
+                        list($account_list,$role_list) = $listData;
+                    }
+                    
+                    break;
+                case "PurchaseList":
+                    $listData = $lists->getList($this->resources);
+                    break;
+                    
+                default:
+                    $listData = $lists->getList($this->resources,$role_list);
+                    break;
+                    
+            }
                 
-            if(!empty($listData)){
+            if(!empty($listData) && $className!="AccountRoleList") {
                 $listData = DataHelpers::removeNullValues($listData);
                 foreach ($listData as $data) {
                     array_push($body, $data);

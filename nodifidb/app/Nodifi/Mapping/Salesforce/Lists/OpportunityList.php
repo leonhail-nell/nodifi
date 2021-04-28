@@ -26,13 +26,10 @@ class OpportunityList
     }
 
 
-    public function getList($resources)
+    public function getList($resources,$asset_list)
     {
         
         $loans = $resources['loans'];
-        
-        $assetList = new AssetList();
-        $asset_list = $assetList->getList($resources);
         
         $attributes = $loans['attributes'];
        

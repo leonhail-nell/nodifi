@@ -8,15 +8,12 @@ class IncomeList
 {
     private $resource, $object, $levin, $count, $roleList, $calculations, $loans, $address_list, $fo_resource;
     
-    public function getList($resources)
+    public function getList($resources,$roleList)
     {
         $this->resource = "Income";
         $this->sf_object = "Income1__c";
         $this->levin = time();
         $this->count = 0;
-        
-        $accountRoleList = new AccountRoleList();
-        list($accountList,$roleList) = $accountRoleList->getList($resources);
         
         $this->roleList = $roleList;
         $this->calculations = $resources['calculations'];

@@ -9,7 +9,7 @@ class RoleAddressList
 {
     private $levin;
     
-    public function getList($resources)
+    public function getList($resources,$role_list)
     {
 
         $this->levin = time();
@@ -17,10 +17,6 @@ class RoleAddressList
         $occupancies = $resources['occupancies'];
         $addresses = ($resources['addresses']) ?? null;
         $address_list = Helpers::getAddressList($addresses);
-        
-        $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList($resources);
-        
         
         $count = 0;
         $sf_address = "";

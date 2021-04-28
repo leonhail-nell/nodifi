@@ -9,16 +9,13 @@ class RelationshipList
 
     private $accounts, $parts, $partition, $levin, $account_list, $role_list, $people, $calculations;
 
-    public function getList($resources)
+    public function getList($resources, $role_list)
     {
         
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
         $this->levin = time();
         
-        $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList($resources);
-
         $this->accounts     = $resources['accounts'];
         $this->people       = $resources['people'];
         $this->parts        = $resources['parts'];
