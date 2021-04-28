@@ -4,27 +4,26 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Controllers\SalesforceDataController;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-class AccountRoleList extends ApplicationToRelatedData
+class AccountRoleList
 {
     private $accounts, $parts, $partition, $levin, $loan_type, $primary_role, $occupancies, $residential_situation;
 
-    public function getList()
+    public function getList($resources)
     {
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
         $this->levin = time();
         
-        $this->accounts = $this->resources['accounts'];
-        $this->parts = $this->resources['parts'];
+        $this->accounts = $resources['accounts'];
+        $this->parts = $resources['parts'];
         $this->partition = $partition;
-        $this->loan_type = Helpers::getLoanType($this->resources['loans']);
-        $this->primary_role = Helpers::getPrimaryRole($this->resources['calculations'], $this->resources['accounts']);
-        $this->occupancies = $this->resources['occupancies'];
-        $primary_person = Helpers::getLeadPrimaryPerson($this->resources['calculations'], $this->resources['people']);
+        $this->loan_type = Helpers::getLoanType($resources['loans']);
+        $this->primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
+        $this->occupancies = $resources['occupancies'];
+        $primary_person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
         
-        $addresses = ($this->resources['addresses']) ?? null;
+        $addresses = ($resources['addresses']) ?? null;
         
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies, $addresses, $primary_person['id']);
         

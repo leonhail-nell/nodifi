@@ -4,15 +4,14 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Nodifi\Mapping\Salesforce\ApplicationToLeadData;
 
-class LeadDataList extends ApplicationToLeadData
+class LeadDataList
 {
     private $partition, $channel, $calculations, $accounts, $incomes, $primary_role, $loans,
         $boxes, $current_address, $purchase_list, $addresses, $occupancies, $primary_income, 
         $secondary_income;
 
-    public function getList()
+    public function getList($resources)
     {
         $business = array();
         $lead_data = array();
@@ -21,27 +20,27 @@ class LeadDataList extends ApplicationToLeadData
         $partition = Helpers::getPartition($channel);
         $levin = time();
         
-        $this->addresses = ($this->resources['addresses']) ?? null;
+        $this->addresses = ($resources['addresses']) ?? null;
         
-        $primary_role = Helpers::getPrimaryRole($this->resources['calculations'], $this->resources['accounts']);
-        $primary_people = Helpers::getLeadPrimaryPerson($this->resources['calculations'], $this->resources['people']);
+        $primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
+        $primary_people = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
 
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->resources['occupancies'],  $this->addresses, $primary_people['id']);
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($resources['occupancies'],  $this->addresses, $primary_people['id']);
         
         $purchaseList = new PurchaseList();
 
         $this->partition = $partition;
         $this->channel   = $channel;
-        $this->calculations = $this->resources['calculations'];
-        $this->boxes = ($this->resources['boxes']) ?? null;
+        $this->calculations = $resources['calculations'];
+        $this->boxes = ($resources['boxes']) ?? null;
         $this->current_address = $current_address;
-        $this->purchase_list = $purchaseList->getList();
-        $this->occupancies = $this->resources['occupancies'];
+        $this->purchase_list = $purchaseList->getList($resources);
+        $this->occupancies = $resources['occupancies'];
 
 
-        $lead_data = $this->getLoansLeadMapping($this->resources['loans']);
+        $lead_data = $this->getLoansLeadMapping($resources['loans']);
 
-        foreach ($this->resources['accounts'] as $key => $value) {
+        foreach ($resources['accounts'] as $key => $value) {
 
             $attributes = $value['attributes'];
 
@@ -49,14 +48,14 @@ class LeadDataList extends ApplicationToLeadData
 
                 if ($primary_people['id'] == $value['id']) {
 
-                    $this->primary_income = Helpers::getRelatedIncomeByPersonId($this->resources['incomes'], $value['id']);
+                    $this->primary_income = Helpers::getRelatedIncomeByPersonId($resources['incomes'], $value['id']);
                     $primary_person = $this->getLeadPrimaryPersonMapping($attributes);
 
                     $lead_data += $primary_person;
 
                 }else{
 
-                    $this->secondary_income = Helpers::getRelatedIncomeByPersonId($this->resources['incomes'], $value['id']);
+                    $this->secondary_income = Helpers::getRelatedIncomeByPersonId($resources['incomes'], $value['id']);
                     $secondary_person = $this->getSecondaryLeadMapping($value['id'], $attributes);
 
                     $lead_data += $secondary_person;

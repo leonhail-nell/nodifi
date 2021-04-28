@@ -15,12 +15,17 @@ use App\Nodifi\Mapping\Salesforce\Lists\LeadDataList;
 class ApplicationToLeadData extends ApplicationData
 {
     private $levin, $primary_applicant;
+    
+    public function __construct($app_id)
+    {
+        parent::__construct($app_id);
+    }
 
     public function mapData()
     {
         
         $leadData = new LeadDataList();
-        $leadDataJSON = $leadData->getList();
+        $leadDataJSON = $leadData->getList($this->resources);
         
         return json_encode($leadDataJSON);
 

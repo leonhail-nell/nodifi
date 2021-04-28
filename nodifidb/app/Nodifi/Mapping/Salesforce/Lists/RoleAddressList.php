@@ -3,24 +3,23 @@
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
 
-class RoleAddressList extends ApplicationToRelatedData
+class RoleAddressList
 {
     private $levin;
     
-    public function getList()
+    public function getList($resources)
     {
 
         $this->levin = time();
-        $businesses = $this->resources['accounts'];
-        $occupancies = $this->resources['occupancies'];
-        $addresses = ($this->resources['addresses']) ?? null;
+        $businesses = $resources['accounts'];
+        $occupancies = $resources['occupancies'];
+        $addresses = ($resources['addresses']) ?? null;
         $address_list = Helpers::getAddressList($addresses);
         
         $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList();
+        list($account_list,$role_list) = $accountRoleList->getList($resources);
         
         
         $count = 0;

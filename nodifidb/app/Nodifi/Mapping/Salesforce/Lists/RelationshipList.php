@@ -3,14 +3,13 @@
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-class RelationshipList extends ApplicationToRelatedData
+class RelationshipList
 {
 
     private $accounts, $parts, $partition, $levin, $account_list, $role_list, $people, $calculations;
 
-    public function getList()
+    public function getList($resources)
     {
         
         $channel = Helpers::getChannel();
@@ -18,12 +17,12 @@ class RelationshipList extends ApplicationToRelatedData
         $this->levin = time();
         
         $accountRoleList = new AccountRoleList();
-        list($account_list,$role_list) = $accountRoleList->getList();
+        list($account_list,$role_list) = $accountRoleList->getList($resources);
 
-        $this->accounts     = $this->resources['accounts'];
-        $this->people       = $this->resources['people'];
-        $this->parts        = $this->resources['parts'];
-        $this->calculations = $this->resources['calculations'];
+        $this->accounts     = $resources['accounts'];
+        $this->people       = $resources['people'];
+        $this->parts        = $resources['parts'];
+        $this->calculations = $resources['calculations'];
         $this->partition    = $partition;
         $this->role_list    = $role_list;
 

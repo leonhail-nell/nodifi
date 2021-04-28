@@ -2,9 +2,8 @@
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Nodifi\Mapping\Salesforce\ApplicationToRelatedData;
 
-class OpportunityList extends ApplicationToRelatedData
+class OpportunityList
 {
 
     private function getProp($asset_list)
@@ -27,13 +26,13 @@ class OpportunityList extends ApplicationToRelatedData
     }
 
 
-    public function getList()
+    public function getList($resources)
     {
         
-        $loans = $this->resources['loans'];
+        $loans = $resources['loans'];
         
         $assetList = new AssetList();
-        $asset_list = $assetList->getList();
+        $asset_list = $assetList->getList($resources);
         
         $attributes = $loans['attributes'];
        

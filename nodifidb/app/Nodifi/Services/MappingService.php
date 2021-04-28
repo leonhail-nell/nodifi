@@ -48,7 +48,7 @@ class MappingService extends Service
        foreach ($mappings as $mapping) {
            
            list($className, $method) = explode("@",$mapping['method']);
-           $mappingClass = new $className();
+           $mappingClass = new $className($application_id);
            $jsonData = $mappingClass->$method();
            
            $this->createOrUpdate($application,$mapping, $jsonData);
