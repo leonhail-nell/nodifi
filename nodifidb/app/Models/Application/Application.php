@@ -718,7 +718,13 @@ class Application extends Model
         //  * * Get all guest app regardless of app group (since guest users don't have groups)
         //  */
         $guids = getMiddlewareData('GuestAppValidation');
-        $guestApps = $hasBasePermission('read', 'guest') ? self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray() : [];
+
+        if ($guids) {
+            $guestApps = $hasBasePermission('read', 'guest') ? self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray() : [];
+        } else {
+            $guestApps = [];
+        }
+
 
         if ($authUser)
         {
