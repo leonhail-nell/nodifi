@@ -201,6 +201,7 @@ class AccountRoleList
             "RecordTypeId"                          =>      Helpers::getBusinessRoleRecordType($role_type, $this->loan_type, $child_part),
             "Account__c"                            =>      "levin-$this->levin-Account-$count",
             "Role_Type__c"                          =>      Helpers::getRoleType($role_type, $this->primary_role, $id),
+            "Application__c"                        =>      "levin-$this->levin-Application__c-0",
             "Business_Legal_Name__c"                =>      $attributes['business-legal-name'],
             "Business_ABN__c"                       =>      $attributes['abn-number'],
             "Business_ACN__c"                       =>      $attributes['acn-number'],
