@@ -18,10 +18,7 @@ class UsersMe
      */
     public function handle($request, Closure $next)
     {
-        $namespace = config('json-api-v1.url.namespace');
-        $requestUrl = $request->url();
-        $resourceUrl = Str::after($requestUrl, $namespace);
-        list($resourceType, $user) = array_pad(explode('/', $resourceUrl), 2, null);
+        list($resourceType, $user, $requestUrl) = parseUrl($request);
 
         if ($resourceType != 'users' || $user != 'me') return $next($request);
 

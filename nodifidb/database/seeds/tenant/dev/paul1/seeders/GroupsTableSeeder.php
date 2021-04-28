@@ -15,6 +15,12 @@ class GroupsTableSeeder extends GroupSeeder
                 'slug'                    => 'tyson',
                 'themes'                  => [1],
             ],
+            [
+                'active_theme_id'         => 2,
+                'name'                    => 'Online Loans 2021',
+                'slug'                    => 'ol-2021',
+                'themes'                  => [2],
+            ],
         );
     }
 }

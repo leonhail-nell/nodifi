@@ -22,11 +22,12 @@ class FamAuthorizer extends BaseAuthorizer
         // note: child classes can set the application, so we check if it is set.
         $application = $this->application ?? ($resource == 'applications' ? $record : $record->application()->first());
 
-        if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest')) {
+        if ($this->checkPermissions($action, $resource, 'all')) {
             return $this->accessible();
         }
 
-        if ($this->checkPermissions($action, $resource, 'all')) {
+        if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest'))
+        {
             return $this->accessible();
         }
 

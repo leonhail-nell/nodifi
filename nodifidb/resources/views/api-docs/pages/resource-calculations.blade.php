@@ -8,7 +8,7 @@
 		<div class="item-content">
 			
 			<h4>Description</h4>
-			<p>CRUD operations for the read-only {{ $data['resource']['plural'] }} resource. The values for this resource are populated from the application's data when the user adds the <code>calculate</code> query to their request. Read more about that on the <a href="<?php echo url(config('api.docs.path').'/calculating') ?>">Calculating</a> page.</p>
+			<p>CRUD operations for the read-only {{ $data['resource']['plural'] }} resource. The values for this resource are populated from the application's data when the user adds the <code>calculate</code> query to their request. Read more about that on the <a href="<?php echo url(config('api.docs.path').'/service-calculate') ?>">Calculate</a> page.</p>
 			
 			
 			<h4 class="pb-3">Attributes</h4>
@@ -25,10 +25,6 @@
 					  <tr>
 				         <td><span class="filter-example-request"><code>application-type</code></span></td>
 				         <td><span class="filter-example-description">The application type. This is for Nodifi's categorisation purposes.</span></td>
-				      </tr>
-					  <tr>
-				         <td><span class="filter-example-request"><code>loan-type</code></span></td>
-				         <td><span class="filter-example-description">The loan type. This is for Nodifi's categorisation purposes</span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>loan-amount</code></span></td>

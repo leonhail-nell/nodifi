@@ -40,6 +40,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug'            => 'nodifi-default',
                 'organisation_id' => 1
             ],
+            [
+                'id'              => 5,
+                'name'            => 'Online Loans 2021',
+                'slug'            => 'online-loans-2021',
+                'organisation_id' => 1
+            ],
         );
     }
 }

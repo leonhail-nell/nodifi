@@ -58,7 +58,6 @@ abstract class Service
         if ( !isset($this->name) ) throw new Exception("Service Name not set in your Service Class.");
 
         return $this->isQueryService() ? self::PARAM_PREFIX . $this->name : $this->name; // todo: use this in API refactoring
-        // return $this->name;
     }
 
     // * Gets the query param's value. Not found will return -> null
@@ -118,6 +117,16 @@ abstract class Service
         $this->runService();
 
         return true;
+    }
+
+    /**
+     * @param Array<Service>
+     */
+    static function runMany(Array $services) {
+
+        foreach($services as $service) {
+            $service->run();
+        }
     }
 
     /**
