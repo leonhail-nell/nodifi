@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
+use App\Models\Application\Application;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
@@ -76,7 +77,10 @@ class LeadDataList
         }
 
         //get introducer
-        $intoducer_email = "tran.zha@loanmarket.com.au";//"john@motorhut.com.au"; // sample email only
+        $id = $resources['calculations']['relationships']['application']['data']['id'];
+        $application = Application::find($id);
+        
+        $intoducer_email = $application->creator()->first()->email; //"tran.zha@loanmarket.com.au","john@motorhut.com.au"; // sample emails only
         $introducer = Helpers::getIntroducer($intoducer_email);
 
         if (is_array($introducer)) {
