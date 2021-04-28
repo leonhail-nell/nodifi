@@ -57,8 +57,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 	                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
 	                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');
 	                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run');
-	                Route::post('related-data-json', 'Api\Proxies\Leads\LeadRelatedDataApiController@run');
-	                Route::post('file-note-body', 'Api\Proxies\Leads\LeadUnbounceDataApiController@run');
 
 	                Route::post('{serviceName}', 'Api\NodifiServicesController@run');
 	            });
