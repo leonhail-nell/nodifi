@@ -30,16 +30,18 @@ class AuthenticateController extends Controller
         $client = new Client();
         $url    = $this->nodifi_api_url . '/oauth/token';
 
-        $config = config('dat');
+        $domain = tenant()->domains;
+        $tenant = explode('.', array_pop($domain))[0];
+        $config = config("dat.$tenant");
 
         $request = $client->request('POST', $url, [
             'headers'     => $this->headers,
             'form_params' => [
-                'client_secret' => $config['dat_client_secret'],
-                'username'    => $config['dat_username'],
-                'password' => $config['dat_password'],
-                'client_id' => $config['dat_client_id'],
-                'grant_type' => 'password',
+                'client_secret'     =>  $config['dat_client_secret'],
+                'username'          =>  $config['dat_username'],
+                'password'          =>  $config['dat_password'],
+                'client_id'         =>  $config['dat_client_id'],
+                'grant_type'        =>  'password',
             ]
         ]);
 

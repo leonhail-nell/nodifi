@@ -11,11 +11,17 @@ return [
     'nodifi_username' => env('NODIFI_USERNAME', ''),
     'nodifi_password' => env('NODIFI_PASSWORD', ''),
 
-    'dat_api_url' => 'https://nodifi.dev-nodifidata.com',
-    'dat_username' => 'jitterbit.user1',
-    'dat_password' => 'R84j%rg?O\ZG',
-    'dat_grant_type' => 'password',
-    'dat_client_id' => 4,
-    'dat_client_secret' => 'ntdSkKKMEsGn7eQAqNhKVWkJ48FftK2zCzCm1Uco'
+    /*
+    * Authenticate Nodifi tenant
+    */
+
+    'nodifi' => [
+
+            'dat_api_url'       =>  env('NODIFI_API_URL','https://nodifi.dev-nodifidata.com'),
+            'dat_username'      =>  env('NODIFI_API_USERNAME','jitterbit.user1'),
+            'dat_password'      =>  env('NODIFI_API_PASSWORD', 'R84j%rg?O\ZG'),
+            'dat_client_id'     =>  env('NODIFI_API_CLIENT', 4),
+            'dat_client_secret' =>  env('NODIFI_API_CLIENT_SECRET', 'ntdSkKKMEsGn7eQAqNhKVWkJ48FftK2zCzCm1Uco'),
+    ]
 
 ];

@@ -737,19 +737,19 @@ class LeadRelatedDataHelpers
 
     }
 
-    // private function flatOccupancies($occupancies)
-    // {
-    //     if ($occupancies) {
-    //         $array = array_map(function ($arr) {
-    //             return $arr['id'];
-    //         }, $occupancies);
+    public function flatOccupancies($occupancies)
+    {
+        if ($occupancies) {
+            $array = array_map(function ($arr) {
+                return $arr['id'];
+            }, $occupancies);
 
-    //         return $array;
-    //     }
+            return $array;
+        }
       
-    //     return null;
+        return null;
         
-    // }
+    }
 
     public static function getAssetSubAssetType($parent_kind, $child_kind, $mostParent)
     {
