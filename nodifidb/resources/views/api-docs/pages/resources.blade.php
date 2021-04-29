@@ -109,8 +109,8 @@
                     "message": "Related data has been excluded. Use the links provided below. Read more here ..."
                 },
                 "links": {
-                    "self": "{{$api_url}}/kinds/2-2/relationships/loans",
-                    "related": "{{$api_url}}/kinds/2-2/loans"
+                    "related": "{{$api_url}}/kinds/2-2/loans",
+                    "self": "{{$api_url}}/kinds/2-2/relationships/loans"
                 }
             },
             ...

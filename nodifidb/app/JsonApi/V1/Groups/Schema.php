@@ -21,8 +21,8 @@ class Schema extends BaseSchema
 	                    "message" => $messages['relationship-data-excluded'],
                     ];
                 },
-                self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::SHOW_SELF => true,
             ],
 
             'applications' => [
@@ -31,8 +31,8 @@ class Schema extends BaseSchema
 	                    "message" => $messages['relationship-data-excluded'],
                     ];
                 },
-                self::SHOW_SELF => true,
                 self::SHOW_RELATED => true,
+                self::SHOW_SELF => true,
             ],
 
             // 'creator' => [

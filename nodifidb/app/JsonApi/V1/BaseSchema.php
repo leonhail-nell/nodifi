@@ -45,8 +45,8 @@ abstract class BaseSchema extends SchemaProvider
             $relationshipsConfig = config('json-api-v1.schema.relationships');
 
             // * Add links
-            $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
             $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $relationshipsConfig['show_related'];
+            $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
         }
 
         return $relationships;
