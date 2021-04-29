@@ -10,52 +10,61 @@
         <!-- Fonts -->
 
         <!-- Styles -->
+        @include('style')
 		@include(isset($body['tenant']) && $body['tenant'] != 'nodifi' ? 'tenant.'.$body['tenant'].'.style' : 'tenant.nodifi.style')
 
     </head>
     <body>
-		<div class="invite-email">
+		<div class="email invite-email">
 			
-			<div class="invite-email-container">
-			
-				<img src="{{ URL::to('/assets/tenant/'.$body['tenant'].'/img/logo.png') }}" class="invite-email-img">
-														
-				<h1 class="invite-email-header">Welcome to {{ ucwords($body['tenant']) }}</h1>
-				<h2>Your Finance Application is Ready to Begin</h2>
-				<p>Hello. You have been invited to contribute to your {{ ucwords($body['tenant']) }} finance application.<p>
-				<h3>Your Account Details</h3>
-				<p>
-					Username: <strong>{{ $body['applicant-details']['username'] }}</strong>
-					<br>
-					Email: <strong>{{ $body['applicant-details']['email'] }}</strong>
-				</p>
-				<p>Please click the button below to get started. The link will expire in 48 hours.</p>
-				<div class="links">
-					
-					
-					@if(!isset($body['url'])) 
-						
-						<p><b>App GUID: </b> {{ $body['guid'] }} </p>
-						<p><b>Reset Token: </b> {{ $body['token'] }} </p>
-						
-					@else
-					
-						<a
-							class="invite-email-btn"
-							href={{ $body['url'] }}
-						>
-							Go to My Application
-						</a>
-						
-					@endif
-					
+			<div class="container">
+				
+				<div class="header">
+					<img src="{{ URL::to('/assets/tenant/'.$body['tenant'].'/img/logo.png') }}" class="logo">
 				</div>
 				
-				@if($body['tenant'] != 'nodifi') 
-					<div>
-						<img src="{{ URL::to('/assets/img/nodifi-logo-powered-by.svg') }}" alt="" class="invite-email-footer">
+				<div class="body">	
+													
+					<h1 class="h1">Welcome to {{ ucwords($body['tenant']) }}</h1>
+					<h2 class="h2">Your Finance Application is Ready to Begin</h2>
+					<p>Hello. You have been invited to contribute to your {{ ucwords($body['tenant']) }} finance application.<p>
+					<h3 class="h3">Your Account Details</h3>
+					<p>
+						Username: <strong>{{ $body['applicant-details']['username'] }}</strong>
+						<br>
+						Email: <strong>{{ $body['applicant-details']['email'] }}</strong>
+					</p>
+					<p>Please click the button below to get started. The link will expire in 48 hours.</p>
+					<div class="links">
+						
+						
+						@if(!isset($body['url'])) 
+							
+							<p><b>App GUID: </b> {{ $body['guid'] }} </p>
+							<p><b>Reset Token: </b> {{ $body['token'] }} </p>
+							
+						@else
+							<div class="btn btn-primary">
+								<a href={{ $body['url'] }}>
+									Go to My Application
+								</a>
+							</div>
+						
+						@endif
+						
 					</div>
-				@endif
+				
+				</div>
+				
+				<div class="footer">
+				
+					@if($body['tenant'] != 'nodifi') 
+						<div>
+							<img src="{{ URL::to('/assets/img/nodifi-logo-powered-by.svg') }}" alt="" class="logo-powered-by">
+						</div>
+					@endif
+				
+				</div>
 
 			</div>
 			
