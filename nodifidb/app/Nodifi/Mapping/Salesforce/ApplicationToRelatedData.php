@@ -20,6 +20,7 @@ use App\Nodifi\Mapping\Salesforce\Lists\AssetList;
 use App\Nodifi\Mapping\Salesforce\Lists\ReferenceList;
 use App\Nodifi\Mapping\Salesforce\Lists\FoLinkList;
 use App\Nodifi\Mapping\Salesforce\Lists\OpportunityList;
+use App\Nodifi\Mapping\Salesforce\Lists\LeadDataList;
 
 use Str;
 
@@ -146,7 +147,8 @@ class ApplicationToRelatedData extends ApplicationData
         );
 
         /*
-        * Uncomment this to push lead in SF (testing to check if related data json has no errors)
+        * Uncomment this to push lead in SF 
+        * Testing purposes only. Use this to check if related data json has no errors
         */
 
         /*$leadData = new LeadDataList();

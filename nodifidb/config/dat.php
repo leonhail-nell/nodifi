@@ -15,13 +15,13 @@ return [
     * Authenticate Nodifi tenant
     */
 
-    'nodifi' => [
+    'onlineloans' => [
 
-            'dat_api_url'       =>  env('NODIFI_API_URL','https://nodifi.dev-nodifidata.com'),
-            'dat_username'      =>  env('NODIFI_API_USERNAME','jitterbit.user1'),
-            'dat_password'      =>  env('NODIFI_API_PASSWORD', 'R84j%rg?O\ZG'),
-            'dat_client_id'     =>  env('NODIFI_API_CLIENT', 4),
-            'dat_client_secret' =>  env('NODIFI_API_CLIENT_SECRET', 'ntdSkKKMEsGn7eQAqNhKVWkJ48FftK2zCzCm1Uco'),
+            'dat_api_url'       =>  env('ND_NODIFI_API_URL','https://nodifi.dev-nodifidata.com'),
+            'dat_username'      =>  env('ND_NODIFI_API_USERNAME','jitterbit.user1'),
+            'dat_password'      =>  env('ND_NODIFI_API_PASSWORD', 'R84j%rg?O\ZG'),
+            'dat_client_id'     =>  env('ND_NODIFI_API_CLIENT', 4),
+            'dat_client_secret' =>  env('ND_NODIFI_API_CLIENT_SECRET', 'ntdSkKKMEsGn7eQAqNhKVWkJ48FftK2zCzCm1Uco'),
     ]
 
 ];

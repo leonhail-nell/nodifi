@@ -9,18 +9,21 @@ use GuzzleHttp\Client;
 
 class AuthenticateController extends Controller
 {
-    
     protected $headers = [
         'Accept' => 'application/json',
     ];
 
     public $access_token;
 
-    protected $nodifi_api_url;
+    protected $api_url;
+
+    private $tenant;
 
     public function __construct()
     {
-        $this->nodifi_api_url = config('dat.dat_api_url');
+        $domain = tenant()->domains;
+        $this->tenant = explode('.', array_pop($domain))[0];
+        $this->api_url = config("dat.$this->tenant.dat_api_url");
         $this->access_token   = $this->getAuthToken();
     }
 
@@ -28,11 +31,8 @@ class AuthenticateController extends Controller
     private function getAuthToken()
     {
         $client = new Client();
-        $url    = $this->nodifi_api_url . '/oauth/token';
-
-        $domain = tenant()->domains;
-        $tenant = explode('.', array_pop($domain))[0];
-        $config = config("dat.$tenant");
+        $url    = $this->api_url . '/oauth/token';       
+        $config = config("dat.$this->tenant");
 
         $request = $client->request('POST', $url, [
             'headers'     => $this->headers,
