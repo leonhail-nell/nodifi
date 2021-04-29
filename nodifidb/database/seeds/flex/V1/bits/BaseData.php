@@ -91,6 +91,9 @@ class BaseData {
         ['name' => 'ApplicantEditor2'],
         ['name' => 'StepIndicator2'],
         ['name' => 'StepIncrementer2'],
+        ['name' => 'Header2'],
+        ['name' => 'StepHeader2'],
+        ['name' => 'QuoteResult2'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
