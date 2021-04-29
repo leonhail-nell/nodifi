@@ -86,14 +86,16 @@ class BaseAdapter extends AbstractAdapter
 
             $ids = [-1];
 
-            // /**
-            //  * note:
-            //  * * If Base (role) has permission to access guest resources
-            //  * * THEN Include guest apps
-            //  */
-            // if (Resources::hasBasePermissions('read', $this->resourceType, 'guest')) {
-            //     $ids = Resources::getClass('applications')::guestApps()->pluck('id')->toArray();
-            // }
+            /**
+             * note:
+             * * If Base (role) has permission to access guest resources
+             * * THEN Include guest apps
+             */
+            if (Resources::hasBasePermissions('read', $this->resourceType, 'guest')) {
+
+                $guids = getMiddlewareData('GuestAppValidation');
+                $ids = Resources::getClass('applications')::guestApps()->whereIn('guid', $guids)->pluck('id')->toArray();
+            }
 
             /**
              * note:

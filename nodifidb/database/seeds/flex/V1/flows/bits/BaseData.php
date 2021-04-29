@@ -247,6 +247,36 @@ class BaseData
 			'description' => "NEW Online Loans Theme. B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator2. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1).",
 			'config' => 'test/paul-test-7.json',
 		],
+		[
+			'slug' => 'flow-3-2',
+			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1). StepIndicator is fixed in Header, not in the scrollable Page.",
+			'config' => 'b2c/flow-3-2.json',
+		],
+		[
+			'slug' => 'flow-5-2',
+			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1. StepIndicator is fixed in Header, not in the scrollable Page.",
+			'config' => 'b2c/flow-5-2.json',
+		],
+		[
+			'slug' => 'flow-3-3',
+			'description' => "B2C flow 3 application for consumer asset loans. FullWidth layout and each page has a StepIndicator1. Short label names. With StepHeader1 components. Apply step only has 1 block/component (CallToAction1). StepIndicator is fixed in Header, not in the scrollable Page. StepHeader2 used for page headers.",
+			'config' => 'b2c/flow-3-3.json',
+		],
+		[
+			'slug' => 'flow-5-3',
+			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1. StepIndicator is fixed in Header, not in the scrollable Page. StepHeader2 used for page headers.",
+			'config' => 'b2c/flow-5-3.json',
+		],
+		[
+			'slug' => 'flow-3-4',
+			'description' => "B2C flow 3 application for consumer asset loans. Updated QuoteResult2 Component.",
+			'config' => 'b2c/flow-3-4.json',
+		],
+		[
+			'slug' => 'flow-5-4',
+			'description' => "B2C flow 5 application for consumer asset loans. Updated QuoteResult2 Component.",
+			'config' => 'b2c/flow-5-4.json',
+		],
 	];
 
 	public static function flows()
