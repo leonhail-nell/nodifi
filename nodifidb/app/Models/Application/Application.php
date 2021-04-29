@@ -712,6 +712,7 @@ class Application extends Model
     public static function filterToLevel($authUser, $query, $hasBasePermission)
     {
         $appIds = [-1]; // default no apps
+        $guestApps = [];
 
         // /**
         //  * note:
@@ -719,12 +720,9 @@ class Application extends Model
         //  */
         $guids = getMiddlewareData('GuestAppValidation');
 
-        if ($guids) {
-            $guestApps = $hasBasePermission('read', 'guest') ? self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray() : [];
-        } else {
-            $guestApps = [];
+        if ($guids && $hasBasePermission('read', 'guest')) {
+            $guestApps = self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray();
         }
-
 
         if ($authUser)
         {
