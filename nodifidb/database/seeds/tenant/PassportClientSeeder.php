@@ -12,6 +12,9 @@ abstract class PassportClientSeeder extends Seeder
         'app',
         'workato',
         'nodifi-cloud',
+        'jitterbit',
+        'salesforce',
+        'process-pga-shared-com-au',
     ];
 
     protected $redirect = 'http://localhost';
