@@ -82,8 +82,10 @@ class UnbounceToRelatedData extends ApplicationData
                 
             if(!empty($listData) && $className!="accountRoleList" && $className!="assetList"){
                 
-                $key = strtolower(Str::plural(str_replace('List','',$className)));
-                array_push($finalJSONList,["$className" => $listData]);
+                if($className == "opportunityList")
+                    array_push($finalJSONList,[$listData]);
+                else
+                    array_push($finalJSONList,["$className" => $listData]);
                 
             }
             
