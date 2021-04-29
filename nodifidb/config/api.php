@@ -206,7 +206,7 @@ return [
 					],
 				]
 			],
-			
+
 			// Validation
 
 			[
@@ -218,9 +218,9 @@ return [
 					],
 				]
 			],
-			
+
 			// Resources
-			
+
 			[
 				'heading' => "Resources",
 				'items'   => [
@@ -318,7 +318,7 @@ return [
 					]
 				]
 			],
-			
+
 			// Modifiers
 
 			[
@@ -340,9 +340,13 @@ return [
 						'label' => "Links",
 						'url'   => "links",
 					],
+					[
+						'label' => "Keys",
+						'url'   => "modifier-keys",
+					],
 				]
 			],
-			
+
 			// Services
 
 			[
@@ -374,9 +378,9 @@ return [
 					],
 				]
 			],
-			
+
 			// Help
-			
+
 			[
 				'heading' => "Help",
 				'items'   => [

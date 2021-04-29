@@ -1,32 +1,32 @@
 
-	  
+
 <div class="section">
-	
+
 <!-- 	<h2 class="section-title">Getting Started</h2> -->
-	  
+
 	<!-- item -->
-	
+
 	<div class="item" id="authentication">
-	
+
 		<h3 class="item-title">Authentication</h3>
-		
+
 		<div class="item-content">
-			
+
 			<p>Nodifi API can be consumed via an authenticated user or as a guest.</p>
 
 			<h4>Authenticated Users</h4>
 			<p>User access uses the <code>password</code> grant type to authenticate. It requires a <code>client_id</code>, <code>client_secret</code>, <code>username</code> and <code>password</code>. When using the API as an authenticated user, any created records are associated with your user and are protected (other users or guests can not access them without your permission or a superior level of authorisation).</p>
-			
+
 			<h4>Guests</h4>
-			<p>Guest access uses the <code>client_credentials</code> grant type to authenticate and is the lowest level of access. It requires a <code>client_id</code> and <code>client_secret</code>, but does not require a <code>username</code> or <code>password</code>. Guest access allows you to CRUD unprotected data. This data is accessible to anyone with access to your tenant (has your client id and secret).</p>
-			
+			<p>Guest access uses the <code>client_credentials</code> grant type to authenticate and is the lowest level of access. It requires a <code>client_id</code> and <code>client_secret</code>, but does not require a <code>username</code> or <code>password</code>. Guest access allows you to <code>create</code> unprotected data. This data is accessible to anyone with access to your tenant (has your client id and secret) and has the application's GUID (See more <a href="modifier-keys">here</a>).</p>
+
 			<h3>Requesting a User Token</h3>
 			<p>Generate your user token as per below. Once you have your token, include it in the headers for any subsequent request. This is detailed further in the documentation for each individual resource.</p>
-			
+
 			<h4 class="pb-5">Request</h4>
 
 			<h6><strong>Endpoint</strong></h6>
-			
+
 			 <div class="table-responsive mb-5">
 			    <table class="table table-striped table-sm">
 				   	<thead>
@@ -37,18 +37,18 @@
 				      </tr>
 				   	</thead>
 				   	<tbody>
-					   	
-				   	
+
+
 					  <tr>
 				         <td><span class="resource-method">Post</span></td>
 				         <td><span class="resource-endpoint"><code>oauth/token</code></span></td>
 				         <td><span class="resource-description">Generates and returns bearer token.</span></td>
 				      </tr>
-				      
+
 					</tbody>
 			    </table>
 			 </div>
-			
+
 			<h6><strong>Headers</strong></h6>
 
 			 <div class="table-responsive mb-5">
@@ -69,8 +69,8 @@
 					</tbody>
 			    </table>
 			 </div>
-			
-			
+
+
 			<h6><strong>Body</strong></h6>
 
 			<div class="table-responsive mb-5">
@@ -114,8 +114,8 @@
 
 			<h4 class="pb-5">Response</h4>
 
-			<h6><strong>Body</strong></h6>			
-			
+			<h6><strong>Body</strong></h6>
+
 			<pre>
 			<code>
 {
@@ -124,17 +124,17 @@
     "access_token": {user token}
 }</code>
 			</pre>
-			
-			
-			
-			
+
+
+
+
 			<h3>Requesting a Guest Token</h3>
 			<p>Generate your guest token as per below. Once you have your token, include it in the headers for any subsequent request. This is detailed further in the documentation for each individual resource.</p>
-			
+
 			<h4 class="pb-5">Request</h4>
 
 			<h6><strong>Endpoint</strong></h6>
-			
+
 			 <div class="table-responsive mb-5">
 			    <table class="table table-striped table-sm">
 				   	<thead>
@@ -145,18 +145,18 @@
 				      </tr>
 				   	</thead>
 				   	<tbody>
-					   	
-				   	
+
+
 					  <tr>
 				         <td><span class="resource-method">Post</span></td>
 				         <td><span class="resource-endpoint"><code>oauth/token</code></span></td>
 				         <td><span class="resource-description">Generates and returns bearer token.</span></td>
 				      </tr>
-				      
+
 					</tbody>
 			    </table>
 			 </div>
-			
+
 			<h6><strong>Headers</strong></h6>
 
 			 <div class="table-responsive mb-5">
@@ -177,8 +177,8 @@
 					</tbody>
 			    </table>
 			 </div>
-			
-			
+
+
 			<h6><strong>Body</strong></h6>
 
 			<div class="table-responsive mb-5">
@@ -212,8 +212,8 @@
 
 			<h4 class="pb-5">Response</h4>
 
-			<h6><strong>Body</strong></h6>			
-			
+			<h6><strong>Body</strong></h6>
+
 			<pre>
 			<code>
 {
@@ -222,14 +222,12 @@
     "access_token": {guest token}
 }</code>
 			</pre>
-			
-			
-			
-			
+
+
+
+
 		</div>
-	
+
 	</div>
 
 </div>
-
-	 
