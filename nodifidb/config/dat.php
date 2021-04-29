@@ -15,7 +15,7 @@ return [
     * Authenticate Nodifi tenant
     */
 
-    'onlineloans' => [
+    'nodifi' => [
 
             'dat_api_url'       =>  env('ND_NODIFI_API_URL','https://nodifi.dev-nodifidata.com'),
             'dat_username'      =>  env('ND_NODIFI_API_USERNAME','jitterbit.user1'),
