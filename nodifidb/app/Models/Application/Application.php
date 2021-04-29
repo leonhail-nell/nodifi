@@ -712,13 +712,17 @@ class Application extends Model
     public static function filterToLevel($authUser, $query, $hasBasePermission)
     {
         $appIds = [-1]; // default no apps
+        $guestApps = [];
 
         // /**
         //  * note:
         //  * * Get all guest app regardless of app group (since guest users don't have groups)
         //  */
         $guids = getMiddlewareData('GuestAppValidation');
-        $guestApps = $hasBasePermission('read', 'guest') ? self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray() : [];
+
+        if ($guids && $hasBasePermission('read', 'guest')) {
+            $guestApps = self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray();
+        }
 
         if ($authUser)
         {
