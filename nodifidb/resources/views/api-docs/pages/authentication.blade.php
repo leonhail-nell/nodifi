@@ -18,7 +18,16 @@
 			<p>User access uses the <code>password</code> grant type to authenticate. It requires a <code>client_id</code>, <code>client_secret</code>, <code>username</code> and <code>password</code>. When using the API as an authenticated user, any created records are associated with your user and are protected (other users or guests can not access them without your permission or a superior level of authorisation).</p>
 
 			<h4>Guests</h4>
-			<p>Guest access uses the <code>client_credentials</code> grant type to authenticate and is the lowest level of access. It requires a <code>client_id</code> and <code>client_secret</code>, but does not require a <code>username</code> or <code>password</code>. Guest access allows you to <code>create</code> unprotected data. This data is accessible to anyone with access to your tenant (has your client id and secret) and has the application's GUID (See more <a href="modifier-keys">here</a>).</p>
+			<p>Guest access uses the <code>client_credentials</code> grant type to authenticate and is the lowest level of access. It requires a <code>client_id</code> and <code>client_secret</code>, but does not require a <code>username</code> or <code>password</code>.</p>
+			
+			<ul style="margin-bottom:50px;">
+				<li>A guest can create guest applications (applications that don't belong to any user).</li>
+				<li>Given that the applications have no user, they can not be protected by user authorisation logic.</li>
+				<li>Instead, they are protected by their <code>guid</code> (a 32 digit number that is virtually impossible to guess).</li>
+				<li>Once the application is created, the <code>guid</code> can be used as a key when requesting access for further CRUD operations.</li>
+				<li>The application's <code>guid</code> key is also required for access to any <a href="help-glossary#fam">FAM</a> record belonging to the application.</li>
+				<li><strong>Read more about keys <a href="modifier-keys">here</a>.</strong></li>
+			</ul>
 
 			<h3>Requesting a User Token</h3>
 			<p>Generate your user token as per below. Once you have your token, include it in the headers for any subsequent request. This is detailed further in the documentation for each individual resource.</p>
