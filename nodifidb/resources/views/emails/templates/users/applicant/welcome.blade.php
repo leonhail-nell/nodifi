@@ -17,10 +17,10 @@
 
 		<div class="email">
             <div class="container">
-                <h2 class="h2">Welcome blade - this is a test</h2>
+                <h2>{{ $body['title'] }} - Applicant</h2>
                 <div>
-                    <p><b>FIRST NAME: </b> {{ $body['first_name'] }} </p>
-                    <p><b>LAST NAME: </b> {{ $body['last_name'] }} </p>
+                    <p><b>NAME: </b> {{ $body['user-details']['username'] }} </p>
+                    <p><b>EMAIL: </b> {{ $body['user-details']['email'] }} </p>
                 </div>
             </div>
         </div>
