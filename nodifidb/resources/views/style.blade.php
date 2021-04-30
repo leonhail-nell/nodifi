@@ -12,15 +12,7 @@
 
 /* global styles */
 
-
-.btn-wrapper {
-    border-top:10px solid;
-    border-bottom:10px solid;
-    border-left:25px solid;
-    border-right:25px solid;	
-}
-
-.btn-wrapper a {
+.links .btn-wrapper a {
     font-size:14px;
     font-family:Helvetica,Arial,sans-serif;
     font-weight:bold;
@@ -28,6 +20,10 @@
     text-decoration:none;
     border-radius:6px;
     display:inline-block;
+    border-top:10px solid;
+    border-bottom:10px solid;
+    border-left:25px solid;
+    border-right:25px solid;	
 }
 
 

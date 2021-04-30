@@ -21,7 +21,7 @@ class EmailTemplateTestController extends Controller
     {
         $bladeFile = $request->route('blade_file');
         
-        $to = "vianca.aquino@positivegroup.com.au";
+        $to = "leonhail.paypa@positivegroup.com.au";
         $bodyData = [
             "first_name" => "Test",
             "last_name" => "Here"

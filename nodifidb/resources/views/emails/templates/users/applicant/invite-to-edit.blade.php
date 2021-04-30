@@ -44,7 +44,7 @@
 							<p><b>Reset Token: </b> {{ $body['token'] }} </p>
 							
 						@else
-							<div class="btn btn-primary">
+							<div class="btn-wrapper btn-wrapper-primary">
 								<a href={{ $body['url'] }}>
 									Go to My Application
 								</a>
