@@ -1,6 +1,6 @@
-<h2>{{ $body['title'] }} - Sales Support</h2>
+
+<h2>Completed blade - this is a test</h2>
 <div>
-    <p><b>NAME: </b> {{ $body['applicant-details']['name'] }} </p>
-    <p><b>PHONE: </b> {{ $body['applicant-details']['phone'] }} </p>
-    <p><b>EMAIL: </b> {{ $body['applicant-details']['email'] }} </p>
+    <p><b>FIRST NAME: </b> {{ $body['first_name'] }} </p>
+    <p><b>LAST NAME: </b> {{ $body['last_name'] }} </p>
 </div>
