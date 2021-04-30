@@ -20,12 +20,16 @@
 			<h4>Guests</h4>
 			<p>Guest access uses the <code>client_credentials</code> grant type to authenticate and is the lowest level of access. It requires a <code>client_id</code> and <code>client_secret</code>, but does not require a <code>username</code> or <code>password</code>.</p>
 			
-			<ul style="margin-bottom:50px;">
+			<h4>Guests Applications and Keys</h4>
+			
+			<ul style="margin-bottom:50px; margin-top:40px;">
 				<li>A guest can create guest applications (applications that don't belong to any user).</li>
 				<li>Given that the applications have no user, they can not be protected by user authorisation logic.</li>
 				<li>Instead, they are protected by their <code>guid</code> (a 32 digit number that is virtually impossible to guess).</li>
-				<li>Once the application is created, the <code>guid</code> can be used as a key when requesting access for further CRUD operations.</li>
+				<li>Once the application is created, a guest or a registered user can use the <code>guid</code> as a key when requesting access for further CRUD operations.</li>
 				<li>The application's <code>guid</code> key is also required for access to any <a href="help-glossary#fam">FAM</a> record belonging to the application.</li>
+				<li>Users with higher authorisation levels can access guest applications without using a key.</li>
+				<li>Keys are not needed for access to user applications (applications that belong to a user), as their access is controlled by user authorisation logic.</li>
 				<li><strong>Read more about keys <a href="modifier-keys">here</a>.</strong></li>
 			</ul>
 
