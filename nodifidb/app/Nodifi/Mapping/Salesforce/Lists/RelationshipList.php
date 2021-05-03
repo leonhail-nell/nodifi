@@ -5,6 +5,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
+use Illuminate\Support\Facades\Log;
 
 class RelationshipList
 {
@@ -45,6 +46,8 @@ class RelationshipList
 
                     // get related kind
                     $related_kind = $this->getRoleType($child_parts);
+
+                    Log::info('child_parts ' . $child_parts, ['attributes ' => $attributes]);
 
                     //Master_Account__c
 
@@ -162,6 +165,13 @@ class RelationshipList
 
         return $role_type;
 
+    }
+
+    private function getRoleType($parent_part)
+    {
+        $key = array_search($parent_part, array_column($this->parts, 'id'));
+
+        return $this->parts[$key]['relationships']['kind']['data']['id'];
     }
 
 
