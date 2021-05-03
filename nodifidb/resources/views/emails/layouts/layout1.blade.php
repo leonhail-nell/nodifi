@@ -25,13 +25,13 @@
 					@yield('content')
 				</div>
 				
-				<div class="footer">
-					@if($body['tenant'] != 'nodifi') 
-						<div>
-							<img src="{{ URL::to('/assets/img/nodifi-logo-powered-by.png') }}" alt="" class="logo-powered-by">
-						</div>
-					@endif
-				</div>
+				@if($body['tenant'] != 'nodifi') 
+					<div class="footer">
+							<div>
+								<img src="{{ URL::to('/assets/img/nodifi-logo-powered-by.png') }}" alt="" class="logo-powered-by">
+							</div>
+					</div>
+				@endif
 
 			</div>
 			
