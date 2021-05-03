@@ -16,41 +16,42 @@ class RoleAddressList
         $this->levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
         $businesses = $resources['accounts'];
-        $occupancies = $resources['occupancies'];
+        $occupancies = isset($resources['occupancies']) ?  $resources['occupancies'] : null;
         $address_list = ApplicationData::$address_list;
         
         $count = 0;
         $sf_address = "";
         $role = "";
-        foreach ($occupancies as $key => $value) {
 
-            unset($accounts);
-            $attributes = $value['attributes'];
-            $relationships = $value['relationships'];
+        if(is_array($occupancies)){
 
-            if (!empty($relationships['person']['data']) ) {
-                $accounts[] = array($relationships['person']['data']);
-                $role = Helpers::getRoleBelongsToFO($accounts, $role_list);
-                
+            foreach ($occupancies as $key => $value) {
+
+                unset($accounts);
+                $attributes = $value['attributes'];
+                $relationships = $value['relationships'];
+
+                if (!empty($relationships['person']['data']) ) {
+                    $accounts[] = array($relationships['person']['data']);
+                    $role = Helpers::getRoleBelongsToFO($accounts, $role_list);
+                    
+                }
+            
+                if (!empty($relationships['address']['data'])) {
+                    $address_id = $relationships['address']['data']['id'];
+
+                    $sf_address = Helpers::getRelatedAddress($address_id, $address_list, 1);
+                    // echo $address_id; echo "<br>";
+                }
+
+                $role_address_list[] = $this->getRoleAddressMapping($role, $sf_address, $attributes);
+            
+                $count++;
+
             }
-           
-            if (!empty($relationships['address']['data'])) {
-                $address_id = $relationships['address']['data']['id'];
-
-                $sf_address = Helpers::getRelatedAddress($address_id, $address_list, 1);
-                // echo $address_id; echo "<br>";
-            }
-
-            $role_address_list[] = $this->getRoleAddressMapping($role, $sf_address, $attributes);
-           
-            $count++;
 
         }
 
-        /*
-        *NOTE: THIS METHOD CAN ONLY PROCESS 1 ACCOUNT 1 ADDRESS SO NEED TO CHANGE THIS LOGIC AS ROLE ADDRESS SHOULD BE PER ROLE NOT PER ACCOUNT
-        *AND ACCOUNT CAN HAVE MULTIPLE ROLES
-        */
         $role_address_business_list = $this->getBusinessRoleMapping($businesses, $address_list, $role_list);
         $role_address_list =  array_merge($role_address_list, $role_address_business_list);
 
@@ -63,8 +64,8 @@ class RoleAddressList
         $role = "";
         $role_address_business_list = array();
         $sf_address = "";
-
-        foreach ($businesses as $key => $val) {
+        
+        foreach ( (array) $businesses as $key => $val) {
 
             $attributes = $val['attributes'];
 

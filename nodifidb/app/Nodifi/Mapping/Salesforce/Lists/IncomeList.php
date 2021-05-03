@@ -23,7 +23,7 @@ class IncomeList
         $this->loans = $resources['loans'];
         $this->address_list = ApplicationData::$address_list;
         $this->fo_resource = ['assets','expenses','liabilities'];
-        $incomes = $resources['incomes'];
+        $incomes = isset($resources['incomes']) ? $resources['incomes'] : null;
         
         if(is_array($incomes)){
 
