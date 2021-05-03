@@ -73,6 +73,13 @@
 						    </li>
 					    </ul>
 					    
+					    <h3>Trouble Shooting</h3>
+					    <ul>
+						    <li>Is the tenant configured in config/mail.php?</li>
+						    <li>Does the tenant have all the public asset files it needs? (check other tenants for reference)</li>
+						    <li>Has the tenants style.blade.php been added in resources?</li>
+					    </ul>
+					    
 		            </div>
 		            
 	  			</div>
