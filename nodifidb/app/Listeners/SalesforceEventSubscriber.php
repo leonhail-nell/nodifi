@@ -24,12 +24,12 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
         
-        $mapping_ids = (strpos($flow->slug, 'flow-5') !== false) ? ['1-3','1-4'] : ['1-1','1-2'];
+        $mapping_ids = (strpos($flow->slug, 'flow-5') !== false) ? ['1-1','1-3','1-4'] : ['1-1','1-2'];
         $mappinggService = new MappingService([$application->id,$mapping_ids]);
         $mappinggService->runProcess();
 
         if(Config::get('app.processing_platform') == 'salesforce'){
-            dispatch(new SalesforceFlowCompleted($application));
+            dispatch(new SalesforceFlowCompleted($application,$flow->slug));
         } else {
             dispatch(new JitterbitFlowCompleted($application->id));
         }

@@ -15,16 +15,17 @@ class SalesforceFlowCompleted implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
     
-    protected $application;
+    protected $application, $flow;
 
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($application)
+    public function __construct($application,$flow)
     {
         $this->application = $application;
+        $this->flow = $flow;
         echo "Start: Lead creation... </br>\n";
     }
 
@@ -37,10 +38,15 @@ class SalesforceFlowCompleted implements ShouldQueue
     {
         
         $mappingResults = $this->application->mappingResults()->get();
+        $application_id = (strpos($this->flow, 'flow-5') !== false) ? $this->application->id : null;
         
         foreach ($mappingResults as $result) {
-            if($result->mapping_id == "1-4" || $result->mapping_id == "1-1"){
+            if($result->mapping_id == "1-1"){
                 $leadDataJSON = $result->output;
+            }
+            
+            if($result->mapping_id == "1-4"){
+                $fileNoteBody = $result->output;
             }
             
             if($result->mapping_id == "1-3" || $result->mapping_id == "1-2"){
@@ -60,7 +66,18 @@ class SalesforceFlowCompleted implements ShouldQueue
             $leadDataJSON = json_decode($leadDataJSON,true);
             
             $salesforce = new SalesforceDataController();
-            $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, null);
+            $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
+            
+            if(strpos($this->flow, 'flow-5') !== false){
+                
+                $fileNoteData = [
+                    "Lead__c"          => $sf_object_id,
+                    "Body__c"          => "$fileNoteBody",
+                    "IsPublic__c"      => true,
+                ];
+                
+                $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application_id);
+            }
             
             Log::info('Created Record in Salesforce ' . $sf_object_id);
 
