@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Test;
+namespace App\Http\Controllers\Tools;
 
 
 use App\Http\Controllers\Controller;
@@ -11,7 +11,7 @@ use View;
 
 use Illuminate\Support\Facades\Mail;
 
-class EmailTemplateTestController extends Controller
+class EmailTesterController extends Controller
 {
 
     protected $tenant;
