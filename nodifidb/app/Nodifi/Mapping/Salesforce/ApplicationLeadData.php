@@ -12,7 +12,7 @@ use App\Http\Helpers\DataHelpers;
 
 use App\Nodifi\Mapping\Salesforce\Lists\LeadDataList;
 
-class ApplicationToLeadData extends ApplicationData
+class ApplicationLeadData extends ApplicationData
 {
     
     public function __construct($app_id)
