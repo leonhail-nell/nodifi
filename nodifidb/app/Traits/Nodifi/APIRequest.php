@@ -9,7 +9,7 @@ trait APIRequest
     public function get($url, $token)
     {
         $client = new Client();
-        $url    = $this->nodifi_api_url . '/api/v1/' . $this->apiRouteNOD;
+        $url    = $this->api_url . '/api/v1/' . $this->apiRouteNOD;
 
         $response = $client->request(
                     'GET',
