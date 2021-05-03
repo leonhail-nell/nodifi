@@ -3,6 +3,7 @@
 use Illuminate\Database\Seeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\ClientSeeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\GroupsTableSeeder;
+use Database\Seeds\Tenant\Dev\Iselect1\Seeders\OrganisationsTableSeeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\ThemesTableSeeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\UsersTableSeeder;
 
@@ -19,5 +20,6 @@ class Iselect1DatabaseSeeder extends Seeder
         $this->call(ThemesTableSeeder::class);
         $this->call(GroupsTableSeeder::class);
         $this->call(UsersTableSeeder::class);
+        $this->call(OrganisationsTableSeeder::class);
     }
 }

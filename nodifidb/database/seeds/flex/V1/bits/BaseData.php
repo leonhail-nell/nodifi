@@ -93,6 +93,8 @@ class BaseData {
         ['name' => 'StepIncrementer2'],
         ['name' => 'Header2'],
         ['name' => 'StepHeader2'],
+        ['name' => 'QuoteResult2'],
+        ['name' => 'AppSubmitter2'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
