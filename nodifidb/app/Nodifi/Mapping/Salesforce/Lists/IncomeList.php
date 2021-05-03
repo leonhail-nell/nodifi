@@ -125,7 +125,7 @@ class IncomeList
             "Same_Industry__c"                      =>      $attributes['same-industry'],
             "Self_Employed_Date_Registered_ABN__c"  =>      $attributes['self-employed-date-registered-abn'],
             "Self_Employed_Date_Registered_GST__c"  =>      $attributes['self-employed-date-registered-gst'],
-            "Self_Employed_GST_Registered__c"       =>      $attributes['self-employed-gst-registered'],
+            "Self_Employed_GST_Registered__c"       =>      ($attributes['self-employed-gst-registered'] == "Yes") ? true : false,
             "Start_Date__c"                         =>      $attributes['start-date'],
             "Work_Allowance_net_monthly__c"         =>      $attributes['work-allowance-net-monthly'],
             "Income_External_Id__c"                 =>      "levin-".$this->levin."-".$this->sf_object."-".$this->count,
