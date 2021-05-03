@@ -6,6 +6,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
+use App\Nodifi\Services\MappingService;
 
 class SalesforceEventSubscriber implements ShouldQueue
 {
@@ -20,6 +21,10 @@ class SalesforceEventSubscriber implements ShouldQueue
         $application = $flowStatus->application;
 
         Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
+        
+        $mapping_ids = ['1-1','1-2','1-3','1-4'];
+        $mappinggService = new MappingService([$application->id,$mapping_ids]);
+        $mappinggService->runProcess();
 
         dispatch(new JitterbitFlowCompleted($application->id));
     }

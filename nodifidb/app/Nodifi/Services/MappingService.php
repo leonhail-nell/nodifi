@@ -32,12 +32,18 @@ class MappingService extends Service
 
     private function runRouteService() {
 
-        $app = $this->data();
-
-        $greeting = $data['greeting'] ?? "Hello";
-        $name = $data['name'] ?? "there";
-
-        $this->map($greeting, $name, 'Route');
+        $application_id = $this->data();
+        $paramValue = explode(",",$this->paramValue());
+        $mapping_ids = str_replace(['[',']'],'',$paramValue);
+        
+        $this->map($application_id, $mapping_ids);
+    }
+    
+    public function runProcess(){
+        
+        list($application_id,$mapping_ids) = $this->data();
+        $this->map($application_id, $mapping_ids);
+        
     }
 
     private function map($application_id, $mapping_ids) {
