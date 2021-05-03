@@ -365,7 +365,7 @@ class LeadRelatedDataHelpers
                 
                 default:
 
-                    Log::info('RecordType Not Found. ', ['Role ' => $role]);
+                    Log::info('RecordType Not Found. ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts]);
 
                     break;
             }
@@ -407,6 +407,10 @@ class LeadRelatedDataHelpers
                 
             case 'Applicant':
                 $record_type = 'Applicant - Individual';
+                break;
+
+            case 'Trustee':
+                $record_type = 'Trustee - Individual';
                 break;
 
             default:
