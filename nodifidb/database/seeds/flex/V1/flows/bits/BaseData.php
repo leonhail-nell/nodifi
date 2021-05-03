@@ -267,6 +267,46 @@ class BaseData
 			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1. StepIndicator is fixed in Header, not in the scrollable Page. StepHeader2 used for page headers.",
 			'config' => 'b2c/flow-5-3.json',
 		],
+		[
+			'slug' => 'flow-3-4',
+			'description' => "B2C flow 3 application for consumer asset loans. Updated QuoteResult2 Component.",
+			'config' => 'b2c/flow-3-4.json',
+		],
+		[
+			'slug' => 'flow-5-4',
+			'description' => "B2C flow 5 application for consumer asset loans. Updated QuoteResult2 Component.",
+			'config' => 'b2c/flow-5-4.json',
+		],
+		[
+			'slug' => 'b2c-consumer-asset-1',
+			'description' => "B2C full application for consumer asset loans.",
+			'config' => 'b2c/b2c-consumer-asset-1.json',
+		],
+		[
+			'slug' => 'b2c-consumer-personal-1',
+			'description' => "B2C full application for consumer personal loans.",
+			'config' => 'b2c/b2c-consumer-personal-1.json',
+		],
+		[
+			'slug' => 'b2c-commercial-asset-1',
+			'description' => "B2C full application for commercial asset loans.",
+			'config' => 'b2c/b2c-commercial-asset-1.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding-1',
+			'description' => "B2C full application for commercial business funding loans.",
+			'config' => 'b2c/b2c-commercial-funding-1.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset-1',
+			'description' => "B2C full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2c/b2c-commercial-individual-asset-1.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding-1',
+			'description' => "B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2c/b2c-commercial-individual-funding-1.json',
+		],
 	];
 
 	public static function flows()

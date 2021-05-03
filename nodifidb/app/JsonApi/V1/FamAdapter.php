@@ -48,7 +48,9 @@ class FamAdapter extends BaseAdapter
          * * THEN Include guest apps
          */
         if (($authUser && $authUser->canRead('guest', $this->resourceType)) || $hasBasePermission) {
-            $ids = Resources::getClass('applications')::guestApps()->pluck('id')->toArray();
+
+            $guids = getMiddlewareData('GuestAppValidation');
+            $ids = Resources::getClass('applications')::guestApps()->whereIn('guid', $guids)->pluck('id')->toArray();
         }
 
         // todo

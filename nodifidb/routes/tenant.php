@@ -36,4 +36,8 @@ Route::middleware('auth')->group(function ()
 {
 	Route::get('/api/docs/v1/', 'ApiDocsController@index');
 	Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');
+	
+	// email testing
+	
+	Route::get('/tools/email-tester', 'Tools\EmailTesterController@index');
 });
