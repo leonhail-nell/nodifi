@@ -173,7 +173,7 @@ class AccountRoleList
             "Credit_Status__c"                      =>          $attributes['credit-status'],
             "Primary_Country_of_Citizenship__c"     =>          $attributes['primary-country-of-citizenship'],
             "Secondary_Country_of_Citizenship__c"   =>          $attributes['secondary-country-of-citizenship'],
-            "Previous_Bankrupt__c"                  =>          ($attributes['previous-bankrupt'] == "Yes") ? true : false,
+            "Previous_Bankrupt__c"                  =>          $attributes['previous-bankrupt'],
             "Bankruptcy_Status__c"                  =>          $attributes['bankruptcy-status'],
             "Bankruptcy_Declared_Date__c"           =>          $attributes['bankruptcy-declared-date'],
             "Bankruptcy_Discharge_Date__c"          =>          $attributes['bankruptcy-discharge-date'],
