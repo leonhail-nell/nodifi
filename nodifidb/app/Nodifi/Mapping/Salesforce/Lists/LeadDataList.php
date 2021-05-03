@@ -217,7 +217,7 @@ class LeadDataList
             "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
             "Loan_Type__c"                      =>      $this->getLeadLoanType($this->loans),
             "Bypass_Dupecheck__c"               =>      true,
-            "Lead_Application_Type__c"          =>      $this->calculations['attributes']['application-type'],
+            "Lead_Application_Type__c"          =>      Helpers::getApplicationType($this->calculations),
             "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],
             "Loan_Purpose__c"                   =>      $attributes['lead-purpose'],
             "Loan_Type__c"                      =>      $attributes['loan-type'],

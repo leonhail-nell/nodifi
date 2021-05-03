@@ -811,5 +811,14 @@ class LeadRelatedDataHelpers
             }
         }
     }
+    
+    public static function getApplicationType($calculations)
+    {
+        if($calculations['attributes']['application-type'] == "Consumer - Individual - Non Borrowing Spouse"){
+            return "Consumer - Individual";
+        } else {
+            return $calculations['attributes']['application-type'];
+        }
+    }
 
 }
