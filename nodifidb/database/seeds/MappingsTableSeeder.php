@@ -46,7 +46,7 @@ class MappingsTableSeeder extends Seeder
 	        
             [
                 "id"          => "1-1",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToLeadData@map",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationLeadData@map",
                 "description" => "Application lead data for Nodifi Salesforce."
             ],
             [
@@ -61,7 +61,7 @@ class MappingsTableSeeder extends Seeder
             ],
             [
                 "id"          => "1-4",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceLeadData@map",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceFileNote@map",
                 "description" => "Unbounce Application related data for Nodifi Salesforce."
             ],
             
