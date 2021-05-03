@@ -17,7 +17,7 @@ public function getList($role_list)
     
     $resources = ApplicationData::$resources;
     $levin = ApplicationData::$levin;
-    $expenses = $resources['expenses'];
+    $expenses = (isset($resources['expenses'])) ? $resources['expenses'] : null;
     $address_list = ApplicationData::$address_list;
         
     if (is_array($expenses)) {
