@@ -29,7 +29,7 @@ class LeadDataList
         
         $primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
         $primary_people = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
-
+        
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($resources['occupancies'],  $this->addresses, $primary_people['id']);
         
         $purchaseList = new PurchaseList();
