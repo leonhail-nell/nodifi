@@ -85,7 +85,7 @@ class LeadDataList
         $id = $resources['calculations']['relationships']['application']['data']['id'];
         $application = Application::find($id);
         
-        if(!empty($application)){
+        if(!empty($application->creator()->first())){
             $intoducer_email = $application->creator()->first()->email;
             // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
             
