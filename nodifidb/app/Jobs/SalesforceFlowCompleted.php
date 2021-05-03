@@ -67,6 +67,7 @@ class SalesforceFlowCompleted implements ShouldQueue
             
             $salesforce = new SalesforceDataController();
             $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
+            Log::info('Created Lead in Salesforce ' . $sf_object_id);
             
             if(strpos($this->flow, 'flow-5') !== false){
                 
@@ -77,9 +78,9 @@ class SalesforceFlowCompleted implements ShouldQueue
                 ];
                 
                 $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application_id);
+                Log::info('Created File Note in Salesforce ' . $sf_file_note_id);
             }
             
-            Log::info('Created Record in Salesforce ' . $sf_object_id);
 
            /* $subs = $this->application->sub()->first();
             $subs->sf_object_id = $sf_object_id;
