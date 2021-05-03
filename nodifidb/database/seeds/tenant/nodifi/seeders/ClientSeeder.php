@@ -10,9 +10,6 @@ class ClientSeeder extends PassportClientSeeder
     {
         return [
             // add new clients (string) e.g. 'client29', 'client007'
-	        'jitterbit',
-	        'salesforce',
-	        'process-pga-shared-com-au',
         ];
     }
 }
