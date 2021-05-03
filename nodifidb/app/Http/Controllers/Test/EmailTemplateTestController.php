@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\EmailController;
 use Illuminate\Http\Request;
 use App\Tenant;
+use View;
 
 use Illuminate\Support\Facades\Mail;
 
@@ -25,48 +26,60 @@ class EmailTemplateTestController extends Controller
 	    
         $domain = tenant()->domains;
         $this->tenant = explode('.', array_pop($domain))[0];
-	    
-        $bladeFile = $request->route('blade_file');
-        $to = $request->query('to');
-        
+	        
+	    $to = $request->query('to');
+	        
         if (!$to) {
 	       echo "Error. '?to={send-to-email-address}' query required.";
 	       die();
         }
+	        
+	    if (!$request->query('template')) {
+		    
+        	View::share('to', $to);
+        	View::share('tenant', $this->tenant);
+        	
         
-	    switch ($bladeFile) {
+		    return view('emails.email-tester');
 		    
-		     case "invite-to-edit" :
-		        $bodyData = $this->bodyInviteToEdit();
-		        break;
-		    
-		     case "welcome" :
-		        $bodyData = $this->bodyWelcome();
-		        break;
-		    
-		     case "completed-flow" :
-		        $bodyData = $this->bodyCompletedFlow();
-		        break;
+	    } else {
+	    
+	        $bladeFile = $request->query('template');
+	        
+		    switch ($bladeFile) {
+			    
+			     case "users.applicant.invite-to-edit" :
+			        $bodyData = $this->bodyInviteToEdit();
+			        break;
+			    
+			     case "users.applicant.welcome" :
+			        $bodyData = $this->bodyWelcome();
+			        break;
+			    
+			     case "users.applicant.completed-flow" :
+			        $bodyData = $this->bodyCompletedFlow();
+			        break;
+	        
+	        }
+	        
+	        $emailData = [
+	            'to' => $to,
+	            'subject' => "This is just a test. Please ignore. ",
+	            'body' =>  $bodyData,
+	            'template' => 'emails/templates/'.$bladeFile,
+	        ];
+	
+	        $email = new EmailController((object) $emailData);
+	        $email->sendMail();
+	        
+	        
+	        if (count(Mail::failures()) > 0) {
+	           echo "Email not sent!";
+	        } else {
+	           echo "Email has been sent!";
+	        }
         
         }
-        
-        $emailData = [
-            'to' => $to,
-            'subject' => "This is just a test. Please ignore. ",
-            'body' =>  $bodyData,
-            'template' => 'emails/templates/users/applicant/'.$bladeFile,
-        ];
-
-        $email = new EmailController((object) $emailData);
-        $email->sendMail();
-        
-        
-        if (count(Mail::failures()) > 0) {
-           echo "Email not sent!";
-        } else {
-           echo "Email has been sent!";
-        }
-        
     }
     
     protected function bodyInviteToEdit() {
