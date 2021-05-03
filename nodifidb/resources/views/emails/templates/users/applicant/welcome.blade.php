@@ -1,29 +1,14 @@
 
-<!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+@extends('emails.layouts.layout1')
 
-        <title>Welcome Email</title>
+@section('content')
 
-        <!-- Fonts -->
-
-        <!-- Styles -->
-        @include('style')
-
-    </head>
-    <body>
-
-		<div class="email">
-            <div class="container">
-                <h2>{{ $body['title'] }} - Applicant</h2>
-                <div>
-                    <p><b>NAME: </b> {{ $body['user-details']['username'] }} </p>
-                    <p><b>EMAIL: </b> {{ $body['user-details']['email'] }} </p>
-                </div>
-            </div>
-        </div>
-
-    </body>
-</html>
+<h1 class="h1">Welcome to {{ ucwords($body['tenant']) }}</h1>
+<h3 class="h3">Your Account Details</h3>
+<p>              
+	Username: <strong>{{ $body['user-details']['username'] }}</strong>
+	<br>
+	Email: <strong>{{ $body['user-details']['email'] }}</strong>
+</p>
+                
+@endsection
