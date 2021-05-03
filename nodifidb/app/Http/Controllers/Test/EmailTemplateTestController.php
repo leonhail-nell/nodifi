@@ -6,12 +6,15 @@ namespace App\Http\Controllers\Test;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\EmailController;
 use Illuminate\Http\Request;
+use App\Tenant;
 
 use Illuminate\Support\Facades\Mail;
 
 class EmailTemplateTestController extends Controller
 {
 
+    protected $tenant;
+    
     /**
      * Basic examples for showing relationships
      *
@@ -19,13 +22,33 @@ class EmailTemplateTestController extends Controller
      */
     public function index(Request $request)
     {
+	    
+        $domain = tenant()->domains;
+        $this->tenant = explode('.', array_pop($domain))[0];
+	    
         $bladeFile = $request->route('blade_file');
+        $to = $request->query('to');
         
-        $to = "leonhail.paypa@positivegroup.com.au";
-        $bodyData = [
-            "first_name" => "Test",
-            "last_name" => "Here"
-        ];
+        if (!$to) {
+	       echo "Error. '?to={send-to-email-address}' query required.";
+	       die();
+        }
+        
+	    switch ($bladeFile) {
+		    
+		     case "invite-to-edit" :
+		        $bodyData = $this->bodyInviteToEdit();
+		        break;
+		    
+		     case "welcome" :
+		        $bodyData = $this->bodyWelcome();
+		        break;
+		    
+		     case "completed-flow" :
+		        $bodyData = $this->bodyCompletedFlow();
+		        break;
+        
+        }
         
         $emailData = [
             'to' => $to,
@@ -44,8 +67,45 @@ class EmailTemplateTestController extends Controller
            echo "Email has been sent!";
         }
         
-        
-        
+    }
+    
+    protected function bodyInviteToEdit() {
+	    
+	    return [
+		    "tenant" => $this->tenant,
+		    "url" => config('app.url'), // just using base url
+            "applicant-details" => [
+	          	"username"	=> "test-user",
+	          	"email" 	=> "hello@something.com",
+            ],
+            "guid" => "12345678-1234-1234-1234-1234567890ab",
+            "token" => "TOKEN-TOKEN-TOKEN-TOKEN-TOKEN-TOKEN",
+	    ];
+    }
+    
+    protected function bodyWelcome() {
+	    
+	    return [
+		    "tenant" => $this->tenant,
+            "title" => "Some Title",
+            "user-details" => [
+	          	"username"	=> "test-user",
+	          	"email" 	=> "hello@something.com",
+            ]
+	    ];
+    }
+    
+    protected function bodyCompletedFlow() {
+	    
+	    return [
+		    "tenant" => $this->tenant,
+            "title" => "Some Title",
+            "applicant-details" => [
+	          	"name"	=> "test-user",
+	          	"email" 	=> "hello@something.com",
+	          	"phone" 	=> "0800008888",
+            ],
+	    ];
     }
 
 }
