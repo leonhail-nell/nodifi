@@ -107,6 +107,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
         
         $primary_account_id = Helpers::getPrimaryRole($calculations, $role_list);
         $primary_applicant = Helpers::getPrimaryApplicantName($account_list, $primary_account_id['Account__c']);
+        $application_type = Helpers::getApplicationType($calculations);
 
         return [
             "attributes" => [
@@ -114,7 +115,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
             ],
             "Application_External_Id__c"    => "levin-".self::$levin."-Application__c-0",
             "Primary_Applicant__c"          => $primary_applicant,
-            "RecordTypeId"                  =>  Helpers::getRecordTypeId('Application__c', $calculations['attributes']['application-type'])
+            "RecordTypeId"                  =>  Helpers::getRecordTypeId('Application__c', $application_type)
 
         ];
 
