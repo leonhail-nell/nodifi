@@ -27,8 +27,12 @@ class SalesforceEventSubscriber implements ShouldQueue
         $mappinggService = new MappingService([$application->id,$mapping_ids]);
         $mappinggService->runProcess();
 
-        dispatch(new SalesforceFlowCompleted($application));
-        // dispatch(new JitterbitFlowCompleted($application->id));
+        if(Config::get('app.processing_platform') == 'salesforce'){
+            dispatch(new SalesforceFlowCompleted($application));
+        } else {
+            dispatch(new JitterbitFlowCompleted($application->id));
+        }
+        
     }
 
     public function sendLeadCreatedToSalesforce($event)
