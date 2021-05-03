@@ -20,10 +20,6 @@ Route::group(['prefix' => 'test'], function () {
 	Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
 	Route::get('/salesforce-fetch-broker-data/{broker_id}', 'Test\SalesforceFetchBrokerDataTestController@index');
 	
-	// email testing
-	
-	Route::get('/email', 'Test\EmailTemplateTestController@index');
-	
 });
 
 Route::middleware('universal')->group(function ()
@@ -39,4 +35,8 @@ Route::middleware('auth')->group(function ()
 {
 	Route::get('/api/docs/v1/', 'ApiDocsController@index');
 	Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');
+	
+	// email testing
+	
+	Route::get('/tools/email-tester', 'Tools\EmailTesterController@index');
 });
