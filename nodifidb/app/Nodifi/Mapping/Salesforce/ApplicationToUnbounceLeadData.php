@@ -15,7 +15,7 @@ use App\Nodifi\Mapping\Salesforce\Lists\IncomeList;
 
 use Str;
 
-class UnbounceToFileNoteBodyData extends ApplicationData
+class ApplicationToUnbounceLeadData extends ApplicationData
 {   
     private const LISTS_PATH = 'App\Nodifi\Mapping\Salesforce\Lists\\';
 

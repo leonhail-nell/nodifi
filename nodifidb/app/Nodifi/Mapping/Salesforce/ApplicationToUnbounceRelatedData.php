@@ -16,7 +16,7 @@ use App\Nodifi\Mapping\Salesforce\Lists\OpportunityList;
 
 use Str;
 
-class UnbounceToRelatedData extends ApplicationData
+class ApplicationToUnbounceRelatedData extends ApplicationData
 {
     
     private const LISTS_PATH = 'App\Nodifi\Mapping\Salesforce\Lists\\';

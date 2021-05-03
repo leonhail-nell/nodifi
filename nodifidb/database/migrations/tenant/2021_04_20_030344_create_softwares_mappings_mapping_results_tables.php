@@ -14,7 +14,7 @@ class CreateSoftwaresMappingsMappingResultsTables extends Migration
     public function up()
     {
         Schema::create('softwares', function (Blueprint $table) {
-            $table->increments('id');
+            $table->unsignedInteger('id')->primary();
             $table->string('name')->nullable();
             $table->string('description')->nullable();
         });

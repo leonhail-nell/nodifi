@@ -15,33 +15,32 @@ class SoftwaresTableSeeeder extends Seeder
      */
     public function run()
     {
-       // truncate the organisations table
+       // truncate the softwares table
     //    dd(Resources::getModel('softwares')->getTable());
        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
        DB::table(Resources::getTable('softwares'))->truncate();
        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
        
        $records = $this->data();
-
+	   
        foreach($records as $record) {
-            Software::updateOrcreate($record);
+            Software::create($record);
        }
     }
     
     private function data()
     {
 	    
-	    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE ARRAY.
-	    // 
-	    // DO NOT insert before or inbetween existing records.
-	    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+	    // IMPORTANT : DO NOT CHANGE EXISTING IDS! They are referenced by other seeders (e.g. Mappings)
 	    
         return array(
             [
+	            "id" => "1",
                 "name" => "salesforce-nodifi",
                 "description" => "Nodifi Salesforce"
             ],
             [
+	            "id" => "2",
                 "name" => "okta-loanmarket",
                 "description" => "Loan Market Okta identity provider"
             ]

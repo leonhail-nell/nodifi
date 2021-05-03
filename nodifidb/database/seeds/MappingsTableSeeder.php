@@ -14,7 +14,7 @@ class MappingsTableSeeder extends Seeder
      */
     public function run()
     {
-    //    truncate the organisations table
+    //    truncate the mappings table
        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
        DB::table(Resources::getTable('mappings'))->truncate();
        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
@@ -37,12 +37,13 @@ class MappingsTableSeeder extends Seeder
     private function data()
     {
 	    
-	    // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE ARRAY.
-	    // 
-	    // DO NOT insert before or inbetween existing records.
-	    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+	    // Prefix the Mappings with the id of the Software the belong to
 	    
         return array(
+	        
+	        // 1-*
+	        // salesforce-nodifi
+	        
             [
                 "id"          => "1-1",
                 "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToLeadData@map",
@@ -55,14 +56,17 @@ class MappingsTableSeeder extends Seeder
             ],
             [
                 "id"          => "1-3",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\UnbounceToRelatedData@map",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceRelatedData@map",
                 "description" => "Unbounce Application related data for Nodifi Salesforce."
             ],
             [
                 "id"          => "1-4",
-                "method"      => "\App\Nodifi\Mapping\Salesforce\UnbounceToFileNoteBodyData@map",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceLeadData@map",
                 "description" => "Unbounce Application related data for Nodifi Salesforce."
             ],
+            
+	        // 2-*
+	        // okta-loanmarket
         );
     }
 }
