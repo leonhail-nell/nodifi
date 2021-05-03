@@ -4,10 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\DataHelpers as helper;
-use App\Http\Helpers\DatApi\DatApiWrapper;
 use Illuminate\Support\Str;
-
 
 class WildcardInclude
 {
@@ -27,15 +24,8 @@ class WildcardInclude
         // retrieves the list of all relationships of the resource
         $relationships = Resources::getRelatedAliases($resourceType);
 
-        $includeStr = '';
-
-        foreach ($relationships as $key => $value) {
-            if ($key === end($relationships)) {
-                $includeStr .= $key;
-            } else  {
-                $includeStr .= $key.',';
-            }
-        }
+        $relationships = array_keys(Resources::getRelatedAliases($resourceType));
+        $includeStr = implode(',', $relationships);
 
         // this code updates the request passed before it is processed
         $request->query->set('include',$includeStr);
