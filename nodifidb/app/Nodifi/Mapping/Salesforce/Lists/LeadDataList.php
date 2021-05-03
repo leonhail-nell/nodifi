@@ -29,8 +29,16 @@ class LeadDataList
         
         $primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
         $primary_people = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
-
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($resources['occupancies'],  $this->addresses, $primary_people['id']);
+        
+        if(isset($resources['occupancies'])){
+            list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($resources['occupancies'],  $this->addresses, $primary_people['id']);
+            $this->occupancies = $resources['occupancies'];
+        } else {
+            $this->occupancies = null;
+            $current_address = null;
+            $current_occupancy = null;
+        }
+        
         
         $purchaseList = new PurchaseList();
 
@@ -40,7 +48,6 @@ class LeadDataList
         $this->boxes = ($resources['boxes']) ?? null;
         $this->current_address = $current_address;
         $this->purchase_list = $purchaseList->getList($resources);
-        $this->occupancies = $resources['occupancies'];
         $this->loans = $resources['loans'];
 
 
