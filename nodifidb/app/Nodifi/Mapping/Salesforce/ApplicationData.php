@@ -34,8 +34,8 @@ abstract class ApplicationData extends AuthenticateController
          *  TEMPORARY LOAD THE JSON FILE FROM THE STORAGE 
         */
 
-        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-individual.json";
-        $json = json_decode(file_get_contents($fullPath), true);
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\consumer-individual.json";
+        // $json = json_decode(file_get_contents($fullPath), true);
         
         
         foreach ($json['included'] as $key => $value) {
