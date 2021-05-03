@@ -3,10 +3,10 @@
     
 /*
 
-onlineloans color pallette:
+money3 color pallette:
 
-teal: #22B3BC
-purple: #4e69d9
+green: #00ce5f
+grey: #abb4cf
 
 info : ...
 success : ...
@@ -30,8 +30,8 @@ text: #000
     color:white;
 }
 .btn-wrapper.btn-wrapper-secondary a {
-    background-color:#05f574;
-    border-color:#05f574;
+    background-color:#abb4cf;
+    border-color:#abb4cf;
 }
 
 </style>
