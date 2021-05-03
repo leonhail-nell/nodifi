@@ -6,12 +6,18 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\SalesforceDataController;
 
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class LeadRelatedDataHelpers
 {
+    
+    CONST CONFIG_PATH_WINDOWS = 'resources\files\lookup';
+	CONST CONFIG_PATH_LINUX 	= 'resources/files/lookup';
+    
     public static function getKindName($resource, $kindId)
     {
-        $kindsPath = base_path() . "\\" . "resources\\files\\lookup\\kinds.json";
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\kinds.json' : self::CONFIG_PATH_LINUX.'/kinds.json';
+        $kindsPath = require base_path($path);
         $kinds = json_decode(file_get_contents($kindsPath), true);
        
         array_walk($kinds, function($item, $key) use (&$name, &$kindId, &$resource){
@@ -43,7 +49,8 @@ class LeadRelatedDataHelpers
     
     public static function getParentChildKind($resource, $kindId, $isMostParent=false)
     {
-        $kindsPath = base_path() . "\\" . "resources\\files\\lookup\\kinds.json";
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\kinds.json' : self::CONFIG_PATH_LINUX.'/kinds.json';
+        $kindsPath = require base_path($path);
         $kinds = json_decode(file_get_contents($kindsPath), true);
         
         array_walk($kinds, function($item, $key) use (&$kind, &$kindId, &$resource, &$mostParentsList, &$isMostParent){
@@ -122,8 +129,9 @@ class LeadRelatedDataHelpers
     
     public static function getRecordTypeId($sf_object, $name, $subName=null)
     {
-        $recordTypePath = base_path() . "\\" . "resources\\files\\lookup\\recordtype.json";
-        $recordTypes = json_decode(file_get_contents($recordTypePath), true);
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\recordtype.json' : self::CONFIG_PATH_LINUX.'/recordtype.json';
+        $recordTypePath = require base_path($path);
+        $kinds = json_decode(file_get_contents($recordTypePath), true);
         
         switch ($sf_object){
             case 'Purchase__c':
@@ -660,7 +668,8 @@ class LeadRelatedDataHelpers
     
     public static function getLocation($attributes)
     {
-        $locationsPath = base_path() . "\\resources\\files\\lookup\\locations.json";
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\locations.json' : self::CONFIG_PATH_LINUX.'/locations.json';
+        $locationsPath = require base_path($path);
         $locations = json_decode(file_get_contents($locationsPath), true);
         
         $loc = $attributes['postcode'] . '-' . $attributes['suburb'];
@@ -676,7 +685,8 @@ class LeadRelatedDataHelpers
     
     public static function getVisa($name)
     {
-        $visasPath = base_path() . "\\resources\\files\\lookup\\visas.json";
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\visas.json' : self::CONFIG_PATH_LINUX.'/visas.json';
+        $visasPath = require base_path($path);
         $visas = json_decode(file_get_contents($visasPath), true);
         
         $sf_object_id = null;
