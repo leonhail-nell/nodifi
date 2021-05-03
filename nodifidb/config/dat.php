@@ -18,10 +18,10 @@ return [
     'nodifi' => [
 
             'dat_api_url'       =>  env('ND_NODIFI_API_URL','https://nodifi.dev-nodifidata.com'),
-            'dat_username'      =>  env('ND_NODIFI_API_USERNAME','jitterbit.user1'),
-            'dat_password'      =>  env('ND_NODIFI_API_PASSWORD', 'R84j%rg?O\ZG'),
-            'dat_client_id'     =>  env('ND_NODIFI_API_CLIENT', 4),
-            'dat_client_secret' =>  env('ND_NODIFI_API_CLIENT_SECRET', 'ntdSkKKMEsGn7eQAqNhKVWkJ48FftK2zCzCm1Uco'),
+            'dat_username'      =>  env('ND_NODIFI_API_USERNAME','salesforce.user1'),
+            'dat_password'      =>  env('ND_NODIFI_API_PASSWORD', '7~zT@t*_ImAK'),
+            'dat_client_id'     =>  env('ND_NODIFI_API_CLIENT', 5),
+            'dat_client_secret' =>  env('ND_NODIFI_API_CLIENT_SECRET', 'KmJK5FA9vgF4yjmTr7n9q4qJmVCwa895OjzxZCC5'),
     ],
 
     /*
