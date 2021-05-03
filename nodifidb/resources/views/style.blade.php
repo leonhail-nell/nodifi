@@ -57,6 +57,9 @@
 	
 }
 
+.email .footer {
+	margin-top: 40px;
+}
 .email .footer .logo-powered-by {
     width:100px;
     margin-top: 10px;
