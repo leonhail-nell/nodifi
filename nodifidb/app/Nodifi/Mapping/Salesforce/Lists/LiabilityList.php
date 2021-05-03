@@ -15,7 +15,7 @@ class LiabilityList
         
         $levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
-        $liabilities = $resources['liabilities'];
+        $liabilities = (isset($resources['liabilities'])) ? $resources['liabilities'] : null;
         
         if (is_array($liabilities)) {
 

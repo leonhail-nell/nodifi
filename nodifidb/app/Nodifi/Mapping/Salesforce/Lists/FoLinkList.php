@@ -73,8 +73,9 @@ class FoLinkList
     private function getResourceSFObjectMapping($resource)
     {
         $result = [];
+        $resources = isset($this->foLinks[$resource]) ? $this->foLinks[$resource] :  [];
         
-        foreach($this->foLinks[$resource] as $foId => $fo){
+        foreach($resources as $foId => $fo){
             $sf_object = $fo['attributes']['type'];
             $source_resource = ucfirst(str_replace('1__c','',$sf_object));
             $external_ids = [];
