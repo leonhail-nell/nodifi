@@ -6,7 +6,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
-use App\Jobs\Jitterbit\SalesforceFlowCompleted;
+use App\Jobs\SalesforceFlowCompleted;
 use App\Nodifi\Services\MappingService;
 use Config;
 
