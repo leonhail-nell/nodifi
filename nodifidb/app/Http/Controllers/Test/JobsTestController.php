@@ -22,6 +22,6 @@ class JobsTestController extends Controller
     public function salesforceFlowCompleted(Request $request)
     {
         $application = Application::find($request->route('app_id'));
-        dispatch(new SalesforceFlowCompleted($application));
+        dispatch(new SalesforceFlowCompleted($application,$request->route('flow')));
     }
 }
