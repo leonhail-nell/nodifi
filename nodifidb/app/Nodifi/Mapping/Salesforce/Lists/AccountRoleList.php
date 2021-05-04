@@ -25,14 +25,21 @@ class AccountRoleList
         $this->loan_type = Helpers::getLoanType($resources['loans']);
         $this->primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
         $this->occupancies = ($resources['occupancies']) ?? null;
-        $primary_person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
+        
+        if(isset($resources['people'])){
+            $primary_person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
+            $this->primary_person = $primary_person['id'];
+        } else {
+            $this->primary_person = null;
+        }
+        
         
         $addresses = ($resources['addresses']) ?? null;
         
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies, $addresses, $primary_person['id']);
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies, $addresses, $this->primary_person);
         
         $this->residential_situation = $current_occupancy['residential-situation'];
-        $this->primary_person = $primary_person;
+        
 
 
         $count = 0;
