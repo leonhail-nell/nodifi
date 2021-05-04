@@ -91,7 +91,8 @@ class ApplicationToRelatedData extends ApplicationData
                     break;
                 
                 case "opportunityList":
-                        $listData = $lists->getList($foLinks['assets']);
+                        $assets = ($foLinks['assets']) ?? null;
+                        $listData = $lists->getList($assets);
                         
                         if(!empty($listData)){
                             array_push($finalJSONList,[$listData]);
