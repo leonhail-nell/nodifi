@@ -22,6 +22,7 @@ class RoleAddressList
         $count = 0;
         $sf_address = "";
         $role = "";
+        $role_address_list = [];
 
         if(is_array($occupancies)){
 
@@ -44,7 +45,7 @@ class RoleAddressList
                     // echo $address_id; echo "<br>";
                 }
 
-                $role_address_list[] = $this->getRoleAddressMapping($role, $sf_address, $attributes);
+                array_push($role_address_list,$this->getRoleAddressMapping($role, $sf_address, $attributes));
             
                 $count++;
 
