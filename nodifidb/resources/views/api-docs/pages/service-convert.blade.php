@@ -32,6 +32,11 @@
 						 {{-- <td><a class="btn btn-tertiary" href="#consumer-joint">Go to Example</a></td> --}}
 				      </tr>
 					  <tr>
+				         <td><span class="resource-endpoint"><code>consumer-individual-non-borrowing-spouse</code></span></td>
+				         <td><span class="resource-description">Consumer loan (Individual) with 1 Applicant and 1 Non-borrowing spouse, who are people (Individuals).</span></td>
+						 {{-- <td><a class="btn btn-tertiary" href="#consumer-individual-non-borrowing-spouse">Go to Example</a></td> --}}
+				      </tr>
+					  <tr>
 				         <td><span class="resource-endpoint"><code>commercial-company</code></span></td>
 				         <td><span class="resource-description">Commercial loan (Company) with 1 Applicant, which is a business (Company).</span></td>
 						 {{-- <td><a class="btn btn-tertiary" href="#commercial-company">Go to Example</a></td> --}}
@@ -83,14 +88,56 @@
 						<tr>
 							<td><span class="resource-method">Post</span></td>
 							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
-							<td><span class="resource-description">Converts an existing app into a <strong>consumer joint</strong> app.</span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>consumer individual</strong> app.</span></td>
 							<td><a class="btn btn-tertiary" href="#example-post-1">Go to Example</a></td>
 						</tr>
 						<tr>
 							<td><span class="resource-method">Post</span></td>
 							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
-							<td><span class="resource-description">Converts an existing app into a <strong>commercial company</strong> app.</span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>consumer joint</strong> app.</span></td>
 							<td><a class="btn btn-tertiary" href="#example-post-2">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>consumer individual non borrowing spouse</strong> app.</span></td>
+							<td><a class="btn btn-tertiary" href="#example-post-3">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>commercial company</strong> app.</span></td>
+							<td><a class="btn btn-tertiary" href="#example-post-4">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>commercial partnership</strong> app.</span></td>
+							<td><a class="btn btn-tertiary" href="#example-post-5">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>commercial payg chattel mortgage</strong> app.</span></td>
+							<td><a class="btn btn-tertiary" href="#example-post-6">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>commercial sole trader</strong> app.</span></td>
+							<td><a class="btn btn-tertiary" href="#example-post-7">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>commercial trust individual trustee</strong> app.</span></td>
+							<td><a class="btn btn-tertiary" href="#example-post-8">Go to Example</a></td>
+						</tr>
+						<tr>
+							<td><span class="resource-method">Post</span></td>
+							<td><span class="resource-endpoint"><code>run/convert</code></span></td>
+							<td><span class="resource-description">Converts an existing app into a <strong>commercial trust company trustee</strong> app.</span></td>
+							<td><a class="btn btn-tertiary" href="#example-post-9">Go to Example</a></td>
 						</tr>
 					</tbody>
 				</table>
@@ -104,13 +151,12 @@
 
 				Request body:
 				<pre>
-					
-{	
+
+{
 	"data": {
-		"to": "consumer-joint",
-		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
-		"applicant-1-id": "{applicant-1-id}", 	// must be a people record and must belong to app.	
-		"applicant-2-id": "{applicant-2-id}"  	// must be a people record and must belong to app.			
+		"to": "consumer-individual",
+		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 	// must be a people record and must belong to app.
 	}
 }
 				</pre>
@@ -127,12 +173,165 @@
 
 				Request body:
 				<pre>
-					
-{	
+
+{
+	"data": {
+		"to": "consumer-joint",
+		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}", 	// must be a people record and must belong to app.
+		"applicant-2-id": "{applicant-2-id}"  	// must be a people record and must belong to app.
+	}
+}
+				</pre>
+
+				<p>Response status: <code>200 OK</code></p>
+
+				Response body: N/A
+
+			</div>
+
+			<div class="example" id="example-post-3">
+				<h6><span class="example-method">Post</span> <code>run/convert</code></span></h6>
+				<p>
+
+				Request body:
+				<pre>
+
+{
+	"data": {
+		"to": "consumer-individual-non-borrowing-spouse",
+		"application-id": "{app id}",							// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}",						// must be a people record and must belong to app.
+		"non-borrowing-spouse-1-id": "{non-borrowing-spouse-1-id}"  // must be a people record and must belong to app.
+	}
+}
+				</pre>
+
+				<p>Response status: <code>200 OK</code></p>
+
+				Response body: N/A
+
+			</div>
+
+			<div class="example" id="example-post-4">
+				<h6><span class="example-method">Post</span> <code>run/convert</code></span></h6>
+				<p>
+
+				Request body:
+				<pre>
+
+{
 	"data": {
 		"to": "commercial-company",
 		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 	// must be a businesses record of kind "Company" and must belong to app.
+	}
+}
+				</pre>
+				<p>Response status: <code>200 OK</code></p>
+
+				Response body: N/A
+
+			</div>
+
+			<div class="example" id="example-post-5">
+				<h6><span class="example-method">Post</span> <code>run/convert</code></span></h6>
+				<p>
+
+				Request body:
+				<pre>
+
+{
+	"data": {
+		"to": "commercial-partnership",
+		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 	// must be a businesses record of kind "Partnership" and must belong to app.
+	}
+}
+				</pre>
+				<p>Response status: <code>200 OK</code></p>
+
+				Response body: N/A
+
+			</div>
+
+			<div class="example" id="example-post-6">
+				<h6><span class="example-method">Post</span> <code>run/convert</code></span></h6>
+				<p>
+
+				Request body:
+				<pre>
+
+{
+	"data": {
+		"to": "commercial-payg-chattel-mortgage",
+		"application-id": "{app id}", 				// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 			// must be a people record and must belong to app.
+	}
+}
+				</pre>
+				<p>Response status: <code>200 OK</code></p>
+
+				Response body: N/A
+
+			</div>
+
+			<div class="example" id="example-post-7">
+				<h6><span class="example-method">Post</span> <code>run/convert</code></span></h6>
+				<p>
+
+				Request body:
+				<pre>
+
+{
+	"data": {
+		"to": "commercial-sole-trader",
+		"application-id": "{app id}", 				// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 			// must be a people record and must belong to app.
+	}
+}
+				</pre>
+				<p>Response status: <code>200 OK</code></p>
+
+				Response body: N/A
+
+			</div>
+
+			<div class="example" id="example-post-8">
+				<h6><span class="example-method">Post</span> <code>run/convert</code></span></h6>
+				<p>
+
+				Request body:
+				<pre>
+
+{
+	"data": {
+		"to": "commercial-trust-individual-trustee",
+		"application-id": "{app id}", 					// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 			// must be a businesses record of kind "Trust" and must belong to app.
+		"trustee-1-id": "{trustee-1-id}" 				// must be a people record and must belong to app.
+	}
+}
+				</pre>
+				<p>Response status: <code>200 OK</code></p>
+
+				Response body: N/A
+
+			</div>
+
+			<div class="example" id="example-post-9">
+				<h6><span class="example-method">Post</span> <code>run/convert</code></span></h6>
+				<p>
+
+				Request body:
+				<pre>
+
+{
+	"data": {
+		"to": "commercial-trust-individual-trustee",
+		"application-id": "{app id}", 					// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 			// must be a businesses record of kind "Trust" and must belong to app.
+		"trustee-1-id": "{trustee-1-id}" 				// must be a businesses record of kind "Company" and must belong to app.
 	}
 }
 				</pre>
