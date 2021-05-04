@@ -660,8 +660,12 @@ class LeadRelatedDataHelpers
                 $primary_person = $people[$key];
             }
         }else{
-
-            $primary_person = $people[0];
+            
+            foreach ($people as $person) {
+                if(!empty($person['relationships']['incomes']['data'])){
+                    return $person;
+                }
+            } 
 
         }
 
