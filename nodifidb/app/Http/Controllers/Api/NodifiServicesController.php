@@ -15,7 +15,7 @@ class NodifiServicesController extends Controller
     private const ROUTE_SERVICES = [
         'GreetingService',
         'MappingService',
-        //'AppConvertService', // Add when AppConvertService is Deployed
+        'AppConvertService',
     ];
 
     public function run(Request $request, $serviceName)
