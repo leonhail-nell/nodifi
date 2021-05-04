@@ -165,10 +165,10 @@ class LeadDataList
             'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Primary_Visa_Expiry_Date__c'               =>      $visa_expiry_date,
             'Primary_Visa_Sub_Class__c'                 =>      Helpers::getVisa($attributes['visa']),
-            'Primary_Purchase_Asset_Type__c'            =>      $this->purchase_list[0]['Asset_Type__c'],
-            'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'],
-            "Primary_Employment_Start_Date__c"          =>      $this->primary_income['attributes']['start-date'],
-            "Primary_Employment_Situation__c"           =>      $this->primary_income['attributes']['income-situation'],
+            'Primary_Purchase_Asset_Type__c'            =>      isset($this->purchase_list[0]['Asset_Type__c']) ? $this->purchase_list[0]['Asset_Type__c'] : null,
+            'Primary_Purchase_Asset_Sub_Type__c'        =>      isset($this->purchase_list[0]['Asset_Sub_Type__c']) ? $this->purchase_list[0]['Asset_Sub_Type__c'] : null,
+            "Primary_Employment_Start_Date__c"          =>      isset($this->primary_income['attributes']['start-date']) ? $this->primary_income['attributes']['start-date'] : null,
+            "Primary_Employment_Situation__c"           =>      isset($this->primary_income['attributes']['income-situation']) ? $this->primary_income['attributes']['income-situation'] : null,
 
         ];
 
