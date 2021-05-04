@@ -39,7 +39,9 @@ class ProxyHelpers
 
                         $inputs[$k] = $v;
                     }
-
+                    
+                    $inputs['use_defaults'] = "No";
+                    
                     return $inputs;
                 break;
 
@@ -168,7 +170,7 @@ class ProxyHelpers
                 case "getCurrentIncome":
                 case "getCurrentOccupancy":
                     if($field == "employment_job_status"){
-                        if (self::{$callFunction}($resource)->field != null) {
+                        if (self::{$callFunction}($resource)->$field != null) {
                              $value = DataHelpers::sanitizePicklistValues(self::{$callFunction}($resource)->$field);
                         }
                     } else {
@@ -456,6 +458,18 @@ class ProxyHelpers
         }
 
         return 0;
+    }
+    
+    public static function getRequiredFields($service)
+    {
+        $fields = config('requiredFields.'.$service);
+        $rules = [];
+        
+        foreach ($fields as $fieldName => $field) {
+            $rules[$fieldName] = $field['rules'];
+        }
+        
+        return $rules;
     }
 
 }
