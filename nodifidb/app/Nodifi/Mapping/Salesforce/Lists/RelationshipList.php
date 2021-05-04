@@ -21,7 +21,7 @@ class RelationshipList
         $resources = ApplicationData::$resources;
         
         $this->accounts     = $resources['accounts'];
-        $this->people       = $resources['people'];
+        $this->people       = ($resources['people']) ?? null;
         $this->parts        = $resources['parts'];
         $this->calculations = $resources['calculations'];
         $this->partition    = $partition;

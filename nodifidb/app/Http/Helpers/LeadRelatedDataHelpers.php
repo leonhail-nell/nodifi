@@ -291,7 +291,7 @@ class LeadRelatedDataHelpers
 
     public static function getBusinessRoleRecordType($role,$loan_type,$child_parts)
     {
-
+        $record_type = '';
         if ($role == 'Applicant') {
 
             switch ($loan_type) {
@@ -338,7 +338,7 @@ class LeadRelatedDataHelpers
 
         }
 
-        if ($role == 'Trustee' && $loan_type == 'Company') {
+        if ($role == 'Trustee' && ($loan_type == 'Company' || $loan_type == 'Trust')) {
 
                 $record_type =  'Trustee - Company';
         }
@@ -365,14 +365,14 @@ class LeadRelatedDataHelpers
                 
                 default:
 
-                    Log::info('RecordType Not Found. ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts]);
+                    Log::info('getBusinessRoleRecordType Error. RecordType Not Found. ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts]);
 
                     break;
             }
 
         }  
         
-        Log::info('RecordType Not Found. ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts]);
+        Log::info('getBusinessRoleRecordType ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts]);
 
         return self::getRecordTypeId('Role__c', $record_type);
 
@@ -417,7 +417,7 @@ class LeadRelatedDataHelpers
 
             default:
 
-                Log::info('RecordType Not Found. ', ['Role ' => $role]);
+                Log::info('getPeopleRoleRecordType Error. RecordType Not Found. ', ['Role ' => $role]);
 
                 break;
         }
