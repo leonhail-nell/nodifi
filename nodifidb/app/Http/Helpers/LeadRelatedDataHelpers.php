@@ -496,12 +496,7 @@ class LeadRelatedDataHelpers
             case 'Non-Borrowing Spouse':
             case 'Spouse':
                 $record_type = 'Spouse';
-                break;
-            
-            case 'Partner':
-                $record_type = 'Partner Contact';
-                break;
-        
+                break;       
             default:
                 $record_type = 'Business Relationship';
                 break;
