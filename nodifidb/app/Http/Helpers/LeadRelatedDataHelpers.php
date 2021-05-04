@@ -291,7 +291,7 @@ class LeadRelatedDataHelpers
 
     public static function getBusinessRoleRecordType($role,$loan_type,$child_parts)
     {
-
+        $record_type = '';
         if ($role == 'Applicant') {
 
             switch ($loan_type) {
