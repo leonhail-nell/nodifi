@@ -116,6 +116,8 @@ class AdapterHelpers
                     $hasNull = in_array('null', $relationshipIds);
                     $relationshipIds = array_filter($relationshipIds, function($id) { return $id != 'null'; });
 
+                    // $guids = $resource::with($relationship)->getRelation('application')->whereIn('id', $relationshipIds)->pluck('guid')->toArray();
+
                     $filteredIds = $resource::whereHas($relationship, function($query) use ($relationshipIds)
                     {
                         $query->whereIn('id', $relationshipIds);

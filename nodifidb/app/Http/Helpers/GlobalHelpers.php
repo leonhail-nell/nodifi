@@ -36,3 +36,23 @@ if (! function_exists('parseUrl'))
         return [$resourceType, $id, $request->fullUrl()];
     }
 }
+
+if (! function_exists('setMiddlewareData'))
+{
+    function setMiddlewareData($class, $data, $property = 'data')
+    {
+        $middleware = \Illuminate\Support\Str::afterLast($class, '\\');
+
+        config([
+            "middleware.$middleware.$property" => $data
+        ]);
+    }
+}
+
+if (! function_exists('getMiddlewareData'))
+{
+    function getMiddlewareData($middleware, $property = 'data')
+    {
+        return config("middleware.$middleware.$property");
+    }
+}

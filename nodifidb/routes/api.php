@@ -63,8 +63,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 	        }
         });
     });
-
-    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links', 'nodifi.services'])->group(function()
+	
+	Route::middleware(['auth.token', 'application.id', 'users.me', 'guest.app.validation', 'resource.links', 'nodifi.services'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -192,7 +192,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('leads');
                     $relation->hasOne('calculation');
                     $relation->hasOne('quote');
-                })->middleware('resource.calculate', 'generate.bid', 'invite.applicant');
+                })->middleware('generate.bid', 'invite.applicant');
 
 
                 $api->resource('loans')->relationships(function ($relation) {
@@ -349,9 +349,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('validations');
                 });
 
-                $api->resource('leads')->relationships(function ($relation) {
+                $api->resource('leads')->controller('LeadsController')->relationships(function ($relation) {
                     $relation->hasOne('application');
-                })->middleware('lead.expand');;
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------

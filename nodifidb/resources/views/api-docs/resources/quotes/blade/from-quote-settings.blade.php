@@ -9,11 +9,7 @@
                         "type": "quotes",
                         "id": "1"
                     }
-                ],
-                "links": {
-                    "self": "http://tenant.domain.com.au/api/v1/quote-settings/1/relationships/quote",
-                    "related": "http://tenant.domain.com.au/api/v1/quote-settings/1/quote"
-                }
+                ]
             }
             ...
         }
@@ -30,10 +26,6 @@
                     "data": {
                         "type": "quote-settings",
                         "id": "1"
-                    },
-                    "links": {
-                        "self": "http://tenant.domain.com.au/api/v1/quotes/1/relationships/source",
-                        "related": "http://tenant.domain.com.au/api/v1/quotes/1/source"
                     }
                 }
             }
