@@ -202,8 +202,8 @@ class LeadDataList
             'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Secondary_Visa_Expiry_Date__c'             =>      $visa_expiry_date,
             'Secondary_Visa_Sub_Class__c'               =>      Helpers::getVisa($attributes['visa']),
-            "Secondary_Employment_Start_Date__c"        =>      $this->secondary_income['attributes']['start-date'],
-            "Secondary_Employment_Situation__c"         =>      $this->secondary_income['attributes']['income-situation'],
+            "Secondary_Employment_Start_Date__c"        =>      ($this->secondary_income != null) ? $this->secondary_income['attributes']['start-date'] : null,
+            "Secondary_Employment_Situation__c"         =>      ($this->secondary_income != null) ? $this->secondary_income['attributes']['income-situation'] : null,
 
         ];
     }
