@@ -139,7 +139,7 @@ class SalesforceDataController extends Controller
         
         $conditions = [
             ($street_number!=null) ? "Street_Number__c = '$street_number'" : null,
-            ($street_name!=null) ? "Street_Name__c = '".str_replace("'","`",$street_name)."'" : null,
+            ($street_name!=null) ? "Street_Name__c = '".str_replace("'","\'",$street_name)."'" : null,
             ($street_type!=null) ? "Street_Type__c='$street_type'" : null,
             ($suburb!=null) ? "Suburb__c='$suburb'" : null,
             ($state!=null) ? "State__c='$state'" : null,
