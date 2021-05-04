@@ -259,16 +259,21 @@ class LeadDataList
     private function getLeadLoanType($loans)
     {
         $loan = $loans['attributes'];
+        $loan_type = $loan['loan-type'];
 
-        if ($loan['loan-type'] == "Unsecured") {
+        if ($loan_type == "Unsecured") {
             if ($loan['finance-for-business-purposes'] == "Yes") {
-                return "Business Funding";
+                
+                $loan_type = "Business Funding";
+            
             } else {
-                return "Unsecured Personal Loan";
+            
+                $loan_type = "Unsecured Personal Loan";
+            
             }
         }
         
-        return $loan['loan-type'];
+        return $loan_type;
     } 
 
   
