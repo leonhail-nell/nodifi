@@ -328,7 +328,7 @@
 
 {
 	"data": {
-		"to": "commercial-trust-individual-trustee",
+		"to": "commercial-trust-company-trustee",
 		"application-id": "{app id}", 					// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 			// must be a businesses record of kind "Trust" and must belong to app.
 		"trustee-1-id": "{trustee-1-id}" 				// must be a businesses record of kind "Company" and must belong to app.
