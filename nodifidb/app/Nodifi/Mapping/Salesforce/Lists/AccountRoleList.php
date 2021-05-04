@@ -38,7 +38,7 @@ class AccountRoleList
         
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies, $addresses, $this->primary_person);
         
-        $this->residential_situation = $current_occupancy['residential-situation'];
+        $this->residential_situation = ($current_occupancy!=null) ? $current_occupancy['residential-situation'] : null;
         
 
 
