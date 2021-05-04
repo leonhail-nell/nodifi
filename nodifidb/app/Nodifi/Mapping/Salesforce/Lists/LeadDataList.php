@@ -119,7 +119,7 @@ class LeadDataList
         $salesforce = new SalesforceDataController();
 
         return [ 
-                'ABN__c'                                =>      $salesforce->insertABN($attributes),
+                'ABN__c'                                =>      isset($attributes['abn-number']) && !empty($attributes['abn-number']) ? $salesforce->insertABN($attributes) : null,
                 'ACN__c'                                =>      $attributes['acn-number'],
                 'Business_Legal_Name__c'                =>      $attributes['business-legal-name'],
                 'Business_Name__c'                      =>      $attributes['registered-business-name'],
