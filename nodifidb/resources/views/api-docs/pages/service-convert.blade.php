@@ -155,7 +155,7 @@
 {
 	"data": {
 		"to": "consumer-individual",
-		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
+		"application-id": "{app id}", 		// must be existing app id and user must have UPDATE permission for this app
 		"applicant-1-id": "{applicant-1-id}" 	// must be a people record and must belong to app.
 	}
 }
@@ -200,9 +200,9 @@
 {
 	"data": {
 		"to": "consumer-individual-non-borrowing-spouse",
-		"application-id": "{app id}",							// must be existing app id and user must have UPDATE permission for this app
-		"applicant-1-id": "{applicant-1-id}",						// must be a people record and must belong to app.
-		"non-borrowing-spouse-1-id": "{non-borrowing-spouse-1-id}"  // must be a people record and must belong to app.
+		"application-id": "{app id}",					// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}",				// must be a people record and must belong to app.
+		"non-borrowing-spouse-1-id": "{non-borrowing-spouse-1-id}"  	// must be a people record and must belong to app.
 	}
 }
 				</pre>
@@ -265,8 +265,8 @@
 {
 	"data": {
 		"to": "commercial-payg-chattel-mortgage",
-		"application-id": "{app id}", 				// must be existing app id and user must have UPDATE permission for this app
-		"applicant-1-id": "{applicant-1-id}" 			// must be a people record and must belong to app.
+		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 		// must be a people record and must belong to app.
 	}
 }
 				</pre>
@@ -286,8 +286,8 @@
 {
 	"data": {
 		"to": "commercial-sole-trader",
-		"application-id": "{app id}", 				// must be existing app id and user must have UPDATE permission for this app
-		"applicant-1-id": "{applicant-1-id}" 			// must be a people record and must belong to app.
+		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 		// must be a people record and must belong to app.
 	}
 }
 				</pre>
@@ -307,9 +307,9 @@
 {
 	"data": {
 		"to": "commercial-trust-individual-trustee",
-		"application-id": "{app id}", 					// must be existing app id and user must have UPDATE permission for this app
-		"applicant-1-id": "{applicant-1-id}" 			// must be a businesses record of kind "Trust" and must belong to app.
-		"trustee-1-id": "{trustee-1-id}" 				// must be a people record and must belong to app.
+		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 		// must be a businesses record of kind "Trust" and must belong to app.
+		"trustee-1-id": "{trustee-1-id}" 		// must be a people record and must belong to app.
 	}
 }
 				</pre>
@@ -329,9 +329,9 @@
 {
 	"data": {
 		"to": "commercial-trust-company-trustee",
-		"application-id": "{app id}", 					// must be existing app id and user must have UPDATE permission for this app
-		"applicant-1-id": "{applicant-1-id}" 			// must be a businesses record of kind "Trust" and must belong to app.
-		"trustee-1-id": "{trustee-1-id}" 				// must be a businesses record of kind "Company" and must belong to app.
+		"application-id": "{app id}", 			// must be existing app id and user must have UPDATE permission for this app
+		"applicant-1-id": "{applicant-1-id}" 		// must be a businesses record of kind "Trust" and must belong to app.
+		"trustee-1-id": "{trustee-1-id}" 		// must be a businesses record of kind "Company" and must belong to app.
 	}
 }
 				</pre>
