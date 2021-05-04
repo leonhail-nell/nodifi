@@ -376,6 +376,10 @@ return [
 						'label' => "Template",
 						'url'   => "service-template",
 					],
+					[
+						'label' => "Convert",
+						'url'   => "service-convert",
+					]
 				]
 			],
 

@@ -8,6 +8,7 @@ use GuzzleHttp\Client;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 class QuoteController extends NodifiApiController
 {
@@ -19,6 +20,7 @@ class QuoteController extends NodifiApiController
 
     public function run(Request $request)
     {
+        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
         return $this->nodAPICall();
     }
 
@@ -75,6 +77,13 @@ class QuoteController extends NodifiApiController
         $this->setPostParams($result);
 
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
+        
+        $rules = ProxyHelpers::getRequiredFields('quotes');
+        $validate = Validator::make($this->post_params, $rules);
+        
+        if ($validate->fails()) {
+            abort(400, $validate->errors()->first());
+        } 
 
         $nodResponse = $this->nodAPICall();
         $results = json_encode($nodResponse['data']['attributes']['output']);
