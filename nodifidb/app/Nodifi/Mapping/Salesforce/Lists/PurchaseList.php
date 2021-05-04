@@ -16,15 +16,17 @@ class PurchaseList
         $this->sf_object = "Purchase__c";
         $this->levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
-        
-        return array_map(function($purchase) {
-            
-            $kind       = $purchase['relationships']['kind']['data']['id'];
-            $attributes = $purchase['attributes'];
-            
-            return $this->getPurchaseMapping($attributes,$kind);
-        
-        }, $resources['purchases']);
+
+        if (isset($purchases) && !empty($purchase)) {
+
+            return array_map(function ($purchase) {
+
+                $kind       = $purchase['relationships']['kind']['data']['id'];
+                $attributes = $purchase['attributes'];
+
+                return $this->getPurchaseMapping($attributes, $kind);
+            }, $resources['purchases']);
+        }
         
     }
 
