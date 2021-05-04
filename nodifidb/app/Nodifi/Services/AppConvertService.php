@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Services;
 
-use App\CalculationEngine\CalculationEngine;
+use App\Nodifi\CalculationEngine;
 use App\Http\Helpers\Business\TemplateHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Service;
