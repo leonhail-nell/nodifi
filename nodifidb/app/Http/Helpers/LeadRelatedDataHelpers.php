@@ -371,6 +371,8 @@ class LeadRelatedDataHelpers
             }
 
         }  
+        
+        Log::info('RecordType Not Found. ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts]);
 
         return self::getRecordTypeId('Role__c', $record_type);
 
