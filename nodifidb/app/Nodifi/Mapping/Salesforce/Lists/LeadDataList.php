@@ -222,12 +222,11 @@ class LeadDataList
         return  [
 
             "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
-            "Loan_Type__c"                      =>      $this->getLeadLoanType($this->loans),
+            "Loan_Type__c"                      =>      $this->getLeadLoanType($attributes),
             "Bypass_Dupecheck__c"               =>      true,
             "Lead_Application_Type__c"          =>      Helpers::getApplicationType($this->calculations),
             "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],
             "Loan_Purpose__c"                   =>      $attributes['lead-purpose'],
-            "Loan_Type__c"                      =>      $attributes['loan-type'],
             "Primary_Purchase_Sale_Type__c"     =>      $attributes['sale-type'],
             "Purchase_Price__c"                 =>      $attributes['sum-purchase-price'],
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
@@ -263,12 +262,10 @@ class LeadDataList
         return null;
     }
 
-    private function getLeadLoanType($loans)
+    private function getLeadLoanType($loan)
     {
-        $loan = $loans['attributes'];
-        $loan_type = $loan['loan-type'];
-
-        if ($loan_type == "Unsecured") {
+        
+        if ($loan['loan-type'] == "Unsecured") {
             if ($loan['finance-for-business-purposes'] == "Yes") {
                 
                 $loan_type = "Business Funding";
@@ -278,6 +275,8 @@ class LeadDataList
                 $loan_type = "Unsecured Personal Loan";
             
             }
+        } else {
+            $loan_type = $loan['loan-type'];
         }
         
         return $loan_type;
