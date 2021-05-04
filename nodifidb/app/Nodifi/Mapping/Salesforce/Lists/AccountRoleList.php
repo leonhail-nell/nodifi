@@ -24,7 +24,7 @@ class AccountRoleList
         $this->partition = $partition;
         $this->loan_type = Helpers::getLoanType($resources['loans']);
         $this->primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
-        $this->occupancies = $resources['occupancies'];
+        $this->occupancies = ($resources['occupancies']) ?? null;
         $primary_person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
         
         $addresses = ($resources['addresses']) ?? null;

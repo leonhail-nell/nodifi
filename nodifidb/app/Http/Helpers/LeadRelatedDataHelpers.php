@@ -460,31 +460,34 @@ class LeadRelatedDataHelpers
         //how to know the primary occupancy if Joint account?
         //I might need to change the logic of this tomorrow
         $current_address = "";
-
-        foreach ($occupancies as $key => $value) {
-            $attributes = $value['attributes'];
-           
-            $relationships = $value['relationships'];
-            if ($attributes['occupancy-situation'] == 'Current') {
-
-                $related_person = $value['relationships']['person']['data']['id'];
-
-                if ($related_person == $person) {
-
-                    $address = $relationships['address'];
-                    $current_occupancy = $attributes;
-
-                    if (is_array($addresses)) {
-                        $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
-                        $current_address = $addresses[$key]['attributes'];
+        $current_occupancy = "";
+        
+        if($occupancies!=null){
+            foreach ($occupancies as $key => $value) {
+                $attributes = $value['attributes'];
+               
+                $relationships = $value['relationships'];
+                if ($attributes['occupancy-situation'] == 'Current') {
+    
+                    $related_person = $value['relationships']['person']['data']['id'];
+    
+                    if ($related_person == $person) {
+    
+                        $address = $relationships['address'];
+                        $current_occupancy = $attributes;
+    
+                        if (is_array($addresses)) {
+                            $key = array_search($address['data']['id'], array_column($relationships['address'], 'id'));
+                            $current_address = $addresses[$key]['attributes'];
+                        }
+    
+    
                     }
-
-
+    
                 }
-
             }
         }
-
+       
         return [$current_address, $current_occupancy];
     }
 
