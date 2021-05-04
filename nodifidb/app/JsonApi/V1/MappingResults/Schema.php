@@ -16,11 +16,6 @@ class Schema extends BaseSchema
                     return $resource->application;
                 },
             ],
-            'mapping' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->mapping;
-                },
-            ]
         ]);
     }
 }

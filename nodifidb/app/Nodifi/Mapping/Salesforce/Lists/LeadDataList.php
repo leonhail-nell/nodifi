@@ -29,9 +29,16 @@ class LeadDataList
         $this->occupancies = ($resources['occupancies']) ?? null;
         
         $primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
-        $primary_people = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
         
-        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies,  $this->addresses, $primary_people['id']);
+        if(isset($resources['people'])){
+            $primary_people = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
+            $primary_people_id = $primary_people['id'];
+        } else {
+            $primary_people_id = null;
+        }
+        
+        
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies,  $this->addresses, $primary_people_id);
         
         $purchaseList = new PurchaseList();
 
@@ -52,7 +59,7 @@ class LeadDataList
 
             if ($value['type'] == 'people') { 
 
-                if ($primary_people['id'] == $value['id']) {
+                if ($primary_people_id == $value['id']) {
 
                     $this->primary_income = Helpers::getRelatedIncomeByPersonId($resources['incomes'], $value['id']);
                     $primary_person = $this->getLeadPrimaryPersonMapping($attributes);
@@ -215,12 +222,11 @@ class LeadDataList
         return  [
 
             "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
-            "Loan_Type__c"                      =>      $this->getLeadLoanType($this->loans),
+            "Loan_Type__c"                      =>      $this->getLeadLoanType($attributes),
             "Bypass_Dupecheck__c"               =>      true,
             "Lead_Application_Type__c"          =>      Helpers::getApplicationType($this->calculations),
             "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],
             "Loan_Purpose__c"                   =>      $attributes['lead-purpose'],
-            "Loan_Type__c"                      =>      $attributes['loan-type'],
             "Primary_Purchase_Sale_Type__c"     =>      $attributes['sale-type'],
             "Purchase_Price__c"                 =>      $attributes['sum-purchase-price'],
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
@@ -256,19 +262,24 @@ class LeadDataList
         return null;
     }
 
-    private function getLeadLoanType($loans)
+    private function getLeadLoanType($loan)
     {
-        $loan = $loans['attributes'];
-
+        
         if ($loan['loan-type'] == "Unsecured") {
             if ($loan['finance-for-business-purposes'] == "Yes") {
-                return "Business Funding";
+                
+                $loan_type = "Business Funding";
+            
             } else {
-                return "Unsecured Personal Loan";
+            
+                $loan_type = "Unsecured Personal Loan";
+            
             }
+        } else {
+            $loan_type = $loan['loan-type'];
         }
         
-        return $loan['loan-type'];
+        return $loan_type;
     } 
 
   
