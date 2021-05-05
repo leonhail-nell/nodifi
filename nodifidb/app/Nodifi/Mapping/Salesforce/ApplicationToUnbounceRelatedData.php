@@ -60,6 +60,9 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
                     
                     if(!empty($listData)){
                         list($account_list,$role_list) = $listData;
+                        
+                        array_push($finalJSONList,['accountList' => DataHelpers::removeItemByKeyFromArray('id',$account_list)]);
+                        array_push($finalJSONList,['roleList' => DataHelpers::removeItemByKeyFromArray('id',$role_list)]);
                     }
                     
                     break;
@@ -86,7 +89,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
             }
 
                 
-            if(!empty($listData)){
+            if(!empty($listData) && $className!= "accountRoleList"){
                 
                 if($className == "opportunityList")
                     array_push($finalJSONList,[$listData]);
