@@ -174,17 +174,15 @@ class ProxyHelpers
                 case "getCurrentIncome":
                 case "getCurrentOccupancy":
                     if($field == "employment_job_status"){
-                        if (self::{$callFunction}($resource)->$field != null) {
-                            
-                            if (strpos($application_type, 'Consumer') !== false){
-                                $employment_type = self::{$callFunction}($resource)->$field;
-                            } else  {
-                                $employment_type = self::getEmploymentTypeMapping($application_type);
-                            }
-                            
-                            $value = DataHelpers::sanitizePicklistValues($employment_type);
-                            
+                        
+                        if (strpos($application_type, 'Consumer') !== false){
+                            $employment_type = self::{$callFunction}($resource)->$field;
+                        } else  {
+                            $employment_type = self::getEmploymentTypeMapping($application_type);
                         }
+                        
+                        $value = DataHelpers::sanitizePicklistValues($employment_type);
+                        
                     } else {
                         $value = self::{$callFunction}($resource)->$field;
                     }
