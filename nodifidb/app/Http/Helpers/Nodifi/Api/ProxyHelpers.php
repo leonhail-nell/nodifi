@@ -225,6 +225,10 @@ class ProxyHelpers
                 case "requested_writing_rate":
                     $value = ($value > 0) ? $value : 30;
                 break;
+                
+                case "customer_discount_rate":
+                    $value = ($value!=null) ? $value : 0;
+                break;
 
                 default:
                     $value = $value;
