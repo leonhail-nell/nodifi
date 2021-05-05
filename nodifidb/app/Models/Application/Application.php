@@ -95,6 +95,7 @@ class Application extends Model
             'leads'          => null,
             'calculation'    => null,
             'quote'          => null,
+            'mappingResults' => 'mapping-results',
         ];
     }
 
@@ -292,6 +293,11 @@ class Application extends Model
     public function quote()
     {
         return $this->morphOne(Quote::class, 'quoteable');
+    }
+    
+    public function mappingResults()
+    {
+        return $this->hasMany('\App\Models\Application\MappingResult');
     }
 
     /**

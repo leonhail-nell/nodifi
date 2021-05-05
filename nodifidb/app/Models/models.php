@@ -49,6 +49,9 @@ $resources = [
         'user-settings'      => ['UserSetting'     ,  null, '42'],
         'quotes'             => ['Quote'           ,  null, '43'],
         'quote-settings'     => ['QuoteSetting'    ,  null, '44'],
+        'softwares'          => ['Software'        ,  null, '45'],
+        'mappings'           => ['Mapping'         ,  null, '46'],
+        'mapping-results'    => ['MappingResult'   ,  null, '48'],
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],

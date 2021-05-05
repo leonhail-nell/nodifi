@@ -87,6 +87,9 @@ return [
         'user-settings'    => \App\Models\Application\UserSetting::class,
         'quotes'           => \App\Models\Application\Quote::class,
         'quote-settings'   => \App\Models\Application\QuoteSetting::class,
+        'softwares'        => \App\Models\Application\Software::class,
+        'mappings'         => \App\Models\Application\Mapping::class,
+        'mapping-results'  => \App\Models\Application\MappingResult::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

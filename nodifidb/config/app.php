@@ -27,6 +27,18 @@ return [
     */
 
     'env' => env('APP_ENV', 'production'),
+    
+    /*
+	|---------------------------------------
+	| Processing Platfrom
+	|---------------------------------------
+	|
+	| Determines which Job/Command Processing classes to use
+	|
+	| Options: 'salesforce' or  'jitterbit'
+	|
+	*/
+    'processing_platform' => env('PROCESSING_PLATFORM', 'salesforce'),
 
     /*
     |--------------------------------------------------------------------------

@@ -175,6 +175,11 @@ class Adapter extends BaseAdapter
     {
         return $this->hasOne();
     }
+    
+    protected function mappingResults()
+    {
+        return $this->hasMany();
+    }
 
     protected function quote()
     {

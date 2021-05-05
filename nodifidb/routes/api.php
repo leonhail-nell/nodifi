@@ -159,6 +159,20 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('quotes')->relationships(function ($relation) {
                 $relation->hasOne('source');
             });
+            
+            $api->resource('softwares')->relationships(function ($relation) {
+                $relation->hasMany('mappings');
+            });
+            
+            $api->resource('mappings')->relationships(function ($relation) {
+                $relation->hasOne('software');
+                $relation->hasMany('mapping-results');
+            });
+            
+            $api->resource('mapping-results')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasOne('mapping');
+            });
 
             // Primary Objects
             // Only allow validation for FAM resources
@@ -192,6 +206,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('leads');
                     $relation->hasOne('calculation');
                     $relation->hasOne('quote');
+                    $relation->hasMany('mapping-results');
                 })->middleware('generate.bid', 'invite.applicant');
 
 

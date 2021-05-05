@@ -14,6 +14,7 @@ class NodifiServicesController extends Controller
     // * Add your class services here
     private const ROUTE_SERVICES = [
         'GreetingService',
+        'MappingService',
         'AppConvertService',
     ];
 
