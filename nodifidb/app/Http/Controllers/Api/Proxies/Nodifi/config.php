@@ -335,7 +335,7 @@ return [
                 "rules"     => "required",
             ],
             "credit_history" => [
-                "rules"     => "required"
+                "rules"     => "required",
             ]
             "customer_discount_rate" => [
                 "rules"     => "numeric"
