@@ -77,7 +77,7 @@ class ApplicationToUnbounceFileNote extends ApplicationData
             }
             
         }
-       
+
         $exclude_keys = [
             'attributes', 'Application__c', 'Application1__c', 'RecordTypeId', 'Role__c', 'Income_External_Id__c',
             'h_Auto_Create_FO_Share__c'
@@ -91,10 +91,15 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
                 $str = ucwords(str_replace("__c", " ", $k));
                 $str = str_replace("_", " ", $str);
-                $string[] =  ucwords(str_replace("__c", " ", $str)) . " - " . $val;
+                $string[] =  ucwords(str_replace("__c", " ", $str)) . "- " . $val;
             }
         }
 
+        $lender_selected = self::$resources['loans']['attributes']['quoted-lender-selected'];
+        if ($lender_selected) {
+            array_push($string, "Lender Selected - $lender_selected");
+        }
+    
         return implode("<br>", $string);
         
     }

@@ -220,15 +220,18 @@ class LeadDataList
     public function getLoansLeadMapping()
     {
         $attributes = $this->loans['attributes'];
+        $asset_type = isset($this->purchase_list[0]['Asset_Type__c']) ? $this->purchase_list[0]['Asset_Type__c'] : null;
+        $sub_asset_type = isset($this->purchase_list[0]['Asset_Sub_Type__c']) ? $this->purchase_list[0]['Asset_Sub_Type__c'] : null;
+        $loan_type = $this->getLeadLoanType($attributes);
 
         return  [
 
             "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
-            "Loan_Type__c"                      =>      $this->getLeadLoanType($attributes),
+            "Loan_Type__c"                      =>      $loan_type,
             "Bypass_Dupecheck__c"               =>      true,
             "Lead_Application_Type__c"          =>      Helpers::getApplicationType($this->calculations),
             "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],
-            "Loan_Purpose__c"                   =>      $attributes['lead-purpose'],
+            "Loan_Purpose__c"                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
             "Primary_Purchase_Sale_Type__c"     =>      $attributes['sale-type'],
             "Purchase_Price__c"                 =>      $attributes['sum-purchase-price'],
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
