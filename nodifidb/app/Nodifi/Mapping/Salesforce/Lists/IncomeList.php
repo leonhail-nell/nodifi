@@ -5,6 +5,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
+use Illuminate\Support\Facades\Log;
 
 class IncomeList
 {
@@ -93,7 +94,7 @@ class IncomeList
             "Income_Situation__c"                   =>      $attributes['income-situation'] . ' Income',
             "Income_Period__c"                      =>      $attributes['income-period'],
             "Benefit_Amount__c"                     =>      $attributes['benefit-amount'],
-            "Lead_Employment_Type__c"               =>      $this->getLeadEmploymentType($kind),
+            "Lead_Employment_Type__c"               =>      $this->getLeadEmploymentType($kind, $attributes['employment-job-status']),
             "ABN_manual__c"                         =>      $attributes['abn'],
             "Additional_Notes__c"                   =>      $attributes['additional-notes'],
             "Bonus_monthly_net__c"                  =>      $attributes['bonus-monthly-net'],
@@ -156,18 +157,40 @@ class IncomeList
         
     }
 
-    private function getLeadEmploymentType($incomeKindId)
+    private function getLeadEmploymentType($incomeKindId, $employment_job_status)
     {
         $loanKindId = $this->loans['relationships']['kind']['data']['id'];
+        $employment_type = "";
 
-        if($loanKindId == "2-5"){
-            if($incomeKindId == "12-28" || $incomeKindId == "12-29")
-                return Helpers::getKindName($this->resource, $incomeKindId);
-            else
-                return "Not Gainfully Employed";
+       if($loanKindId == "2-5"){ // Individual
+            if($incomeKindId == "12-28" || $incomeKindId == "12-29") // PAYG Employment || Self-Employed
+                $employment_type =  Helpers::getKindName($this->resource, $incomeKindId);
         } else {
-            return "Self-Employed";
+            $employment_type = "Self-Employed";
         }
+        
+        if (empty($employment_type)) {
+
+            switch ($employment_job_status) {
+                case 'Full-Time':
+                case 'Part-Time':
+                case 'Casual':
+                case 'Contract':
+                    $employment_type = 'PAYG Employment';
+                    break;
+                case 'Self-Employed - Sole-Trader':
+                case 'Self-Employed - Company':
+                    $employment_type = 'Self-Employed';
+                default:
+                    $employment_type = 'Not Gainfully Employed';
+                    break;
+            }
+
+        }
+
+        Log::info("getLeadEmploymentType " . $employment_type);
+
+        return $employment_type;
         
     }
 

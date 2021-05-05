@@ -91,22 +91,24 @@ class LeadDataList
         //get introducer
         $id = $resources['calculations']['relationships']['application']['data']['id'];
         $application = Application::find($id);
-        
-        if(!empty($application->creator()->first())){
-            $intoducer_email = $application->creator()->first()->email;
-            // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
-            
-            if($intoducer_email != null) {
-                $introducer = Helpers::getIntroducer($intoducer_email);
 
-                if (is_array($introducer)) {
-                    $lead_data += $introducer;
+        if (!empty($application)) {
+
+            if (!empty($application->creator()->first())) {
+                $intoducer_email = $application->creator()->first()->email;
+                // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
+
+                if ($intoducer_email != null) {
+                    $introducer = Helpers::getIntroducer($intoducer_email);
+
+                    if (is_array($introducer)) {
+                        $lead_data += $introducer;
+                    }
                 }
             }
-            
         }
         
-
+       
         // //get broker support
         // $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
         // $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);

@@ -40,6 +40,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
         $account_list = [];
         $role_list = [];
         $asset_list = [];
+        $purchase_list = [];
         $finalJSONList = [];
         $addresses = (self::$resources['addresses']) ?? null;
         self::$address_list = Helpers::getAddressList($addresses);
@@ -73,12 +74,17 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
                 case "opportunityList":
                     $listData = $lists->getList($asset_list);
                     break;
+
+                case "purchaseList":
+                    $listData = $lists->getList($purchase_list);
+                    break;
                     
                 default:
                     $listData = $lists->getList();
                     break;
                     
             }
+
                 
             if(!empty($listData) && $className!="accountRoleList" && $className!="assetList"){
                 
@@ -94,6 +100,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
         array_unshift($finalJSONList, 
             ['application' => $this->getApplication($account_list,$role_list)]
         );
+
         
         return json_encode($finalJSONList);
         
