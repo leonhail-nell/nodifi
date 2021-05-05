@@ -85,7 +85,29 @@ class QuoteController extends NodifiApiController
                 break;
                 
                 case "people":
-                    $resource = $application->primaryApplicant();
+                    if($primaryType != "businesses"){
+                        
+                        $resource = $application->primaryApplicant();
+                        
+                    } else {
+                        
+                        // get related people (Director) with occupancy
+                        $childPartPeople = $application->primaryBusiness()->childParts()
+                                            ->where('child_partable_type','people')
+                                            ->where('kind_id', '3-4')
+                                            ->first();
+                                            
+                        if(!empty($childPartPeople)){
+                            
+                            $resource = $application->people()
+                                            ->where('id', $childPartPeople->child_partable_id)
+                                            ->first();
+                                            
+                        } else {
+                            $resource = null;
+                        }
+                        
+                    }
                 break;
 
                 default:
