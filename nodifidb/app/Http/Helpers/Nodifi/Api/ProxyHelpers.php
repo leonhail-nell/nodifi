@@ -124,7 +124,7 @@ class ProxyHelpers
                             "id" => $payloadData['id'],
                             "type" => $payloadData['type'],
                             "attributes" => [
-                                "output" => DataHelpers::sanitizeKeys($payloadData['attributes'])
+                                "output" => DataHelpers::sanitizeKeys($attributes)
                             ]
                         ]
                     ];
