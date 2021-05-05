@@ -17,11 +17,11 @@ return [
 
     'nodifi' => [
 
-            'dat_api_url'       =>  env('ND_NODIFI_API_URL','https://nodifi.dev-nodifidata.com'),
-            'dat_username'      =>  env('ND_NODIFI_API_USERNAME','salesforce.user1'),
-            'dat_password'      =>  env('ND_NODIFI_API_PASSWORD', '7~zT@t*_ImAK'),
-            'dat_client_id'     =>  env('ND_NODIFI_API_CLIENT', 5),
-            'dat_client_secret' =>  env('ND_NODIFI_API_CLIENT_SECRET', 'KmJK5FA9vgF4yjmTr7n9q4qJmVCwa895OjzxZCC5'),
+            'dat_api_url'       =>  env('ND_NODIFI_API_URL'),
+            'dat_username'      =>  env('ND_NODIFI_API_USERNAME'),
+            'dat_password'      =>  env('ND_NODIFI_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_NODIFI_API_CLIENT'),
+            'dat_client_secret' =>  env('ND_NODIFI_API_CLIENT_SECRET'),
     ],
 
     /*
@@ -30,11 +30,11 @@ return [
 
     'onlineloans' => [
 
-            'dat_api_url'       =>  env('ND_OL_API_URL', 'https://onlineloans.dev-nodifidata.com'),
-            'dat_username'      =>  env('ND_OL_API_USERNAME', 'salesforce.user1'),
-            'dat_password'      =>  env('ND_OL_API_PASSWORD', 'r5J$=a<gGq0r'),
-            'dat_client_id'     =>  env('ND_OL_API_CLIENT', 6),
-            'dat_client_secret' =>  env('ND_OL_API_CLIENT_SECRET', 'PcqFWOslZtFSfyu3LO09Jw4NYJZ3d1gBR60loq9d'),
+            'dat_api_url'       =>  env('ND_ONLINELOANS_API_URL'),
+            'dat_username'      =>  env('ND_ONLINELOANS_API_USERNAME'),
+            'dat_password'      =>  env('ND_ONLINELOANS_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_ONLINELOANS_API_CLIENT'),
+            'dat_client_secret' =>  env('ND_ONLINELOANS_API_CLIENT_SECRET'),
     ]
 
 ];

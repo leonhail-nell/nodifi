@@ -60,6 +60,21 @@ class UsersTableSeeder extends UserSeeder
 
 	        return array(
 
+				// nodifi data admin user (for making calls to this API from the codebase)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'nodifidata.user1',
+					'email'    			=> 'nodifidata.user1@nodifi.com.au',
+					'password' 			=> '7~zT@t*_ImAK',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
 				// jitterbit admin user
 				
 				[
