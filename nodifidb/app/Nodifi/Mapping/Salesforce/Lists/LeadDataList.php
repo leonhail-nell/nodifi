@@ -238,7 +238,7 @@ class LeadDataList
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
             "Channel__c"                        =>      $this->channel,
             "Partition__c"                      =>      $this->partition,
-            "NODIFI_Submission_Type__c"         =>      "Full Application",
+            "NODIFI_Submission_Type__c"         =>      $this->partition == "Nodifi" ? "Full Application": null,
             "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             "Closed_Reason__c"                  =>      null,
             "From_Positive_Path__c"             =>      false,
