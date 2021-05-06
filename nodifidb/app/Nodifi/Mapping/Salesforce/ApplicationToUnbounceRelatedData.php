@@ -68,6 +68,8 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
                     break;
                 case "assetList":
                     $asset_list = $lists->getList($role_list);
+                    if(!empty($asset_list))
+                        array_push($finalJSONList,["assetList" => $asset_list]);
                     break;
                     
                 case "roleAddressList":
@@ -91,13 +93,10 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
                 
             if(!empty($listData) && $className!= "accountRoleList"){
                 
-                if($className == "opportunityList"){
+                if($className == "opportunityList")
                     array_push($finalJSONList,[$listData]);
-                } else if ($className == "assetList"){
-                    array_push($finalJSONList,["$className" => $asset_list]);
-                }  else {
+                else
                     array_push($finalJSONList,["$className" => $listData]);
-                }
                 
             }
             
