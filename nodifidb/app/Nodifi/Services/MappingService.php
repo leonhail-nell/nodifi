@@ -13,30 +13,13 @@ class MappingService extends Service
 
     protected function runService() {
 
-        if ($this->isQueryService()) {
-            $this->runQueryService();
-        }
-        else {
-            $this->runRouteService();
-        }
-    }
-
-    private function runQueryService() {
-
-        $application = $this->data();
+        $data = $this->data();
+        $application = $data['record'];
         $paramValue = explode(",",$this->paramValue());
         $mapping_ids = str_replace(['[',']'],'',$paramValue);
         
         $this->map($application, $mapping_ids);
-    }
-
-    private function runRouteService() {
-
-        $application = $this->data();
-        $paramValue = explode(",",$this->paramValue());
-        $mapping_ids = str_replace(['[',']'],'',$paramValue);
         
-        $this->map($application, $mapping_ids);
     }
     
     public function runProcess(){
