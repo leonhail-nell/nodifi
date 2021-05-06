@@ -29,11 +29,11 @@ class Adapter extends BaseAdapter
     }
 
     // We will not use template generation for update for now
-    // protected function updated(Application $application)
-    // {
-    //     $appTemplateService = new AppTemplateService($application);
-    //     $appTemplateService->run();
-    // }
+    protected function updated(Application $application)
+    {
+        // $appTemplateService = new AppTemplateService($application);
+        // $appTemplateService->run();
+    }
 
     private function attachCreator($application)
     {

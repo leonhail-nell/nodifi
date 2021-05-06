@@ -91,22 +91,24 @@ class LeadDataList
         //get introducer
         $id = $resources['calculations']['relationships']['application']['data']['id'];
         $application = Application::find($id);
-        
-        if(!empty($application->creator()->first())){
-            $intoducer_email = $application->creator()->first()->email;
-            // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
-            
-            if($intoducer_email != null) {
-                $introducer = Helpers::getIntroducer($intoducer_email);
 
-                if (is_array($introducer)) {
-                    $lead_data += $introducer;
+        if (!empty($application)) {
+
+            if (!empty($application->creator()->first())) {
+                $intoducer_email = $application->creator()->first()->email;
+                // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
+
+                if ($intoducer_email != null) {
+                    $introducer = Helpers::getIntroducer($intoducer_email);
+
+                    if (is_array($introducer)) {
+                        $lead_data += $introducer;
+                    }
                 }
             }
-            
         }
         
-
+       
         // //get broker support
         // $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
         // $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
@@ -218,21 +220,25 @@ class LeadDataList
     public function getLoansLeadMapping()
     {
         $attributes = $this->loans['attributes'];
+        $asset_type = isset($this->purchase_list[0]['Asset_Type__c']) ? $this->purchase_list[0]['Asset_Type__c'] : null;
+        $sub_asset_type = isset($this->purchase_list[0]['Asset_Sub_Type__c']) ? $this->purchase_list[0]['Asset_Sub_Type__c'] : null;
+        $required_loan_amunt = isset($this->purchase_list[0]['Required_Loan_Amount__c']) ? $this->purchase_list[0]['Required_Loan_Amount__c'] : null;
+        $loan_type = $this->getLeadLoanType($attributes);
 
         return  [
 
             "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
-            "Loan_Type__c"                      =>      $this->getLeadLoanType($attributes),
+            "Loan_Type__c"                      =>      $loan_type,
             "Bypass_Dupecheck__c"               =>      true,
             "Lead_Application_Type__c"          =>      Helpers::getApplicationType($this->calculations),
-            "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],
-            "Loan_Purpose__c"                   =>      $attributes['lead-purpose'],
+            "Lead_Loan_Amount__c"               =>      empty($attributes['lead-loan-amount']) ? $required_loan_amunt : $attributes['lead-loan-amount'],
+            "Loan_Purpose__c"                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
             "Primary_Purchase_Sale_Type__c"     =>      $attributes['sale-type'],
             "Purchase_Price__c"                 =>      $attributes['sum-purchase-price'],
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
             "Channel__c"                        =>      $this->channel,
             "Partition__c"                      =>      $this->partition,
-            "NODIFI_Submission_Type__c"         =>      "Full Application",
+            "NODIFI_Submission_Type__c"         =>      $this->partition == "Nodifi" ? "Full Application": null,
             "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             "Closed_Reason__c"                  =>      null,
             "From_Positive_Path__c"             =>      false,

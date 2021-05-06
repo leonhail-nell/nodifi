@@ -16,8 +16,9 @@ class PurchaseList
         $this->sf_object = "Purchase__c";
         $this->levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
+        $purchases = isset($resources['purchases']) ? $resources['purchases'] : null;
 
-        if (isset($purchases) && !empty($purchase)) {
+        if (is_array($purchases)) {
 
             return array_map(function ($purchase) {
 
