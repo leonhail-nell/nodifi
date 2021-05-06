@@ -91,10 +91,13 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
                 
             if(!empty($listData) && $className!= "accountRoleList"){
                 
-                if($className == "opportunityList")
+                if($className == "opportunityList"){
                     array_push($finalJSONList,[$listData]);
-                else
+                } else if ($className == "assetList"){
+                    array_push($finalJSONList,["$className" => $asset_list]);
+                }  else {
                     array_push($finalJSONList,["$className" => $listData]);
+                }
                 
             }
             
