@@ -19,9 +19,6 @@ class NodifiServices
     {
         Service::$queryParams = $request->query();
         
-        $mappinggService = new MappingService($request->route('record'));
-        $mappinggService->run();
-
         return $next($request);
     }
 }

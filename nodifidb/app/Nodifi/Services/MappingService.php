@@ -23,38 +23,37 @@ class MappingService extends Service
 
     private function runQueryService() {
 
-        $application_id = $this->data();
+        $application = $this->data();
         $paramValue = explode(",",$this->paramValue());
         $mapping_ids = str_replace(['[',']'],'',$paramValue);
         
-        $this->map($application_id, $mapping_ids);
+        $this->map($application, $mapping_ids);
     }
 
     private function runRouteService() {
 
-        $application_id = $this->data();
+        $application = $this->data();
         $paramValue = explode(",",$this->paramValue());
         $mapping_ids = str_replace(['[',']'],'',$paramValue);
         
-        $this->map($application_id, $mapping_ids);
+        $this->map($application, $mapping_ids);
     }
     
     public function runProcess(){
         
-        list($application_id,$mapping_ids) = $this->data();
-        $this->map($application_id, $mapping_ids);
+        list($application,$mapping_ids) = $this->data();
+        $this->map($application, $mapping_ids);
         
     }
 
-    private function map($application_id, $mapping_ids) {
+    private function map($application, $mapping_ids) {
         
-       $application = Application::find($application_id);
        $mappings = Mapping::whereIn('id',$mapping_ids)->get();
        
        foreach ($mappings as $mapping) {
            
            list($className, $method) = explode("@",$mapping['method']);
-           $mappingClass = new $className($application_id);
+           $mappingClass = new $className($application->id);
            $jsonData = $mappingClass->$method();
            
            $this->createOrUpdate($application,$mapping, $jsonData);

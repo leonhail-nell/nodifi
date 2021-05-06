@@ -8,6 +8,7 @@ use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use App\Nodifi\Services\AppTemplateService;
+use App\Nodifi\Services\MappingService;
 use Illuminate\Support\Facades\Auth;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
@@ -28,12 +29,11 @@ class Adapter extends BaseAdapter
         $appTemplateService->run();
     }
 
-    // We will not use template generation for update for now
-    // protected function updated(Application $application)
-    // {
-    //     $appTemplateService = new AppTemplateService($application);
-    //     $appTemplateService->run();
-    // }
+    protected function updated(Application $application)
+    {
+        $mappinggService = new MappingService($application);
+        $mappinggService->run();    
+    }
 
     private function attachCreator($application)
     {
