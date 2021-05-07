@@ -26,7 +26,7 @@
 										"context": "component"
 									},
 									{
-										"name": "logoMethodOnClick",
+										"name": "onClickLogo",
 										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
@@ -110,7 +110,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2bSaveAndExit",
 											"context": "component"
 										}
@@ -142,7 +142,7 @@
 										"context": "component"
 									},
 									{
-										"name": "logoMethodOnClick",
+										"name": "onClickLogo",
 										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
@@ -226,7 +226,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2bSaveAndExit",
 											"context": "component"
 										}
@@ -258,7 +258,7 @@
 										"context": "component"
 									},
 									{
-										"name": "logoMethodOnClick",
+										"name": "onClickLogo",
 										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
@@ -342,7 +342,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2bSaveAndExit",
 											"context": "component"
 										}
@@ -374,7 +374,7 @@
 										"context": "component"
 									},
 									{
-										"name": "logoMethodOnClick",
+										"name": "onClickLogo",
 										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
@@ -458,7 +458,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2bSaveAndExit",
 											"context": "component"
 										}
@@ -490,7 +490,7 @@
 										"context": "component"
 									},
 									{
-										"name": "logoMethodOnClick",
+										"name": "onClickLogo",
 										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
@@ -574,7 +574,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2bSaveAndExit",
 											"context": "component"
 										}
@@ -617,7 +617,7 @@
 										"context": "component"
 									},
 									{
-										"name": "logoMethodOnClick",
+										"name": "onClickLogo",
 										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
@@ -692,7 +692,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2bSaveAndExit",
 											"context": "component"
 										}
@@ -735,7 +735,7 @@
 										"context": "component"
 									},
 									{
-										"name": "logoMethodOnClick",
+										"name": "onClickLogo",
 										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
@@ -819,7 +819,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2bSaveAndExit",
 											"context": "component"
 										}

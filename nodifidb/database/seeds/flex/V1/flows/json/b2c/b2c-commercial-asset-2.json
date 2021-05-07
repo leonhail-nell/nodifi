@@ -76,13 +76,7 @@
 										"name": "AppBadge1"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "showConvertAppButton",
-											"value": 0,
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -105,7 +99,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2cSaveAndExit",
 											"context": "component"
 										}
@@ -187,13 +181,7 @@
 										"name": "AppBadge1"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "showConvertAppButton",
-											"value": 0,
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -216,7 +204,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2cSaveAndExit",
 											"context": "component"
 										}
@@ -298,13 +286,7 @@
 										"name": "AppBadge1"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "showConvertAppButton",
-											"value": 0,
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -327,7 +309,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2cSaveAndExit",
 											"context": "component"
 										}
@@ -409,13 +391,7 @@
 										"name": "AppBadge1"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "showConvertAppButton",
-											"value": 0,
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -438,7 +414,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2cSaveAndExit",
 											"context": "component"
 										}
@@ -520,13 +496,7 @@
 										"name": "AppBadge1"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "showConvertAppButton",
-											"value": 0,
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -549,7 +519,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2cSaveAndExit",
 											"context": "component"
 										}
@@ -642,13 +612,7 @@
 										"name": "AppBadge1"
 									},
 									"subscriptions": [],
-									"settings": [
-										{
-											"name": "showConvertAppButton",
-											"value": 0,
-											"context": "component"
-										}
-									]
+									"settings": []
 								},
 								{
 									"component": {
@@ -671,7 +635,7 @@
 											"context": "component"
 										},
 										{
-											"name": "method",
+											"name": "onClick",
 											"value": "b2cSaveAndExit",
 											"context": "component"
 										}
