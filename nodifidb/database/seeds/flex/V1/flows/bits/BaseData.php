@@ -307,6 +307,19 @@ class BaseData
 			'description' => "B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
 			'config' => 'b2c/b2c-commercial-individual-funding-1.json',
 		],
+		
+		// b2b and b2c v2
+		
+		[
+			'slug' => 'b2b-commercial-asset-2',
+			'description' => "B2B full application for consumer asset loans.",
+			'config' => 'b2b/b2b-commercial-asset-2.json',
+		],
+		[
+			'slug' => 'b2c-commercial-asset-2',
+			'description' => "B2C full application for consumer asset loans.",
+			'config' => 'b2c/b2c-commercial-asset-2.json',
+		],
 	];
 
 	public static function flows()
