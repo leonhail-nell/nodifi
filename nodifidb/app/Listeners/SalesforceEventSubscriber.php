@@ -6,6 +6,10 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
+use App\Jobs\SalesforceFlowCompleted;
+use App\Nodifi\Services\MappingService;
+use Config;
+use App\Models\Application\Sub;
 
 class SalesforceEventSubscriber implements ShouldQueue
 {
@@ -20,8 +24,33 @@ class SalesforceEventSubscriber implements ShouldQueue
         $application = $flowStatus->application;
 
         Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
+        
+        $mapping_ids = (strpos($flow->slug, 'flow-5') !== false) ? ['1-1','1-3','1-4'] : ['1-1','1-2'];
+        $mappinggService = new MappingService([$application,$mapping_ids]);
+        $mappinggService->runProcess();
 
-        dispatch(new JitterbitFlowCompleted($application->id));
+        /*
+        * Temporary Upsert the subs resource here
+        */
+
+        $calculations = $application->calculation;
+
+        $application->sub()->updateOrCreate(
+            [
+                'application_id'   => $application->id,
+                'application_type' => $calculations->application_type,
+                'status'           => "New",
+                'stage'            => "Open",
+            ]
+        );
+
+
+        if(Config::get('app.processing_platform') == 'salesforce'){
+            dispatch(new SalesforceFlowCompleted($application,$flow->slug));
+        } else {
+            dispatch(new JitterbitFlowCompleted($application->id));
+        }
+        
     }
 
     public function sendLeadCreatedToSalesforce($event)

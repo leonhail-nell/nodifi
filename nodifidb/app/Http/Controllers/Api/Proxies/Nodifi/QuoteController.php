@@ -8,6 +8,7 @@ use GuzzleHttp\Client;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 class QuoteController extends NodifiApiController
 {
@@ -19,6 +20,7 @@ class QuoteController extends NodifiApiController
 
     public function run(Request $request)
     {
+        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
         return $this->nodAPICall();
     }
 
@@ -32,14 +34,14 @@ class QuoteController extends NodifiApiController
         ];
 
         $map_columns = config('mapColumns.quotes');
+        $primaryType = $application->primaryApplicantType();
+        $application_type = $application->calculation()->first()->application_type;
 
         foreach ($map_columns as $key => $data) {
 
             $relationship = $data['resource'];
             $field = $data['field'];
             $callFunction = $data['function'];
-            
-            $primaryType = $application->primaryApplicantType();
 
             switch($relationship)
             {
@@ -51,14 +53,61 @@ class QuoteController extends NodifiApiController
                 break;
                 
                 case "occupancies":
-                    if($primaryType != "businesses")
+                    if($primaryType != "businesses"){
+                        
                         $resource = $application->primaryApplicant()->{$relationship}()->get();
-                    else
-                        $resource = null;
+                        
+                    } else {
+                        
+                        // get related people (Director) with occupancy
+                        $childPartPeople = $application->primaryBusiness()->childParts()
+                                            ->where('child_partable_type','people')
+                                            ->where('kind_id', '3-4')
+                                            ->first();
+                                            
+                        if(!empty($childPartPeople)){
+                            
+                            $business_people = $application->people()
+                                            ->where('id', $childPartPeople->child_partable_id)
+                                            ->first();
+                                            
+                            if(!empty($business_people->{$relationship}()->get())){
+                                $resource = $business_people->{$relationship}()->get();
+                            } else {
+                                $resource = null;
+                            }
+                            
+                        } else {
+                            $resource = null;
+                        }
+                        
+                    }
                 break;
                 
                 case "people":
-                    $resource = $application->primaryApplicant();
+                    if($primaryType != "businesses"){
+                        
+                        $resource = $application->primaryApplicant();
+                        
+                    } else {
+                        
+                        // get related people (Director)
+                        $childPartPeople = $application->primaryBusiness()->childParts()
+                                            ->where('child_partable_type','people')
+                                            ->where('kind_id', '3-4')
+                                            ->first();
+                                            
+                        if(!empty($childPartPeople)){
+                            
+                            $resource = $application->people()
+                                            ->where('id', $childPartPeople->child_partable_id)
+                                            ->first();
+                                            
+                        } else {
+                            $resource = null;
+                        }
+                        
+                    }
                 break;
 
                 default:
@@ -67,14 +116,20 @@ class QuoteController extends NodifiApiController
             }
             
             if(!empty($resource))
-                $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction);
-
+                $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type);
 
         }
 
         $this->setPostParams($result);
 
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
+        
+        $rules = ProxyHelpers::getRequiredFields('quotes');
+        $validate = Validator::make($this->post_params, $rules);
+        
+        if ($validate->fails()) {
+            abort(400, $validate->errors()->first());
+        } 
 
         $nodResponse = $this->nodAPICall();
         $results = json_encode($nodResponse['data']['attributes']['output']);

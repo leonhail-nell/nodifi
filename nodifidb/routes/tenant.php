@@ -18,6 +18,7 @@ Route::group(['prefix' => 'test'], function () {
 	Route::get('/dave', 'Test\DaveTestController@index');
 	Route::get('/validation', 'Test\ValidationTestController@index');
 	Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
+	Route::get('/jobs/salesforce-flow-completed/{flow}/{app_id}', 'Test\JobsTestController@salesforceFlowCompleted');
 	Route::get('/salesforce-fetch-broker-data/{broker_id}', 'Test\SalesforceFetchBrokerDataTestController@index');
 	
 });
@@ -35,4 +36,8 @@ Route::middleware('auth')->group(function ()
 {
 	Route::get('/api/docs/v1/', 'ApiDocsController@index');
 	Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');
+	
+	// email testing
+	
+	Route::get('/tools/email-tester', 'Tools\EmailTesterController@index');
 });

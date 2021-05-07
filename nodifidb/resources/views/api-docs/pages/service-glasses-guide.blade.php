@@ -7,7 +7,7 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>The Glasses-Guide is a third-party proxy service provides an easy way to search for motor vehicles that you may want to purchase. The different features available are the price breakdown and the vehicle specifications with an additional option to print the results. </p>
+			<p>The Glasses-Guide is a third-party proxy service that provides an easy way to search for motor vehicles that you may want to purchase. The different features available are the price breakdown and the vehicle specifications with an additional option to print the results. </p>
 
 			@include('api-docs.bits.resource-headers', ['data' => $data])
 
@@ -42,7 +42,7 @@
 
 				Request body:
 				<pre>
-					
+
 {
 	"data": {
 		"type": "glasses-guides",
@@ -65,7 +65,7 @@
 
 				<p>Response body:
 				<pre>
-					
+
 {
 	"data": {
 		"type": "glasses-guides",
