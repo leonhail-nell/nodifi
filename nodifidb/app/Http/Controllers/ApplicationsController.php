@@ -13,6 +13,8 @@ class ApplicationsController extends JsonApiController
 {
     protected function created($application, $request) {
 
+        parent::created($application, $request);
+
         $greetingService = new GreetingService('ApplicationsController->created says: Hello');
         $greetingService->run();
     }
