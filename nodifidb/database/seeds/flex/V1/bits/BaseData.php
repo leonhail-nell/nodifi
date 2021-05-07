@@ -95,6 +95,8 @@ class BaseData {
         ['name' => 'StepHeader2'],
         ['name' => 'QuoteResult2'],
         ['name' => 'AppSubmitter2'],
+        ['name' => 'AppBadge1'],
+        ['name' => 'Button1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
