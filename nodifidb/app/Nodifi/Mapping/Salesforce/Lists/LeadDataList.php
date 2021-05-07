@@ -149,7 +149,8 @@ class LeadDataList
 
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
-        $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+         // $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+         $visa_expiry_date =  null;
 
         return [
 
@@ -187,7 +188,8 @@ class LeadDataList
     {
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
-        $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+         // $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+         $visa_expiry_date =  null;
 
         return [
 
