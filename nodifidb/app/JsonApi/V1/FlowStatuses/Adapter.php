@@ -44,8 +44,6 @@ class Adapter extends BaseAdapter
     {
         if ($flowStatus->completed == 1) {
             event(new Completed($flowStatus, $flowStatus->completedEvent()));
-        } else {
-            event(new Created($flowStatus, $flowStatus->createdEvent()));
         }
         //JOY: commenting this as old logic in getting the last step of the flow to trigger the event
         /*$application = $flowstatus->application;
