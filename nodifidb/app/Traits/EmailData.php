@@ -94,22 +94,20 @@ trait EmailData
         return $data;
     }
 
-    public function getFlowCompletedByApplicantBody($applicant, $appPerson)
+    public function getFlowCompletedByApplicantBody($applicant, $applicantPerson)
     {
         $centralDomain = config('app.env') == "production" ? 'nodifi' : '1nodifi';
 
-        $name = [
-            $appPerson->first_name ?? '',
-            $appPerson->middle_name ?? '',
-            $appPerson->last_name ?? '',
-        ];
+        $applicantName = $applicantPerson ?
+                        "$applicantPerson->first_name $applicantPerson->middle_name $applicantPerson->last_name" :
+                        'Guest User';
 
         return [
             'applicant' => [
                 'tenant'   => explode(".", tenant()->domains[0])[0],
-                'name'     => implode(' ', $name) ?: 'Guest User',
-                'username' => $applicant->username ?? 'N/A - Guest User',
-                'email'    => $applicant->email ?? null,
+                'name'     => $applicantName,
+                'username' => $applicant->username ?? 'N/A',
+                'email'    => $applicant->email ?? 'N/A',
             ],
             'url' => "https://{tenant}.$centralDomain.cloud/{application.group.slug}/my-apps/draft",
         ];

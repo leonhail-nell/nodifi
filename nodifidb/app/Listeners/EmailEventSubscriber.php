@@ -83,10 +83,11 @@ class EmailEventSubscriber implements ShouldQueue
 
         if ($flow->tags()->where('name', 'invite')->doesntExist()) return;
 
-        $applicant = $event->authUser;
-
         $application = $flowStatus->application;
         $appPeople = $application->people();
+
+        $applicant = $event->authUser;
+        $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
 
         $recipients = $application->users();
         $recipients = $applicant ? $recipients->whereNotIn('id', $applicant->id) : $recipients;
@@ -94,12 +95,11 @@ class EmailEventSubscriber implements ShouldQueue
 
         foreach($recipients as $recipient) {
 
-            $appPerson = $appPeople->where('email', $recipient)->first();
 
             $emailData = [
                 'to' => $recipient,
                 'subject' => "Application Form Completed",
-                'body' => $this->getFlowCompletedByApplicantBody($applicant, $appPerson),
+                'body' => $this->getFlowCompletedByApplicantBody($applicant, $applicantPerson),
                 'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
             ];
 
