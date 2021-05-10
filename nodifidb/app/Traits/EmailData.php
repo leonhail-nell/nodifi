@@ -103,8 +103,8 @@ trait EmailData
                         'Guest User';
 
         return [
+            'tenant'    => explode(".", tenant()->domains[0])[0],
             'applicant' => [
-                'tenant'   => explode(".", tenant()->domains[0])[0],
                 'name'     => $applicantName,
                 'username' => $applicant->username ?? 'N/A',
                 'email'    => $applicant->email ?? 'N/A',
