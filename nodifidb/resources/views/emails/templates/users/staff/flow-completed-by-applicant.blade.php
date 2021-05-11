@@ -12,10 +12,12 @@
 	<br>
 	Email: <strong>{{ $body['applicant']['email'] }}</strong>
 </p>
-<div class="btn-wrapper btn-wrapper-primary">
-	<a href={{ $body['url'] }}>
-		Go to Application
-	</a>
+<div class="links">
+	<div class="btn-wrapper btn-wrapper-primary">
+		<a href={{ $body['url'] }}>
+			Go to Application
+		</a>
+	</div>
 </div>
 
 @endsection

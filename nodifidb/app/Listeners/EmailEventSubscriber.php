@@ -90,7 +90,7 @@ class EmailEventSubscriber implements ShouldQueue
         $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
 
         $recipients = $application->users();
-        $recipients = $applicant ? $recipients->whereNotIn('id', $applicant->id) : $recipients;
+        $recipients = $applicant ? $recipients->whereNotIn('id', [$applicant->id]) : $recipients;
         $recipients = $recipients->pluck('email')->toArray();
 
         foreach($recipients as $recipient) {
@@ -99,7 +99,7 @@ class EmailEventSubscriber implements ShouldQueue
             $emailData = [
                 'to' => $recipient,
                 'subject' => "Application Form Completed",
-                'body' => $this->getFlowCompletedByApplicantBody($applicant, $applicantPerson),
+                'body' => $this->getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson),
                 'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
             ];
 
