@@ -40,6 +40,7 @@ class ProxyHelpers
                         $inputs[$k] = $v;
                     }
                     
+                    $inputs['customer_discount_rate'] = ($inputs['customer_discount_rate']!=null) ? $value : 0.00;
                     $inputs['use_defaults'] = "No";
                     
                     return $inputs;
