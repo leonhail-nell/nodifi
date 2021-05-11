@@ -46,7 +46,7 @@ class Flow extends FlexModel
         return [
             'steps'        => null,
             'statuses'     => null,
-            'stepStatuses' => 'step-statuses',
+            'stepStatuses' => 'step-statuses'
         ];
     }
 
@@ -81,12 +81,24 @@ class Flow extends FlexModel
         return $this->hasOne("$this->modelPath\Redirect");
     }
 
+    public function tags() {
+        $customTable = "{$this->prefix()}flow_{$this->prefix()}tag";
+
+        return $this->belongsToMany("$this->modelPath\Tag", $customTable);
+    }
+
     public static function configuration($id = null) {
         $config = [];
         $flows = ($id) ? [Flow::find($id)] : Flow::all();
 
         foreach ($flows as $flow)
         {
+            $tags = $flow->tags()->get();
+
+            foreach($tags as $tag) {
+                $config['flow']['tags'][] = $tag->name;
+            }
+
             $redirect = $flow->redirect()->first();
 
             $config['flow']['redirect'] = [
