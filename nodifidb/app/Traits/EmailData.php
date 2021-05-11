@@ -113,7 +113,7 @@ trait EmailData
                 'username' => $applicant->username ?? 'N/A',
                 'email'    => $applicant->email ?? 'N/A',
             ],
-            'url' => "https://$tenant.$centralDomain.cloud/$slug/my-apps/draft",
+            'url' => "https://$tenant.$centralDomain.cloud/$slug/applications/invite-completed-landing?app=".$application->guid,
         ];
     }
 
