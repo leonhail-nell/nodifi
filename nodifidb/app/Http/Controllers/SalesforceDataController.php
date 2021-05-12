@@ -30,7 +30,7 @@ class SalesforceDataController extends Controller
             ],
             'conditions' => [
                 "FirstName      = '".$data['FirstName']."'",
-                "LastName       = '".$data['LastName ']."'",
+                "LastName       = '".$data['LastName']."'",
                 "MobilePhone    = '".$data['MobilePhone']."'",
                 "Email          = '".$data['Email']."'",
                 "Channel__c     = '".$data['Channel__c']."'",
