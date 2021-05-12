@@ -46,12 +46,14 @@ class EventLogController extends Controller
 
     public function store($eventName, $application = null, $flow = null, $user = null)
     {
+/*
         \Log::info('LISTEN store event_log', 
         ['event: ' . $eventName, 
         'application ' . $application,
         'flow '. $flow,
         'user '. $user
         ]);
+*/
 
         $events = Event::where('name', $eventName)->first();
 
