@@ -65,8 +65,6 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
                 unset($val['attributes']['created-at']);
                 unset($val['attributes']['updated-at']);
-                unset($val['attributes']['updated-at']);
-                unset($val['attributes']['updated-at']);
 
                 $array['QUOTED LENDER INFORMATION'][] = DataHelpers::removeEmptyItemsFromArray($val['attributes']);
             
