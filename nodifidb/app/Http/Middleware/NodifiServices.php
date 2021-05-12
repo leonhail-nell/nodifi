@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Nodifi\Service;
+use App\Nodifi\Services\GreetingService;
 use Closure;
 
 class NodifiServices
@@ -16,22 +17,27 @@ class NodifiServices
      */
     public function handle($request, Closure $next)
     {
-        Service::$queryParams = $request->query();
+        Service::$request = $request;
+
+        $this->checkMethodForQueryService();
+
+        /**
+         * !! DO NOT ADD QUERY SERVICES HERE !!
+         *
+         * ! SAMPLE ONLY - Place your Query Services in the resource's controller/adapter hooks
+         */
+        $greetingService = new GreetingService('Nodifi Services - Middleware says: Hello');
+        $greetingService->run();
+
+        return $next($request);
+    }
+
+    private function checkMethodForQueryService() {
 
         $services = Service::list();
 
-        $method = $request->method();
         foreach($services as $service) {
-
-            if ($service->cannotRun()) continue;
-
-            if ($service->isMethodForbidden($method)) {
-
-                $forbiddenMethods = strtoupper(implode(',', $service->forbiddenHttpMethods()));
-                abort(400, "Query service '{$service->name()}' failed. Services cannot be run on $forbiddenMethods request(s).");
-            }
+            $service->cannotRun();
         }
-
-        return $next($request);
     }
 }

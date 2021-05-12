@@ -10,11 +10,11 @@ abstract class Service
     private const SERVICES_PATH = '\App\Nodifi\Services\\';
 
     /**
-     * @type Array
+     * @type  \Illuminate\Http\Request
      *
      * * Gets set in NodifiServices middleware
      */
-    static $queryParams;
+    static $request;
 
     /**
      * @type String
@@ -45,7 +45,11 @@ abstract class Service
      */
     protected $name = null;
 
-    protected $forbiddenHttpMethods = ['get'];
+    /**
+     * @type Array
+     * @default QUERY Services can only be run on post & patch methods, overwrite if otherwise.
+     */
+    protected $allowedHttpMethods = ['post', 'patch'];
 
     public function __construct($data, $isQueryService = true) {
 
@@ -113,31 +117,42 @@ abstract class Service
          * * ]
          */
 
-        return self::$queryParams[$this->name()] ?? null;
+        return $this->queryParams()[$this->name()] ?? null;
+    }
+
+    protected function queryParams() {
+        return self::$request->query();
     }
 
     public function isQueryService() {
         return $this->isQueryService;
     }
 
-    public function forbiddenHttpMethods() {
-        return $this->forbiddenHttpMethods;
+    public function isMethodForbidden() {
+        return !in_array(strtolower(self::$request->method()), $this->allowedHttpMethods);
     }
 
-    public function isMethodForbidden($method)
-    {
-        $isForbidden = in_array(strtolower($method), $this->forbiddenHttpMethods());
+    private function cantRunQueryService() {
 
-        return $this->isQueryService() && $isForbidden;
+        // * DOES NOT run service if it is a Query Service and doesn't have the Service's Query Param i.e. $this->paramName
+        $inQueryParams = array_key_exists($this->name(), $this->queryParams());
+
+        if ($inQueryParams && $this->isMethodForbidden()) {
+
+            $allowedHttpMethods = strtoupper(implode(',', $this->allowedHttpMethods));
+
+            abort(400, "Query service '{$this->name()}' failed. This can only run on $allowedHttpMethods request(s).");
+        }
+
+        return $inQueryParams == false;
+    }
+
+    private function cantRunRouteService() {
+        return $this->name() != self::$routeName;
     }
 
     public function cannotRun() {
-
-        // * DOES NOT run service if it is a Query Service and doesn't have the Service's Query Param i.e. $this->paramName
-        $queryServiceValidation = !array_key_exists($this->name(), self::$queryParams);
-        $routeServiceValidation = $this->name() != self::$routeName;
-
-        return $this->isQueryService() ? $queryServiceValidation : $routeServiceValidation;
+        return $this->isQueryService() ? $this->cantRunQueryService() : $this->cantRunRouteService();
     }
 
     // * This is what the service instance uses to run your service logic.
