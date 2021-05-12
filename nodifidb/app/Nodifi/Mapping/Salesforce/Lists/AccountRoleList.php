@@ -156,7 +156,7 @@ class AccountRoleList
         $related_kind = $this->getRoleType($parent_part);
         $role_type = Helpers::getKindName('Part', $related_kind);
         date_default_timezone_set('Australia/Adelaide');
-        $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+        $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
         
 
         return [
