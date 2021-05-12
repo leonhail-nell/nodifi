@@ -26,6 +26,16 @@ class ApplicationToUnbounceFileNote extends ApplicationData
             if($key == 'incomes' || $key == 'occupancies' || $key == 'people'){
 
                 $attr = $this->flatAttributes($val);
+                
+                if($key == 'incomes'){
+                    $sortVal = array_column($attr,'estimated-gap-before-in-weeks');
+                    array_multisort($sortVal, SORT_ASC, $attr);
+                }
+                
+                if($key == 'occupancies'){
+                    $sortVal = array_column($attr,'estimated-term-in-months');
+                    array_multisort($sortVal, SORT_ASC, $attr);
+                }
 
                     foreach ($attr as $k => $inc) {
 
