@@ -57,7 +57,7 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                            
                         }else{
                             
-                            $arrayFormat[strtoupper($label)][] = DataHelpers::removeEmptyItemsFromArray($inc);
+                            $arrayFormat[strtoupper($label)][] = $inc;
 
                         }
                         
@@ -70,15 +70,16 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
                 unset($val['attributes']['created-at']);
                 unset($val['attributes']['updated-at']);
-                $arrayFormat['QUOTED LENDER INFORMATION'][] = DataHelpers::removeEmptyItemsFromArray($val['attributes']);
+                $arrayFormat['QUOTED LENDER INFORMATION'][] = $val['attributes'];
             
             }
 
         }
-        
-        // dd($arrayFormat);
 
         $string = $this->tranformToString($arrayFormat, $this->getMapString());
+
+        // echo $string;
+        // dd($arrayFormat);
 
         return $string;
         
