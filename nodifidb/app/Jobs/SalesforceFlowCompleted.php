@@ -94,7 +94,7 @@ class SalesforceFlowCompleted implements ShouldQueue
                 
             } else {
                 
-                Log::error('Leads already exist in Salesforce. ' . $sf_object_id);
+                Log::error('Leads already exist in Salesforce. ');
                 
             }
             
