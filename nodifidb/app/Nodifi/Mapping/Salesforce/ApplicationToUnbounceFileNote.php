@@ -20,7 +20,12 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
     protected function mapData()
     {
-
+        
+        $arrayFormat = array_map(function ($arr) {
+                                $arr = array();
+                                return $arr;
+                        }, $this->getMapString());
+                        
         foreach(self::$resources as $key => $val){
 
             if($key == 'incomes' || $key == 'occupancies' || $key == 'people'){
@@ -46,13 +51,13 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                         if ($key == 'people') {
 
                             $label = 'PERSONAL DETAILS';
-
-                            $array[strtoupper($label)]['comprehensive-credit-score'] = $inc['comprehensive-credit-score'];
-                            $array[strtoupper($label)]['number-of-dependants'] = $inc['number-of-dependants'];
+                            
+                            $arrayFormat[strtoupper($label)]['comprehensive-credit-score'] = $inc['comprehensive-credit-score'];
+                            $arrayFormat[strtoupper($label)]['number-of-dependants'] = $inc['number-of-dependants'];
                            
                         }else{
-
-                            $array[strtoupper($label)][] = DataHelpers::removeEmptyItemsFromArray($inc);
+                            
+                            $arrayFormat[strtoupper($label)][] = DataHelpers::removeEmptyItemsFromArray($inc);
 
                         }
                         
@@ -65,14 +70,15 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
                 unset($val['attributes']['created-at']);
                 unset($val['attributes']['updated-at']);
-
-                $array['QUOTED LENDER INFORMATION'][] = DataHelpers::removeEmptyItemsFromArray($val['attributes']);
+                $arrayFormat['QUOTED LENDER INFORMATION'][] = DataHelpers::removeEmptyItemsFromArray($val['attributes']);
             
             }
 
         }
+        
+        // dd($arrayFormat);
 
-        $string = $this->tranformToString($array, $this->getMapString());
+        $string = $this->tranformToString($arrayFormat, $this->getMapString());
 
         return $string;
         
@@ -99,13 +105,18 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
 
         foreach ($arr as $fo => $foData) {
-
-            $str .= "<b>" . $fo . "</b></br>";
+            
+            $break = ($fo == "INCOMES") ? "" : "<br>";
+            
+            $title = ($fo == "OCCUPANCIES") ? "RESIDENCE" : $fo;
+            
+            $str .= "$break<b>" . $title . "</b><br>";
 
             foreach ($foData as $key => $data) {
 
                 if ($fo === "PERSONAL DETAILS") {
-                    $str .= $map_string[$fo][$key] . ": " . $value . "</br>";
+                    $data = $data ?? "NULL";
+                    $str .= $map_string[$fo][$key] . ": " . $data . "<br>";
                 } else {
 
                     $resource = Str::singular(strtolower($fo));
@@ -122,7 +133,7 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                         
                         if(isset($map_string[$fo][$field])){
                             $label = ($field == "estimated-term-in-months") ? $prev . " " . $map_string[$fo][$field] : $map_string[$fo][$field];
-                            $str .= $label . ": " . $value . "</br>";
+                            $str .= $label . ": " . $value . "<br>";
                         }
                         
                     }
@@ -144,6 +155,12 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                 "estimated-term-in-months"      => "Income Term Mths",
                 "estimated-gap-before-in-weeks" => "Gap Between Jobs Wks",
             ],
+            
+            "OCCUPANCIES" => [
+                "occupancy-situation"           => "Occupancy Situation",
+                "residential-situation"         => "Residential Situation",
+                "estimated-term-in-months"      => "Residence Term Mths",
+            ],
 
             "QUOTED LENDER INFORMATION" => [
                 "quoted-lender-selected"        => "Lender Selected",
@@ -159,12 +176,6 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                 "quoted-broker-fee" => "Origination Fees",
                 "quoted-account-fee" => "Monthly AKF",
                 "sale-type" => "Vendor Type"
-            ],
-
-            "OCCUPANCIES" => [
-                "occupancy-situation" => "Occupancy Situation",
-                "residential-situation" => "Residential Situation",
-                "estimated-term-in-months" => "Residence Term Mths",
             ],
 
             "PERSONAL DETAILS" => [
