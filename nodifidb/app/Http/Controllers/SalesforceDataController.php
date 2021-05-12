@@ -23,6 +23,9 @@ class SalesforceDataController extends Controller
     
     public static function fetchLead($data)
     {
+        
+        $introducer = (isset($data['Introducer__c'])) ? "Introducer__c  = '".$data['Introducer__c']."'" : "";
+        
         $query_input_data = array(
             'object' => 'Lead',
             'fields_list' => [
@@ -34,8 +37,8 @@ class SalesforceDataController extends Controller
                 "MobilePhone    = '".$data['MobilePhone']."'",
                 "Email          = '".$data['Email']."'",
                 "Channel__c     = '".$data['Channel__c']."'",
-                "Introducer__c  = '".$data['Introducer__c']."'",
-                "Status        != 'Closed'"
+                "Status        != 'Closed'",
+                $introducer
             ],
         );
 
