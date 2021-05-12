@@ -65,6 +65,8 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
                 unset($val['attributes']['created-at']);
                 unset($val['attributes']['updated-at']);
+                unset($val['attributes']['updated-at']);
+                unset($val['attributes']['updated-at']);
 
                 $array['QUOTED LENDER INFORMATION'][] = DataHelpers::removeEmptyItemsFromArray($val['attributes']);
             
@@ -119,9 +121,12 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                     }
 
                     foreach ($data as $field => $value) {
-
-                        $label = ($field == "estimated-term-in-months") ? $prev . " " . $map_string[$fo][$field] : $map_string[$fo][$field];
-                        $str .= $label . ": " . $value . "</br>";
+                        
+                        if(isset($map_string[$fo][$field])){
+                            $label = ($field == "estimated-term-in-months") ? $prev . " " . $map_string[$fo][$field] : $map_string[$fo][$field];
+                            $str .= $label . ": " . $value . "</br>";
+                        }
+                        
                     }
                 }
             }
@@ -155,9 +160,7 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                 "quoted-bank-fees" => "Bank Fees",
                 "quoted-broker-fee" => "Origination Fees",
                 "quoted-account-fee" => "Monthly AKF",
-                "sale-type" => "Vendor Type",
-                "loan-type" => "Loan Type",
-                "finance-for-business-purposes" => "Finance For Business Purposes",
+                "sale-type" => "Vendor Type"
             ],
 
             "OCCUPANCIES" => [
