@@ -58,7 +58,7 @@ class PurchaseList
             'Cash_Deposit__c'                           =>          $attributes['cash-deposit'],
             'Trade_in_Amount__c'                        =>          $attributes['trade-in-amount'],
             'Trade_In_Description__c'                   =>          $attributes['trade-in-description'],
-            'Payout_Amount__c'                          =>          $attributes['payout-amount'],
+            'Payout_Amount__c'                          =>          !empty($attributes['payout-amount']) ? $attributes['payout-amount'] : 0,
             'Payout_To__c'                              =>          $attributes['payout-to'],
             'Required_Loan_Amount__c'                   =>          $attributes['required-loan-amount'],
             'Description__c'                            =>          $attributes['description'],

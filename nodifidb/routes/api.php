@@ -63,8 +63,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 	        }
         });
     });
-	
-	Route::middleware(['auth.token', 'application.id', 'users.me', 'guest.app.validation', 'resource.links', 'nodifi.services'])->group(function()
+
+	Route::middleware(['auth.token', 'guest.app.validation', 'resource.links', 'nodifi.services'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -159,16 +159,16 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('quotes')->relationships(function ($relation) {
                 $relation->hasOne('source');
             });
-            
+
             $api->resource('softwares')->relationships(function ($relation) {
                 $relation->hasMany('mappings');
             });
-            
+
             $api->resource('mappings')->relationships(function ($relation) {
                 $relation->hasOne('software');
                 $relation->hasMany('mapping-results');
             });
-            
+
             $api->resource('mapping-results')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasOne('mapping');

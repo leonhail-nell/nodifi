@@ -21,13 +21,13 @@ trait EmailData
             'title' => $title,
             'user-details' => $user_details
         ];
-        
+
         return $data;
     }
-    
+
     public function getForgotPasswordUserEmailBody($data)
     {
-	    
+
         $user = $data->user;
 
         $user_details = [
@@ -41,17 +41,17 @@ trait EmailData
             'reset-url' => $data->url,
             'tenant' => explode(".", tenant()->domains[0])[0],
         ];
-        
+
         return $data;
     }
-    
+
     public function getsubmittedAppEmailBody($data, $supportType)
     {
         $title = 'Completed Flow '.$supportType;
         $application = $data->application->primaryApplicant();
-        
+
         $name = $application->first_name." ".$application->last_name;
-        
+
         $applicant_details = [
             'name' => $name,
             'phone' => $application->mobile_phone,
@@ -62,10 +62,10 @@ trait EmailData
             'title' => $title,
             'applicant-details' => $applicant_details
         ];
-        
+
         return $data;
     }
-    
+
     public function getInviteApplicantEmailBody($data)
     {
         $domain = tenant()->domains;
@@ -74,11 +74,11 @@ trait EmailData
         $application = $data->application;
         $user = $data->user;
         $group = $application->group->slug;
-        
+
         $reset = new ResetPasswordController();
         $token = $reset->generatePasswordResetToken($user->email);
-		
-		$url = empty($data->url) ? null : $data->url."?app=". $application->guid . '&token='.$token;	
+
+		$url = empty($data->url) ? null : $data->url."?app=". $application->guid . '&token='.$token;
 
         $data = [
 	        'token' => $token,
@@ -90,8 +90,31 @@ trait EmailData
                         'username' =>  $user->username
                     ]
         ];
-        
+
         return $data;
+    }
+
+    public function getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson)
+    {
+        $centralDomain = config('app.env') == "production" ? 'nodifi' : '1nodifi';
+
+        $applicantName = $applicantPerson ?
+                        "$applicantPerson->first_name $applicantPerson->middle_name $applicantPerson->last_name" :
+                        'Guest User';
+
+        $tenant = explode(".", tenant()->domains[0])[0];
+        $group = $application->group()->first();
+        $slug = $group->slug;
+
+        return [
+            'tenant'    => $tenant,
+            'applicant' => [
+                'name'     => $applicantName,
+                'username' => $applicant->username ?? 'N/A',
+                'email'    => $applicant->email ?? 'N/A',
+            ],
+            'url' => "https://$tenant.$centralDomain.cloud/$slug/applications/invite-completed-landing?app=".$application->guid,
+        ];
     }
 
 }
