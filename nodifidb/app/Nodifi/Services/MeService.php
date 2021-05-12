@@ -7,6 +7,8 @@ use App\Nodifi\Service;
 class MeService extends Service
 {
     protected $name = 'me';
+    protected $allowedHttpMethods = ['get'];
+
     private $process;
     private $processData;
 
