@@ -20,6 +20,33 @@ class SalesforceDataController extends Controller
         return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
 
     }
+    
+    public static function fetchLead($data)
+    {
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'id' => 'Id'
+            ],
+            'conditions' => [
+                "FirstName      = '".$data['FirstName']."'",
+                "LastName       = '".$data['LastName ']."'",
+                "MobilePhone    = '".$data['MobilePhone']."'",
+                "Email          = '".$data['Email']."'",
+                "Channel__c     = '".$data['Channel__c']."'",
+                "Introducer__c  = '".$data['Introducer__c']."'",
+                "Status        != 'Closed'"
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Id;
+        }
+
+        return null;
+    }
 
     public static function fetchVisaSubClass($visa)
     {
