@@ -24,22 +24,34 @@ class SalesforceDataController extends Controller
     public static function fetchLead($data)
     {
         
-        $introducer = (isset($data['Introducer__c'])) ? "Introducer__c  = '".$data['Introducer__c']."'" : "";
-        
-        $query_input_data = array(
-            'object' => 'Lead',
-            'fields_list' => [
-                'id' => 'Id'
-            ],
-            'conditions' => [
+        if(isset($data['Introducer__c'])){
+            $condition = [
                 "FirstName      = '".$data['FirstName']."'",
                 "LastName       = '".$data['LastName']."'",
                 "MobilePhone    = '".$data['MobilePhone']."'",
                 "Email          = '".$data['Email']."'",
                 "Channel__c     = '".$data['Channel__c']."'",
                 "Status        != 'Closed'",
-                $introducer
+                "Introducer__c  = '".$data['Introducer__c']."'"
+            ];
+        } else {
+            $condition = [
+                "FirstName      = '".$data['FirstName']."'",
+                "LastName       = '".$data['LastName']."'",
+                "MobilePhone    = '".$data['MobilePhone']."'",
+                "Email          = '".$data['Email']."'",
+                "Channel__c     = '".$data['Channel__c']."'",
+                "Status        != 'Closed'"
+            ];
+        }
+        
+        
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'id' => 'Id'
             ],
+            'conditions' => $condition,
         );
 
         $result = self::tryFetchData($query_input_data);
