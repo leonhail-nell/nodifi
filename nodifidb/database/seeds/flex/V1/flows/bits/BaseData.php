@@ -307,6 +307,116 @@ class BaseData
 			'description' => "B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
 			'config' => 'b2c/b2c-commercial-individual-funding-1.json',
 		],
+
+		// b2b v2
+
+		[
+			'slug' => 'b2b-commercial-asset-2',
+			'description' => "B2B full application for commercial asset loans.",
+			'config' => 'b2b/b2b-commercial-asset-2.json',
+		],
+		[
+			'slug' => 'b2b-commercial-funding-2',
+			'description' => "B2B full application for commercial funding loans.",
+			'config' => 'b2b/b2b-commercial-funding-2.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset-2',
+			'description' => "B2B full application for commercial individual-asset loans.",
+			'config' => 'b2b/b2b-commercial-individual-asset-2.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-funding-2',
+			'description' => "B2B full application for commercial individual-funding loans.",
+			'config' => 'b2b/b2b-commercial-individual-funding-2.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-2',
+			'description' => "B2B full application for consumer asset loans.",
+			'config' => 'b2b/b2b-consumer-asset-2.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-2',
+			'description' => "B2B full application for consumer personal loans.",
+			'config' => 'b2b/b2b-consumer-personal-2.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-bid-2',
+			'description' => "B2B full application for consumer asset bid loans.",
+			'config' => 'b2b/b2b-consumer-asset-bid-2.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid-2',
+			'description' => "B2B full application for consumer personal bid loans.",
+			'config' => 'b2b/b2b-consumer-personal-bid-2.json',
+		],
+
+		// b2c v2
+
+		[
+			'slug' => 'b2c-commercial-asset-2',
+			'description' => "B2C full application for commercial asset loans.",
+			'config' => 'b2c/b2c-commercial-asset-2.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding-2',
+			'description' => "B2C full application for commercial funding loans.",
+			'config' => 'b2c/b2c-commercial-funding-2.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset-2',
+			'description' => "B2C full application for commercial individual-asset loans.",
+			'config' => 'b2c/b2c-commercial-individual-asset-2.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding-2',
+			'description' => "B2C full application for commercial individual-funding loans.",
+			'config' => 'b2c/b2c-commercial-individual-funding-2.json',
+		],
+		[
+			'slug' => 'b2c-consumer-asset-2',
+			'description' => "B2C full application for consumer asset loans.",
+			'config' => 'b2c/b2c-consumer-asset-2.json',
+		],
+		[
+			'slug' => 'b2c-consumer-personal-2',
+			'description' => "B2C full application for consumer personal loans.",
+			'config' => 'b2c/b2c-consumer-personal-2.json',
+		],
+
+		// b2c v3
+
+		[
+			'slug' => 'b2c-commercial-asset-3',
+			'description' => "B2C full application for commercial asset loans with Tags.",
+			'config' => 'b2c/b2c-commercial-asset-3.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding-3',
+			'description' => "B2C full application for commercial funding loans with Tags.",
+			'config' => 'b2c/b2c-commercial-funding-3.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset-3',
+			'description' => "B2C full application for commercial individual-asset loans with Tags.",
+			'config' => 'b2c/b2c-commercial-individual-asset-3.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding-3',
+			'description' => "B2C full application for commercial individual-funding loans with Tags.",
+			'config' => 'b2c/b2c-commercial-individual-funding-3.json',
+		],
+		[
+			'slug' => 'b2c-consumer-asset-3',
+			'description' => "B2C full application for consumer asset loans with Tags.",
+			'config' => 'b2c/b2c-consumer-asset-3.json',
+		],
+		[
+			'slug' => 'b2c-consumer-personal-3',
+			'description' => "B2C full application for consumer personal loans with Tags.",
+			'config' => 'b2c/b2c-consumer-personal-3.json',
+		],
+
 	];
 
 	public static function flows()

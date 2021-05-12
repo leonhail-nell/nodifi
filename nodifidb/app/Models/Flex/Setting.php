@@ -22,7 +22,7 @@ class Setting extends FlexModel
         'id'                 => 'integer',
         'block_id'           => 'integer',
         'name'               => 'string',
-        'value'              => 'integer',
+        'value'              => 'string',
         'context'            => 'string',
         'created_at'         => 'datetime',
         'updated_at'         => 'datetime',

@@ -9,9 +9,9 @@ use Laravel\Passport\Passport;
 abstract class PassportClientSeeder extends Seeder
 {
     const DEFAULT_PASSWORD_GRANT_CLIENTS = [
-        'app',
-        'workato',
+        'nodifi-data',
         'nodifi-cloud',
+        'workato',
         'jitterbit',
         'salesforce',
         'process-pga-shared-com-au',

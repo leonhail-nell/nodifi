@@ -173,4 +173,48 @@ class DataHelpers
 
 	    return $string;
 	}
+
+    public static function removeEmptyItemsFromArray($arr)
+    {
+        if (is_array($arr)) {
+            $new_arr = [];
+            foreach ($arr as $key => $item) {
+                if (isset($item) && $item !== '') {
+                    $new_arr[$key] = $item;
+                }
+            }
+            return $new_arr;
+        }
+        return $arr;
+    }
+
+    public static function removeItemByKeyFromArray($keys, $arr)
+    {
+
+        $array = array_map(
+            function (array $elem) use ($keys) {
+                if (!is_array($keys)) {
+                    unset($elem[$keys]);
+                    return $elem;
+                } else {
+                    return array_diff_key($elem, array_flip($keys));
+                }
+            },
+            $arr
+        );
+
+        return $array;
+    }
+
+    public static function removeNullValues($array)
+    {
+        foreach ($array as $key => $value) {
+
+            $new_array[] = array_filter($value);
+        }
+
+        return $new_array;
+
+    }
+
 }

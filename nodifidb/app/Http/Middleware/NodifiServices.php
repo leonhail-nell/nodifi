@@ -17,7 +17,7 @@ class NodifiServices
     public function handle($request, Closure $next)
     {
         Service::$queryParams = $request->query();
-
+        
         return $next($request);
     }
 }
