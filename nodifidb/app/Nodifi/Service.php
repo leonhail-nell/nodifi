@@ -4,10 +4,14 @@ namespace App\Nodifi;
 
 use Exception;
 use Illuminate\Support\Str;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 abstract class Service
 {
-    private const SERVICES_PATH = '\App\Nodifi\Services\\';
+	private const SERVICES_FILE_PATH_WINDOWS 	= '\App\Nodifi\Services\\'; // file and class paths are identical aon windows
+	
+	private const SERVICES_FILE_PATH_LINUX 		= '/app/Nodifi/Services/';
+	private const SERVICES_CLASS_PATH_LINUX 	= '\App\Nodifi\Services\\';
 
     /**
      * @type  \Illuminate\Http\Request
@@ -58,17 +62,28 @@ abstract class Service
     }
 
     static function list() {
+	
+		$path = CommonHelpers::isWindows() ? SELF::SERVICES_FILE_PATH_WINDOWS : SELF::SERVICES_FILE_PATH_LINUX;
+		
+        $classFiles = glob(base_path() . $path . '*');
+		
+		//dd($classFiles);
 
-        $classFiles = glob(base_path() . self::SERVICES_PATH . '*');
-
-        $classes = array_map(function($file) {
-
-            $class = self::SERVICES_PATH . Str::before(Str::afterLast($file, '\\'), '.php');
+        $classes = array_map(function($file) use ($path) {
+			
+			if (CommonHelpers::isWindows()) {
+            	$class = $path . Str::before(Str::afterLast($file, '\\'), '.php');
+            } else {
+	            
+            	$class = $path . Str::before(Str::afterLast($file, '/'), '.php');
+            	$class = str_replace(SELF::SERVICES_FILE_PATH_LINUX, SELF::SERVICES_CLASS_PATH_LINUX, $class);
+            	
+            }
 
             return new $class([]);
 
         }, $classFiles);
-
+		
         return $classes;
     }
 
