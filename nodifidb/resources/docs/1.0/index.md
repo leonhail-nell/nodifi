@@ -6,8 +6,11 @@
     - [Console Commands](/{{route}}/{{version}}/commands)
     - [Validation Engine](/{{route}}/{{version}}/validation_engine)
     - [Postman](/{{route}}/{{version}}/postman)
-    - [Reference Resources](/{{route}}/{{version}}/reference_resource)
+- ## Resources
+    - [New Resource Setup](/{{route}}/{{version}}/resources/new)
+    - [Reference Resources](/{{route}}/{{version}}/resources/reference)
     - [Adding a New Field](/{{route}}/{{version}}/new_field)
+- ## Services
     - [Nodifi Services](/{{route}}/{{version}}/nodifi_services)
     - [Adding Roles/Permissions](/{{route}}/{{version}}/roles_permissions)
 - ## Tenants
