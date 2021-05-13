@@ -313,7 +313,7 @@ class UsersTableSeeder extends UserSeeder
 					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user8',
-					'email'    			=> 'nodifi.user8nodifi.com.au',
+					'email'    			=> 'nodifi.user8@nodifi.com.au',
 					'password' 			=> 'VVV?J%m{5vz|',
 						'roles'				=> ['5-1'],
 						'user_settings'		=> [
@@ -325,7 +325,7 @@ class UsersTableSeeder extends UserSeeder
 					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user9',
-					'email'    			=> 'nodifi.user9nodifi.com.au',
+					'email'    			=> 'nodifi.user9@nodifi.com.au',
 					'password' 			=> '6Uu:m0f2BbNJ',
 					'roles'				=> ['5-1'],
 					'user_settings'		=> [
