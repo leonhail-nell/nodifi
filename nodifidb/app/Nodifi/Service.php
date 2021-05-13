@@ -8,10 +8,8 @@ use App\Http\Helpers\Tests\CommonHelpers;
 
 abstract class Service
 {
-	private const SERVICES_FILE_PATH_WINDOWS 	= '\App\Nodifi\Services\\'; // file and class paths are identical aon windows
-	
-	private const SERVICES_FILE_PATH_LINUX 		= '/app/Nodifi/Services/';
-	private const SERVICES_CLASS_PATH_LINUX 	= '\App\Nodifi\Services\\';
+	private const SERVICES_CLASS_PATH = '\App\Nodifi\Services\\';
+	private const SERVICES_FILE_PATH_LINUX = '/app/Nodifi/Services/';
 
     /**
      * @type  \Illuminate\Http\Request
@@ -51,9 +49,18 @@ abstract class Service
 
     /**
      * @type Array
-     * @default QUERY Services can only be run on post & patch methods, overwrite if otherwise.
+     * @default QUERY Services can only be run on create & update methods, overwrite if otherwise.
+     *
+     * @values = create, read, update, delete, index
      */
-    protected $allowedHttpMethods = ['post', 'patch'];
+    protected $allowedActions = ['create', 'update'];
+    const ACTION_METHODS_ALIAS = [
+        'create' => 'post',
+        'read'   => 'get (read)',
+        'update' => 'patch',
+        'delete' => 'delete',
+        'index'  => 'get (index)',
+    ];
 
     public function __construct($data, $isQueryService = true) {
 
@@ -62,28 +69,20 @@ abstract class Service
     }
 
     static function list() {
-	
-		$path = CommonHelpers::isWindows() ? SELF::SERVICES_FILE_PATH_WINDOWS : SELF::SERVICES_FILE_PATH_LINUX;
-		
-        $classFiles = glob(base_path() . $path . '*');
-		
-		//dd($classFiles);
 
-        $classes = array_map(function($file) use ($path) {
-			
-			if (CommonHelpers::isWindows()) {
-            	$class = $path . Str::before(Str::afterLast($file, '\\'), '.php');
-            } else {
-	            
-            	$class = $path . Str::before(Str::afterLast($file, '/'), '.php');
-            	$class = str_replace(SELF::SERVICES_FILE_PATH_LINUX, SELF::SERVICES_CLASS_PATH_LINUX, $class);
-            	
-            }
+        $delimeter = CommonHelpers::isWindows() ? '\\' : '/';
+		$path = CommonHelpers::isWindows() ? SELF::SERVICES_CLASS_PATH : SELF::SERVICES_FILE_PATH_LINUX;
+
+        $classFiles = glob(base_path() . $path . '*');
+
+        $classes = array_map(function($file) use ($delimeter) {
+
+            $class = SELF::SERVICES_CLASS_PATH . Str::before(Str::afterLast($file, $delimeter), '.php');
 
             return new $class([]);
 
         }, $classFiles);
-		
+
         return $classes;
     }
 
@@ -144,7 +143,7 @@ abstract class Service
     }
 
     public function isMethodForbidden() {
-        return !in_array(strtolower(self::$request->method()), $this->allowedHttpMethods);
+        return !in_array(strtolower(self::$request->route()->getActionMethod()), $this->allowedActions);
     }
 
     private function cantRunQueryService() {
@@ -154,7 +153,11 @@ abstract class Service
 
         if ($inQueryParams && $this->isMethodForbidden()) {
 
-            $allowedHttpMethods = strtoupper(implode(',', $this->allowedHttpMethods));
+            foreach($this->allowedActions as $action) {
+                $allowedHttpMethods[] = self::ACTION_METHODS_ALIAS[$action];
+            }
+
+            $allowedHttpMethods = implode(', ', $allowedHttpMethods);
 
             abort(400, "Query service '{$this->name()}' failed. This can only run on $allowedHttpMethods request(s).");
         }

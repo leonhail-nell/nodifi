@@ -8,7 +8,7 @@ class GreetingService extends Service
 {
     protected $name = 'greet';
 
-    protected $allowedHttpMethods = ['get'];
+    protected $allowedActions = ['read', 'index'];
 
     private function isNotLocalEnv() {
         return config('app.env') != 'local';
