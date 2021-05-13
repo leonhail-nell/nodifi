@@ -9,6 +9,7 @@
     - [Reference Resources](/{{route}}/{{version}}/reference_resource)
     - [Adding a New Field](/{{route}}/{{version}}/new_field)
     - [Nodifi Services](/{{route}}/{{version}}/nodifi_services)
+    - [Adding Roles/Permissions](/{{route}}/{{version}}/roles_permissions)
 - ## Tenants
     - [Database](/{{route}}/{{version}}/tenants/database)
 - ## JSON API
