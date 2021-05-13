@@ -74,9 +74,10 @@ class Kernel extends HttpKernel
         'nodifi.services'      => \App\Http\Middleware\NodifiServices::class,
         'resource.calculate'   => \App\Http\Middleware\Calculation::class,
         'guest.app.validation' => \App\Http\Middleware\GuestAppValidation::class,
-        'lead.expand'          => \App\Http\Middleware\LeadExpand::class,
-        'resource.links'       => \App\Http\Middleware\ResourceLinks::class,
-        'invite.applicant'     => \App\Http\Middleware\InviteApplicant::class,
+        'lead.expand' => \App\Http\Middleware\LeadExpand::class,
+        'resource.links' => \App\Http\Middleware\ResourceLinks::class,
+        'invite.applicant' => \App\Http\Middleware\InviteApplicant::class,
+        'wildcard.include' => \App\Http\Middleware\WildcardInclude::class
     ];
 
     /**
