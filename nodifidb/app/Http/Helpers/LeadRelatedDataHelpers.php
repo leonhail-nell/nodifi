@@ -514,7 +514,7 @@ class LeadRelatedDataHelpers
     {
         switch ($channel) {
             case 'OLOANS':
-                return 'Online Loans';
+                return 'Positive';
                 break;
             default:
                 return 'Nodifi';

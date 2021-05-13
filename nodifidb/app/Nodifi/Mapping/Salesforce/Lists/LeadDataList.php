@@ -149,7 +149,9 @@ class LeadDataList
 
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
-        $visa_expiry_date =  !empty($attributes['visa-expiry-date']) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
+        // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
+        $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
+        $number_of_dependants = (!empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
 
         return [
 
@@ -168,7 +170,7 @@ class LeadDataList
             'Primary_Location__c'                       =>      $this->setLocation($this->current_address, null),
             'Primary_Gender__c'                         =>      $attributes['gender'],
             'Primary_Marital_Status__c'                 =>      $attributes['marital-status'],
-            'Primary_Number_of_Dependants__c'           =>      $attributes['number-of-dependants'],
+            'Primary_Number_of_Dependants__c'           =>      $number_of_dependants,
             'Primary_Previous_Bankrupt__c'              =>      $attributes['previous-bankrupt'],
             'Primary_Primary_Country_of_Citizenship__c' =>      $attributes['primary-country-of-citizenship'],
             'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
@@ -187,7 +189,9 @@ class LeadDataList
     {
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
-        $visa_expiry_date =  !empty($attributes['visa-expiry-date']) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
+        // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
+        $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
+        $number_of_dependants = (!empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
 
         return [
 
@@ -205,7 +209,7 @@ class LeadDataList
             'Secondary_Location__c'                     =>      $this->setLocation(null, $id, $this->occupancies, $this->addresses),
             'Secondary_Gender__c'                       =>      $attributes['gender'],
             'Secondary_Marital_Status__c'               =>      $attributes['marital-status'],
-            'Secondary_Number_of_Dependants__c'         =>      $attributes['number-of-dependants'],
+            'Secondary_Number_of_Dependants__c'         =>      $number_of_dependants,
             'Secondary_Previous_Bankrupt__c'            =>      $attributes['previous-bankrupt'],
             'Secondary_Primary_Country_of_Citizen__c'   =>      $attributes['primary-country-of-citizenship'],
             'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
@@ -223,6 +227,7 @@ class LeadDataList
         $asset_type = isset($this->purchase_list[0]['Asset_Type__c']) ? $this->purchase_list[0]['Asset_Type__c'] : null;
         $sub_asset_type = isset($this->purchase_list[0]['Asset_Sub_Type__c']) ? $this->purchase_list[0]['Asset_Sub_Type__c'] : null;
         $required_loan_amunt = isset($this->purchase_list[0]['Required_Loan_Amount__c']) ? $this->purchase_list[0]['Required_Loan_Amount__c'] : null;
+        $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
         $loan_type = $this->getLeadLoanType($attributes);
 
         return  [
@@ -234,7 +239,7 @@ class LeadDataList
             "Lead_Loan_Amount__c"               =>      empty($attributes['lead-loan-amount']) ? $required_loan_amunt : $attributes['lead-loan-amount'],
             "Loan_Purpose__c"                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
             "Primary_Purchase_Sale_Type__c"     =>      $attributes['sale-type'],
-            "Purchase_Price__c"                 =>      $attributes['sum-purchase-price'],
+            "Purchase_Price__c"                 =>      $purchase_price,
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
             "Channel__c"                        =>      $this->channel,
             "Partition__c"                      =>      $this->partition,
