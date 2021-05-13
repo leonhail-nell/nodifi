@@ -6,27 +6,13 @@ use App\Http\Controllers\SalesforceDataController;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\DataHelpers;
-
-use App\Nodifi\Mapping\Salesforce\Lists\RoleAddressList;
-use App\Nodifi\Mapping\Salesforce\Lists\PurchaseList;
-use App\Nodifi\Mapping\Salesforce\Lists\IncomeList;
 
 use Str;
 
 class ApplicationToUnbounceFileNote extends ApplicationData
 {   
-    private const LISTS_PATH = 'App\Nodifi\Mapping\Salesforce\Lists\\';
 
-    // * Add your class mapping lists here
-    private const LISTS = [
-        'AccountRoleList',
-        'IncomeList',
-        'PurchaseList',
-        'RoleAddressList',
-    ];
-    
     public function __construct($app_id)
     {
         parent::__construct($app_id);
@@ -34,74 +20,173 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
     protected function mapData()
     {
-       $body = [];
-       $role_list = [];
-       $addresses = (self::$resources['addresses']) ?? null;
-       self::$address_list = Helpers::getAddressList($addresses);
-       
-        foreach(self::LISTS as $listsClass)
-        {
-            $className = lcfirst($listsClass);
-            $listsClass = self::LISTS_PATH . $listsClass;
+        
+        $arrayFormat = array_map(function ($arr) {
+                                $arr = array();
+                                return $arr;
+                        }, $this->getMapString());
+                        
+        foreach(self::$resources as $key => $val){
 
-            if ( !class_exists($listsClass) ) throw new Exception("$listsClass does not exist.");
-            $lists = new $listsClass();
-            
-            
-            switch($className){
-                case "accountRoleList":
-                    
-                    $listData = $lists->getList();
-                    
-                    if(!empty($listData)){
-                        list($account_list,$role_list) = $listData;
-                    }
-                    
-                    break;
-                case "purchaseList":
-                    $listData = $lists->getList();
-                    break;
-                    
-                default:
-                    $listData = $lists->getList($role_list);
-                    break;
-                    
-            }
+            if($key == 'incomes' || $key == 'occupancies' || $key == 'people'){
+
+                $attr = $this->flatAttributes($val);
                 
-            if(!empty($listData) && $className!="accountRoleList") {
-                $listData = DataHelpers::removeNullValues($listData);
-                foreach ($listData as $data) {
-                    array_push($body, $data);
+                if($key == 'incomes'){
+                    $sortVal = array_column($attr,'estimated-gap-before-in-weeks');
+                    array_multisort($sortVal, SORT_ASC, $attr);
                 }
                 
+                if($key == 'occupancies'){
+                    $sortVal = array_column($attr,'estimated-term-in-months');
+                    array_multisort($sortVal, SORT_ASC, $attr);
+                }
+
+                    foreach ($attr as $k => $inc) {
+
+                        unset($inc['created-at']);
+                        unset($inc['updated-at']);
+
+                        $label = $key;
+                        if ($key == 'people') {
+
+                            $label = 'PERSONAL DETAILS';
+                            
+                            $arrayFormat[strtoupper($label)]['comprehensive-credit-score'] = $inc['comprehensive-credit-score'];
+                            $arrayFormat[strtoupper($label)]['number-of-dependants'] = $inc['number-of-dependants'];
+                           
+                        }else{
+                            
+                            $arrayFormat[strtoupper($label)][] = $inc;
+
+                        }
+                        
+                    }
+
             }
+
+
+            if ($key == 'loans') {
+
+                unset($val['attributes']['created-at']);
+                unset($val['attributes']['updated-at']);
+                $arrayFormat['QUOTED LENDER INFORMATION'][] = $val['attributes'];
             
+            }
+
         }
 
-        $exclude_keys = [
-            'attributes', 'Application__c', 'Application1__c', 'RecordTypeId', 'Role__c', 'Income_External_Id__c',
-            'h_Auto_Create_FO_Share__c'
+        $string = $this->tranformToString($arrayFormat, $this->getMapString());
+
+        // echo $string;
+        // dd($arrayFormat);
+
+        return $string;
+        
+    }
+
+    private function flatAttributes($data)
+    {
+        if ($data) {
+            $array = array_map(function ($arr) {
+                return $arr['attributes'];
+            }, $data);
+
+            return $array;
+        }
+
+        return null;
+    }
+
+    private function tranformToString($arr, $map_string)
+    {
+
+        $str = "";
+        $prev = "";
+
+
+        foreach ($arr as $fo => $foData) {
+            
+            $break = ($fo == "INCOMES") ? "" : "<br>";
+            
+            $title = ($fo == "OCCUPANCIES") ? "RESIDENCE" : $fo;
+            
+            $str .= "$break<b>" . $title . "</b><br>";
+
+            foreach ($foData as $key => $data) {
+
+                if ($fo === "PERSONAL DETAILS") {
+                    $data = $data ?? "NULL";
+                    $str .= $map_string[$fo][$key] . ": " . $data . "<br>";
+                } else {
+
+                    $resource = Str::singular(strtolower($fo));
+
+                    if (in_array($resource, ['income', 'occupancy'])) {
+                        if ($data[$resource . "-situation"] == "Previous") {
+                            $prev = "Previous";
+                        } else {
+                            $prev = "";
+                        }
+                    }
+
+                    foreach ($data as $field => $value) {
+                        
+                        if(isset($map_string[$fo][$field])){
+                            $label = ($field == "estimated-term-in-months") ? $prev . " " . $map_string[$fo][$field] : $map_string[$fo][$field];
+                            $str .= $label . ": " . $value . "<br>";
+                        }
+                        
+                    }
+                }
+            }
+        }
+
+        return $str;
+
+    }
+
+    private function getMapString()
+    {
+
+        return [
+            "INCOMES" => [
+                "income-situation"              => "Income Situation",
+                "employment-job-status"         => "Income Status",
+                "estimated-term-in-months"      => "Income Term Mths",
+                "estimated-gap-before-in-weeks" => "Gap Between Jobs Wks",
+            ],
+            
+            "OCCUPANCIES" => [
+                "occupancy-situation"           => "Occupancy Situation",
+                "residential-situation"         => "Residential Situation",
+                "estimated-term-in-months"      => "Residence Term Mths",
+            ],
+
+            "QUOTED LENDER INFORMATION" => [
+                "quoted-lender-selected"        => "Lender Selected",
+                "quoted-term-months"            => "Term",
+                "quoted-monthly-payments"       => "Monthly Payments",
+                "quoted-payment-terms"          => "Payment Terms",
+                "quoted-naf"                    => "NAF",
+                "quoted-balloon"                => "Balloon",
+                "quoted-base-rate"              => "Base Rate",
+                "quoted-customer-rate"          => "Customer Rate",
+                "quoted-broker-commission-inc-gst" => "Brokerage",
+                "quoted-bank-fees" => "Bank Fees",
+                "quoted-broker-fee" => "Origination Fees",
+                "quoted-account-fee" => "Monthly AKF",
+                "sale-type" => "Vendor Type"
+            ],
+
+            "PERSONAL DETAILS" => [
+                "comprehensive-credit-score" => "Comp Credit Score",
+                "number-of-dependants" => "Number of Dependants"
+            ]
         ];
 
-        $array =  array_values(DataHelpers::removeItemByKeyFromArray($exclude_keys, $body));
 
-        foreach ($array as $key => $value) {
 
-            foreach ($value as $k => $val) {
-
-                $str = ucwords(str_replace("__c", " ", $k));
-                $str = str_replace("_", " ", $str);
-                $string[] =  ucwords(str_replace("__c", " ", $str)) . "- " . $val;
-            }
-        }
-
-        $lender_selected = self::$resources['loans']['attributes']['quoted-lender-selected'];
-        if ($lender_selected) {
-            array_push($string, "Lender Selected - $lender_selected");
-        }
-    
-        return implode("<br>", $string);
-        
     }
 
 }
