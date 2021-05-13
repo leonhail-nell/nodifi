@@ -60,6 +60,21 @@ class UsersTableSeeder extends UserSeeder
 
 	        return array(
 
+				// nodifi data admin user (for making calls to this API from the codebase)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'nodifidata.user1',
+					'email'    			=> 'nodifidata.user1@nodifi.com.au',
+					'password' 			=> '7~zT@t*_ImAK',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
 				// jitterbit admin user
 				
 				[
@@ -69,6 +84,36 @@ class UsersTableSeeder extends UserSeeder
 					'email'    			=> 'jitterbit.user1@nodifi.com.au',
 					'password' 			=> 'R84j%rg?O\ZG',
 					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// salesforce admin user
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'salesforce.user1',
+					'email'    			=> 'salesforce.user1@nodifi.com.au',
+					'password' 			=> '7~zT@t*_ImAK',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// pink panda registered user
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'pinkpanda.user1',
+					'email'    			=> 'pinkpanda.user1@nodifi.com.au',
+					'password' 			=> 'J:ekt4XLkKjy',
+					'roles'				=> ['5-1'], // registered
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,
@@ -268,7 +313,7 @@ class UsersTableSeeder extends UserSeeder
 					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user8',
-					'email'    			=> 'nodifi.user8nodifi.com.au',
+					'email'    			=> 'nodifi.user8@nodifi.com.au',
 					'password' 			=> 'VVV?J%m{5vz|',
 						'roles'				=> ['5-1'],
 						'user_settings'		=> [
@@ -280,7 +325,7 @@ class UsersTableSeeder extends UserSeeder
 					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user9',
-					'email'    			=> 'nodifi.user9nodifi.com.au',
+					'email'    			=> 'nodifi.user9@nodifi.com.au',
 					'password' 			=> '6Uu:m0f2BbNJ',
 					'roles'				=> ['5-1'],
 					'user_settings'		=> [

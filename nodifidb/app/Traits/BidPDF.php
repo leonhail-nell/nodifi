@@ -605,7 +605,7 @@ trait BidPDF
             
         $setup_risk_fees = $bidLender->risk_fee;
         $ppsr_fee = $bidLender->ppsr_fee;
-        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
+        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee);
         $credit_available_after = number_format($bidLender->required_loan_amount,2);
         $monthly_afk = $bidLender->monthly_account_fee;
         $origination_fee = $bidLender->origination_fee;
@@ -638,7 +638,7 @@ trait BidPDF
                             ->first();
             
         $required_loan_amount = number_format($bidLender->required_loan_amount,2);
-        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
+        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee);
         $origination_fee = $bidLender->origination_fee;
         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
         

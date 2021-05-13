@@ -9,6 +9,7 @@ return [
 
 	'messages' => [
 		'excluded-related' => 'Related data has been excluded. Read more here: ',
+		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 
 	'docs' => [
@@ -166,6 +167,12 @@ return [
 				'plural'         => "user-settings",
 				'singular'       => "user-setting",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
+			],
+			[
+				'page'           => 'resource-quote-settings',
+				'plural'         => "quote-settings",
+				'singular'       => "quote-setting",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
 			]
 		],
 
@@ -189,43 +196,18 @@ return [
 						'label' => "Resources",
 						'url'   => "resources",
 					],
-/*
 					[
-						'label' => "Attributes",
-						'url'   => "attributes",
-					],
-*/
-					[
-						'label' => "Relationships",
-						'url'   => "relationships",
+						'label' => "Modifiers",
+						'url'   => "modifiers",
 					],
 					[
-						'label' => "Filtering",
-						'url'   => "filtering",
+						'label' => "Services",
+						'url'   => "services",
 					],
-					[
-						'label' => "Sorting",
-						'url'   => "sorting",
-					],
-					[
-						'label' => "Pagination",
-						'url'   => "pagination",
-					],
-					[
-						'label' => "Links",
-						'url'   => "links",
-					],
-					[
-						'label' => "Templates",
-						'url'   => "templates",
-					],
-					[
-						'label' => "Calculating",
-						'url'   => "calculating",
-					],
-
 				]
 			],
+
+			// Validation
 
 			[
 				'heading' => "Validation",
@@ -236,6 +218,8 @@ return [
 					],
 				]
 			],
+
+			// Resources
 
 			[
 				'heading' => "Resources",
@@ -327,24 +311,86 @@ return [
 					[
 						'label' => "User Settings",
 						'url'   => "resource-user-settings"
+					],
+					[
+						'label' => "Quote Settings",
+						'url'   => "resource-quote-settings"
 					]
 				]
 			],
+
+			// Modifiers
+
+			[
+				'heading' => "Modifiers",
+				'items'   => [
+					[
+						'label' => "Filtering",
+						'url'   => "filtering",
+					],
+					[
+						'label' => "Sorting",
+						'url'   => "sorting",
+					],
+					[
+						'label' => "Pagination",
+						'url'   => "pagination",
+					],
+					[
+						'label' => "Links",
+						'url'   => "links",
+					],
+					[
+						'label' => "Keys",
+						'url'   => "modifier-keys",
+					],
+				]
+			],
+
+			// Services
 
 			[
 				'heading' => "Services",
 				'items'   => [
 					[
-						'label' => "ABN Lookups",
-						'url'   => "resource-abn-lookups"
+						'label' => "ABN Lookup",
+						'url'   => "service-abn-lookup"
 					],
 					[
-						'label' => "Glasses Guides",
-						'url'   => "resource-glasses-guides"
+						'label' => "Calculate",
+						'url'   => "service-calculate",
 					],
 					[
-						'label' => "Quotes",
-						'url'   => "resource-quotes"
+						'label' => "Expand",
+						'url'   => "service-expand",
+					],
+					[
+						'label' => "Glasses Guide",
+						'url'   => "service-glasses-guide"
+					],
+					[
+						'label' => "Quote",
+						'url'   => "service-quote"
+					],
+					[
+						'label' => "Template",
+						'url'   => "service-template",
+					],
+					[
+						'label' => "Convert",
+						'url'   => "service-convert",
+					]
+				]
+			],
+
+			// Help
+
+			[
+				'heading' => "Help",
+				'items'   => [
+					[
+						'label' => "Glossary",
+						'url'   => "help-glossary"
 					],
 				]
 			],
@@ -363,7 +409,6 @@ return [
 
 			'Calculations' => [
 				'application_type' => 'application_types',
-				'loan_type'		   => 'loan_types'
 			],
 
 			'Businesses' => [
@@ -401,7 +446,8 @@ return [
 				'financial_institution' => 'financial_institutions',
 			],
 
-			'Loan' => [
+			'Loans' => [
+				'loan_type'		   				=> 'loan_types',
 				'lead_purpose'                  => 'lead_purposes',
 				'requested_payment_frequency'   => 'limited_frequencies',
 				'sale_type'                     => 'sale_types',
@@ -413,7 +459,7 @@ return [
 				'residential_situation'        => 'residential_situations'
 			],
 
-			'Person' => [
+			'People' => [
 				'gender'                           => 'genders',
 				'secondary_country_of_citizenship' => 'countries',
 				'drivers_licence_state'            => 'states',
@@ -423,12 +469,12 @@ return [
 				'visa'							   => 'visas'
 			],
 
-			'Purchase' => [
+			'Purchases' => [
 				'condition'          => 'conditions',
 				'registration_state' => 'states',
 			],
 
-			'Reference' => [
+			'References' => [
 				'relationship' => 'relationships',
 			],
 		],

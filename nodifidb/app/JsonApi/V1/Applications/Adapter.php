@@ -6,15 +6,15 @@ use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\Lead;
+use App\Nodifi\Services\AppTemplateService;
 use Illuminate\Support\Facades\Auth;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
 class Adapter extends BaseAdapter
 {
-    CONST TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
-    CONST TEMPLATE_PATH_LINUX 	= 'app/Http/Templates';
-
     protected $resourceType = 'applications';
+    private $currentUsers;
 
     protected function creating($application, ResourceObject $resource)
     {
@@ -24,14 +24,16 @@ class Adapter extends BaseAdapter
     protected function created(Application $application)
     {
         $this->attachUser($application);
-        $this->makeTemplate($application);
+        $appTemplateService = new AppTemplateService($application);
+        $appTemplateService->run();
     }
 
     // We will not use template generation for update for now
-    // protected function updated(Application $application)
-    // {
-    //     $this->makeTemplate($application);
-    // }
+    protected function updated(Application $application)
+    {
+        // $appTemplateService = new AppTemplateService($application);
+        // $appTemplateService->run();
+    }
 
     private function attachCreator($application)
     {
@@ -49,24 +51,6 @@ class Adapter extends BaseAdapter
         if ($user) {
         	$application->users()->save($user);
         }
-    }
-
-    private function makeTemplate($application)
-    {
-        $template = config('app.template');
-
-        if (!isset($template)) return;
-
-        $template = str_replace('-', '', ucwords($template, '-'));
-        $path = CommonHelpers::isWindows() ? SELF::TEMPLATE_PATH_WINDOWS : SELF::TEMPLATE_PATH_LINUX;
-        $delimiter = CommonHelpers::isWindows() ? '\\' : '/';
-
-        // absolute path is important so we can run this from processes initated from the browser
-        $filename = base_path(). $delimiter . $path . $delimiter . "$template.php";
-
-        $build = require $filename;
-
-        $build($application);
     }
 
     // Relationships --------------------------------------------------------------
@@ -188,6 +172,16 @@ class Adapter extends BaseAdapter
     }
 
     protected function calculation()
+    {
+        return $this->hasOne();
+    }
+    
+    protected function mappingResults()
+    {
+        return $this->hasMany();
+    }
+
+    protected function quote()
     {
         return $this->hasOne();
     }

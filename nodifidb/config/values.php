@@ -607,6 +607,7 @@ return [
     ],
     'application_types' => [
         'Consumer - Individual',
+        'Consumer - Individual - Non Borrowing Spouse',
         'Consumer - Joint',
         'Commercial - Company',
         'Commercial - Partnership',
@@ -617,9 +618,8 @@ return [
     ],
     'loan_types' => [
         'Asset Finance',
-        'Unsecured Personal Loan',
         'Property Finance',
-        'Business Funding'
+        'Unsecured',
     ],
     'forms' => [
         'Start Quote',

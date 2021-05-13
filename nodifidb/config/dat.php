@@ -10,4 +10,31 @@ return [
     'nodifi_jwt_token' => env('NODIFI_JWT_URL', ''),
     'nodifi_username' => env('NODIFI_USERNAME', ''),
     'nodifi_password' => env('NODIFI_PASSWORD', ''),
+
+    /*
+    * Authenticate Nodifi tenant
+    */
+
+    'nodifi' => [
+
+            'dat_api_url'       =>  env('ND_NODIFI_API_URL'),
+            'dat_username'      =>  env('ND_NODIFI_API_USERNAME'),
+            'dat_password'      =>  env('ND_NODIFI_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_NODIFI_API_CLIENT_ID'),
+            'dat_client_secret' =>  env('ND_NODIFI_API_CLIENT_SECRET'),
+    ],
+
+    /*
+    * Authenticate Onlineloans tenant
+    */
+
+    'onlineloans' => [
+
+            'dat_api_url'       =>  env('ND_ONLINELOANS_API_URL'),
+            'dat_username'      =>  env('ND_ONLINELOANS_API_USERNAME'),
+            'dat_password'      =>  env('ND_ONLINELOANS_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_ONLINELOANS_API_CLIENT_ID'),
+            'dat_client_secret' =>  env('ND_ONLINELOANS_API_CLIENT_SECRET'),
+    ]
+
 ];

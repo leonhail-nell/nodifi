@@ -4,14 +4,215 @@ namespace App\Http\Controllers;
 
 use Salesforce;
 use Illuminate\Http\Request;
-
+use App\Http\Helpers\DataHelpers;
 use Illuminate\Support\Facades\Log;
 
 ini_set("soap.wsdl_cache_enabled", 0);
 
 class SalesforceDataController extends Controller
 {
+
+    public static function insertSalesforceObj($sf_object,$lead_data, $application_id)
+    {
+
+        $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
+
+        return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
+
+    }
     
+    public static function fetchLead($data)
+    {
+        
+        if(isset($data['Introducer__c'])){
+            $condition = [
+                "FirstName      = '".$data['FirstName']."'",
+                "LastName       = '".$data['LastName']."'",
+                "MobilePhone    = '".$data['MobilePhone']."'",
+                "Email          = '".$data['Email']."'",
+                "Channel__c     = '".$data['Channel__c']."'",
+                "Status        != 'Closed'",
+                "Introducer__c  = '".$data['Introducer__c']."'"
+            ];
+        } else {
+            $condition = [
+                "FirstName      = '".$data['FirstName']."'",
+                "LastName       = '".$data['LastName']."'",
+                "MobilePhone    = '".$data['MobilePhone']."'",
+                "Email          = '".$data['Email']."'",
+                "Channel__c     = '".$data['Channel__c']."'",
+                "Status        != 'Closed'"
+            ];
+        }
+        
+        
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'id' => 'Id'
+            ],
+            'conditions' => $condition,
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Id;
+        }
+
+        return null;
+    }
+
+    public static function fetchVisaSubClass($visa)
+    {
+
+        $query_input_data = array(
+            'object' => 'Visa__c',
+            'fields_list' => [
+                'id' => 'Id'
+            ],
+            'conditions' => [
+                "Name  = '$visa'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Id;
+        }
+
+        return null;
+
+    }
+
+
+    public static function fetchLocation($attributes)
+    {
+        $loc = $attributes['postcode'] . '-' . $attributes['suburb'] ;
+
+        $query_input_data = array(
+            'object' => 'Location__c',
+            'fields_list' => [
+                'id' => 'Id'
+            ],
+            'conditions' => [
+                "Name  = '$loc'",
+            ],
+        );
+
+        return self::tryFetchData($query_input_data);
+        
+    }
+
+    public static function insertABN($attributes)
+    {
+        $abn = $attributes['abn-number'];
+        $query_input_data = array(
+            'object' => 'ABN__c',
+            'fields_list' => [
+                'id' => 'Id'
+            ],
+            'conditions' => [
+                "Registered_ABN__c = '$abn'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if (empty($result)) {
+
+            if (!is_numeric($abn)) {
+
+                Log::info('Error. Failed to create ABN__c to Salesforce: ' . $abn);
+
+                return null;
+            }
+
+            $query_insert_data = [
+                'Name'                   => $attributes['business-legal-name'],
+                'Registered_ABN__c'      => $abn,
+            ];
+
+            $salesforce_abn_id = self::handleCreateObject('ABN__c', $query_insert_data, '', null);
+
+            if ($salesforce_abn_id) {
+               return $salesforce_abn_id;
+            }
+
+        }else{
+
+            return $result[0]->Id;
+
+        }
+
+    }
+
+
+    public static function insertAddress($address)
+    {
+        foreach ($address as $key => $value) {
+            ${$key} = $value;
+        }
+
+        $query_input_data = [
+            'Street_Number__c' => $street_number,
+            'Street_Name__c' => $street_name,
+            'Street_Type__c' => $street_type,
+            'Suburb__c' => $suburb,
+            'State__c' => $state,
+            'Postcode__c' => $postcode,
+            'Country__c' => $country,
+        ];
+
+        $query_input_data = DataHelpers::removeEmptyItemsFromArray($query_input_data);
+
+        $salesforce_address_id = self::handleCreateObject('Address__c', $query_input_data, '', null);
+
+        return $salesforce_address_id;
+
+    }
+   
+   public static function fetchAddress($address)
+   {
+        foreach ($address as $key => $value) {
+            ${$key} = $value;
+        }
+        
+        $conditions = [
+            ($street_number!=null) ? "Street_Number__c = '$street_number'" : null,
+            ($street_name!=null) ? "Street_Name__c = '".str_replace("'","\'",$street_name)."'" : null,
+            ($street_type!=null) ? "Street_Type__c='$street_type'" : null,
+            ($suburb!=null) ? "Suburb__c='$suburb'" : null,
+            ($state!=null) ? "State__c='$state'" : null,
+            ($postcode!=null) ? "Postcode__c='$postcode'" : null,
+            ($country!=null) ? "Country__c='$country'" : null
+        ];
+
+        $query_input_data = array(
+            'object' => 'Address__c',
+            'fields_list' => self::getAddressList(),
+            'conditions' => array_filter($conditions)
+        );
+
+        return self::tryFetchData($query_input_data);
+
+   }
+
+   public static function getAddressList()
+   {
+        return [
+            'sf_object_id' => 'Id',
+            'street_number' => 'Street_Number__c',
+            'street_name' => 'Street_Name__c',
+            'suburb' => 'Suburb__c',
+            'state' => 'State__c',
+            'postcode' => 'Postcode__c',
+            'country' => 'Country__c'
+        ];
+    }
+   
+   
     public static function getBrokerContactFieldList()
     {
          return [
@@ -24,6 +225,7 @@ class SalesforceDataController extends Controller
                 'phone' => 'Contact_Other_Phone1__c',
                 'mobile' => 'Contact_Mobile1__c',
                 'sf_partner_id' => 'Partner__c',
+                'parent_partner_id' => 'Partner__r.Partner_Parent__c'
             ];
     }
 
@@ -344,4 +546,43 @@ class SalesforceDataController extends Controller
         // 	dd("Error: authenticated user '".Auth::user()->name."' does not have permissions to access this url");
 		// }
 	}
+
+
+    public static function handleCreateObject($object_api, $data_array, $id = null)
+    {
+        try {
+            $id = ($id) ? $id : null;
+            $data_array = DataHelpers::removeEmptyItemsFromArray($data_array);
+            $result = Salesforce::Create([$data_array], $object_api);
+
+            if (!empty($result) && $result[0]->success) {
+
+                Log::info("Success. Created Salesforce Record in $object_api", ['sf_object_id' => $result[0]->id, 'record' => $id]);
+
+                return $result[0]->id;
+
+            }elseif(!$result[0]->success || $result[0]->id == null){
+
+                $error = [
+                    'record'        =>      $id,
+                    'message'       =>      $result[0]->errors[0]->{'message'},
+                    'statusCode'    =>      $result[0]->errors[0]->{'statusCode'}
+                ];
+
+                Log::info('Exception Error: Create Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
+                return $error;
+
+            }else{
+
+                Log::info('Exception Error: No Response From Salesforce (SF Object: ' . $object_api .')', ['Data ' => $data_array]);
+            }
+            
+        } catch (Exception $e) {
+
+                Log::info('Exception Error: Create Salesforce Data Error (SF Object: ' . $object_api . ')' . $e->getMessage(), ['Data ' => $data_array]);
+        }
+
+    }
+
+
 }

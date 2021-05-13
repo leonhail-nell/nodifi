@@ -45,7 +45,7 @@ class Schema extends BaseSchema
             ],
             'calculation' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->calculation;
+                    return $resource->calculation()->first();
                 },
             ],
             'expenses' => [
@@ -132,6 +132,16 @@ class Schema extends BaseSchema
             'validations' => [
                 self::DATA => function () use ($resource) {
                     return $resource->validations()->get();
+                },
+            ],
+            'quote' => [
+                self::DATA => function () use ($resource) {
+                    return $resource->quote()->first();
+                },
+            ],
+            'mapping-results' => [
+                self::DATA => function () use ($resource) {
+                    return $resource->mappingResults()->get();
                 },
             ],
         ]);

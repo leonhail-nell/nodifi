@@ -86,22 +86,51 @@ class AdapterHelpers
 
                 $field = array_pop($field);
                 $values = array_pop($data);
-            }
-            else {
 
-                $field = 'id';
-                $values = $data;
-            }
+                $filteredIds = $resource::whereHas($relationship, function($query) use ($field, $values)
+                {
+                    $table = $query->getModel()->getTable();
 
-            $filteredIds = $resource::whereHas($relationship, function($query) use ($field, $values)
+                    self::$fields = Schema::getColumnListing($table);
+
+                    self::filterField($field, $values, $query);
+
+                })->pluck('id')->toArray();
+            }
+            else
             {
-                $table = $query->getModel()->getTable();
+                // filter[relationship]=null - only resources with no relationship
+                // filter[relationship]=!null - only resources with relationship
+                // filter[relationship]=id,null - onluy resources with either the id or null
 
-                self::$fields = Schema::getColumnListing($table);
+                $filteredIds = [];
 
-                self::filterField($field, $values, $query);
+                $relationshipIds = array_filter(explode(',', $data));
 
-            })->pluck('id')->toArray();
+                if (in_array('[!null]', $relationshipIds))
+                {
+                    $filteredIds = $resource::has($relationship)->pluck('id')->toArray();
+                }
+                else
+                {
+                    $hasNull = in_array('null', $relationshipIds);
+                    $relationshipIds = array_filter($relationshipIds, function($id) { return $id != 'null'; });
+
+                    // $guids = $resource::with($relationship)->getRelation('application')->whereIn('id', $relationshipIds)->pluck('guid')->toArray();
+
+                    $filteredIds = $resource::whereHas($relationship, function($query) use ($relationshipIds)
+                    {
+                        $query->whereIn('id', $relationshipIds);
+
+                    })->pluck('id')->toArray();
+
+                    if ($hasNull)
+                    {
+                        $filteredIds = array_merge($filteredIds, $resource::whereDoesntHave($relationship)->pluck('id')->toArray());
+                    }
+                }
+
+            }
 
             // * if no record is found with the value, we filter out a non existent ID
             $filteredIds = $filteredIds ?: [-1];
@@ -115,7 +144,7 @@ class AdapterHelpers
         debug('filterRelationships', Str::replaceArray('?', $query->getBindings(), $query->toSql()));
     }
 
-    static function filterField($field, $data, $query, $fields = null)
+    static function filterField($field, $data, $query)
     {
         $field = str_replace('-', '_', $field);
 

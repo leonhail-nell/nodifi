@@ -60,11 +60,61 @@ return [
     ],
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+
+        'onlineloans' => [
+            'address' => env('MAIL_FROM_OL_ADDRESS', 'onlineloans@nodifi.com'),
+            'name' => env('MAIL_FROM_OL_NAME', 'Online Loans'),
+        ],
+
+        'loanmarket' => [
+            'address' => env('MAIL_FROM_LM_ADDRESS', 'loanmarket@nodifi.com'),
+            'name' => env('MAIL_FROM_LM_NAME', 'Loan Market'),  
+        ],
+
+        'loanmarket1' => [
+            'address' => env('MAIL_FROM_LM1_ADDRESS', 'loanmarket@nodifi.com'),
+            'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),  
+        ],
+
+        'nodifi' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Nodifi'),  
+        ],
+        
+        'iselect1' => [
+            'address' => env('MAIL_FROM_IS_ADDRESS', 'iselect1@nodifi.com'),
+            'name' => env('MAIL_FROM_IS_NAME', 'iSelect'),
+        ],
+        
+        'iselect1' => [
+            'address' => env('MAIL_FROM_IS1_ADDRESS', 'iselect1@nodifi.com'),
+            'name' => env('MAIL_FROM_IS1_NAME', 'iSelect1'),
+        ],
+        
+        'money3' => [
+            'address' => env('MAIL_FROM_M3_ADDRESS', 'money3@nodifi.com'),
+            'name' => env('MAIL_FROM_M3_NAME', 'Money3'),
+        ],
+       
     ],
     
     'to' => [
+        
+        /*
+        * override
+        *
+        * Can be used during testing to override all 'to' addresses (I haven't added the override to all implementations yet, but we will do this as we go) 
+        * SHOULD ALWAYS BE false on production, so mails go to where they are configured to go
+        *
+        */
+        
+        'override' => [
+            'on' => env('MAIL_TO_OVERRIDE_ON', false),
+            'address' => env('MAIL_TO_OVERRIDE_ADDRESS', 'dev.positivegroup@gmail.com'),
+        ],
+        
+        //
+        
         'admin' => [
             [
                 'address' => 'dave.longbottom+test.admin@positive.group.com.au',

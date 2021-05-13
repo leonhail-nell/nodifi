@@ -20,7 +20,7 @@ class Resources
     ];
 
     const FAM_SYSTEM = [
-        'subs', 'user-settings'
+        'subs', 'user-settings', 'mapping-results'
     ];
 
     const FAM_REFERENCE = [

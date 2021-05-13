@@ -14,6 +14,7 @@ class BaseAuthorizer extends AbstractAuthorizer
 {
     protected $resourceType;
     protected $authUser;
+    protected $forbiddenMessage = 'Forbidden Access';
 
     // * PARENT ATTRIBUTES / HELPERS
 
@@ -21,8 +22,8 @@ class BaseAuthorizer extends AbstractAuthorizer
         return true;
     }
 
-    protected function forbidden($message = 'Forbidden Access') {
-        abort(403, $message);
+    protected function forbidden() {
+        abort(403, $this->forbiddenMessage);
     }
 
     protected function isGuest()

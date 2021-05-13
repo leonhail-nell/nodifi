@@ -33,7 +33,19 @@ class ThemesTableSeeder extends ThemeSeeder
                 'name'            => 'iSelect B',
                 'slug'            => 'iselect-b',
                 'organisation_id' => 1
-            ]
+            ],
+            [
+                'id'              => 4,
+                'name'            => 'Nodifi Default',
+                'slug'            => 'nodifi-default',
+                'organisation_id' => 1
+            ],
+            [
+                'id'              => 5,
+                'name'            => 'Online Loans 2021',
+                'slug'            => 'online-loans-2021',
+                'organisation_id' => 1
+            ],
         );
     }
 }
