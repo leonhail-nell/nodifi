@@ -37,7 +37,7 @@ private function roles()
 ## Permissions
 
 These are resources that either allow or deny an action(s) to a resource for a user. Actions can be `create`, `update`, `read`, or `delete`.
-Permissions are used by a resource's `authorizer` which can be found in `App/JsonApi/V1/YourResource`. These authorizer classes use a parent authorizer which is usually the `BaseAuthorizer`, do not note however that some classes use other parent authorizers (e.g. `FamAuthorizer`).
+Permissions are used by a resource's `authorizer` which can be found in `App/JsonApi/V1/YourResource`. These authorizer classes get their functionality from a parent authorizer which is usually the `BaseAuthorizer`, do not note however that some classes use other parent authorizers (e.g. `FamAuthorizer`). See Parent Classes for more information.
 
 ### Adding Permissions
 
@@ -101,3 +101,50 @@ class Authorizer extends BaseAuthorizer
 If your resource doesn't have an authorizer, you can just create one using the code snippet above.
 
 ## Adding Permissions to Roles
+
+To add permission to a role, you need to provide the permission ID(s) to the role in the `RolesTableSeeder`.
+
+```php
+private function roles()
+{
+    return [
+        ...
+        [
+            'id' => '5-29',
+            'name' => 'Your Role',
+            'permissions' => [
+                // your permission IDs here
+            ]
+        ],
+        ...
+
+}
+```
+
+You can also utilize the Permission function `search` to find the permission you want to add to the role. See `scopeSearch` in `Permission` model.
+
+e.g.
+
+```php
+// search(Array/String action(s), Array/String level, Array/String resource)
+
+$permission = $this->permissions::search('read', 'guest', 'applications');
+$permission = $this->permissions::search(['read', 'create'], 'own', 'loans');
+```
+
+You can then use the `RolesTableSeeder`'s  `ids()` function to get the IDs from the permission(s)
+
+e.g.
+
+```php
+// ids(Array Permissions)
+
+$ids = $this->ids([
+    $this->permissions::search('read', 'guest', 'applications'),
+    $this->permissions::search(['read', 'create'], 'own', 'loans'),
+]);
+
+// ids(Permission)
+
+$id = $this->ids($this->permissions::search('read', 'guest', 'applications'));
+```
