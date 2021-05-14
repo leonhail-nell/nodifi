@@ -22,6 +22,10 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
+/*
+	
+// DAVE NOTE : Do not use these routes. I've disabled them. They can potentially destroy a tenants entire production data in 1 request. We may reinstate them one day when we apply appropriate precautionary logic. For now. DO NOT USE.
+	
 Route::middleware(['internal.only'])->group(function ()
 {
     Route::prefix('tenant/api')->group(function() {
@@ -29,6 +33,8 @@ Route::middleware(['internal.only'])->group(function ()
         Route::post('seed', 'TenantAdminController@apiSeed');
     });
 });
+
+*/
 
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
