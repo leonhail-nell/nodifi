@@ -28,7 +28,7 @@ class GuestAppValidation
 
         if (strtolower($request->method()) == 'post') {
             $this->checkRelatedApplication($request);
-            $this->checkRelatedResources($request);
+            // $this->checkRelatedResources($request);
         }
         else {
 
@@ -74,46 +74,46 @@ class GuestAppValidation
     }
 
     // * Supposed to be used to check related resource (that isn't an application). But can't relate a resource already related to an app
-    private function checkRelatedResources($request) {
+    // private function checkRelatedResources($request) {
 
-        $data = json_decode($request->getContent(), true)['data'];
-        $noRelationships = !array_key_exists('relationships', $data);
+    //     $data = json_decode($request->getContent(), true)['data'];
+    //     $noRelationships = !array_key_exists('relationships', $data);
 
-        if ( $noRelationships ) return;
+    //     if ( $noRelationships ) return;
 
-        $relationships = $data['relationships'];
+    //     $relationships = $data['relationships'];
 
-        foreach($relationships as $name => $relationship) {
+    //     foreach($relationships as $name => $relationship) {
 
-            if ($name == 'application') continue;
+    //         if ($name == 'application') continue;
 
-            $relationship = $relationship['data'];
+    //         $relationship = $relationship['data'];
 
-            if (array_key_exists('type', $relationship)) {
-                $relationship = [
-                    [
-                        'type' => $relationship['type'],
-                        'id' => $relationship['id'],
-                    ],
-                ];
-            }
+    //         if (array_key_exists('type', $relationship)) {
+    //             $relationship = [
+    //                 [
+    //                     'type' => $relationship['type'],
+    //                     'id' => $relationship['id'],
+    //                 ],
+    //             ];
+    //         }
 
-            foreach($relationship as $data) {
+    //         foreach($relationship as $data) {
 
-                $resourceType = $data['type'];
-                $resourceId   = $data['id'];
+    //             $resourceType = $data['type'];
+    //             $resourceId   = $data['id'];
 
-                $resource = Resources::getClass($resourceType);
+    //             $resource = Resources::getClass($resourceType);
 
-                if ( !in_array('application', array_keys(Resources::getRelatedAliases($resourceType))) ) continue;
+    //             if ( !in_array('application', array_keys(Resources::getRelatedAliases($resourceType))) ) continue;
 
-                $resource = $resource::find($resourceId);
-                $relatedApplication = $resource->application;
+    //             $resource = $resource::find($resourceId);
+    //             $relatedApplication = $resource->application;
 
-                $this->validateAppGuid($relatedApplication, $request);
-            }
-        }
-    }
+    //             $this->validateAppGuid($relatedApplication, $request);
+    //         }
+    //     }
+    // }
 
     private function userHasPermissions($request, $resourceType) {
 
