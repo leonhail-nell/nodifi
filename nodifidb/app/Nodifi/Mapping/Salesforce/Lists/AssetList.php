@@ -62,7 +62,7 @@ class AssetList
                     "Being_Refinanced__c"           =>      Helpers::transformYesNo($attributes['being-refinanced']),
                     "Being_Sold_Traded__c"          =>      Helpers::transformYesNo($attributes['being-sold-traded']),
                     "Bsb_Number__c"                 =>      $attributes['bsb-number'],
-                    "Covered_by_Insurance__c"       =>      $attributes['covered-by-insurance'],
+                    "Covered_by_Insurance__c"       =>      ($attributes['covered-by-insurance'] == "Yes") ? true : false,
                     "Description_Other__c"          =>      $attributes['description-other'],
                     "Financial_Institution__c"      =>      $attributes['financial-institution'],
                     "Make__c"                       =>      $attributes['make'],
