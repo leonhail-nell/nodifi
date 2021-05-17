@@ -579,7 +579,8 @@ return [
     ],
     'genders' => [
         'Male',
-        'Female'
+        'Female',
+        'Other'
     ],
     'personal_loan_reasons' => [
         'Debt Consolidation',
