@@ -89,6 +89,7 @@ class SalesforceFlowCompleted implements ShouldQueue
                 $subs = $this->application->sub()->first();
                 $subs->sf_object_id = $sf_object_id;
                 $subs->save();
+                Log::info('Created Sub Record. Subs ID: ' . $subs->id.', SF Object ID: '.$sf_object_id);
                 
                 echo "SF Object ID: ".$sf_object_id."</br>\n";
                 echo "Job has been dispatched. </br>\n";
