@@ -139,6 +139,7 @@ class LeadDataList
                 'GST_Registered__c'                     =>      $attributes['gst-registered'],
                 'Last_Income_Tax_Return_Available__c'   =>      $attributes['last-tax-return-available'],
                 'Nature_of_Business__c'                 =>      $attributes['nature-of-business'],
+                
 
         ];
 
@@ -255,6 +256,7 @@ class LeadDataList
             "Selected_Path__c"                  =>      "Lead Preliminary Assessment",
             "Stage__c"                          =>      "Open",
             "Status"                            =>      "New",
+            'Inbound_Submission_Comments__c'    =>      $attributes['submission-comments'],
 
         ];
 
