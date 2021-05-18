@@ -839,7 +839,7 @@ class LeadRelatedDataHelpers
 
     public static function defaultZero($val)
     {
-        return isset($val) ?: $val = 0;
+        return !empty($val) ? $val : 0;
 
     }
 
