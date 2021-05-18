@@ -95,7 +95,7 @@ class ApplicationToRelatedData extends ApplicationData
                         $listData = $lists->getList($assets);
                         
                         if(!empty($listData)){
-                            array_push($finalJSONList,[$listData]);
+                            array_push($finalJSONList,$listData);
                         }
                     break;
                     
