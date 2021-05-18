@@ -167,6 +167,10 @@ class LeadRelatedDataHelpers
                 $recordType = "Vehicle - Heavy";
                 break;
                 
+            case "Marine Engine":
+                $recordType = "Marine - Engine";
+                break;
+                
             case "Other Equipment":
                 $recordType = "Other Serial Numbered Asset";
                 break;
