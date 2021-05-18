@@ -160,7 +160,9 @@ class LeadDataList
             'LastName'                                  =>      $attributes['last-name'],
             'MiddleName'                                =>      $attributes['middle-name'],
             'MobilePhone'                               =>      $attributes['mobile-phone'],
-            'Box_Folder_ID__c'                          =>      isset($this->boxes[0]['attributes']['folder']) ? $this->boxes[0]['attributes']['folder'] : null,
+            // 'Box_Folder_ID__c'                          =>      $this->boxes[0]['attributes']['folder'] ?? null,
+            'NOD_Box_Folder_ID_Partner_Facing__c'       =>      $this->boxes[0]['attributes']['folder'] ?? null,
+            'NOD_Box_Folder_ID_Customer_Facing__c'      =>      $this->boxes[0]['attributes']['b2c_folder'] ?? null,
             'Primary_Age_of_Dependants__c'              =>      $attributes['age-of-dependants'],
             'Primary_Bankruptcy_Status__c'              =>      $attributes['bankruptcy-status'],
             'Primary_Birthdate__c'                      =>      $attributes['date-of-birth'],
@@ -176,10 +178,10 @@ class LeadDataList
             'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Primary_Visa_Expiry_Date__c'               =>      $visa_expiry_date,
             'Primary_Visa_Sub_Class__c'                 =>      Helpers::getVisa($attributes['visa']),
-            'Primary_Purchase_Asset_Type__c'            =>      isset($this->purchase_list[0]['Asset_Type__c']) ? $this->purchase_list[0]['Asset_Type__c'] : null,
-            'Primary_Purchase_Asset_Sub_Type__c'        =>      isset($this->purchase_list[0]['Asset_Sub_Type__c']) ? $this->purchase_list[0]['Asset_Sub_Type__c'] : null,
-            "Primary_Employment_Start_Date__c"          =>      isset($this->primary_income['attributes']['start-date']) ? $this->primary_income['attributes']['start-date'] : null,
-            "Primary_Employment_Situation__c"           =>      isset($this->primary_income['attributes']['income-situation']) ? $this->primary_income['attributes']['income-situation'] : null,
+            'Primary_Purchase_Asset_Type__c'            =>      $this->purchase_list[0]['Asset_Type__c'] ?? null,
+            'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'] ?? null,
+            "Primary_Employment_Start_Date__c"          =>      $this->primary_income['attributes']['start-date'] ?? null,
+            "Primary_Employment_Situation__c"           =>      $this->primary_income['attributes']['income-situation'] ?? null,
 
         ];
 
