@@ -28,12 +28,16 @@ class Adapter extends BaseAdapter
     protected function updated(Box $box)
     {
         $boxAPI = new BoxAppUser();
+        
         $refresh_token = $boxAPI->get_token();
-        
         $iframe_url = config('app.url')."/box/".$box->folder."/".$refresh_token;
-        
         $box->token = $refresh_token;
         $box->iframe_url = $iframe_url;
+        
+        $b2c_refresh_token = $boxAPI->get_token();
+        $b2c_iframe_url = config('app.url')."/box/".$box->b2c_folder."/".$b2c_refresh_token;
+        $box->b2c_token = $b2c_refresh_token;
+        $box->b2c_iframe_url = $b2c_iframe_url;
         
         $box->save();
     }

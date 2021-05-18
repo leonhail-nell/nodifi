@@ -184,6 +184,8 @@ class LeadRelatedDataHelpers
                 
             case "Caravan":
             case "Camper Trailer":
+            case "Horse Float":
+            case "Light Trailer":
                 $recordType   = "Vehicle - Light Trailer";
                 break;
                 
@@ -226,10 +228,9 @@ class LeadRelatedDataHelpers
                 $roles[] = $value['Role_External_Id__c'];
             }
         }
-
         // change the array to semicolon delimited
-        $roles = implode('; ', $roles);
-
+        $roles = implode(';', $roles);
+        
         return $roles;
     }
 
@@ -334,9 +335,9 @@ class LeadRelatedDataHelpers
                 case 'Company':
                     $record_type =  'Partner - Company';
                     break;
-                default:
-                case 'Partner':
+                case 'Trust':
                     $record_type =  'Partner - Trust';
+                default:
                     break;
             }
 
@@ -376,7 +377,7 @@ class LeadRelatedDataHelpers
 
         }  
         
-        Log::info('getBusinessRoleRecordType ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts]);
+        Log::info('getBusinessRoleRecordType ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts, 'record_type' => $record_type]);
 
         return self::getRecordTypeId('Role__c', $record_type);
 
@@ -836,4 +837,25 @@ class LeadRelatedDataHelpers
         }
     }
 
+    public static function defaultZero($val)
+    {
+        return isset($val) ?: $val = 0;
+
+    }
+
+    public static function getRelatedExternalAccount($role_list, $role_external_id)
+    {
+        foreach ($role_list as $val) {
+
+            if ($val['Role_External_Id__c'] == $role_external_id) {
+
+                return $val['Account__c'];
+
+                
+            }
+        }
+
+        return null;
+
+    }
 }

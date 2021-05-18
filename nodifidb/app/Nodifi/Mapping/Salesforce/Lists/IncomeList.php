@@ -37,11 +37,13 @@ class IncomeList
                     $kind           = $relationships['kind']['data']['id'];
                     $accounts       = array($relationships['businesses']['data'], $relationships['people']['data']);
 
+                    $type = !empty($relationships['businesses']['data']) ? 'businesses' : 'people';
+                 
                     if (!empty($relationships['address']['data'])) {
                         $address_id  = $relationships['address']['data']['id'];
                     }
 
-                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts);
+                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
                     
                     $this->count++;
             }
@@ -70,12 +72,11 @@ class IncomeList
 
     }
 
-    private function getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts)
+    private function getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type)
     {
 
         $relatedRole = $this->getRelatedRole($accounts);
         $sf_address_id = Helpers::getRelatedAddress($address_id, $this->address_list);
-
 
         list($parent_kind, $child_kind) = Helpers::getParentChildKind('Income', $kind);
         $mostParent = Helpers::getMostParentKindName('Income', $kind);
@@ -89,8 +90,9 @@ class IncomeList
             "RecordTypeId"                          =>      Helpers::getRecordTypeId($this->sf_object, $mostParent),
             "Income_Type__c"                        =>      $asset_type,
             "Role__c"                               =>      $relatedRole,
+            "Business_Account__c"                   =>      $type == 'businesses' ? Helpers::getRelatedExternalAccount($this->roleList, $relatedRole) : null,
             "Application1__c"                       =>      "levin-".$this->levin."-Application__c-0",    
-            //"Address__c"                            =>      $sf_address_id,
+            "Business_Address__c"                   =>      $type == 'businesses' ? $sf_address_id : null,
             "Income_Situation__c"                   =>      $attributes['income-situation'] . ' Income',
             "Income_Period__c"                      =>      $attributes['income-period'],
             "Benefit_Amount__c"                     =>      $attributes['benefit-amount'],
