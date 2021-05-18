@@ -10,7 +10,7 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return array(
             [
-                'active_theme_id'    => 1,
+                // 'active_theme_id'    => 1, // don't seed active theme. We want the post-seeded user input value to persist
                 'name'               => 'Loan Market',
                 'slug'               => 'loanmarket',
                 'themes'             => [1,2],
