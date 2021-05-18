@@ -27,11 +27,11 @@ class BoxHelpers
             $folder_items = $boxAPI->getFolderItems($folder_id);
         }
         
-        $applicant_folder = $boxAPI->createFolder("applicant",$folder_id);
-        $child_folder = json_decode($applicant_folder);
-        $child_folder_id = $child_folder->id;
+        $b2c_new_folder = $boxAPI->createFolder("applicant",$folder_id);
+        $b2c_folder = json_decode($b2c_new_folder);
+        $b2c_folder_id = $child_folder->id;
         
-        return array($folder_id, $child_folder_id);
+        return array($folder_id, $b2c_folder_id);
         
     }
     
