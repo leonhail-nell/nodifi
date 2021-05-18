@@ -17,7 +17,7 @@ class ReferenceList
         $this->levin = ApplicationData::$levin;
         $this->addressList = ApplicationData::$address_list;
         $resources = ApplicationData::$resources;
-        $references = $resources['references'];
+        $references = $resources['references'] ?? null;
         
         if(is_array($references)){
             return array_map(function($reference) {
