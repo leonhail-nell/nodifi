@@ -31,7 +31,7 @@ trait BidPDF
 
     public static function getApplicants($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         
         foreach ($people as $person) {
             
@@ -83,7 +83,7 @@ trait BidPDF
     
     public static function getIncomes($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
         $total_income = 0;
         foreach ($people as $key => $person) {
@@ -172,7 +172,7 @@ trait BidPDF
     
     public static function getAssets($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
         $total_asset = 0;
         foreach ($people as $person) {
@@ -206,7 +206,7 @@ trait BidPDF
     
     public static function getLiabilities($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
         $total_amount_owing = 0;
         $total_credit_limit = 0;
@@ -275,7 +275,7 @@ trait BidPDF
 
     public static function getBorrowerSummary($application)
     {  
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         
         foreach ($people as $person) {
             
@@ -466,7 +466,7 @@ trait BidPDF
     
     public static function getYourBroker($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         
         $return_data = array();
         $clients = array();
