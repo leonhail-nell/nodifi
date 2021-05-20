@@ -114,7 +114,7 @@ class Application extends Model
      */
     public function setMetaDataAttribute($value)
     {
-        $this->attributes['meta_data'] = json_encode($value);
+        $this->attributes['meta_data'] = json_encode(json_encode($value));
     }
 
     /**
