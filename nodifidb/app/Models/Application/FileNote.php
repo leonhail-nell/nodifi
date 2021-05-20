@@ -66,7 +66,7 @@ class FileNote extends Model
     public function getRelated()
     {
         return [
-            'applications' => null,
+            'application' => null,
         ];
     }
 
