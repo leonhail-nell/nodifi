@@ -9,12 +9,22 @@ class SalesforceEventSubscriberNonQueue
 {
     public function sendFileNoteToSalesforce($event) {
 
+        $LOCAL_ENV = config('app.env') == 'local';
+
         $fileNote = $event->fileNote;
 
         $application = $fileNote->application;
+        $sub = $application->sub;
 
-        $objectId = $application->sub->sf_object_id;
-        // $objectId = '00Q2O000001TChQUAW'; // sample only
+        if ( is_null($sub) && !$LOCAL_ENV ) {
+            abort(404, "Application[$application->id] does not have Sub");
+        }
+
+        $objectId = $LOCAL_ENV ? '00Q2O000001TChQUAW' /* sample only */ : $sub->sf_object_id;
+
+        if ( is_null($objectId) && !$LOCAL_ENV ) {
+            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_object_id");
+        }
 
         $fileNoteData = [
             "Lead__c"          => $objectId,
