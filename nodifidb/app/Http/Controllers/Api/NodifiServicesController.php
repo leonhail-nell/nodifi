@@ -16,7 +16,6 @@ class NodifiServicesController extends Controller
         'GreetingService',
         'MappingService',
         'AppConvertService',
-        'SalesforceService',
     ];
 
     public function run(Request $request, $serviceName)
