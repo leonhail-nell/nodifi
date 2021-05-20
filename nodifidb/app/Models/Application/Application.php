@@ -96,6 +96,7 @@ class Application extends Model
             'calculation'    => null,
             'quote'          => null,
             'mappingResults' => 'mapping-results',
+            'messages'       => 'messages',
         ];
     }
 
@@ -298,6 +299,11 @@ class Application extends Model
     public function mappingResults()
     {
         return $this->hasMany('\App\Models\Application\MappingResult');
+    }
+
+    public function messages()
+    {
+        return $this->hasMany('\App\Models\Application\Message');
     }
 
     /**

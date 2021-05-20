@@ -175,7 +175,7 @@ class Adapter extends BaseAdapter
     {
         return $this->hasOne();
     }
-    
+
     protected function mappingResults()
     {
         return $this->hasMany();
@@ -184,5 +184,10 @@ class Adapter extends BaseAdapter
     protected function quote()
     {
         return $this->hasOne();
+    }
+
+    protected function messages()
+    {
+        return $this->hasMany();
     }
 }

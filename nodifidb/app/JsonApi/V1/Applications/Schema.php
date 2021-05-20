@@ -144,6 +144,11 @@ class Schema extends BaseSchema
                     return $resource->mappingResults()->get();
                 },
             ],
+            'messages' => [
+                self::DATA => function () use ($resource) {
+                    return $resource->messages;
+                },
+            ],
         ]);
     }
 }
