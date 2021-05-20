@@ -213,7 +213,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('calculation');
                     $relation->hasOne('quote');
                     $relation->hasMany('mapping-results');
-                    $relation->hasMany('messages');
+                    $relation->hasMany('file-notes');
                 })->middleware('generate.bid', 'invite.applicant');
 
 
@@ -375,7 +375,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('application');
                 });
 
-                $api->resource('messages')->relationships(function ($relation) {
+                $api->resource('file-notes')->relationships(function ($relation) {
                     $relation->hasOne('application');
                 });
             });

@@ -144,9 +144,9 @@ class Schema extends BaseSchema
                     return $resource->mappingResults()->get();
                 },
             ],
-            'messages' => [
+            'file-notes' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->messages;
+                    return $resource->fileNotes;
                 },
             ],
         ]);

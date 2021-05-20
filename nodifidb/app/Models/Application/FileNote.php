@@ -4,7 +4,7 @@ namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Message extends Model
+class FileNote extends Model
 {
     protected $fillable = [
         'sf_comment_body',

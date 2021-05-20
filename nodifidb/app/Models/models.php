@@ -52,7 +52,7 @@ $resources = [
         'softwares'          => ['Software'        ,  null, '45'],
         'mappings'           => ['Mapping'         ,  null, '46'],
         'mapping-results'    => ['MappingResult'   ,  null, '48'],
-        'messages'           => ['Message'         ,  null, '49'],
+        'file-notes'         => ['FileNote'        ,  null, '49'],
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],

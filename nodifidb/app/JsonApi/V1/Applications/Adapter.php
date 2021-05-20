@@ -186,7 +186,7 @@ class Adapter extends BaseAdapter
         return $this->hasOne();
     }
 
-    protected function messages()
+    protected function fileNotes()
     {
         return $this->hasMany();
     }

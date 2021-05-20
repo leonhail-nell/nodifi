@@ -1,6 +1,6 @@
 <?php
 
-$resource = 'messages';
+$resource = 'file-notes';
 
 return array(
 

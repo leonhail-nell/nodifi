@@ -96,7 +96,7 @@ class Application extends Model
             'calculation'    => null,
             'quote'          => null,
             'mappingResults' => 'mapping-results',
-            'messages'       => 'messages',
+            'fileNotes'      => 'file-notes',
         ];
     }
 
@@ -301,9 +301,9 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\MappingResult');
     }
 
-    public function messages()
+    public function fileNotes()
     {
-        return $this->hasMany('\App\Models\Application\Message');
+        return $this->hasMany('\App\Models\Application\FileNote');
     }
 
     /**
