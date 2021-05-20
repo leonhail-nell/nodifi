@@ -20,10 +20,10 @@ class SalesforceDataController extends Controller
         return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
 
     }
-    
+
     public static function fetchLead($data)
     {
-        
+
         if(isset($data['Introducer__c'])){
             $condition = [
                 "FirstName      = '".$data['FirstName']."'",
@@ -44,8 +44,8 @@ class SalesforceDataController extends Controller
                 "Status        != 'Closed'"
             ];
         }
-        
-        
+
+
         $query_input_data = array(
             'object' => 'Lead',
             'fields_list' => [
@@ -102,7 +102,7 @@ class SalesforceDataController extends Controller
         );
 
         return self::tryFetchData($query_input_data);
-        
+
     }
 
     public static function insertABN($attributes)
@@ -172,13 +172,13 @@ class SalesforceDataController extends Controller
         return $salesforce_address_id;
 
     }
-   
+
    public static function fetchAddress($address)
    {
         foreach ($address as $key => $value) {
             ${$key} = $value;
         }
-        
+
         $conditions = [
             ($street_number!=null) ? "Street_Number__c = '$street_number'" : null,
             ($street_name!=null) ? "Street_Name__c = '".str_replace("'","\'",$street_name)."'" : null,
@@ -211,8 +211,8 @@ class SalesforceDataController extends Controller
             'country' => 'Country__c'
         ];
     }
-   
-   
+
+
     public static function getBrokerContactFieldList()
     {
          return [
@@ -243,9 +243,9 @@ class SalesforceDataController extends Controller
 
         return self::tryFetchData($query_input_data);
     }
-    
+
     public static function getReferralCompanyContactFieldList()
-    { 
+    {
         return [
                 'salesforce_id' => 'Id',
 			    'email' => 'Contact_Email1__c',
@@ -264,7 +264,7 @@ class SalesforceDataController extends Controller
                 'sf_relationship_type' => 'Relationship_Type__c'
                 ];
     }
-    
+
     public static function fetchReferralCompanyContactById($sf_object_id)
     {
         $query_input_data = array(
@@ -274,11 +274,11 @@ class SalesforceDataController extends Controller
                 "Id='$sf_object_id'",
             ],
         );
-        
+
         return self::tryFetchData($query_input_data);
-        
+
     }
-    
+
     public static function getPartnerFieldList()
     {
         return [
@@ -313,7 +313,7 @@ class SalesforceDataController extends Controller
         return self::tryFetchData($query_input_data);
 
     }
-    
+
     public function fetchLegalEntityName($partner_id)
     {
 
@@ -327,9 +327,9 @@ class SalesforceDataController extends Controller
 
         return self::tryFetchData($query_input_data);
     }
-    
+
     public static function fetchAccountById($sf_account_name_id) {
-        
+
         $query_input_data = array(
             'object' => 'Account',
             'fields_list' => [
@@ -339,11 +339,11 @@ class SalesforceDataController extends Controller
                 "Id='$sf_account_name_id'",
             ],
         );
-        
+
         return self::tryFetchData($query_input_data);
-        
+
     }
-    
+
     public static function generateQueryString($query_input_data)
     {
         $object = $query_input_data['object'];
@@ -389,7 +389,7 @@ class SalesforceDataController extends Controller
         }
         return $query_string;
     }
-    
+
     public function queryRecords($query_input_data)
     {
         $return_data = [];
@@ -443,11 +443,11 @@ class SalesforceDataController extends Controller
         }
         return $return_data;
     }
-    
+
     public static function tryFetchData($query_input_data)
     {
         $query_string = self::generateQueryString($query_input_data);
-        
+
         try
         {
             $result = Salesforce::Query(sprintf($query_string));
@@ -466,7 +466,7 @@ class SalesforceDataController extends Controller
             return false;
         }
     }
-    
+
     private function getUserInfo()
     {
         $user_data = [];
@@ -487,7 +487,7 @@ class SalesforceDataController extends Controller
         );
 
         $user_data = $this->queryRecords($query_input_data);
-        
+
         foreach($user_data as $key => $user)
         {
             if(!empty($user['firstname']) && !empty($user['lastname']))
@@ -501,18 +501,18 @@ class SalesforceDataController extends Controller
         }
         return $user_data;
     }
-    
+
     private function go($data, $title) {
-	    
+
 	    // if (Auth::user()->hasRole("admin")) {
-		    
+
 		    $title = explode('->', $title);
 	        $title = implode('<span style="color:#22c0f1; font-weight:bold; letter-spacing:-0.15em; display:inline-block; padding:0 5px;">-></span>', $title);
-	       
+
 	        echo '<html><head><link rel="stylesheet" type="text/css" href="'.URL::asset(config('settings.style')).'" /></head>';
-	       
+
 	        echo '<body><div class="container">';
-	        
+
 	        echo '<div class="row">';
 	        echo '<div class="col-xs-12 col-md-8">';
 	        echo '<h3>Salesforce API Test</h3>';
@@ -520,16 +520,16 @@ class SalesforceDataController extends Controller
 	        echo '<br>';
 	        echo "Processing Platform: <strong>".Config("app.processing_platform")."</strong>";
 	        echo '</div>';
-	        
-	        
+
+
 	        echo '<div class="row">';
 	        echo '<div class="col-xs-12 col-md-8">';
-	       
+
 	        echo '<h4><strong>'.$title.'</strong></h4>';
 	        echo '<pre><code style="color:#aaa;">';
 	        echo implode('</span>[<span style="color:black;" >', explode('[', implode('</span>] =><span style="color:#0599d6;">', explode('] =>', print_r($data, true))))).'</span>';
 	        echo '</code></pre>';
-	       
+
 	        echo '</div><div class="col-xs-12 col-md-4">';
 	        echo '<h4><strong>Test Routes</strong></h4>';
 	        echo '<pre><code style="color:#aaa;">';
@@ -540,9 +540,9 @@ class SalesforceDataController extends Controller
 	        echo '</code></pre>';
 	        echo '</div>';
 	        echo '</div></div></div></body></html>';
-		    
+
 		// } else {
-			
+
         // 	dd("Error: authenticated user '".Auth::user()->name."' does not have permissions to access this url");
 		// }
 	}
@@ -576,7 +576,7 @@ class SalesforceDataController extends Controller
 
                 Log::info('Exception Error: No Response From Salesforce (SF Object: ' . $object_api .')', ['Data ' => $data_array]);
             }
-            
+
         } catch (Exception $e) {
 
                 Log::info('Exception Error: Create Salesforce Data Error (SF Object: ' . $object_api . ')' . $e->getMessage(), ['Data ' => $data_array]);
@@ -584,5 +584,25 @@ class SalesforceDataController extends Controller
 
     }
 
+    public static function fetchConvertedOpportunity($lead_id)
+    {
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'converted_opp_id' => 'ConvertedOpportunityId'
+            ],
+            'conditions' => [
+                "Id = '". $lead_id."'",
+                "ConvertedOpportunityId != null"
+            ],
+        );
 
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->ConvertedOpportunityId;
+        }
+
+        return null;
+    }
 }

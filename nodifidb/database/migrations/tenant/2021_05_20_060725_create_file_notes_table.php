@@ -16,17 +16,17 @@ class CreateFileNotesTable extends Migration
         Schema::create('file_notes', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedInteger('application_id');
-            $table->text('sf_comment_body')->nullabe();
-            $table->string('sf_file_note')->nullabe();
-            $table->string('sf_lead')->nullabe();
-            $table->string('sf_opportunity')->nullabe();
-            $table->tinyInteger('sf_is_published')->nullabe();
-            $table->dateTime('sf_created_date')->nullabe();
-            $table->dateTime('sf_last_modified_date')->nullabe();
-            $table->string('sf_created_by')->nullabe();
-            $table->string('sf_creator_name')->nullabe();
-            $table->string('sf_last_modified_by')->nullabe();
-            $table->string('sf_last_modified_by_name')->nullabe();
+            $table->text('sf_comment_body')->nullable();
+            $table->string('sf_file_note')->nullable();
+            $table->string('sf_lead')->nullable();
+            $table->string('sf_opportunity')->nullable();
+            $table->tinyInteger('sf_is_published')->nullable();
+            $table->dateTime('sf_created_date')->nullable();
+            $table->dateTime('sf_last_modified_date')->nullable();
+            $table->string('sf_created_by')->nullable();
+            $table->string('sf_creator_name')->nullable();
+            $table->string('sf_last_modified_by')->nullable();
+            $table->string('sf_last_modified_by_name')->nullable();
             $table->timestamps();
 
             $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
