@@ -79,14 +79,13 @@ class SalesforceFlowCompleted implements ShouldQueue
             if(empty($lead)){
                 
                 $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
-                Log::info('Created Lead in Salesforce ' . $sf_object_id);
+                Log::info('Created Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_object_id);
 
                 // $sf_object_id = "00Q2O000001TChQUAW";
 
                 if ($sf_object_id) {
 
                     $feSubmissionData = $this->getFrontendSubmissionMapping($sf_object_id);
-
                     $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application_id);
                     Log::info('Created FE Submission Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_fe_submission_id);
 
@@ -139,15 +138,15 @@ class SalesforceFlowCompleted implements ShouldQueue
             "Channel__c"                =>      Helpers::getChannel(),
             "FE_Integration_Error__c"   =>      empty($sf_object_id) ? true : false,
             "GUID__c"                   =>      $this->application->guid,
-            "FB_Utm_Campaign__c"        =>      is_array($this->unbounce) ? $this->unbounce['utm-campaign'] : null,
-            "FB_Utm_Content__c"         =>      is_array($this->unbounce) ? $this->unbounce['utm-content'] : null,
-            "FB_Utm_Medium__c"          =>      is_array($this->unbounce) ? $this->unbounce['utm-medium'] : null,
-            "FB_Utm_Source__c"          =>      is_array($this->unbounce) ? $this->unbounce['utm-source'] : null,
-            "FE_Cookie_User_Id__c"      =>      is_array($this->unbounce) ? $this->unbounce['cookie-user_id'] : null,
-            "FE_Form__c"                =>      is_array($this->unbounce) ? $this->unbounce['form'] : null,
-            "FE_Form_Location__c"       =>      is_array($this->unbounce) ? $this->unbounce['form-location'] : null,
-            "FE_GCLID__c"               =>      is_array($this->unbounce) ? $this->unbounce['gclid'] : null,
-            "IP_Address__c"             =>      is_array($this->unbounce) ? $this->unbounce['ip_address'] : null,
+            "FB_Utm_Campaign__c"        =>      $this->unbounce['utm-campaign'] ?? null,
+            "FB_Utm_Content__c"         =>      $this->unbounce['utm-content'] ?? null,
+            "FB_Utm_Medium__c"          =>      $this->unbounce['utm-medium'] ?? null,
+            "FB_Utm_Source__c"          =>      $this->unbounce['utm-source'] ?? null,
+            "FE_Cookie_User_Id__c"      =>      $this->unbounce['cookie-user_id'] ?? null,
+            "FE_Form__c"                =>      $this->unbounce['form'] ?? null,
+            "FE_Form_Location__c"       =>      $this->unbounce['form-location'] ?? null,
+            "FE_GCLID__c"               =>      $this->unbounce['gclid'] ?? null,
+            "IP_Address__c"             =>      $this->unbounce['ip_address'] ?? null,
             "Frontend_Record_ID__c"     =>      $this->application->id,
             "Frontend_Created_At__c"     =>     $created_at ?? null,
             "Frontend_Updated_At__c"     =>     $updated_at ?? null,
