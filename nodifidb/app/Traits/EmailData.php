@@ -68,12 +68,9 @@ trait EmailData
 
     public function getInviteApplicantEmailBody($data)
     {
-        $domain = tenant()->domains;
         $url = (empty($data->url)) ? config('app.web_url') : $data->url;
-        $tenant = explode('.', array_pop($domain))[0];
         $application = $data->application;
         $user = $data->user;
-        $group = $application->group->slug;
 
         $reset = new ResetPasswordController();
         $token = $reset->generatePasswordResetToken($user->email);
@@ -119,12 +116,9 @@ trait EmailData
 
     public function getWelcomeEmailBody() {
 
-        $tenant = explode(".", tenant()->domains[0])[0];
-        $domain = config('app.env') == 'local' ? config('tenancy.central_domain') : 'nodifi.cloud';
-
         return [
-            'tenant' => $tenant,
-            'url'    => "https://$tenant.$domain",
+            'tenant' => getCurrentTenant(),
+            'url'    => getNodifiCloudUrl(),
         ];
     }
 
