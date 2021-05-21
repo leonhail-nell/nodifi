@@ -221,8 +221,8 @@ class Person extends Model
     public function isPrimaryApplicant()
     {
         $part = $this->parentParts()->where('priority', 1)->first(); // added where clause to look for priority 1
-        if (!$part) { // added checking if part is existing or not
-            return null;
+        if (!$part) { // added checking if part is existing
+            return false;
         }
         $kind = $part->kind()->first();
 
@@ -232,6 +232,9 @@ class Person extends Model
     public function isNonBorrorwer()
     {
         $part = $this->parentParts()->first();
+        if (!$part) { // added checking if part is existing
+            return false;
+        }
         $kind = $part->kind()->first();
 
         return $kind->name == "Non-Borrowing Spouse";
