@@ -15,6 +15,7 @@ class UpdateSubsTable extends Migration
     {
         Schema::table('subs', function (Blueprint $table) {
             $table->date('closed_date')->after('approval_date')->nullable();
+            $table->string('sf_opportunity_id', 255)->after('sf_object_id')->nullable();
             $table->string('payment_terms', 255)->after('requested_payment_frequency')->nullable();
             $table->string('unsecured_loan_reason', 255)->after('payment_terms')->nullable();
             $table->decimal('total_bank_fees', 10, 2)->after('total_amount_financed')->nullable();
@@ -30,6 +31,7 @@ class UpdateSubsTable extends Migration
             
             $table->decimal('balloon', 10, 2)->nullable()->change();
             
+            $table->renameColumn('sf_object_id', 'sf_lead_id');
             $table->renameColumn('account_name', 'primary_applicant_name');
             $table->renameColumn('case_created_date', 'application_created_date');
             $table->renameColumn('case_number', 'application_number');

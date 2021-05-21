@@ -21,76 +21,23 @@ class SalesforceDataController extends Controller
 
     }
     
-    public static function fetchApplication($app_id)
+    public static function fetchConvertedOpportunityId($lead_id)
     {
         $query_input_data = array(
-            'object' => 'Application__c',
+            'object' => 'Lead',
             'fields_list' => [
-                'total_assets' => 'Comb_Total_Assets__c',
-                'total_expenses' => 'Comb_Total_Expenses__c',
-                'total_income' => 'Comb_Total_Income__c',
-                'total_liabilities' => 'Comb_Total_Liabilities_limits__c',
-                'total_net_position' => 'Comb_Total_Net_Position__c',
-                'total_surplus' => 'Comb_Total_Surplus__c'
+                'converted_opp_id' => 'ConvertedOpportunityId'
             ],
-            'Id' => $application_id,
+            'conditions' => [
+                "Id = '". $lead_id."'",
+                "ConvertedOpportunityId != null"
+            ],
         );
 
         $result = self::tryFetchData($query_input_data);
 
         if($result) {
-           return $result[0]->Id;
-        }
-
-        return null;
-    }
-    
-    public static function fetchOpportunity($opp_id)
-    {
-        $query_input_data = array(
-            'object' => 'Opportunity',
-            'fields_list' => [
-                'primary_applicant_name'    => 'Applicant__c',
-                'application_type'          => 'Application_Record_Type__c',
-                'approval_conditions'       => 'Approval_Conditions__c',
-                'approval_date'             => 'Approval_Date__c',
-                'balloon'                   => 'Balloon__c',
-                'base_rate'                 => 'Base_Rate__c',
-                'brokerage_inc_gst'         => 'Brokerage_Inc_gst__c',
-                'closed_date'               => 'Opportunity_Closed_Date__c',
-                'created_at'                => 'CreatedById',
-                'id'                        => 'Id',
-                'updated_at'                => 'LastModifiedById',
-                'application_created_date'  => 'Lead_Creation_Date__c',
-                'lender'                    => 'Lender__c',
-                'loan_product'              => 'Loan_Product__c',
-                'loan_rate'                 => 'Loan_Rate__c',
-                'loan_reference'            => 'Loan_Reference__c',
-                'loan_term'                 => 'Loan_Term__c',
-                'application_number'        => 'Name',
-                'origination_fee'           => 'Origination_Fee__c',
-                'credit_officer_name'       => 'Owner_Name__c',
-                'payment_frequency'         => 'Payment_Frequency__c',
-                'payment_terms'             => 'Payment_Terms__c',
-                'unsecured_loan_reason'     => 'Personal_Loan_Reason__c',
-                'regular_monthly_payment'   => 'Regular_Monthly_Payment_inc_AFK__c',
-                'required_loan_amount'      => 'Required_Loan_Amount__c',
-                'sale_type'                 => 'Sale_Type__c',
-                'settlement_date'           => 'Settlement_Date__c',
-                'settlement_office_name'    => 'Settlement_Officer__c',
-                'settlement_docs_req'       => 'Settlement_Required_Documents__c',
-                'status'                    => 'StageName',
-                'stage'                     => 'Sub_Stage__c',
-                'total_amount_financed'     => 'Total_Amount_Financed__c',
-                'total_bank_fees'           => 'Total_Bank_Fees__c'
-            ],
-            'Id' => $opp_id,
-        );
-
-        $result = self::tryFetchData($query_input_data);
-
-        if($result) {
-           return $result[0]->Id;
+           return $result[0]->ConvertedOpportunityId;
         }
 
         return null;

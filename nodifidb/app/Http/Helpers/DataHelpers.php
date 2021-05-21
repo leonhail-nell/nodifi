@@ -2,6 +2,8 @@
 
 namespace App\Http\Helpers;
 
+use Carbon\Carbon;
+
 class DataHelpers
 {
     public static function maxString($maxLength, $string)
@@ -214,6 +216,13 @@ class DataHelpers
         }
 
         return $new_array;
+
+    }
+    
+    public static function parseDateFormat($date,$format='Y-m-d H:i:s')
+    {
+        $date = Carbon::parse(strtotime($date))->format($format);
+        return $date;
 
     }
 

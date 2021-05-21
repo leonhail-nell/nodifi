@@ -87,7 +87,7 @@ class SalesforceFlowCompleted implements ShouldQueue
                 }
 
                 $subs = $this->application->sub()->first();
-                $subs->sf_object_id = $sf_object_id;
+                $subs->sf_lead_id = $sf_object_id;
                 $subs->save();
                 Log::info('Created Sub Record. Subs ID: ' . $subs->id.', SF Object ID: '.$sf_object_id);
                 
