@@ -56,3 +56,25 @@ if (! function_exists('getMiddlewareData'))
         return config("middleware.$middleware.$property");
     }
 }
+
+if (! function_exists('getCurrentTenant'))
+{
+    function getCurrentTenant() {
+
+        $domain = collect(tenancy()->getTenant('domains'))->first();
+
+        return collect(explode('.', $domain))->first();
+    }
+}
+
+if (! function_exists('getNodifiCloudUrl'))
+{
+    function getNodifiCloudUrl()
+    {
+        $protocol = config('app.nodifi_cloud_protocol');
+        $tenant = getCurrentTenant();
+        $domain = config('app.nodifi_cloud_domain');
+
+        return "$protocol://$tenant.$domain";
+    }
+}
