@@ -9,6 +9,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use Illuminate\Support\Facades\Auth;
 
 use App\Http\Controllers\SalesforceDataController;
 
@@ -148,14 +149,14 @@ class SalesforceFlowCompleted implements ShouldQueue
             "FE_GCLID__c"               =>      $this->unbounce['gclid'] ?? null,
             "IP_Address__c"             =>      $this->unbounce['ip_address'] ?? null,
             "Frontend_Record_ID__c"     =>      $this->application->id,
-            "Frontend_Created_At__c"     =>     $created_at ?? null,
-            "Frontend_Updated_At__c"     =>     $updated_at ?? null,
+            "Frontend_Created_At__c"    =>      $created_at ?? null,
+            "Frontend_Updated_At__c"    =>      $updated_at ?? null,
             "Lead__c"                   =>      $sf_object_id ?? null,
             "OwnerId"                   =>      "0056F000005zVKZQA2",
             "RecordTypeId"              =>      "0126F000000vOIVQA2",
             "Lead_Form_Name__c"         =>      $this->leads[0]->form ?? null,
             "Lead_Form_Version__c"      =>      $this->leads[0]->form_version ?? null,
-            "NV2_User_ID__c"            =>      $this->application->creator,
+            "NV2_User_ID__c"            =>      (!empty(Auth::user())) ? Auth::user()->id : null,
             "NV2_Application_ID__c"     =>      $this->application->id,
             "NV2_Flow_ID__c"            =>      $this->flow->id,
             "NV2_Flow_Name__c"          =>      $this->flow->slug,
