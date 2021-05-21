@@ -23,6 +23,8 @@ class IncomeList
         $this->calculations = $resources['calculations'];
         $this->loans = $resources['loans'];
         $this->address_list = ApplicationData::$address_list;
+
+      
         $this->fo_resource = ['assets','expenses','liabilities'];
         $incomes = isset($resources['incomes']) ? $resources['incomes'] : null;
         
@@ -47,6 +49,7 @@ class IncomeList
                     
                     $this->count++;
             }
+
 
             return $incomeList;
             
@@ -92,7 +95,7 @@ class IncomeList
             "Role__c"                               =>      $relatedRole,
             "Business_Account__c"                   =>      $type == 'businesses' ? Helpers::getRelatedExternalAccount($this->roleList, $relatedRole) : null,
             "Application1__c"                       =>      "levin-".$this->levin."-Application__c-0",    
-            "Business_Address__c"                   =>      $type == 'businesses' ? $sf_address_id : null,
+            "Business_Address__c"                   =>      ($asset_type == 'Self-Employed') ? $sf_address_id : null,
             "Income_Situation__c"                   =>      $attributes['income-situation'] . ' Income',
             "Income_Period__c"                      =>      $attributes['income-period'],
             "Benefit_Amount__c"                     =>      $attributes['benefit-amount'],
