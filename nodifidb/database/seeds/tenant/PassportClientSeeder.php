@@ -15,6 +15,7 @@ abstract class PassportClientSeeder extends Seeder
         'jitterbit',
         'salesforce',
         'process-pga-shared-com-au',
+        'postman',
     ];
 
     protected $redirect = 'http://localhost';

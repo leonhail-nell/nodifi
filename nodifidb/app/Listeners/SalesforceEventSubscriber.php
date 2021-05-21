@@ -21,12 +21,16 @@ class SalesforceEventSubscriber implements ShouldQueue
     {
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
+
+        if ($flow->tags()->where('name', 'invite')->exists()) return;
+
+        $flow = $flowStatus->flow;
         $application = $flowStatus->application;
 
         Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
-        
+
         $mapping_ids = (strpos($flow->slug, 'flow-5') !== false) ? ['1-1','1-3','1-4'] : ['1-1','1-2'];
-        $mappinggService = new MappingService([$application->id,$mapping_ids]);
+        $mappinggService = new MappingService([$application,$mapping_ids]);
         $mappinggService->runProcess();
 
         /*
@@ -50,7 +54,7 @@ class SalesforceEventSubscriber implements ShouldQueue
         } else {
             dispatch(new JitterbitFlowCompleted($application->id));
         }
-        
+
     }
 
     public function sendLeadCreatedToSalesforce($event)

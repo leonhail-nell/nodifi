@@ -6,12 +6,29 @@ use App\JsonApi\V1\BaseAdapter;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Services\MeService;
+use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'users';
+    protected $meService;
+
+    public function __construct(StandardStrategy $paging) {
+
+        parent::__construct($paging);
+
+        $this->meService = new MeService(Auth::user());
+    }
+
+    protected function filter($query, $filters) {
+
+        parent::filter($query, $filters);
+
+        $this->meService->process('filterMyself', $query)->run();
+    }
 
     protected function creating($user, ResourceObject $resource)
     {

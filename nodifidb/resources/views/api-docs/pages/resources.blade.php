@@ -55,6 +55,13 @@
 				<li>
 			<strong>Include Query</strong><br>
 			Use the <code>include</code> query parameter to include related resources in the response document e.g.<br><code>applications/99?include=loan,assets,people</code> will return a document with the application record (id <code>99</code>) as the primary data and the related loan, assets and people records as the included data. See the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification for more details.
+				<ul>
+					<li style="margin-top:20px;">
+					<strong>Wildcard Include</strong> - all related records can be retrieved using a wildcard e.g. <code>applications/99?include=*</code> will return a document with the application record (id <code>99</code>) as the primary data and all related records as included data.
+					</li>
+				</ul>
+				
+				
 				</li>
 				<li>
 			<strong>Related Resource Endpoint</strong><br>

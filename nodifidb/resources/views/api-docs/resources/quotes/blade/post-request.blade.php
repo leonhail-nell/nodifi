@@ -37,7 +37,8 @@
 	        "client-age" : 40,
 	        "date-of-birth" : "1980-12-25",
 	        "credit-history" : "Paid Infringements",
-	        "previous-bankrupt" : null
+	        "previous-bankrupt" : null,
+	        "customer-discount-rate" : 0
         }
     }
 }

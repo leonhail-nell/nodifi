@@ -91,22 +91,24 @@ class LeadDataList
         //get introducer
         $id = $resources['calculations']['relationships']['application']['data']['id'];
         $application = Application::find($id);
-        
-        if(!empty($application->creator()->first())){
-            $intoducer_email = $application->creator()->first()->email;
-            // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
-            
-            if($intoducer_email != null) {
-                $introducer = Helpers::getIntroducer($intoducer_email);
 
-                if (is_array($introducer)) {
-                    $lead_data += $introducer;
+        if (!empty($application)) {
+
+            if (!empty($application->creator()->first())) {
+                $intoducer_email = $application->creator()->first()->email;
+                // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
+
+                if ($intoducer_email != null) {
+                    $introducer = Helpers::getIntroducer($intoducer_email);
+
+                    if (is_array($introducer)) {
+                        $lead_data += $introducer;
+                    }
                 }
             }
-            
         }
         
-
+       
         // //get broker support
         // $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
         // $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
@@ -126,7 +128,7 @@ class LeadDataList
         $salesforce = new SalesforceDataController();
 
         return [ 
-                'ABN__c'                                =>      isset($attributes['abn-number']) && !empty($attributes['abn-number']) ? $salesforce->insertABN($attributes) : null,
+                // 'ABN__c'                             =>      $attributes['abn-number'],
                 'ACN__c'                                =>      $attributes['acn-number'],
                 'Business_Legal_Name__c'                =>      $attributes['business-legal-name'],
                 'Business_Name__c'                      =>      $attributes['registered-business-name'],
@@ -137,6 +139,7 @@ class LeadDataList
                 'GST_Registered__c'                     =>      $attributes['gst-registered'],
                 'Last_Income_Tax_Return_Available__c'   =>      $attributes['last-tax-return-available'],
                 'Nature_of_Business__c'                 =>      $attributes['nature-of-business'],
+                
 
         ];
 
@@ -147,7 +150,9 @@ class LeadDataList
 
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
-        $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+        // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
+        $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
+        $number_of_dependants = (!empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
 
         return [
 
@@ -156,7 +161,9 @@ class LeadDataList
             'LastName'                                  =>      $attributes['last-name'],
             'MiddleName'                                =>      $attributes['middle-name'],
             'MobilePhone'                               =>      $attributes['mobile-phone'],
-            'Box_Folder_ID__c'                          =>      isset($this->boxes[0]['attributes']['folder']) ? $this->boxes[0]['attributes']['folder'] : null,
+            // 'Box_Folder_ID__c'                          =>      $this->boxes[0]['attributes']['folder'] ?? null,
+            'NOD_Box_Folder_ID_Partner_Facing__c'       =>      $this->boxes[0]['attributes']['folder'] ?? null,
+            'NOD_Box_Folder_ID_Customer_Facing__c'      =>      $this->boxes[0]['attributes']['b2c_folder'] ?? null,
             'Primary_Age_of_Dependants__c'              =>      $attributes['age-of-dependants'],
             'Primary_Bankruptcy_Status__c'              =>      $attributes['bankruptcy-status'],
             'Primary_Birthdate__c'                      =>      $attributes['date-of-birth'],
@@ -166,16 +173,16 @@ class LeadDataList
             'Primary_Location__c'                       =>      $this->setLocation($this->current_address, null),
             'Primary_Gender__c'                         =>      $attributes['gender'],
             'Primary_Marital_Status__c'                 =>      $attributes['marital-status'],
-            'Primary_Number_of_Dependants__c'           =>      $attributes['number-of-dependants'],
+            'Primary_Number_of_Dependants__c'           =>      $number_of_dependants,
             'Primary_Previous_Bankrupt__c'              =>      $attributes['previous-bankrupt'],
             'Primary_Primary_Country_of_Citizenship__c' =>      $attributes['primary-country-of-citizenship'],
             'Primary_Secondary_Country_of_Citizen__c'   =>      $attributes['secondary-country-of-citizenship'],
             'Primary_Visa_Expiry_Date__c'               =>      $visa_expiry_date,
             'Primary_Visa_Sub_Class__c'                 =>      Helpers::getVisa($attributes['visa']),
-            'Primary_Purchase_Asset_Type__c'            =>      isset($this->purchase_list[0]['Asset_Type__c']) ? $this->purchase_list[0]['Asset_Type__c'] : null,
-            'Primary_Purchase_Asset_Sub_Type__c'        =>      isset($this->purchase_list[0]['Asset_Sub_Type__c']) ? $this->purchase_list[0]['Asset_Sub_Type__c'] : null,
-            "Primary_Employment_Start_Date__c"          =>      isset($this->primary_income['attributes']['start-date']) ? $this->primary_income['attributes']['start-date'] : null,
-            "Primary_Employment_Situation__c"           =>      isset($this->primary_income['attributes']['income-situation']) ? $this->primary_income['attributes']['income-situation'] : null,
+            'Primary_Purchase_Asset_Type__c'            =>      $this->purchase_list[0]['Asset_Type__c'] ?? null,
+            'Primary_Purchase_Asset_Sub_Type__c'        =>      $this->purchase_list[0]['Asset_Sub_Type__c'] ?? null,
+            "Primary_Employment_Start_Date__c"          =>      $this->primary_income['attributes']['start-date'] ?? null,
+            "Primary_Employment_Situation__c"           =>      $this->primary_income['attributes']['income-situation'] ?? null,
 
         ];
 
@@ -185,7 +192,9 @@ class LeadDataList
     {
         $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
-        $visa_expiry_date =  date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date']));
+        // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
+        $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
+        $number_of_dependants = (!empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
 
         return [
 
@@ -203,7 +212,7 @@ class LeadDataList
             'Secondary_Location__c'                     =>      $this->setLocation(null, $id, $this->occupancies, $this->addresses),
             'Secondary_Gender__c'                       =>      $attributes['gender'],
             'Secondary_Marital_Status__c'               =>      $attributes['marital-status'],
-            'Secondary_Number_of_Dependants__c'         =>      $attributes['number-of-dependants'],
+            'Secondary_Number_of_Dependants__c'         =>      $number_of_dependants,
             'Secondary_Previous_Bankrupt__c'            =>      $attributes['previous-bankrupt'],
             'Secondary_Primary_Country_of_Citizen__c'   =>      $attributes['primary-country-of-citizenship'],
             'Secondary_Secondary_Country_of_Citiz__c'   =>      $attributes['secondary-country-of-citizenship'],
@@ -218,21 +227,26 @@ class LeadDataList
     public function getLoansLeadMapping()
     {
         $attributes = $this->loans['attributes'];
+        $asset_type = isset($this->purchase_list[0]['Asset_Type__c']) ? $this->purchase_list[0]['Asset_Type__c'] : null;
+        $sub_asset_type = isset($this->purchase_list[0]['Asset_Sub_Type__c']) ? $this->purchase_list[0]['Asset_Sub_Type__c'] : null;
+        $required_loan_amunt = isset($this->purchase_list[0]['Required_Loan_Amount__c']) ? $this->purchase_list[0]['Required_Loan_Amount__c'] : null;
+        $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
+        $loan_type = $this->getLeadLoanType($attributes);
 
         return  [
 
             "Finance_For_Business_Purposes__c"  =>      $attributes['finance-for-business-purposes'],
-            "Loan_Type__c"                      =>      $this->getLeadLoanType($attributes),
+            "Loan_Type__c"                      =>      $loan_type,
             "Bypass_Dupecheck__c"               =>      true,
             "Lead_Application_Type__c"          =>      Helpers::getApplicationType($this->calculations),
-            "Lead_Loan_Amount__c"               =>      $attributes['lead-loan-amount'],
-            "Loan_Purpose__c"                   =>      $attributes['lead-purpose'],
+            "Lead_Loan_Amount__c"               =>      empty($attributes['lead-loan-amount']) ? $required_loan_amunt : $attributes['lead-loan-amount'],
+            "Loan_Purpose__c"                   =>      Helpers::getLeadPurpose($asset_type, $sub_asset_type, $loan_type),
             "Primary_Purchase_Sale_Type__c"     =>      $attributes['sale-type'],
-            "Purchase_Price__c"                 =>      $attributes['sum-purchase-price'],
+            "Purchase_Price__c"                 =>      $purchase_price,
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
             "Channel__c"                        =>      $this->channel,
             "Partition__c"                      =>      $this->partition,
-            "NODIFI_Submission_Type__c"         =>      "Full Application",
+            "NODIFI_Submission_Type__c"         =>      $this->partition == "Nodifi" ? "Full Application": null,
             "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             "Closed_Reason__c"                  =>      null,
             "From_Positive_Path__c"             =>      false,
@@ -242,6 +256,7 @@ class LeadDataList
             "Selected_Path__c"                  =>      "Lead Preliminary Assessment",
             "Stage__c"                          =>      "Open",
             "Status"                            =>      "New",
+            'Inbound_Submission_Comments__c'    =>      $attributes['submission-comments'],
 
         ];
 

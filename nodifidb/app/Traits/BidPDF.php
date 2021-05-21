@@ -31,7 +31,7 @@ trait BidPDF
 
     public static function getApplicants($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         
         foreach ($people as $person) {
             
@@ -83,7 +83,7 @@ trait BidPDF
     
     public static function getIncomes($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
         $total_income = 0;
         foreach ($people as $key => $person) {
@@ -172,7 +172,7 @@ trait BidPDF
     
     public static function getAssets($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
         $total_asset = 0;
         foreach ($people as $person) {
@@ -206,7 +206,7 @@ trait BidPDF
     
     public static function getLiabilities($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         $primaryPerson = $application->primaryApplicant()->first_name;
         $total_amount_owing = 0;
         $total_credit_limit = 0;
@@ -275,7 +275,7 @@ trait BidPDF
 
     public static function getBorrowerSummary($application)
     {  
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         
         foreach ($people as $person) {
             
@@ -466,7 +466,7 @@ trait BidPDF
     
     public static function getYourBroker($application)
     {
-        $people = $application->people()->get();
+        $people = $application->people()->has('parentParts')->get();
         
         $return_data = array();
         $clients = array();
@@ -605,7 +605,7 @@ trait BidPDF
             
         $setup_risk_fees = $bidLender->risk_fee;
         $ppsr_fee = $bidLender->ppsr_fee;
-        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
+        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee);
         $credit_available_after = number_format($bidLender->required_loan_amount,2);
         $monthly_afk = $bidLender->monthly_account_fee;
         $origination_fee = $bidLender->origination_fee;
@@ -638,7 +638,7 @@ trait BidPDF
                             ->first();
             
         $required_loan_amount = number_format($bidLender->required_loan_amount,2);
-        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
+        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee);
         $origination_fee = $bidLender->origination_fee;
         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
         

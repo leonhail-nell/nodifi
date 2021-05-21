@@ -5,7 +5,7 @@
 
 nodifi color pallette:
 
-light blue: #00a2ff
+light blue: #009cde
 purple: #201547
 
 info : ...
@@ -21,8 +21,8 @@ text: #000
     color:white;
 }
 .btn-wrapper.btn-wrapper-primary a {
-    background-color:#00a2ff;
-    border-color: #00a2ff;
+    background-color:#009cde;
+    border-color: #009cde;
 }
 
 

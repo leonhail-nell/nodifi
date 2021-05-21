@@ -95,6 +95,8 @@ class BaseData {
         ['name' => 'StepHeader2'],
         ['name' => 'QuoteResult2'],
         ['name' => 'AppSubmitter2'],
+        ['name' => 'AppBadge1'],
+        ['name' => 'Button1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -130,15 +132,28 @@ class BaseData {
         [ 'side' => 'client', 'name' => 'allPreviousStepsAreValid' ],
     ];
 
+    // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
+    //
+    // Existing ids must not shift (generated via auto increment).
+    // DO NOT insert before or inbetween existing records.
+    // DO NOT remove any records (we may add soft deletes / deactivation flags later)
+
+    const TAGS = [
+        [ 'name' => 'b2b' ],
+        [ 'name' => 'b2c' ],
+        [ 'name' => 'invite' ],
+    ];
+
     static function getConstants()
     {
         return [
-            'components' => SELF::COMPONENTS,
-            'layouts' => SELF::LAYOUTS,
-            'spaces' => SELF::SPACES,
+            'components'    => SELF::COMPONENTS,
+            'layouts'       => SELF::LAYOUTS,
+            'spaces'        => SELF::SPACES,
             'subscriptions' => SELF::SUBSCRIPTIONS,
-            'state-types' => SELF::STATE_TYPES,
-            'method-types' => SELF::METHOD_TYPES,
+            'state-types'   => SELF::STATE_TYPES,
+            'method-types'  => SELF::METHOD_TYPES,
+            'tags'          => SELF::TAGS,
         ];
     }
 

@@ -68,6 +68,7 @@ $resources = [
         'state-types'   => ['StateType'   , 'state_types', null],
         'methods'       => ['Method'      , null, null],
         'method-types'  => ['MethodType'  , 'method_types', null],
+        'tags'          => ['Tag'         , null, null],
     ],
 ];
 

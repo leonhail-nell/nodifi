@@ -66,27 +66,39 @@ class SalesforceFlowCompleted implements ShouldQueue
             $leadDataJSON = json_decode($leadDataJSON,true);
             
             $salesforce = new SalesforceDataController();
-            $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
-            Log::info('Created Lead in Salesforce ' . $sf_object_id);
+            $lead = $salesforce->fetchLead($leadDataJSON);
             
-            if(strpos($this->flow, 'flow-5') !== false){
+            if(empty($lead)){
                 
-                $fileNoteData = [
-                    "Lead__c"          => $sf_object_id,
-                    "Body__c"          => "$fileNoteBody",
-                    "IsPublic__c"      => true,
-                ];
+                $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
+                Log::info('Created Lead in Salesforce ' . $sf_object_id);
                 
-                $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application_id);
-                Log::info('Created File Note in Salesforce ' . $sf_file_note_id);
-            }
+                if(strpos($this->flow, 'flow-5') !== false){
+                    
+                    $fileNoteData = [
+                        "Lead__c"          => $sf_object_id,
+                        "Body__c"          => "$fileNoteBody",
+                        "IsPublic__c"      => true,
+                        "PathNotes__c"     => true,
+                    ];
+                    
+                    $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application_id);
+                    Log::info('Created File Note in Salesforce ' . $sf_file_note_id);
+                }
 
-            $subs = $this->application->sub()->first();
-            $subs->sf_object_id = $sf_object_id;
-            $subs->save();
-            
-            echo "SF Object ID: ".$sf_object_id."</br>\n";
-            echo "Job has been dispatched. </br>\n";
+                $subs = $this->application->sub()->first();
+                $subs->sf_lead_id = $sf_object_id;
+                $subs->save();
+                Log::info('Created Sub Record. Subs ID: ' . $subs->id.', SF Object ID: '.$sf_object_id);
+                
+                echo "SF Object ID: ".$sf_object_id."</br>\n";
+                echo "Job has been dispatched. </br>\n";
+                
+            } else {
+                
+                Log::error('Leads already exist in Salesforce. '.$lead);
+                
+            }
             
         } catch (\Throwable $ex) {
             

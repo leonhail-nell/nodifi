@@ -16,8 +16,9 @@ class PurchaseList
         $this->sf_object = "Purchase__c";
         $this->levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
+        $purchases = isset($resources['purchases']) ? $resources['purchases'] : null;
 
-        if (isset($purchases) && !empty($purchase)) {
+        if (is_array($purchases)) {
 
             return array_map(function ($purchase) {
 
@@ -54,12 +55,12 @@ class PurchaseList
             'Vehicle_Model__c'                          =>          $attributes['model'],
             'Purchase_Price__c'                         =>          $attributes['purchase-price'],
             'Vehicle_Variant__c'                        =>          $attributes['variant'],
-            'Cash_Deposit__c'                           =>          $attributes['cash-deposit'],
-            'Trade_in_Amount__c'                        =>          $attributes['trade-in-amount'],
+            'Cash_Deposit__c'                           =>          Helpers::defaultZero($attributes['cash-deposit']),
+            'Trade_in_Amount__c'                        =>          Helpers::defaultZero($attributes['trade-in-amount']),
             'Trade_In_Description__c'                   =>          $attributes['trade-in-description'],
-            'Payout_Amount__c'                          =>          $attributes['payout-amount'],
+            'Payout_Amount__c'                          =>          Helpers::defaultZero($attributes['payout-amount']),
             'Payout_To__c'                              =>          $attributes['payout-to'],
-            'Required_Loan_Amount__c'                   =>          $attributes['required-loan-amount'],
+            'Required_Loan_Amount__c'                   =>          Helpers::defaultZero($attributes['required-loan-amount']),
             'Description__c'                            =>          $attributes['description'],
             'Condition__c'                              =>          $attributes['condition'],
             'Year_Of_Manufacture__c'                    =>          $attributes['year-of-manufacture'],

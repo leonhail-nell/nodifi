@@ -167,6 +167,10 @@ class LeadRelatedDataHelpers
                 $recordType = "Vehicle - Heavy";
                 break;
                 
+            case "Marine Engine":
+                $recordType = "Marine - Engine";
+                break;
+                
             case "Other Equipment":
                 $recordType = "Other Serial Numbered Asset";
                 break;
@@ -180,6 +184,8 @@ class LeadRelatedDataHelpers
                 
             case "Caravan":
             case "Camper Trailer":
+            case "Horse Float":
+            case "Light Trailer":
                 $recordType   = "Vehicle - Light Trailer";
                 break;
                 
@@ -222,10 +228,9 @@ class LeadRelatedDataHelpers
                 $roles[] = $value['Role_External_Id__c'];
             }
         }
-
         // change the array to semicolon delimited
-        $roles = implode('; ', $roles);
-
+        $roles = implode(';', $roles);
+        
         return $roles;
     }
 
@@ -330,9 +335,9 @@ class LeadRelatedDataHelpers
                 case 'Company':
                     $record_type =  'Partner - Company';
                     break;
-                default:
-                case 'Partner':
+                case 'Trust':
                     $record_type =  'Partner - Trust';
+                default:
                     break;
             }
 
@@ -372,7 +377,7 @@ class LeadRelatedDataHelpers
 
         }  
         
-        Log::info('getBusinessRoleRecordType ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts]);
+        Log::info('getBusinessRoleRecordType ', ['Role ' => $role, 'loan_type ' => $loan_type, 'child_parts ' => $child_parts, 'record_type' => $record_type]);
 
         return self::getRecordTypeId('Role__c', $record_type);
 
@@ -514,7 +519,7 @@ class LeadRelatedDataHelpers
     {
         switch ($channel) {
             case 'OLOANS':
-                return 'Online Loans';
+                return 'Positive';
                 break;
             default:
                 return 'Nodifi';
@@ -602,20 +607,21 @@ class LeadRelatedDataHelpers
 
     public static function getLeadPurpose($asset_type, $asset_sub_type, $loan_type)
     {
+
         if ($asset_type == 'Motor Vehicle') {
             
             $lead_purpose = 'Car Loan';
 
-        }else if ($asset_type == 'Agricultural Machinery' || $asset_type = 'Yellow Goods') {
-
+        }else if ($asset_type == 'Agricultural Machinery' || $asset_type == 'Yellow Goods') {
+        
             $lead_purpose = $asset_type;
 
         }else if ($asset_type == 'Heavy Vehicles') {
-
+       
             $lead_purpose = 'Heavy Vehicle';
 
         }else if ($asset_type == 'Other Equipment') {
-
+        
             $lead_purpose = 'Equipment';
 
         }else if ($asset_type == 'Leisure Goods') {
@@ -629,7 +635,9 @@ class LeadRelatedDataHelpers
                     break;
                 case 'Boat (Trailered)':
                 case 'Boat - Moared':
+                    
                     $lead_purpose = 'Boat';
+
                     break;
                 default:
                     break;
@@ -829,4 +837,25 @@ class LeadRelatedDataHelpers
         }
     }
 
+    public static function defaultZero($val)
+    {
+        return !empty($val) ? $val : 0;
+
+    }
+
+    public static function getRelatedExternalAccount($role_list, $role_external_id)
+    {
+        foreach ($role_list as $val) {
+
+            if ($val['Role_External_Id__c'] == $role_external_id) {
+
+                return $val['Account__c'];
+
+                
+            }
+        }
+
+        return null;
+
+    }
 }

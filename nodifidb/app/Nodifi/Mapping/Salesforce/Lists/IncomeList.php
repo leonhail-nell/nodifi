@@ -5,6 +5,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
+use Illuminate\Support\Facades\Log;
 
 class IncomeList
 {
@@ -22,6 +23,8 @@ class IncomeList
         $this->calculations = $resources['calculations'];
         $this->loans = $resources['loans'];
         $this->address_list = ApplicationData::$address_list;
+
+      
         $this->fo_resource = ['assets','expenses','liabilities'];
         $incomes = isset($resources['incomes']) ? $resources['incomes'] : null;
         
@@ -36,14 +39,17 @@ class IncomeList
                     $kind           = $relationships['kind']['data']['id'];
                     $accounts       = array($relationships['businesses']['data'], $relationships['people']['data']);
 
+                    $type = !empty($relationships['businesses']['data']) ? 'businesses' : 'people';
+                 
                     if (!empty($relationships['address']['data'])) {
                         $address_id  = $relationships['address']['data']['id'];
                     }
 
-                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts);
+                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
                     
                     $this->count++;
             }
+
 
             return $incomeList;
             
@@ -69,12 +75,11 @@ class IncomeList
 
     }
 
-    private function getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts)
+    private function getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type)
     {
 
         $relatedRole = $this->getRelatedRole($accounts);
         $sf_address_id = Helpers::getRelatedAddress($address_id, $this->address_list);
-
 
         list($parent_kind, $child_kind) = Helpers::getParentChildKind('Income', $kind);
         $mostParent = Helpers::getMostParentKindName('Income', $kind);
@@ -88,12 +93,13 @@ class IncomeList
             "RecordTypeId"                          =>      Helpers::getRecordTypeId($this->sf_object, $mostParent),
             "Income_Type__c"                        =>      $asset_type,
             "Role__c"                               =>      $relatedRole,
+            "Business_Account__c"                   =>      $type == 'businesses' ? Helpers::getRelatedExternalAccount($this->roleList, $relatedRole) : null,
             "Application1__c"                       =>      "levin-".$this->levin."-Application__c-0",    
-            //"Address__c"                            =>      $sf_address_id,
+            "Business_Address__c"                   =>      ($asset_type == 'Self-Employed') ? $sf_address_id : null,
             "Income_Situation__c"                   =>      $attributes['income-situation'] . ' Income',
             "Income_Period__c"                      =>      $attributes['income-period'],
             "Benefit_Amount__c"                     =>      $attributes['benefit-amount'],
-            "Lead_Employment_Type__c"               =>      $this->getLeadEmploymentType($kind),
+            "Lead_Employment_Type__c"               =>      $this->getLeadEmploymentType($kind, $attributes['employment-job-status']),
             "ABN_manual__c"                         =>      $attributes['abn'],
             "Additional_Notes__c"                   =>      $attributes['additional-notes'],
             "Bonus_monthly_net__c"                  =>      $attributes['bonus-monthly-net'],
@@ -156,18 +162,40 @@ class IncomeList
         
     }
 
-    private function getLeadEmploymentType($incomeKindId)
+    private function getLeadEmploymentType($incomeKindId, $employment_job_status)
     {
         $loanKindId = $this->loans['relationships']['kind']['data']['id'];
+        $employment_type = "";
 
-        if($loanKindId == "2-5"){
-            if($incomeKindId == "12-28" || $incomeKindId == "12-29")
-                return Helpers::getKindName($this->resource, $incomeKindId);
-            else
-                return "Not Gainfully Employed";
+       if($loanKindId == "2-5"){ // Individual
+            if($incomeKindId == "12-28" || $incomeKindId == "12-29") // PAYG Employment || Self-Employed
+                $employment_type =  Helpers::getKindName($this->resource, $incomeKindId);
         } else {
-            return "Self-Employed";
+            $employment_type = "Self-Employed";
         }
+        
+        if (empty($employment_type)) {
+
+            switch ($employment_job_status) {
+                case 'Full-Time':
+                case 'Part-Time':
+                case 'Casual':
+                case 'Contract':
+                    $employment_type = 'PAYG Employment';
+                    break;
+                case 'Self-Employed - Sole-Trader':
+                case 'Self-Employed - Company':
+                    $employment_type = 'Self-Employed';
+                default:
+                    $employment_type = 'Not Gainfully Employed';
+                    break;
+            }
+
+        }
+
+        Log::info("getLeadEmploymentType " . $employment_type);
+
+        return $employment_type;
         
     }
 

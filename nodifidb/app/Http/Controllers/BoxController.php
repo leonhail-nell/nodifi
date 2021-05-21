@@ -45,16 +45,21 @@ class BoxController extends Controller
         $box_path = "nodifi-cloud/".$domain."/".$org."/applications/".$guid;
         $box_folders = explode("/",$box_path);
         $parent_folder_items = $boxAPI->getFolderItems($parentFolderId);
-        $folder_id = BoxHelpers::createFolderHierarchy($boxAPI,$box_folders,$parent_folder_items,$parentFolderId);
-        $box_token = $boxAPI->get_token();
-        // $folder_id = $parentFolderId;
-        // $box_token = "sampletoken";
-        $iframe_url = config('app.url')."/box/".$folder_id."/".$box_token;
+        list($b2b_folder_id, $b2c_folder_id) = BoxHelpers::createFolderHierarchy($boxAPI,$box_folders,$parent_folder_items,$parentFolderId);
+        
+        $b2b_box_token = $boxAPI->get_token();
+        $b2b_iframe_url = config('app.url')."/box/".$b2b_folder_id."/".$b2b_box_token;
+        
+        $b2c_box_token = $boxAPI->get_token();
+        $b2c_iframe_url = config('app.url')."/box/".$b2c_folder_id."/".$b2c_box_token;
         
         return [
-            "folder" => $folder_id,
-            "token" => $box_token,
-            "iframe_url" => $iframe_url
+            "folder" => $b2b_folder_id,
+            "token" => $b2b_box_token,
+            "iframe_url" => $b2b_iframe_url,
+            "b2c_folder" => $b2c_folder_id,
+            "b2c_token" => $b2c_box_token,
+            "b2c_iframe_url" => $b2c_iframe_url
         ];
        
     } 

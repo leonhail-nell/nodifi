@@ -8,19 +8,22 @@ use App\Nodifi\Mapping\Salesforce\ApplicationData;
 class OpportunityList
 {
 
-    private function getProp($asset_list)
+    private function getProp($asset_list,$residential_situation)
     {
         $has_owner_occupied = false;
         $has_investment_prop = false;
 
         if ($asset_list) {
             foreach ($asset_list as $key => $value) {
-                if ($value['Asset_Type__c'] == 'Owner Occupied') {
-                    $has_owner_occupied = true;
-                }
                 if ($value['Asset_Type__c'] == 'Investment Property') {
                     $has_investment_prop = true;
                 }
+            }
+        }
+        
+        if($residential_situation!=null){
+            if ($residential_situation == 'Mortgage - Owner Occupied' || $residential_situation == 'Own Outright') {
+                $has_owner_occupied = true;
             }
         }
         
@@ -32,10 +35,23 @@ class OpportunityList
     {
         $resources = ApplicationData::$resources;
         $loans = $resources['loans'];
+        $occupancies = ($resources['occupancies']) ?? null;
+        $addresses = ($resources['addresses']) ?? null;
+        
+        if(isset($resources['people'])){
+            $person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
+            $primary_person = $person['id'];
+        } else {
+            $primary_person = null;
+        }
+        
+        list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses, $primary_person);
+        
+        $residential_situation = ($current_occupancy!=null) ? $current_occupancy['residential-situation'] : null;
         
         $attributes = $loans['attributes'];
        
-        list($has_owner_occupied, $has_investment_prop) = $this->getProp($asset_list);
+        list($has_owner_occupied, $has_investment_prop) = $this->getProp($asset_list,$residential_situation);
 
         return [
             "opportunity" => [
@@ -46,7 +62,7 @@ class OpportunityList
                 "Has_Owner_Occupied__c"             =>      $has_owner_occupied,
                 "Required_Loan_Amount__c"           =>      $attributes['lead-loan-amount'],
                 "Hub_Lender_Selected__c"            =>      $attributes['quoted-lender-selected'],
-                "Client_Ideal_Repayment__c"         =>      $attributes['client-ideal-repayment'],
+                "Client_Ideal_Repayment__c"         =>      $attributes['budgeted-payment-amount'],
                 "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
                 "Hub_Term_months__c"                =>      $attributes['quoted-term-months'],
                 "Hub_Monthly_Payments__c"           =>      $attributes['quoted-monthly-payments'],
