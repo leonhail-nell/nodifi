@@ -50,7 +50,7 @@ class SalesforceEventSubscriber implements ShouldQueue
 
 
         if(Config::get('app.processing_platform') == 'salesforce'){
-            dispatch(new SalesforceFlowCompleted($application,$flow->slug));
+            dispatch(new SalesforceFlowCompleted($application,$flow));
         } else {
             dispatch(new JitterbitFlowCompleted($application->id));
         }

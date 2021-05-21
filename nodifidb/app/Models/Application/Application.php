@@ -796,4 +796,14 @@ class Application extends Model
 
         return $query->whereIn('id', array_unique(array_merge($appIds, $guestApps)));
     }
+
+    public function getCreatedAttribute()
+    {
+        return $this->attributes['created_at'];
+    }
+
+    public function getUpdatedAttribute()
+    {
+        return $this->attributes['updated_at'];
+    }
 }

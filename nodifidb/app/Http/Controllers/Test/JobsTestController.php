@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 use App\Models\Application\Application;
+use App\Models\Flex\Flow; 
 
 use App\Jobs\QueueJobTest;
 use App\Jobs\SalesforceFlowCompleted;
@@ -22,6 +23,7 @@ class JobsTestController extends Controller
     public function salesforceFlowCompleted(Request $request)
     {
         $application = Application::find($request->route('app_id'));
-        dispatch(new SalesforceFlowCompleted($application,$request->route('flow')));
+        $flow = Flow::where('slug', $request->route('flow'))->first();
+        dispatch(new SalesforceFlowCompleted($application, $flow));
     }
 }
