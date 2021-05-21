@@ -109,7 +109,7 @@ class EmailEventSubscriber implements ShouldQueue
         }
     }
 
-    public function sendWelcomeUserEmail($event) {
+    public function sendUsersWelcomeEmail($event) {
 
         $userEmail = $event->user->email;
 
@@ -123,7 +123,7 @@ class EmailEventSubscriber implements ShouldQueue
         $email = new EmailController((object) $emailData);
         $email->sendMail();
 
-        Log::info('LISTEN sendWelcomeUserEmail', [ 'sent to: '.$userEmail ]);
+        Log::info('LISTEN sendUsersWelcomeEmail', [ 'sent to: '.$userEmail ]);
     }
 
 
@@ -151,7 +151,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $events->listen(
             UserRegistered::class,
-            self::class . '@sendWelcomeUserEmail'
+            self::class . '@sendUsersWelcomeEmail'
         );
     }
 }
