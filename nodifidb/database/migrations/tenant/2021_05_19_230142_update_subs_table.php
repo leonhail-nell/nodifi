@@ -51,10 +51,11 @@ class UpdateSubsTable extends Migration
     public function down()
     {
         Schema::table('subs', function (Blueprint $table) {
-            $table->dropColumn(['closed_date', 'payment_terms','unsecured_loan_reason','total_bank_fees','purchase_condition','year_of_manufacture','make','model','variant','nvic','purchase_price','deposit','trade_in_value']);
+            $table->dropColumn(['closed_date', 'sf_opportunity_id', 'payment_terms','unsecured_loan_reason','total_bank_fees','purchase_condition','year_of_manufacture','make','model','variant','nvic','purchase_price','deposit','trade_in_value']);
             
             $table->integer('balloon')->nullable()->change();
             
+            $table->renameColumn('sf_lead_id', 'sf_object_id');
             $table->renameColumn('primary_applicant_name', 'account_name');
             $table->renameColumn('application_created_date', 'case_created_date');
             $table->renameColumn('application_number', 'case_number');
