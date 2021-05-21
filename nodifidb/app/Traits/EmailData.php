@@ -123,7 +123,7 @@ trait EmailData
         $domain = config('app.env') == 'local' ? config('tenancy.central_domain') : 'nodifi.cloud';
 
         return [
-            'tenant' => ucfirst($tenant),
+            'tenant' => $tenant,
             'url'    => "https://$tenant.$domain",
         ];
     }
