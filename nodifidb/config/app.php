@@ -80,6 +80,11 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     'web_url' => env('APP_WEB_URL', 'https://nodifi.1nodifi.cloud'),
+    
+    'nodifi_cloud_domain' => env('APP_NODIFI_CLOUD_DOMAIN', '1nodifi.cloud'),
+    
+    'nodifi_cloud_protocol' => env('APP_NODIFI_CLOUD_PROTOCOL', 'https'),
+    
 
     'asset_url' => env('ASSET_URL', null),
 

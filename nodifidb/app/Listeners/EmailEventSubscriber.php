@@ -6,6 +6,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 use App\Events\Application\Invited;
 use App\Events\FlowStatus\Completed as FlowCompleted;
+use App\Events\User\Registered as UserRegistered;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\EmailController;
 use App\Traits\EmailData;
@@ -108,6 +109,23 @@ class EmailEventSubscriber implements ShouldQueue
         }
     }
 
+    public function sendUsersWelcomeEmail($event) {
+
+        $userEmail = $event->user->email;
+
+        $emailData = [
+            'to' => $userEmail,
+            'subject' => "Welcome!",
+            'body' => $this->getWelcomeEmailBody(),
+            'template' => 'emails/templates/users/welcome'
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+
+        Log::info('LISTEN sendUsersWelcomeEmail', [ 'sent to: '.$userEmail ]);
+    }
+
 
     /**
      * Register the listeners for the subscriber.
@@ -129,6 +147,11 @@ class EmailEventSubscriber implements ShouldQueue
         $events->listen(
             FlowCompleted::class,
             self::class . '@sendUsersStaffFlowCompletedByApplicantEmail'
+        );
+
+        $events->listen(
+            UserRegistered::class,
+            self::class . '@sendUsersWelcomeEmail'
         );
     }
 }
