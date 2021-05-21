@@ -117,6 +117,17 @@ trait EmailData
         ];
     }
 
+    public function getWelcomeEmailBody() {
+
+        $tenant = explode(".", tenant()->domains[0])[0];
+        $domain = config('app.env') == 'local' ? config('tenancy.central_domain') : 'nodifi.cloud';
+
+        return [
+            'tenant' => ucfirst($tenant),
+            'url'    => "https://$tenant.$domain",
+        ];
+    }
+
 }
 
 ?>
