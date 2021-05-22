@@ -37,6 +37,20 @@ class QuoteController extends NodifiApiController
         $primaryType = $application->primaryApplicantType();
         $application_type = $application->calculation()->first()->application_type;
 
+        /*
+        * JOY: As discussed with Chris, he temporarily wants to hardcode the values if flow == 'flow-5-5' or 'flow-5-6', requested broker fee $495 and customer rate discount 0.1%
+        * FE Team will set this in the platform on Monday afternoon then I will remove these lines of codes
+        * ProxyHelper line 237 & 251
+        */
+
+        $flow_statuses = $application->flowStatuses->first();
+        $flow = $flow_statuses->flow;
+
+        if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
+
+            $is_unbounce = true;
+        }
+
         foreach ($map_columns as $key => $data) {
 
             $relationship = $data['resource'];
@@ -117,7 +131,7 @@ class QuoteController extends NodifiApiController
             }
             
             if(!empty($resource))
-                $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type);
+                $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce);
 
         }
 
