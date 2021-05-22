@@ -140,6 +140,7 @@ class SalesforceFlowCompleted implements ShouldQueue
             "Channel__c"                =>      Helpers::getChannel(),
             "FE_Integration_Error__c"   =>      empty($sf_object_id) ? true : false,
             "GUID__c"                   =>      $this->application->guid,
+            "IP_Address__c"             =>      $this->unbounce['ip-address'] ?? null,
             "FB_Utm_Campaign__c"        =>      $this->unbounce['utm-campaign'] ?? null,
             "FB_Utm_Content__c"         =>      $this->unbounce['utm-content'] ?? null,
             "FB_Utm_Medium__c"          =>      $this->unbounce['utm-medium'] ?? null,
