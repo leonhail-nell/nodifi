@@ -44,7 +44,7 @@ class SalesforceFlowCompleted implements ShouldQueue
 
         $meta_data = $application->meta_data != null ? json_decode($application->meta_data, TRUE) : null;
         $meta_decode = json_decode($meta_data, TRUE);
-        $this->unbounce = $meta_decode['ol-unbounce'] ?? null;
+        $this->unbounce = $meta_decode['source'] ?? null;
         $this->leads = $this->application->leads;
 
         $mappingResults = $this->application->mappingResults()->get();
