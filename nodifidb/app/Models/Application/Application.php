@@ -98,6 +98,7 @@ class Application extends Model
             'calculation'    => null,
             'quote'          => null,
             'mappingResults' => 'mapping-results',
+            'fileNotes'      => 'file-notes',
         ];
     }
 
@@ -311,6 +312,11 @@ class Application extends Model
     public function mappingResults()
     {
         return $this->hasMany('\App\Models\Application\MappingResult');
+    }
+
+    public function fileNotes()
+    {
+        return $this->hasMany('\App\Models\Application\FileNote');
     }
 
     /**

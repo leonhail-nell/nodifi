@@ -9,7 +9,6 @@ use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\SalesforceFlowCompleted;
 use App\Nodifi\Services\MappingService;
 use Config;
-use App\Models\Application\Sub;
 
 class SalesforceEventSubscriber implements ShouldQueue
 {

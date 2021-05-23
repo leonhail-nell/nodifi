@@ -23,9 +23,9 @@ use Illuminate\Support\Facades\Route;
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
 /*
-	
+
 // DAVE NOTE : Do not use these routes. I've disabled them. They can potentially destroy a tenants entire production data in 1 request. We may reinstate them one day when we apply appropriate precautionary logic. For now. DO NOT USE.
-	
+
 Route::middleware(['internal.only'])->group(function ()
 {
     Route::prefix('tenant/api')->group(function() {
@@ -213,6 +213,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('calculation');
                     $relation->hasOne('quote');
                     $relation->hasMany('mapping-results');
+                    $relation->hasMany('file-notes');
                 })->middleware('generate.bid', 'invite.applicant');
 
 
@@ -371,6 +372,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 });
 
                 $api->resource('leads')->controller('LeadsController')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                });
+
+                $api->resource('file-notes')->relationships(function ($relation) {
                     $relation->hasOne('application');
                 });
             });
