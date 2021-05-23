@@ -20,7 +20,29 @@ class SalesforceDataController extends Controller
         return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
 
     }
+    
+    public static function fetchConvertedOpportunityId($lead_id)
+    {
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'converted_opp_id' => 'ConvertedOpportunityId'
+            ],
+            'conditions' => [
+                "Id = '". $lead_id."'",
+                "ConvertedOpportunityId != null"
+            ],
+        );
 
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->ConvertedOpportunityId;
+        }
+
+        return null;
+    }
+    
     public static function fetchLead($data)
     {
 

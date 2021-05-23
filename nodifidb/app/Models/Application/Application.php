@@ -16,6 +16,7 @@ class Application extends Model
 {
     protected $fillable = [
         'group_id',
+        'meta_data',
         'archived_at',
     ];
 
@@ -48,6 +49,7 @@ class Application extends Model
         'guid'=>'string',
         'group_id' => 'integer',
         'created_by_user_id'=>'integer',
+        'meta_data' => 'string',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
         'archived_at' => 'datetime'
@@ -103,6 +105,17 @@ class Application extends Model
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * Set the application's meta data.
+     *
+     * @param  string  $value
+     * @return void
+     */
+    public function setMetaDataAttribute($value)
+    {
+        $this->attributes['meta_data'] = json_encode(json_encode($value));
     }
 
     /**
@@ -788,5 +801,15 @@ class Application extends Model
         }
 
         return $query->whereIn('id', array_unique(array_merge($appIds, $guestApps)));
+    }
+
+    public function getCreatedAttribute()
+    {
+        return $this->attributes['created_at'];
+    }
+
+    public function getUpdatedAttribute()
+    {
+        return $this->attributes['updated_at'];
     }
 }

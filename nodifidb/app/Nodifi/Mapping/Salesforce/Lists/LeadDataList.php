@@ -163,7 +163,7 @@ class LeadDataList
             'MobilePhone'                               =>      $attributes['mobile-phone'],
             // 'Box_Folder_ID__c'                          =>      $this->boxes[0]['attributes']['folder'] ?? null,
             'NOD_Box_Folder_ID_Partner_Facing__c'       =>      $this->boxes[0]['attributes']['folder'] ?? null,
-            'NOD_Box_Folder_ID_Customer_Facing__c'      =>      $this->boxes[0]['attributes']['b2c_folder'] ?? null,
+            'NOD_Box_Folder_ID_Customer_Facing__c'      =>      $this->boxes[0]['attributes']['b2c-folder'] ?? null,
             'Primary_Age_of_Dependants__c'              =>      $attributes['age-of-dependants'],
             'Primary_Bankruptcy_Status__c'              =>      $attributes['bankruptcy-status'],
             'Primary_Birthdate__c'                      =>      $attributes['date-of-birth'],
