@@ -42,10 +42,10 @@ class QuoteController extends NodifiApiController
         * FE Team will set this in the platform on Monday afternoon then I will remove these lines of codes
         * ProxyHelper line 237 & 251
         */
-
+        
         $flow_statuses = $application->flowStatuses->first();
         $flow = $flow_statuses->flow;
-
+        $is_unbounce = false;
         if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
 
             $is_unbounce = true;
