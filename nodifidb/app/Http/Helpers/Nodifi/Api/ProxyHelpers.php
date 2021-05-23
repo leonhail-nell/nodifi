@@ -158,7 +158,7 @@ class ProxyHelpers
         return (!in_array($column,$exclude));
     }
 
-    public static function getFieldValue($field,$resource,$callFunction,$application_type)
+    public static function getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce = false)
     {
         $value = "";
         $employment_type = "";
@@ -233,7 +233,11 @@ class ProxyHelpers
 
                 case "requested_broker_fee":
 
-                    $value = ($value > 0) ? $value : 2500;
+                    if ($is_unbounce) {
+                        $value = 495;
+                    } else {
+                        $value = ($value > 0) ? $value : 2500;
+                    }
                     
                 break;
 
@@ -243,8 +247,11 @@ class ProxyHelpers
                 
                 case "customer_discount_rate":
 
-                    $value = ($value != null) ? $value : 0;
-    
+                    if ($is_unbounce) {
+                        $value = 1.0;
+                    } else {
+                        $value = ($value != null) ? $value : 0;
+                    }
 
                 break;
 
