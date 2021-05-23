@@ -248,7 +248,7 @@ class ProxyHelpers
                 case "customer_discount_rate":
 
                     if ($is_unbounce) {
-                        $value = 0.1;
+                        $value = 1.0;
                     } else {
                         $value = ($value != null) ? $value : 0;
                     }
