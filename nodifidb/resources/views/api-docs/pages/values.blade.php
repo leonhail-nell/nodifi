@@ -11,13 +11,13 @@
 
 	<div class="item" id="introduction">
 
-		<h3 class="item-title">Values</h3>
+		<h3 class="item-title">Enums</h3>
 
 		<div class="item-content">
 
 			<p>Some fields will only accept values from a predefined list. These are documented below.</p>
 
-			<h3>Mapping</h3>
+			<h3>Enum Fields</h3>
 
 			<p>These tables detail what fields use what value lists.</p>
 
@@ -48,8 +48,40 @@
 					</table>
 				</div>
 			@endforeach
+			
+			<h3>Services Fields</h3>
 
-			<h3>Value Lists</h3>
+			<p>These tables detail what service fields use what value lists.</p>
+			
+			@foreach($data['values']['services-fields'] as $service => $fields)
+				<h4>{{ $service }}</h4>
+					<div class="table-responsive mb-5">
+			    		<table class="table table-striped table-sm">
+						<thead>
+						<tr>
+							<th>Field</th>
+							<th>List</th>
+							<th></th>
+						</tr>
+						</thead>
+						<tbody>
+							@foreach ($fields as $field => $picklist)
+								@php
+									$field = DataHelpers::toKebabCase($field);
+									$mappingList = DataHelpers::toTitleCase($picklist);
+								@endphp
+								<tr>
+									<td><span class="values-mapping-field"><code>{{ $field }}</code></span></td>
+									<td><span class="values-mapping-list">{{ $mappingList }}</span></td>
+									<td><a class="btn btn-tertiary values-mapping-link" href="#value-list-{{$picklist}}">Go to List</a></td>
+								</tr>
+							@endforeach
+						</tbody>
+					</table>
+				</div>
+			@endforeach
+			
+			<h3>Enum Value Lists</h3>
 
 			@foreach($data['values']['picklist'] as $name => $items)
 
