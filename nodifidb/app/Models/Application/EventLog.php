@@ -2,7 +2,9 @@
 
 namespace App\Models\Application;
 
+use App\Events\EventLog\Created;
 use Illuminate\Database\Eloquent\Model;
+use Laravel\Passport\Passport;
 
 class EventLog extends Model
 {
@@ -27,11 +29,6 @@ class EventLog extends Model
 
     ];
 
-    //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
-    protected $dispatchesEvents = [
-        'created' => Created::class,
-    ];
-
     public function getRelated()
     {
         return [
@@ -54,7 +51,7 @@ class EventLog extends Model
 
     public function client()
     {
-        return $this->belongsTo('Laravel\Passport\Client');
+        return $this->belongsTo(Passport::clientModel());
     }
 
     public function users()

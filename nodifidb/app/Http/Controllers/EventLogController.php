@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Application\EventLog;
 use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
@@ -10,7 +9,7 @@ use App\Models\Application\Lead;
 use App\User;
 
 use Illuminate\Support\Facades\Auth;
-
+use Laravel\Passport\Passport;
 
 class EventLogController extends Controller
 {
@@ -47,8 +46,8 @@ class EventLogController extends Controller
     public function store($eventName, $application = null, $flow = null, $user = null)
     {
 /*
-        \Log::info('LISTEN store event_log', 
-        ['event: ' . $eventName, 
+        \Log::info('LISTEN store event_log',
+        ['event: ' . $eventName,
         'application ' . $application,
         'flow '. $flow,
         'user '. $user
@@ -61,7 +60,7 @@ class EventLogController extends Controller
 
         //application
         if (!empty($application)) {
-            
+
             $eventLogs->applications()->associate($application);
         }
 
@@ -72,7 +71,7 @@ class EventLogController extends Controller
             $eventLogs->user_id = $user->id;
 
         }else{
-           
+
             $eventLogs->user_id = (!empty(Auth::user())) ? Auth::user()->id : null;
         }
 
@@ -85,6 +84,13 @@ class EventLogController extends Controller
         //flow_id
         if (!empty($flow)) {
             $flow->eventLogs()->save($eventLogs);
+        }
+
+        // client
+        if ($client = getMiddlewareData('AuthToken', 'auth.client')) {
+
+            $client = Passport::client()->find($client);
+            $eventLogs->client()->associate($client);
         }
 
         $eventLogs->save();
