@@ -144,6 +144,7 @@ class SalesforceFlowCompleted implements ShouldQueue
             "FB_Utm_Content__c"         =>      $this->unbounce['utm-content'] ?? null,
             "FB_Utm_Medium__c"          =>      $this->unbounce['utm-medium'] ?? null,
             "FB_Utm_Source__c"          =>      $this->unbounce['utm-source'] ?? null,
+            "FB_Utm_Term__c"            =>      $this->unbounce['utm-term'] ?? null,
             "FE_Cookie_User_Id__c"      =>      $this->unbounce['cookie-user_id'] ?? null,
             "FE_Form__c"                =>      $this->unbounce['form'] ?? null,
             "FE_Form_Location__c"       =>      $this->unbounce['form-location'] ?? null,
@@ -162,7 +163,7 @@ class SalesforceFlowCompleted implements ShouldQueue
             "NV2_Flow_ID__c"            =>      $this->flow->id,
             "NV2_Flow_Name__c"          =>      $this->flow->slug,
             "NV2_Flow_Description__c"   =>      $this->flow->description,
-            "NV2_Sub_ID__c"             =>      $this->sub->id,
+            "NV2_Sub_ID__c"             =>      $this->sub->id
         ];
 
     }

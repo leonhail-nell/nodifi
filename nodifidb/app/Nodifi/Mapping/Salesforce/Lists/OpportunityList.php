@@ -71,7 +71,7 @@ class OpportunityList
                 "Hub_Balloon__c"                    =>      $attributes['quoted-balloon'],
                 "Hub_Base_Rate__c"                  =>      $attributes['quoted-base-rate'],
                 "Hub_Customer_Rate__c"              =>      $attributes['quoted-customer-rate'],
-                "Hub_Broker_Commission_inc_GST__c"  =>      $attributes['quoted-broker-commission-inc-gst'],
+                "Hub_Broker_Commission_inc_GST__c"  =>      number_format((float) $attributes['quoted-broker-commission-inc-gst'], 2, '.', ''),
                 "Hub_Bank_Fees__c"                  =>      $attributes['quoted-bank-fees'],
                 "Hub_Broker_Fee__c"                 =>      $attributes['quoted-broker-fee'],
                 "Hub_Account_Fee__c"                =>      $attributes['quoted-account-fee'],
@@ -81,8 +81,7 @@ class OpportunityList
                 "Bank_BSB_Number__c"                =>      $attributes['bank-bsb-number'],
                 "Bank_Account_Name__c"              =>      $attributes['bank-account-name'],
                 "Bank_Account_Number__c"            =>      $attributes['bank-account-number'],
-                "Personal_Loan_Reason__c"           =>      $attributes['personal-loan-reason'],
-            
+                "Personal_Loan_Reason__c"           =>      $attributes['personal-loan-reason']
             ]
         ];
     }
