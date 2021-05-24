@@ -49,6 +49,7 @@ class Sub extends Model
         'total_liabilities',
         'total_net_position',
         'settlement_docs_req',
+        'approval_conditions',
         'closed_date',
         'payment_terms',
         'unsecured_loan_reason',
