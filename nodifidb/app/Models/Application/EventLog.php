@@ -8,6 +8,7 @@ class EventLog extends Model
 {
 
     protected $fillable = [
+        'client_id',
         'user_id',
         'application_id',
         'flow_id',
@@ -16,22 +17,29 @@ class EventLog extends Model
     ];
 
     protected $casts = [
-        'id' => 'integer',
-        'user_id' => 'integer',
+        'id'             => 'integer',
+        'client_id'      => 'integer',
+        'user_id'        => 'integer',
         'application_id' => 'integer',
-        'flow_id' => 'integer',
-        'event_id' => 'integer',
-        'ip' => 'string',
+        'flow_id'        => 'integer',
+        'event_id'       => 'integer',
+        'ip'             => 'string',
 
+    ];
+
+    //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
+    protected $dispatchesEvents = [
+        'created' => Created::class,
     ];
 
     public function getRelated()
     {
         return [
-            'users'    => null,
+            'client'          => null,
+            'users'           => null,
             'applications'    => null,
             'flowStatuses'    => null,
-            'event'    => null,
+            'event'           => null,
         ];
     }
 
@@ -43,6 +51,11 @@ class EventLog extends Model
     /**
      * Return users attached
      */
+
+    public function client()
+    {
+        return $this->belongsTo('Laravel\Passport\Client');
+    }
 
     public function users()
     {
