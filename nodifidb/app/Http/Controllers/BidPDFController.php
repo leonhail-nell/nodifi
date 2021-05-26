@@ -90,4 +90,20 @@ class BidPDFController extends Controller
        $bid->save();
  
    }
+   
+   public static function moveExpireFiles()
+   {
+        $host = request()->getHost();
+        $tenant = tenancy()->findByDomain($host);
+        
+        $file_path = "tenant/".$tenant->id."/files/bids";
+        $expire_file_path = "tenant/".$tenant->id."/expired-files/bids";
+        
+        
+        $files = scandir($file_path);
+        
+        dd($files);
+        
+        
+   }
 }
