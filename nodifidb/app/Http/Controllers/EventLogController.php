@@ -47,8 +47,8 @@ class EventLogController extends Controller
     public function store($eventName, $application = null, $flow = null, $user = null)
     {
 /*
-        \Log::info('LISTEN store event_log', 
-        ['event: ' . $eventName, 
+        \Log::info('LISTEN store event_log',
+        ['event: ' . $eventName,
         'application ' . $application,
         'flow '. $flow,
         'user '. $user
@@ -61,7 +61,7 @@ class EventLogController extends Controller
 
         //application
         if (!empty($application)) {
-            
+
             $eventLogs->applications()->associate($application);
         }
 
@@ -72,7 +72,7 @@ class EventLogController extends Controller
             $eventLogs->user_id = $user->id;
 
         }else{
-           
+
             $eventLogs->user_id = (!empty(Auth::user())) ? Auth::user()->id : null;
         }
 
@@ -80,7 +80,7 @@ class EventLogController extends Controller
         $eventLogs->event()->associate($events);
 
         //ip address
-        $eventLogs->ip = \Request::ip();
+        $eventLogs->ip = \Request::server('REMOTE_ADDR');
 
         //flow_id
         if (!empty($flow)) {
