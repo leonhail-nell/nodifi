@@ -8,6 +8,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
+use App\Http\Controllers\BidPDFController;
+
 class MoveExpireBidFiles implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -29,6 +31,9 @@ class MoveExpireBidFiles implements ShouldQueue
      */
     public function handle()
     {
-        //
+        $date_today = Carbon::now();
+        if($date_today->addSeconds((Config::get('filesystems.bid.expire')*60))->isPast()){
+            BidPDFController::moveExpireFiles();
+        }
     }
 }

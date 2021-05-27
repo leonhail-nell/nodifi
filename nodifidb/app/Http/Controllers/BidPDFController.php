@@ -96,14 +96,68 @@ class BidPDFController extends Controller
         $host = request()->getHost();
         $tenant = tenancy()->findByDomain($host);
         
-        $file_path = "tenant/".$tenant->id."/files/bids";
-        $expire_file_path = "tenant/".$tenant->id."/expired-files/bids";
+        $file_path = base_path("public\\tenant\\".$tenant->id."\\files\\bids");
+        $expire_file_path = base_path("public\\tenant\\".$tenant->id."\\expired-files");
         
+        self::recurseCopy($file_path,$expire_file_path,'bids');
+        self::deleteFiles($file_path);
         
-        $files = scandir($file_path);
-        
-        dd($files);
-        
+        echo "Files has been moved!";
         
    }
+   
+   
+   public static function recurseCopy($src,$dst, $childFolder='') { 
+
+        $dir = opendir($src);
+        
+        if(!file_exists($dst)) 
+            mkdir($dst);
+            
+        file_put_contents($dst.'\\.htaccess',"Deny from all");
+            
+        if ($childFolder!='') {
+            if(!file_exists($dst.'/'.$childFolder))
+                mkdir($dst.'/'.$childFolder);
+                
+            while(false !== ( $file = readdir($dir)) ) { 
+                if (( $file != '.' ) && ( $file != '..' )) { 
+                    if ( is_dir($src . '/' . $file) ) { 
+                        self::recurseCopy($src . '/' . $file,$dst.'/'.$childFolder . '/' . $file); 
+                    } 
+                    else { 
+                        copy($src . '/' . $file, $dst.'/'.$childFolder . '/' . $file);
+                    }  
+                } 
+            }
+        }else{
+            while(false !== ( $file = readdir($dir)) ) { 
+                if (( $file != '.' ) && ( $file != '..' )) { 
+                    if ( is_dir($src . '/' . $file) ) { 
+                        self::recurseCopy($src . '/' . $file,$dst . '/' . $file); 
+                    } 
+                    else { 
+                        copy($src . '/' . $file, $dst . '/' . $file); 
+                    }  
+                } 
+            } 
+        }
+        
+        closedir($dir); 
+    }
+    
+    public static function deleteFiles($target) {
+        if(is_dir($target)){
+            $files = glob( $target . '*', GLOB_MARK ); //GLOB_MARK adds a slash to directories returned
+
+            foreach( $files as $file ){
+                self::deleteFiles( $file );      
+            }
+            if(file_exists($target))
+                rmdir( $target );
+        } elseif(is_file($target)) {
+            unlink( $target );  
+        }
+    }
+       
 }
