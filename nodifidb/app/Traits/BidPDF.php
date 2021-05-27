@@ -494,7 +494,6 @@ trait BidPDF
     {
         $return_data = array();
         $loan = $application->loan()->first();
-        $purchases = $application->purchases()->first();
         $kind = $loan->kind()->first();
         
         if($kind->name == "Individual" && $loan->personal_loan_reason != null){
@@ -502,6 +501,7 @@ trait BidPDF
             $return_data['Immediate Golas and Objectives'] = "Borrow $ ".number_format($loan->lead_loan_amount,2)." for ".$loan->personal_loan_reason.", without any security being provided.";
         } else {
             if($kind->name == "Individual"){
+				$purchases = $application->purchases()->first();
                 $return_data['What are you looking to do?'] = "Obtain a secured loan for personal use";
                 $return_data['Immediate Goals and Objectives'] = "Borrow $ ".number_format($loan->lead_loan_amount,2)." to purchase a ".$purchases->year." ".$purchases->make." ".$purchases->model;
             }
@@ -642,8 +642,13 @@ trait BidPDF
         $origination_fee = $bidLender->origination_fee;
         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
         
-        $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($purchases->purchase_price + $purchases->payout_amount) ,2);
-        $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($purchases->cash_deposit + $purchases->trade_in_amount) ,2);
+        if(!empty($purchases))
+	        $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($purchases->purchase_price + $purchases->payout_amount) ,2);
+	        $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($purchases->cash_deposit + $purchases->trade_in_amount) ,2);
+        } else {
+	        $return_data['Purchase & Payout Amount'] = "$ 0";
+	        $return_data['Deposit & Trade in Amount'] = "$ 0";
+	    }
         $return_data['Required Loan Amount']        = "$ ".$required_loan_amount;
         $return_data['Total Bank Fees']             = "$ ".number_format($total_bank_fees,2);
         $return_data['Origination Fee']             = "$ ".number_format($origination_fee,2);
