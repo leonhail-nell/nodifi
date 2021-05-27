@@ -642,7 +642,7 @@ trait BidPDF
         $origination_fee = $bidLender->origination_fee;
         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
         
-        if(!empty($purchases))
+        if(!empty($purchases)) {
 	        $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($purchases->purchase_price + $purchases->payout_amount) ,2);
 	        $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($purchases->cash_deposit + $purchases->trade_in_amount) ,2);
         } else {
