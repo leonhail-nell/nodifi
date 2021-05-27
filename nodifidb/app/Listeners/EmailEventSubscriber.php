@@ -149,10 +149,17 @@ class EmailEventSubscriber implements ShouldQueue
             self::class . '@sendUsersStaffFlowCompletedByApplicantEmail'
         );
 
+/*
+		// DAVE NOTE - 2021-05-27 : 
+		// I have fixed disabled this, as its being sent during the invite to applicant feature, which is undesired and causing issues with users on PROD.
+		// Once we have fixed this issue (it should not send to invitees, but should when a b2b user is registered) we will re-enable it
+		// Until then, don't register any new users, becasue they will not recieve the welcome email.
+		
         $events->listen(
             UserRegistered::class,
             self::class . '@sendUsersWelcomeEmail'
         );
+*/
     }
 }
 
