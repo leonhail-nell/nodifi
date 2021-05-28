@@ -6,6 +6,7 @@ use Salesforce;
 use Illuminate\Http\Request;
 use App\Http\Helpers\DataHelpers;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 ini_set("soap.wsdl_cache_enabled", 0);
 
@@ -20,7 +21,7 @@ class SalesforceDataController extends Controller
         return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
 
     }
-    
+
     public static function fetchConvertedOpportunityId($lead_id)
     {
         $query_input_data = array(
@@ -42,9 +43,10 @@ class SalesforceDataController extends Controller
 
         return null;
     }
-    
+
     public static function fetchLead($data)
     {
+        $data = self::sanitizeNames($data);
 
         if(isset($data['Introducer__c'])){
             $condition = [
@@ -83,6 +85,19 @@ class SalesforceDataController extends Controller
         }
 
         return null;
+    }
+
+    private static function sanitizeNames($data)
+    {
+		if (Str::contains($data['FirstName'], "'")) {
+            $data['FirstName'] = str_replace("'", "\\'", $data['FirstName']);
+		}
+
+		if (Str::contains($data['LastName'], "'")) {
+            $data['LastName'] = str_replace("'", "\\'", $data['LastName']);
+		}
+
+        return $data;
     }
 
     public static function fetchVisaSubClass($visa)
