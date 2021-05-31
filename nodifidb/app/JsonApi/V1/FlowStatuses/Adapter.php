@@ -32,6 +32,11 @@ class Adapter extends BaseAdapter
 
     protected function created(FlowStatus $flowStatus)
     {
+        if (is_null($flowStatus->highest_step)) {
+            $flowStatus->highest_step = $flowStatus->current_step;
+            $flowStatus->save();
+        }
+
         if ($flowStatus->completed == 1) {
             event(new Completed($flowStatus, $flowStatus->completedEvent()));
         }else{
@@ -42,13 +47,9 @@ class Adapter extends BaseAdapter
 
     protected function updated(FlowStatus $flowStatus)
     {
-        // set the highest step value
-        if (empty($flowStatus->highest_step)) {
+        if ($flowStatus->current_step > $flowStatus->highest_step) {
             $flowStatus->highest_step = $flowStatus->current_step;
-        } else {
-            if ($flowStatus->current_step > $flowStatus->highest_step) {
-                $flowStatus->highest_step = $flowStatus->current_step;
-            }
+            $flowStatus->save();
         }
 
         if ($flowStatus->completed == 1) {
