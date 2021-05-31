@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Processes;
+namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Libraries\Array2XML;
@@ -8,7 +8,7 @@ use App\Nodifi\Service;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 
-class Equifax extends Service {
+class EquifaxService extends Service {
 
     const GENDER_ALIAS = [
         'male' => 'M',
@@ -28,25 +28,31 @@ class Equifax extends Service {
     private $person;
 
     protected $name = 'equifax';
+    protected $allowedActions = ['update'];
 
     protected function runService() {
-        $this->getCreditScore();
+        $response = $this->getCreditScore();
+
+        $this->responseData   = $response['data'];
+        $this->responseStatus = $response['status'];
     }
 
     public function getCreditScore() {
 
         // * Prepare data -------------------------------------------------------------------------------------------------------------------
 
-        $data = $this->data;
+        $data = $this->data();
 
-        if ($this->service->isQueryService()) {
-            $this->person = $data['person'];
+        if ($this->isQueryService()) {
+            $this->person = $data;
 
         }
         else {
 
+            $data = $data['data'];
+
             if ( !array_key_exists('person', $data) ) {
-                abort(400, "Must contain data.params.person attribute.");
+                abort(400, "Must contain data.person attribute.");
             }
 
             $this->person = Resources::getClass('people')::find($data['person']);
@@ -54,31 +60,32 @@ class Equifax extends Service {
             if (is_null($this->person)) {
                 abort(404, "Person [{$data['person']}] not found.");
             }
+        }
 
-            $this->occupancies =  $this->person->occupancies;
+        $this->occupancies =  $this->person->occupancies;
 
-            if (is_null($this->occupancies) ) {
-                abort(400, "Person must have related address record.");
+        if (is_null($this->occupancies) ) {
+            abort(400, "Person must have related address record.");
+        }
+
+        $incomes = $this->person->incomes;
+
+        if ($incomes) {
+
+            $currentIncome = $incomes->where('income_situation', 'Current')->first();
+
+            if ($currentIncome) {
+
+                $this->employerName = $currentIncome->employer_name ?? null;
+
             }
+        }
+        else {
+            abort(400, "Person must have a current income.");
+        }
 
-            $incomes = $this->person->incomes;
-
-            if ($incomes) {
-
-                $currentIncome = $incomes->where('income_situation', 'Current')->first();
-
-                if ($currentIncome) {
-
-                    $this->employerName = $currentIncome->employer_name ?? null;
-
-                }
-            }
-
-            if (is_null($this->employerName) || is_null($incomes)) {
-                abort(400, "Person must have Employer.");
-            }
-
-
+        if ( !isset($this->employerName) ) {
+            abort(400, "Person must have Employer.");
         }
 
         $this->application = $this->person->application;
@@ -93,10 +100,13 @@ class Equifax extends Service {
 
         $comprehensiveScore = $response['vsscore-data']['vsscore']['vsscore-masterscale'] ?? $response;
 
-
-        // TODO: Add CreditReport. Save result to CreditReports.
-
         if (is_numeric($comprehensiveScore)) {
+
+            /**
+             * * -------------------------------------------------------
+             * TODO: Add CreditReport. Save result to CreditReports.
+             * * -------------------------------------------------------
+             */
 
             $this->person->comprehensive_credit_score = $comprehensiveScore;
             $this->person->save();
@@ -107,17 +117,15 @@ class Equifax extends Service {
             );
 
             return [
-                'response' => [
-                    'status' => 200,
-                    'data'   => [
-                        'message' => 'Credit Score Generated!',
-                        'person'  => $this->person->id,
-                        'score'   => $comprehensiveScore,
-                    ]
+                'status' => 200,
+                'data'   => [
+                    'message' => 'Credit Score Generated!',
+                    'person'  => $this->person->id,
+                    'score'   => $comprehensiveScore,
                 ]
             ];
 
-        }else{
+        } else {
 
             Log::debug(
                 "Error. Class Equifax. Application: {$this->application->id} - Person: {$this->person->id}",
@@ -125,17 +133,12 @@ class Equifax extends Service {
             );
 
             return [
-
-                'response' => [
-
-                    'status' => 400,
-                    'data'   => [
-                        'message' => 'Error. Unable to generate a Credit Score.',
-                        'person'  => $this->person->id
-                    ]
+                'status' => 400,
+                'data'   => [
+                    'message' => 'Error. Unable to generate a Credit Score.',
+                    'person'  => $this->person->id
                 ]
             ];
-
         }
 
     }

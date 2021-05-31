@@ -33,7 +33,7 @@ class NodifiServicesController extends Controller
             $service = new $serviceClass($data, false);
 
             if ($service->run()) {
-                return;
+                return response()->json($service->responseData, $service->responseStatus);
             }
         }
 

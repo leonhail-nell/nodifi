@@ -62,6 +62,12 @@ abstract class Service
         'index'  => 'get (index)',
     ];
 
+    public $responseData = [
+        'message' => 'Successful Service call.'
+    ];
+
+    public $responseStatus = 200;
+
     public function __construct($data, $isQueryService = true) {
 
         $this->data = $data;
