@@ -13,7 +13,6 @@ class FlowStatus extends FlexModel
 
     protected $fillable = [
         'current_step',
-        'highest_step',
         'completed'
     ];
 
