@@ -96,6 +96,15 @@ class EquifaxService extends Service {
 
         // * API Call --------------------------------------------------------------------------------------------------------------------------
 
+        if ($this->person->comprehensive_credit_score_source) {
+            return [
+                'status' => 200,
+                'data' => [
+                    'message' => 'Credit Score already exists.',
+                ],
+            ];
+        }
+
         $response = $this->callApi();
 
         $comprehensiveScore = $response['vsscore-data']['vsscore']['vsscore-masterscale'] ?? $response;
@@ -108,6 +117,7 @@ class EquifaxService extends Service {
              * * -------------------------------------------------------
              */
 
+            $this->person->comprehensive_credit_score_source = 'Equifax';
             $this->person->comprehensive_credit_score = $comprehensiveScore;
             $this->person->save();
 
