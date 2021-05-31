@@ -1,0 +1,352 @@
+<?php
+
+namespace App\Nodifi\Processes;
+
+use App\Http\Helpers\JsonApi\Resources;
+use App\Libraries\Array2XML;
+use App\Nodifi\Service;
+use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Log;
+
+class Equifax extends Service {
+
+    const GENDER_ALIAS = [
+        'male' => 'M',
+        'female' => 'F',
+    ];
+
+    const COUNTRY_CODE = [
+        'Australia' => 'AUS',
+    ];
+
+    const OCCUPANCY_SITUATION_ALIAS = [
+        'Current' => 'C',
+        'Previous' => 'P',
+    ];
+
+    private $application;
+    private $person;
+
+    protected $name = 'equifax';
+
+    protected function runService() {
+        $this->getCreditScore();
+    }
+
+    public function getCreditScore() {
+
+        // * Prepare data -------------------------------------------------------------------------------------------------------------------
+
+        $data = $this->data;
+
+        if ($this->service->isQueryService()) {
+            $this->person = $data['person'];
+
+        }
+        else {
+
+            if ( !array_key_exists('person', $data) ) {
+                abort(400, "Must contain data.params.person attribute.");
+            }
+
+            $this->person = Resources::getClass('people')::find($data['person']);
+
+            if (is_null($this->person)) {
+                abort(404, "Person [{$data['person']}] not found.");
+            }
+
+            $this->occupancies =  $this->person->occupancies;
+
+            if (is_null($this->occupancies) ) {
+                abort(400, "Person must have related address record.");
+            }
+
+            $incomes = $this->person->incomes;
+
+            if ($incomes) {
+
+                $currentIncome = $incomes->where('income_situation', 'Current')->first();
+
+                if ($currentIncome) {
+
+                    $this->employerName = $currentIncome->employer_name ?? null;
+
+                }
+            }
+
+            if (is_null($this->employerName) || is_null($incomes)) {
+                abort(400, "Person must have Employer.");
+            }
+
+
+        }
+
+        $this->application = $this->person->application;
+
+        if ( !$this->application->accessible('update') ) {
+            abort(403, "Forbidden Access. [Person: {$this->person->id} - Application: {$this->application->id}]");
+        }
+
+        // * API Call --------------------------------------------------------------------------------------------------------------------------
+
+        $response = $this->callApi();
+
+        $comprehensiveScore = $response['vsscore-data']['vsscore']['vsscore-masterscale'] ?? $response;
+
+
+        // TODO: Add CreditReport. Save result to CreditReports.
+
+        if (is_numeric($comprehensiveScore)) {
+
+            $this->person->comprehensive_credit_score = $comprehensiveScore;
+            $this->person->save();
+
+            Log::debug(
+                "Success. Class Equifax. Application: {$this->application->id} - Person: {$this->person->id}",
+                ['Comprehensive Score ' => $comprehensiveScore]
+            );
+
+            return [
+                'response' => [
+                    'status' => 200,
+                    'data'   => [
+                        'message' => 'Credit Score Generated!',
+                        'person'  => $this->person->id,
+                        'score'   => $comprehensiveScore,
+                    ]
+                ]
+            ];
+
+        }else{
+
+            Log::debug(
+                "Error. Class Equifax. Application: {$this->application->id} - Person: {$this->person->id}",
+                ['Message' => $response]
+            );
+
+            return [
+
+                'response' => [
+
+                    'status' => 400,
+                    'data'   => [
+                        'message' => 'Error. Unable to generate a Credit Score.',
+                        'person'  => $this->person->id
+                    ]
+                ]
+            ];
+
+        }
+
+    }
+
+    private function callApi() {
+
+        // * Prepare payload -------------------------------------------------------------------------------------------------------------------
+
+        $payloadXml = $this->prepareXmlPayload();
+
+        Log::info("Flag. Class Equifax. Application: {$this->application->id} - Person: {$this->person->id}",
+            [ 'Payload ' => $payloadXml ]
+        );
+
+        // * API Call --------------------------------------------------------------------------------------------------------------------------
+
+        if ( !$payloadXml ) {
+
+            Log::info("Error. Class Equifax. No XML Payload for Application: {$this->application->id} - Person: {$this->person->id}");
+            return null;
+        }
+
+        $client = new Client();
+        $url    = config('equifax.score-seeker.url');
+        $request = [
+            'headers' => [
+                'Content-Type' => 'text/xml',
+            ],
+            'body' => $payloadXml,
+        ];
+
+        $response = $client->request('POST', $url, $request);
+        $response = $response->getBody()->getContents();
+        $response = $this->formatXmlResponse($response);
+
+        Log::debug("Equifax->callApi . Application: {$this->application->id} - Person: {$this->person->id}", [ 'Response' => $response ]);
+
+        return $response;
+    }
+
+    private function prepareXmlPayload() {
+
+        $xml = Array2XML::createXML('soapenv:Envelope', $this->xmlPayload())->saveXML();
+        $payload = trim(str_replace('<?xml version="1.0"?>', "", $xml));
+
+        return $payload;
+    }
+
+    private function xmlPayload() {
+
+        $isProduction = config('app.env') == 'production';
+
+        return [
+
+            'soapenv:Header' => [
+
+                    '@attributes' => [
+                        'xmlns:wsa' => 'http://www.w3.org/2005/08/addressing',
+                    ],
+
+                    'wsse:Security' => [
+                            '@attributes' => [
+                            'xmlns:wsse' => 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd',
+                        ],
+                            'wsse:UsernameToken' => [
+                                'wsse:Username' => config('equifax.username'),
+                                'wsse:Password' => config('equifax.password'),
+                            ]
+
+                    ],
+                    'wsa:To'     => 'https://vedaxml.corp.dmz/sys2/soap11/score-seeker-v1-0',
+                    'wsa:Action' => 'http://vedaxml.com/score-seeker/EnquiryRequest'
+            ],
+
+            'soapenv:Body' => [
+
+                'scor:request' => [
+
+                    'scor:enquiry-header' => [
+
+                        'scor:client-reference'        => $isProduction ? $this->application->guid : 'my-ref-101',
+                        'scor:operator-id'             => $isProduction ? '00590000000GR15'        : 'I1N3',
+                        'scor:operator-name'           => $isProduction ? 'Luke Caesar'            : 'Adam Hills',
+                        'scor:permission-type-code'    => $isProduction ? 'AL'                     : 'XY',
+                        'scor:product-data-level-code' => 'C',
+
+                    ],
+
+                    'scor:score-type' => [
+
+                        'scor:behavioural' => [
+                            'scor:requested-scores' => [
+                                'scor:scorecard-id' => $isProduction ? 'EA_2.0_XY_CR_SCSK' : 'EM_2.0_XY_CR_B2C',
+                            ],
+                            'scor:file-access' => [
+                                'scor:file-access-client-reference' => $isProduction ? $this->application->guid : 'SBehRef01',
+                            ]
+                        ]
+                    ],
+
+                    'scor:subject-identity' => [
+
+                        'scor:current-name' => [
+                            'scor:family-name'      =>   $isProduction ? $this->person->last_name  : 'Hunt',
+                            'scor:first-given-name' =>   $isProduction ? $this->person->first_name : 'Matthew',
+                        ],
+
+                        'scor:addresses' => [
+
+                            $isProduction ? $this->addressArr() : $this->testaddressArr()
+
+                        ],
+
+                        'scor:drivers-licence' => [
+                            'scor:number' => $isProduction ? ($this->person->drivers_licence_number ?? null) : '758811G'
+                        ],
+
+                        'scor:gender-code'   => self::GENDER_ALIAS[strtolower($this->person->gender ?? null)] ?? 'U',
+                        'scor:date-of-birth' => $isProduction ? $this->person->date_of_birth : '1970-01-26',
+
+                        'scor:employment'         =>     [
+
+                            'scor:employer' => [
+
+                                '@attributes' => [
+                                    "type" => "C",
+                                ],
+                                "scor:name" => $isProduction ? $this->employerName : "DATA FISH PTY LTD"
+
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    private function formatXmlResponse($response) {
+
+        $clean_xml = preg_replace(
+            "/(<\/?)(\w+):([^>]*>)/",
+            "$1$2$3",
+            $response
+        );
+
+        $xml = new \SimpleXMLElement($clean_xml);
+        $response = json_encode($xml->soapenvBody->vsresponse);
+
+        return json_decode($response, TRUE);
+    }
+
+    private function testaddressArr()
+    {
+
+        return [
+            [
+                [
+                    '@attributes' => [
+                        "type" => "C",
+                    ],
+                    'scor:unit-number'   => '12',
+                    'scor:street-number' => '4',
+                    'scor:street-name'   => 'Hunstman',
+                    'scor:street-type'   => 'CTR',
+                    'scor:suburb'        => 'Pyrmont',
+                    'scor:state'         => 'NSW',
+                    'scor:postcode'      => '2011',
+                    'scor:country-code'  => 'AUS',
+                ]
+            ],
+
+            [
+                [
+                    '@attributes' => [
+                        "type" => "P",
+                    ],
+                    'scor:unit-number'   => '1',
+                    'scor:street-number' => '85',
+                    'scor:street-name'   => 'Walker',
+                    'scor:street-type'   => 'ACCS',
+                    'scor:suburb'        => 'Ultimo',
+                    'scor:state'         => 'NSW',
+                    'scor:postcode'      => '2031',
+                    'scor:country-code'  => 'AUS',
+                ]
+            ],
+        ];
+    }
+
+    private function addressArr()
+    {
+
+        $addreses = [];
+        foreach ($this->occupancies as $key => $value) {
+
+            $address = $value->address;
+
+            $addreses[] = [
+                '@attributes' => [
+                    "type" => self::OCCUPANCY_SITUATION_ALIAS[$value->occupancy_situation ?? null],
+                ],
+                'scor:street-number' => $address->street_number,
+                'scor:street-name'   => $address->street_name,
+                'scor:street-type'   => $address->street_type,
+                'scor:suburb'        => $address->suburb,
+                'scor:state'         => $address->state,
+                'scor:postcode'      => $address->postcode,
+                'scor:country-code'  => self::COUNTRY_CODE[$address->country ?? null],
+            ];
+        }
+
+        return $addreses;
+    }
+}
