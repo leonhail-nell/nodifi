@@ -101,6 +101,8 @@ class EquifaxService extends Service {
                 'status' => 200,
                 'data' => [
                     'message' => 'Credit Score already exists.',
+                    'person' => $this->person->id,
+                    'score' => $this->person->comprehensive_credit_score,
                 ],
             ];
         }
