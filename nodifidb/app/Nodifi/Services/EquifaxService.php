@@ -249,7 +249,7 @@ class EquifaxService extends Service {
 
     private function xmlPayload() {
 
-        $isProduction = config('app.env') == 'production';
+        $isProduction = config('equifax.env') == 'production';
 		
         return [
 
