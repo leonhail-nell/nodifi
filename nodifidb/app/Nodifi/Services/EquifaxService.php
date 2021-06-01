@@ -48,7 +48,54 @@ class EquifaxService extends Service {
 
         }
         else {
-
+			
+			abort(404, "Equifax route service not supported.");
+			
+			/*
+			
+			Dave note: 
+			
+			Route Service disabled for now, as it's not implemented to current design.
+			
+			This route service was implemented to accept a payload like this:
+			
+			{
+			    "data": {
+			        "person-id": "{{person_id}}"
+			    }
+			}
+			
+			We want the route service to accept a standalone payload, that has no dependency on the application/FAM records, more like the quote route service e.g. something like...
+			
+			{
+			    "data": {
+			        "first-name": ...
+			        "last-name": ...
+			        "addresses": [
+				        {
+					        "street-number": ...
+					        "street-name": ...
+							...etc
+				        },
+				        {
+					        "street-number": ...
+					        "street-name": ...
+							...etc
+				        },
+			        ],
+			        ...etc
+			    }
+			}
+			
+			Then Salesforce (and other clients) can use this service as a proxy without having to build application records first.
+			
+			We will do this later though. For now, we will just disable the route service code, and only use the query service.
+			
+			BE CAREFUL WHEN TESTING THIS WHEN WE IMPLEMENT IT LATER, TEST DATA PROVIDED BY EQUIFAX MUST BE USED TO AVOID TESTS DAMAGING REAL PEOPLES CREDIT SCORES AND CHARGING NODIFI PER REQUEST.
+			
+			*/
+			
+/*
             $data = $data['data'];
 
             if ( !array_key_exists('person-id', $data) ) {
@@ -60,6 +107,7 @@ class EquifaxService extends Service {
             if (is_null($this->person)) {
                 abort(404, "Person [{$data['person-id']}] not found.");
             }
+*/
         }
 
         $this->occupancies =  $this->person->occupancies;
