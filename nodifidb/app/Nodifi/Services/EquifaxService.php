@@ -51,14 +51,14 @@ class EquifaxService extends Service {
 
             $data = $data['data'];
 
-            if ( !array_key_exists('person', $data) ) {
-                abort(400, "Must contain data.person attribute.");
+            if ( !array_key_exists('person-id', $data) ) {
+                abort(400, "Must contain data.person-id attribute.");
             }
 
-            $this->person = Resources::getClass('people')::find($data['person']);
+            $this->person = Resources::getClass('people')::find($data['person-id']);
 
             if (is_null($this->person)) {
-                abort(404, "Person [{$data['person']}] not found.");
+                abort(404, "Person [{$data['person-id']}] not found.");
             }
         }
 
@@ -100,8 +100,8 @@ class EquifaxService extends Service {
             return [
                 'status' => 200,
                 'data' => [
-                    'message' => 'Credit Score already exists.',
-                    'person' => $this->person->id,
+                    'message' => "Equifax service did not run. Credit score for person id {$this->person->id} already exists.",
+                    'person-id' => $this->person->id,
                     'score' => $this->person->comprehensive_credit_score,
                 ],
             ];
@@ -131,8 +131,8 @@ class EquifaxService extends Service {
             return [
                 'status' => 200,
                 'data'   => [
-                    'message' => 'Credit Score Generated!',
-                    'person'  => $this->person->id,
+                    'message' 	=> 'Credit Score Generated!',
+                    'person-id'  => $this->person->id,
                     'score'   => $comprehensiveScore,
                 ]
             ];
@@ -148,7 +148,7 @@ class EquifaxService extends Service {
                 'status' => 400,
                 'data'   => [
                     'message' => 'Error. Unable to generate a Credit Score.',
-                    'person'  => $this->person->id
+                    'person-id'  => $this->person->id
                 ]
             ];
         }
@@ -181,7 +181,7 @@ class EquifaxService extends Service {
             ],
             'body' => $payloadXml,
         ];
-
+        
         $response = $client->request('POST', $url, $request);
         $response = $response->getBody()->getContents();
         $response = $this->formatXmlResponse($response);
@@ -202,7 +202,7 @@ class EquifaxService extends Service {
     private function xmlPayload() {
 
         $isProduction = config('app.env') == 'production';
-
+		
         return [
 
             'soapenv:Header' => [
