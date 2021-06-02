@@ -5,9 +5,7 @@ return [
 	
 	/*
 	*
-	* env
-	*
-	* This is the equifax.env, not to be confused with the app.env (we've decoupled them so you can run dev equifix from prod app, or vice versa)
+	* mode
 	* 
 	* values:
 	*
@@ -18,7 +16,7 @@ return [
 	*
 	*/
 	
-    'env' => env('EQUIFAX_ENV', 'development'), 
+    'mode' => env('EQUIFAX_MODE', 'development'), 
 	
     'score-seeker' => [
 
