@@ -20,11 +20,11 @@ class MappingService extends Service
         
         $flowStatus = $application->flowStatuses()->first();
         
-        if($flowStatus->completed){
+        // if($flowStatus->completed){
             $this->map($application, $mapping_ids);
-        } else {
-            abort(400, "Mapping Service cannot be run as the Application has not yet completed.");
-        }
+        // } else {
+        //     abort(400, "Mapping Service cannot be run as the Application has not yet completed.");
+        // }
         
         
     }

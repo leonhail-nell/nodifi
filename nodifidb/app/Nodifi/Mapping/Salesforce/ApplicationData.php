@@ -19,8 +19,8 @@ abstract class ApplicationData extends AuthenticateController
     
     public function __construct($app_id)
     {
-        parent::__construct();
-        $this->apiRouteNOD = 'applications/'.$app_id.'?calculate&include='.implode(',',$this->include_resources);
+        // parent::__construct();
+        // $this->apiRouteNOD = 'applications/'.$app_id.'?calculate&include='.implode(',',$this->include_resources);
         self::$resources = $this->data();
         self::$levin = time();  
     }
@@ -28,14 +28,14 @@ abstract class ApplicationData extends AuthenticateController
     // * get your application data through this function
     private function data() {
         
-        $json = $this->get($this->apiRouteNOD, $this->access_token);
+        // $json = $this->get($this->apiRouteNOD, $this->access_token);
 
         /*
          *  TEMPORARY LOAD THE JSON FILE FROM THE STORAGE 
         */
 
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\full_app.json";
-        // $json = json_decode(file_get_contents($fullPath), true);
+        $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\full-app.json";
+        $json = json_decode(file_get_contents($fullPath), true);
         
         
         foreach ($json['included'] as $key => $value) {

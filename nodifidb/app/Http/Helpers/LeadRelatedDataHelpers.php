@@ -216,6 +216,7 @@ class LeadRelatedDataHelpers
 
         //get the role ids
         $ids = [];
+        $roles = [];
         array_walk_recursive($accounts, function ($item, $key) use (&$ids) {
             if ($key === 'id') {
                 $ids[] = $item;
