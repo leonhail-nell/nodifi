@@ -8,6 +8,7 @@ use App\Nodifi\Service;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 use Carbon;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 class EquifaxService extends Service {
 
@@ -18,6 +19,7 @@ class EquifaxService extends Service {
 
     const COUNTRY_CODE = [
         'Australia' => 'AUS',
+        'New Zealand' => 'NZL',
     ];
 
     const OCCUPANCY_SITUATION_ALIAS = [
@@ -41,6 +43,9 @@ class EquifaxService extends Service {
         'Unsecured' => 'AL',
         'Asset Finance' => 'PF',
     ];
+
+    const CONFIG_PATH_WINDOWS   = 'resources\files\lookup\Equifax';
+    const CONFIG_PATH_LINUX     = 'resources/files/lookup/Equifax';
 
     private $application;
     private $person;
@@ -128,6 +133,11 @@ class EquifaxService extends Service {
             }
 */
         }
+
+        //load street type lookup
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\streettype.json' : self::CONFIG_PATH_LINUX . '/streettype.json';
+        $streetTypePath = base_path($path);
+        $this->streetTypes = json_decode(file_get_contents($streetTypePath), true);
 
         $this->occupancies =  $this->person->occupancies;
 
@@ -273,9 +283,6 @@ class EquifaxService extends Service {
 
         $xml = Array2XML::createXML('soapenv:Envelope', $this->xmlPayload())->saveXML();
         $payload = trim(str_replace('<?xml version="1.0"?>', "", $xml));
-
-        // echo $payload;
-        // die("here");
         return $payload;
     }
 
@@ -442,11 +449,11 @@ class EquifaxService extends Service {
                 ],
                 'scor:street-number' => $address->street_number,
                 'scor:street-name'   => $address->street_name,
-                'scor:street-type'   => $address->street_type,
+                'scor:street-type'   => $this->streetTypes[strtolower($address->street_type) ?? null],
                 'scor:suburb'        => $address->suburb,
                 'scor:state'         => self::STATE_CODE[strtolower($address->state ?? $address->state)] ?? 'OTH',
                 'scor:postcode'      => $address->postcode,
-                'scor:country-code'  => self::COUNTRY_CODE[$address->country ?? null],
+                'scor:country-code'  => self::COUNTRY_CODE[$address->country ?? 'OS'],
             ];
         }
 
