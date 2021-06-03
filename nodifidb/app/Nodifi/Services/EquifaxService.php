@@ -7,6 +7,7 @@ use App\Libraries\Array2XML;
 use App\Nodifi\Service;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
+use Carbon;
 
 class EquifaxService extends Service {
 
@@ -24,6 +25,23 @@ class EquifaxService extends Service {
         'Previous' => 'P',
     ];
 
+    const STATE_CODE = [
+        'new south wales' => 'NSW',
+        'queensland' => 'QLD',
+        'victoria' => 'VIC',
+        'tasmania' => 'TAS',
+        'western australia' => 'WA',
+        'south australia' => 'SA',
+        'new zealand' => 'NZ',
+        'northern territory' => 'NT',
+        'australian capital territory' => 'ACT',
+    ];
+
+    const ACCOUNT_TYPE_CODE = [
+        'Unsecured' => 'AL',
+        'Asset Finance' => 'PF',
+    ];
+
     private $application;
     private $person;
 
@@ -31,6 +49,7 @@ class EquifaxService extends Service {
     protected $allowedActions = ['update'];
 
     protected function runService() {
+
         $response = $this->getCreditScore();
 
         $this->responseData   = $response['data'];
@@ -137,10 +156,21 @@ class EquifaxService extends Service {
         }
 
         $this->application = $this->person->application;
+        $this->loans = $this->application->loan;
+        $this->purchase = $this->application->purchases->first();
 
-        if ( !$this->application->accessible('update') ) {
+        if (!isset($this->loans->loan_type)) {
+            abort(400, "Loan Type is required.");
+        }
+
+        if (isset($this->loans->loan_type) && $this->loans->loan_type == "Property Finance") {
+            abort(400, "Property Finance Loan is not supported of this service.");
+        }
+
+        if (!$this->application->accessible('update')) {
             abort(403, "Forbidden Access. [Person: {$this->person->id} - Application: {$this->application->id}]");
         }
+
 
         // * API Call --------------------------------------------------------------------------------------------------------------------------
 
@@ -244,6 +274,8 @@ class EquifaxService extends Service {
         $xml = Array2XML::createXML('soapenv:Envelope', $this->xmlPayload())->saveXML();
         $payload = trim(str_replace('<?xml version="1.0"?>', "", $xml));
 
+        // echo $payload;
+        // die("here");
         return $payload;
     }
 
@@ -282,19 +314,27 @@ class EquifaxService extends Service {
                         'scor:client-reference'        => $isProduction ? $this->application->guid : 'my-ref-101',
                         'scor:operator-id'             => $isProduction ? '00590000000GR15'        : 'I1N3',
                         'scor:operator-name'           => $isProduction ? 'Luke Caesar'            : 'Adam Hills',
-                        'scor:permission-type-code'    => $isProduction ? 'AL'                     : 'XY',
+                        'scor:permission-type-code'    => 'XY',
                         'scor:product-data-level-code' => 'C',
 
                     ],
 
                     'scor:score-type' => [
 
-                        'scor:behavioural' => [
+                        'scor:what-if' => [
                             'scor:requested-scores' => [
-                                'scor:scorecard-id' => $isProduction ? 'EA_2.0_XY_CR_SCSK' : 'EM_2.0_XY_CR_B2C',
+                                'scor:scorecard-id' => 'EA_2.0_XY_CR_SCSK',
                             ],
-                            'scor:file-access' => [
-                                'scor:file-access-client-reference' => $isProduction ? $this->application->guid : 'SBehRef01',
+                            'scor:enquiry' => [
+                                'scor:account-type-code' => $isProduction ? self::ACCOUNT_TYPE_CODE[$this->loans->loan_type ?? null] : 'PF',
+                                'scor:enquiry-amount' => [
+                                    '@attributes' => [
+                                        "currency-code" => "AUD",
+                                    ], 
+                                    '@value' => $this->purchase->required_loan_amount ?? 0,
+                                ], 
+                                'scor:relationship-code' => 1,
+                                'scor:enquiry-client-reference' => $isProduction ? $this->person->id : 'SBehRef01',
                             ]
                         ]
                     ],
@@ -316,8 +356,8 @@ class EquifaxService extends Service {
                             'scor:number' => $isProduction ? ($this->person->drivers_licence_number ?? null) : '758811G'
                         ],
 
-                        'scor:gender-code'   => self::GENDER_ALIAS[strtolower($this->person->gender ?? null)] ?? 'U',
-                        'scor:date-of-birth' => $isProduction ? $this->person->date_of_birth : '1970-01-26',
+                        'scor:gender-code'   => $isProduction ? self::GENDER_ALIAS[strtolower($this->person->gender ?? null)] ?? 'U' : 'M',
+                        'scor:date-of-birth' => $isProduction ? Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $this->person->date_of_birth)->format('Y-m-d') : '1970-01-26',
 
                         'scor:employment'         =>     [
 
@@ -404,7 +444,7 @@ class EquifaxService extends Service {
                 'scor:street-name'   => $address->street_name,
                 'scor:street-type'   => $address->street_type,
                 'scor:suburb'        => $address->suburb,
-                'scor:state'         => $address->state,
+                'scor:state'         => self::STATE_CODE[strtolower($address->state ?? $address->state)] ?? 'OTH',
                 'scor:postcode'      => $address->postcode,
                 'scor:country-code'  => self::COUNTRY_CODE[$address->country ?? null],
             ];
