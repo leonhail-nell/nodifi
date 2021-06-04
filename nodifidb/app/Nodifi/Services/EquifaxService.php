@@ -41,8 +41,8 @@ class EquifaxService extends Service {
     ];
 
     const ACCOUNT_TYPE_CODE = [
-        'Unsecured' => 'AL',
-        'Asset Finance' => 'PF',
+        'Unsecured' => 'PF',
+        'Asset Finance' => 'AL',
     ];
 
     const CONFIG_PATH_WINDOWS   = 'resources\files\lookup\Equifax';
