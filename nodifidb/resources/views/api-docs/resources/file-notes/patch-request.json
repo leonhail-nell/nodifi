@@ -1,0 +1,17 @@
+{
+    "data": {
+        "type": "file-notes",
+        "id": "1",
+        "attributes": {
+            "sf-comment-body": "Your Message Here"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}
