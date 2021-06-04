@@ -655,6 +655,8 @@ class Application extends Model
             foreach ($this->purchases()->get() as $purchase) {
                 $total_loan_amount += $purchase->required_loan_amount;
             }
+        } else {
+	        $total_loan_amount = $this->loan()->lead_loan_amount;
         }
 
         return $total_loan_amount;
