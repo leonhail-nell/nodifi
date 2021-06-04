@@ -9,6 +9,7 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 use Carbon;
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Nodifi\Services\CalculateService;
 
 class EquifaxService extends Service {
 
@@ -167,6 +168,14 @@ class EquifaxService extends Service {
 
         $this->application = $this->person->application;
         $this->loans = $this->application->loan;
+
+        $calculate = new CalculateService([
+                'resource' => 'applications',
+                'record'   => $this->application,
+        ]);
+
+        $calculate->runService();
+
         $this->calculation = $this->application->calculation;
 
         if (!isset($this->calculation->loan_amount)) {
