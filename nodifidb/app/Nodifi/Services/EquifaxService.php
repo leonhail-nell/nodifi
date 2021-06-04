@@ -167,7 +167,11 @@ class EquifaxService extends Service {
 
         $this->application = $this->person->application;
         $this->loans = $this->application->loan;
-        $this->purchase = $this->application->purchases->first();
+        $this->calculation = $this->application->calculation;
+
+        if (!isset($this->calculation->loan_amount)) {
+            abort(400, "Loan Amount is required.");
+        }
 
         if (!isset($this->loans->loan_type)) {
             abort(400, "Loan Type is required.");
@@ -338,7 +342,7 @@ class EquifaxService extends Service {
                                     '@attributes' => [
                                         "currency-code" => "AUD",
                                     ], 
-                                    '@value' => $this->purchase->required_loan_amount ?? 0,
+                                    '@value' => $this->calculation->loan_amount ?? 0,
                                 ], 
                                 'scor:relationship-code' => 1,
                                 'scor:enquiry-client-reference' => $isProduction ? $this->person->id : 'SBehRef01',
