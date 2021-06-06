@@ -178,7 +178,7 @@ return [
 				'page'           => 'resource-file-notes',
 				'plural'         => "file-notes",
 				'singular'       => "file-note",
-				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
+				'build-examples' => ['post', 'get-all', 'get-one']
 			],
 		],
 
