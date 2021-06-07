@@ -627,20 +627,6 @@ class Application extends Model
         }
     }
 
-    public function loanType()
-    {
-        if ($this->purchases()->doesntExist()) {
-            if ($this->isConsumer()) {
-                return "Unsecured Personal Loan";
-            } else if ($this->isCommercial()) {
-                return "Business Funding";
-            }
-        }
-        return "Asset Finance";
-
-        // ! Note: will add support for property finance in the future
-    }
-
     public function primaryApplicantType()
     {
         return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'people' : 'businesses') :
