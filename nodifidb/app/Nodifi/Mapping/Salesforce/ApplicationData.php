@@ -11,9 +11,9 @@ use Exception;
 abstract class ApplicationData extends AuthenticateController
 {
     
-    public static $levin, $address_list,$resources;
+    public static $levin, $address_list,$resources,$applications;
     
-    private $include_resources = ['parts','loan','businesses','people','references','purchases','assets','liabilities','expenses','incomes','occupancies','addresses','calculation','box'];
+    private $include_resources = ['parts','loan','businesses','people','references','purchases','assets','liabilities','expenses','incomes','occupancies','addresses','calculation','box','leads'];
     
     use APIRequest;
     
@@ -34,9 +34,9 @@ abstract class ApplicationData extends AuthenticateController
          *  TEMPORARY LOAD THE JSON FILE FROM THE STORAGE 
         */
 
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\full-app.json";
-        // $json = json_decode(file_get_contents($fullPath), true);
-        
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\complex-scenario.json";
+        // $json = json_decode(file_get_contents($fullPath), true);        
+        self::$applications = $json['data'];
         
         foreach ($json['included'] as $key => $value) {
 
@@ -61,7 +61,9 @@ abstract class ApplicationData extends AuthenticateController
             }
             
         }
-        
+
+        // dd($resources['leads']);
+
         return $resources;
     }
 

@@ -64,6 +64,16 @@ class MappingsTableSeeder extends Seeder
                 "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceFileNote@map",
                 "description" => "Unbounce Application related data for Nodifi Salesforce."
             ],
+            [
+                "id"          => "1-5",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToCaseData@map",
+                "description" => "Complex Scenario Case data for Nodifi Salesforce."
+            ],
+            [
+                "id"          => "1-6",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToLeadData@map",
+                "description" => "Tick n Flick Application lead data for Nodifi Salesforce."
+            ],
             
 	        // 2-*
 	        // okta-loanmarket
