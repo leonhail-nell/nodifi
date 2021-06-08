@@ -28,13 +28,13 @@ abstract class ApplicationData extends AuthenticateController
     // * get your application data through this function
     private function data() {
         
-        $json = $this->get($this->apiRouteNOD, $this->access_token);
+        // $json = $this->get($this->apiRouteNOD, $this->access_token);
 
         /*
          *  TEMPORARY LOAD THE JSON FILE FROM THE STORAGE 
         */
 
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\full_app.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\full-app.json";
         // $json = json_decode(file_get_contents($fullPath), true);
         
         

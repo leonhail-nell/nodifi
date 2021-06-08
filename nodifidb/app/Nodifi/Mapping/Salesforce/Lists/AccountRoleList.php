@@ -59,14 +59,17 @@ class AccountRoleList
                 $y = 1;
                 $part_key = 0;
                 while($y <= count($relationships['parent-parts']['data']) ) {
+                    
+                    if(!empty($relationships['parent-parts']['data'])){
+                        $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
 
-                    $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
+                        $roleList[] = $this->getRolePeopleMapping($value['id'],$attributes, $role_count, $count, $parent_part);
 
-                    $roleList[] = $this->getRolePeopleMapping($value['id'],$attributes, $role_count, $count, $parent_part);
+                        $role_count++;
 
-                    $role_count++;
-
-                    $part_key++;
+                        $part_key++;
+                    }
+                    
                     $y++; 
                 }
 
@@ -77,15 +80,19 @@ class AccountRoleList
                 $y = 1;
                 $part_key = 0;
                 while ($y <= count($relationships['parent-parts']['data'])) {
+                    
+                    if(!empty($relationships['parent-parts']['data'])){
+                        
+                        $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
+                        $child_part = $relationships['child-parts']['data'];
+                        $kind = $relationships['kind']['data']['id'];
 
-                    $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
-                    $child_part = $relationships['child-parts']['data'];
-                    $kind = $relationships['kind']['data']['id'];
+                        $roleList[] = $this->getRoleBusinessMapping($value['id'], $attributes, $role_count, $count, $parent_part, $child_part, $kind);
 
-                    $roleList[] = $this->getRoleBusinessMapping($value['id'], $attributes, $role_count, $count, $parent_part, $child_part, $kind);
-
-                    $role_count++;
-                    $part_key++;
+                        $role_count++;
+                        $part_key++;
+                    }
+                    
                     $y++;
                 }
             }   
