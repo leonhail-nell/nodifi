@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Log;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\SalesforceFlowCompleted;
 use App\Jobs\Salesforce\TicknFlickCompleted;
+use App\Jobs\Salesforce\ScenarioCompleted;
 use App\Nodifi\Services\MappingService;
 use Config;
 
@@ -67,17 +68,17 @@ class SalesforceEventSubscriber implements ShouldQueue
                 dispatch(new TicknFlickCompleted($lead));
                 //dispatch Jobs/TicknFlickCompleted
                 break;
-            
+
             case 'Scenario':
-                //dispatch Jobs/ScenarioCompleted
+                dispatch(new ScenarioCompleted($lead));
                 break;
-            
+
             default:
                 # code...
                 break;
         }
 
-    
+
     }
 
     /**
