@@ -8,6 +8,7 @@ use App\Events\Lead\Created as LeadCreated;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\SalesforceFlowCompleted;
+use App\Jobs\Salesforce\TicknFlickCompleted;
 use App\Nodifi\Services\MappingService;
 use Config;
 
@@ -63,6 +64,7 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         switch ($lead->form) {
             case 'Tick n Flick':
+                dispatch(new TicknFlickCompleted($lead));
                 //dispatch Jobs/TicknFlickCompleted
                 break;
             
