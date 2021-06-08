@@ -6,12 +6,14 @@ use App\Http\Controllers\Api\Auth\AuthenticateController;
 
 use App\Traits\Nodifi\APIRequest;
 
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+
 use Exception;
 
 abstract class ApplicationData extends AuthenticateController
 {
     
-    public static $levin, $address_list,$resources,$application;
+    public static $levin, $address_list,$resources,$application,$channel,$partition;
     
     private $include_resources = ['parts','loan','businesses','people','references','purchases','assets','liabilities','expenses','incomes','occupancies','addresses','calculation','box','leads'];
     
@@ -34,9 +36,12 @@ abstract class ApplicationData extends AuthenticateController
          *  TEMPORARY LOAD THE JSON FILE FROM THE STORAGE 
         */
 
-        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\complex-scenario.json";
+        // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\ticknflick.json";
         // $json = json_decode(file_get_contents($fullPath), true);        
         self::$application = $json['data'];
+
+        self::$channel = Helpers::getChannel();
+        self::$partition = Helpers::getPartition(self::$channel);
         
         foreach ($json['included'] as $key => $value) {
 

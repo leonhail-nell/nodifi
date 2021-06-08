@@ -74,6 +74,16 @@ class MappingsTableSeeder extends Seeder
                 "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToLeadData@map",
                 "description" => "Tick n Flick Application lead data for Nodifi Salesforce."
             ],
+            [
+                "id"          => "1-7",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToRelatedData@map",
+                "description" => "Tick n Flick Application related data for Nodifi Salesforce."
+            ],
+            [
+                "id"          => "1-8",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\FrontendSubmission@map",
+                "description" => "Frontend Submission for Nodifi Salesforce."
+            ],
             
 	        // 2-*
 	        // okta-loanmarket
