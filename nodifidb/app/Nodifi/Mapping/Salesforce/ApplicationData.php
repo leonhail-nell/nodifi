@@ -11,7 +11,7 @@ use Exception;
 abstract class ApplicationData extends AuthenticateController
 {
     
-    public static $levin, $address_list,$resources,$applications;
+    public static $levin, $address_list,$resources,$application;
     
     private $include_resources = ['parts','loan','businesses','people','references','purchases','assets','liabilities','expenses','incomes','occupancies','addresses','calculation','box','leads'];
     
@@ -36,7 +36,7 @@ abstract class ApplicationData extends AuthenticateController
 
         // $fullPath = base_path() . "\\" . "storage\app\dat\\tests\\complex-scenario.json";
         // $json = json_decode(file_get_contents($fullPath), true);        
-        self::$applications = $json['data'];
+        self::$application = $json['data'];
         
         foreach ($json['included'] as $key => $value) {
 
