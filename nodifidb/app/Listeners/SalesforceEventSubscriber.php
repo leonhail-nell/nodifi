@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
+use App\Events\Lead\Created as LeadCreated;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\SalesforceFlowCompleted;
@@ -28,12 +29,8 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
 
-        $mapping_ids = (strpos($flow->slug, 'flow-5') !== false) ? ['1-1','1-3','1-4'] : ['1-1','1-2'];
-        $mappinggService = new MappingService([$application,$mapping_ids]);
-        $mappinggService->runProcess();
-
         /*
-        * Temporary Upsert the subs resource here
+        * Upsert the subs resource here
         */
 
         $calculations = $application->calculation;
@@ -47,6 +44,10 @@ class SalesforceEventSubscriber implements ShouldQueue
             ]
         );
 
+        $mapping_ids = (strpos($flow->slug, 'flow-5') !== false) ? ['1-1','1-3','1-4'] : ['1-1','1-2'];
+        $mappinggService = new MappingService([$application,$mapping_ids]);
+        $mappinggService->runProcess();
+
 
         if(Config::get('app.processing_platform') == 'salesforce'){
             dispatch(new SalesforceFlowCompleted($application,$flow));
@@ -58,8 +59,23 @@ class SalesforceEventSubscriber implements ShouldQueue
 
     public function sendLeadCreatedToSalesforce($event)
     {
-        //dispatch jitterbit lead created
+        $lead = $event->lead;
 
+        switch ($lead->form) {
+            case 'Tick n Flick':
+                //dispatch Jobs/TicknFlickCompleted
+                break;
+            
+            case 'Scenario':
+                //dispatch Jobs/ScenarioCompleted
+                break;
+            
+            default:
+                # code...
+                break;
+        }
+
+    
     }
 
     /**
@@ -73,6 +89,11 @@ class SalesforceEventSubscriber implements ShouldQueue
         $events->listen(
             FlowStatusCompleted::class,
             'App\Listeners\SalesforceEventSubscriber@sendFlowCompletedToSalesforce'
+        );
+
+        $events->listen(
+            LeadCreated::class,
+            'App\Listeners\SalesforceEventSubscriber@sendLeadCreatedToSalesforce'
         );
 
     }
