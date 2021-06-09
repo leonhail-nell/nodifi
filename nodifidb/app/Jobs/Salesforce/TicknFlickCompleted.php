@@ -75,14 +75,14 @@ class TicknFlickCompleted implements ShouldQueue
 
             if (empty($lead)) {
 
+                // * Insert Lead -------------------------------------------------------------------------------------------------------------------
+
                 $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application->id);
                 Log::info('Created Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_object_id);
 
                 // $sf_object_id = "00Q2O000001TChQUAW";
 
                 if ($sf_object_id) {
-
-                    // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
                     $this->sub->sf_lead_id = $sf_object_id;
                     $this->sub->save();

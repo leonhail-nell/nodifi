@@ -66,7 +66,6 @@ class SalesforceEventSubscriber implements ShouldQueue
         switch ($lead->form) {
             case 'Tick n Flick':
                 dispatch(new TicknFlickCompleted($lead));
-                //dispatch Jobs/TicknFlickCompleted
                 break;
 
             case 'Scenario':

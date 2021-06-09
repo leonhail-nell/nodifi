@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Nodifi\Services\MappingService;
+use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 
 class ScenarioCompleted implements ShouldQueue
 {
@@ -42,7 +43,6 @@ class ScenarioCompleted implements ShouldQueue
     {
 
         $application = $this->application;
-        $this->leads = $this->application->leads;
 
         // create or update subs first
         $application->sub()->updateOrCreate(
@@ -70,15 +70,20 @@ class ScenarioCompleted implements ShouldQueue
         try {
 
             $caseDataJSON = json_decode($caseDataJSON, true);
-
             $salesforce = new SalesforceDataController();
+
+            // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
             $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON, $application->id);
             Log::info('Created Case Record for Scenario. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_object_id);
 
             if ($sf_object_id) {
 
-                $feSubmissionData = $this->getFrontendSubmissionMapping($sf_object_id);
+                // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
+
+                $feSubmission = new FrontendSubmission($this->application, $this->leads);
+                $feSubmissionData = $feSubmission->mapData();
+
                 $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application->id);
                 Log::info('Created FE Submission Record. Application ID: ' . $application->id . ', SF Object ID: ' . $sf_fe_submission_id);
             }
@@ -93,31 +98,6 @@ class ScenarioCompleted implements ShouldQueue
             $path = explode('/', $ex->getFile());
             $message = 'Error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
         }
-    }
-
-    public function getFrontendSubmissionMapping($sf_object_id)
-    {
-
-        date_default_timezone_set('Australia/Adelaide');
-        $created_at =  (!empty($this->application->getCreatedAttribute())) ? date('Y-m-d\TH:i:sP', strtotime($this->application->getCreatedAttribute())) : null;
-        $updated_at =  (!empty($this->application->getUpdatedAttribute())) ? date('Y-m-d\TH:i:sP', strtotime($this->application->getUpdatedAttribute())) : null;
-
-        return [
-            "Channel__c"                =>      Helpers::getChannel(),
-            "FE_Integration_Error__c"   =>      empty($sf_object_id) ? true : false,
-            "GUID__c"                   =>      $this->application->guid,
-            "Frontend_Record_ID__c"     =>      $this->application->id,
-            "Frontend_Created_At__c"    =>      $created_at ?? null,
-            "Frontend_Updated_At__c"    =>      $updated_at ?? null,
-            "OwnerId"                   =>      "0056F000005zVKZQA2",
-            "RecordTypeId"              =>      "0126F000000vOIVQA2",
-            "NV2_User_ID__c"            =>      (!empty(Auth::user())) ? Auth::user()->id : null,
-            "NV2_Application_ID__c"     =>      $this->application->id,
-            "NV2_Flow_ID__c"            =>      $this->flow->id ?? null,
-            "NV2_Flow_Name__c"          =>      $this->flow->slug ?? null,
-            "NV2_Flow_Description__c"   =>      $this->flow->description ?? null,
-            "NV2_Sub_ID__c"             =>      $this->sub->id ?? null
-        ];
     }
 
 }
