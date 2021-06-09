@@ -43,6 +43,11 @@ class SalesforceEventSubscriber implements ShouldQueue
     public function sendLeadCreatedToSalesforce($event)
     {
         $lead = $event->lead;
+        $application = $lead->application;
+
+        $mapping_ids = $lead->form == 'Tick n Flick' ? ['1-6', '1-7'] : ['1-5'];
+        $mappinggService = new MappingService([$application,$mapping_ids]);
+        $mappinggService->runProcess();
 
         switch ($lead->form) {
             case 'Tick n Flick':
