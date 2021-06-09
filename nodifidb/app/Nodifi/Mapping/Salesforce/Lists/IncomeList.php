@@ -35,19 +35,22 @@ class IncomeList
                     $address_id     = "";
                     $relationships  = $income['relationships'];
                     $attributes     = $income['attributes'];
+                    if( !empty($relationships['businesses']['data']) || !empty($relationships['people']['data'])) {
+            
+                        $kind           = $relationships['kind']['data']['id'];
+                        $accounts       = array($relationships['businesses']['data'], $relationships['people']['data']);
 
-                    $kind           = $relationships['kind']['data']['id'];
-                    $accounts       = array($relationships['businesses']['data'], $relationships['people']['data']);
+                        $type = !empty($relationships['businesses']['data']) ? 'businesses' : 'people';
+                     
+                        if (!empty($relationships['address']['data'])) {
+                            $address_id  = $relationships['address']['data']['id'];
+                        }
 
-                    $type = !empty($relationships['businesses']['data']) ? 'businesses' : 'people';
-                 
-                    if (!empty($relationships['address']['data'])) {
-                        $address_id  = $relationships['address']['data']['id'];
+                        $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
+                        
+                        $this->count++;
+                        
                     }
-
-                    $incomeList[$income['id']] = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
-                    
-                    $this->count++;
             }
 
 
