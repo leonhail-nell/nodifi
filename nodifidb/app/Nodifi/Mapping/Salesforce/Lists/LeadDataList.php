@@ -139,7 +139,7 @@ class LeadDataList
                 'Date_Registered_ABN__c'                =>      $attributes['date-registered-abn'],
                 'Date_Registered_GST__c'                =>      $attributes['date-registered-gst'],
                 'Deposit_Available__c'                  =>      $attributes['deposit-available'],
-                'GST_Registered__c'                     =>      $attributes['gst-registered'],
+                'GST_Registered__c'                     =>      ($attributes['gst-registered'] == 'Yes') ? true : false,
                 'Last_Income_Tax_Return_Available__c'   =>      $attributes['last-tax-return-available'],
                 'Nature_of_Business__c'                 =>      $attributes['nature-of-business'],
                 

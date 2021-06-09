@@ -38,7 +38,7 @@ class LeadToCaseData extends ApplicationData
             "Strengths__c"                     => $attributes['strengths'],
             "Concerns__c"                         => $attributes['concerns'],
             "ABN__c"                           => $attributes['business-1-abn-number'] ?? null,
-            "GST_Registered__c"                => $attributes['business-1-gst-registered'] ?? null,
+            "GST_Registered__c"                => (strtolower($attributes['business-1-gst-registered']) == "yes" ? true : false)  ?? null,
             "Financials_Available__c"          => $attributes['financials-available'],
             "Partition__c"                     => self::$partition,
             "Channel__c"                       => self::$channel,
@@ -55,7 +55,7 @@ class LeadToCaseData extends ApplicationData
                 $intoducer_email = $application->creator()->first()->email;
 
                 if ($intoducer_email != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_email);
+                    $introducer = Helpers::getIntroducer($intoducer_email, false, 'Case');
 
                     if (is_array($introducer)) {
                         $finalJSONList += $introducer;
