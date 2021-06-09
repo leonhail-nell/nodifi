@@ -41,7 +41,6 @@ class LeadToRelatedData extends ApplicationData
                     ],
                     "Application_External_Id__c"    => "levin-" . self::$levin . "-Application__c-0",
                     "Primary_Applicant__c"          =>  $attributes['person-1-first-name'] . ' ' . $attributes['person-1-last-name'],
-                    "RecordTypeId"                  =>  Helpers::getRecordTypeId('Application__c', $attributes['application-type']),
                 ]
             ],
             [

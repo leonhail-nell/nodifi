@@ -31,7 +31,6 @@ class LeadToLeadData extends ApplicationData
 
             'Finance_For_Business_Purposes__c'  =>      $attributes['finance-for-business-purposes'],
             "Loan_Type__c"                      =>      $attributes['loan-type'],
-            "Lead_Application_Type__c"          =>      $attributes['application-type'],
             "Bypass_Dupecheck__c"               =>      true,
             'Email'                             =>      $attributes['person-1-email'],
             'FirstName'                         =>      $attributes['person-1-first-name'],
