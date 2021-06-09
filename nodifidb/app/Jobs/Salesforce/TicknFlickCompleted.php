@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
+use App\Nodifi\Services\MappingService;
 
 class TicknFlickCompleted implements ShouldQueue
 {
@@ -42,6 +43,9 @@ class TicknFlickCompleted implements ShouldQueue
     {
         $application = $this->application;
         $this->sub = $application->sub;
+
+        $mappinggService = new MappingService([$application, ['1-6','1-7']]);
+        $mappinggService->runProcess();
 
         $mappingResults = $this->application->mappingResults()->get();
 
