@@ -12,6 +12,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use Illuminate\Support\Facades\Auth;
 
 use App\Http\Controllers\SalesforceDataController;
+use App\Nodifi\Services\MappingService;
 
 class ScenarioCompleted implements ShouldQueue
 {
@@ -44,6 +45,9 @@ class ScenarioCompleted implements ShouldQueue
         $this->sub = $application->sub;
         $this->leads = $this->application->leads;
 
+        $mappinggService = new MappingService([$application,['1-5']]); // 1-5 is for the scenario case data mapping
+        $mappinggService->runProcess();
+
         $mappingResults = $this->application->mappingResults()->get();
 
         foreach ($mappingResults as $result) {
@@ -57,17 +61,11 @@ class ScenarioCompleted implements ShouldQueue
 
         try {
 
-            $caseData = [
-
-                'Case'         =>   $caseDataJSON,
-
-            ];
-
             $caseDataJSON = json_decode($caseDataJSON, true);
 
             $salesforce = new SalesforceDataController();
 
-            $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON += $caseData, $application->id);
+            $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON, $application->id);
             Log::info('Created Case Record for Scenario. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_object_id);
 
             if ($sf_object_id) {

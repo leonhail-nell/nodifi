@@ -31,15 +31,15 @@ class LeadToCaseData extends ApplicationData
 
         $finalJSONList = [
 
-            "Finance_For_Business_Purposes__c" => $attributes['finance_for_business_purposes'],
+            "Finance_For_Business_Purposes__c" => $attributes['finance-for-business-purposes'],
             "Additional_Information__c"        => $attributes['notes'],
             "Subject"                          => "Scenario - ".$attributes['name'],
             "Description"                      => $attributes['description'],
             "Strengths__c"                     => $attributes['strengths'],
-            "Concerns"                         => $attributes['concerns'],
-            "ABN__c"                           => $attributes['business_1_abn_number'] ?? null,
-            "GST_Registered__c"                => $attributes['business_1_gst_registered'] ?? null,
-            "Financials_Available__c"          => $attributes['financials_available'],
+            "Concerns__c"                         => $attributes['concerns'],
+            "ABN__c"                           => $attributes['business-1-abn-number'] ?? null,
+            "GST_Registered__c"                => $attributes['business-1-gst-registered'] ?? null,
+            "Financials_Available__c"          => $attributes['financials-available'],
             "Partition__c"                     => self::$partition,
             "Channel__c"                       => self::$channel,
             "RecordTypeID"                     => "0122O000000sSPO"
