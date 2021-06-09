@@ -113,12 +113,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $userEmail = $event->user->email;
 
-        $emailData = config('email.data.welcome');
-
-        $emailData['to'] = $userEmail;
-        $emailData['body'] = $this->$emailData['body']();
-
-        $email = new EmailController((object) $emailData);
+        $email = new EmailController($this->getEmailData('welcomeUsers', $userEmail));
         $email->sendMail();
 
         Log::info('LISTEN sendUsersWelcomeEmail', [ 'sent to: '.$userEmail ]);
