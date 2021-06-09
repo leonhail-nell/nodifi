@@ -75,9 +75,9 @@ class ScenarioCompleted implements ShouldQueue
                 Log::info('Created FE Submission Record. Application ID: ' . $application->id . ', SF Object ID: ' . $sf_fe_submission_id);
             }
 
-            // $this->sub->sf_lead_id = $sf_object_id;
-            // $this->sub->save();
-            // Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
+            $this->sub->sf_scenario_id = $sf_object_id;
+            $this->sub->save();
+            Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
 
         } catch (\Throwable $ex) {
 
