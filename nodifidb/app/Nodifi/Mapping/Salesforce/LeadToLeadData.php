@@ -49,6 +49,7 @@ class LeadToLeadData extends ApplicationData
             "Status"                            =>      "New",
             "Channel__c"                        =>      self::$channel,
             "Partition__c"                      =>      self::$partition,
+            "NODIFI_Submission_Type__c"         =>      "Lead",
             
         ];
 
