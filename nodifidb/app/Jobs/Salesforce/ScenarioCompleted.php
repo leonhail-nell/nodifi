@@ -42,8 +42,16 @@ class ScenarioCompleted implements ShouldQueue
     {
 
         $application = $this->application;
-        $this->sub = $application->sub;
         $this->leads = $this->application->leads;
+
+        // create or update subs first
+        $application->sub()->updateOrCreate(
+            [
+                'application_id'   => $application->id
+            ]
+        );
+
+        $this->sub = $application->sub;
 
         $mappinggService = new MappingService([$application,['1-5']]); // 1-5 is for the scenario case data mapping
         $mappinggService->runProcess();
@@ -111,7 +119,6 @@ class ScenarioCompleted implements ShouldQueue
             "NV2_Sub_ID__c"             =>      $this->sub->id ?? null
         ];
     }
-
 
 }
 ?>
