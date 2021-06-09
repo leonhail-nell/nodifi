@@ -128,7 +128,7 @@ class Array2XML
             $node->setAttributeNode($attrSoapenv);
 
             $attrVh = $xml->createAttribute('xmlns:vh');
-            $attrVh->nodeValue = 'http://vedaxml.com/soap/header/v-header-v1-10.xs';
+            $attrVh->nodeValue = 'http://vedaxml.com/soap/header/v-header-v1-10.xsd';
             $node->setAttributeNode($attrVh);
 
             $attrScor = $xml->createAttribute('xmlns:scor');
