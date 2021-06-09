@@ -53,8 +53,8 @@ class ScenarioCompleted implements ShouldQueue
 
         $this->sub = $application->sub;
 
-        $mappinggService = new MappingService([$application,['1-5']]); // 1-5 is for the scenario case data mapping
-        $mappinggService->runProcess();
+        //$mappinggService = new MappingService([$application,['1-5']]); // 1-5 is for the scenario case data mapping
+        //$mappinggService->runProcess();
 
         $mappingResults = $this->application->mappingResults()->get();
 
