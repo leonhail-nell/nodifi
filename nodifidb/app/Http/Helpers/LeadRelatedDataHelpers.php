@@ -608,7 +608,6 @@ class LeadRelatedDataHelpers
 
     public static function getLeadPurpose($asset_type, $asset_sub_type, $loan_type)
     {
-
         if ($asset_type == 'Motor Vehicle') {
             
             $lead_purpose = 'Car Loan';
@@ -629,6 +628,7 @@ class LeadRelatedDataHelpers
 
             switch ($asset_sub_type) {
                 case 'Motorbike (Road Registered)':
+                case 'Motorhome':
                     $lead_purpose = 'Bike';
                     break;
                 case 'Caravan':

@@ -23,7 +23,6 @@ class FrontendSubmission
         $meta_data = $this->application->meta_data != null ? json_decode($this->application->meta_data, TRUE) : null;
         $meta_decode = json_decode($meta_data, TRUE);
         $this->unbounce = $meta_decode['source'] ?? null;
-        $this->leads = $this->leads != null ? $this->leads : $this->application->leads[0];
 
         date_default_timezone_set('Australia/Adelaide');
         $created_at =  (!empty($this->application->getCreatedAttribute())) ? date('Y-m-d\TH:i:sP', strtotime($this->application->getCreatedAttribute())) : null;
