@@ -42,6 +42,14 @@ class TicknFlickCompleted implements ShouldQueue
     public function handle()
     {
         $application = $this->application;
+
+        // create or update subs first
+        $application->sub()->updateOrCreate(
+            [
+                'application_id'   => $application->id
+            ]
+        );
+
         $this->sub = $application->sub;
 
         $mappinggService = new MappingService([$application, ['1-6','1-7']]);
@@ -75,7 +83,7 @@ class TicknFlickCompleted implements ShouldQueue
             $leadDataJSON = json_decode($leadDataJSON, true);
 
             $salesforce = new SalesforceDataController();
-            // $lead = $salesforce->fetchLead($leadDataJSON);
+            $lead = $salesforce->fetchLead($leadDataJSON);
 
             if (empty($lead)) {
 
