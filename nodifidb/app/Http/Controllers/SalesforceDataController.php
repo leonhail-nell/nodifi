@@ -371,6 +371,8 @@ class SalesforceDataController extends Controller
             'object' => 'Account',
             'fields_list' => [
                 'Name',
+                'FirstName',
+                'LastName',
             ],
             'conditions' => [
                 "Id='$sf_account_name_id'",
