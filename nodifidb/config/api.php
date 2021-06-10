@@ -263,7 +263,7 @@ return [
 						'url'   => "resource-expenses"
 					],
 					[
-						'label' => "File Note",
+						'label' => "File Notes",
 						'url'   => "resource-file-notes"
 					],
 					[
