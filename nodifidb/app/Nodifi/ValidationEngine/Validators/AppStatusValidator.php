@@ -27,7 +27,7 @@ class AppStatusValidator extends Validator
 
             $this->passed = false;
 
-            $this->message = $this->makeMessage($this->passed, "Can't proceed. Application not found");
+            $this->message = $this->makeMessage($this->passed, "Can't proceed. Application not found.");
 
             return;
         };
@@ -51,15 +51,23 @@ class AppStatusValidator extends Validator
 
         $this->message = $this->makeMessage($this->passed, "Can't proceed. Application isn't submitted.");
     }
-
+	
     private function isConfirmed($resource, $app) {
 
         $this->isSubmitted($resource, $app);
 
         if ( !$this->passed ) return;
-
-        $this->passed = !is_null($app->sub->sf_lead_id);
-
+		
+		if (
+		is_null($app->sub->sf_lead_id) &&
+		is_null($app->sub->sf_opportunity_id) &&
+		is_null($app->sub->sf_scenario_id) 
+		) {
+        	$this->passed = false;
+		} else {
+        	$this->passed = true;
+		}
+		
         $this->message = $this->makeMessage($this->passed, "Can't proceed. Application submission isn't confirmed.");
     }
 }
