@@ -20,30 +20,30 @@ class MappingsTableSeeder extends Seeder
        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
        $records = $this->data();
-       
+
        foreach($records as $record) {
-           
+
            $mapping = new Mapping($record);
-           
+
            $id = explode("-",$record['id']);
            $software = Software::find($id[0]);
-           
+
            $mapping->software()->associate($software);
-           
+
            $mapping->save();
        }
     }
-    
+
     private function data()
     {
-	    
+
 	    // Prefix the Mappings with the id of the Software the belong to
-	    
+
         return array(
-	        
+
 	        // 1-*
 	        // salesforce-nodifi
-	        
+
             [
                 "id"          => "1-1",
                 "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationLeadData@map",
@@ -64,6 +64,21 @@ class MappingsTableSeeder extends Seeder
                 "method"      => "\App\Nodifi\Mapping\Salesforce\ApplicationToUnbounceFileNote@map",
                 "description" => "Unbounce Application related data for Nodifi Salesforce."
             ],
+            [
+                "id"          => "1-5",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToCaseData@map",
+                "description" => "Scenario Case data for Nodifi Salesforce."
+            ],
+            [
+                "id"          => "1-6",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToLeadData@map",
+                "description" => "Tick n Flick Application lead data for Nodifi Salesforce."
+            ],
+            [
+                "id"          => "1-7",
+                "method"      => "\App\Nodifi\Mapping\Salesforce\LeadToRelatedData@map",
+                "description" => "Tick n Flick Application related data for Nodifi Salesforce."
+            ]
             
 	        // 2-*
 	        // okta-loanmarket
