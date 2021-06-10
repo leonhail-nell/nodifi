@@ -215,12 +215,8 @@ abstract class ValidationEngine
             try {
                 $validator->validateRequest($resource, $rule);
 
-                if ( !$validator->passed() )
-                {
-                    $title = $rule->validator;
-                    $detail = $validator->message();
-
-                    return [$title, $detail];
+                if ( !$validator->passed() ) {
+                    return $validator->message();
                 }
             } catch (\Throwable $ex) {
 
@@ -230,10 +226,9 @@ abstract class ValidationEngine
                 Log::error($ex);
                 $path = explode('/', $ex->getFile());
 
-                $title = "$rule->validator Exception";
-                $detail = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+                $message = 'The validator encountered the following error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
 
-                return [$title, $detail];
+                return $message;
             }
         }
 
