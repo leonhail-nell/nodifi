@@ -24,4 +24,15 @@ return [
             ]
         ]
     ],
+    [
+        "id" => "2",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'AppStatus',
+        'data' => [
+            'status' => 'confirmed'
+        ]
+    ],
 ];
