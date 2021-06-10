@@ -42,7 +42,7 @@ class LeadToCaseData extends ApplicationData
             "Financials_Available__c"          => $attributes['financials-available'],
             "Partition__c"                     => self::$partition,
             "Channel__c"                       => self::$channel,
-            "RecordTypeID"                     => "0122O000000sSPO"
+            "RecordTypeID"                     => config('app.env') == "production" ? "0128w0000004HV2AAM" : "0122O000000sSPO"
 
         ];
 
