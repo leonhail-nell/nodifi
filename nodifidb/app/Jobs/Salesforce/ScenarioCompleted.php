@@ -79,18 +79,26 @@ class ScenarioCompleted implements ShouldQueue
 
             if ($sf_object_id) {
 
+                $this->sub->sf_scenario_id = $sf_object_id;
+                $this->sub->save();
+                Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
+
                 // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
 
                 $feSubmission = new FrontendSubmission($this->application, $this->leads);
                 $feSubmissionData = $feSubmission->mapData();
 
-                $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application->id);
-                Log::info('Created FE Submission Record. Application ID: ' . $application->id . ', SF Object ID: ' . $sf_fe_submission_id);
-            }
+                if ($feSubmissionData) {
 
-            $this->sub->sf_scenario_id = $sf_object_id;
-            $this->sub->save();
-            Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
+                    $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application->id);
+                    Log::info('Created FE Submission Record. Application ID: ' . $application->id . ', SF Object ID: ' . $sf_fe_submission_id);
+
+                }else{
+
+                    Log::error('Error. Frontend Submission Data is empty. Application ID: ' . $application->id);
+                }
+
+            }
 
         } catch (\Throwable $ex) {
 
