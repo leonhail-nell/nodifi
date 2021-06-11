@@ -52,12 +52,17 @@ class TicknFlickCompleted implements ShouldQueue
 
         $this->sub = $application->sub;
 
-        $mappinggService = new MappingService([$application, ['1-6','1-7']]);
+        $mappinggService = new MappingService([$application, ['1-4','1-6','1-7']]);
         $mappinggService->runProcess();
 
         $mappingResults = $this->application->mappingResults()->get();
 
         foreach ($mappingResults as $result) {
+
+            //file note data
+            if($result->mapping_id == "1-4"){
+                $fileNoteBody = $result->output;
+            }
 
             //lead data
             if ($result->mapping_id == "1-6") {
@@ -68,7 +73,7 @@ class TicknFlickCompleted implements ShouldQueue
             if ($result->mapping_id == "1-7") {
                 $RelatedDataJSON = $result->output;
             }
-            
+
         }
 
         try {
@@ -114,7 +119,19 @@ class TicknFlickCompleted implements ShouldQueue
 
                         Log::error('Error. Frontend Submission Data is empty. Application ID: ' . $application->id);
                     }
-                   
+
+                    // * Insert File Note -----------------------------------------------------------------------------------------------------------------------------
+
+                    $fileNoteData = [
+                        "Lead__c"          => $sf_object_id,
+                        "Body__c"          => "$fileNoteBody",
+                        "IsPublic__c"      => true,
+                        "PathNotes__c"     => true,
+                    ];
+
+                    $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
+                    Log::info('Created File Note in Salesforce. Application ID: ' . $application->id . ', SF Object ID: ' . $sf_file_note_id);
+
                 }
 
             } else {
