@@ -4,6 +4,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
+use App\Models\Application\Application;
 
 class OpportunityList
 {
@@ -37,6 +38,9 @@ class OpportunityList
         $loans = $resources['loans'];
         $occupancies = ($resources['occupancies']) ?? null;
         $addresses = ($resources['addresses']) ?? null;
+        $application = ApplicationData::$application;
+        $app = Application::find($application['id']);
+        $this->sub = $app->sub;
         
         if(isset($resources['people'])){
             $person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
@@ -81,7 +85,9 @@ class OpportunityList
                 "Bank_BSB_Number__c"                =>      $attributes['bank-bsb-number'],
                 "Bank_Account_Name__c"              =>      $attributes['bank-account-name'],
                 "Bank_Account_Number__c"            =>      $attributes['bank-account-number'],
-                "Personal_Loan_Reason__c"           =>      $attributes['personal-loan-reason']
+                "Personal_Loan_Reason__c"           =>      $attributes['personal-loan-reason'],
+                'Scenario__c'                       =>      $this->sub->sf_scenario_id ?? null,
+
             ]
         ];
     }

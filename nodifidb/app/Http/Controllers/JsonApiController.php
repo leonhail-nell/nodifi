@@ -78,20 +78,8 @@ class JsonApiController extends JAC
         }
     }
 
-    private function runRequestValidations($request)
-    {
-        $error = ValidationEngine::validateRequest($request);
-
-        if (is_null($error)) return;
-
-        list($title, $detail) = $error;
-        $error = Error::create([
-            'title' => "$title Failed",
-            'detail' => $detail,
-            'status' => '422',
-        ]);
-
-        throw new JsonApiException($error, 422);
+    private function runRequestValidations($request) {
+        if ($error = ValidationEngine::validateRequest($request)) abort(422, $error);
     }
 
     private function validateFamRelationship($request)

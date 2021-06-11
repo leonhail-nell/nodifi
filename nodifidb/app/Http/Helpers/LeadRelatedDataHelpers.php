@@ -608,7 +608,6 @@ class LeadRelatedDataHelpers
 
     public static function getLeadPurpose($asset_type, $asset_sub_type, $loan_type)
     {
-
         if ($asset_type == 'Motor Vehicle') {
             
             $lead_purpose = 'Car Loan';
@@ -629,6 +628,7 @@ class LeadRelatedDataHelpers
 
             switch ($asset_sub_type) {
                 case 'Motorbike (Road Registered)':
+                case 'Motorhome':
                     $lead_purpose = 'Bike';
                     break;
                 case 'Caravan':
@@ -799,7 +799,7 @@ class LeadRelatedDataHelpers
         return [$asset_type, $sub_asset_type];
     }
 
-    public static function getIntroducer($email, $isSupport = false)
+    public static function getIntroducer($email, $isSupport = false, $sf_object = 'Leads')
     {
 
         $salesforce = new SalesforceDataController();
@@ -808,6 +808,13 @@ class LeadRelatedDataHelpers
         if ($broker != null) {
 
             if ($isSupport) {
+
+                if ($sf_object == 'Case') {
+
+                    return [
+                        "Introducer1_Support__c"  => $broker[0]->Id,
+                    ];
+                }
 
                 return [
                     "Introducer_Support__c"  => $broker[0]->Id,
@@ -818,6 +825,15 @@ class LeadRelatedDataHelpers
                 $parent_partner = "";
                 if(isset($broker[0]->Partner__r->Partner_Parent__c)){
                     $parent_partner = $broker[0]->Partner__r->Partner_Parent__c;
+                }
+
+                if ($sf_object == 'Case') {
+                    
+                    return [
+                        "Introducer1__c"      => $broker[0]->Id,
+                        "Referral_Partner__c" => $broker[0]->Partner__c,
+                        "Partner_Group__c"    => $parent_partner,
+                    ];
                 }
 
                 return [

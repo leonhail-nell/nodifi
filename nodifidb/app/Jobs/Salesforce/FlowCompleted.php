@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Jobs;
+namespace App\Jobs\Salesforce;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -10,10 +10,12 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use Illuminate\Support\Facades\Auth;
+use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
+use App\Nodifi\Services\MappingService;
 
 use App\Http\Controllers\SalesforceDataController;
 
-class SalesforceFlowCompleted implements ShouldQueue
+class FlowCompleted implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
     
@@ -40,12 +42,29 @@ class SalesforceFlowCompleted implements ShouldQueue
     {
 
         $application = $this->application;
+
+        $this->leads = $this->application->leads;
+
+        /*
+        * Upsert the subs resource
+        */
+
+        $calculations = $application->calculation;
+
+        $application->sub()->updateOrCreate(
+            [
+                'application_id'   => $application->id,
+                'application_type' => $calculations->application_type,
+                'status'           => "New",
+                'stage'            => "Open",
+            ]
+        );
+
         $this->sub = $application->sub;
 
-        $meta_data = $application->meta_data != null ? json_decode($application->meta_data, TRUE) : null;
-        $meta_decode = json_decode($meta_data, TRUE);
-        $this->unbounce = $meta_decode['source'] ?? null;
-        $this->leads = $this->application->leads;
+        $mapping_ids = (strpos($this->flow->slug, 'flow-5') !== false) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2'];
+        $mappinggService = new MappingService([$application, $mapping_ids]);
+        $mappinggService->runProcess();
 
         $mappingResults = $this->application->mappingResults()->get();
         $application_id = (strpos($this->flow->slug, 'flow-5') !== false) ? $this->application->id : null;
@@ -79,15 +98,20 @@ class SalesforceFlowCompleted implements ShouldQueue
             $lead = $salesforce->fetchLead($leadDataJSON);
             
             if(empty($lead)){
+
+                // * Insert Lead -------------------------------------------------------------------------------------------------------------------
                 
                 $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
                 Log::info('Created Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_object_id);
 
-                // $sf_object_id = "00Q2O000001TChQUAW";
+                // $sf_object_id = "00Q2O000001TeSrUAK";
 
                 if ($sf_object_id) {
 
-                    $feSubmissionData = $this->getFrontendSubmissionMapping($sf_object_id);
+                    // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
+
+                    $feSubmission = new FrontendSubmission($this->application, $this->leads[0], $this->flow);
+                    $feSubmissionData = $feSubmission->mapData();
                     $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application_id);
                     Log::info('Created FE Submission Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_fe_submission_id);
 
@@ -127,44 +151,5 @@ class SalesforceFlowCompleted implements ShouldQueue
             
         }
         
-    }
-
-    public function getFrontendSubmissionMapping($sf_object_id)
-    {
-
-        date_default_timezone_set('Australia/Adelaide');
-        $created_at =  (!empty($this->application->getCreatedAttribute())) ? date('Y-m-d\TH:i:sP', strtotime($this->application->getCreatedAttribute())) : null;
-        $updated_at =  (!empty($this->application->getUpdatedAttribute())) ? date('Y-m-d\TH:i:sP', strtotime($this->application->getUpdatedAttribute())) : null;
-
-        return [
-            "Channel__c"                =>      Helpers::getChannel(),
-            "FE_Integration_Error__c"   =>      empty($sf_object_id) ? true : false,
-            "GUID__c"                   =>      $this->application->guid,
-            "FB_Utm_Campaign__c"        =>      $this->unbounce['utm-campaign'] ?? null,
-            "FB_Utm_Content__c"         =>      $this->unbounce['utm-content'] ?? null,
-            "FB_Utm_Medium__c"          =>      $this->unbounce['utm-medium'] ?? null,
-            "FB_Utm_Source__c"          =>      $this->unbounce['utm-source'] ?? null,
-            "FB_Utm_Term__c"            =>      $this->unbounce['utm-term'] ?? null,
-            "FE_Cookie_User_Id__c"      =>      $this->unbounce['cookie-user_id'] ?? null,
-            "FE_Form__c"                =>      $this->unbounce['form'] ?? null,
-            "FE_Form_Location__c"       =>      $this->unbounce['form-location'] ?? null,
-            "FE_GCLID__c"               =>      $this->unbounce['gclid'] ?? null,
-            "IP_Address__c"             =>      $this->unbounce['ip-address'] ?? null,
-            "Frontend_Record_ID__c"     =>      $this->application->id,
-            "Frontend_Created_At__c"    =>      $created_at ?? null,
-            "Frontend_Updated_At__c"    =>      $updated_at ?? null,
-            "Lead__c"                   =>      $sf_object_id ?? null,
-            "OwnerId"                   =>      "0056F000005zVKZQA2",
-            "RecordTypeId"              =>      "0126F000000vOIVQA2",
-            "Lead_Form_Name__c"         =>      $this->leads[0]->form ?? null,
-            "Lead_Form_Version__c"      =>      $this->leads[0]->form_version ?? null,
-            "NV2_User_ID__c"            =>      (!empty(Auth::user())) ? Auth::user()->id : null,
-            "NV2_Application_ID__c"     =>      $this->application->id,
-            "NV2_Flow_ID__c"            =>      $this->flow->id,
-            "NV2_Flow_Name__c"          =>      $this->flow->slug,
-            "NV2_Flow_Description__c"   =>      $this->flow->description,
-            "NV2_Sub_ID__c"             =>      $this->sub->id
-        ];
-
     }
 }
