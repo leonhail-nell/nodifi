@@ -389,7 +389,11 @@ return [
 					[
 						'label' => "Convert",
 						'url'   => "service-convert",
-					]
+					],
+					[
+						'label' => "Email",
+						'url'   => "service-email",
+					],
 				]
 			],
 
