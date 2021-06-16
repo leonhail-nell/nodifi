@@ -1,0 +1,247 @@
+<?php
+
+namespace App\Http\Helpers\JsonApi;
+
+use Illuminate\Support\Str;
+
+class Filter {
+
+    private $resourceType, $resourceClass, $resourceFields, $query, $filters;
+
+    public function __construct($resourceType, $query, $filters) {
+
+        $this->resourceType          = $resourceType;
+        $this->resourceClass         = Resources::getClass($resourceType);
+        $this->resourceFields        = Resources::getTableColumns($resourceType);
+        $this->resourceRelationships = Resources::getRelatedAliases($resourceType);
+
+        $this->query   = $query;
+        $this->filters = $filters;
+    }
+
+    public function run() {
+
+        foreach($this->filters as $key => $value)
+        {
+            if ( is_numeric($key) ) {
+                $this->filterComplex($value);
+            }
+            else {
+                // todo: do simple. apply old logic of simple filtering in AdapterHelpers
+                continue;
+                // if $key is field, filterByField
+                // else $key is relationship, filterByRelationship
+            }
+
+            unset($this->filters[$key]);
+        }
+
+        return $this->query;
+    }
+
+    private function filterComplex($filters) {
+
+        $filterData = $this->parseFilters($filters);
+
+        $logicalOperator = 'and';
+
+        foreach($filterData as $data) {
+
+            if ($operator = $this->isLogicalOperator($data)) {
+                $logicalOperator = $operator;
+            }
+            else {
+                list($compareFrom, $operator, $compareTo, $comparisonType) = $this->parseCondition($data);
+
+                $where = $logicalOperator == 'and' ? 'where' : 'orWhere';
+
+                if ($comparisonType == 'field') {
+                    $this->filterField($compareFrom, $operator, $compareTo, $where);
+                }
+                else if ($comparisonType == 'relationship') {
+                    $this->filterRelationship($compareFrom, $operator, $compareTo, $where);
+                }
+            }
+        }
+
+        debug('filter', Str::replaceArray('?', $this->query->getBindings(), $this->query->toSql()));
+    }
+
+    private function parseFilters($data) {
+
+        $LOGICAL_OPERATORS_REGEX = '/(,|;)/';
+
+        $data = Str::after(Str::before($data, ']'), '[');
+
+        return preg_split($LOGICAL_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+    }
+
+    private function isLogicalOperator($data) {
+
+        $LOGICAL_OPERATORS = [';', ','];
+
+        if ( !in_array($data, $LOGICAL_OPERATORS) ) return false;
+
+        $operator = null;
+
+        switch ($data) {
+            case ';': $operator = 'and'; break;
+            case ',': $operator = 'or';  break;
+        }
+
+        return $operator;
+    }
+
+    private function parseCondition($data) {
+
+        $pipe = '|';
+        $COMPARISON_OPERATORS_REGEX = "/(>={$pipe}<={$pipe}>{$pipe}<{$pipe}!={$pipe}~{$pipe}=)/";
+
+        // - $compareFrom may be either a field or relationship
+        $condition = preg_split($COMPARISON_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+        list($compareFrom, $operator, $compareTo) = array_pad($condition, 3, null);
+
+        if ( ($_compareFrom = is_null($compareFrom)) || ($_operator = is_null($operator)) || ($_compareTo = is_null($compareTo)) ) {
+
+            if ($_compareFrom) {
+                $message = "Missing comparison statement";
+            }
+            else if ($_operator) {
+                $message = "Missing operator";
+            }
+            else if ($_compareTo) {
+                $message = "Missing value to be compared from $compareFrom";
+            }
+
+            abort(400, "Malformed Complex Filter: $message.");
+        }
+
+        $comparisonType = $this->getComparisonType($compareFrom);
+
+        return [ $compareFrom, $operator, $compareTo, $comparisonType ];
+
+    }
+
+    private function getComparisonType($value) {
+
+        if (in_array($this->formatField($value), $this->resourceFields)) {
+            return 'field';
+        }
+        else {
+
+            $relationship = explode('.', $value)[0];
+
+            if (in_array($relationship, $this->resourceRelationships)) {
+                return 'relationship';
+            }
+            else {
+                abort(400, "Filter [$value] is neither a field or relationship of {$this->resourceType}");
+            }
+        }
+    }
+
+    private function filterField($field, $operator, $value, $where) {
+
+        $field = $this->formatField($field);
+
+        if ($value == 'null') {
+            $this->filterNullField($where, $operator, $field);
+        }
+        else {
+            $this->query->$where($this->whereFieldFilter($field, $operator, $value));
+        }
+    }
+
+    private function whereFieldFilter($field, $operator, $value) {
+
+        return function($query) use ($field, $operator, $value) {
+
+            if ($operator == '~') {
+                $operator = 'like';
+                $value    = "%$value%";
+            }
+
+            $query->where($field, $operator, $value);
+        };
+    }
+
+    private function filterNullField($operator, $field, $where) {
+
+        if ($operator == '=') {
+            $nullWhere = "whereNull";
+        }
+        else if ($operator == '!=') {
+            $nullWhere = "whereNotNull";
+        }
+
+        $this->query->$where(function($query) use ($nullWhere, $field) {
+            $query->$nullWhere($field);
+        });
+    }
+
+    private function filterRelationship($relationship, $operator, $value, $where) {
+
+        list($relationship, $field) = array_pad( explode('.', $relationship), 2, null );
+
+        if ($value == 'null') {
+            $this->filterNullRelationship($operator, $relationship, $where);
+        }
+        else {
+            if ($field) {
+
+                $field = $this->formatField($field);
+
+                $this->filterRelationshipByField($relationship, $field, $operator, $value, $where);
+            }
+            else {
+                $this->filterRelationshipById($relationship, $value, $where);
+            }
+        }
+    }
+
+    private function filterNullRelationship($operator, $relationship, $where) {
+
+        if ($operator == '=') {
+            $nullWhere = "doesntHave";
+        }
+        else if ($operator == '!=') {
+            $nullWhere = "has";
+        }
+
+        $ids = $this->resourceClass::$nullWhere($relationship)->pluck('id')->toArray();
+
+        $this->query->$where(function($query) use ($ids) {
+            $query->whereIn('id', $ids);
+        });
+    }
+
+    private function filterRelationshipByField($relationship, $field, $operator, $value, $where) {
+
+        $this->query->$where(function($query) use ($relationship, $field, $operator, $value) {
+
+            $ids = $this->resourceClass::whereHas($relationship,
+                $this->whereFieldFilter($field, $operator, $value)
+            )->pluck('id')->toArray();
+
+            $query->whereIn('id', $ids);
+        });
+    }
+
+    private function filterRelationshipById($relationship, $value, $where) {
+
+        $this->query->$where(function($query) use ($relationship, $value) {
+
+            $relationshipIds = explode(',', $value);
+
+            $ids = $this->resourceClass::whereHas($relationship, function($query) use ($relationshipIds) {
+                $query->whereIn('id', $relationshipIds);
+            })->pluck('id')->toArray();
+
+            $query->whereIn('id', $ids);
+        });
+    }
+
+    private function formatField($field) {
+        return str_replace('-', '_', $field);
+    }
+}
