@@ -60,11 +60,6 @@ class ScenarioCompleted implements ShouldQueue
 
         foreach ($mappingResults as $result) {
 
-            //file note data
-            if($result->mapping_id == "1-4"){
-                $fileNoteBody = $result->output;
-            }
-
             //lead data
             if ($result->mapping_id == "1-5") {
                 $caseDataJSON = $result->output;
@@ -105,15 +100,15 @@ class ScenarioCompleted implements ShouldQueue
 
                 // * Insert File Note -----------------------------------------------------------------------------------------------------------------------------
 
-                $fileNoteData = [
-                    "Case__c"          => $sf_object_id,
-                    "Body__c"          => "$fileNoteBody",
-                    "IsPublic__c"      => true,
-                    "PathNotes__c"     => true,
-                ];
+                // $fileNoteData = [
+                //     "Case__c"          => $sf_object_id,
+                //     "Body__c"          => "$fileNoteBody",
+                //     "IsPublic__c"      => true,
+                //     "PathNotes__c"     => true,
+                // ];
 
-                $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
-                Log::info('Created File Note in Salesforce. Application ID: ' . $application->id . ', SF Object ID: ' . $sf_file_note_id);
+                // $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
+                // Log::info('Created File Note in Salesforce. Application ID: ' . $application->id . ', SF Object ID: ' . $sf_file_note_id);
 
             }
 
