@@ -145,7 +145,7 @@ class Filter {
         $field = $this->formatField($field);
 
         if ($value == 'null') {
-            $this->filterNullField($where, $operator, $field);
+            $this->filterNullField($operator, $field, $where);
         }
         else {
             $this->query->$where($this->whereFieldFilter($field, $operator, $value));
