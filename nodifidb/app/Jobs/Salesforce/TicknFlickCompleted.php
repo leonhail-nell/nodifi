@@ -52,7 +52,7 @@ class TicknFlickCompleted implements ShouldQueue
 
         $this->sub = $application->sub;
 
-        $mappinggService = new MappingService([$application, ['1-4','1-6','1-7']]);
+        $mappinggService = new MappingService([$application, ['1-6','1-7']]);
         $mappinggService->runProcess();
 
         $mappingResults = $this->application->mappingResults()->get();
