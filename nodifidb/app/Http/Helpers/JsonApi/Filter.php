@@ -94,8 +94,11 @@ class Filter {
 
     private function parseCondition($data) {
 
-        $pipe = '|';
-        $COMPARISON_OPERATORS_REGEX = "/(>={$pipe}<={$pipe}>{$pipe}<{$pipe}!={$pipe}~{$pipe}=)/";
+        $COMPARISON_OPERATORS = [
+            '>=', '>', '<=', '<',
+            '!=', '=', '!~', '~'
+        ];
+        $COMPARISON_OPERATORS_REGEX = '/('. implode('|', $COMPARISON_OPERATORS) .')/';
 
         // - $compareFrom may be either a field or relationship
         $condition = preg_split($COMPARISON_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
@@ -159,6 +162,10 @@ class Filter {
             if ($operator == '~') {
                 $operator = 'like';
                 $value    = "%$value%";
+            }
+            else if ($operator == '!~') {
+                $operator = 'not like';
+                $value    =  "%$value%";
             }
 
             $query->where($field, $operator, $value);
