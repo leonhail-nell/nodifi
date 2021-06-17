@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\Applications;
 
+use App\Events\Application\Created;
 use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
@@ -26,6 +27,8 @@ class Adapter extends BaseAdapter
         $this->attachUser($application);
         $appTemplateService = new AppTemplateService($application);
         $appTemplateService->run();
+
+        event(new Created($application, []));
     }
 
     // We will not use template generation for update for now
