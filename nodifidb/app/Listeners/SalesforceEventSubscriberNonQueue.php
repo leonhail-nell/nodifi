@@ -20,10 +20,10 @@ class SalesforceEventSubscriberNonQueue
             abort(404, "Application[$application->id] does not have Sub");
         }
 
-        $objectId = $LOCAL_ENV ? '00Q2O000001TChQUAW' /* sample only */ : $sub->sf_lead_id;
+        $objectId = $LOCAL_ENV ? '00Q2O000001TChQUAW' /* sample only */ : $sub->sf_lead;
 
         if ( is_null($objectId) && !$LOCAL_ENV ) {
-            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead_id");
+            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead");
         }
 
         $fileNoteData = [
