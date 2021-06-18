@@ -6,7 +6,9 @@ use Illuminate\Support\Str;
 
 class Filter {
 
-    private $resourceType, $resourceClass, $resourceFields, $query, $filters;
+    private $resourceType, $resourceClass, $resourceFields, $mainQuery, $filters;
+
+    private $complexWhere;
 
     public function __construct($resourceType, $query, $filters) {
 
@@ -15,8 +17,8 @@ class Filter {
         $this->resourceFields        = Resources::getTableColumns($resourceType);
         $this->resourceRelationships = Resources::getRelatedAliases($resourceType);
 
-        $this->query   = $query;
-        $this->filters = $filters;
+        $this->mainQuery   = $query;
+        $this->filters     = $filters;
     }
 
     public function run() {
@@ -24,7 +26,8 @@ class Filter {
         foreach($this->filters as $key => $value)
         {
             if ( is_numeric($key) ) {
-                $this->filterComplex($value);
+                $this->complexWhere = 'where';
+                $this->filterComplex($value, true);
             }
             else {
                 // todo: do simple. apply old logic of simple filtering in AdapterHelpers
@@ -36,60 +39,95 @@ class Filter {
             unset($this->filters[$key]);
         }
 
-        return $this->query;
+        debug('filter', Str::replaceArray('?', $this->mainQuery->getBindings(), $this->mainQuery->toSql()));
+
+        return $this->mainQuery;
     }
 
-    private function filterComplex($filters) {
+    private function filterComplex($filters, $init = false) {
 
-        $filterData = $this->parseFilters($filters);
+        $filterData = $this->parseFilters($filters, $init);
 
-        $logicalOperator = 'and';
+        $where = 'where';
 
-        foreach($filterData as $data) {
+        $this->mainQuery->{$this->complexWhere}(function($query) use ($filterData, $where) {
 
-            if ($operator = $this->isLogicalOperator($data)) {
-                $logicalOperator = $operator;
-            }
-            else {
-                list($compareFrom, $operator, $compareTo, $comparisonType) = $this->parseCondition($data);
+            $this->subQuery = $query;
 
-                $where = $logicalOperator == 'and' ? 'where' : 'orWhere';
+            foreach($filterData as $data) {
 
-                if ($comparisonType == 'field') {
-                    $this->filterField($compareFrom, $operator, $compareTo, $where);
+                if ($operator = $this->getLogicalOperator($data)) {
+                    $where = $this->formatWhereStr($operator);
                 }
-                else if ($comparisonType == 'relationship') {
-                    $this->filterRelationship($compareFrom, $operator, $compareTo, $where);
+                else {
+                    list($compareFrom, $operator, $compareTo, $comparisonType) = $this->parseCondition($data);
+
+                    if ($comparisonType == 'field') {
+                        $this->filterField($compareFrom, $operator, $compareTo, $where);
+                    }
+                    else if ($comparisonType == 'relationship') {
+                        $this->filterRelationship($compareFrom, $operator, $compareTo, $where);
+                    }
                 }
             }
-        }
-
-        debug('filter', Str::replaceArray('?', $this->query->getBindings(), $this->query->toSql()));
+        });
     }
 
-    private function parseFilters($data) {
+    private function parseFilters($data, $init) {
 
         $LOGICAL_OPERATORS_REGEX = '/(,|;)/';
 
-        $data = Str::after(Str::before($data, ']'), '[');
+        if ($init) {
+
+            if (substr($data, 0, 1) != '[' || substr($data, -1, 1) != ']' ) {
+                abort(400, "Malformed Complex Filter. Must be enclosed with brackets -> [your-filter(s)]");
+            }
+
+            $data = Str::after(Str::beforeLast($data, ']'), '[');
+        }
+
+        /**
+         * if has nested,
+         * 1. recursive call, $this->filterComplex($filter)
+         * 2. Get complex where
+         * 3. remove filter from data
+         * 3. continue
+         */
+
+        if (str_contains($data, '[')) {
+
+            if (str_contains($data, ']')) {
+
+                $nestedFilter = Str::after(Str::before($data, ']'), '[');
+                $this->filterComplex($nestedFilter);
+
+                $operator           = substr(Str::after($data, "$nestedFilter]"), 0, 1);
+                $where              = $this->formatWhereStr($operator);
+                $this->complexWhere = $where;
+
+                $data = str_replace("[$nestedFilter]$operator", '', $data);
+            }
+            else {
+                abort(400, "Malformed nested condition. Missing closing bracket (]) from statement.");
+            }
+        }
 
         return preg_split($LOGICAL_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
     }
 
-    private function isLogicalOperator($data) {
-
-        $LOGICAL_OPERATORS = [';', ','];
-
-        if ( !in_array($data, $LOGICAL_OPERATORS) ) return false;
-
-        $operator = null;
+    private function getLogicalOperator($data) {
 
         switch ($data) {
             case ';': $operator = 'and'; break;
             case ',': $operator = 'or';  break;
+            default:  $operator = false;
         }
 
         return $operator;
+    }
+
+    private function formatWhereStr($operator) {
+        return $operator == 'and' ? 'where' : 'orWhere';
     }
 
     private function parseCondition($data) {
@@ -151,7 +189,7 @@ class Filter {
             $this->filterNullField($operator, $field, $where);
         }
         else {
-            $this->query->$where($this->whereFieldFilter($field, $operator, $value));
+            $this->subQuery->$where($this->whereFieldFilter($field, $operator, $value));
         }
     }
 
@@ -181,7 +219,7 @@ class Filter {
             $nullWhere = "whereNotNull";
         }
 
-        $this->query->$where(function($query) use ($nullWhere, $field) {
+        $this->subQuery->$where(function($query) use ($nullWhere, $field) {
             $query->$nullWhere($field);
         });
     }
@@ -217,14 +255,14 @@ class Filter {
 
         $ids = $this->resourceClass::$nullWhere($relationship)->pluck('id')->toArray();
 
-        $this->query->$where(function($query) use ($ids) {
+        $this->subQuery->$where(function($query) use ($ids) {
             $query->whereIn('id', $ids);
         });
     }
 
     private function filterRelationshipByField($relationship, $field, $operator, $value, $where) {
 
-        $this->query->$where(function($query) use ($relationship, $field, $operator, $value) {
+        $this->subQuery->$where(function($query) use ($relationship, $field, $operator, $value) {
 
             $ids = $this->resourceClass::whereHas($relationship,
                 $this->whereFieldFilter($field, $operator, $value)
@@ -236,7 +274,7 @@ class Filter {
 
     private function filterRelationshipById($relationship, $value, $where) {
 
-        $this->query->$where(function($query) use ($relationship, $value) {
+        $this->subQuery->$where(function($query) use ($relationship, $value) {
 
             $relationshipIds = explode(',', $value);
 
