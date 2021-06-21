@@ -8,9 +8,444 @@
 
 			<h4>Description</h4>
 			<p>The Expand service is an easy way to transform leads to full apps. This can be achieved via using the <code>run-expand</code> query in a <strong>patch</strong> request e.g. <code>leads/{lead id}?run-expand={slug}</code> where <code>{lead id}</code> is the id of the lead and <code>{slug}</code> is the slug for one of the predefined templates listed below.</p>
-			<p>When this query is used, the API will build out the supporting records and relationships defined in the template. This will also map the existing lead fields to the corresponding fields in the <a href="<?php echo url(config('api.docs.path').'/help-glossary#fam') ?>">FAM</a> resources. This can be used in combination with the <code>include</code> query to retrieve the data for the additional records along with the application in the 1 request (see <a href="relationships" target="self">relationships</a> for more about that).
-			
-			<p>The list of available templates (for full apps) that we can expand to can be seen here <a href="<?php echo url(config('api.docs.path').'/service-template') ?>">templates</a></p>
+			<p>When this query is used, the API will build out the supporting records and relationships defined in the template. This will also map the existing lead fields to the corresponding fields in the <a href="<?php echo url(config('api.docs.path').'/help-glossary#fam') ?>">FAM</a> resources. This can be used in combination with the <code>include</code> query to retrieve the data for the additional records along with the application in the 1 request (see <a href="relationships" target="self">relationships</a> for more about that).</p>
+
+			<h4 id="resource-request">Templates, Required Attributes and Mapping</h4>
+
+			<p>A minimum set of attributes on the lead are required to run the expansion. During expansion, these values are mapped into the attributes of the created records under the application.</p>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Individual</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							{{-- <td>Value MUST BE <b>No</b></td> --}}
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Individual - Non Borrowing Spouse</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							{{-- <td>Value MUST BE <b>No</b></td> --}}
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Joint</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Commercial - Company</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+							<th>Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-part</code></td>
+							<td><code>application.people[0].parent-part.kind.id</code></td>
+							<td>Accepted values:<br><code>"3-3"</code> (Beneficial Owner)<br><code>"3-4"</code> (Director)</td>
+						</tr>
+						<tr>
+							<td><code>business-1-abn-number</code></td>
+							<td><code>application.businesses[0].abn-number</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>business-1-gst-registered</code></td>
+							<td><code>application.businesses[0].gst-registered</code></td>
+							<td></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Commercial - Partnership</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+							<th>Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>business-1-abn-number</code></td>
+							<td><code>application.businesses[0].abn-number</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>business-1-gst-registered</code></td>
+							<td><code>application.businesses[0].gst-registered</code></td>
+							<td></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Commercial - Trust - Individual Trustee</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+							<th>Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-part</code></td>
+							<td><code>application.people[0].parent-part.kind.id</code></td>
+							<td>Accepted values:<br><code>"3-3"</code> (Beneficial Owner)<br><code>"3-4"</code> (Director)</td>
+						</tr>
+						<tr>
+							<td><code>business-1-abn-number</code></td>
+							<td><code>application.businesses[0].abn-number</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>business-1-gst-registered</code></td>
+							<td><code>application.businesses[0].gst-registered</code></td>
+							<td></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Commercial - Trust - Company Trustee</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+							<th>Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>business-1-abn-number</code></td>
+							<td><code>application.businesses[0].abn-number</code></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td><code>business-1-gst-registered</code></td>
+							<td><code>application.businesses[0].gst-registered</code></td>
+							<td></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Commercial - Sole Trader</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							{{-- <td>Value MUST BE <b>No</b></td> --}}
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h5 class="mb-4"><strong>Template:</strong> <code>Commercial - PAYG Chattel Mortgage</code></h5>
+
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Lead Attribute</th>
+							<th>Application Attribute</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>finance-for-business-purposes</code></td>
+							<td><code>application.loan.finance-for-business-purposes</code></td>
+							{{-- <td>Value MUST BE <b>No</b></td> --}}
+						</tr>
+						<tr>
+							<td><code>person-1-first-name</code></td>
+							<td><code>application.people[0].first-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-last-name</code></td>
+							<td><code>application.people[0].last-name</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-email</code></td>
+							<td><code>application.people[0].email</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-mobile</code></td>
+							<td><code>application.people[0].mobile-phone</code></td>
+						</tr>
+						<tr>
+							<td><code>person-1-other-phone</code></td>
+							<td><code>application.people[0].other-phone</code></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
 
 			@include('api-docs.bits.resource-headers', ['data' => $data])
 

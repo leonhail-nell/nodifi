@@ -5,7 +5,7 @@
         "type": "leads",
         "id": "54",
         "attributes": {
-            "application-type": null,
+            "application-type": 'Consumer - Individual',
             "loan-type": "Asset Finance",
             "form": "Tick n Flick",
             "form-version": 1,
