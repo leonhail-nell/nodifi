@@ -212,6 +212,10 @@ class Filter {
             }
 
             $query->where($field, $operator, $value);
+
+            if (str_contains($operator, '!')) {
+                $query->orWhereNull($field);
+            }
         };
     }
 
