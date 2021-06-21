@@ -140,27 +140,32 @@ class Filter {
 
         // - $compareFrom may be either a field or relationship
         $condition = preg_split($COMPARISON_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+
         list($compareFrom, $operator, $compareTo) = array_pad($condition, 3, null);
 
-        if ( ($_compareFrom = is_null($compareFrom)) || ($_operator = is_null($operator)) || ($_compareTo = is_null($compareTo)) ) {
-
-            if ($_compareFrom) {
-                $message = "Missing comparison statement";
-            }
-            else if ($_operator) {
-                $message = "Missing operator";
-            }
-            else if ($_compareTo) {
-                $message = "Missing value to be compared from $compareFrom";
-            }
-
-            abort(400, "Malformed Complex Filter: $message.");
-        }
+        $this->validateCondition($compareFrom, $operator, $compareTo);
 
         $comparisonType = $this->getComparisonType($compareFrom);
 
         return [ $compareFrom, $operator, $compareTo, $comparisonType ];
 
+    }
+
+    private function validateCondition($compareFrom, $operator, $compareTo) {
+
+        if (is_null($compareFrom)) {
+            $errMsg = "Missing comparison statement";
+        }
+        else if (is_null($operator)) {
+            $errMsg = "Missing operator";
+        }
+        else if (is_null($compareTo)) {
+            $errMsg = "Missing value to be compared from $compareFrom";
+        }
+
+        if (isset($errMsg)) {
+            abort(400, "Malformed Complex Filter: $errMsg.");
+        }
     }
 
     private function getComparisonType($value) {
