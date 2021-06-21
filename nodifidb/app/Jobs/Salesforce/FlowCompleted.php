@@ -109,8 +109,8 @@ class FlowCompleted implements ShouldQueue
                 if ($sf_object_id) {
 
                     // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
-                    $lead = $this->leads != null ? $this->leads[0] : null;
-                    $feSubmission = new FrontendSubmission($this->application, $lead, $this->flow);
+                    $leads = $this->leads != null ? $this->leads[0] : null;
+                    $feSubmission = new FrontendSubmission($this->application, $leads, $this->flow);
                     $feSubmissionData = $feSubmission->mapData();
                     $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application_id);
                     Log::info('Created FE Submission Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_fe_submission_id);
