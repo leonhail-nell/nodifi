@@ -20,14 +20,29 @@ class SalesforceEventSubscriberNonQueue
             abort(404, "Application[$application->id] does not have Sub");
         }
 
-        $objectId = $LOCAL_ENV ? '00Q2O000001TChQUAW' /* sample only */ : $sub->sf_lead_id;
+        if ($LOCAL_ENV) {
+            $objectId = '00Q2O000001TChQUAW';
+            $type = "Lead__c";
+        } else {
+            if (isset($sub->sf_scenario_id)) {
+                $objectId = $sub->sf_scenario_id;
+                $type = "Case__c";
+            } else if (isset($sub->sf_lead_id)) {
+                $objectId = $sub->sf_lead_id;
+                $type = "Lead__c";
+            } else {
+                $objectId = null;
+            }
+        }
+
+        //$objectId = $LOCAL_ENV ? '00Q2O000001TChQUAW' /* sample only */ : ($sub->sf_scenario_id ?? $sub->sf_lead_id);
 
         if ( is_null($objectId) && !$LOCAL_ENV ) {
-            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead_id");
+            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead_id or sf_scenario_id");
         }
 
         $fileNoteData = [
-            "Lead__c"          => $objectId,
+            $type              => $objectId,
             "Body__c"          => $fileNote->sf_comment_body,
             "IsPublic__c"      => true,
             "PathNotes__c"     => true,

@@ -98,6 +98,18 @@ class ScenarioCompleted implements ShouldQueue
                     Log::error('Error. Frontend Submission Data is empty. Application ID: ' . $application->id);
                 }
 
+                // * Insert File Note -----------------------------------------------------------------------------------------------------------------------------
+
+                // $fileNoteData = [
+                //     "Case__c"          => $sf_object_id,
+                //     "Body__c"          => "$fileNoteBody",
+                //     "IsPublic__c"      => true,
+                //     "PathNotes__c"     => true,
+                // ];
+
+                // $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
+                // Log::info('Created File Note in Salesforce. Application ID: ' . $application->id . ', SF Object ID: ' . $sf_file_note_id);
+
             }
 
         } catch (\Throwable $ex) {
