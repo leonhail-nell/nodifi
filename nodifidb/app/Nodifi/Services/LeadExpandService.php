@@ -15,17 +15,6 @@ class LeadExpandService extends Service
     const TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
     const TEMPLATE_PATH_LINUX     = 'app/Http/Templates';
 
-    const TEMPLATE_APPLICATION_TYPES = [
-        'consumer-individual',
-        'consumer-joint',
-        'commercial-company',
-        'commercial-partnership',
-        'commercial-sole-trader',
-        'commercial-payg-chattel-mortgage',
-        'commercial-trust-individual-trustee',
-        'commercial-trust-company-trustee'
-    ];
-
     const LEAD_REQUIRED_FIELDS = [
         'finance_for_business_purposes',
         'person_1_first_name',
@@ -56,6 +45,7 @@ class LeadExpandService extends Service
 
     const CONSUMER_APP_TYPES = [
         'ConsumerIndividual',
+        'ConsumerIndividualNonBorrowingSpouse',
         'ConsumerJoint'
     ];
 
@@ -81,42 +71,41 @@ class LeadExpandService extends Service
 
     protected function runService() {
 
-        $template = $this->paramValue();
-
         $data = $this->data();
         $resource   = $data['resource'];
         $leadRecord = $data['record'];
 
         if ($resource != 'leads') return;
 
-        if (is_null($template)) abort(422, "Service Error: Please provide template to expand to. See API Docs - Template.");
-
-        $this->expandTo($template, $leadRecord);
+        $this->expandTo($leadRecord);
     }
 
     /**
      * Expands the lead to a corresponding full app type
      *
-     * @param string $app_type possible values is on TEMPLATE_APPLICATION_TYPES (also in the list of templates in the apidocs)
      * @param integer $lead_id
      * @return void
      */
-    private function expandTo($app_type, $lead) {
+    private function expandTo($lead) {
 
-        $this->checkInputs($app_type, $lead);
+        $appType = $this->getAppType($lead);
+
+        $this->checkInputs($appType, $lead);
 
         $application = $this->getApplicationThroughLead($lead);
 
-        $app_type = $this->sanitizeAppType($app_type);
+        AppTemplateService::makeTemplate($application, $appType);
 
-        AppTemplateService::makeTemplate($application, $app_type);
-
-        $this->mapLeadDataToFam($lead, $application, $app_type);
+        $this->mapLeadDataToFam($lead, $application, $appType);
     }
 
-    private function mapLeadDataToFam($lead, $application, $app_type) {
+    private function getAppType($record) {
+        return $this->sanitizeAppType($record->application_type);
+    }
 
-        $this->isLeadFieldsSufficient($app_type, $lead);
+    private function mapLeadDataToFam($lead, $application, $appType) {
+
+        $this->isLeadFieldsSufficient($appType, $lead);
 
         // * Update Loan --------------------------------------------------------------------------------
 
@@ -146,11 +135,11 @@ class LeadExpandService extends Service
 
         // * Update Business --------------------------------------------------------------------------------
 
-        if (in_array($app_type, self::APP_TYPES_FOR_BUSINESS_APPLICANTS))
+        if (in_array($appType, self::APP_TYPES_FOR_BUSINESS_APPLICANTS))
         {
             $business = $application->businesses()->first();
 
-            if ($app_type == 'CommercialTrustCompanyTrustee') {
+            if ($appType == 'CommercialTrustCompanyTrustee') {
                 $business = $application->businesses()->where('kind_id', self::TRUST_BUSINESSES_RESOURCE_KIND)->first();
                 $businessCompany = $application->businesses()->where('kind_id', self::COMPANY_BUSINESSES_RESOURCE_KIND)->first();
             }
@@ -160,7 +149,7 @@ class LeadExpandService extends Service
                 'gst_registered' => $lead->business_1_gst_registered
             ]);
 
-            switch ($app_type) {
+            switch ($appType) {
 
                 case 'CommercialCompany':
                     TemplateHelpers::relateParts($application, $lead->person_1_part, $business, $person);
@@ -184,19 +173,19 @@ class LeadExpandService extends Service
     /**
      * Checks if the required lead fields (based on application type) are met to expand to a full app
      *
-     * @param string $app_type
+     * @param string $appType
      * @return void
      */
-    private function isLeadFieldsSufficient($app_type, $lead) {
+    private function isLeadFieldsSufficient($appType, $lead) {
 
-        switch ($app_type) {
+        switch ($appType) {
             case 'ConsumerIndividual' :
             case 'ConsumerJoint' :
             case 'CommercialPaygChattelMortgage' :
             case 'CommercialSoleTrader' :
                 foreach (self::LEAD_REQUIRED_FIELDS as $required_field) {
                     if (!isset($lead->$required_field)) {
-                        abort(400, 'Expansion failed. Lead data insufficient.');
+                        abort(400, "Expansion failed. Lead data insufficient. (Missing: $required_field)");
                     }
                 }
                 break;
@@ -206,12 +195,12 @@ class LeadExpandService extends Service
             case 'CommercialTrustCompanyTrustee' :
                 $commercial_business_required_fields = self::LEAD_REQUIRED_FIELDS;
                 array_push($commercial_business_required_fields,'business_1_abn_number','business_1_gst_registered');
-                if ($app_type == 'CommercialCompany') {
+                if ($appType == 'CommercialCompany') {
                     array_push($commercial_business_required_fields,'person_1_part');
                 }
                 foreach ($commercial_business_required_fields as $required_field) {
                     if (!isset($lead->$required_field)) {
-                        abort(400, 'Expansion failed. Lead data insufficient.');
+                        abort(400, "Expansion failed. Lead data insufficient. (Missing: $required_field)");
                     }
                 }
                 break;
@@ -221,23 +210,18 @@ class LeadExpandService extends Service
     /**
      * Verifies inputs if they are valid
      *
-     * @param string $app_type
+     * @param string $appType
      * @param Lead $lead
      * @return void
      */
-    private function checkInputs($app_type, $lead) {
-
-        // check if provided app type is valid
-        if (!in_array($app_type, self::TEMPLATE_APPLICATION_TYPES)) {
-            abort(400, "Application Type ".$app_type." is invalid.");
-        }
+    private function checkInputs($appType, $lead) {
 
         // check if provided app type is different from the lead app type
-        if (in_array($this->sanitizeAppType($app_type), self::CONSUMER_APP_TYPES)) {
+        if (in_array($appType, self::CONSUMER_APP_TYPES)) {
             if ($lead->finance_for_business_purposes === 'Yes') {
                 abort(400, "Expansion Failed. Conflict found. Can not expand a commercial lead ( finance-for-business-purposes = ‘Yes’ ) into a consumer application.");
             }
-        } else if (!in_array($this->sanitizeAppType($app_type), self::CONSUMER_APP_TYPES)) {
+        } else if (!in_array($appType, self::CONSUMER_APP_TYPES)) {
             if ($lead->finance_for_business_purposes === 'No') {
                 abort(400, "Expansion Failed. Conflict found. Can not expand a consumer lead ( finance-for-business-purposes = ‘No’ ) into a commercial application.");
             }
@@ -263,7 +247,15 @@ class LeadExpandService extends Service
         return $lead->application()->first() ?? abort(400, 'Application for lead id '.$lead->id.' is not existing.');
     }
 
-    private function sanitizeAppType($app_type) {
-        return str_replace('-', '', ucwords($app_type, '-'));
+    private function sanitizeAppType($appType) {
+
+        $appType = str_replace(' - ', '', $appType);
+        $appType = str_replace(' ', '', $appType);
+
+        if ($appType == 'CommercialPAYGChattelMortgage') {
+            $appType = 'CommercialPaygChattelMortgage';
+        }
+
+        return $appType;
     }
 }
