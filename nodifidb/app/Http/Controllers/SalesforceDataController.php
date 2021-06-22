@@ -86,6 +86,48 @@ class SalesforceDataController extends Controller
 
         return null;
     }
+    
+    public static function fetchLeadEnquiryNumber($lead_id)
+    {
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'enquiry_number' => 'Enquiry_Number__c'
+            ],
+            'conditions' => [
+                "Id  = '$lead_id'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Enquiry_Number__c;
+        }
+
+        return null;
+    }
+    
+    public static function fetchCaseApplicationNumber($case_id)
+    {
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'application_number' => 'Application_Name__r.Name'
+            ],
+            'conditions' => [
+                "Id  = '$case_id'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Application_Name__r->Name;
+        }
+
+        return null;
+    }
 
     private static function sanitizeNames($data)
     {
