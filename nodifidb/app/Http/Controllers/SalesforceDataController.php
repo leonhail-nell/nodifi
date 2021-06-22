@@ -111,7 +111,7 @@ class SalesforceDataController extends Controller
     public static function fetchCaseApplicationNumber($case_id)
     {
         $query_input_data = array(
-            'object' => 'Lead',
+            'object' => 'Case',
             'fields_list' => [
                 'application_number' => 'Application_Name__r.Name'
             ],
