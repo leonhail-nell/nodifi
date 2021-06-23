@@ -416,9 +416,9 @@ class BaseData
 			'description' => "B2C full application for consumer personal loans with Tags.",
 			'config' => 'b2c/b2c-consumer-personal-3.json',
 		],
-		
+
 		//
-		
+
 		[
 			'slug' => 'flow-5-5',
 			'description' => "B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=0, customerDiscountRate=1.0, originationFee=495.00.",
@@ -428,6 +428,29 @@ class BaseData
 			'slug' => 'flow-5-6',
 			'description' => "B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=1, customerDiscountRate=1.0, originationFee=495.00.",
 			'config' => 'b2c/flow-5-6.json',
+		],
+
+		// FLEX1-5190
+
+		[
+			'slug' => 'flow-6-1',
+			'description' => "New unbounce Flow. Purchase, Residential, Employment, Credit History, Quote, You",
+			'config' => 'b2c/flow-6-1.json',
+		],
+		[
+			'slug' => 'flow-6-2',
+			'description' => "New unbounce Flow. Residential, Employment, Credit, Quote, You",
+			'config' => 'b2c/flow-6-2.json',
+		],
+		[
+			'slug' => 'flow-7-1',
+			'description' => "New unbounce Flow. Purchase, Residential, Employment, You, Quote",
+			'config' => 'b2c/flow-7-2.json',
+		],
+		[
+			'slug' => 'flow-7-2',
+			'description' => "New unbounce Flow. Residential, Employment, You, Quote",
+			'config' => 'b2c/flow-7-2.json',
 		],
 
 	];
