@@ -59,6 +59,7 @@ class Filter {
                     $where = $this->formatWhereStr($operator);
                 }
                 else {
+
                     list($compareFrom, $operator, $compareTo, $comparisonType) = $this->parseCondition($data);
 
                     if ($comparisonType == 'field') {
@@ -67,9 +68,9 @@ class Filter {
                     else if ($comparisonType == 'relationship') {
                         $filter = $this->filterRelationship($compareFrom, $operator, $compareTo, $where);
                     }
-                }
 
-                $subQuery->$where($filter);
+                    $subQuery->$where($filter);
+                }
             }
         });
     }
