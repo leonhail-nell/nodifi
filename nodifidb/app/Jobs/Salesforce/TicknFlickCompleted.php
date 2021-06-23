@@ -68,7 +68,7 @@ class TicknFlickCompleted implements ShouldQueue
             if ($result->mapping_id == "1-7") {
                 $RelatedDataJSON = $result->output;
             }
-            
+
         }
 
         try {
@@ -96,7 +96,7 @@ class TicknFlickCompleted implements ShouldQueue
 
                 if ($sf_object_id) {
 
-                    $this->sub->sf_lead_id = $sf_object_id;
+                    $this->sub->sf_lead = $sf_object_id;
                     $this->sub->save();
                     Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
 
@@ -114,7 +114,7 @@ class TicknFlickCompleted implements ShouldQueue
 
                         Log::error('Error. Frontend Submission Data is empty. Application ID: ' . $application->id);
                     }
-                   
+
                 }
 
             } else {
