@@ -8,6 +8,9 @@ use App\Traits\Nodifi\APIRequest;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
+use App\Nodifi\CalculationEngine;
+use App\Models\Application\Application;
+
 use Exception;
 
 abstract class ApplicationData extends AuthenticateController
@@ -22,7 +25,9 @@ abstract class ApplicationData extends AuthenticateController
     public function __construct($app_id)
     {
         parent::__construct();
-        $this->apiRouteNOD = 'applications/'.$app_id.'?calculate&include='.implode(',',$this->include_resources);
+        $application = Application::find($app_id);
+        CalculationEngine::calculateValuesInApplication($application);
+        $this->apiRouteNOD = 'applications/'.$app_id.'?include='.implode(',',$this->include_resources);
         self::$resources = $this->data();
         self::$levin = time();
     }
