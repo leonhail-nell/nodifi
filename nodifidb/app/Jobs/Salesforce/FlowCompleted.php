@@ -109,7 +109,7 @@ class FlowCompleted implements ShouldQueue
                 if ($sf_object_id) {
 
                     // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
-                    $leads = $this->leads != null ? $this->leads[0] : null;
+                    $leads = !empty($this->leads->first()) ? $this->leads->first() : null;
                     $feSubmission = new FrontendSubmission($this->application, $leads, $this->flow);
                     $feSubmissionData = $feSubmission->mapData();
                     $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application_id);
@@ -130,7 +130,7 @@ class FlowCompleted implements ShouldQueue
                     Log::info('Created File Note in Salesforce. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_file_note_id);
                 }
                 $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
-                $this->sub->sf_lead_id = $sf_object_id;
+                $this->sub->sf_lead = $sf_object_id;
                 $this->sub->save();
                 Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id.', SF Object ID: '.$sf_object_id);
 

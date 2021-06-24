@@ -24,21 +24,21 @@ class SalesforceEventSubscriberNonQueue
             $objectId = '00Q2O000001TChQUAW';
             $type = "Lead__c";
         } else {
-            if (isset($sub->sf_scenario_id)) {
-                $objectId = $sub->sf_scenario_id;
+            if (isset($sub->sf_scenario)) {
+                $objectId = $sub->sf_scenario;
                 $type = "Case__c";
-            } else if (isset($sub->sf_lead_id)) {
-                $objectId = $sub->sf_lead_id;
+            } else if (isset($sub->sf_lead)) {
+                $objectId = $sub->sf_lead;
                 $type = "Lead__c";
             } else {
                 $objectId = null;
             }
         }
 
-        //$objectId = $LOCAL_ENV ? '00Q2O000001TChQUAW' /* sample only */ : ($sub->sf_scenario_id ?? $sub->sf_lead_id);
+        //$objectId = $LOCAL_ENV ? '00Q2O000001TChQUAW' /* sample only */ : ($sub->sf_scenario ?? $sub->sf_lead);
 
         if ( is_null($objectId) && !$LOCAL_ENV ) {
-            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead_id or sf_scenario_id");
+            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario");
         }
 
         $fileNoteData = [

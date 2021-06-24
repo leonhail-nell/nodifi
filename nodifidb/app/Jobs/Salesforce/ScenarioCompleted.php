@@ -80,7 +80,7 @@ class ScenarioCompleted implements ShouldQueue
             if ($sf_object_id) {
 
                 $this->sub->application_number = $salesforce->fetchCaseApplicationNumber($sf_object_id);
-                $this->sub->sf_scenario_id = $sf_object_id;
+                $this->sub->sf_scenario = $sf_object_id;
                 $this->sub->save();
                 Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
 
