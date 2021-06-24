@@ -147,10 +147,16 @@
               "blocks": [
                 {
                   "component": {
-                    "name": "Header1"
+                    "name": "Header2"
                   },
                   "subscriptions": [],
                   "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIndicator2"
+                  },
+                  "subscriptions": []
                 }
               ]
             },
@@ -170,7 +176,7 @@
               "blocks": [
                 {
                   "component": {
-                    "name": "StepIndicator1"
+                    "name": "StepHeader2"
                   },
                   "subscriptions": []
                 },
