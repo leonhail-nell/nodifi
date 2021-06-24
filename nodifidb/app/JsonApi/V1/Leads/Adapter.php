@@ -6,6 +6,9 @@ use App\Models\Application\Lead;
 use App\Events\Lead\Created;
 use App\JsonApi\V1\FamAdapter;
 
+use App\Nodifi\Service;
+use App\Nodifi\Services\LeadService;
+
 class Adapter extends FamAdapter
 {
     protected $resourceType = 'leads';
@@ -19,4 +22,11 @@ class Adapter extends FamAdapter
     protected function created(Lead $leads) {
         event(new Created($leads, $leads->createdEvent()));
     }
+
+    protected function updated(Lead $leads) {
+        Service::runMany([
+            'lead@pushToSalesforce' => new LeadService($leads),
+        ]);
+    }
+
 }
