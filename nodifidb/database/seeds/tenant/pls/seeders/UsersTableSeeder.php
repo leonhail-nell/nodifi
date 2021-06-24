@@ -97,7 +97,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username'          => 'admin',
 					'email'             => 'admin@user.com',
-					'password'          => 'ud)m^K7PYzWU',
+					'password'          => 'Y&8#*2G5&2Yv',
 					'roles'    			=> ['1-1', '5-1'], // admin
 					'user_settings'		=> [
 						'bid' => 0,
@@ -109,7 +109,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'tenant_app_manager',
 					'email'    			=> 'app_manager@tenant.com',
-					'password' 			=> 'hrHULwvmg*y0',
+					'password' 			=> '^aU*KwjNVG6z',
 					'roles'    			=> ['2-1', '5-1'], // tenant-app-manager
 					'user_settings'		=> [
 						'bid' => 0,
@@ -121,7 +121,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'tenant_app_viewer',
 					'email'    			=> 'app_viewer@tenant.com',
-					'password' 			=> 'JwNTxSWO62#G',
+					'password' 			=> 'RE2Fcqqw#bHy',
 					'roles'    			=> ['2-2', '5-1'], // tenant-app-viewer
 					'user_settings'		=> [
 						'bid' => 0,
@@ -133,7 +133,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'tenant_user_manager',
 					'email'    			=> 'user_manager@tenant.com',
-					'password' 			=> 'TedR!oa#AjcS',
+					'password' 			=> '6j#YJYjD9#Na',
 					'roles'    			=> ['2-3', '5-1'], // tenant-user_manager
 					'user_settings'		=> [
 						'bid' => 0,
@@ -145,7 +145,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'org_user_manager',
 					'email'    			=> 'user_manager@org.com',
-					'password' 			=> 'ZByuY(nUPgds',
+					'password' 			=> 'omhpUBsPk6@T',
 					'roles'    			=> ['3-3', '5-1'], // org-user_manager
 					'user_settings'		=> [
 						'bid' => 0,
@@ -157,7 +157,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'group_user_manager',
 					'email'    			=> 'user_manager@group.com',
-					'password' 			=> ')1wsb5HNXAI7',
+					'password' 			=> 'FLUXGN!jq4sP',
 					'roles'    			=> ['4-3', '5-1'], // group-user_manager
 					'user_settings'		=> [
 						'bid' => 0,
@@ -170,7 +170,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user1',
 					'email'    			=> 'nodifi.user1@nodifi.com.au',
-					'password' 			=> 'n-8]LX$\n%D]',
+					'password' 			=> 'Wqwi6RbjZ3$P',
 					'roles'				=> ['5-1'], // regular registered user
 					'user_settings'		=> [
 						'bid' => 0,
