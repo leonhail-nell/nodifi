@@ -642,7 +642,7 @@ class Application extends Model
                 $total_loan_amount += $purchase->required_loan_amount;
             }
         } else {
-	        $total_loan_amount = $this->loan()->first()->lead_loan_amount;
+	        $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->lead_loan_amount : null;
         }
 
         return $total_loan_amount;
