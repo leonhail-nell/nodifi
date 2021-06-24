@@ -21,7 +21,6 @@ class LeadExpandService extends Service
         'person_1_last_name',
         'person_1_email',
         'person_1_mobile',
-        'person_1_other_phone'
     ];
 
     const APP_TYPES_FOR_INDIVIDUAL_APPLICANTS = [
