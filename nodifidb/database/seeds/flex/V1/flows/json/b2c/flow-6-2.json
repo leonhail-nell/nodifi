@@ -139,6 +139,8 @@
       },
       {
         "name": "Credit History",
+        "icon": "mdi-credit-card-search-outline",
+        "can-bypass": 0,
         "layout": {
           "name": "FullWidth1",
           "spaces": [
