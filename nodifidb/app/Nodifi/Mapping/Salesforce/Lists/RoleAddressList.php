@@ -44,8 +44,9 @@ class RoleAddressList
                     $sf_address = Helpers::getRelatedAddress($address_id, $address_list, 1);
                     // echo $address_id; echo "<br>";
                 }
-
-                array_push($role_address_list,$this->getRoleAddressMapping($role, $sf_address, $attributes));
+                
+                if($role!=null)
+                    array_push($role_address_list,$this->getRoleAddressMapping($role, $sf_address, $attributes));
             
                 $count++;
 
@@ -87,8 +88,9 @@ class RoleAddressList
                         if (!empty($val['id'])) {
 
                             $role = Helpers::getRoleBelongsToFO($val, $role_list);
-
-                            $role_address_business_list[] = $this->getRoleAddressMapping($role, $sf_address, $attributes, 1);
+                            
+                            if($role!=null)
+                                $role_address_business_list[] = $this->getRoleAddressMapping($role, $sf_address, $attributes, 1);
                         }
 
                         $address_key++;
