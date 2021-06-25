@@ -10,10 +10,10 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return array(
             [
-                'active_theme_id'         => 1,
-                'name'                    => 'Positive Lending Solutions',
-                'slug'                    => 'pls',
-                'themes'                  => [1],
+                'active_theme_id'    => 1,
+                'name'               => 'Leads',
+                'slug'               => 'leads',
+                'themes'             => [1],
             ],
         );
     }
