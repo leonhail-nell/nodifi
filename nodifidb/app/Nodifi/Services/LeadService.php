@@ -164,10 +164,10 @@ class LeadService extends Service
 
         // * Get Introducer -------------------------
 
-        if (!empty($application)) {
+        if (!empty(self::$application)) {
 
-            if (!empty($application->creator()->first())) {
-                $intoducer_email = $application->creator()->first()->email;
+            if (!empty(self::$application->creator()->first())) {
+                $intoducer_email = self::$application->creator()->first()->email;
                 // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
 
                 if ($intoducer_email != null) {
