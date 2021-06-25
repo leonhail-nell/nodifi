@@ -6,6 +6,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Controllers\SalesforceDataController;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use Illuminate\Support\Facades\Log;
+use Exception;
 
 class LeadService extends Service
 {
@@ -30,6 +31,7 @@ class LeadService extends Service
 
     public static function pushToSalesforce($lead)
     {
+
         if (empty($lead)) {
             abort(400, "Lead data is empty.");
         }
@@ -42,7 +44,11 @@ class LeadService extends Service
         // * Create or Update Subs-----------------------------------
         self::$application->sub()->updateOrCreate(
             [
-                'application_id'   => self::$application->id
+                'application_id'            => self::$application->id,
+                'application_type'          => $lead->loan_type,
+                'status'                    => 'New',
+                'stage'                     => 'Open',
+                'primary_applicant_name'    => $lead->person_1_first_name . ' ' . $lead->person_1_last_name
             ]
         );
 
@@ -72,7 +78,7 @@ class LeadService extends Service
                 $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
                 Log::info('Created Lead Record. Lead Id: ' . $lead->id . ', SF Object ID: ' . $sf_object_id);
 
-                // $sf_object_id = "00Q2O000001TChQUAW";
+                // $sf_object_id = "00Q2O000001TvCkUAK";
 
                 if ($sf_object_id) {
 
@@ -111,17 +117,8 @@ class LeadService extends Service
             
             } else {
 
-                Log::error('Lead already exist in Salesforce. ' . $leadSalesforce);
-
-                return [
-                    'status' => 400,
-                    'data'   => [
-                        'message' => 'Lead already exist in Salesforce ' . $leadSalesforce,
-                        'lead-id'  => $lead->id
-                    ]
-                ];
-
-                
+               throw new Exception('Lead already exist in Salesforce ' . $leadSalesforce);
+               
             }
 
 
@@ -130,14 +127,7 @@ class LeadService extends Service
             Log::error($ex);
             $path = explode('/', $ex->getFile());
             $message = 'Error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
-
-            return [
-                'status' => 400,
-                'data'   => [
-                    'message' => $message,
-                    'lead-id'  => $lead->id
-                ]
-            ];
+            abort(400, $message);
 
         }
 

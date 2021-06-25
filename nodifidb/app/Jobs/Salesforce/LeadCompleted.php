@@ -15,7 +15,7 @@ class LeadCompleted implements ShouldQueue
 
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    protected $application, $flow, $unbounce, $sub, $leads;
+    protected $application, $flow, $unbounce, $sub, $lead;
 
     /**
      * Create a new job instance.
