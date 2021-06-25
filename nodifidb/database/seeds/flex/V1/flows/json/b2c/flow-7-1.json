@@ -262,13 +262,6 @@
                   },
                   "subscriptions": [
                     "Navable"
-                  ],
-                  "settings": [
-                    {
-                      "name": "nextButtonLabel",
-                      "value": "Submit",
-                      "context": "component"
-                    }
                   ]
                 }
               ]
