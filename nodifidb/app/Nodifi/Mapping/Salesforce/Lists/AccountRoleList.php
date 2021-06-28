@@ -53,35 +53,34 @@ class AccountRoleList
             $relationships = $value['relationships'];
 
             if ($value['type'] == 'people') {
-
-                $accountList[] = $this->getAccountPeopleMapping($attributes, $relationships, $count);
-              
-                $y = 1;
-                $part_key = 0;
-                while($y <= count($relationships['parent-parts']['data']) ) {
-                    
-                    if(!empty($relationships['parent-parts']['data'])){
+                
+                if(!empty($relationships['parent-parts']['data'])){
+                    $accountList[] = $this->getAccountPeopleMapping($attributes, $relationships, $count);
+                  
+                    $y = 1;
+                    $part_key = 0;
+                    while($y <= count($relationships['parent-parts']['data']) ) {
+                        
                         $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
-
+                        
                         $roleList[] = $this->getRolePeopleMapping($value['id'],$attributes, $role_count, $count, $parent_part);
 
                         $role_count++;
-
                         $part_key++;
+                        
+                        $y++; 
                     }
-                    
-                    $y++; 
                 }
 
             }else{
                 // //businesses
-                $accountList[] = $this->getAccountBusinessMapping($attributes, $relationships, $count);
-             
-                $y = 1;
-                $part_key = 0;
-                while ($y <= count($relationships['parent-parts']['data'])) {
-                    
-                    if(!empty($relationships['parent-parts']['data'])){
+                
+                if(!empty($relationships['parent-parts']['data'])){
+                    $accountList[] = $this->getAccountBusinessMapping($attributes, $relationships, $count);
+                 
+                    $y = 1;
+                    $part_key = 0;
+                    while ($y <= count($relationships['parent-parts']['data'])) {
                         
                         $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
                         $child_part = $relationships['child-parts']['data'];
@@ -91,9 +90,9 @@ class AccountRoleList
 
                         $role_count++;
                         $part_key++;
+                        
+                        $y++;
                     }
-                    
-                    $y++;
                 }
             }   
 
