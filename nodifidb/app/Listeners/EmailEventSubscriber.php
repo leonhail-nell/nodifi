@@ -52,14 +52,11 @@ class EmailEventSubscriber implements ShouldQueue
 
         $user = $event->user;
 
-        $domain = tenant()->domains;
-        $tenant = explode('.', array_pop($domain))[0];
-
 		$to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
 
         $emailData = [
             'to' => $to,
-            'subject' => "Welcome to " . ucwords($tenant),
+            'subject' => "Welcome to " . getCurrentTenant(),
             'body' =>  $this->getInviteApplicantEmailBody($event),
             'template' => 'emails/templates/users/applicant/invite-to-edit',
         ];

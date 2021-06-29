@@ -60,8 +60,15 @@ if (! function_exists('getMiddlewareData'))
 if (! function_exists('getCurrentTenant'))
 {
     function getCurrentTenant() {
+        return tenant()->data['name'] ?? 'Nodifi';
+    }
+}
 
-        $domain = collect(tenancy()->getTenant('domains'))->first();
+if (! function_exists('getCurrentTenantSubDomain'))
+{
+    function getCurrentTenantSubDomain() {
+
+        $domain = collect(tenant()->domains)->first();
 
         return collect(explode('.', $domain))->first();
     }
@@ -72,9 +79,9 @@ if (! function_exists('getNodifiCloudUrl'))
     function getNodifiCloudUrl()
     {
         $protocol = config('app.nodifi_cloud_protocol');
-        $tenant = getCurrentTenant();
+        $subDomain = getCurrentTenantSubDomain();
         $domain = config('app.nodifi_cloud_domain');
 
-        return "$protocol://$tenant.$domain";
+        return "$protocol://$subDomain.$domain";
     }
 }
