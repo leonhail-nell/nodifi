@@ -1,0 +1,172 @@
+<?php
+namespace App\Nodifi\Services;
+
+use App\Nodifi\Service;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Http\Controllers\SalesforceDataController;
+use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
+use Illuminate\Support\Facades\Log;
+use Exception;
+
+class SalesforceLeadToCaseService extends Service
+{
+    public static $lead, $levin, $partition, $channel, $application;
+
+    protected $name = 'salesforce-push-lead-to-case';
+    protected $allowedActions = ['update'];
+
+    protected function runService()
+    {
+        $data = $this->data();
+
+        if ($this->isQueryService()) {
+            self::$lead = $data;
+        }
+
+        $response = self::pushToSalesforce(self::$lead);
+
+        $this->responseData   = $response['data'];
+        $this->responseStatus = $response['status'];
+    }
+
+    public static function pushToSalesforce($lead)
+    {
+        if (empty($lead)) {
+            abort(400, "Lead data is empty.");
+        }
+
+        self::$levin = time();
+        self::$application = $lead->application;
+        self::$partition = self::$application->getPartition();
+        self::$channel = self::$application->getChannel();
+
+        // * Create or Update Subs-----------------------------------
+        self::$application->sub()->updateOrCreate(
+            [
+                'application_id'            => self::$application->id,
+                'primary_applicant_name'    => "Scenario - " . $lead->name
+            ]
+        );
+
+        $sub = self::$application->sub;
+
+        $caseDataJSON = self::leadData($lead);
+
+        try {
+
+            $caseDataJSON = json_decode($caseDataJSON, true);
+
+            $salesforce = new SalesforceDataController();
+            $caseSalesforce = $salesforce->fetchCase($caseDataJSON);
+
+            // dd($caseSalesforce);
+
+            if (empty($caseSalesforce)) {
+
+                // * Insert Lead -------------------------------------------------------------------------------------------------------------------
+
+                $sf_object_id = $salesforce->insertSalesforceObj('Case', $caseDataJSON, self::$application->id);
+
+                // $sf_object_id = "00Q2O000001TvCkUAK";
+
+                if (!is_array($sf_object_id)) {
+
+                    Log::info('Created Case Record. Lead Id: ' . $lead->id . ', SF Object ID: ' . $sf_object_id);
+
+                    $sub->application_number = $salesforce->fetchCaseApplicationNumber($sf_object_id);
+                    $sub->sf_scenario_id = $sf_object_id;
+                    $sub->save();
+                    
+                    Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $sf_object_id);
+
+                    // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
+
+                    $feSubmission = new FrontendSubmission(self::$application, $lead);
+                    $feSubmissionData = $feSubmission->mapData();
+
+                    if ($feSubmissionData) {
+
+                        $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, self::$application->id);
+                        Log::info('Created FE Submission Record. Lead Id: ' . $lead->id .  ', SF Object ID: ' . $sf_fe_submission_id);
+                    
+                    } else {
+
+                        Log::error('Error. Frontend Submission Data is empty. Lead Id: ' . $lead->id);
+                    }
+
+                    return [
+
+                        'status' => 200,
+                        'data'   => [
+                            'message'               => 'Case Record Created in Salesforce.',
+                            'lead-id'               => $lead->id,
+                            'Salesforce Object Id'  => $sf_object_id,
+                        ]
+                    ];
+                }
+
+            
+            } else {
+
+               throw new Exception('Case already exist in Salesforce ' . $caseSalesforce);
+               
+            }
+
+
+        } catch (\Throwable $ex) {
+
+            Log::error($ex);
+            $path = explode('/', $ex->getFile());
+            $message = 'Error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
+            abort(400, $message);
+
+        }
+
+    }
+
+    public static function leadData($lead)
+    {
+
+        $finalJSONList = [
+
+            "Finance_For_Business_Purposes__c" => $lead->finance_for_business_purposes,
+            "Additional_Information__c"        => $lead->notes,
+            "Subject"                          => "Scenario - " . $lead->name,
+            "Description"                      => $lead->description,
+            "Strengths__c"                     => $lead->strengths,
+            "Concerns__c"                      => $lead->concerns,
+            "ABN__c"                           => $lead->business_1_abn_number ?? null,
+            "GST_Registered__c"                => (strtolower($lead->business_1_gst_registered) == "yes" ? true : false)  ?? null,
+            "Financials_Available__c"          => $lead->financials_available,
+            "Partition__c"                     => self::$partition,
+            "Channel__c"                       => self::$channel,
+            "RecordTypeID"                     => config('app.env') == "production" ? "0128w0000004HV2AAM" : "0122O000000sSPO"
+
+        ];
+
+        // * Get Introducer -------------------------
+
+        if (!empty(self::$application)) {
+
+            if (!empty(self::$application->creator()->first())) {
+                $intoducer_email = self::$application->creator()->first()->email;
+                // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
+
+                if ($intoducer_email != null) {
+                    $introducer = Helpers::getIntroducer($intoducer_email, false, 'Case');
+
+                    if (is_array($introducer)) {
+                        $finalJSONList += $introducer;
+                    }
+                }
+            }
+        }
+
+        return json_encode($finalJSONList);
+
+    }
+
+
+}
+
+?>

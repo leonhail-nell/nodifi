@@ -8,7 +8,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-use App\Nodifi\Services\LeadService;
+use App\Nodifi\Services\SalesforceLeadToLeadService;
 
 class LeadCompleted implements ShouldQueue
 {
@@ -34,7 +34,7 @@ class LeadCompleted implements ShouldQueue
      */
     public function handle()
     {
-        LeadService::pushToSalesforce($this->lead);
+        SalesforceLeadToLeadService::pushToSalesforce($this->lead);
     }
 
 }

@@ -8,11 +8,11 @@ use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use Illuminate\Support\Facades\Log;
 use Exception;
 
-class LeadService extends Service
+class SalesforceLeadToLeadService extends Service
 {
     public static $lead, $levin, $partition, $channel, $application;
 
-    protected $name = 'lead';
+    protected $name = 'salesforce-push-lead-to-lead';
     protected $allowedActions = ['update'];
 
     protected function runService()
@@ -31,7 +31,6 @@ class LeadService extends Service
 
     public static function pushToSalesforce($lead)
     {
-
         if (empty($lead)) {
             abort(400, "Lead data is empty.");
         }
@@ -76,11 +75,12 @@ class LeadService extends Service
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
                 $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
-                Log::info('Created Lead Record. Lead Id: ' . $lead->id . ', SF Object ID: ' . $sf_object_id);
+                
+                // $sf_object_id = "00Q2O000001U2xuUAC";
 
-                // $sf_object_id = "00Q2O000001TvCkUAK";
+                if (!is_array($sf_object_id)) {
 
-                if ($sf_object_id) {
+                    Log::info('Created Lead Record. Lead Id: ' . $lead->id . ', SF Object ID: ' . $sf_object_id);
 
                     $sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
                     $sub->sf_lead_id = $sf_object_id;

@@ -686,4 +686,26 @@ class SalesforceDataController extends Controller
 
         return null;
     }
+
+    public static function fetchCase($case)
+    {
+        $query_input_data = array(
+            'object' => 'Case',
+            'fields_list' => [
+                'Id' => 'Id'
+            ],
+            'conditions' => [
+                "Channel__c     = '" . $case['Channel__c'] . "'",
+                "Subject        = '" . $case['Subject'] . "'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if ($result) {
+            return $result[0]->Id;
+        }
+
+        return null;
+    }
 }
