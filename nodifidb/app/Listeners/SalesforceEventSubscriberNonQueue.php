@@ -23,7 +23,8 @@ class SalesforceEventSubscriberNonQueue
 
         $objectId = $sub->sf_lead_id;
         if ($LOCAL_ENV) {
-            $objectId = '00Q2e000001TJwKEAW';
+            // $objectId = '00Q2e000001TJwKEAW'; //with Opp
+            $objectId = '00Q2O000001SzUMUA0'; //without Opp
         }
 
         if ( is_null($objectId) && !$LOCAL_ENV ) {
@@ -52,10 +53,13 @@ class SalesforceEventSubscriberNonQueue
 
         $fileNoteId  = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
 
-        if ($fileNoteId) {
+        if (!is_array($fileNoteId)) {
 
             Log::info('Created File Note Record. Application ID: ' . $application->id . ', SF Object ID: ' . $fileNoteId);
 
+        }else{
+
+            Log::debug('Error. No File Note Created. Application ID: ' . $application->id , $fileNoteId);
         }
 
         $fileNote->sf_file_note             = $fileNoteId ?? null;
