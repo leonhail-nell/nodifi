@@ -109,7 +109,7 @@ class FlowCompleted implements ShouldQueue
                 if ($sf_object_id) {
 
                     $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
-                    $this->sub->sf_lead_id = $sf_object_id;
+                    $this->sub->sf_lead = $sf_object_id;
                     $this->sub->save();
 
                     Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
