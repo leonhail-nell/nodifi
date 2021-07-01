@@ -34,19 +34,22 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Consumer - Individual</code></td>
+							<td>Value <b>MUST BE</b> <code>"Consumer - Individual"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
 							<td><code>application.people[0].first-name</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
+							<td></td>
 						</tr>
 					</tbody>
 				</table>
@@ -67,19 +70,22 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Consumer - Individual - Non Borrowing Spouse</code></td>
+							<td>Value <b>MUST BE</b> <code>"Consumer - Individual - Non Borrowing Spouse"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
 							<td><code>application.people[0].first-name</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
+							<td></td>
 						</tr>
 					</tbody>
 				</table>
@@ -101,19 +107,22 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Consumer - Joint</code></td>
+							<td>Value <b>MUST BE</b> <code>"Consumer - Joint"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
 							<td><code>application.people[0].first-name</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
+							<td></td>
 						</tr>
 					</tbody>
 				</table>
@@ -134,11 +143,12 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Commercial - Company</code></td>
+							<td>Value <b>MUST BE</b> <code>"Commercial - Company"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -174,11 +184,12 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Commercial - Partnership</code></td>
+							<td>Value <b>MUST BE</b> <code>"Commercial - Partnership"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -209,11 +220,12 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Commercial - Trust - Individual Trustee</code></td>
+							<td>Value <b>MUST BE</b> <code>"Commercial - Trust - Individual Trustee"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -249,11 +261,12 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Commercial - Trust - Company Trustee</code></td>
+							<td>Value <b>MUST BE</b> <code>"Commercial - Trust - Company Trustee"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -284,19 +297,22 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Commercial - Sole Trader</code></td>
+							<td>Value <b>MUST BE</b> <code>"Commercial - Sole Trader"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
 							<td><code>application.people[0].first-name</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
+							<td></td>
 						</tr>
 					</tbody>
 				</table>
@@ -317,19 +333,22 @@
 						<tr>
 							<td><code>application-type</code></td>
 							<td><code>n/a</code></td>
-							<td><code>Value <b>MUST BE</b> Commercial - PAYG Chattel Mortgage</code></td>
+							<td>Value <b>MUST BE</b> <code>"Commercial - PAYG Chattel Mortgage"</code></td>
 						</tr>
 						<tr>
 							<td><code>loan-type</code></td>
 							<td><code>application.loan.loan-type</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
 							<td><code>application.people[0].first-name</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
+							<td></td>
 						</tr>
 					</tbody>
 				</table>
