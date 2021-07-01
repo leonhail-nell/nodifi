@@ -16,29 +16,16 @@ class LeadExpandService extends Service
     const TEMPLATE_PATH_LINUX     = 'app/Http/Templates';
 
     const LEAD_REQUIRED_FIELDS = [
-        'finance_for_business_purposes',
+        'application_type',
+        'loan_type',
         'person_1_first_name',
         'person_1_last_name',
-        'person_1_email',
-        'person_1_mobile',
-    ];
-
-    const APP_TYPES_FOR_INDIVIDUAL_APPLICANTS = [
-        'ConsumerIndividual',
-        'ConsumerJoint',
-        'CommercialPaygChattelMortgage',
-        'CommercialSoleTrader'
     ];
 
     const APP_TYPES_FOR_BUSINESS_APPLICANTS = [
         'CommercialCompany',
         'CommercialPartnership',
         'CommercialTrustIndividualTrustee',
-        'CommercialTrustCompanyTrustee'
-    ];
-
-    const APP_TYPES_FOR_COMPANY = [
-        'CommercialCompany',
         'CommercialTrustCompanyTrustee'
     ];
 
@@ -89,7 +76,7 @@ class LeadExpandService extends Service
 
         $appType = $this->getAppType($lead);
 
-        $this->checkInputs($appType, $lead);
+        $this->isLeadFieldsSufficient($appType, $lead);
 
         $application = $this->getApplicationThroughLead($lead);
 
@@ -103,8 +90,6 @@ class LeadExpandService extends Service
     }
 
     private function mapLeadDataToFam($lead, $application, $appType) {
-
-        $this->isLeadFieldsSufficient($appType, $lead);
 
         // * Update Loan --------------------------------------------------------------------------------
 
@@ -177,52 +162,15 @@ class LeadExpandService extends Service
      */
     private function isLeadFieldsSufficient($appType, $lead) {
 
-        switch ($appType) {
-            case 'ConsumerIndividual' :
-            case 'ConsumerJoint' :
-            case 'CommercialPaygChattelMortgage' :
-            case 'CommercialSoleTrader' :
-                foreach (self::LEAD_REQUIRED_FIELDS as $required_field) {
-                    if (!isset($lead->$required_field)) {
-                        abort(400, "Expansion failed. Lead data insufficient. (Missing: $required_field)");
-                    }
-                }
-                break;
-            case 'CommercialCompany' :
-            case 'CommercialPartnership' :
-            case 'CommercialTrustIndividualTrustee' :
-            case 'CommercialTrustCompanyTrustee' :
-                $commercial_business_required_fields = self::LEAD_REQUIRED_FIELDS;
-                array_push($commercial_business_required_fields,'business_1_abn_number','business_1_gst_registered');
-                if ($appType == 'CommercialCompany') {
-                    array_push($commercial_business_required_fields,'person_1_part');
-                }
-                foreach ($commercial_business_required_fields as $required_field) {
-                    if (!isset($lead->$required_field)) {
-                        abort(400, "Expansion failed. Lead data insufficient. (Missing: $required_field)");
-                    }
-                }
-                break;
+        $requiredFields = self::LEAD_REQUIRED_FIELDS;
+
+        if ($appType == 'CommercialCompany') {
+            $requiredFields[] ='person_1_part';
         }
-    }
 
-    /**
-     * Verifies inputs if they are valid
-     *
-     * @param string $appType
-     * @param Lead $lead
-     * @return void
-     */
-    private function checkInputs($appType, $lead) {
-
-        // check if provided app type is different from the lead app type
-        if (in_array($appType, self::CONSUMER_APP_TYPES)) {
-            if ($lead->finance_for_business_purposes === 'Yes') {
-                abort(400, "Expansion Failed. Conflict found. Can not expand a commercial lead ( finance-for-business-purposes = ‘Yes’ ) into a consumer application.");
-            }
-        } else if (!in_array($appType, self::CONSUMER_APP_TYPES)) {
-            if ($lead->finance_for_business_purposes === 'No') {
-                abort(400, "Expansion Failed. Conflict found. Can not expand a consumer lead ( finance-for-business-purposes = ‘No’ ) into a commercial application.");
+        foreach ($requiredFields as $field) {
+            if (!isset($lead->$field)) {
+                abort(400, "Expansion failed. Lead data insufficient. (Missing required field: $field)");
             }
         }
     }

@@ -1,3 +1,6 @@
+@php
+	$templatePath = url(config('api.docs.path').'/service-template');
+@endphp
 <div class="section">
 
 	<div class="item">
@@ -7,9 +10,11 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>The Expand service is an easy way to transform leads to full apps. This can be achieved via using the <code>run-expand</code> query in a <strong>patch</strong> request e.g. <code>leads/{lead id}?run-expand={slug}</code> where <code>{lead id}</code> is the id of the lead and <code>{slug}</code> is the slug for one of the predefined templates listed below.</p>
+			<p>The Expand service is an easy way to transform leads to full apps. This can be achieved via using the <code>run-expand</code> query in a <strong>patch</strong> request e.g. <code>leads/{lead id}?run-expand</code> where <code>{lead id}</code> is the id of the lead.</p>
 			<p>When this query is used, the API will build out the supporting records and relationships defined in the template. This will also map the existing lead fields to the corresponding fields in the <a href="<?php echo url(config('api.docs.path').'/help-glossary#fam') ?>">FAM</a> resources. This can be used in combination with the <code>include</code> query to retrieve the data for the additional records along with the application in the 1 request (see <a href="relationships" target="self">relationships</a> for more about that).</p>
 
+			<h5>Note:</h5>
+			<p> The <code>lead.application-type</code> field will determine what kind of application it'll expand the lead into. Application and related data that will be created are the same with templates. (See <a href="{{$templatePath}}">here</a>)
 			<h4 id="resource-request">Templates, Required Attributes and Mapping</h4>
 
 			<p>A minimum set of attributes on the lead are required to run the expansion. During expansion, these values are mapped into the attributes of the created records under the application.</p>
@@ -22,13 +27,18 @@
 						<tr>
 							<th>Lead Attribute</th>
 							<th>Application Attribute</th>
+							<th>Notes</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							{{-- <td>Value MUST BE <b>No</b></td> --}}
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Consumer - Individual</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -38,23 +48,11 @@
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
 						</tr>
-						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
-						</tr>
 					</tbody>
 				</table>
 			</div>
 
-			<h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Individual - Non Borrowing Spouse</code></h5>
+			{{-- <h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Individual - Non Borrowing Spouse</code></h5>
 
 			<div class="table-responsive mb-5">
 				<table class="table table-striped table-sm">
@@ -62,13 +60,18 @@
 						<tr>
 							<th>Lead Attribute</th>
 							<th>Application Attribute</th>
+							<th>Notes</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							{{-- <td>Value MUST BE <b>No</b></td> --}}
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Consumer - Individual - Non Borrowing Spouse</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -78,21 +81,9 @@
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
 						</tr>
-						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
-						</tr>
 					</tbody>
 				</table>
-			</div>
+			</div> --}}
 
 			<h5 class="mb-4"><strong>Template:</strong> <code>Consumer - Joint</code></h5>
 
@@ -102,12 +93,19 @@
 						<tr>
 							<th>Lead Attribute</th>
 							<th>Application Attribute</th>
+							<th>Notes</th>
 						</tr>
 					</thead>
 					<tbody>
+					<th>Notes</th>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Consumer - Joint</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -116,18 +114,6 @@
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
 						</tr>
 					</tbody>
 				</table>
@@ -146,9 +132,13 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td></td>
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Commercial - Company</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -161,34 +151,9 @@
 							<td></td>
 						</tr>
 						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
-							<td></td>
-						</tr>
-						<tr>
 							<td><code>person-1-part</code></td>
 							<td><code>application.people[0].parent-part.kind.id</code></td>
 							<td>Accepted values:<br><code>"3-3"</code> (Beneficial Owner)<br><code>"3-4"</code> (Director)</td>
-						</tr>
-						<tr>
-							<td><code>business-1-abn-number</code></td>
-							<td><code>application.businesses[0].abn-number</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>business-1-gst-registered</code></td>
-							<td><code>application.businesses[0].gst-registered</code></td>
-							<td></td>
 						</tr>
 					</tbody>
 				</table>
@@ -207,9 +172,13 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td></td>
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Commercial - Partnership</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -219,31 +188,6 @@
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>business-1-abn-number</code></td>
-							<td><code>application.businesses[0].abn-number</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>business-1-gst-registered</code></td>
-							<td><code>application.businesses[0].gst-registered</code></td>
 							<td></td>
 						</tr>
 					</tbody>
@@ -263,9 +207,13 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td></td>
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Commercial - Trust - Individual Trustee</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -278,34 +226,9 @@
 							<td></td>
 						</tr>
 						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
-							<td></td>
-						</tr>
-						<tr>
 							<td><code>person-1-part</code></td>
 							<td><code>application.people[0].parent-part.kind.id</code></td>
 							<td>Accepted values:<br><code>"3-3"</code> (Beneficial Owner)<br><code>"3-4"</code> (Director)</td>
-						</tr>
-						<tr>
-							<td><code>business-1-abn-number</code></td>
-							<td><code>application.businesses[0].abn-number</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>business-1-gst-registered</code></td>
-							<td><code>application.businesses[0].gst-registered</code></td>
-							<td></td>
 						</tr>
 					</tbody>
 				</table>
@@ -324,9 +247,13 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td></td>
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Commercial - Trust - Company Trustee</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -336,31 +263,6 @@
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>business-1-abn-number</code></td>
-							<td><code>application.businesses[0].abn-number</code></td>
-							<td></td>
-						</tr>
-						<tr>
-							<td><code>business-1-gst-registered</code></td>
-							<td><code>application.businesses[0].gst-registered</code></td>
 							<td></td>
 						</tr>
 					</tbody>
@@ -375,13 +277,18 @@
 						<tr>
 							<th>Lead Attribute</th>
 							<th>Application Attribute</th>
+							<th>Notes</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							{{-- <td>Value MUST BE <b>No</b></td> --}}
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Commercial - Sole Trader</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -390,18 +297,6 @@
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
 						</tr>
 					</tbody>
 				</table>
@@ -415,13 +310,18 @@
 						<tr>
 							<th>Lead Attribute</th>
 							<th>Application Attribute</th>
+							<th>Notes</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td><code>finance-for-business-purposes</code></td>
-							<td><code>application.loan.finance-for-business-purposes</code></td>
-							{{-- <td>Value MUST BE <b>No</b></td> --}}
+							<td><code>application-type</code></td>
+							<td><code>n/a</code></td>
+							<td><code>Value <b>MUST BE</b> Commercial - PAYG Chattel Mortgage</code></td>
+						</tr>
+						<tr>
+							<td><code>loan-type</code></td>
+							<td><code>application.loan.loan-type</code></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -430,18 +330,6 @@
 						<tr>
 							<td><code>person-1-last-name</code></td>
 							<td><code>application.people[0].last-name</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-email</code></td>
-							<td><code>application.people[0].email</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-mobile</code></td>
-							<td><code>application.people[0].mobile-phone</code></td>
-						</tr>
-						<tr>
-							<td><code>person-1-other-phone</code></td>
-							<td><code>application.people[0].other-phone</code></td>
 						</tr>
 					</tbody>
 				</table>
@@ -484,7 +372,9 @@
 				<h6><span class="example-method">Patch</span> <code>leads/{id}?run-expand</code></span></h6>
 				<p>
 
-				Request body: N/A
+				Request body:
+
+				@include('api-docs.resources.leads.blade.request-leads-expand')
 
 				<p>Response status: <code>200 OK</code></p>
 
@@ -500,7 +390,9 @@
 				<h6><span class="example-method">Patch</span> <code>leads/{id}?run-expand&include=application</code></span></h6>
 				<p>
 
-				Request body: N/A
+				Request body:
+
+				@include('api-docs.resources.leads.blade.request-leads-expand')
 
 				<p>Response status: <code>200 OK</code></p>
 
