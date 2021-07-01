@@ -271,6 +271,16 @@ class ProxyHelpers
 
     }
     
+    public static function getSumOfPurchases($purchases)
+    {
+        $sum = 0;
+        foreach ($purchases as $purchase) {
+            $sum += $purchase->required_loan_amount;
+        }
+        
+        return $sum;
+    }
+    
     public static function getEmploymentTypeMapping($application_type)
     {
         $employment_type = "";

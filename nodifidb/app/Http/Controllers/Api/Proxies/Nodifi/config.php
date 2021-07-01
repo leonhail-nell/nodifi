@@ -83,7 +83,7 @@ $quotes = [
     "amount_required" => [
         "resource" => "purchases",
         "field" => "required_loan_amount",
-        "function" => null
+        "function" => "getSumOfPurchases"
     ],
     "vehicle_condition" => [
         "resource" => "purchases",

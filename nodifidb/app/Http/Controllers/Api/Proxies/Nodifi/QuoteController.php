@@ -126,6 +126,14 @@ class QuoteController extends NodifiApiController
                         
                     }
                 break;
+                
+                case "purchases":
+                    if($field == "required_loan_amount"){
+                        $resource = $application->{$relationship}()->get();
+                    } else {
+                        $resource = $application->{$relationship}()->first();
+                    }
+                break;
 
                 default:
                     $resource = $application->{$relationship}()->first();
