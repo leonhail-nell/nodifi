@@ -30,7 +30,7 @@ return array(
         "field_id" => "41-1", // application_type
         "validator" => "Laravel",
         "data" => [
-            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
+            "rule" => "required",
         ]
     ],
     [
@@ -78,7 +78,7 @@ return array(
         "field_id" => "41-12", // loan_type
         "validator" => "Laravel",
         "data" => [
-            "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
+            "rule" => "required",
         ]
     ],
     [
