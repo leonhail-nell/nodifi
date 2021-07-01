@@ -14,7 +14,7 @@ class UpdateDataTypeOfVendorNameInPurchasesTable extends Migration
     public function up()
     {
         Schema::table('purchases', function (Blueprint $table) {
-            $table->string('vendor_name', 50)->change();
+            $table->string('vendor_name', 200)->change();
         });
     }
 
