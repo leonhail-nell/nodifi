@@ -4,7 +4,7 @@ namespace App\Listeners;
 
 use App\Events\Application\Created;
 
-class AppEventSubscriber
+class ApplicationEventSubscriber
 {
     public function createSubResource($event)
     {
