@@ -170,6 +170,9 @@ class LeadExpandService extends Service
 
         foreach ($requiredFields as $field) {
             if (!isset($lead->$field)) {
+
+                $field = str_replace('_', '-', $field);
+
                 abort(400, "Expansion failed. Lead data insufficient. (Missing required field: $field)");
             }
         }
