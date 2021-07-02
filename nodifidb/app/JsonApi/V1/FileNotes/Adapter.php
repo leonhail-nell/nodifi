@@ -13,7 +13,7 @@ class Adapter extends FamAdapter
     protected function created(FileNote $fileNote)
     {
         // * will only run if api is called from the FrontEnd. will not run if called by salesforce
-        if ( empty($fileNote->sf_lead) ) {
+        if ( empty($fileNote->sf_created_date) ) {
             event(new Created($fileNote));
         }
     }

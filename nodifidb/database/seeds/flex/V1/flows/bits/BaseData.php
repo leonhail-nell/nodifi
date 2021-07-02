@@ -434,23 +434,46 @@ class BaseData
 
 		[
 			'slug' => 'flow-6-1',
-			'description' => "New unbounce Flow. Purchase, Residential, Employment, Credit History, Quote, You",
+			'description' => "B2C flow 6 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, Credit History, Quote, You, Submit.",
 			'config' => 'b2c/flow-6-1.json',
 		],
 		[
 			'slug' => 'flow-6-2',
-			'description' => "New unbounce Flow. Residential, Employment, Credit, Quote, You",
+			'description' => "B2C flow 6 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, Credit History, Quote, You, Submit.",
 			'config' => 'b2c/flow-6-2.json',
 		],
 		[
 			'slug' => 'flow-7-1',
-			'description' => "New unbounce Flow. Purchase, Residential, Employment, You, Quote",
-			'config' => 'b2c/flow-7-2.json',
+			'description' => "B2C flow 7 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, You, Quote, Submit.",
+			'config' => 'b2c/flow-7-1.json',
 		],
 		[
 			'slug' => 'flow-7-2',
-			'description' => "New unbounce Flow. Residential, Employment, You, Quote",
+			'description' => "B2C flow 7 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, You, Quote, Submit.",
 			'config' => 'b2c/flow-7-2.json',
+		],
+
+		// FLEX1-5307
+
+		[
+			'slug' => 'flow-6-1-1',
+			'description' => "B2C flow 6 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, Credit History, Quote, You, Submit. HIDDEN LENDER.",
+			'config' => 'b2c/flow-6-1-1.json',
+		],
+		[
+			'slug' => 'flow-6-2-1',
+			'description' => "B2C flow 6 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, Credit History, Quote, You, Submit. HIDDEN LENDER.",
+			'config' => 'b2c/flow-6-2-1.json',
+		],
+		[
+			'slug' => 'flow-7-1-1',
+			'description' => "B2C flow 7 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, You, Quote, Submit. HIDDEN LENDER.",
+			'config' => 'b2c/flow-7-1-1.json',
+		],
+		[
+			'slug' => 'flow-7-2-1',
+			'description' => "B2C flow 7 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, You, Quote, Submit. HIDDEN LENDER.",
+			'config' => 'b2c/flow-7-2-1.json',
 		],
 
 	];
