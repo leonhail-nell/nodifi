@@ -3,8 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Helpers\Business\TemplateHelpers;
-use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
 use App\Nodifi\Service;
 
 class LeadExpandService extends Service
@@ -33,6 +31,16 @@ class LeadExpandService extends Service
         'ConsumerIndividual',
         'ConsumerIndividualNonBorrowingSpouse',
         'ConsumerJoint'
+    ];
+
+    const LEAD_ADDRESS_FIELDS = [
+        'person_1_address_1_street_number' => 'street_number',
+        'person_1_address_1_street_name'   => 'street_name',
+        'person_1_address_1_street_type'   => 'street_type',
+        'person_1_address_1_suburb'        => 'suburb',
+        'person_1_address_1_state'         => 'state',
+        'person_1_address_1_postcode'      => 'postcode',
+        'person_1_address_1_country'       => 'country',
     ];
 
     // loans resource kinds
@@ -110,11 +118,11 @@ class LeadExpandService extends Service
         }
 
         $this->updateApplicationResource($person, [
-            'first_name' => $lead->person_1_first_name,
-            'last_name' => $lead->person_1_last_name,
-            'email' => $lead->person_1_email,
+            'first_name'   => $lead->person_1_first_name,
+            'last_name'    => $lead->person_1_last_name,
+            'email'        => $lead->person_1_email,
             'mobile_phone' => $lead->person_1_mobile,
-            'other_phone' => $lead->person_1_other_phone
+            'other_phone'  => $lead->person_1_other_phone
         ]);
 
         // * Update Business --------------------------------------------------------------------------------
@@ -148,6 +156,29 @@ class LeadExpandService extends Service
                     TemplateHelpers::relateParts($application, $lead->person_1_part, $businessCompany, $person);
                 break;
             }
+        }
+
+        // * Conditionally Create Occupancy/Address ------------------------------------------------------------
+
+        $isComplete = count(array_filter(array_keys(self::LEAD_ADDRESS_FIELDS), function($field) use ($lead) {
+            return !is_null($lead->$field);
+        })) == count(self::LEAD_ADDRESS_FIELDS);
+
+        if ($isComplete) {
+
+            $address = $application->addresses()->make();
+            foreach(self::LEAD_ADDRESS_FIELDS as $leadField => $field) {
+                $address->$field = $lead->$leadField;
+            }
+
+            $address->save();
+
+            $occupancy = $application->occupancies()->create([
+                'occupancy_situation' => 'Current'
+            ]);
+
+            $person->occupancies()->save($occupancy);
+            $address->occupancies()->save($occupancy);
         }
 
         $lead->expanded = 1;
