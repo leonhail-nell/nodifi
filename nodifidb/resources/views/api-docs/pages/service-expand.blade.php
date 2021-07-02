@@ -44,7 +44,7 @@
 						<tr>
 							<td><code>finance-for-business-purposes</code></td>
 							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td>Accepted values: <code>Yes</code> or <code>No</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -278,7 +278,7 @@
 						<tr>
 							<td><code>finance-for-business-purposes</code></td>
 							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td>Accepted values: <code>Yes</code> or <code>No</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -379,7 +379,7 @@
 						<tr>
 							<td><code>finance-for-business-purposes</code></td>
 							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td>Accepted values: <code>Yes</code> or <code>No</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>business-1-abn-number</code></td>
@@ -485,7 +485,7 @@
 						<tr>
 							<td><code>finance-for-business-purposes</code></td>
 							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td>Accepted values: <code>Yes</code> or <code>No</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>business-1-abn-number</code></td>
@@ -596,7 +596,7 @@
 						<tr>
 							<td><code>finance-for-business-purposes</code></td>
 							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td>Accepted values: <code>Yes</code> or <code>No</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>business-1-abn-number</code></td>
@@ -702,7 +702,7 @@
 						<tr>
 							<td><code>finance-for-business-purposes</code></td>
 							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td>Accepted values: <code>Yes</code> or <code>No</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
@@ -798,7 +798,7 @@
 						<tr>
 							<td><code>finance-for-business-purposes</code></td>
 							<td><code>application.loan.finance-for-business-purposes</code></td>
-							<td>Accepted values: <code>Yes</code> or <code>No</code></td>
+							<td></td>
 						</tr>
 						<tr>
 							<td><code>person-1-first-name</code></td>
