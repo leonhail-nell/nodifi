@@ -131,7 +131,8 @@ trait BidPDF
         $return_data = array();
         $total_expense = 0;
         
-        $mergedExpenses = self::getSumLivingExpensesData($expenses->toArray());
+        $convertedExpenses = self::convertWeeklyToMonthlyExpenses($expenses->toArray());
+        $mergedExpenses = self::getSumLivingExpensesData($convertedExpenses);
             
         foreach ($mergedExpenses as $key => $value) {
             $exp = [
@@ -167,6 +168,29 @@ trait BidPDF
         // dd($data);
         
         return $data;
+        
+    }
+    
+    private static function convertWeeklyToMonthlyExpenses($expenses){
+        
+        return array_map(function($expense) {
+            
+            if($expense["payment_frequency"] == "Weekly"){
+                $expense["living_food_and_clothing"]     = $expense["living_food_and_clothing"] * 4;
+                $expense["living_transport"]             = $expense["living_transport"] * 4;
+                $expense["living_utilities_and_rates"]   = $expense["living_utilities_and_rates"] * 4;
+                $expense["living_lifestyle"]             = $expense["living_lifestyle"] * 4;
+                $expense["living_tv_and_communications"] = $expense["living_tv_and_communications"] * 4;
+                $expense["living_child_care_fees"]       = $expense["living_child_care_fees"] * 4;
+                $expense["living_family_maintenance"]    = $expense["living_family_maintenance"] * 4;
+                $expense["living_insurance"]             = $expense["living_insurance"] * 4;
+                $expense["living_education"]             = $expense["living_education"] * 4;
+                $expense["living_other_living_expenses"] = $expense["living_other_living_expenses"] * 4;
+            }
+            
+            return $expense;
+        
+        }, $expenses);
         
     }
     
