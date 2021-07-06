@@ -195,7 +195,7 @@ class LeadExpandService extends Service
 
         $requiredFields = self::LEAD_REQUIRED_FIELDS;
 
-        if ($appType == 'CommercialCompany') {
+        if ( in_array($appType, ['CommercialCompany', 'CommercialTrustCompanyTrustee']) ) {
             $requiredFields[] ='person_1_part';
         }
 
