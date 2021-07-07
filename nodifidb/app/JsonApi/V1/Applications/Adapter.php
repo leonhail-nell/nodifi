@@ -5,9 +5,7 @@ namespace App\JsonApi\V1\Applications;
 use App\Events\Application\Created;
 use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Application;
-use App\Models\Application\Lead;
 use App\Nodifi\Services\AppTemplateService;
 use Illuminate\Support\Facades\Auth;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
@@ -15,7 +13,6 @@ use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'applications';
-    private $currentUsers;
 
     protected function creating($application, ResourceObject $resource)
     {
@@ -28,7 +25,7 @@ class Adapter extends BaseAdapter
         $appTemplateService = new AppTemplateService($application);
         $appTemplateService->run();
 
-        event(new Created($application, []));
+        event(new Created($application, $application->createdEvent(), []));
     }
 
     // We will not use template generation for update for now
