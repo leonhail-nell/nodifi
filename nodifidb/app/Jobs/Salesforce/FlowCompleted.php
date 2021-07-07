@@ -137,7 +137,21 @@ class FlowCompleted implements ShouldQueue
                 
             } else {
                 
-                Log::error('Leads already exist in Salesforce. '.$lead);
+                $opportunityID = $salesforce->fetchConvertedOpportunityId($lead);
+                
+                if(empty($opportunityID)){
+                    
+                    // * Update Lead -------------------------------------------------------------------------------------------------------------------
+                
+                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
+                    Log::info('Updated Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $lead_id);
+                    
+                } else {
+                    
+                    Log::error('Cannot update the lead. Lead already converted to an Opportunity. '.$opportunityID);
+                    
+                }
+                
                 
             }
             

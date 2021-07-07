@@ -21,6 +21,15 @@ class SalesforceDataController extends Controller
         return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
 
     }
+    
+    public static function updateSalesforceObj($sf_object,$lead_data, $application_id)
+    {
+
+        $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
+
+        return self::handleUpdateObject("$sf_object", $query_input_data, $application_id, null);
+
+    }
 
     public static function fetchConvertedOpportunityId($lead_id)
     {
@@ -663,6 +672,43 @@ class SalesforceDataController extends Controller
                 Log::info('Exception Error: Create Salesforce Data Error (SF Object: ' . $object_api . ')' . $e->getMessage(), ['Data ' => $data_array]);
         }
 
+    }
+    
+    public static function handleUpdateObject($object_api, $data_array, $id = null)
+    {
+        try
+        {
+            $id = ($id) ? $id : null;
+            $data_array = Common::removeEmptyItemsFromArray($data_array);
+            $result = Salesforce::update([$data_array], $object_api);
+            
+            if (!empty($result) && $result[0]->success) {
+
+                Log::info("Success. Updated Salesforce Record in $object_api", ['sf_object_id' => $result[0]->id, 'record' => $id]);
+
+                return $result[0]->id;
+
+            }elseif(!$result[0]->success || $result[0]->id == null){
+
+                $error = [
+                    'record'        =>      $id,
+                    'message'       =>      $result[0]->errors[0]->{'message'},
+                    'statusCode'    =>      $result[0]->errors[0]->{'statusCode'}
+                ];
+
+                Log::info('Exception Error: Update Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
+                return $error;
+
+            }else{
+
+                Log::info('Exception Error: No Response From Salesforce (SF Object: ' . $object_api .')', ['Data ' => $data_array]);
+            }
+
+        } catch (Exception $e)
+        {
+            Log::info('Exception Error: Update Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
+            return $error;
+        }
     }
 
     public static function fetchConvertedOpportunity($lead_id)
