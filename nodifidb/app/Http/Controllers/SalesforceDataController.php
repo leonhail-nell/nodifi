@@ -679,7 +679,10 @@ class SalesforceDataController extends Controller
         try
         {
             $id = ($id) ? $id : null;
-            $data_array = Common::removeEmptyItemsFromArray($data_array);
+            
+            // dd($data_array);
+            
+            $data_array = DataHelpers::removeEmptyItemsFromArray($data_array);
             $result = Salesforce::update([$data_array], $object_api);
             
             if (!empty($result) && $result[0]->success) {

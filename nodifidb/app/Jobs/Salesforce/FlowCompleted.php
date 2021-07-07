@@ -142,7 +142,7 @@ class FlowCompleted implements ShouldQueue
                 if(empty($opportunityID)){
                     
                     // * Update Lead -------------------------------------------------------------------------------------------------------------------
-                
+                    $leadData['Id'] = $lead;
                     $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
                     Log::info('Updated Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $lead_id);
                     
