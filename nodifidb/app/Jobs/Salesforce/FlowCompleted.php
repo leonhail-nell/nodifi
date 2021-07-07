@@ -30,7 +30,6 @@ class FlowCompleted implements ShouldQueue
     {
         $this->application = $application;
         $this->flow = $flow;
-        echo "Start: Lead creation... </br>\n";
     }
 
     /**
@@ -135,10 +134,6 @@ class FlowCompleted implements ShouldQueue
                     $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application_id);
                     Log::info('Created File Note in Salesforce. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_file_note_id);
                 }
-               
-                
-                echo "SF Object ID: ".$sf_object_id."</br>\n";
-                echo "Job has been dispatched. </br>\n";
                 
             } else {
                 
