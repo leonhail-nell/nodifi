@@ -27,7 +27,7 @@ class SalesforceEventSubscriberNonQueue
             $objectId = '00Q2O000001SzUMUA0'; //without Opp
         }
 
-        if ( is_null($objectId) && !$LOCAL_ENV ) {
+        if ((is_null($objectId) && is_null($sub->sf_scenario)) && !$LOCAL_ENV ) {
             abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario");
         }
 
