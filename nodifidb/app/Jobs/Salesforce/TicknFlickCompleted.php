@@ -43,12 +43,12 @@ class TicknFlickCompleted implements ShouldQueue
     {
         $application = $this->application;
 
-        // create or update subs first
-        $application->sub()->updateOrCreate(
+        // * Commenting this as subs is created in POST application
+        /*$application->sub()->updateOrCreate(
             [
                 'application_id'   => $application->id
             ]
-        );
+        );*/
 
         $this->sub = $application->sub;
 

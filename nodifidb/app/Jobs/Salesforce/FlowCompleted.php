@@ -50,14 +50,15 @@ class FlowCompleted implements ShouldQueue
 
         $calculations = $application->calculation;
 
-        $application->sub()->updateOrCreate(
+        // * Commenting this as subs is created in POST application
+        /*$application->sub()->updateOrCreate(
             [
                 'application_id'   => $application->id,
                 'application_type' => $calculations->application_type,
                 'status'           => "New",
                 'stage'            => "Open",
             ]
-        );
+        );*/
 
         $this->sub = $application->sub;
 
