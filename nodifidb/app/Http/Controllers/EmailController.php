@@ -26,7 +26,9 @@ class EmailController extends Controller
 
         if (!empty($data)) {
 
-            Mail::to($data->to)->send(new SendMail($data));
+            Mail::to($data->to)
+                  ->bcc($data->bcc)
+                  ->send(new SendMail($data));
 
         }
 
