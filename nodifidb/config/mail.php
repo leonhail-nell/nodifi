@@ -163,14 +163,8 @@ return [
     
     'bcc' => [
         'web_support' => [
-            [
-                'address' => 'mary.tapar@positivelendingsolutions.com.au',
-                'name' => 'Joy',
-            ]
-            // [
-            //     'address' => 'vianca.aquino@positivegroup.com.au',
-            //     'name' => 'Vianca',
-            // ],
+            'address' => ['vianca.aquino@positivegroup.com.au','mary.tapar@positivelendingsolutions.com.au'],
+            'name' => 'Devs',
         ],
     ],
 
