@@ -83,7 +83,7 @@ class SalesforceLeadToLeadService extends Service
                     Log::info('Created Lead Record. Lead Id: ' . $lead->id . ', SF Object ID: ' . $sf_object_id);
 
                     $sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
-                    $sub->sf_lead_id = $sf_object_id;
+                    $sub->sf_lead = $sf_object_id;
                     $sub->save();
                     
                     Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $sf_object_id);

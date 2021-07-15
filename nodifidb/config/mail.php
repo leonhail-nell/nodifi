@@ -160,6 +160,13 @@ return [
 */
         ],
     ],
+    
+    'bcc' => [
+        'web_support' => [
+            'address' => ['vianca.aquino@positivegroup.com.au','mary.tapar@positivelendingsolutions.com.au'],
+            'name' => 'Devs',
+        ],
+    ],
 
     /*
     |--------------------------------------------------------------------------
