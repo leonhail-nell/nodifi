@@ -57,14 +57,6 @@ class ScenarioCompleted implements ShouldQueue
         self::$partition = self::$application->getPartition();
         self::$channel = self::$application->getChannel();
 
-        // * Create or Update Subs-----------------------------------
-        self::$application->sub()->updateOrCreate(
-            [
-                'application_id'            => self::$application->id,
-                'primary_applicant_name'    => "Scenario - " . $lead->name
-            ]
-        );
-
         $sub = self::$application->sub;
 
         $caseDataJSON = self::leadData($lead);
