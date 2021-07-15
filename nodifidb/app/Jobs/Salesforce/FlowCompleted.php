@@ -142,6 +142,9 @@ class FlowCompleted implements ShouldQueue
                 
                 if(empty($opportunityID)){
                     
+                    unset($leadDataJSON['Stage__c']);
+                    unset($leadDataJSON['Status']);
+                    
                     // * Update Lead -------------------------------------------------------------------------------------------------------------------
                     $leadData['Id'] = $lead;
                     $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);

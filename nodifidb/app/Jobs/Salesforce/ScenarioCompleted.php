@@ -125,7 +125,10 @@ class ScenarioCompleted implements ShouldQueue
             
             } else {
 
-               throw new Exception('Case already exist in Salesforce ' . $caseSalesforce);
+                // * Update Case -------------------------------------------------------------------------------------------------------------------
+                $caseDataJSON['Id'] = $caseSalesforce;
+                $case_id = $salesforce->updateSalesforceObj('Case', $caseDataJSON, self::$application->id);
+                Log::info('Updated Case Record. Application ID: ' . self::$application->id . ', SF Object ID: ' . $case_id);
                
             }
 
