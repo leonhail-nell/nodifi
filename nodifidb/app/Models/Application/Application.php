@@ -798,6 +798,11 @@ class Application extends Model
         return $this->attributes['updated_at'];
     }
 
+    public static function createdEvent()
+    {
+        return 'applications.created';
+    }
+
     public function getChannel()
     {
         $domain = tenant()->domains;
@@ -829,8 +834,5 @@ class Application extends Model
                 return 'Nodifi';
                 break;
         }
-    public static function createdEvent()
-    {
-        return 'applications.created';
     }
 }
