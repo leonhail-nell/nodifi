@@ -117,14 +117,14 @@ class LeadCompleted implements ShouldQueue
                 }
             } else {
 
-                $opportunityID = $salesforce->fetchConvertedOpportunityId($lead);
+                $opportunityID = $salesforce->fetchConvertedOpportunityId($leadSalesforce);
                 
                 if(empty($opportunityID)){
                     
                     // * Update Lead -------------------------------------------------------------------------------------------------------------------
-                    $leadData['Id'] = $lead;
-                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $application->id);
-                    Log::info('Updated Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $lead_id);
+                    $leadData['Id'] = $leadSalesforce;
+                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
+                    Log::info('Updated Lead Record. Application ID: ' . self::$application->id . ', SF Object ID: ' . $lead_id);
                     
                 } else {
                     
