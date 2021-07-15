@@ -14,9 +14,7 @@ class EmailController extends Controller
 
     public function __construct($data)
     {
-        $data = is_object($data) ? $data : (object) $data;
-
-        $data->active_theme = ThemeHelper::getTheme($data);
+        $data->active_theme = ThemeHelper::getTheme($data); 
         $this->data = $data;
     }
 
@@ -25,9 +23,15 @@ class EmailController extends Controller
         $data = $this->data;
 
         if (!empty($data)) {
-
-            Mail::to($data->to)->send(new SendMail($data));
-
+            
+            if(isset($data->bcc)){
+                Mail::to($data->to)
+                  ->bcc($data->bcc)
+                  ->send(new SendMail($data));
+            } else {
+                Mail::to($data->to)->send(new SendMail($data));
+            }
+            
         }
 
         // check for failures

@@ -59,6 +59,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $emailData = [
             'to' => $to,
+            'bcc' => config('mail.bcc.web_support.address'),
             'subject' => "Welcome to " . ucwords($tenant),
             'body' =>  $this->getInviteApplicantEmailBody($event),
             'template' => 'emails/templates/users/applicant/invite-to-edit',

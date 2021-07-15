@@ -51,23 +51,23 @@ class AppStatusValidator extends Validator
 
         $this->message = $this->makeMessage($this->passed, "Can't proceed. Application isn't submitted.");
     }
-	
+
     private function isConfirmed($resource, $app) {
 
         $this->isSubmitted($resource, $app);
 
         if ( !$this->passed ) return;
-		
+
 		if (
-		is_null($app->sub->sf_lead_id) &&
-		is_null($app->sub->sf_opportunity_id) &&
-		is_null($app->sub->sf_scenario_id) 
+		is_null($app->sub->sf_lead) &&
+		is_null($app->sub->sf_opportunity) &&
+		is_null($app->sub->sf_scenario)
 		) {
         	$this->passed = false;
 		} else {
         	$this->passed = true;
 		}
-		
+
         $this->message = $this->makeMessage($this->passed, "Can't proceed. Application submission isn't confirmed.");
     }
 }
