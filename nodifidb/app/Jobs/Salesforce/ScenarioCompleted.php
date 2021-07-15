@@ -91,7 +91,7 @@ class ScenarioCompleted implements ShouldQueue
                     Log::info('Created Case Record. Lead Id: ' . $lead->id . ', SF Object ID: ' . $sf_object_id);
 
                     $sub->application_number = $salesforce->fetchCaseApplicationNumber($sf_object_id);
-                    $sub->sf_scenario_id = $sf_object_id;
+                    $sub->sf_scenario = $sf_object_id;
                     $sub->save();
                     
                     Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $sf_object_id);
