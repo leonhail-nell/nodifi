@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Application\Application;
 use Illuminate\Http\Request;
 use App\Models\Application\EventLog;
 use App\Models\Application\Event;
@@ -10,7 +11,6 @@ use App\Models\Application\Lead;
 use App\User;
 
 use Illuminate\Support\Facades\Auth;
-
 
 class EventLogController extends Controller
 {
@@ -37,6 +37,9 @@ class EventLogController extends Controller
             case User::loggedInEvent():
                 $this->store($eventName, null, null, $class);
                 break;
+            case Application::createdEvent():
+                $this->store($eventName, $class->application);
+                break;
             default:
                 $this->store($eventName);
                 break;
@@ -47,8 +50,8 @@ class EventLogController extends Controller
     public function store($eventName, $application = null, $flow = null, $user = null)
     {
 /*
-        \Log::info('LISTEN store event_log', 
-        ['event: ' . $eventName, 
+        \Log::info('LISTEN store event_log',
+        ['event: ' . $eventName,
         'application ' . $application,
         'flow '. $flow,
         'user '. $user
@@ -61,7 +64,7 @@ class EventLogController extends Controller
 
         //application
         if (!empty($application)) {
-            
+
             $eventLogs->applications()->associate($application);
         }
 
@@ -72,7 +75,7 @@ class EventLogController extends Controller
             $eventLogs->user_id = $user->id;
 
         }else{
-           
+
             $eventLogs->user_id = (!empty(Auth::user())) ? Auth::user()->id : null;
         }
 

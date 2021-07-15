@@ -5,12 +5,9 @@ namespace App\Models\Application;
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
-use App\Events\Application\Created;
-use App\Events\Application\Updated;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class Application extends Model
 {
@@ -832,5 +829,8 @@ class Application extends Model
                 return 'Nodifi';
                 break;
         }
+    public static function createdEvent()
+    {
+        return 'applications.created';
     }
 }
