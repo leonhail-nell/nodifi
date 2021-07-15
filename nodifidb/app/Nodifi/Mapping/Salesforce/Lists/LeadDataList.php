@@ -11,38 +11,38 @@ use App\Nodifi\Mapping\Salesforce\ApplicationData;
 class LeadDataList
 {
     private $partition, $channel, $calculations, $accounts, $incomes, $primary_role, $loans,
-        $boxes, $current_address, $purchase_list, $addresses, $occupancies, $primary_income, 
+        $boxes, $current_address, $purchase_list, $addresses, $occupancies, $primary_income,
         $secondary_income;
 
     public function getList()
     {
         $business = array();
         $lead_data = array();
-        
+
         $levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
         $application = ApplicationData::$application;
         $app = Application::find($application['id']);
         $this->sub = $app->sub;
-        
+
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
-        
+
         $this->addresses = ($resources['addresses']) ?? null;
         $this->occupancies = ($resources['occupancies']) ?? null;
-        
+
         $primary_role = Helpers::getPrimaryRole($resources['calculations'], $resources['accounts']);
-        
+
         if(isset($resources['people'])){
             $primary_people = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
             $primary_people_id = $primary_people['id'];
         } else {
             $primary_people_id = null;
         }
-        
-        
+
+
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($this->occupancies,  $this->addresses, $primary_people_id);
-        
+
         $purchaseList = new PurchaseList();
 
         $this->partition = $partition;
@@ -60,7 +60,7 @@ class LeadDataList
 
             $attributes = $value['attributes'];
 
-            if ($value['type'] == 'people') { 
+            if ($value['type'] == 'people') {
 
                 if ($primary_people_id == $value['id']) {
 
@@ -77,7 +77,7 @@ class LeadDataList
                     $lead_data += $secondary_person;
 
                 }
-                
+
 
             }elseif($value['id'] == $primary_role['id']){
 
@@ -110,8 +110,8 @@ class LeadDataList
                 }
             }
         }
-        
-       
+
+
         // //get broker support
         // $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
         // $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
@@ -119,7 +119,7 @@ class LeadDataList
         // if (is_array($introducer_support)) {
         //     $lead_data += $introducer_support;
         // }
-        
+
         return $lead_data;
 
     }
@@ -130,7 +130,7 @@ class LeadDataList
 
         $salesforce = new SalesforceDataController();
 
-        return [ 
+        return [
                 // 'ABN__c'                             =>      $attributes['abn-number'],
                 'ACN__c'                                =>      $attributes['acn-number'],
                 'Business_Legal_Name__c'                =>      $attributes['business-legal-name'],
@@ -142,7 +142,7 @@ class LeadDataList
                 'GST_Registered__c'                     =>      ($attributes['gst-registered'] == 'Yes') ? true : false,
                 'Last_Income_Tax_Return_Available__c'   =>      $attributes['last-tax-return-available'],
                 'Nature_of_Business__c'                 =>      $attributes['nature-of-business'],
-                
+
 
         ];
 
@@ -265,7 +265,7 @@ class LeadDataList
             'Payment_Terms__c'                  =>      $attributes['quoted-payment-terms'],
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
-            'Scenario__c'                       =>      $this->sub->sf_scenario_id ?? null,
+            'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
 
         ];
 
@@ -273,13 +273,13 @@ class LeadDataList
     }
 
     private function setLocation($current_address, $person_id, $occupancies = null, $addresses = null)
-    {   
+    {
         if (!empty($current_address)) {
-            
+
             if($occupancies!=null){
                 list($current_address) = Helpers::getCurrentOccupancy($occupancies, $addresses, $person_id);
             }
-            
+
             return Helpers::getLocation($current_address);
         }
 
@@ -288,25 +288,25 @@ class LeadDataList
 
     private function getLeadLoanType($loan)
     {
-        
+
         if ($loan['loan-type'] == "Unsecured") {
             if ($loan['finance-for-business-purposes'] == "Yes") {
-                
+
                 $loan_type = "Business Funding";
-            
+
             } else {
-            
+
                 $loan_type = "Unsecured Personal Loan";
-            
+
             }
         } else {
             $loan_type = $loan['loan-type'];
         }
-        
-        return $loan_type;
-    } 
 
-  
+        return $loan_type;
+    }
+
+
 
 
 }
