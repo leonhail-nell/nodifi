@@ -131,7 +131,7 @@ class LeadCompleted implements ShouldQueue
                         if(!empty($sub->sf_lead)){
                             $leadData['Id'] = $sub->sf_lead;
                         } else {
-                            Log::error('Cannot update the lead. No Lead ID found');
+                            Log::error('Cannot update the lead. No Lead ID found. Lead Id: ' . $lead->id);
                         }
                         
                     } else {

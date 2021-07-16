@@ -152,7 +152,7 @@ class FlowCompleted implements ShouldQueue
                         if(!empty($this->sub->sf_lead)){
                             $leadData['Id'] = $this->sub->sf_lead;
                         } else {
-                            Log::error('Cannot update the lead. No Lead ID found');
+                            Log::error('Cannot update the lead. No Lead ID found. Lead Id: ' . $this->leads->id);
                         }
                         
                     } else {
