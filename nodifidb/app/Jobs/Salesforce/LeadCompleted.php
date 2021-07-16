@@ -73,7 +73,7 @@ class LeadCompleted implements ShouldQueue
             $salesforce = new SalesforceDataController();
             $leadSalesforce = $salesforce->fetchLead($leadDataJSON);
 
-            if (empty($leadSalesforce)) {
+            if (empty($leadSalesforce) && empty($sub->sf_lead)) {
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
@@ -125,7 +125,7 @@ class LeadCompleted implements ShouldQueue
                     unset($leadDataJSON['Status']);
                     
                     // * Update Lead -------------------------------------------------------------------------------------------------------------------
-                    $leadData['Id'] = $leadSalesforce;
+                    $leadData['Id'] = $sub->sf_lead;
                     $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
                     Log::info('Updated Lead Record. Application ID: ' . self::$application->id . ', SF Object ID: ' . $lead_id);
                     
