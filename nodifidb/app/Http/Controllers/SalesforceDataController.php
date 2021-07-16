@@ -96,6 +96,27 @@ class SalesforceDataController extends Controller
         return null;
     }
     
+    public static function fetchFileNoteBody($lead_id)
+    {
+        $query_input_data = array(
+            'object' => 'File_Note__c',
+            'fields_list' => [
+                'body' => 'Body__c'
+            ],
+            'conditions' => [
+                "Lead__c  = '$lead_id'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Body__c;
+        }
+
+        return null;
+    }
+    
     public static function fetchLeadEnquiryNumber($lead_id)
     {
         $query_input_data = array(

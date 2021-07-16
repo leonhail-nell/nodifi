@@ -141,6 +141,15 @@ trait EmailData
             'url' => "https://$tenant.$centralDomain.cloud/$slug/applications/invite-completed-landing?app=".$application->guid,
         ];
     }
+    
+    public function getErrorFileNoteBody($data)
+    {
+        return [
+            'file-note-body' => $data->Body__c,
+            'lead-id' => $data->Lead__c,
+            'tenant' => explode(".", tenant()->domains[0])[0],
+        ];
+    }
 }
 
 ?>
