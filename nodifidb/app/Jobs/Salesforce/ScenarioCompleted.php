@@ -70,7 +70,7 @@ class ScenarioCompleted implements ShouldQueue
 
             // dd($caseSalesforce);
 
-            if (empty($caseSalesforce)) {
+            if (empty($caseSalesforce) && empty($sub->sf_lead)) {
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
@@ -118,7 +118,25 @@ class ScenarioCompleted implements ShouldQueue
             } else {
 
                 // * Update Case -------------------------------------------------------------------------------------------------------------------
-                $caseDataJSON['Id'] = $caseSalesforce;
+                
+                if(empty($caseSalesforce)){
+                        
+                    if(!empty($sub->sf_lead)){
+                        $caseDataJSON['Id'] = $sub->sf_lead;
+                    } else {
+                        Log::error('Cannot update the case. No Case ID found. Lead Id: ' . $lead->id);
+                    }
+                    
+                } else {
+                    $sub->application_number = $salesforce->fetchCaseApplicationNumber($caseSalesforce);
+                    $sub->sf_scenario = $caseSalesforce;
+                    $sub->save();
+                    
+                    Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $caseSalesforce);
+                    
+                    $caseDataJSON['Id'] = $caseSalesforce;
+                }
+                
                 $case_id = $salesforce->updateSalesforceObj('Case', $caseDataJSON, self::$application->id);
                 Log::info('Updated Case Record. Application ID: ' . self::$application->id . ', SF Object ID: ' . $case_id);
                
