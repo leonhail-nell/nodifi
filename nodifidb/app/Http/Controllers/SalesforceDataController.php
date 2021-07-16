@@ -101,6 +101,7 @@ class SalesforceDataController extends Controller
         $query_input_data = array(
             'object' => 'File_Note__c',
             'fields_list' => [
+                'Id'   => 'Id',
                 'body' => 'Body__c'
             ],
             'conditions' => [
@@ -111,7 +112,7 @@ class SalesforceDataController extends Controller
         $result = self::tryFetchData($query_input_data);
 
         if($result) {
-           return $result[0]->Body__c;
+           return $result[0];
         }
 
         return null;

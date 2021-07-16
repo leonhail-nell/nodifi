@@ -166,9 +166,13 @@ class FlowCompleted implements ShouldQueue
                     // * Update FileNote -------------------------------------------------------------------------------------------------------------------
                     if(strpos($this->flow->slug, 'flow-5') !== false){
                         
-                        $sfFileNoteBody = $salesforce->fetchFileNoteBody($leadData['Id'];
+                        $sfFileNote = $salesforce->fetchFileNoteBody($leadData['Id']);
+                        
+                        $sfFileNoteId = $sfFileNote->Id;
+                        $sfFileNoteBody = $sfFileNote->Body__c;
 
                         $fileNoteData = [
+                            "Id"               => $sfFileNoteId,
                             "Lead__c"          => $leadData['Id'],
                             "Body__c"          => "".$fileNoteBody.$sfFileNoteBody,
                             "IsPublic__c"      => true,
