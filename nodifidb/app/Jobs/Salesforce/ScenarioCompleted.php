@@ -121,13 +121,17 @@ class ScenarioCompleted implements ShouldQueue
                 
                 if(empty($caseSalesforce)){
                         
-                    if(!empty($sub->sf_lead)){
-                        $caseDataJSON['Id'] = $sub->sf_lead;
+                    if(!empty($sub->sf_scenario)){
+
+                        $caseDataJSON['Id'] = $sub->sf_scenario;
+
                     } else {
+                        
                         Log::error('Cannot update the case. No Case ID found. Lead Id: ' . $lead->id);
                     }
                     
                 } else {
+
                     $sub->application_number = $salesforce->fetchCaseApplicationNumber($caseSalesforce);
                     $sub->sf_scenario = $caseSalesforce;
                     $sub->save();
