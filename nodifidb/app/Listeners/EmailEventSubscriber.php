@@ -88,9 +88,8 @@ class EmailEventSubscriber implements ShouldQueue
 
         $noTagInvite    = $flow->tags()->where('name', 'invite')->doesntExist();
         $isTickAndFlick = $application->leads()->where('form', "Tick n Flick")->exists();
-        $isApplicantB2B = $applicant ? $applicant->userSetting->b2b === 1 : false;
 
-        if ( $noTagInvite || ($isTickAndFlick && $isApplicantB2B) ) return;
+        if ( $noTagInvite || $isTickAndFlick ) return;
 
         $appPeople = $application->people();
 
