@@ -82,13 +82,17 @@ class EmailEventSubscriber implements ShouldQueue
 
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
-
-        if ($flow->tags()->where('name', 'invite')->doesntExist()) return;
-
         $application = $flowStatus->application;
+
+        $applicant = $event->authUser; // the user who completed the flow / application
+
+        $noTagInvite    = $flow->tags()->where('name', 'invite')->doesntExist();
+        $isTickAndFlick = $application->leads()->where('form', "Tick n Flick")->exists();
+
+        if ( $noTagInvite || $isTickAndFlick ) return;
+
         $appPeople = $application->people();
 
-        $applicant = $event->authUser;
         $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
 
         $recipients = $application->users();
