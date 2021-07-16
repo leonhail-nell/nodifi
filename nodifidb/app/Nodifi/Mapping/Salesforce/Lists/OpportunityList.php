@@ -21,13 +21,13 @@ class OpportunityList
                 }
             }
         }
-        
+
         if($residential_situation!=null){
             if ($residential_situation == 'Mortgage - Owner Occupied' || $residential_situation == 'Own Outright') {
                 $has_owner_occupied = true;
             }
         }
-        
+
         return [$has_owner_occupied, $has_investment_prop];
     }
 
@@ -41,20 +41,20 @@ class OpportunityList
         $application = ApplicationData::$application;
         $app = Application::find($application['id']);
         $this->sub = $app->sub;
-        
+
         if(isset($resources['people'])){
             $person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
             $primary_person = $person['id'];
         } else {
             $primary_person = null;
         }
-        
+
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses, $primary_person);
-        
+
         $residential_situation = ($current_occupancy!=null) ? $current_occupancy['residential-situation'] : null;
-        
+
         $attributes = $loans['attributes'];
-       
+
         list($has_owner_occupied, $has_investment_prop) = $this->getProp($asset_list,$residential_situation);
 
         return [
@@ -86,7 +86,7 @@ class OpportunityList
                 "Bank_Account_Name__c"              =>      $attributes['bank-account-name'],
                 "Bank_Account_Number__c"            =>      $attributes['bank-account-number'],
                 "Personal_Loan_Reason__c"           =>      $attributes['personal-loan-reason'],
-                'Scenario__c'                       =>      $this->sub->sf_scenario_id ?? null,
+                'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
 
             ]
         ];

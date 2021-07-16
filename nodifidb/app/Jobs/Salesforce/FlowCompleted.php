@@ -18,7 +18,7 @@ use App\Http\Controllers\SalesforceDataController;
 class FlowCompleted implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-    
+
     protected $application, $flow, $unbounce, $sub, $leads;
 
     /**
@@ -50,14 +50,15 @@ class FlowCompleted implements ShouldQueue
 
         $calculations = $application->calculation;
 
-        $application->sub()->updateOrCreate(
+        // * Commenting this as subs is created in POST application
+        /*$application->sub()->updateOrCreate(
             [
                 'application_id'   => $application->id,
                 'application_type' => $calculations->application_type,
                 'status'           => "New",
                 'stage'            => "Open",
             ]
-        );
+        );*/
 
         $this->sub = $application->sub;
 
@@ -72,34 +73,34 @@ class FlowCompleted implements ShouldQueue
             if($result->mapping_id == "1-1"){
                 $leadDataJSON = $result->output;
             }
-            
+
             if($result->mapping_id == "1-4"){
                 $fileNoteBody = $result->output;
             }
-            
+
             if($result->mapping_id == "1-3" || $result->mapping_id == "1-2"){
                 $finalJSONList = $result->output;
             }
         }
-        
+
         try{
-            
+
             $leadData = [
 
                 'Lead_Data__c'         =>   $leadDataJSON,
                 'Lead_Related_Data__c' =>   $finalJSONList,
 
             ];
-            
+
             $leadDataJSON = json_decode($leadDataJSON,true);
-            
+
             $salesforce = new SalesforceDataController();
             $lead = $salesforce->fetchLead($leadDataJSON);
-            
+
             if(empty($lead)){
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
-                
+
                 $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
                 Log::info('Created Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_object_id);
 
@@ -108,9 +109,9 @@ class FlowCompleted implements ShouldQueue
                 if ($sf_object_id) {
 
                     $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($sf_object_id);
-                    $this->sub->sf_lead_id = $sf_object_id;
+                    $this->sub->sf_lead = $sf_object_id;
                     $this->sub->save();
-                    
+
                     Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
 
                     // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
@@ -123,31 +124,31 @@ class FlowCompleted implements ShouldQueue
                 }
 
                 if(strpos($this->flow->slug, 'flow-5') !== false){
-                    
+
                     $fileNoteData = [
                         "Lead__c"          => $sf_object_id,
                         "Body__c"          => "$fileNoteBody",
                         "IsPublic__c"      => true,
                         "PathNotes__c"     => true,
                     ];
-                    
+
                     $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application_id);
                     Log::info('Created File Note in Salesforce. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_file_note_id);
                 }
                 
             } else {
-                
+
                 Log::error('Leads already exist in Salesforce. '.$lead);
-                
+
             }
-            
+
         } catch (\Throwable $ex) {
-            
+
             Log::error($ex);
             $path = explode('/', $ex->getFile());
             $message = 'Error: "' . $ex->getMessage() . ' (' . end($path) . ':' . $ex->getLine() . ')". Please contact support.';
-            
+
         }
-        
+
     }
 }
