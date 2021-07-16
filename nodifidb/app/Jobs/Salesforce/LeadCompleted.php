@@ -125,7 +125,25 @@ class LeadCompleted implements ShouldQueue
                     unset($leadDataJSON['Status']);
                     
                     // * Update Lead -------------------------------------------------------------------------------------------------------------------
-                    $leadData['Id'] = $sub->sf_lead;
+                    
+                    if(empty($leadSalesforce)){
+                        
+                        if(!empty($sub->sf_lead)){
+                            $leadData['Id'] = $sub->sf_lead;
+                        } else {
+                            Log::error('Cannot update the lead. No Lead ID found');
+                        }
+                        
+                    } else {
+                        $sub->application_number = $salesforce->fetchLeadEnquiryNumber($leadSalesforce);
+                        $sub->sf_lead = $leadSalesforce;
+                        $sub->save();
+
+                        Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $leadSalesforce);
+                        
+                        $leadData['Id'] = $leadSalesforce;
+                    }
+                    
                     $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
                     Log::info('Updated Lead Record. Application ID: ' . self::$application->id . ', SF Object ID: ' . $lead_id);
                     

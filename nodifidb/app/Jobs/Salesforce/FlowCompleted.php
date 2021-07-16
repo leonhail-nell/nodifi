@@ -146,7 +146,25 @@ class FlowCompleted implements ShouldQueue
                     unset($leadDataJSON['Status']);
                     
                     // * Update Lead -------------------------------------------------------------------------------------------------------------------
-                    $leadData['Id'] = $this->sub->sf_lead;
+                    
+                    if(empty($lead)){
+                        
+                        if(!empty($this->sub->sf_lead)){
+                            $leadData['Id'] = $this->sub->sf_lead;
+                        } else {
+                            Log::error('Cannot update the lead. No Lead ID found');
+                        }
+                        
+                    } else {
+                        $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($lead);
+                        $this->sub->sf_lead = $lead;
+                        $this->sub->save();
+
+                        Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $lead);
+                        
+                        $leadData['Id'] = $lead;
+                    }
+                    
                     $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
                     Log::info('Updated Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $lead_id);
                     
