@@ -174,7 +174,7 @@ class FlowCompleted implements ShouldQueue
                         $fileNoteData = [
                             "Id"               => $sfFileNoteId,
                             "Lead__c"          => $leadData['Id'],
-                            "Body__c"          => "".$fileNoteBody.$sfFileNoteBody,
+                            "Body__c"          => "".$fileNoteBody."<hr><br>".$sfFileNoteBody,
                             "IsPublic__c"      => true,
                             "PathNotes__c"     => true,
                         ];
