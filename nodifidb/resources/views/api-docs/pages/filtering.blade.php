@@ -36,12 +36,12 @@
 			<p class="mb-3">Requests can also be filtered using logical conditions. Following the usual filter query, <code> resource?filter[]=[{condition}] </code> where <strong>condition</strong> can be: </p>
 
 			<ul>
-				<li> EQUALS (=). e.g. <code>[attribute=null], [attribute=404]</code></li>
-				<li> NOT (!=). e.g. <code>[attribute!=null], [attribute!=3000]</code></li>
+				<li> EQUALS (=). e.g. <code>[attribute=null], [relationship.attribute=404]</code></li>
+				<li> NOT (!=). e.g. <code>[relationship.attribute!=null], [attribute!=3000]</code></li>
 				<li> Greater/Less than (> <) e.g. <code>[attribute>29], [attribute<30]</code></li>
 				<li> Greater than or Equal / Less than or Equal (>= <=) e.g. <code>[attribute>=29], [attribute<=30]</code></li>
 				<li> LIKE (~) e.g. <code>[attribute~gmail], [attribute~Infringements]</code></li>
-				<li> NOT LIKE (!~) e.g. <code>[attribute!~hotmail], [attribute!~Infringements]</code></li>
+				<li> NOT LIKE (!~) e.g. <code>[relationship.attribute!~hotmail], [relationship.attribute!~Infringements]</code></li>
 			</ul>
 
 			<p class="mb-3">These logical conditions can be combined together to create more complex filters. Using the following symbols for the logical operators: </p>
@@ -51,7 +51,14 @@
 				<li>AND - using a semi-colon( ; ) e.g. <code>[attribute>=18;attribute<30]</code></li>
 			</ul>
 
-			<p><strong>NOTE:</strong> Conditions must <strong>ALWAYS</strong> be within a pair of Brackets. Nested conditions <strong>ARE NOT</strong> supported yet.</p>
+			<p class="mb-3">These conditions can also be nested to create a more robust filter. Examples below:</p>
+
+			<ul>
+				<li>[[condition1;condition2],condition3]</li>
+				<li>[[condition1;condition2],[condition3;condition4]]</li>
+			</ul>
+
+			<p><strong>NOTE:</strong> Nested conditions can only be two levels deep. (i.e. <code>[[second-level-conditions],first-level-conditions]</code>). Anything deeper than this is not supported by the system and we suggest to refactor the filter desired.</p>
 
 			<h4 class="pb-3">Examples</h4>
 
@@ -135,6 +142,14 @@
 					  <tr>
 				         <td><span class="filter-example-request"><code>applications?filter[]=[assets=null,assets=1,assets=2]</code></span></td>
 				         <td><span class="filter-example-description">Filters for applications with related records with the id of 1 or 2 OR applications WITHOUT assets</td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>assets?filter[]=[[asset-value>5000;asset-value<=8000],[financial-institution=AdelaideBank;asset-value!=null]]</code></span></td>
+				         <td><span class="filter-example-description">Filters for assets that either have an asset value of <strong>greater than</strong> 5000</span> and <strong>less than equal</strong> 8000</span> <strong>OR</strong> a financial institution of AdelaideBank and which asset value's not null. </td>
+				      </tr>
+					  <tr>
+				         <td><span class="filter-example-request"><code>applications?filter[]=[[assets.asset-value>5000;assets.asset-value<=8000],[assets.financial-institution=AdelaideBank;assets.asset-value!=null]]</code></span></td>
+				         <td><span class="filter-example-description">Same logic as the one above but retrieves the applications with the asset filter.</td>
 				      </tr>
 					</tbody>
 			    </table>
