@@ -6,7 +6,7 @@
 		<img src="{{ URL::to('/assets/tenant/'.$body['tenant'].'/img/logo.png') }}" style="width:200px; margin-bottom: 26px;">
 		
 		<div>
-			<p>Application Id: {{ $body['application-id'] }}</p>
+			<p> Application Id: {{ $body['application-id'] }}</p>
 			<p> Salesforce Lead ID: {{ $body['sf-lead-id'] }}</p>
 			<p> Error: Exceed Maximum Character.</p>
 			<br>
