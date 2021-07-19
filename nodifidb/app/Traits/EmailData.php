@@ -146,7 +146,9 @@ trait EmailData
     {
         return [
             'file-note-body' => $data->Body__c,
-            'lead-id' => $data->Lead__c,
+            'sf-lead-id' => $data->Lead__c,
+            'lead-id' => $data->Lead_Id,
+            'application-id' => $data->Application_Id,
             'tenant' => explode(".", tenant()->domains[0])[0],
         ];
     }

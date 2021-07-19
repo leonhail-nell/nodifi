@@ -193,6 +193,9 @@ class FlowCompleted implements ShouldQueue
                                     config('mail.to.salesforce_support')[0]['address']
                                 ];
                                 
+                                $fileNoteData['Application_Id'] = $this->application->id;
+                                $fileNoteData['Lead_Id'] = $this->leads->id;
+                                
                                 $emailData = [
                                     'to' => $to,
                                     'subject' => "File Note Error",
