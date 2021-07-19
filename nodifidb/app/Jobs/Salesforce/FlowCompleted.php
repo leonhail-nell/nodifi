@@ -186,7 +186,7 @@ class FlowCompleted implements ShouldQueue
                             
                             $error_message = strtolower($sf_file_note_id['message']);
                             
-                            if (strpos($error_message, 'data too large') !== false) {
+                            if (strpos($error_message, 'data value too large') !== false) {
                                 
                                 $to = [
                                     config('mail.to.sales_support')[0]['address'],
