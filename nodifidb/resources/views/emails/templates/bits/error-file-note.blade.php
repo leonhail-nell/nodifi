@@ -6,10 +6,10 @@
 		<img src="{{ URL::to('/assets/tenant/'.$body['tenant'].'/img/logo.png') }}" style="width:200px; margin-bottom: 26px;">
 	                                              
 		<h1 style="margin-bottom: 30px;">Error File Note </h1>
-		<p>Application {{ $body['application-id'] }} with Lead {{ $body['lead-id'] }} has exceeded the maximum character.</p>
+		<p>Application {{ $body['application-id'] }} has exceeded the maximum character.</p>
 		<div>
-			<h3> Salesforce Lead ID: {{ $body['sf-lead-id'] }}</h3>
-			<h3> File Note Body: </h3>
+			<p> Salesforce Lead ID: {{ $body['sf-lead-id'] }}</p>
+			<p> File Note Body: </p>
 		    {!! $body['file-note-body'] !!}
 		</div>
 	

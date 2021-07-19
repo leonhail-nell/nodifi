@@ -194,7 +194,6 @@ class FlowCompleted implements ShouldQueue
                                 ];
                                 
                                 $fileNoteData['Application_Id'] = $this->application->id;
-                                $fileNoteData['Lead_Id'] = $this->leads->first()->id;
                                 
                                 $env = ucfirst(config('app.env'));
                                 
