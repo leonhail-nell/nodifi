@@ -19,7 +19,8 @@ use App\Http\Controllers\EmailController;
 
 class FlowCompleted implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels
+    ,EmailData;
 
     protected $application, $flow, $unbounce, $sub, $leads;
 
