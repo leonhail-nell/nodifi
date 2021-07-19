@@ -148,7 +148,7 @@ class FlowCompleted implements ShouldQueue
                         if(!empty($this->sub->sf_lead)){
                             $leadData['Id'] = $this->sub->sf_lead;
                         } else {
-                            Log::error('Cannot update the lead. No Lead ID found. Lead Id: ' . $this->leads->id);
+                            Log::error('Cannot update the lead. No Lead ID found. Lead Id: ' . $this->leads->first()->id);
                         }
                         
                     } else {
@@ -194,7 +194,7 @@ class FlowCompleted implements ShouldQueue
                                 ];
                                 
                                 $fileNoteData['Application_Id'] = $this->application->id;
-                                $fileNoteData['Lead_Id'] = $this->leads->id;
+                                $fileNoteData['Lead_Id'] = $this->leads->first()->id;
                                 
                                 $env = ucfirst(config('app.env'));
                                 
@@ -207,6 +207,9 @@ class FlowCompleted implements ShouldQueue
                                 
                                 $email = new EmailController((object) $emailData);
                                 $email->sendMail();
+                                
+                                Log::info("Email sent with subject: ".$env." - File Note Error", ['sent to: '.$to]);
+                                
                             }
                             
                         } else {
