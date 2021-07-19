@@ -39,12 +39,12 @@ class RolesTableSeeder extends Seeder
 
         foreach($this->roles() as $data)
         {
-            $role = $roles::create([
-                'id' => $data['id'],
-                'name' => $data['name']
-            ]);
+            $permissions = $data['permissions'] ?? [];
+            unset ($data['permissions']);
 
-            $role->permissions()->sync($data['permissions']);
+            $role = $roles::create($data);
+
+            if ($permissions) $role->permissions()->sync($permissions);
         }
 
         $assignableRoles = require base_path() . "/" . (CommonHelpers::isWindows() ? self::ASSIGNABLE_ROLES_WIN : self::ASSIGNABLE_ROLES_LIN);
@@ -94,6 +94,7 @@ class RolesTableSeeder extends Seeder
             [
                 'id' => '2-3',
                 'name' => 'tenant-user-manager',
+                'active' => 0,
                 'permissions' => $this->tenant('users')
             ],
 
@@ -116,6 +117,7 @@ class RolesTableSeeder extends Seeder
             [
                 'id' => '3-3',
                 'name' => 'org-user-manager',
+                'active' => 0,
                 'permissions' => $this->organisation('users')
             ],
 
@@ -138,6 +140,7 @@ class RolesTableSeeder extends Seeder
             [
                 'id' => '4-3',
                 'name' => 'group-user-manager',
+                'active' => 0,
                 'permissions' => $this->group('users')
             ],
 
