@@ -181,6 +181,10 @@ class FlowCompleted implements ShouldQueue
                         ];
     
                         $sf_file_note_id  = $salesforce->updateSalesforceObj('File_Note__c', $fileNoteData, $application_id);
+
+                        // $sf_file_note_id = [
+                        //     'message' => 'Error. Data value too large'
+                        // ];
                         
                         if(is_array($sf_file_note_id)){
                             
@@ -207,7 +211,7 @@ class FlowCompleted implements ShouldQueue
                                 $email = new EmailController((object) $emailData);
                                 $email->sendMail();
                                 
-                                Log::info("Email sent with subject: ".$env." - File Note Error", ['sent to: '.$to]);
+                                Log::info("Email sent with subject: ".$env." - File Note Error. Sent To: ", [$to]);
                                 
                             }
                             
