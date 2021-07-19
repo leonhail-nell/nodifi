@@ -196,9 +196,11 @@ class FlowCompleted implements ShouldQueue
                                 $fileNoteData['Application_Id'] = $this->application->id;
                                 $fileNoteData['Lead_Id'] = $this->leads->id;
                                 
+                                $env = ucfirst(config('app.env'));
+                                
                                 $emailData = [
                                     'to' => $to,
-                                    'subject' => "File Note Error",
+                                    'subject' => $env." - File Note Error",
                                     'body' =>  $this->getErrorFileNoteBody((object) $fileNoteData),
                                     'template' => 'emails/templates/bits/error-file-note'
                                 ];
