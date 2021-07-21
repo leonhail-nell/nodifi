@@ -73,10 +73,10 @@ class SalesforceEventSubscriber implements ShouldQueue
             'App\Listeners\SalesforceEventSubscriber@sendFlowCompletedToSalesforce'
         );
 
-        /*$events->listen(
+        $events->listen(
             LeadCreated::class,
             'App\Listeners\SalesforceEventSubscriber@sendLeadCreatedToSalesforce'
-        );*/
+        );
 
     }
 }
