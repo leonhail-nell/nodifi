@@ -39,8 +39,11 @@ class EventLogController extends Controller
                 $this->store($eventName, null, null, $class);
                 break;
             case Application::createdEvent():
-            case Bid::createdEvent():
                 $this->store($eventName, $class->application);
+                break;
+            case Bid::createdEvent():
+                $application = $class->application;
+                $this->store($eventName, $application);
                 break;
             default:
                 $this->store($eventName);
