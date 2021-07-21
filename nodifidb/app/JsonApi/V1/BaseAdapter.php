@@ -85,7 +85,8 @@ class BaseAdapter extends AbstractAdapter
              */
             if ($authUser && $authUser->canRead('all', $this->resourceType)) return;
 
-            $ids = [-1];
+            $appIds = [-1]; // default, no records
+            $applications = Resources::getClass('applications');
 
             /**
              * note:
@@ -95,18 +96,40 @@ class BaseAdapter extends AbstractAdapter
             if (Resources::hasBasePermissions('read', $this->resourceType, 'guest')) {
 
                 $guids = getMiddlewareData('GuestAppValidation');
-                $ids = Resources::getClass('applications')::guestApps()->whereIn('guid', $guids)->pluck('id')->toArray();
+                $appIds = $applications::guestApps()->whereIn('guid', $guids)->pluck('id')->toArray();
             }
 
             /**
              * note:
              * * If authenticated user can access own, also get own apps
              */
-            if ($authUser && $authUser->canRead('own', $this->resourceType)) {
-                $ids = array_merge($ids, $authUser->applications()->pluck('id')->toArray());
+            if ($authUser && $authUser->canRead('organisation', $this->resourceType)) {
+
+                $authUserOrg = $authUser->organisation;
+
+                $apps = $applications::whereHas('group', function($query) use ($authUserOrg) {
+
+                    $orgGroups = $authUserOrg->groups->pluck('id')->toArray();
+                    $query->whereIn('id', $orgGroups);
+
+                });
+            }
+            else if ($authUser && $authUser->canRead('group', $this->resourceType)) {
+
+                $authUserGroups = $authUser->groups->pluck('id')->toArray();
+
+                $apps = $applications::whereHas('group', function($query) use ($authUserGroups) {
+
+                    $query->where('id', $authUserGroups);
+
+                });
+            }
+            else if ($authUser && $authUser->canRead('own', $this->resourceType)) {
+                $apps = $authUser->applications;
             }
 
-            $query->whereIn('application_id', $ids);
+            $appIds = array_merge($appIds, $apps->pluck('id')->toArray());
+            $query->whereIn('application_id', $appIds);
         }
     }
 

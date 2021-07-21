@@ -37,7 +37,8 @@ class FamAdapter extends BaseAdapter
          */
         if ($authUser && $authUser->canRead('all', $this->resourceType)) return;
 
-        $ids = [-1];
+        $appIds = [-1]; // default, no records
+        $applications = Resources::getClass('applications');
 
         $hasBasePermission = Resources::hasBasePermissions('read', $this->resourceType);
 
@@ -50,7 +51,7 @@ class FamAdapter extends BaseAdapter
         if (($authUser && $authUser->canRead('guest', $this->resourceType)) || $hasBasePermission) {
 
             $guids = getMiddlewareData('GuestAppValidation');
-            $ids = Resources::getClass('applications')::guestApps()->whereIn('guid', $guids)->pluck('id')->toArray();
+            $appIds = $applications::guestApps()->whereIn('guid', $guids)->pluck('id')->toArray();
         }
 
         // todo
@@ -61,19 +62,41 @@ class FamAdapter extends BaseAdapter
          * note:
          * * If authenticated user can access own, also get own apps
          */
-        if ($authUser && $authUser->canRead('own', $this->resourceType)) {
-            $ids = array_merge($ids, $authUser->applications()->pluck('id')->toArray());
+        if ($authUser && $authUser->canRead('organisation', $this->resourceType)) {
+
+            $authUserOrg = $authUser->organisation;
+
+            $apps = $applications::whereHas('group', function($query) use ($authUserOrg) {
+
+                $orgGroups = $authUserOrg->groups->pluck('id')->toArray();
+                $query->whereIn('id', $orgGroups);
+
+            });
+        }
+        else if ($authUser && $authUser->canRead('group', $this->resourceType)) {
+
+            $authUserGroups = $authUser->groups->pluck('id')->toArray();
+
+            $apps = $applications::whereHas('group', function($query) use ($authUserGroups) {
+
+                $query->where('id', $authUserGroups);
+
+            });
+        }
+        else if ($authUser && $authUser->canRead('own', $this->resourceType)) {
+            $apps = $authUser->applications;
         }
 
-        $query
-        ->when(is_null($this->appRelationship), function($query) use ($ids) {
-            $query->whereIn('application_id', $ids);
-        })
-        ->when($this->appRelationship, function($query) use ($ids) {
-            $query->whereHas($this->appRelationship, function($query) use ($ids) {
-                $query->whereIn('application_id', $ids);
+        $appIds = array_merge($appIds, $apps->pluck('id')->toArray());
+
+        if ( is_null($this->appRelationship) ) { // * direct application relationship
+            $query->whereIn('application_id', $appIds);
+        }
+        else { // * indirect application relationship
+            $query->whereHas($this->appRelationship, function($query) use ($appIds) {
+                $query->whereIn('application_id', $appIds);
             });
-        });
+        }
     }
 
     /**

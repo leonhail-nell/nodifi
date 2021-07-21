@@ -770,15 +770,23 @@ class Application extends Model
 
         if ($authUser)
         {
-            // $authUserOrgs = $authUser->organisations()->pluck('id')->toArray();
-            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
-
             if ($authUser->canRead('organisation', self::TYPE)) {
-                // todo $query filter all applications under organisation (regardless if guest or not)
+
+                $organisation = $authUser->organisation;
+                $groups = $organisation->groups->pluck('id')->toArray();
+
+                $appIds = self::whereHas('group', function($query) use ($groups) {
+                    $query->whereIn('id', $groups);
+                });
             }
 
             else if ($authUser->canRead('group', self::TYPE)) {
-                // todo $query filter all applications under group (regardless if guest or not)
+
+                $groups = $authUser->groups->pluck('id')->toArray();
+
+                $appIds = self::whereHas('group', function($query) use ($groups) {
+                    $query->whereIn('id', $groups);
+                });
             }
 
             else if ($authUser->canRead('own', self::TYPE))

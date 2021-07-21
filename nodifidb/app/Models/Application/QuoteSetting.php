@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -166,23 +167,31 @@ class QuoteSetting extends Model
 
     public static function filterToLevel($authUser, $query, $hasBasePermission)
     {
-        $ids = [-1]; // default, no records
+        if ( is_null($authUser) ) return $query->where('id', -1);
+
+        $resourceIds = [-1]; // default, no records
 
         if ($authUser->canRead('organisation', self::TYPE)) {
-            // todo $query filter all records under organisation
+
+            $org = $authUser->organisation->id;
+            $users = Resources::getClass('users')::ofOrg($org, true);
         }
 
         else if ($authUser->canRead('group', self::TYPE)) {
-            // todo $query filter all records under group
+
+            $groups = $authUser->groups()->pluck('id')->toArray();
+            $users = Resources::getClass('users')::ofGroups($groups, true);
         }
 
         else if ($authUser->canRead('own', self::TYPE))
         {
-            $ids = self::whereHas('owner', function($query) use ($authUser) {
-                $query->where('id', $authUser->id);
-            })->pluck('id')->toArray();
+            $users = [$authUser->id];
         }
 
-        return $query->whereIn('id', array_unique($ids));
+        $resourceIds = self::whereHas('owner', function($query) use ($users) {
+            $query->whereIn('id', $users);
+        })->pluck('id')->toArray();
+
+        return $query->whereIn('id', array_unique($resourceIds));
     }
 }
