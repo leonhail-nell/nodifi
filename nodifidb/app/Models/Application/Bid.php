@@ -105,4 +105,9 @@ class Bid extends Model
     {
         return Bid::FOREIGN_KEY_NAME;
     }
+
+    public static function createdEvent()
+    {
+        return 'run.bid';
+    }
 }

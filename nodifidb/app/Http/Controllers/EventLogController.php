@@ -8,6 +8,7 @@ use App\Models\Application\EventLog;
 use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
 use App\Models\Application\Lead;
+use App\Models\Application\Bid;
 use App\User;
 
 use Illuminate\Support\Facades\Auth;
@@ -38,6 +39,7 @@ class EventLogController extends Controller
                 $this->store($eventName, null, null, $class);
                 break;
             case Application::createdEvent():
+            case Bid::createdEvent():
                 $this->store($eventName, $class->application);
                 break;
             default:
