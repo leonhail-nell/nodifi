@@ -2,7 +2,7 @@
 
 namespace App\Events\Bid;
 
-class Created
+class GeneratedPdf
 {
     public $bid;
 

@@ -106,7 +106,7 @@ class Bid extends Model
         return Bid::FOREIGN_KEY_NAME;
     }
 
-    public static function createdEvent()
+    public static function generatedPdfEvent()
     {
         return 'run.bid';
     }
