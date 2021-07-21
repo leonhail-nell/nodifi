@@ -14,6 +14,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'name'               => 'iSelect',
                 'slug'               => 'iselect',
                 'themes'             => [1,2],
+                'organisation_id'    => 1,
             ],
         );
     }

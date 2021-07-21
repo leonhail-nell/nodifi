@@ -14,6 +14,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'name'               => 'Money3',
                 'slug'               => 'money3',
                 'themes'             => [1,2],
+                'organisation_id'    => 1,
             ],
         );
     }
