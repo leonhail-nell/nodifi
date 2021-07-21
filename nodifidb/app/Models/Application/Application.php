@@ -687,13 +687,23 @@ class Application extends Model
                 $accessible = true;
             }
 
-            // if ($authUser->hasPermission($action, $resource, 'organisation')) {
-            //     $accessible = true;
-            // }
+            if ($authUser->hasPermission($action, $resource, 'organisation')) {
 
-            // if ($authUser->hasPermission($action, $resource, 'group')) {
-            //     $accessible = true;
-            // }
+                $appGroup = $this->group()->first();
+
+                if ( $appGroup->organisation && ($appGroup->organisation->id === $authUser->organisation->id) ) {
+                    $accessible = true;
+                }
+            }
+
+            if ($authUser->hasPermission($action, $resource, 'group')) {
+
+                $appGroup = $this->group()->first();
+
+                if ( $authUser->groups()->where('id', $appGroup->id)->exists() ) {
+                    $accessible = true;
+                }
+            }
 
             if ($authUser->hasPermission($action, $resource, 'own'))
             {

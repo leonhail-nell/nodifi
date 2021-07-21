@@ -33,12 +33,20 @@ class FamAuthorizer extends BaseAuthorizer
 
         if ($this->checkPermissions($action, $resource, 'organisation'))
         {
-            // todo: check if under organisation
+            $appGroup = $application->group;
+
+            if ( $appGroup->organisation && ($appGroup->organisation->id === $this->authUser->organisation->id) ) {
+                return $this->accessible();
+            }
         }
 
         if ($this->checkPermissions($action, $resource, 'group'))
         {
-            // todo: check if under group
+            $appGroup = $application->group;
+
+            if ( $this->authUser->groups->where('id', $appGroup->id)->exists() ) {
+                return $this->accessible();
+            }
         }
 
         if ($this->checkPermissions($action, $resource, 'own'))
