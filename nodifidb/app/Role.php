@@ -107,7 +107,7 @@ class Role extends Model
             $query->whereIn('id', $ids);
         };
 
-        return $query->where('name', 'base')->whereHas('permissions', $filter);
+        return $query->where('active', 1)->where('name', 'base')->whereHas('permissions', $filter);
     }
 
     public function scopeUnassignable($query, $assignee, $assigners)
