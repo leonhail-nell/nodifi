@@ -63,4 +63,30 @@ class UserStrictRulesValidator extends Validator
 
         $this->message = $this->makeMessage($this->passed, "Password is required and must not be empty.");
     }
+
+    public function orgIsRequiredIfB2B($attributes, $resource) {
+
+        $userSetting = $resource->relationships('user-setting');
+
+        if ($userSetting) {
+
+            list($type, $id) = collect($userSetting)->first();
+
+            $userSetting = Resources::getClass($type)::find($id);
+            $isB2B = $userSetting->b2b === 1;
+
+            $isRelatingToOrg = !empty($resource->relationships('organisation'));
+
+            if ($resource->requestMethod() == 'create' && $isB2B) {
+                $this->passed = $isRelatingToOrg;
+            }
+            else if ($resource->requestMethod() == 'update' && $isB2B) {
+
+                $user = $resource->record();
+                $this->passed = $user->organisation()->exists() || $isRelatingToOrg;
+            }
+        }
+
+        $this->message = $this->makeMessage($this->passed, "A B2B user (via user-setting) must always have an organistion.");
+    }
 }
