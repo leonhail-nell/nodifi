@@ -1,11 +1,39 @@
 <?php
 
 namespace App\Traits;
-use App\Models\Flex\Step;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 
 trait EmailData
 {
+    /**
+     * note: MOVING FORWARD, please use this function to generate email data
+     */
+    public function getEmailData($template, ...$args) {
+
+        if ( !method_exists($this, $template) ) {
+            abort(500, "Email Template Function [$template] does not exist.");
+        }
+
+        // - $template is the emaildata function
+        return $this->$template($args);
+    }
+
+    private function welcomeUsers($data) {
+
+        list($to) = $data;
+
+        return [
+            'to'       => $to,
+            'subject'  => 'Welcome!',
+            'body'     => [
+                'tenant' => getCurrentTenant(),
+                'url'    => getNodifiCloudUrl(),
+            ],
+            'template' => 'emails/templates/users/welcome',
+        ];
+    }
+
+    // note: OLD System below. For Refactoring. Must return whole email data, not just the body.
 
     public function getregisteredUserEmailBody($data)
     {
@@ -113,15 +141,6 @@ trait EmailData
             'url' => "https://$tenant.$centralDomain.cloud/$slug/applications/invite-completed-landing?app=".$application->guid,
         ];
     }
-
-    public function getWelcomeEmailBody() {
-
-        return [
-            'tenant' => getCurrentTenant(),
-            'url'    => getNodifiCloudUrl(),
-        ];
-    }
-
 }
 
 ?>

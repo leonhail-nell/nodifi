@@ -693,6 +693,21 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
+				
+				// motorscout
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'motorscout.user1',
+					'email'    			=> 'motorscout.user1@nodifi.com.au',
+					'password' 			=> '1]2T;2qk2Q,Y',
+					'roles'				=> ['5-1'],
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
 	        );
 	    }
     }

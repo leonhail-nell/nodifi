@@ -23,6 +23,8 @@
 *
 */
 
+ini_set('max_execution_time', 300); // when seeding all flows for a new tenant, this can take a while
+
 use Database\Seeds\Flex\V1\Flows\Bits\BaseData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;

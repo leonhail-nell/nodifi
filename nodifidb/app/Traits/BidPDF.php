@@ -131,7 +131,8 @@ trait BidPDF
         $return_data = array();
         $total_expense = 0;
         
-        $mergedExpenses = self::getSumLivingExpensesData($expenses->toArray());
+        $convertedExpenses = self::convertWeeklyToMonthlyExpenses($expenses->toArray());
+        $mergedExpenses = self::getSumLivingExpensesData($convertedExpenses);
             
         foreach ($mergedExpenses as $key => $value) {
             $exp = [
@@ -167,6 +168,29 @@ trait BidPDF
         // dd($data);
         
         return $data;
+        
+    }
+    
+    private static function convertWeeklyToMonthlyExpenses($expenses){
+        
+        return array_map(function($expense) {
+            
+            if($expense["payment_frequency"] == "Weekly"){
+                $expense["living_food_and_clothing"]     = $expense["living_food_and_clothing"] * 4;
+                $expense["living_transport"]             = $expense["living_transport"] * 4;
+                $expense["living_utilities_and_rates"]   = $expense["living_utilities_and_rates"] * 4;
+                $expense["living_lifestyle"]             = $expense["living_lifestyle"] * 4;
+                $expense["living_tv_and_communications"] = $expense["living_tv_and_communications"] * 4;
+                $expense["living_child_care_fees"]       = $expense["living_child_care_fees"] * 4;
+                $expense["living_family_maintenance"]    = $expense["living_family_maintenance"] * 4;
+                $expense["living_insurance"]             = $expense["living_insurance"] * 4;
+                $expense["living_education"]             = $expense["living_education"] * 4;
+                $expense["living_other_living_expenses"] = $expense["living_other_living_expenses"] * 4;
+            }
+            
+            return $expense;
+        
+        }, $expenses);
         
     }
     
@@ -473,7 +497,7 @@ trait BidPDF
         
         foreach ($people as $person) {
             if(!$person->isNonBorrorwer())
-                array_push($clients,$person->first_name. " " . $person->last_name);
+                array_push($clients,$person->first_name);
         }
         
         $return_data['Client Name'] = implode(" and ", $clients);
@@ -484,7 +508,7 @@ trait BidPDF
         $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
         $associatedAccount = $salesforce->fetchAccountById($brokerData[0]->Associated_Account__c);
         
-        $return_data['Broker Name'] = (isset($associatedAccount[0]->Name)) ? $associatedAccount[0]->Name : "" ;
+        $return_data['Broker Name'] = (isset($associatedAccount[0]->Name)) ? $associatedAccount[0]->FirstName . " " . $associatedAccount[0]->LastName : "" ;
         $return_data['Broker Mobile'] = (isset($brokerData[0]->Contact_Mobile1__c)) ? $brokerData[0]->Contact_Mobile1__c : "";
         
         return $return_data;
@@ -494,14 +518,14 @@ trait BidPDF
     {
         $return_data = array();
         $loan = $application->loan()->first();
-        $purchases = $application->purchases()->first();
         $kind = $loan->kind()->first();
         
         if($kind->name == "Individual" && $loan->personal_loan_reason != null){
             $return_data['What are you looking to do?'] = "Obtain an unsecured personal loan";
-            $return_data['Immediate Golas and Objectives'] = "Borrow $ ".number_format($loan->lead_loan_amount,2)." for ".$loan->personal_loan_reason.", without any security being provided.";
+            $return_data['Immediate Goals and Objectives'] = "Borrow $ ".number_format($loan->lead_loan_amount,2)." for ".$loan->personal_loan_reason.", without any security being provided.";
         } else {
             if($kind->name == "Individual"){
+				$purchases = $application->purchases()->first();
                 $return_data['What are you looking to do?'] = "Obtain a secured loan for personal use";
                 $return_data['Immediate Goals and Objectives'] = "Borrow $ ".number_format($loan->lead_loan_amount,2)." to purchase a ".$purchases->year." ".$purchases->make." ".$purchases->model;
             }
@@ -603,9 +627,9 @@ trait BidPDF
                             ->where('lender_type','Primary')
                             ->first();
             
-        $setup_risk_fees = $bidLender->risk_fee;
+        $setup_risk_fees = $bidLender->risk_fee + $bidLender->establishment_fee;
         $ppsr_fee = $bidLender->ppsr_fee;
-        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee);
+        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
         $credit_available_after = number_format($bidLender->required_loan_amount,2);
         $monthly_afk = $bidLender->monthly_account_fee;
         $origination_fee = $bidLender->origination_fee;
@@ -638,12 +662,17 @@ trait BidPDF
                             ->first();
             
         $required_loan_amount = number_format($bidLender->required_loan_amount,2);
-        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee);
+        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
         $origination_fee = $bidLender->origination_fee;
         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
         
-        $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($purchases->purchase_price + $purchases->payout_amount) ,2);
-        $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($purchases->cash_deposit + $purchases->trade_in_amount) ,2);
+        if(!empty($purchases)) {
+	        $return_data['Purchase & Payout Amount']    = "$ ".number_format( ($purchases->purchase_price + $purchases->payout_amount) ,2);
+	        $return_data['Deposit & Trade in Amount']   = "$ ".number_format( ($purchases->cash_deposit + $purchases->trade_in_amount) ,2);
+        } else {
+	        $return_data['Purchase & Payout Amount'] = "$ 0";
+	        $return_data['Deposit & Trade in Amount'] = "$ 0";
+	    }
         $return_data['Required Loan Amount']        = "$ ".$required_loan_amount;
         $return_data['Total Bank Fees']             = "$ ".number_format($total_bank_fees,2);
         $return_data['Origination Fee']             = "$ ".number_format($origination_fee,2);

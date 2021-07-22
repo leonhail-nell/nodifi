@@ -59,6 +59,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $emailData = [
             'to' => $to,
+            'bcc' => config('mail.bcc.web_support.address'),
             'subject' => "Welcome to " . ucwords($tenant),
             'body' =>  $this->getInviteApplicantEmailBody($event),
             'template' => 'emails/templates/users/applicant/invite-to-edit',
@@ -81,13 +82,17 @@ class EmailEventSubscriber implements ShouldQueue
 
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
-
-        if ($flow->tags()->where('name', 'invite')->doesntExist()) return;
-
         $application = $flowStatus->application;
+
+        $applicant = $event->authUser; // the user who completed the flow / application
+
+        $noTagInvite    = $flow->tags()->where('name', 'invite')->doesntExist();
+        $isTickAndFlick = $application->leads()->where('form', "Tick n Flick")->exists();
+
+        if ( $noTagInvite || $isTickAndFlick ) return;
+
         $appPeople = $application->people();
 
-        $applicant = $event->authUser;
         $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
 
         $recipients = $application->users();
@@ -113,14 +118,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $userEmail = $event->user->email;
 
-        $emailData = [
-            'to' => $userEmail,
-            'subject' => "Welcome!",
-            'body' => $this->getWelcomeEmailBody(),
-            'template' => 'emails/templates/users/welcome'
-        ];
-
-        $email = new EmailController((object) $emailData);
+        $email = new EmailController($this->getEmailData('welcomeUsers', $userEmail));
         $email->sendMail();
 
         Log::info('LISTEN sendUsersWelcomeEmail', [ 'sent to: '.$userEmail ]);
@@ -149,10 +147,17 @@ class EmailEventSubscriber implements ShouldQueue
             self::class . '@sendUsersStaffFlowCompletedByApplicantEmail'
         );
 
+/*
+		// DAVE NOTE - 2021-05-27 :
+		// I have fixed disabled this, as its being sent during the invite to applicant feature, which is undesired and causing issues with users on PROD.
+		// Once we have fixed this issue (it should not send to invitees, but should when a b2b user is registered) we will re-enable it
+		// Until then, don't register any new users, becasue they will not recieve the welcome email.
+
         $events->listen(
             UserRegistered::class,
             self::class . '@sendUsersWelcomeEmail'
         );
+*/
     }
 }
 

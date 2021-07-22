@@ -40,7 +40,20 @@ class ProxyHelpers
                         $inputs[$k] = $v;
                     }
                     
-                    $inputs['customer_discount_rate'] = ($inputs['customer_discount_rate']!=null) ? $inputs['customer_discount_rate'] : 0.00;
+                    if( isset($inputs['customer_discount_rate'])){
+                        $inputs['customer_discount_rate'] = ($inputs['customer_discount_rate']!=null) ? $inputs['customer_discount_rate'] : 0.00;
+                    } else {
+                        $inputs['customer_discount_rate'] = 0.00;
+                    }
+                    
+                    if( !is_numeric($inputs['abn_registered_term']) ){
+                        $inputs['abn_registered_term'] = floatval(self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
+                    }
+                    
+                    if( !is_numeric($inputs['gst_registered_term']) ){
+                        $inputs['gst_registered_term'] = floatval(self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
+                    }
+                    
                     $inputs['use_defaults'] = "No";
                     
                     return $inputs;
@@ -118,9 +131,8 @@ class ProxyHelpers
 
                 default:
                     //quotes
-                    $attributes = self::setComparisonRate($payloadData['attributes']);
                     
-                    $attributes['lenders'] = (empty($attributes['lenders'])) ? null : $attributes['lenders'];
+                    $attributes['lenders'] = (empty($payloadData['attributes'])) ? null : self::setComparisonRate($payloadData['attributes']);
                     
                     return [
                         "data" => [
@@ -264,6 +276,16 @@ class ProxyHelpers
 
         return $value;
 
+    }
+    
+    public static function getSumOfPurchases($purchases)
+    {
+        $sum = 0;
+        foreach ($purchases as $purchase) {
+            $sum += $purchase->required_loan_amount;
+        }
+        
+        return $sum;
     }
     
     public static function getEmploymentTypeMapping($application_type)

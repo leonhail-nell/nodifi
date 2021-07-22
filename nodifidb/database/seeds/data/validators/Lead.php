@@ -103,6 +103,30 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable|sometimes", // * sometimes won't work without the field being nullable
+        ],
+    ],
+    [
+        "id" => "9",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-34", // financials_available"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
         ]
-    ]
+    ],
+    [
+        "id" => "10",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "41-34", // financials_available"
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
 );
