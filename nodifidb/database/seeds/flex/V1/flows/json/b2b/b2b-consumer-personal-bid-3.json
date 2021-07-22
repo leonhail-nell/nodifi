@@ -24,6 +24,11 @@
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
 										"context": "component"
+									},
+									{
+										"name": "onClickLogo",
+										"value": "b2bClickHeaderLogo",
+										"context": "component"
 									}
 								]
 							}]
@@ -73,12 +78,43 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
 										"Navable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2bSaveAndExit",
+											"context": "component"
+										}
+									]
 								}
 							]
 						}
@@ -103,6 +139,11 @@
 									{
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
+										"context": "component"
+									},
+									{
+										"name": "onClickLogo",
+										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
 								]
@@ -153,12 +194,43 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
 										"Navable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2bSaveAndExit",
+											"context": "component"
+										}
+									]
 								}
 							]
 						}
@@ -183,6 +255,11 @@
 									{
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
+										"context": "component"
+									},
+									{
+										"name": "onClickLogo",
+										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
 								]
@@ -233,12 +310,43 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
 										"Navable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2bSaveAndExit",
+											"context": "component"
+										}
+									]
 								}
 							]
 						}
@@ -263,6 +371,11 @@
 									{
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
+										"context": "component"
+									},
+									{
+										"name": "onClickLogo",
+										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
 								]
@@ -313,12 +426,43 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
 										"Navable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2bSaveAndExit",
+											"context": "component"
+										}
+									]
 								}
 							]
 						}
@@ -343,6 +487,11 @@
 									{
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
+										"context": "component"
+									},
+									{
+										"name": "onClickLogo",
+										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
 								]
@@ -393,12 +542,43 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
 										"Navable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2bSaveAndExit",
+											"context": "component"
+										}
+									]
 								}
 							]
 						}
@@ -423,6 +603,11 @@
 									{
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
+										"context": "component"
+									},
+									{
+										"name": "onClickLogo",
+										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
 								]
@@ -473,12 +658,43 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
 										"Navable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2bSaveAndExit",
+											"context": "component"
+										}
+									]
 								}
 							]
 						}
@@ -514,6 +730,11 @@
 									{
 										"name": "showLeftSideBarToggleButton",
 										"value": 1,
+										"context": "component"
+									},
+									{
+										"name": "onClickLogo",
+										"value": "b2bClickHeaderLogo",
 										"context": "component"
 									}
 								]
@@ -564,12 +785,43 @@
 							"blocks": [
 								{
 									"component": {
+										"name": "AppBadge1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "showConvertAppButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
 										"Navable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "Button1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "label",
+											"value": "Save and Exit",
+											"context": "component"
+										},
+										{
+											"name": "onClick",
+											"value": "b2bSaveAndExit",
+											"context": "component"
+										}
+									]
 								}
 							]
 						}
