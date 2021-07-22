@@ -83,7 +83,7 @@ class EventLogController extends Controller
         $eventLogs->event()->associate($events);
 
         //ip address
-        $eventLogs->ip = \Request::ip();
+        $eventLogs->ip = \Request::server('REMOTE_ADDR');
 
         //flow_id
         if (!empty($flow)) {

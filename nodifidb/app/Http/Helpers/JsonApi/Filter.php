@@ -27,8 +27,15 @@ class Filter {
 
         foreach($this->filters as $key => $value)
         {
-            if ( is_numeric($key) ) {
-                $this->filterComplex($value, true);
+            if ( is_numeric($key) )
+            {
+                if (substr($value, 0, 1) != '[' || substr($value, -1, 1) != ']' ) {
+                    abort(400, "Malformed Complex Filter. Must be enclosed with brackets -> [your-filter(s)]");
+                }
+
+                $strFilter = Str::after(Str::beforeLast($value, ']'), '[');
+
+                $this->filterComplex($strFilter, true);
             }
             else {
                 // todo: do simple. apply old logic of simple filtering in AdapterHelpers
@@ -45,15 +52,15 @@ class Filter {
         return $this->mainQuery;
     }
 
-    private function filterComplex($filters, $init = false) {
+    private function filterComplex($strFilter) {
 
-        $filterData = $this->parseFilters($filters, $init);
+        $filterData = $this->parseFilters($strFilter);
 
-        $where = 'where';
+        $this->mainQuery->where(function($subQuery) use ($filterData) {
 
-        $this->mainQuery->{$this->complexWhere}(function($subQuery) use ($filterData, $where) {
+            $subQueryWhere = 'where';
 
-            foreach($filterData as $data) {
+            $fnFilter = function($query, $data, &$where) {
 
                 if ($operator = $this->getLogicalOperator($data)) {
                     $where = $this->formatWhereStr($operator);
@@ -69,7 +76,23 @@ class Filter {
                         $filter = $this->filterRelationship($compareFrom, $operator, $compareTo, $where);
                     }
 
-                    $subQuery->$where($filter);
+                    $query->$where($filter);
+                }
+            };
+
+            // see sample $filterData in parseFilters
+            foreach($filterData as $data) {
+
+                if (is_array($data)) {
+                    $subQuery->$subQueryWhere(function($query) use ($data, $fnFilter, &$subQueryWhere) {
+
+                        foreach($data as $filter) {
+                            $fnFilter($query, $filter, $subQueryWhere);
+                        }
+                    });
+                }
+                else {
+                    $fnFilter($subQuery, $data, $subQueryWhere);
                 }
             }
         });
@@ -201,59 +224,63 @@ class Filter {
         };
     }
 
-    private function parseFilters($data, $init) {
+    private function parseFilters($strFilter) {
 
+        // sample strFilter: [condition1;condition2],condition3,condition4;[condition5;condition6]
+
+        // * first, parse out nested
+        $NESTED_FILTER_REGEX = '/(\[|\])/';
+
+        $arrFilters = preg_split($NESTED_FILTER_REGEX, $strFilter, -1, PREG_SPLIT_NO_EMPTY);
+
+        /*
+            result example:
+            [
+                "condition1;condition2",
+                ",condition3,condition4;",
+                "condition5;condition6",
+            ]
+        */
+
+        // * next, parse Filters
         $LOGICAL_OPERATORS_REGEX = '/(,|;)/';
 
-        if ($init) {
+        $filters = [];
+        foreach($arrFilters as $strData) {
 
-            if (substr($data, 0, 1) != '[' || substr($data, -1, 1) != ']' ) {
-                abort(400, "Malformed Complex Filter. Must be enclosed with brackets -> [your-filter(s)]");
-            }
+            $isNested = !in_array($strData[0], [',',';']); // string DOES NOT begin with an operational character (, or ;) means it's a nested filter
+            $filter = preg_split($LOGICAL_OPERATORS_REGEX, $strData, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
 
-            $data = Str::after(Str::beforeLast($data, ']'), '[');
-        }
-
-        $data = $this->parseNestedFilter($data);
-
-        return preg_split($LOGICAL_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
-    }
-
-    private function parseNestedFilter($data) {
-
-        /**
-         * if has nested,
-         * 1. recursive call, $this->filterComplex($filter)
-         * 2. Get complex where
-         * 3. remove filter from data
-         * 3. continue
-         */
-
-        if (str_contains($data, '[')) {
-
-            if (str_contains($data, ']')) {
-
-                $nestedFilter = Str::after(Str::before($data, ']'), '[');
-                $this->filterComplex($nestedFilter);
-
-                $operator        = substr(Str::after($data, "$nestedFilter]"), 0, 1) ?: false;
-                $logicalOperator = $this->getLogicalOperator($operator);
-
-                if ( $operator && $logicalOperator === false ) {
-                    abort(400, "Malformed nested condition. Incorrect operator found after nested filter ($nestedFilter). Allowed: ; or ,");
-                }
-
-                $where              = $this->formatWhereStr($logicalOperator);
-                $this->complexWhere = $where;
-
-                $data = str_replace("[$nestedFilter]$operator", '', $data);
+            if ( $isNested ) {
+                $filters[] = $filter;
             }
             else {
-                abort(400, "Malformed nested condition. Missing closing bracket (]) from statement.");
+                $filters = array_merge($filters, $filter);
             }
         }
 
-        return $data;
+        /*
+            result example:
+            [
+                [
+                    "condition1",
+                    ";",
+                    "condition2"
+                ],
+                ",",
+                "condition3",
+                ",",
+                "condition4",
+                ";",
+                [
+                    "condition5",
+                    ";",
+                    "condition6"
+                ]
+            ]
+        */
+
+        return $filters;
     }
 
     private function parseCondition($data) {
