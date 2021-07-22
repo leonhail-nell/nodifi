@@ -64,7 +64,7 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 7,
-                'name' => $this->resource('applications')::invitedEvent(),
+                'name' => $this->resource('applications')::inviteEvent(),
             ],
         );
     }

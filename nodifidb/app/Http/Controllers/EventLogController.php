@@ -25,7 +25,7 @@ class EventLogController extends Controller
         switch ($eventName) {
 
             case Application::createdEvent():
-            case Application::invitedEvent():
+            case Application::inviteEvent():
             case Bid::generatedPdfEvent():
 
                 $this->store($eventName, $event->application);
