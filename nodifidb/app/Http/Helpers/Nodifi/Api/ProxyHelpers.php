@@ -132,7 +132,7 @@ class ProxyHelpers
                 default:
                     //quotes
                     
-                    $attributes['lenders'] = (empty($payloadData['attributes'])) ? null : self::setComparisonRate($payloadData['attributes']);
+                    $attributes = (empty($payloadData['attributes'])) ? null : self::setComparisonRate($payloadData['attributes']);
                     
                     return [
                         "data" => [
