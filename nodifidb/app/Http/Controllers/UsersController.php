@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\JsonApi\RequestResource;
-use CloudCreativity\LaravelJsonApi\Http\Controllers\JsonApiController as JAC;
+use App\Nodifi\Services\EmailService;
 
-class UsersController extends JAC
+class UsersController extends JsonApiController
 {
     // runs this before the record is created
     protected function creating($request)
@@ -16,5 +16,16 @@ class UsersController extends JAC
         if (empty($groups)) {
             abort(400, "Cannot create user without group");
         }
+
+        parent::creating($request);
+    }
+
+    // runs this after the record is updated
+    protected function updated($user, $request) {
+
+        parent::updated($user, $request);
+
+        $emailService = new EmailService($user);
+        $emailService->run();
     }
 }

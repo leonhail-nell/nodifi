@@ -2,19 +2,14 @@
 
 namespace App\Listeners;
 
-use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
-use App\Events\User\Registered as UserRegistered;
-use App\Events\User\Login as NewUserLoggedIn;
-use App\Events\User\ForgotPassword as UserForgotPassword;
 use App\Events\Application\Invited;
+use App\Events\FlowStatus\Completed as FlowCompleted;
+use App\Events\User\Registered as UserRegistered;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\EmailController;
 use App\Traits\EmailData;
-use App\Models\Application\Application;
-
-use App\Traits\EventData;
 
 class EmailEventSubscriber implements ShouldQueue
 {
@@ -30,7 +25,7 @@ class EmailEventSubscriber implements ShouldQueue
         $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
 		$to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
-		
+
         $emailData = [
             'to' => $to,
             'subject' => $organisation . " Application Form Completed",
@@ -42,46 +37,90 @@ class EmailEventSubscriber implements ShouldQueue
         $email->sendMail();
 
         Log::info('LISTEN sendSubmittedAppEmail', [
-        	'sent to: '.$to, 
-        	'user: '. $event->application->guid, 
+        	'sent to: '.$to,
+        	'user: '. $event->application->guid,
         	'email: ' . $event->user->email
         	]);
     }
 
-    
+
     /**
      * Handle invited applicant events.
      */
     public function sendUsersApplicantInviteToEditEmail($event)
     {
-        
+
         $user = $event->user;
 
-        $domain = tenant()->domains;
-        $tenant = explode('.', array_pop($domain))[0];
-		
 		$to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
-		
+
         $emailData = [
             'to' => $to,
-            'subject' => "Welcome to " . ucwords($tenant),
+            'bcc' => config('mail.bcc.web_support.address'),
+            'subject' => "Welcome to " . getCurrentTenant(),
             'body' =>  $this->getInviteApplicantEmailBody($event),
             'template' => 'emails/templates/users/applicant/invite-to-edit',
         ];
 
         $email = new EmailController((object) $emailData);
         $email->sendMail();
-        
-        
-        
+
+
+
         Log::info('LISTEN sendUsersApplicantInviteToEditEmail' , [
-        	'sent to: '.$to, 
-        	'user: '. $event->user->username, 
+        	'sent to: '.$to,
+        	'user: '. $event->user->username,
         	'email: '. $event->user->email
         	]);
-			
+
     }
-    
+
+    public function sendUsersStaffFlowCompletedByApplicantEmail($event) {
+
+        $flowStatus = $event->flowStatus;
+        $flow = $flowStatus->flow;
+        $application = $flowStatus->application;
+
+        $applicant = $event->authUser; // the user who completed the flow / application
+
+        $noTagInvite    = $flow->tags()->where('name', 'invite')->doesntExist();
+        $isTickAndFlick = $application->leads()->where('form', "Tick n Flick")->exists();
+
+        if ( $noTagInvite || $isTickAndFlick ) return;
+
+        $appPeople = $application->people();
+
+        $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
+
+        $recipients = $application->users();
+        $recipients = $applicant ? $recipients->whereNotIn('id', [$applicant->id]) : $recipients;
+        $recipients = $recipients->pluck('email')->toArray();
+
+        foreach($recipients as $recipient) {
+
+
+            $emailData = [
+                'to' => $recipient,
+                'subject' => "Application Form Completed",
+                'body' => $this->getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson),
+                'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
+            ];
+
+            $email = new EmailController((object) $emailData);
+            $email->sendMail();
+        }
+    }
+
+    public function sendUsersWelcomeEmail($event) {
+
+        $userEmail = $event->user->email;
+
+        $email = new EmailController($this->getEmailData('welcomeUsers', $userEmail));
+        $email->sendMail();
+
+        Log::info('LISTEN sendUsersWelcomeEmail', [ 'sent to: '.$userEmail ]);
+    }
+
 
     /**
      * Register the listeners for the subscriber.
@@ -92,14 +131,30 @@ class EmailEventSubscriber implements ShouldQueue
     {
         $events->listen(
             Invited::class,
-            'App\Listeners\EmailEventSubscriber@sendUsersApplicantInviteToEditEmail'
+            self::class . '@sendUsersApplicantInviteToEditEmail'
         );
 
        /* $events->listen(
             ApplicationSubmitted::class,
-            'App\Listeners\EmailEventSubscriber@sendCompletedFlowSalesforceSupportEmail'
+            self::class . '@sendCompletedFlowSalesforceSupportEmail'
         );*/
 
+        $events->listen(
+            FlowCompleted::class,
+            self::class . '@sendUsersStaffFlowCompletedByApplicantEmail'
+        );
+
+/*
+		// DAVE NOTE - 2021-05-27 :
+		// I have fixed disabled this, as its being sent during the invite to applicant feature, which is undesired and causing issues with users on PROD.
+		// Once we have fixed this issue (it should not send to invitees, but should when a b2b user is registered) we will re-enable it
+		// Until then, don't register any new users, becasue they will not recieve the welcome email.
+
+        $events->listen(
+            UserRegistered::class,
+            self::class . '@sendUsersWelcomeEmail'
+        );
+*/
     }
 }
 

@@ -173,7 +173,13 @@ return [
 				'plural'         => "quote-settings",
 				'singular'       => "quote-setting",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
-			]
+			],
+			[
+				'page'           => 'resource-file-notes',
+				'plural'         => "file-notes",
+				'singular'       => "file-note",
+				'build-examples' => ['post', 'get-all', 'get-one']
+			],
 		],
 
 		'menu' => [
@@ -255,6 +261,10 @@ return [
 					[
 						'label' => "Expenses",
 						'url'   => "resource-expenses"
+					],
+					[
+						'label' => "File Notes",
+						'url'   => "resource-file-notes"
 					],
 					[
 						'label' => "Groups",
@@ -340,6 +350,10 @@ return [
 						'label' => "Links",
 						'url'   => "links",
 					],
+					[
+						'label' => "Keys",
+						'url'   => "modifier-keys",
+					],
 				]
 			],
 
@@ -371,6 +385,14 @@ return [
 					[
 						'label' => "Template",
 						'url'   => "service-template",
+					],
+					[
+						'label' => "Convert",
+						'url'   => "service-convert",
+					],
+					[
+						'label' => "Email",
+						'url'   => "service-email",
 					],
 				]
 			],

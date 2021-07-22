@@ -39,7 +39,23 @@ class ProxyHelpers
 
                         $inputs[$k] = $v;
                     }
-
+                    
+                    if( isset($inputs['customer_discount_rate'])){
+                        $inputs['customer_discount_rate'] = ($inputs['customer_discount_rate']!=null) ? $inputs['customer_discount_rate'] : 0.00;
+                    } else {
+                        $inputs['customer_discount_rate'] = 0.00;
+                    }
+                    
+                    if( !is_numeric($inputs['abn_registered_term']) ){
+                        $inputs['abn_registered_term'] = floatval(self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
+                    }
+                    
+                    if( !is_numeric($inputs['gst_registered_term']) ){
+                        $inputs['gst_registered_term'] = floatval(self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
+                    }
+                    
+                    $inputs['use_defaults'] = "No";
+                    
                     return $inputs;
                 break;
 
@@ -114,12 +130,16 @@ class ProxyHelpers
                 break;
 
                 default:
+                    //quotes
+                    
+                    $attributes = (empty($payloadData['attributes'])) ? null : self::setComparisonRate($payloadData['attributes']);
+                    
                     return [
                         "data" => [
                             "id" => $payloadData['id'],
                             "type" => $payloadData['type'],
                             "attributes" => [
-                                "output" => DataHelpers::sanitizeKeys($payloadData['attributes'])
+                                "output" => DataHelpers::sanitizeKeys($attributes)
                             ]
                         ]
                     ];
@@ -150,9 +170,10 @@ class ProxyHelpers
         return (!in_array($column,$exclude));
     }
 
-    public static function getFieldValue($field,$resource,$callFunction)
+    public static function getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce = false)
     {
         $value = "";
+        $employment_type = "";
         if($callFunction){
 
             switch($callFunction)
@@ -168,9 +189,15 @@ class ProxyHelpers
                 case "getCurrentIncome":
                 case "getCurrentOccupancy":
                     if($field == "employment_job_status"){
-                        if (self::{$callFunction}($resource)->field != null) {
-                             $value = DataHelpers::sanitizePicklistValues(self::{$callFunction}($resource)->$field);
+                        
+                        if (strpos($application_type, 'Consumer') !== false){
+                            $employment_type = self::{$callFunction}($resource)->$field;
+                        } else  {
+                            $employment_type = self::getEmploymentTypeMapping($application_type);
                         }
+                        
+                        $value = DataHelpers::sanitizePicklistValues($employment_type);
+                        
                     } else {
                         $value = self::{$callFunction}($resource)->$field;
                     }
@@ -217,11 +244,27 @@ class ProxyHelpers
                 break;
 
                 case "requested_broker_fee":
-                    $value = ($value > 0) ? $value : 2500;
+
+                    if ($is_unbounce) {
+                        $value = 495;
+                    } else {
+                        $value = ($value > 0) ? $value : 2500;
+                    }
+                    
                 break;
 
                 case "requested_writing_rate":
                     $value = ($value > 0) ? $value : 30;
+                break;
+                
+                case "customer_discount_rate":
+
+                    if ($is_unbounce) {
+                        $value = 1.0;
+                    } else {
+                        $value = ($value != null) ? $value : 0;
+                    }
+
                 break;
 
                 default:
@@ -233,6 +276,34 @@ class ProxyHelpers
 
         return $value;
 
+    }
+    
+    public static function getSumOfPurchases($purchases)
+    {
+        $sum = 0;
+        foreach ($purchases as $purchase) {
+            $sum += $purchase->required_loan_amount;
+        }
+        
+        return $sum;
+    }
+    
+    public static function getEmploymentTypeMapping($application_type)
+    {
+        $employment_type = "";
+        switch ($application_type){
+            case "Commercial - PAYG Chattel Mortgage":
+            case "Commercial - Sole Trader":
+                $employment_type = "Self-Employed - Sole-Trader";
+                break;
+                
+            default:
+                $employment_type = "Self-Employed - Company";
+                break;
+                
+        }
+        
+        return $employment_type;
     }
 
 
@@ -456,6 +527,86 @@ class ProxyHelpers
         }
 
         return 0;
+    }
+    
+    public static function getRequiredFields($service)
+    {
+        $fields = config('requiredFields.'.$service);
+        $rules = [];
+        
+        foreach ($fields as $fieldName => $field) {
+            $rules[$fieldName] = $field['rules'];
+        }
+        
+        return $rules;
+    }
+    
+    public static function setComparisonRate($attributes)
+    {
+        foreach($attributes['lenders'] as $lender => $result){
+                        
+            $attributes['lenders'][$lender]['actual_payment']['Comparison Rate'] = self::getComparisonRate('actual',$result);
+            $attributes['lenders'][$lender]['base_rate_payment']['Comparison Rate'] = self::getComparisonRate('base_rate',$result);
+            $attributes['lenders'][$lender]['max_rate_payment']['Comparison Rate'] = self::getComparisonRate('max_rate',$result);
+        
+        }
+        
+        return $attributes;
+    }
+    
+    public static function getComparisonRate($type,$lender)
+    {
+        $data = $lender[$type.'_payment'];
+        
+        $term_in_months  = $data['Term in Months'];
+        $monthly_payment = $data['Monthly Payment'];
+        $amount_finance  = $data['NAF'];
+        $balloon         = $data['Balloon'];
+        
+        return round(self::RATE($term_in_months, $monthly_payment, $amount_finance, $balloon)*12 *100, 2);
+    }
+    
+    /**
+     * Excel's RATE Function
+     */
+    public static function RATE($nper, $pmt, $pv, $fv = 0.0, $type = 0, $guess = 0.01)
+    {
+        $financial_max_iterations = 128;
+        $financial_precision = 1.0e-08;
+
+        $pv = -$pv;
+
+        $rate = $guess;
+        if (abs($rate) < $financial_precision) {
+            $y = $pv * (1 + $nper * $rate) + $pmt * (1 + $rate * $type) * $nper + $fv;
+        } else {
+            $f = exp($nper * log(1 + $rate));
+            $y = $pv * $f + $pmt * (1 / $rate + $type) * ($f - 1) + $fv;
+        }
+        $y0 = $pv + $pmt * $nper + $fv;
+        $y1 = $pv * $f + $pmt * (1 / $rate + $type) * ($f - 1) + $fv;
+
+        // find root by secant method
+        $i = $x0 = 0.0;
+        $x1 = $rate;
+        while ((abs($y0 - $y1) > $financial_precision) && ($i < $financial_max_iterations)) {
+            $rate = ($y1 * $x0 - $y0 * $x1) / ($y1 - $y0);
+            $x0 = $x1;
+            $x1 = $rate;
+
+            if (abs($rate) < $financial_precision) {
+                $y = $pv * (1 + $nper * $rate) + $pmt * (1 + $rate * $type) * $nper + $fv;
+            } else {
+                $f = exp($nper * log(1 + $rate));
+                $y = $pv * $f + $pmt * (1 / $rate + $type) * ($f - 1) + $fv;
+            }
+
+            $y0 = $y1;
+            $y1 = $y;
+            ++$i;
+        }
+
+        return $rate;
     }
 
 }

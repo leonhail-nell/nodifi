@@ -5,6 +5,7 @@ use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\ClientSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\GroupsTableSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\ThemesTableSeeder;
 use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\UsersTableSeeder;
+use Database\Seeds\Tenant\Dev\Loanmarket1\Seeders\OrganisationsTableSeeder;
 
 class Loanmarket1DatabaseSeeder extends Seeder
 {
@@ -19,5 +20,6 @@ class Loanmarket1DatabaseSeeder extends Seeder
         $this->call(ThemesTableSeeder::class);
         $this->call(GroupsTableSeeder::class);
         $this->call(UsersTableSeeder::class);
+        $this->call(OrganisationsTableSeeder::class);
     }
 }

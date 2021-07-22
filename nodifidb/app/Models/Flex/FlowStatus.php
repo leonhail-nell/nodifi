@@ -21,6 +21,7 @@ class FlowStatus extends FlexModel
         'application_id'           => 'integer',
         'flow_id'                  => 'integer',
         'current_step'             => 'integer',
+        'highest_step'             => 'integer',
         'completed'                => 'integer',
         'created_at'               => 'datetime',
         'updated_at'               => 'datetime',

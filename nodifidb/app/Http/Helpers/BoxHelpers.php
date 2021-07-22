@@ -27,7 +27,11 @@ class BoxHelpers
             $folder_items = $boxAPI->getFolderItems($folder_id);
         }
         
-        return $folder_id;
+        $b2c_new_folder = $boxAPI->createFolder("CLIENT FILES",$folder_id);
+        $b2c_folder = json_decode($b2c_new_folder);
+        $b2c_folder_id = $b2c_folder->id;
+        
+        return array($folder_id, $b2c_folder_id);
         
     }
     

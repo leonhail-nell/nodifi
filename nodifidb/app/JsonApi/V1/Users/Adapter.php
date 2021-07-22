@@ -6,12 +6,29 @@ use App\JsonApi\V1\BaseAdapter;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Services\MeService;
+use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'users';
+    protected $meService;
+
+    public function __construct(StandardStrategy $paging) {
+
+        parent::__construct($paging);
+
+        $this->meService = new MeService(Auth::user());
+    }
+
+    protected function filter($query, $filters) {
+
+        parent::filter($query, $filters);
+
+        $this->meService->process('filterMyself', $query)->run();
+    }
 
     protected function creating($user, ResourceObject $resource)
     {
@@ -22,8 +39,6 @@ class Adapter extends BaseAdapter
         $relationships = $resource->getRelations()->toArray();
 
         $this->checkRoles($relationships['roles'] ?? null);
-        $this->checkUsername($user);
-        $this->checkEmails($user);
     }
 
     protected function updating($user, ResourceObject $resource)
@@ -35,8 +50,6 @@ class Adapter extends BaseAdapter
         $relationships = $resource->getRelations()->toArray();
 
         $this->checkRoles($relationships['roles'] ?? null);
-        $this->checkUsername($user);
-        $this->checkEmails($user);
     }
 
     protected function updated(User $user, $resource)
@@ -72,27 +85,6 @@ class Adapter extends BaseAdapter
             if ($roles::unassignable($assignee, $assigners)) {
 				abort(403, "Forbidden action. You do not have authorisation to assign the '$roleName' role (id {$data['id']}).");
             }
-        }
-    }
-    
-    private function checkEmails($user)
-    {
-        $activeUsers = User::where("active", 1)
-                            ->pluck('email')->toArray();
-                         
-        if(in_array($user->email,$activeUsers))
-        {
-            abort(400, "User creation failed. Email must be unique for active users. Hint: deactivate the other user with this email if they no longer require access, or use a different email for this user.");
-        }
-    }
-    
-    private function checkUsername($user)
-    {
-        $activeUsers = User::pluck('username')->toArray();
-                         
-        if(in_array($user->username,$activeUsers))
-        {
-            abort(400, "User creation failed. Username must be unique.");
         }
     }
 

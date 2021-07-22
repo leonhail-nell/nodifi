@@ -5,17 +5,15 @@ namespace App\Models\Application;
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
-use App\Events\Application\Created;
-use App\Events\Application\Updated;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class Application extends Model
 {
     protected $fillable = [
         'group_id',
+        'meta_data',
         'archived_at',
     ];
 
@@ -48,6 +46,7 @@ class Application extends Model
         'guid'=>'string',
         'group_id' => 'integer',
         'created_by_user_id'=>'integer',
+        'meta_data' => 'string',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
         'archived_at' => 'datetime'
@@ -95,12 +94,25 @@ class Application extends Model
             'leads'          => null,
             'calculation'    => null,
             'quote'          => null,
+            'mappingResults' => 'mapping-results',
+            'fileNotes'      => 'file-notes',
         ];
     }
 
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * Set the application's meta data.
+     *
+     * @param  string  $value
+     * @return void
+     */
+    public function setMetaDataAttribute($value)
+    {
+        $this->attributes['meta_data'] = json_encode(json_encode($value));
     }
 
     /**
@@ -292,6 +304,16 @@ class Application extends Model
     public function quote()
     {
         return $this->morphOne(Quote::class, 'quoteable');
+    }
+
+    public function mappingResults()
+    {
+        return $this->hasMany('\App\Models\Application\MappingResult');
+    }
+
+    public function fileNotes()
+    {
+        return $this->hasMany('\App\Models\Application\FileNote');
     }
 
     /**
@@ -523,47 +545,9 @@ class Application extends Model
     public function applicationType()
     {
         if ($this->isConsumer()) {
-            if ($this->people()->exists() && $this->people()->count() > 1) {
-                foreach ($this->people()->get() as $person) {
-                    if ($person->parentParts()->first()->kind()->exists() && $person->parentParts()->first()->kind->id == "3-6") {
-                        return "Consumer - Individual - Non Borrowing Spouse";
-                    }
-                }
-
-                return "Consumer - Joint";
-            } else if ($this->people()->exists() && $this->people()->count() == 1) {
-                return "Consumer - Individual";
-            }
-            // ! is consumer but no applicant
-            return null;
+            return $this->consumerAppType();
         } else if ($this->isCommercial()) {
-            if ($this->loan()->exists() && $this->loan()->first()->kind()->exists()) {
-                switch ($this->loan()->first()->kind->id) {
-                    // is commercial loan
-                    case "2-2" : return "Commercial - Company";
-                                break;
-                    case "2-3" : return "Commercial - Partnership";
-                                break;
-                    // is trust loan
-                    case "2-4" :  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
-                                if ($trustee->kind->id == "4-2") {
-                                    // trustee is individual
-                                    return "Commercial - Trust - Individual Trustee";
-                                } else if ($trustee->kind->id == "5-2") {
-                                    // trustee is business
-                                    return "Commercial - Trust - Company Trustee";
-                                }
-                                break;
-                    // is individual loan
-                    case "2-5" : return "Commercial - PAYG Chattel Mortgage";
-                                break;
-                    case "2-6" : return "Commercial - Sole Trader";
-                                break;
-                }
-            } else {
-                // ! is commercial but no loan or kind in loan present
-                return null;
-            }
+            return $this->commercialAppType();
         }
     }
 
@@ -578,18 +562,66 @@ class Application extends Model
         return !$this->isCommercial();
     }
 
-    public function loanType()
+    public function consumerAppType()
     {
-        if ($this->purchases()->doesntExist()) {
-            if ($this->isConsumer()) {
-                return "Unsecured Personal Loan";
-            } else if ($this->isCommercial()) {
-                return "Business Funding";
+        $personApplicantCount = 0;
+        $nonBorrowingSpouseCount = 0;
+
+        if ($this->people()->exists()) {
+
+            foreach ($this->people()->get() as $person) {
+                if ($person->parentParts()->exists() && $person->parentParts()->first()->kind()->exists()) {
+                    if ($person->parentParts()->first()->kind->id == "3-2") {
+                        $personApplicantCount++;
+                    }
+
+                    if ($person->parentParts()->first()->kind->id == "3-6") {
+                        $nonBorrowingSpouseCount++;
+                    }
+                }
+            }
+
+            if ($personApplicantCount === 1 && $nonBorrowingSpouseCount === 1) {
+                return "Consumer - Individual - Non Borrowing Spouse";
+            } else if ($personApplicantCount > 1) {
+                return "Consumer - Joint";
+            } else if ($personApplicantCount === 1) {
+                return "Consumer - Individual";
             }
         }
-        return "Asset Finance";
+        // ! is consumer but no applicant
+        return null;
+    }
 
-        // ! Note: will add support for property finance in the future
+    public function commercialAppType()
+    {
+        if ($this->loan()->exists() && $this->loan()->first()->kind()->exists()) {
+            switch ($this->loan()->first()->kind->id) {
+                // is commercial loan
+                case "2-2" : return "Commercial - Company";
+                            break;
+                case "2-3" : return "Commercial - Partnership";
+                            break;
+                // is trust loan
+                case "2-4" :  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
+                            if ($trustee->kind->id == "4-2") {
+                                // trustee is individual
+                                return "Commercial - Trust - Individual Trustee";
+                            } else if ($trustee->kind->id == "5-2") {
+                                // trustee is business
+                                return "Commercial - Trust - Company Trustee";
+                            }
+                            break;
+                // is individual loan
+                case "2-5" : return "Commercial - PAYG Chattel Mortgage";
+                            break;
+                case "2-6" : return "Commercial - Sole Trader";
+                            break;
+            }
+        } else {
+            // ! is commercial but no loan or kind in loan present
+            return null;
+        }
     }
 
     public function primaryApplicantType()
@@ -606,6 +638,8 @@ class Application extends Model
             foreach ($this->purchases()->get() as $purchase) {
                 $total_loan_amount += $purchase->required_loan_amount;
             }
+        } else {
+	        $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->lead_loan_amount : null;
         }
 
         return $total_loan_amount;
@@ -712,15 +746,18 @@ class Application extends Model
     public static function filterToLevel($authUser, $query, $hasBasePermission)
     {
         $appIds = [-1]; // default no apps
+        $guestApps = [];
 
         // /**
         //  * note:
         //  * * Get all guest app regardless of app group (since guest users don't have groups)
         //  */
-        if (is_null($authUser) && $hasBasePermission('read', 'guest')) {
-            $appIds = self::whereDoesntHave('users')->pluck('id')->toArray();
+        $guids = getMiddlewareData('GuestAppValidation');
+
+        if ($guids && $hasBasePermission('read', 'guest')) {
+            $guestApps = self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray();
         }
-        // else
+
         if ($authUser)
         {
             // $authUserOrgs = $authUser->organisations()->pluck('id')->toArray();
@@ -745,16 +782,24 @@ class Application extends Model
                 })->pluck('id')->toArray();
 
                 $appIds = array_merge($creatorApps, $userApps);
-
-                if ($authUser->canRead('guest', self::TYPE))
-                {
-                    $guestApps = self::whereDoesntHave('users')->pluck('id')->toArray();
-
-                    $appIds = array_merge($appIds, $guestApps);
-                }
             }
         }
 
-        return $query->whereIn('id', array_unique($appIds));
+        return $query->whereIn('id', array_unique(array_merge($appIds, $guestApps)));
+    }
+
+    public function getCreatedAttribute()
+    {
+        return $this->attributes['created_at'];
+    }
+
+    public function getUpdatedAttribute()
+    {
+        return $this->attributes['updated_at'];
+    }
+
+    public static function createdEvent()
+    {
+        return 'applications.created';
     }
 }

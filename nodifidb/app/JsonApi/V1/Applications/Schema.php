@@ -139,6 +139,16 @@ class Schema extends BaseSchema
                     return $resource->quote()->first();
                 },
             ],
+            'mapping-results' => [
+                self::DATA => function () use ($resource) {
+                    return $resource->mappingResults()->get();
+                },
+            ],
+            'file-notes' => [
+                self::DATA => function () use ($resource) {
+                    return $resource->fileNotes;
+                },
+            ],
         ]);
     }
 }

@@ -1,6 +1,16 @@
-<h2>{{ $body['title'] }} - Sales Support</h2>
-<div>
-    <p><b>NAME: </b> {{ $body['applicant-details']['name'] }} </p>
-    <p><b>PHONE: </b> {{ $body['applicant-details']['phone'] }} </p>
-    <p><b>EMAIL: </b> {{ $body['applicant-details']['email'] }} </p>
-</div>
+
+@extends('emails.layouts.layout1')
+
+@section('content')
+
+<h1 class="h1">Flow Completed for {{ $body['tenant'] }}</h1>
+<h3 class="h3">Applicant Details</h3>
+<p>
+	Name: <strong>{{ $body['applicant-details']['name'] }}</strong>
+	<br>
+	Phone: <strong>{{ $body['applicant-details']['phone'] }}</strong>
+	<br>
+	Email: <strong>{{ $body['applicant-details']['email'] }}</strong>
+</p>
+
+@endsection

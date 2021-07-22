@@ -9,7 +9,10 @@ class Box extends Model
     protected $fillable = [
         'folder',
         'iframe_url',
-        'token'
+        'token',
+        'b2c_folder',
+        'b2c_iframe_url',
+        'b2c_token'
     ];
     /**
      * Primary key type.
@@ -24,13 +27,16 @@ class Box extends Model
      * @var array
      */
     protected $casts = [
-        'id'             =>'integer',
-        'application_id' =>'string',
-        'folder'      =>'integer',
-        'iframe_url'     =>'string',
-        'token'          =>'string',
-        'created_at'     =>'datetime',
-        'updated_at'     =>'datetime',
+        'id'                =>'integer',
+        'application_id'    =>'string',
+        'folder'            =>'integer',
+        'iframe_url'        =>'string',
+        'token'             =>'string',
+        'b2c_folder'        =>'integer',
+        'b2c_iframe_url'    =>'string',
+        'b2c_token'         =>'string',
+        'created_at'        =>'datetime',
+        'updated_at'        =>'datetime',
     ];
 
     // default `type`

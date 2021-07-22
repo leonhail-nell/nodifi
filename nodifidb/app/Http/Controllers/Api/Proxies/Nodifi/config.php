@@ -83,7 +83,7 @@ $quotes = [
     "amount_required" => [
         "resource" => "purchases",
         "field" => "required_loan_amount",
-        "function" => null
+        "function" => "getSumOfPurchases"
     ],
     "vehicle_condition" => [
         "resource" => "purchases",
@@ -300,5 +300,46 @@ return [
         "quotes"        => $quotes,
         "glassesGuides" => $glassesGuides,
         "dropdown"      => $dropdown
+    ],
+    
+    "requiredFields" => [
+        "quotes"  =>  [
+            "loan_product" => [
+                "rules"     => "required",
+            ],
+            "amount_required" => [
+                "rules"     => "required|numeric|gt:0",
+            ],
+            "term_requested" => [
+                "rules"     => "required",
+            ],
+            "asset_type" => [
+                "rules"     => "required",
+            ],
+            "sub_asset_type" => [
+                "rules"     => "required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery"
+            ],
+            "vendor_type" => [
+                "rules"     => "required",
+            ],
+            "vehicle_condition" => [
+                "rules"     => "required",
+            ],
+            "vehicle_year" => [
+                "rules"     => "required",
+            ],
+            "residential_status" => [
+                "rules"     => "required",
+            ],
+            "employment_type" => [
+                "rules"     => "required",
+            ],
+            "credit_history" => [
+                "rules"     => "required"
+            ],
+            "customer_discount_rate" => [
+                "rules"     => "numeric"
+            ]
+        ]
     ]
 ];

@@ -38,9 +38,11 @@ class EventServiceProvider extends ServiceProvider
      */
     protected $subscribe = [
         'App\Listeners\SalesforceEventSubscriber',
+        'App\Listeners\SalesforceEventSubscriberNonQueue',
         'App\Listeners\EmailEventSubscriber',
         'App\Listeners\EventLogEventSubscriber',
         'App\Listeners\UserEventSubscriber',
+        'App\Listeners\ApplicationEventSubscriber',
     ];
 
 

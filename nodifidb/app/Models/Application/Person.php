@@ -34,7 +34,6 @@ class Person extends Model
         'passport_expiry',
         'gender',
         'credit_status',
-        'comprehensive_credit_score',
         'visa'
     ];
 
@@ -80,6 +79,7 @@ class Person extends Model
         'gender'                                => 'string',
         'credit_status'                         => 'string',
         'comprehensive_credit_score'            => 'integer',
+        'comprehensive_credit_score_source'     => 'string',
         'visa'                                  => 'string',
         'created_at'                            => 'datetime',
         'updated_at'                            => 'datetime',
@@ -220,17 +220,23 @@ class Person extends Model
 
     public function isPrimaryApplicant()
     {
-        $part = $this->parentParts()->first();
+        $part = $this->parentParts()->where('priority', 1)->first(); // added where clause to look for priority 1
+        if (!$part) { // added checking if part is existing
+            return false;
+        }
         $kind = $part->kind()->first();
 
         return $kind->name == 'Applicant' && $part->priority == 1;
     }
-    
+
     public function isNonBorrorwer()
     {
         $part = $this->parentParts()->first();
+        if (!$part) { // added checking if part is existing
+            return false;
+        }
         $kind = $part->kind()->first();
-        
+
         return $kind->name == "Non-Borrowing Spouse";
     }
 }

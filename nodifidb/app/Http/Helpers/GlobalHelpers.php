@@ -36,3 +36,52 @@ if (! function_exists('parseUrl'))
         return [$resourceType, $id, $request->fullUrl()];
     }
 }
+
+if (! function_exists('setMiddlewareData'))
+{
+    function setMiddlewareData($class, $data, $property = 'data')
+    {
+        $middleware = \Illuminate\Support\Str::afterLast($class, '\\');
+
+        config([
+            "middleware.$middleware.$property" => $data
+        ]);
+    }
+}
+
+if (! function_exists('getMiddlewareData'))
+{
+    function getMiddlewareData($middleware, $property = 'data')
+    {
+        return config("middleware.$middleware.$property");
+    }
+}
+
+if (! function_exists('getCurrentTenant'))
+{
+    function getCurrentTenant() {
+        return tenant()->data['name'] ?? 'Nodifi';
+    }
+}
+
+if (! function_exists('getCurrentTenantSubDomain'))
+{
+    function getCurrentTenantSubDomain() {
+
+        $domain = collect(tenant()->domains)->first();
+
+        return collect(explode('.', $domain))->first();
+    }
+}
+
+if (! function_exists('getNodifiCloudUrl'))
+{
+    function getNodifiCloudUrl()
+    {
+        $protocol = config('app.nodifi_cloud_protocol');
+        $subDomain = getCurrentTenantSubDomain();
+        $domain = config('app.nodifi_cloud_domain');
+
+        return "$protocol://$subDomain.$domain";
+    }
+}

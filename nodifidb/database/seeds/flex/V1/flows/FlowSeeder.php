@@ -23,6 +23,8 @@
 *
 */
 
+ini_set('max_execution_time', 300); // when seeding all flows for a new tenant, this can take a while
+
 use Database\Seeds\Flex\V1\Flows\Bits\BaseData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Log;
@@ -39,6 +41,7 @@ use App\Models\Flex\Space;
 use App\Http\Helpers\DataHelpers;
 use App\Models\Flex\MethodType;
 use App\Models\Flex\StateType;
+use App\Models\Flex\Tag;
 
 class FlowSeeder extends Seeder
 {
@@ -92,6 +95,17 @@ class FlowSeeder extends Seeder
 			    $flow->save();
 
 				Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' created (flows.id = '{$flow->id}').");
+
+				// flow.tags
+
+				if (array_key_exists('tags', $data['config']['flow'])) {
+
+					$tags = $data['config']['flow']['tags'];
+
+					foreach($tags as $tagName) {
+						$flow->tags()->save(Tag::where('name', $tagName)->first());
+					}
+				}
 
 				// flow.redirect
 

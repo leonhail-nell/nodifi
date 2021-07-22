@@ -32,6 +32,11 @@ class Adapter extends BaseAdapter
 
     protected function created(FlowStatus $flowStatus)
     {
+        if (is_null($flowStatus->highest_step)) {
+            $flowStatus->highest_step = $flowStatus->current_step;
+            $flowStatus->save();
+        }
+
         if ($flowStatus->completed == 1) {
             event(new Completed($flowStatus, $flowStatus->completedEvent()));
         }else{
@@ -42,10 +47,13 @@ class Adapter extends BaseAdapter
 
     protected function updated(FlowStatus $flowStatus)
     {
+        if ($flowStatus->current_step > $flowStatus->highest_step) {
+            $flowStatus->highest_step = $flowStatus->current_step;
+            $flowStatus->save();
+        }
+
         if ($flowStatus->completed == 1) {
             event(new Completed($flowStatus, $flowStatus->completedEvent()));
-        } else {
-            event(new Created($flowStatus, $flowStatus->createdEvent()));
         }
         //JOY: commenting this as old logic in getting the last step of the flow to trigger the event
         /*$application = $flowstatus->application;

@@ -22,6 +22,10 @@ use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
 
+/*
+
+// DAVE NOTE : Do not use these routes. I've disabled them. They can potentially destroy a tenants entire production data in 1 request. We may reinstate them one day when we apply appropriate precautionary logic. For now. DO NOT USE.
+
 Route::middleware(['internal.only'])->group(function ()
 {
     Route::prefix('tenant/api')->group(function() {
@@ -29,6 +33,8 @@ Route::middleware(['internal.only'])->group(function ()
         Route::post('seed', 'TenantAdminController@apiSeed');
     });
 });
+
+*/
 
 Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
 
@@ -64,13 +70,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
     });
 
-
-	// Dave Note: I'm temporarilly disabling the guest middleware until we resolve it in full
-	
-	// Route::middleware(['auth.token', 'application.id', 'users.me', 'guest.app.validation', 'resource.links', 'nodifi.services'])->group(function()
-    
-    Route::middleware(['auth.token', 'application.id', 'users.me', 'resource.links', 'nodifi.services'])->group(function()
-    
+	Route::middleware(['auth.token', 'guest.app.validation', 'resource.links', 'nodifi.services', 'wildcard.include'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -166,10 +166,24 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('source');
             });
 
+            $api->resource('softwares')->relationships(function ($relation) {
+                $relation->hasMany('mappings');
+            });
+
+            $api->resource('mappings')->relationships(function ($relation) {
+                $relation->hasOne('software');
+                $relation->hasMany('mapping-results');
+            });
+
+            $api->resource('mapping-results')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasOne('mapping');
+            });
+
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
-            Route::middleware('resource.validate')->group(function () use ($api)
+            Route::middleware(['resource.validate'])->group(function () use ($api)
             {
                 // Primary Objects ----------------------------------------------------------------------
                 $api->resource('applications')->controller('ApplicationsController')->relationships(function ($relation) {
@@ -198,6 +212,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('leads');
                     $relation->hasOne('calculation');
                     $relation->hasOne('quote');
+                    $relation->hasMany('mapping-results');
+                    $relation->hasMany('file-notes');
                 })->middleware('generate.bid', 'invite.applicant');
 
 
@@ -356,6 +372,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 });
 
                 $api->resource('leads')->controller('LeadsController')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                });
+
+                $api->resource('file-notes')->relationships(function ($relation) {
                     $relation->hasOne('application');
                 });
             });

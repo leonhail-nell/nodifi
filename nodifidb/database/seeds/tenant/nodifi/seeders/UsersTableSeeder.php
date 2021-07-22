@@ -60,6 +60,21 @@ class UsersTableSeeder extends UserSeeder
 
 	        return array(
 
+				// nodifi data admin user (for making calls to this API from the codebase)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'nodifidata.user1',
+					'email'    			=> 'nodifidata.user1@nodifi.com.au',
+					'password' 			=> '7~zT@t*_ImAK',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
 				// jitterbit admin user
 				
 				[
@@ -68,6 +83,21 @@ class UsersTableSeeder extends UserSeeder
 					'username' 			=> 'jitterbit.user1',
 					'email'    			=> 'jitterbit.user1@nodifi.com.au',
 					'password' 			=> 'R84j%rg?O\ZG',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// salesforce admin user
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'salesforce.user1',
+					'email'    			=> 'salesforce.user1@nodifi.com.au',
+					'password' 			=> '7~zT@t*_ImAK',
 					'roles'				=> ['5-1', '1-1'], // admin
 					'user_settings'		=> [
 						'bid' => 0,
@@ -283,7 +313,7 @@ class UsersTableSeeder extends UserSeeder
 					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user8',
-					'email'    			=> 'nodifi.user8nodifi.com.au',
+					'email'    			=> 'nodifi.user8@nodifi.com.au',
 					'password' 			=> 'VVV?J%m{5vz|',
 						'roles'				=> ['5-1'],
 						'user_settings'		=> [
@@ -295,7 +325,7 @@ class UsersTableSeeder extends UserSeeder
 					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user9',
-					'email'    			=> 'nodifi.user9nodifi.com.au',
+					'email'    			=> 'nodifi.user9@nodifi.com.au',
 					'password' 			=> '6Uu:m0f2BbNJ',
 					'roles'				=> ['5-1'],
 					'user_settings'		=> [
@@ -658,6 +688,21 @@ class UsersTableSeeder extends UserSeeder
 					'email'    			=> 'nodifi.user38@nodifi.com.au',
 					'password' 			=> '69d4%JBiG9dD',
 					'roles'				=> ['5-1', '2-1', '2-3'], // tenant app manager & tenant app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
+				// motorscout
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'motorscout.user1',
+					'email'    			=> 'motorscout.user1@nodifi.com.au',
+					'password' 			=> '1]2T;2qk2Q,Y',
+					'roles'				=> ['5-1'],
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,

@@ -10,7 +10,6 @@ use App\Nodifi\ValidationEngine\ValidationEngine;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Nodifi\Services\GreetingService;
 
 class JsonApiController extends JAC
 {
@@ -41,11 +40,6 @@ class JsonApiController extends JAC
     // runs this after the record is updated
     protected function updated($record, $request) {
         $this->runValidations($record, $request);
-    }
-
-    protected function searching($request) {
-        $greetingService = new GreetingService('Hello');
-        $greetingService->run();
     }
 
     // for fetching of specific record in a resource
@@ -84,20 +78,8 @@ class JsonApiController extends JAC
         }
     }
 
-    private function runRequestValidations($request)
-    {
-        $error = ValidationEngine::validateRequest($request);
-
-        if (is_null($error)) return;
-
-        list($title, $detail) = $error;
-        $error = Error::create([
-            'title' => "$title Failed",
-            'detail' => $detail,
-            'status' => '422',
-        ]);
-
-        throw new JsonApiException($error, 422);
+    private function runRequestValidations($request) {
+        if ($error = ValidationEngine::validateRequest($request)) abort(422, $error);
     }
 
     private function validateFamRelationship($request)

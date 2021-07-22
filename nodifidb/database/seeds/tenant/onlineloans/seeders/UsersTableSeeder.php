@@ -58,6 +58,22 @@ class UsersTableSeeder extends UserSeeder
 
 	        return array(
 
+				// nodifi data admin user (for making calls to this API from the codebase)
+				
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'nodifidata.user1',
+					'email'    			=> 'nodifidata.user1@nodifi.com.au',
+					'password' 			=> 'qZvL=@Ix2yS}',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
 				// jitterbit admin user
 				
 				[
@@ -66,6 +82,21 @@ class UsersTableSeeder extends UserSeeder
 					'username' 			=> 'jitterbit.user1',
 					'email'    			=> 'jitterbit.user1@nodifi.com.au',
 					'password' 			=> 'nW7qXzY16n#D',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// salesforce admin user
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'salesforce.user1',
+					'email'    			=> 'salesforce.user1@nodifi.com.au',
+					'password' 			=> 'r5J$=a<gGq0r',
 					'roles'				=> ['5-1', '1-1'], // admin
 					'user_settings'		=> [
 						'bid' => 0,

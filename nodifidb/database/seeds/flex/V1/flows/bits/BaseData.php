@@ -267,6 +267,215 @@ class BaseData
 			'description' => "B2C flow 5 application for consumer asset loans. Is flow-4-1 but uses the older ResidentialHistoryEditor and EmploymentHistoryEditor components from flow-3-1. StepIndicator is fixed in Header, not in the scrollable Page. StepHeader2 used for page headers.",
 			'config' => 'b2c/flow-5-3.json',
 		],
+		[
+			'slug' => 'flow-3-4',
+			'description' => "B2C flow 3 application for consumer asset loans. Updated QuoteResult2 Component.",
+			'config' => 'b2c/flow-3-4.json',
+		],
+		[
+			'slug' => 'flow-5-4',
+			'description' => "B2C flow 5 application for consumer asset loans. Updated QuoteResult2 Component.",
+			'config' => 'b2c/flow-5-4.json',
+		],
+		[
+			'slug' => 'b2c-consumer-asset-1',
+			'description' => "B2C full application for consumer asset loans.",
+			'config' => 'b2c/b2c-consumer-asset-1.json',
+		],
+		[
+			'slug' => 'b2c-consumer-personal-1',
+			'description' => "B2C full application for consumer personal loans.",
+			'config' => 'b2c/b2c-consumer-personal-1.json',
+		],
+		[
+			'slug' => 'b2c-commercial-asset-1',
+			'description' => "B2C full application for commercial asset loans.",
+			'config' => 'b2c/b2c-commercial-asset-1.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding-1',
+			'description' => "B2C full application for commercial business funding loans.",
+			'config' => 'b2c/b2c-commercial-funding-1.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset-1',
+			'description' => "B2C full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2c/b2c-commercial-individual-asset-1.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding-1',
+			'description' => "B2C full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2c/b2c-commercial-individual-funding-1.json',
+		],
+
+		// b2b v2
+
+		[
+			'slug' => 'b2b-commercial-asset-2',
+			'description' => "B2B full application for commercial asset loans.",
+			'config' => 'b2b/b2b-commercial-asset-2.json',
+		],
+		[
+			'slug' => 'b2b-commercial-funding-2',
+			'description' => "B2B full application for commercial funding loans.",
+			'config' => 'b2b/b2b-commercial-funding-2.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset-2',
+			'description' => "B2B full application for commercial individual-asset loans.",
+			'config' => 'b2b/b2b-commercial-individual-asset-2.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-funding-2',
+			'description' => "B2B full application for commercial individual-funding loans.",
+			'config' => 'b2b/b2b-commercial-individual-funding-2.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-2',
+			'description' => "B2B full application for consumer asset loans.",
+			'config' => 'b2b/b2b-consumer-asset-2.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-2',
+			'description' => "B2B full application for consumer personal loans.",
+			'config' => 'b2b/b2b-consumer-personal-2.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-bid-2',
+			'description' => "B2B full application for consumer asset bid loans.",
+			'config' => 'b2b/b2b-consumer-asset-bid-2.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid-2',
+			'description' => "B2B full application for consumer personal bid loans.",
+			'config' => 'b2b/b2b-consumer-personal-bid-2.json',
+		],
+
+		// b2c v2
+
+		[
+			'slug' => 'b2c-commercial-asset-2',
+			'description' => "B2C full application for commercial asset loans.",
+			'config' => 'b2c/b2c-commercial-asset-2.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding-2',
+			'description' => "B2C full application for commercial funding loans.",
+			'config' => 'b2c/b2c-commercial-funding-2.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset-2',
+			'description' => "B2C full application for commercial individual-asset loans.",
+			'config' => 'b2c/b2c-commercial-individual-asset-2.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding-2',
+			'description' => "B2C full application for commercial individual-funding loans.",
+			'config' => 'b2c/b2c-commercial-individual-funding-2.json',
+		],
+		[
+			'slug' => 'b2c-consumer-asset-2',
+			'description' => "B2C full application for consumer asset loans.",
+			'config' => 'b2c/b2c-consumer-asset-2.json',
+		],
+		[
+			'slug' => 'b2c-consumer-personal-2',
+			'description' => "B2C full application for consumer personal loans.",
+			'config' => 'b2c/b2c-consumer-personal-2.json',
+		],
+
+		// b2c v3
+
+		[
+			'slug' => 'b2c-commercial-asset-3',
+			'description' => "B2C full application for commercial asset loans with Tags.",
+			'config' => 'b2c/b2c-commercial-asset-3.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding-3',
+			'description' => "B2C full application for commercial funding loans with Tags.",
+			'config' => 'b2c/b2c-commercial-funding-3.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset-3',
+			'description' => "B2C full application for commercial individual-asset loans with Tags.",
+			'config' => 'b2c/b2c-commercial-individual-asset-3.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding-3',
+			'description' => "B2C full application for commercial individual-funding loans with Tags.",
+			'config' => 'b2c/b2c-commercial-individual-funding-3.json',
+		],
+		[
+			'slug' => 'b2c-consumer-asset-3',
+			'description' => "B2C full application for consumer asset loans with Tags.",
+			'config' => 'b2c/b2c-consumer-asset-3.json',
+		],
+		[
+			'slug' => 'b2c-consumer-personal-3',
+			'description' => "B2C full application for consumer personal loans with Tags.",
+			'config' => 'b2c/b2c-consumer-personal-3.json',
+		],
+
+		//
+
+		[
+			'slug' => 'flow-5-5',
+			'description' => "B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=0, customerDiscountRate=1.0, originationFee=495.00.",
+			'config' => 'b2c/flow-5-5.json',
+		],
+		[
+			'slug' => 'flow-5-6',
+			'description' => "B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=1, customerDiscountRate=1.0, originationFee=495.00.",
+			'config' => 'b2c/flow-5-6.json',
+		],
+
+		// FLEX1-5190
+
+		[
+			'slug' => 'flow-6-1',
+			'description' => "B2C flow 6 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, Credit History, Quote, You, Submit.",
+			'config' => 'b2c/flow-6-1.json',
+		],
+		[
+			'slug' => 'flow-6-2',
+			'description' => "B2C flow 6 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, Credit History, Quote, You, Submit.",
+			'config' => 'b2c/flow-6-2.json',
+		],
+		[
+			'slug' => 'flow-7-1',
+			'description' => "B2C flow 7 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, You, Quote, Submit.",
+			'config' => 'b2c/flow-7-1.json',
+		],
+		[
+			'slug' => 'flow-7-2',
+			'description' => "B2C flow 7 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, You, Quote, Submit.",
+			'config' => 'b2c/flow-7-2.json',
+		],
+
+		// FLEX1-5307
+
+		[
+			'slug' => 'flow-6-1-1',
+			'description' => "B2C flow 6 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, Credit History, Quote, You, Submit. HIDDEN LENDER.",
+			'config' => 'b2c/flow-6-1-1.json',
+		],
+		[
+			'slug' => 'flow-6-2-1',
+			'description' => "B2C flow 6 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, Credit History, Quote, You, Submit. HIDDEN LENDER.",
+			'config' => 'b2c/flow-6-2-1.json',
+		],
+		[
+			'slug' => 'flow-7-1-1',
+			'description' => "B2C flow 7 application for consumer asset loans with Purchase step. Steps: Purchase, Residential, Employment, You, Quote, Submit. HIDDEN LENDER.",
+			'config' => 'b2c/flow-7-1-1.json',
+		],
+		[
+			'slug' => 'flow-7-2-1',
+			'description' => "B2C flow 7 application for consumer asset loans without Purchase step. Quote step requires purchase data to be set prior to flow. Steps: Residential, Employment, You, Quote, Submit. HIDDEN LENDER.",
+			'config' => 'b2c/flow-7-2-1.json',
+		],
+
 	];
 
 	public static function flows()

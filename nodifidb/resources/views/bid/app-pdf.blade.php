@@ -285,7 +285,7 @@
                                 <td>{{ $pdfData['selected_product']['Rate Range From'] }}% - {{ $pdfData['selected_product']['Rate Range To'] }}%</td>
                             </tr>
                             <tr>
-                                <td class="text-gray">Financed Amount </td>
+                                <td class="text-gray">Required Amount </td>
                                 <td>{{ $pdfData['selected_product']['Required Loan Amount'] }}</td>
                             </tr>
                             <!-- <tr>
@@ -406,7 +406,7 @@
                                 <td>{{ $pdfData['alternative']['Rate Range From'] }}% - {{ $pdfData['alternative']['Rate Range To'] }}%</td>
                             </tr>
                             <tr>
-                                <td class="text-gray">Financed Amount </td>
+                                <td class="text-gray">Required Amount </td>
                                 <td>{{ $pdfData['alternative']['Required Loan Amount'] }}</td>
                             </tr>
                             <!-- <tr>
@@ -495,12 +495,14 @@
                     <div class="inner">
                         <h5>Repayment Preferences</h5>
                         <table class="tbl-basic">
+                            @if($pdfData['loan_product'] != 'Personal Loan')
                             <tr>
                                 <td>                            
                                     <div class="text-gray"> Budgeted Payment Amount  </div> 
                                     <div>{{$pdfData['loan_preferences']['Budgeted Payment Amount']}}</div>
                                 </td>
                             </tr>
+                            @endif
                             <tr>
                                 <td>                            
                                     <div class="text-gray"> Repayment Frequency </div> 
@@ -1818,7 +1820,7 @@
                             <table class="tbl-basic">
                                 <tr>
                                     <td class="pt-2">              
-                                        Name
+                                        Signature
                                     </td>
                                 </tr>
                                 <tr>
@@ -1845,7 +1847,7 @@
                             <table class="tbl-basic">
                                 <tr>
                                     <td class="pt-2">              
-                                        Name
+                                        Signature
                                     </td>
                                 </tr>
                                 <tr>

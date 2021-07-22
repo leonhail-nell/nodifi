@@ -16,11 +16,11 @@ class Resources
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
-        'leads'
+        'leads',
     ];
 
     const FAM_SYSTEM = [
-        'subs', 'user-settings'
+        'subs', 'user-settings', 'mapping-results'
     ];
 
     const FAM_REFERENCE = [
