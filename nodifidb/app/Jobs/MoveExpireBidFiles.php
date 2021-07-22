@@ -31,9 +31,6 @@ class MoveExpireBidFiles implements ShouldQueue
      */
     public function handle()
     {
-        // $date_today = Carbon::now();
-        // if($date_today->addSeconds((Config::get('filesystems.bid.expire')*60))->isPast()){
-            BidPDFController::moveExpireFiles();
-        // }
+        BidPDFController::moveExpireFiles();
     }
 }

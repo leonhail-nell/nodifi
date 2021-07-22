@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use App\Traits\BidPDF;
 
 use PDF;
 use URL;
+
+use Carbon\Carbon;
 
 class BidPDFController extends Controller
 {
@@ -100,9 +103,8 @@ class BidPDFController extends Controller
         $expire_file_path = base_path("public\\tenant\\".$tenant->id."\\expired-files");
         
         self::recurseCopy($file_path,$expire_file_path,'bids');
-        self::deleteFiles($file_path);
         
-        echo "Files has been moved!";
+        Log::info('Files has been moved to '.$expire_file_path.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
         
    }
    
@@ -123,10 +125,22 @@ class BidPDFController extends Controller
             while(false !== ( $file = readdir($dir)) ) { 
                 if (( $file != '.' ) && ( $file != '..' )) { 
                     if ( is_dir($src . '/' . $file) ) { 
-                        self::recurseCopy($src . '/' . $file,$dst.'/'.$childFolder . '/' . $file); 
+                        self::recurseCopy($src . '/' . $file , $dst.'/'.$childFolder . '/' . $file); 
                     } 
                     else { 
-                        copy($src . '/' . $file, $dst.'/'.$childFolder . '/' . $file);
+                        if(preg_match("/^.*\.(pdf)$/i", $file)){
+                            $fpath = $src.'/'.$file;
+                            $filelastmodified = filemtime($fpath);
+                            
+                            if(Carbon::parse($filelastmodified)->addSeconds((config('files.default.minutes_until_expiry')*60))->isPast()){
+                                
+                                copy($src . '/' . $file, $dst.'/'.$childFolder . '/' . $file);
+                                unlink($src . '/' . $file);
+                                if(self::is_dir_empty($src))
+                                    rmdir( $src );
+                            }
+                        }
+                        
                     }  
                 } 
             }
@@ -134,10 +148,22 @@ class BidPDFController extends Controller
             while(false !== ( $file = readdir($dir)) ) { 
                 if (( $file != '.' ) && ( $file != '..' )) { 
                     if ( is_dir($src . '/' . $file) ) { 
-                        self::recurseCopy($src . '/' . $file,$dst . '/' . $file); 
+                        self::recurseCopy($src . '/' . $file , $dst . '/' . $file); 
                     } 
                     else { 
-                        copy($src . '/' . $file, $dst . '/' . $file); 
+                        if(preg_match("/^.*\.(pdf)$/i", $file)){
+                            $fpath = $src.'/'.$file;
+                            $filelastmodified = filemtime($fpath);
+                            
+                            if(Carbon::parse($filelastmodified)->addSeconds((config('files.default.minutes_until_expiry')*60))->isPast()){
+                                
+                                copy($src . '/' . $file, $dst.'/'.$childFolder . '/' . $file);
+                                unlink($src . '/' . $file);
+                                if(self::is_dir_empty($src))
+                                    rmdir( $src );
+                            }
+                        }
+                            
                     }  
                 } 
             } 
@@ -146,18 +172,16 @@ class BidPDFController extends Controller
         closedir($dir); 
     }
     
-    public static function deleteFiles($target) {
-        if(is_dir($target)){
-            $files = glob( $target . '*', GLOB_MARK ); //GLOB_MARK adds a slash to directories returned
-
-            foreach( $files as $file ){
-                self::deleteFiles( $file );      
-            }
-            if(file_exists($target))
-                rmdir( $target );
-        } elseif(is_file($target)) {
-            unlink( $target );  
+    public static function is_dir_empty($dir) {
+        $handle = opendir($dir);
+        while (false !== ($entry = readdir($handle))) {
+          if ($entry != "." && $entry != "..") {
+            closedir($handle);
+            return false;
+          }
         }
-    }
+        closedir($handle);
+        return true;
+      }
        
 }
