@@ -20,6 +20,15 @@ class InviteApplicantService extends Service
 
         $application = Resources::getClass('applications')::find($application);
 
+        if ( !$application->accessible('update') ) {
+            $this->responseStatus = 403;
+            $this->responseData = [
+                'message' => "Forbidden Access. You cannot invite user to this application. You do not own nor have access to this application."
+            ];
+
+            return;
+        }
+
         $user = $this->getUser($email, $firstName, $lastName, $application->creator->organisation);
 
         if ($application->users()->find($user)) {
@@ -49,9 +58,9 @@ class InviteApplicantService extends Service
         return [
             $data['application'],
             $data['email'],
-            $data['url']        ?? null,
-            $data['first-name'] ?? null,
-            $data['last-name']  ?? null,
+            $data['redirect-url'] ?? null,
+            $data['first-name']   ?? null,
+            $data['last-name']    ?? null,
         ];
     }
 
