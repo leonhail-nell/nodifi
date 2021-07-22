@@ -7,10 +7,9 @@ use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\AdapterHelpers as Helper;
+use App\Http\Helpers\JsonApi\Filter;
 use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
-use Illuminate\Database\Eloquent\Model;
-use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 
 use App\JsonApi\V1\HasMany;
 use Illuminate\Support\Facades\Auth;
@@ -65,6 +64,8 @@ class BaseAdapter extends AbstractAdapter
         $this->filterFamResource($query);
 
         Resources::filterToLevel($this->resourceType, $query);
+
+        (new Filter($this->resourceType, $query, $filters))->run();
 
         Helper::filterFields($this->resourceType, $query, $filters);
         Helper::filterRelationships($this->resourceType, $query, $filters);

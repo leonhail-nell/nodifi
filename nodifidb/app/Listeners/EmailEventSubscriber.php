@@ -56,6 +56,7 @@ class EmailEventSubscriber implements ShouldQueue
 
         $emailData = [
             'to' => $to,
+            'bcc' => config('mail.bcc.web_support.address'),
             'subject' => "Welcome to " . getCurrentTenant(),
             'body' =>  $this->getInviteApplicantEmailBody($event),
             'template' => 'emails/templates/users/applicant/invite-to-edit',
@@ -78,13 +79,17 @@ class EmailEventSubscriber implements ShouldQueue
 
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
-
-        if ($flow->tags()->where('name', 'invite')->doesntExist()) return;
-
         $application = $flowStatus->application;
+
+        $applicant = $event->authUser; // the user who completed the flow / application
+
+        $noTagInvite    = $flow->tags()->where('name', 'invite')->doesntExist();
+        $isTickAndFlick = $application->leads()->where('form', "Tick n Flick")->exists();
+
+        if ( $noTagInvite || $isTickAndFlick ) return;
+
         $appPeople = $application->people();
 
-        $applicant = $event->authUser;
         $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
 
         $recipients = $application->users();
