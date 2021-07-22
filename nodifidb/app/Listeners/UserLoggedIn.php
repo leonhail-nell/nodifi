@@ -3,10 +3,6 @@
 namespace App\Listeners;
 
 use App\Http\Controllers\EventLogController;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
-use App\Traits\EventData;
-use Illuminate\Support\Facades\Session;
 use App\User;
 
 
