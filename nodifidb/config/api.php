@@ -394,6 +394,10 @@ return [
 						'label' => "Email",
 						'url'   => "service-email",
 					],
+					[
+						'label' => "Invite to Application",
+						'url'   => "service-invite",
+					],
 				]
 			],
 
