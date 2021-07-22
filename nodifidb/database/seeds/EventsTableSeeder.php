@@ -62,6 +62,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 6,
                 'name' => $this->resource('bids')::generatedPdfEvent()
             ],
+            [
+                'id'   => 7,
+                'name' => $this->resource('applications')::invitedEvent(),
+            ],
         );
     }
 

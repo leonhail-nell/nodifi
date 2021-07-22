@@ -20,32 +20,42 @@ class EventLogController extends Controller
      * $class is the $event object
      * @return View
      */
-    public function create($class, $eventName)
+    public function create($event, $eventName)
     {
         switch ($eventName) {
+
+            case Application::createdEvent():
+            case Application::invitedEvent():
+            case Bid::generatedPdfEvent():
+
+                $this->store($eventName, $event->application);
+                break;
+
             case FlowStatus::createdEvent():
             case FlowStatus::completedEvent():
-                $flowStatus = $class->flowStatus;
+
+                $flowStatus = $event->flowStatus;
                 $application = $flowStatus->application;
                 $flow = $flowStatus->flow;
+
                 $this->store($eventName, $application, $flow);
                 break;
+
             case Lead::createdEvent():
-                $lead = $class->lead;
+
+                $lead = $event->lead;
                 $application = $lead->application;
+
                 $this->store($eventName, $application);
                 break;
+
             case User::loggedInEvent():
-                $this->store($eventName, null, null, $class);
+
+                $this->store($eventName, null, null, $event);
                 break;
-            case Application::createdEvent():
-                $this->store($eventName, $class->application);
-                break;
-            case Bid::generatedPdfEvent():
-                $application = $class->application;
-                $this->store($eventName, $application);
-                break;
+
             default:
+
                 $this->store($eventName);
                 break;
         }

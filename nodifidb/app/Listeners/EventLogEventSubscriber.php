@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Events\Application\Created as ApplicationCreated;
+use App\Events\Application\Invited as ApplicationInvitation;
 use App\Events\Bid\GeneratedPdf as BidGeneratedPdf;
 use App\Events\FlowStatus\Created as FlowStatusCreated;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
@@ -43,6 +44,10 @@ class EventLogEventSubscriber
         );
         $events->listen(
             BidGeneratedPdf::class,
+            'App\Listeners\EventLogEventSubscriber@log'
+        );
+        $events->listen(
+            ApplicationInvitation::class,
             'App\Listeners\EventLogEventSubscriber@log'
         );
     }

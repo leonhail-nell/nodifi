@@ -96,24 +96,24 @@ trait EmailData
 
     public function getInviteApplicantEmailBody($data)
     {
-        $url = (empty($data->url)) ? config('app.web_url') : $data->url;
-        $application = $data->application;
-        $user = $data->user;
+        $urlRedirect = $data->urlRedirect;
+        $guid        = $data->application->guid;
+        $user        = $data->user;
 
         $reset = new ResetPasswordController();
         $token = $reset->generatePasswordResetToken($user->email);
 
-		$url = empty($data->url) ? null : $data->url."?app=". $application->guid . '&token='.$token;
+		$urlRedirect = empty($urlRedirect) ? null : "$urlRedirect?app=$guid&token=$token";
 
         $data = [
-	        'token' => $token,
-            'guid' => $application->guid,
-            'url' => $url,
-            'tenant' => explode(".", tenant()->domains[0])[0],
+	        'token'             => $token,
+            'guid'              => $guid,
+            'urlRedirect'       => $urlRedirect,
+            'tenant'            => getCurrentTenant(),
             'applicant-details' => [
-                        'email' =>  $user->email,
-                        'username' =>  $user->username
-                    ]
+                'email'    =>  $user->email,
+                'username' =>  $user->username
+            ]
         ];
 
         return $data;
