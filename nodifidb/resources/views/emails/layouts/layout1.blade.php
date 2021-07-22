@@ -1,3 +1,6 @@
+@php
+	$tenantSubDomain = getCurrentTenantSubDomain();
+@endphp
 
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -6,26 +9,26 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>Email</title>
-        
+
         <!-- Styles -->
         @include('style')
-		@include(isset($body['tenant']) && $body['tenant'] != 'nodifi' ? 'tenant.'.$body['tenant'].'.style' : 'tenant.nodifi.style')
+		@include("tenant.$tenantSubDomain.style")
 
     </head>
     <body>
 		<div class="email invite-email">
-			
+
 			<div class="container">
-				
+
 				<div class="header">
-					<img src="{{ URL::to('/assets/tenant/'.$body['tenant'].'/img/logo.png') }}" class="logo">
+					<img src="{{ URL::to("/assets/tenant/$tenantSubDomain/img/logo.png") }}" class="logo">
 				</div>
-				
-				<div class="body">	
+
+				<div class="body">
 					@yield('content')
 				</div>
-				
-				@if($body['tenant'] != 'nodifi') 
+
+				@if($tenantSubDomain != 'nodifi')
 					<div class="footer">
 							<div>
 								<img src="{{ URL::to('/assets/img/nodifi-logo-powered-by.png') }}" alt="" class="logo-powered-by">
@@ -34,7 +37,7 @@
 				@endif
 
 			</div>
-			
+
 		</div>
     </body>
 </html>
