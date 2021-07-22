@@ -9,6 +9,8 @@ use Illuminate\Database\Seeder;
 
 class PlsDatabaseSeeder extends Seeder
 {
+    const TENANT_NAME = 'Positive Lending Solutions';
+
     /**
      * Seed the application's database.
      *
