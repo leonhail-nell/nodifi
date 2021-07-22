@@ -148,6 +148,7 @@ trait EmailData
             'application-id' => $data->Application_Id,
             'tenant' => explode(".", tenant()->domains[0])[0],
         ];
+        
     }
 }
 
