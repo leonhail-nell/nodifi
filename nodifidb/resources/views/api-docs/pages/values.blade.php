@@ -17,9 +17,9 @@
 
 			<p>Some fields will only accept values from a predefined list. These are documented below.</p>
 
-			<h3>Enum Fields</h3>
+			<h3>Resource Fields</h3>
 
-			<p>These tables detail what fields use what value lists.</p>
+			<p>These tables detail what resource fields use what value lists.</p>
 
 			@foreach($data['values']['mapping'] as $resource => $mapping)
 				<h4>{{ $resource }}</h4>
@@ -49,7 +49,7 @@
 				</div>
 			@endforeach
 			
-			<h3>Services Fields</h3>
+			<h3>Service Fields</h3>
 
 			<p>These tables detail what service fields use what value lists.</p>
 			
