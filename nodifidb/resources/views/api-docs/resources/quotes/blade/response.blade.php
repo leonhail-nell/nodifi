@@ -5,283 +5,441 @@
         "attributes": {
             "output": {
                 "lenders": {
-                    "anz-edge": {
-                        "name": "ANZ Edge",
-                        "logo-class": "lender-logo-anz",
+                    "first-mac": {
+                        "name": "First Mac",
+                        "logo-class": "lender-logo-firstmac",
                         "supporting-docs": [
-                            "Privacy Consent",
-                            "ID & Medicare Card"
+                            "Please check with lender."
                         ],
                         "quotable": "Yes",
                         "actual-payment": {
-                            "base-rate": 3,
-                            "customer-rate": 7,
+                            "base-rate": 5.17,
+                            "customer-rate": 7.17,
                             "term-in-months": "60",
-                            "monthly-payment": 923.20,
-                            "commission-inc-gst": 5608.36,
-                            "bank-fees": 381,
-                            "broker-fee": "990",
-                            "naf": 46371,
+                            "monthly-payment": 714.64,
+                            "commission-inc-gst": 2042.5,
+                            "bank-fees": 400,
+                            "broker-fee": 990,
+                            "naf": 35945,
                             "balloon": 0,
-                            "account-fee": "5"
+                            "account-fee": 0,
+                            "comparison-rate": 7.17
                         },
                         "base-rate-payment": {
-                            "base-rate": 3,
-                            "customer-rate": 3,
+                            "base-rate": 5.17,
+                            "customer-rate": 5.17,
                             "term-in-months": "60",
-                            "monthly-payment": 838.22,
+                            "monthly-payment": 681.13,
                             "commission-inc-gst": 0,
-                            "bank-fees": 381,
-                            "broker-fee": "990",
-                            "naf": 46371,
+                            "bank-fees": 400,
+                            "broker-fee": 990,
+                            "naf": 35945,
                             "balloon": 0,
-                            "account-fee": "5"
+                            "account-fee": 0,
+                            "comparison-rate": 5.17
                         },
                         "max-rate-payment": {
-                            "base-rate": 3,
-                            "customer-rate": 7,
+                            "base-rate": 5.17,
+                            "customer-rate": 7.17,
                             "term-in-months": "60",
-                            "monthly-payment": 923.20,
-                            "commission-inc-gst": 5608.36,
-                            "bank-fees": 381,
-                            "broker-fee": "990",
-                            "naf": 46371,
+                            "monthly-payment": 714.64,
+                            "commission-inc-gst": 2042.5,
+                            "bank-fees": 400,
+                            "broker-fee": 990,
+                            "naf": 35945,
                             "balloon": 0,
-                            "account-fee": "5"
+                            "account-fee": 0,
+                            "comparison-rate": 7.17
                         },
-                        "model": []
+                        "variables": {
+                            "ppsr": 0,
+                            "monthly-account-fee": 0,
+                            "setup-risk-fee": 400
+                        },
+                        "model": {
+                            "inputs": {
+                                "quote-type": "",
+                                "loan-product": "Consumer Asset",
+                                "amount-required": "34555",
+                                "term-requested": "60",
+                                "balloon-requested": "0",
+                                "payment-terms": "In Arrears",
+                                "residential-status": "Mortgage",
+                                "employment-type": "Full Time",
+                                "credit-history": "No Infringements",
+                                "business-income-verification-method": "Full Documentation",
+                                "credit-score-range": "0",
+                                "asset-type": "Motor Vehicle",
+                                "sub-asset-type": "",
+                                "vendor-type": "Dealer",
+                                "vehicle-condition": "New",
+                                "vehicle-year": "2021",
+                                "nvic": "",
+                                "trade-low": "",
+                                "trade-value": "0",
+                                "retail-value": "",
+                                "dealer-retail": "",
+                                "vehicle-make": "",
+                                "vehicle-model": "",
+                                "vehicle-variant": "",
+                                "vehicle-series": "",
+                                "vehicle-transmission": "",
+                                "vehicle-fuel-type": "",
+                                "vehicle-body-type": "",
+                                "vehicle-glasses-description": "",
+                                "vehicle-doors": "",
+                                "vehicle-gross-mass": "",
+                                "vehicle-rrp": "",
+                                "guid": "",
+                                "quote-id": "",
+                                "page": "",
+                                "requested-broker-fee": "2500",
+                                "requested-writing-rate": "30",
+                                "customer-discount-rate": "0",
+                                "term-current-employment": "66",
+                                "previous-bankrupt": "No",
+                                "abn-registered-term": "0",
+                                "gst-registered-term": "0",
+                                "gap-between-jobs": "0",
+                                "deposit": "0",
+                                "vehicle-purchase-price": "34555",
+                                "payout-amount": "0",
+                                "trade-in-amount": "0",
+                                "term-previous-employment": "0",
+                                "term-current-residential": "77",
+                                "term-previous-residential": "0",
+                                "client-age": "31",
+                                "date-of-birth": "1990-12-12",
+                                "use-defaults": "No",
+                                "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczpcL1wvZGV2LWxpZ2h0bmluZy1wbGF0Zm9ybS5jb20uYXVcL2FwaVwvbG9naW4iLCJpYXQiOjE2MjE4MjQyMTMsImV4cCI6MTYyMTgyNzgxMywibmJmIjoxNjIxODI0MjEzLCJqdGkiOiJKc2tMcmpSSjd5T0JoYTUwIiwic3ViIjoxLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.y8ylrkqk1AxQixRb76RcHtYj3w77zVy0wnLjfoLK_dY"
+                            }
+                        }
                     },
-                    "macquarie": {
-                        "name": "Macquarie",
-                        "logo-class": "lender-logo-mcquarie",
+                    "plenti": {
+                        "name": "Plenti",
+                        "logo-class": "lender-logo-plenti",
                         "supporting-docs": [
                             "Privacy Consent",
-                            "ID & Medicare Card"
+                            "Interview Guide (supplied by PLS)",
+                            "Last 2 pay slips",
+                            "ID and Medicare Card"
                         ],
                         "quotable": "Yes",
                         "actual-payment": {
-                            "base-rate": 3.45,
-                            "customer-rate": 5.00,
+                            "base-rate": 4.95,
+                            "customer-rate": 6.95,
                             "term-in-months": "60",
-                            "monthly-payment": 882.92,
-                            "commission-inc-gst": 1980.00,
-                            "bank-fees": 350,
-                            "broker-fee": 990,
-                            "naf": 46340,
+                            "monthly-payment": 752.6286271014511,
+                            "commission-inc-gst": 1770.3413942500597,
+                            "bank-fees": 499,
+                            "broker-fee": "2500",
+                            "naf": 37554,
                             "balloon": 0,
-                            "account-fee": 8.25
+                            "account-fee": 9.9,
+                            "comparison-rate": 7.51
                         },
                         "base-rate-payment": {
-                            "base-rate": 3.45,
-                            "customer-rate": 3.45,
+                            "base-rate": 4.95,
+                            "customer-rate": 4.95,
                             "term-in-months": "60",
-                            "monthly-payment": 850.21,
+                            "monthly-payment": 717.7303731726837,
                             "commission-inc-gst": 0,
-                            "bank-fees": 350,
-                            "broker-fee": 990,
-                            "naf": 46340,
+                            "bank-fees": 499,
+                            "broker-fee": "2500",
+                            "naf": 37554,
                             "balloon": 0,
-                            "account-fee": 8.25
+                            "account-fee": 9.9,
+                            "comparison-rate": 5.52
                         },
                         "max-rate-payment": {
-                            "base-rate": 3.45,
-                            "customer-rate": 5.00,
+                            "base-rate": 4.95,
+                            "customer-rate": "6.95",
                             "term-in-months": "60",
-                            "monthly-payment": 882.92,
-                            "commission-inc-gst": 1980.00,
-                            "bank-fees": 350,
-                            "broker-fee": 990,
-                            "naf": 46340,
+                            "monthly-payment": 752.6286271014511,
+                            "commission-inc-gst": 1770.3413942500597,
+                            "bank-fees": 499,
+                            "broker-fee": "2500",
+                            "naf": 37554,
                             "balloon": 0,
-                            "account-fee": 8.25
+                            "account-fee": 9.9,
+                            "comparison-rate": 7.51
                         },
-                        "model": []
+                        "variables": {
+                            "ppsr": 0,
+                            "monthly-account-fee": 9.9,
+                            "setup-risk-fee": 499
+                        },
+                        "model": {
+                            "chart-rate": "6.95",
+                            "requested-writing-rate": 6.95
+                        }
                     },
-                    "pepper": {
-                        "name": "Pepper",
+                    "pepper-consumer": {
+                        "name": "Pepper Consumer",
                         "logo-class": "lender-logo-pepper",
                         "supporting-docs": [
-                            "Privacy Consent",
-                            "ID & Medicare Card"
+                            "Please check with lender."
                         ],
                         "quotable": "Yes",
                         "actual-payment": {
-                            "base-rate": "6.39",
-                            "customer-rate": "12.39",
+                            "base-rate": 4.99,
+                            "customer-rate": 6.99,
                             "term-in-months": "60",
-                            "monthly-payment": 1051.26,
-                            "commission-inc-gst": 6182.09,
+                            "monthly-payment": 721.6129040372892,
+                            "commission-inc-gst": 1988.4553352094338,
                             "bank-fees": 457,
-                            "broker-fee": "990",
-                            "naf": 46447,
+                            "broker-fee": 990,
+                            "naf": 36002,
                             "balloon": 0,
-                            "account-fee": 8.9
+                            "account-fee": 8.9,
+                            "comparison-rate": 7.51
                         },
                         "base-rate-payment": {
-                            "base-rate": "6.39",
-                            "customer-rate": "6.39",
+                            "base-rate": 4.99,
+                            "customer-rate": 4.99,
                             "term-in-months": "60",
-                            "monthly-payment": 915.29,
-                            "commission-inc-gst": 51.09,
+                            "monthly-payment": 688.1372249933594,
+                            "commission-inc-gst": 0,
                             "bank-fees": 457,
-                            "broker-fee": "990",
-                            "naf": 46447,
+                            "broker-fee": 990,
+                            "naf": 36002,
                             "balloon": 0,
-                            "account-fee": 8.9
+                            "account-fee": 8.9,
+                            "comparison-rate": 5.53
                         },
                         "max-rate-payment": {
-                            "base-rate": "6.39",
-                            "customer-rate": "12.39",
+                            "base-rate": 4.99,
+                            "customer-rate": 6.99,
                             "term-in-months": "60",
-                            "monthly-payment": 1051.26,
-                            "commission-inc-gst": 6182.09,
+                            "monthly-payment": 721.6129040372892,
+                            "commission-inc-gst": 1988.4553352094338,
                             "bank-fees": 457,
-                            "broker-fee": "990",
-                            "naf": 46447,
+                            "broker-fee": 990,
+                            "naf": 36002,
                             "balloon": 0,
-                            "account-fee": 8.9
+                            "account-fee": 8.9,
+                            "comparison-rate": 7.51
                         },
-                        "model": {
-                            "total-actual-lender-fees": 457
-                        }
+                        "variables": {
+                            "ppsr": 8,
+                            "monthly-account-fee": 8.9,
+                            "setup-risk-fee": 449
+                        },
+                        "model": []
                     },
-                    "metro": {
-                        "name": "Metro",
-                        "logo-class": "lender-logo-metro",
+                    "afs": {
+                        "name": "AFS",
+                        "logo-class": "lender-logo-afs",
                         "supporting-docs": [
                             "Please check with lender."
                         ],
                         "quotable": "Yes",
                         "actual-payment": {
-                            "base-rate": 3.85,
-                            "customer-rate": 9.02,
+                            "base-rate": 4.789999999999998,
+                            "customer-rate": 6.79,
                             "term-in-months": 60,
-                            "monthly-payment": 955.45,
-                            "commission-inc-gst": 3960.00,
-                            "bank-fees": 500,
-                            "broker-fee": "500",
-                            "naf": 46000,
+                            "monthly-payment": 721.482294453448,
+                            "commission-inc-gst": 1980.5599000000002,
+                            "bank-fees": 465.18,
+                            "broker-fee": 990,
+                            "naf": 36010.18,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 12,
+                            "comparison-rate": 7.49
                         },
                         "base-rate-payment": {
-                            "base-rate": 3.85,
-                            "customer-rate": 3.85,
+                            "base-rate": 4.789999999999998,
+                            "customer-rate": 4.789999999999998,
                             "term-in-months": 60,
-                            "monthly-payment": 844.04,
+                            "monthly-payment": 688.097418016485,
                             "commission-inc-gst": 0,
-                            "bank-fees": 500,
-                            "broker-fee": "500",
-                            "naf": 46000,
+                            "bank-fees": 465.18,
+                            "broker-fee": 990,
+                            "naf": 36010.18,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 12,
+                            "comparison-rate": 5.52
                         },
                         "max-rate-payment": {
-                            "base-rate": 3.85,
-                            "customer-rate": 9.02,
+                            "base-rate": 4.789999999999998,
+                            "customer-rate": 6.79,
                             "term-in-months": 60,
-                            "monthly-payment": 955.45,
-                            "commission-inc-gst": 3960.00,
-                            "bank-fees": 500,
-                            "broker-fee": "500",
-                            "naf": 46000,
+                            "monthly-payment": 721.482294453448,
+                            "commission-inc-gst": 1980.5599000000002,
+                            "bank-fees": 465.18,
+                            "broker-fee": 990,
+                            "naf": 36010.18,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 12,
+                            "comparison-rate": 7.49
                         },
-                        "model": {
-                            "total-actual-lender-fees": 500
-                        }
+                        "variables": {
+                            "ppsr": 9.5,
+                            "monthly-account-fee": 12,
+                            "setup-risk-fee": 455.68
+                        },
+                        "model": []
                     },
-                    "capital": {
-                        "name": "Capital",
-                        "logo-class": "lender-logo-capital",
+                    "latitude": {
+                        "name": "Latitude",
+                        "logo-class": "lender-logo-latitude",
                         "supporting-docs": [
                             "Please check with lender."
                         ],
                         "quotable": "Yes",
                         "actual-payment": {
-                            "base-rate": 3.9,
-                            "customer-rate": 6.01,
+                            "base-rate": 5.99,
+                            "customer-rate": 7.99,
                             "term-in-months": 60,
-                            "monthly-payment": 879.18,
-                            "commission-inc-gst": 2000.06,
-                            "bank-fees": 231,
-                            "broker-fee": 225,
-                            "naf": 45456,
+                            "monthly-payment": 738.78,
+                            "commission-inc-gst": 1581.84,
+                            "bank-fees": 405.84,
+                            "broker-fee": 990,
+                            "naf": 35950.84,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 10,
+                            "comparison-rate": 8.57
                         },
                         "base-rate-payment": {
-                            "base-rate": 3.9,
-                            "customer-rate": 3.9,
+                            "base-rate": 5.99,
+                            "customer-rate": 5.99,
                             "term-in-months": 60,
-                            "monthly-payment": 835.09,
-                            "commission-inc-gst": 0,
-                            "bank-fees": 231,
-                            "broker-fee": "225",
-                            "naf": 45456,
+                            "monthly-payment": 704.86,
+                            "commission-inc-gst": 197.73,
+                            "bank-fees": 405.84,
+                            "broker-fee": 990,
+                            "naf": 35950.84,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 10,
+                            "comparison-rate": 6.59
                         },
                         "max-rate-payment": {
-                            "base-rate": 3.9,
-                            "customer-rate": 6.01,
+                            "base-rate": 5.99,
+                            "customer-rate": 7.99,
                             "term-in-months": 60,
-                            "monthly-payment": 879.18,
-                            "commission-inc-gst": 2000.06,
-                            "bank-fees": 231,
-                            "broker-fee": "225",
-                            "naf": 45456,
+                            "monthly-payment": 738.78,
+                            "commission-inc-gst": 1581.84,
+                            "bank-fees": 405.84,
+                            "broker-fee": 990,
+                            "naf": 35950.84,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 10,
+                            "comparison-rate": 8.57
+                        },
+                        "variables": {
+                            "ppsr": 10.84,
+                            "monthly-account-fee": 10,
+                            "setup-risk-fee": 395
                         },
                         "model": {
-                            "total-actual-lender-fees": 231
+                            "inputs": {
+                                "quote-type": "",
+                                "loan-product": "Consumer Asset",
+                                "amount-required": "34555",
+                                "term-requested": "60",
+                                "balloon-requested": "0",
+                                "payment-terms": "In Arrears",
+                                "residential-status": "Mortgage",
+                                "employment-type": "Full Time",
+                                "credit-history": "No Infringements",
+                                "business-income-verification-method": "Full Documentation",
+                                "credit-score-range": "0",
+                                "asset-type": "Motor Vehicle",
+                                "sub-asset-type": "",
+                                "vendor-type": "Dealer",
+                                "vehicle-condition": "New",
+                                "vehicle-year": "2021",
+                                "nvic": "",
+                                "trade-low": "",
+                                "trade-value": "0",
+                                "retail-value": "",
+                                "dealer-retail": "",
+                                "vehicle-make": "",
+                                "vehicle-model": "",
+                                "vehicle-variant": "",
+                                "vehicle-series": "",
+                                "vehicle-transmission": "",
+                                "vehicle-fuel-type": "",
+                                "vehicle-body-type": "",
+                                "vehicle-glasses-description": "",
+                                "vehicle-doors": "",
+                                "vehicle-gross-mass": "",
+                                "vehicle-rrp": "",
+                                "guid": "",
+                                "quote-id": "",
+                                "page": "",
+                                "requested-broker-fee": "2500",
+                                "requested-writing-rate": "30",
+                                "customer-discount-rate": "0",
+                                "term-current-employment": "66",
+                                "previous-bankrupt": "No",
+                                "abn-registered-term": "0",
+                                "gst-registered-term": "0",
+                                "gap-between-jobs": "0",
+                                "deposit": "0",
+                                "vehicle-purchase-price": "34555",
+                                "payout-amount": "0",
+                                "trade-in-amount": "0",
+                                "term-previous-employment": "0",
+                                "term-current-residential": "77",
+                                "term-previous-residential": "0",
+                                "client-age": 31,
+                                "date-of-birth": "1990-12-12",
+                                "use-defaults": "No",
+                                "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczpcL1wvZGV2LWxpZ2h0bmluZy1wbGF0Zm9ybS5jb20uYXVcL2FwaVwvbG9naW4iLCJpYXQiOjE2MjE4MjQyMTMsImV4cCI6MTYyMTgyNzgxMywibmJmIjoxNjIxODI0MjEzLCJqdGkiOiJKc2tMcmpSSjd5T0JoYTUwIiwic3ViIjoxLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.y8ylrkqk1AxQixRb76RcHtYj3w77zVy0wnLjfoLK_dY"
+                            }
                         }
                     },
-                    "westpac": {
-                        "name": "Westpac",
-                        "logo-class": "lender-logo-westpac",
+                    "wisr-auto": {
+                        "name": "Wisr Auto",
+                        "logo-class": "lender-logo-wisr",
                         "supporting-docs": [
-                            "Privacy Consent",
-                            "ID & Medicare Card"
+                            "Please check with lender."
                         ],
                         "quotable": "Yes",
                         "actual-payment": {
-                            "base-rate": 4.81,
-                            "customer-rate": 6.03,
+                            "base-rate": 5.59,
+                            "customer-rate": 7.59,
                             "term-in-months": 60,
-                            "monthly-payment": 879.36,
-                            "commission-inc-gst": 1499.85,
-                            "bank-fees": 275,
-                            "broker-fee": 175,
-                            "naf": 45450,
+                            "monthly-payment": 729.7342298477149,
+                            "commission-inc-gst": 1382.2,
+                            "bank-fees": 535,
+                            "broker-fee": 1250,
+                            "naf": 36340,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 0,
+                            "comparison-rate": 7.59
                         },
                         "base-rate-payment": {
-                            "base-rate": 4.81,
-                            "customer-rate": 4.81,
+                            "base-rate": 5.59,
+                            "customer-rate": 5.59,
                             "term-in-months": 60,
-                            "monthly-payment": 853.74,
+                            "monthly-payment": 695.6468480210276,
                             "commission-inc-gst": 0,
-                            "bank-fees": 275,
-                            "broker-fee": 175,
-                            "naf": 45450,
+                            "bank-fees": 535,
+                            "broker-fee": 1250,
+                            "naf": 36340,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 0,
+                            "comparison-rate": 5.59
                         },
                         "max-rate-payment": {
-                            "base-rate": 4.81,
-                            "customer-rate": 6.03,
+                            "base-rate": 5.59,
+                            "customer-rate": 7.59,
                             "term-in-months": 60,
-                            "monthly-payment": 879.36,
-                            "commission-inc-gst": 1499.85,
-                            "bank-fees": 275,
-                            "broker-fee": 0,
-                            "naf": 45450,
+                            "monthly-payment": 729.7342298477149,
+                            "commission-inc-gst": 1382.2,
+                            "bank-fees": 535,
+                            "broker-fee": 1250,
+                            "naf": 36340,
                             "balloon": 0,
-                            "account-fee": 0
+                            "account-fee": 0,
+                            "comparison-rate": 7.59
+                        },
+                        "variables": {
+                            "ppsr": 10,
+                            "monthly-account-fee": 0,
+                            "setup-risk-fee": 525
                         },
                         "model": []
                     },
@@ -290,100 +448,164 @@
                         "logo-class": "lender-logo-liberty",
                         "supporting-docs": [
                             "Privacy Consent",
-                            "ID & Medicare Card"
+                            "Interview Guide (supplied by PLS)",
+                            "Last 2 pay slips",
+                            "ID and Medicare Card"
                         ],
                         "quotable": "Yes",
                         "actual-payment": {
-                            "base-rate": 5.19,
-                            "customer-rate": 11.19,
+                            "base-rate": 4.49,
+                            "customer-rate": 6.49,
                             "term-in-months": "60",
-                            "monthly-payment": 1021.06,
-                            "commission-inc-gst": 5053.52,
-                            "bank-fees": 405.2,
+                            "monthly-payment": 713.090324928354,
+                            "commission-inc-gst": 1388.3177,
+                            "bank-fees": 505.2,
                             "broker-fee": 1000,
-                            "naf": 46405.2,
+                            "naf": 36060.2,
                             "balloon": 0,
-                            "account-fee": 7.7
+                            "account-fee": 7.7,
+                            "comparison-rate": 6.94
                         },
                         "base-rate-payment": {
-                            "base-rate": 5.19,
-                            "customer-rate": 5.19,
+                            "base-rate": 4.49,
+                            "customer-rate": 4.49,
                             "term-in-months": "60",
-                            "monthly-payment": 887.46,
+                            "monthly-payment": 679.8070445703066,
                             "commission-inc-gst": 0,
-                            "bank-fees": 405.2,
+                            "bank-fees": 505.2,
                             "broker-fee": 1000,
-                            "naf": 46405.2,
+                            "naf": 36060.2,
                             "balloon": 0,
-                            "account-fee": 7.7
+                            "account-fee": 7.7,
+                            "comparison-rate": 4.96
                         },
                         "max-rate-payment": {
-                            "base-rate": 5.19,
-                            "customer-rate": 11.19,
+                            "base-rate": 4.49,
+                            "customer-rate": "6.49",
                             "term-in-months": "60",
-                            "monthly-payment": 1021.06,
-                            "commission-inc-gst": 5053.52,
-                            "bank-fees": 405.2,
+                            "monthly-payment": 713.090324928354,
+                            "commission-inc-gst": 1388.3177,
+                            "bank-fees": 505.2,
                             "broker-fee": 1000,
-                            "naf": 46405.2,
+                            "naf": 36060.2,
                             "balloon": 0,
-                            "account-fee": 7.7
+                            "account-fee": 7.7,
+                            "comparison-rate": 6.94
+                        },
+                        "variables": {
+                            "ppsr": 10.2,
+                            "monthly-account-fee": 7.7,
+                            "setup-risk-fee": 495
                         },
                         "model": []
                     }
                 },
                 "cheapest-payment": {
-                    "name": "Capital",
-                    "logo": "lender-logo-capital",
-                    "monthly-payment": "$835.09",
+                    "name": "Liberty",
+                    "logo": "lender-logo-liberty",
+                    "monthly-payment": "$679.81",
                     "commission": "$0.00",
                     "rate": {
-                        "base": 3.9,
-                        "customer": 3.9
+                        "base": 4.49,
+                        "customer": 4.49
                     },
                     "fees": {
-                        "bank": "$231.00",
-                        "broker": "$225.00"
+                        "bank": "$505.20",
+                        "broker": "$1,000.00"
                     },
-                    "model": {
-                        "total-actual-lender-fees": 231
-                    }
+                    "model": []
                 },
                 "biggest-earn": {
-                    "name": "Pepper",
-                    "logo": "lender-logo-pepper",
-                    "monthly-payment": "$1,051.26",
-                    "commission": "$6,182.10",
+                    "name": "First Mac",
+                    "logo": "lender-logo-firstmac",
+                    "monthly-payment": "$714.64",
+                    "commission": "$2,042.50",
                     "rate": {
-                        "base": 6.39,
-                        "customer": 12.39
+                        "base": 5.17,
+                        "customer": 7.17
                     },
                     "fees": {
-                        "bank": "$457.00",
+                        "bank": "$400.00",
                         "broker": "$990.00"
                     },
                     "model": {
-                        "total-actual-lender-fees": 457
+                        "inputs": {
+                            "quote-type": "",
+                            "loan-product": "Consumer Asset",
+                            "amount-required": "34555",
+                            "term-requested": "60",
+                            "balloon-requested": "0",
+                            "payment-terms": "In Arrears",
+                            "residential-status": "Mortgage",
+                            "employment-type": "Full Time",
+                            "credit-history": "No Infringements",
+                            "business-income-verification-method": "Full Documentation",
+                            "credit-score-range": "0",
+                            "asset-type": "Motor Vehicle",
+                            "sub-asset-type": "",
+                            "vendor-type": "Dealer",
+                            "vehicle-condition": "New",
+                            "vehicle-year": "2021",
+                            "nvic": "",
+                            "trade-low": "",
+                            "trade-value": "0",
+                            "retail-value": "",
+                            "dealer-retail": "",
+                            "vehicle-make": "",
+                            "vehicle-model": "",
+                            "vehicle-variant": "",
+                            "vehicle-series": "",
+                            "vehicle-transmission": "",
+                            "vehicle-fuel-type": "",
+                            "vehicle-body-type": "",
+                            "vehicle-glasses-description": "",
+                            "vehicle-doors": "",
+                            "vehicle-gross-mass": "",
+                            "vehicle-rrp": "",
+                            "guid": "",
+                            "quote-id": "",
+                            "page": "",
+                            "requested-broker-fee": "2500",
+                            "requested-writing-rate": "30",
+                            "customer-discount-rate": "0",
+                            "term-current-employment": "66",
+                            "previous-bankrupt": "No",
+                            "abn-registered-term": "0",
+                            "gst-registered-term": "0",
+                            "gap-between-jobs": "0",
+                            "deposit": "0",
+                            "vehicle-purchase-price": "34555",
+                            "payout-amount": "0",
+                            "trade-in-amount": "0",
+                            "term-previous-employment": "0",
+                            "term-current-residential": "77",
+                            "term-previous-residential": "0",
+                            "client-age": "31",
+                            "date-of-birth": "1990-12-12",
+                            "use-defaults": "No",
+                            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczpcL1wvZGV2LWxpZ2h0bmluZy1wbGF0Zm9ybS5jb20uYXVcL2FwaVwvbG9naW4iLCJpYXQiOjE2MjE4MjQyMTMsImV4cCI6MTYyMTgyNzgxMywibmJmIjoxNjIxODI0MjEzLCJqdGkiOiJKc2tMcmpSSjd5T0JoYTUwIiwic3ViIjoxLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.y8ylrkqk1AxQixRb76RcHtYj3w77zVy0wnLjfoLK_dY"
+                        }
                     }
                 },
-                "required-amount": "$45,000.00",
+                "required-amount": "$34,555.00",
                 "term-years": "5 years",
                 "minimum": {
-                    "rate": 3.9,
-                    "fee": "$225.00"
+                    "rate": 4.49,
+                    "fee": "$1,000.00"
                 },
                 "maximum": {
-                    "rate": 12.39,
-                    "fee": 1000
+                    "rate": 7.99,
+                    "fee": 2500
                 },
                 "interest-rate": "30",
                 "broker-fee": "2500",
+                "discount-rate": "0",
                 "inputs": {
-                    "quote-type": "quick",
-                    "loan-product": "Commercial Asset",
-                    "amount-required": "45000",
+                    "quote-type": "",
+                    "loan-product": "Consumer Asset",
+                    "amount-required": "34555",
                     "term-requested": "60",
-                    "balloon-requested": "",
+                    "balloon-requested": "0",
                     "payment-terms": "In Arrears",
                     "residential-status": "Mortgage",
                     "employment-type": "Full Time",
@@ -394,10 +616,10 @@
                     "sub-asset-type": "",
                     "vendor-type": "Dealer",
                     "vehicle-condition": "New",
-                    "vehicle-year": "2019",
+                    "vehicle-year": "2021",
                     "nvic": "",
                     "trade-low": "",
-                    "trade-value": 0,
+                    "trade-value": "0",
                     "retail-value": "",
                     "dealer-retail": "",
                     "vehicle-make": "",
@@ -416,14 +638,21 @@
                     "page": "",
                     "requested-broker-fee": "2500",
                     "requested-writing-rate": "30",
-                    "term-current-employment": "",
+                    "customer-discount-rate": "0",
+                    "term-current-employment": "66",
                     "previous-bankrupt": "No",
-                    "abn-registered-term": "",
-                    "gst-registered-term": "",
-                    "deposit": 0,
-                    "vehicle-purchase-price": 0,
-                    "payout-amount": 0,
-                    "trade-in-amount": 0
+                    "abn-registered-term": "0",
+                    "gst-registered-term": "0",
+                    "gap-between-jobs": "0",
+                    "deposit": "0",
+                    "vehicle-purchase-price": "34555",
+                    "payout-amount": "0",
+                    "trade-in-amount": "0",
+                    "term-previous-employment": "0",
+                    "term-current-residential": "77",
+                    "term-previous-residential": "0",
+                    "client-age": "31",
+                    "date-of-birth": "1990-12-12"
                 }
             }
         }
