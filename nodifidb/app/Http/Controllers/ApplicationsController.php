@@ -11,6 +11,13 @@ use App\Nodifi\Services\MappingService;
 
 class ApplicationsController extends JsonApiController
 {
+    protected function updating($application, $request) {
+
+        parent::updating($application, $request);
+
+        (new GenerateBidPdfService($application))->run();
+    }
+
     protected function updated($application, $request) {
 
         parent::updated($application, $request);
@@ -28,7 +35,6 @@ class ApplicationsController extends JsonApiController
                 'resource' => 'applications',
                 'record'   => $application,
             ]),
-            new GenerateBidPdfService($application),
         ]);
     }
 }
