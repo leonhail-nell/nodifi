@@ -105,7 +105,7 @@ class InviteApplicantService extends Service
 
 		$latestId = Resources::getClass('users')::latest()->first()->id + 1;
 
-		return "{$username}{$latestId}";
+		return "{$username}.{$latestId}";
     }
 
     private function sanitize($username) {
