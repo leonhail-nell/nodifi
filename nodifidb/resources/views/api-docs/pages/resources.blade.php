@@ -125,13 +125,13 @@
 			</pre>
 
             <p>
-            Going to the link in links.related will return the related data resource(s). For example, going to <code>{{$api_url}}/kinds/2-2/loans</code> will return the following payload:
+            Going to the link in <code>links.related</code> will return the related data resource(s). For example, going to <code>{{$api_url}}/kinds/2-2/loans</code> will return the following payload:
             </p>
 
 			@include('api-docs.resources.loans.blade.kind-many-related')
 
             <p>
-            On the other hand, going to the link in links.self will <b>only return the ID</b>(s) of the related data resource(s). <br>For example, going to <code>{{$api_url}}/kinds/2-2/relationships/loans</code> will return the following payload:
+            On the other hand, going to the link in <code>links.self</code> will <b>only return the ID</b>(s) of the related data resource(s). <br>For example, going to <code>{{$api_url}}/kinds/2-2/relationships/loans</code> will return the following payload:
             </p>
 
 			@include('api-docs.resources.loans.blade.kind-many-self')
