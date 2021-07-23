@@ -14,10 +14,13 @@ use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use App\Nodifi\Services\MappingService;
 
 use App\Http\Controllers\SalesforceDataController;
+use App\Traits\EmailData;
+use App\Http\Controllers\EmailController;
 
 class FlowCompleted implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels
+    ,EmailData;
 
     protected $application, $flow, $unbounce, $sub, $leads;
 
@@ -97,7 +100,7 @@ class FlowCompleted implements ShouldQueue
             $salesforce = new SalesforceDataController();
             $lead = $salesforce->fetchLead($leadDataJSON);
 
-            if(empty($lead)){
+            if(empty($lead) && empty($this->sub->sf_lead)){
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
@@ -113,13 +116,6 @@ class FlowCompleted implements ShouldQueue
                     $this->sub->save();
 
                     Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $sf_object_id);
-
-                    // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
-                    $leads = !empty($this->leads->first()) ? $this->leads->first() : null;
-                    $feSubmission = new FrontendSubmission($this->application, $leads, $this->flow);
-                    $feSubmissionData = $feSubmission->mapData();
-                    $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application_id);
-                    Log::info('Created FE Submission Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_fe_submission_id);
 
                 }
 
@@ -137,10 +133,110 @@ class FlowCompleted implements ShouldQueue
                 }
                 
             } else {
+                
+                $opportunityID = $salesforce->fetchConvertedOpportunityId($lead);
+                
+                if(empty($opportunityID)){
+                    
+                    unset($leadDataJSON['Stage__c']);
+                    unset($leadDataJSON['Status']);
+                    
+                    // * Update Lead -------------------------------------------------------------------------------------------------------------------
+                    
+                    if(empty($lead)){
+                        
+                        if(!empty($this->sub->sf_lead)){
+                            $leadData['Id'] = $this->sub->sf_lead;
+                        } else {
+                            Log::error('Cannot update the lead. No Lead ID found. Lead Id: ' . $this->leads->first()->id);
+                        }
+                        
+                    } else {
+                        $this->sub->application_number = $salesforce->fetchLeadEnquiryNumber($lead);
+                        $this->sub->sf_lead = $lead;
+                        $this->sub->save();
 
-                Log::error('Leads already exist in Salesforce. '.$lead);
+                        Log::info('Updated Sub Record. Subs ID: ' . $this->sub->id . ', SF Object ID: ' . $lead);
+                        
+                        $leadData['Id'] = $lead;
+                    }
+                    
+                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
+                    Log::info('Updated Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $lead_id);
+                    
+                    // * Update FileNote -------------------------------------------------------------------------------------------------------------------
+                    if(strpos($this->flow->slug, 'flow-5') !== false){
+                        
+                        $sfFileNote = $salesforce->fetchFileNoteBody($leadData['Id']);
+                        
+                        $sfFileNoteId = $sfFileNote->Id;
+                        $sfFileNoteBody = $sfFileNote->Body__c;
 
+                        $fileNoteData = [
+                            "Id"               => $sfFileNoteId,
+                            "Lead__c"          => $leadData['Id'],
+                            "Body__c"          => "".$fileNoteBody."<hr><br>".$sfFileNoteBody,
+                            "IsPublic__c"      => true,
+                            "PathNotes__c"     => true,
+                        ];
+    
+                        $sf_file_note_id  = $salesforce->updateSalesforceObj('File_Note__c', $fileNoteData, $application_id);
+
+                        // $sf_file_note_id = [
+                        //     'message' => 'Error. Data value too large'
+                        // ];
+                        
+                        if(is_array($sf_file_note_id)){
+                            
+                            $error_message = strtolower($sf_file_note_id['message']);
+                            
+                            if (strpos($error_message, 'data value too large') !== false) {
+                                
+                                $to = [
+                                    config('mail.to.sales_support')[0]['address'],
+                                    config('mail.to.salesforce_support')[0]['address']
+                                ];
+                                
+                                $fileNoteData['Application_Id'] = $this->application->id;
+                                
+                                $env = ucfirst(config('app.env'));
+                                
+                                $emailData = [
+                                    'to' => $to,
+                                    'subject' => $env." - File Note Error",
+                                    'body' =>  $this->getErrorFileNoteBody((object) $fileNoteData),
+                                    'template' => 'emails/templates/bits/error-file-note'
+                                ];
+                                
+                                $email = new EmailController((object) $emailData);
+                                $email->sendMail();
+                                
+                                Log::info("Email sent with subject: ".$env." - File Note Error. Sent To: ", [$to]);
+                                
+                            }
+                            
+                        } else {
+                            Log::info('Updated File Note in Salesforce. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_file_note_id);
+                        }
+                        
+                        
+                    }
+                    
+                } else {
+                    
+                    Log::error('Cannot update the lead. Lead already converted to an Opportunity. '.$opportunityID);
+                    
+                }
+                
+                
             }
+            
+            // * Insert Frontend Submission -------------------------------------------------------------------------------------------------------------------
+            $leads = !empty($this->leads->first()) ? $this->leads->first() : null;
+            $feSubmission = new FrontendSubmission($this->application, $leads, $this->flow);
+            $feSubmissionData = $feSubmission->mapData();
+            $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application_id);
+            Log::info('Created FE Submission Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_fe_submission_id);
 
         } catch (\Throwable $ex) {
 
