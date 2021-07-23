@@ -9,7 +9,7 @@
 
 			<h4>Description</h4>
 			<p>The service generates a PDF of the application's bid. You can include the bid resource to see the <code>bid.file_url</code> to access the pdf.</p>
-			<p>This is a <code>query service</code> which <b>only</b> runs on the <code>applications</code> resource.</p>
+			<p>This is a <code>query service</code> which <b>only</b> runs on a <code>PATCH applications</code> resource request.</p>
 
 			<h4 id="request">Sample request</h4>
 
@@ -25,11 +25,19 @@
 					<tbody>
 						<tr>
 							<td><span class="method">Patch</span></td>
-							<td><span class="endpoint"><code>applications/{id}?run-bid&include=bid</code></span></td>
+							<td><span class="endpoint"><code>applications/1?run-bid&include=bid</code></span></td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
+
+			<p>
+
+				<h5>Request Body:</h5>
+
+				@include('api-docs.resources.applications.blade.simple-patch-request')
+
+			</p>
 
 			<p>
 
