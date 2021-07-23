@@ -6,13 +6,6 @@ use App\Models\Application\Event;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-
-use App\Models\Application\Application;
-use App\Models\Application\EventLog;
-use App\Models\Flex\FlowStatus;
-use App\User;
-use Illuminate\Auth\EloquentUserProvider;
-
 class EventsTableSeeder extends Seeder
 {
     /**
@@ -61,6 +54,14 @@ class EventsTableSeeder extends Seeder
                 'id'   => 4,
                 'name' => 'leads.created'
             ],
+            [
+                'id'   => 5,
+                'name' => $this->resource('applications')::createdEvent(), // note: single of source truth.
+            ],
         );
+    }
+
+    private function resource($name) {
+        return Resources::getClass($name);
     }
 }

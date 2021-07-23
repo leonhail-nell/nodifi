@@ -8,7 +8,7 @@ return [
 	'version' => $version,
 
 	'messages' => [
-		'excluded-related' => 'Related data has been excluded. Read more here: ',
+		'relationship-data-excluded' => 'Relationship data has been excluded. Use the links provided below. Read more here: {docs_path}/resources#relationship-data__excluded',
 		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 
@@ -173,7 +173,13 @@ return [
 				'plural'         => "quote-settings",
 				'singular'       => "quote-setting",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
-			]
+			],
+			[
+				'page'           => 'resource-file-notes',
+				'plural'         => "file-notes",
+				'singular'       => "file-note",
+				'build-examples' => ['post', 'get-all', 'get-one']
+			],
 		],
 
 		'menu' => [
@@ -255,6 +261,10 @@ return [
 					[
 						'label' => "Expenses",
 						'url'   => "resource-expenses"
+					],
+					[
+						'label' => "File Notes",
+						'url'   => "resource-file-notes"
 					],
 					[
 						'label' => "Groups",
@@ -379,7 +389,11 @@ return [
 					[
 						'label' => "Convert",
 						'url'   => "service-convert",
-					]
+					],
+					[
+						'label' => "Email",
+						'url'   => "service-email",
+					],
 				]
 			],
 

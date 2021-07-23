@@ -4,6 +4,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
+use App\Models\Application\Application;
 
 class OpportunityList
 {
@@ -20,13 +21,13 @@ class OpportunityList
                 }
             }
         }
-        
+
         if($residential_situation!=null){
             if ($residential_situation == 'Mortgage - Owner Occupied' || $residential_situation == 'Own Outright') {
                 $has_owner_occupied = true;
             }
         }
-        
+
         return [$has_owner_occupied, $has_investment_prop];
     }
 
@@ -37,20 +38,23 @@ class OpportunityList
         $loans = $resources['loans'];
         $occupancies = ($resources['occupancies']) ?? null;
         $addresses = ($resources['addresses']) ?? null;
-        
+        $application = ApplicationData::$application;
+        $app = Application::find($application['id']);
+        $this->sub = $app->sub;
+
         if(isset($resources['people'])){
             $person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
             $primary_person = $person['id'];
         } else {
             $primary_person = null;
         }
-        
+
         list($current_address, $current_occupancy) = Helpers::getCurrentOccupancy($occupancies, $addresses, $primary_person);
-        
+
         $residential_situation = ($current_occupancy!=null) ? $current_occupancy['residential-situation'] : null;
-        
+
         $attributes = $loans['attributes'];
-       
+
         list($has_owner_occupied, $has_investment_prop) = $this->getProp($asset_list,$residential_situation);
 
         return [
@@ -71,7 +75,7 @@ class OpportunityList
                 "Hub_Balloon__c"                    =>      $attributes['quoted-balloon'],
                 "Hub_Base_Rate__c"                  =>      $attributes['quoted-base-rate'],
                 "Hub_Customer_Rate__c"              =>      $attributes['quoted-customer-rate'],
-                "Hub_Broker_Commission_inc_GST__c"  =>      $attributes['quoted-broker-commission-inc-gst'],
+                "Hub_Broker_Commission_inc_GST__c"  =>      number_format((float) $attributes['quoted-broker-commission-inc-gst'], 2, '.', ''),
                 "Hub_Bank_Fees__c"                  =>      $attributes['quoted-bank-fees'],
                 "Hub_Broker_Fee__c"                 =>      $attributes['quoted-broker-fee'],
                 "Hub_Account_Fee__c"                =>      $attributes['quoted-account-fee'],
@@ -82,7 +86,8 @@ class OpportunityList
                 "Bank_Account_Name__c"              =>      $attributes['bank-account-name'],
                 "Bank_Account_Number__c"            =>      $attributes['bank-account-number'],
                 "Personal_Loan_Reason__c"           =>      $attributes['personal-loan-reason'],
-            
+                'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
+
             ]
         ];
     }

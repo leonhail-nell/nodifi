@@ -6,6 +6,7 @@ use Salesforce;
 use Illuminate\Http\Request;
 use App\Http\Helpers\DataHelpers;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 ini_set("soap.wsdl_cache_enabled", 0);
 
@@ -20,7 +21,7 @@ class SalesforceDataController extends Controller
         return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
 
     }
-    
+
     public static function fetchConvertedOpportunityId($lead_id)
     {
         $query_input_data = array(
@@ -42,9 +43,10 @@ class SalesforceDataController extends Controller
 
         return null;
     }
-    
+
     public static function fetchLead($data)
     {
+        $data = self::sanitizeNames($data);
 
         if(isset($data['Introducer__c'])){
             $condition = [
@@ -83,6 +85,61 @@ class SalesforceDataController extends Controller
         }
 
         return null;
+    }
+    
+    public static function fetchLeadEnquiryNumber($lead_id)
+    {
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'enquiry_number' => 'Enquiry_Number__c'
+            ],
+            'conditions' => [
+                "Id  = '$lead_id'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Enquiry_Number__c;
+        }
+
+        return null;
+    }
+    
+    public static function fetchCaseApplicationNumber($case_id)
+    {
+        $query_input_data = array(
+            'object' => 'Case',
+            'fields_list' => [
+                'application_number' => 'Application_Name__r.Name'
+            ],
+            'conditions' => [
+                "Id  = '$case_id'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Application_Name__r->Name;
+        }
+
+        return null;
+    }
+
+    private static function sanitizeNames($data)
+    {
+		if (Str::contains($data['FirstName'], "'")) {
+            $data['FirstName'] = str_replace("'", "\\'", $data['FirstName']);
+		}
+
+		if (Str::contains($data['LastName'], "'")) {
+            $data['LastName'] = str_replace("'", "\\'", $data['LastName']);
+		}
+
+        return $data;
     }
 
     public static function fetchVisaSubClass($visa)
@@ -356,6 +413,8 @@ class SalesforceDataController extends Controller
             'object' => 'Account',
             'fields_list' => [
                 'Name',
+                'FirstName',
+                'LastName',
             ],
             'conditions' => [
                 "Id='$sf_account_name_id'",

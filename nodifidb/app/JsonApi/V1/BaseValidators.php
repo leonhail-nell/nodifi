@@ -101,6 +101,9 @@ class BaseValidators extends AbstractValidators
     */
    protected function allowedFilteringParameters(): AllowedFilterParameters
    {
-       return new AllowedFilterParameters(Helper::getAllowedFilteringParameters($this->resourceType, $this->blacklistedFilteringParameters));
+       $filteringParams = Helper::getAllowedFilteringParameters($this->resourceType, $this->blacklistedFilteringParameters);
+       $filteringParams = array_merge($filteringParams, [0]);
+
+       return new AllowedFilterParameters($filteringParams);
    }
 }

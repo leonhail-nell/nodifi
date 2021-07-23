@@ -8,10 +8,6 @@
 *
 */
 
-
-
-/* global styles */
-
 .links .btn-wrapper a {
     font-size:14px;
     font-family:Helvetica,Arial,sans-serif;
@@ -67,5 +63,6 @@
 
 
 
+>>>>>>> master
 
 </style>

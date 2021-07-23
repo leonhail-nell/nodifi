@@ -95,6 +95,11 @@ return [
             'address' => env('MAIL_FROM_M3_ADDRESS', 'money3@nodifi.com'),
             'name' => env('MAIL_FROM_M3_NAME', 'Money3'),
         ],
+
+        'pls' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'positivelendingsolutions@nodifi.com'),
+            'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),  
+        ],
        
     ],
     
@@ -158,6 +163,13 @@ return [
                 'name' => 'Rex',
             ],
 */
+        ],
+    ],
+    
+    'bcc' => [
+        'web_support' => [
+            'address' => ['vianca.aquino@positivegroup.com.au','mary.tapar@positivelendingsolutions.com.au'],
+            'name' => 'Devs',
         ],
     ],
 

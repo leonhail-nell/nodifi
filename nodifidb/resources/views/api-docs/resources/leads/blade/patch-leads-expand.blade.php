@@ -3,9 +3,9 @@
 {
     "data": {
         "type": "leads",
-        "id": "54",
+        "id": "1",
         "attributes": {
-            "application-type": null,
+            "application-type": 'Consumer - Individual',
             "loan-type": "Asset Finance",
             "form": "Tick n Flick",
             "form-version": 1,
@@ -45,7 +45,7 @@
             "application": {
                 "data": {
                     "type": "applications",
-                    "id": "168"
+                    "id": "1"
                 }
             }
         }
