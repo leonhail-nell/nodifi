@@ -11,10 +11,10 @@ class GeneratedPdf
      *
      * @return void
      */
-    public function __construct($bid, $eventName)
+    public function __construct($bid, $application, $eventName)
     {
         $this->bid = $bid;
-        $this->application = $this->bid->application->first();
+        $this->application = $application;
         $this->eventName = $eventName;
     }
 }

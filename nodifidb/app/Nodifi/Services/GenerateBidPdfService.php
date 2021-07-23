@@ -18,6 +18,6 @@ class GenerateBidPdfService extends Service
 
         $bid = $application->bid()->first();
 
-        event(new GeneratedPdf($bid, $bid->generatedPdfEvent()));
+        event(new GeneratedPdf($bid, $application, $bid->generatedPdfEvent()));
     }
 }
