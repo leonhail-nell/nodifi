@@ -8,7 +8,7 @@ return [
 	'version' => $version,
 
 	'messages' => [
-		'excluded-related' => 'Related data has been excluded. Read more here: ',
+		'relationship-data-excluded' => 'Relationship data has been excluded. Use the links provided below. Read more here: {docs_path}/resources#relationship-data__excluded',
 		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 

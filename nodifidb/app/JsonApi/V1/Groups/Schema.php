@@ -12,19 +12,27 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
+        $messages = $this->getMessages();
+
         return $this->formatRelationships([
             'users' => [
-                self::DATA => function () use ($resource) {
-                    $users = Resources::filterToLevel('users', $resource->users());
-                    return $users ? $users->get() : [];
+                self::META => function () use ($resource, $messages) {
+                    return [
+	                    "message" => $messages['relationship-data-excluded'],
+                    ];
                 },
+                self::SHOW_RELATED => true,
+                self::SHOW_SELF => true,
             ],
 
             'applications' => [
-                self::DATA => function () use ($resource) {
-                    $apps = Resources::filterToLevel('applications', $resource->applications());
-                    return $apps ? $apps->get() : [];
+                self::META => function () use ($resource, $messages) {
+                    return [
+	                    "message" => $messages['relationship-data-excluded'],
+                    ];
                 },
+                self::SHOW_RELATED => true,
+                self::SHOW_SELF => true,
             ],
 
             // 'creator' => [
