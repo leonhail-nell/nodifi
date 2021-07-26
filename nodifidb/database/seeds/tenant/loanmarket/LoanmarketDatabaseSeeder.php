@@ -9,6 +9,8 @@ use Illuminate\Database\Seeder;
 
 class LoanmarketDatabaseSeeder extends Seeder
 {
+    const TENANT_NAME = 'Loan Market';
+
     /**
      * Seed the application's database.
      *

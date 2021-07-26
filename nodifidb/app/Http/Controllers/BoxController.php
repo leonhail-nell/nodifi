@@ -42,7 +42,7 @@ class BoxController extends Controller
 
         $guid = $app->guid;
         
-        $box_path = "nodifi-cloud/".$domain."/".$org."/applications/".$guid;
+        $box_path = "nodifi-cloud/".$domain."/".$org."/applications/PARTNER FOLDER - ".$guid;
         $box_folders = explode("/",$box_path);
         $parent_folder_items = $boxAPI->getFolderItems($parentFolderId);
         list($b2b_folder_id, $b2c_folder_id) = BoxHelpers::createFolderHierarchy($boxAPI,$box_folders,$parent_folder_items,$parentFolderId);

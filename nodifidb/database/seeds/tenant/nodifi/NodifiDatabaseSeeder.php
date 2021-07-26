@@ -9,6 +9,7 @@ use Illuminate\Database\Seeder;
 
 class NodifiDatabaseSeeder extends Seeder
 {
+    const TENANT_NAME = 'Nodifi';
     /**
      * Seed the application's database.
      *

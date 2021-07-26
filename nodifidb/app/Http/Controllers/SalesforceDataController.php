@@ -6,6 +6,7 @@ use Salesforce;
 use Illuminate\Http\Request;
 use App\Http\Helpers\DataHelpers;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 ini_set("soap.wsdl_cache_enabled", 0);
 
@@ -21,6 +22,15 @@ class SalesforceDataController extends Controller
 
     }
     
+    public static function updateSalesforceObj($sf_object,$lead_data, $application_id)
+    {
+
+        $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
+
+        return self::handleUpdateObject("$sf_object", $query_input_data, $application_id, null);
+
+    }
+
     public static function fetchConvertedOpportunityId($lead_id)
     {
         $query_input_data = array(
@@ -42,9 +52,10 @@ class SalesforceDataController extends Controller
 
         return null;
     }
-    
+
     public static function fetchLead($data)
     {
+        $data = self::sanitizeNames($data);
 
         if(isset($data['Introducer__c'])){
             $condition = [
@@ -83,6 +94,83 @@ class SalesforceDataController extends Controller
         }
 
         return null;
+    }
+    
+    public static function fetchFileNoteBody($lead_id)
+    {
+        $query_input_data = array(
+            'object' => 'File_Note__c',
+            'fields_list' => [
+                'Id'   => 'Id',
+                'body' => 'Body__c'
+            ],
+            'conditions' => [
+                "Lead__c  = '$lead_id'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0];
+        }
+
+        return null;
+    }
+    
+    public static function fetchLeadEnquiryNumber($lead_id)
+    {
+        $query_input_data = array(
+            'object' => 'Lead',
+            'fields_list' => [
+                'enquiry_number' => 'Enquiry_Number__c'
+            ],
+            'conditions' => [
+                "Id  = '$lead_id'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Enquiry_Number__c;
+        }
+
+        return null;
+    }
+    
+    public static function fetchCaseApplicationNumber($case_id)
+    {
+        $query_input_data = array(
+            'object' => 'Case',
+            'fields_list' => [
+                'application_number' => 'Application_Name__r.Name'
+            ],
+            'conditions' => [
+                "Id  = '$case_id'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if($result) {
+           return $result[0]->Application_Name__r->Name;
+        }
+
+        return null;
+    }
+
+    private static function sanitizeNames($data)
+    {
+		if (Str::contains($data['FirstName'], "'")) {
+            $data['FirstName'] = str_replace("'", "\\'", $data['FirstName']);
+		}
+
+		if (Str::contains($data['LastName'], "'")) {
+            $data['LastName'] = str_replace("'", "\\'", $data['LastName']);
+		}
+
+        return $data;
     }
 
     public static function fetchVisaSubClass($visa)
@@ -356,6 +444,8 @@ class SalesforceDataController extends Controller
             'object' => 'Account',
             'fields_list' => [
                 'Name',
+                'FirstName',
+                'LastName',
             ],
             'conditions' => [
                 "Id='$sf_account_name_id'",
@@ -605,6 +695,46 @@ class SalesforceDataController extends Controller
         }
 
     }
+    
+    public static function handleUpdateObject($object_api, $data_array, $id = null)
+    {
+        try
+        {
+            $id = ($id) ? $id : null;
+            
+            // dd($data_array);
+            
+            $data_array = DataHelpers::removeEmptyItemsFromArray($data_array);
+            $result = Salesforce::update([$data_array], $object_api);
+            
+            if (!empty($result) && $result[0]->success) {
+
+                Log::info("Success. Updated Salesforce Record in $object_api", ['sf_object_id' => $result[0]->id, 'record' => $id]);
+
+                return $result[0]->id;
+
+            }elseif(!$result[0]->success || $result[0]->id == null){
+
+                $error = [
+                    'record'        =>      $id,
+                    'message'       =>      $result[0]->errors[0]->{'message'},
+                    'statusCode'    =>      $result[0]->errors[0]->{'statusCode'}
+                ];
+
+                Log::info('Exception Error: Update Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
+                return $error;
+
+            }else{
+
+                Log::info('Exception Error: No Response From Salesforce (SF Object: ' . $object_api .')', ['Data ' => $data_array]);
+            }
+
+        } catch (Exception $e)
+        {
+            Log::info('Exception Error: Update Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
+            return $error;
+        }
+    }
 
     public static function fetchConvertedOpportunity($lead_id)
     {
@@ -623,6 +753,28 @@ class SalesforceDataController extends Controller
 
         if($result) {
            return $result[0]->ConvertedOpportunityId;
+        }
+
+        return null;
+    }
+
+    public static function fetchCase($case)
+    {
+        $query_input_data = array(
+            'object' => 'Case',
+            'fields_list' => [
+                'Id' => 'Id'
+            ],
+            'conditions' => [
+                "Channel__c     = '" . $case['Channel__c'] . "'",
+                "Subject        = '" . $case['Subject'] . "'",
+            ],
+        );
+
+        $result = self::tryFetchData($query_input_data);
+
+        if ($result) {
+            return $result[0]->Id;
         }
 
         return null;

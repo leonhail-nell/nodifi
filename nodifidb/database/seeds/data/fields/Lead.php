@@ -166,5 +166,10 @@ return array(
         'id' => '33',
         'active' => 1,
         'name' => 'expanded'
-    ]
+    ],
+    [
+        'id' => '34',
+        'active' => 1,
+        'name' => 'financials_available'
+    ],
 );

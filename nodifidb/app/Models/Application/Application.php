@@ -5,12 +5,9 @@ namespace App\Models\Application;
 use Illuminate\Database\Eloquent\Model;
 use Webpatser\Uuid\Uuid;
 use Illuminate\Support\Collection;
-use App\Events\Application\Created;
-use App\Events\Application\Updated;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class Application extends Model
 {
@@ -627,20 +624,6 @@ class Application extends Model
         }
     }
 
-    public function loanType()
-    {
-        if ($this->purchases()->doesntExist()) {
-            if ($this->isConsumer()) {
-                return "Unsecured Personal Loan";
-            } else if ($this->isCommercial()) {
-                return "Business Funding";
-            }
-        }
-        return "Asset Finance";
-
-        // ! Note: will add support for property finance in the future
-    }
-
     public function primaryApplicantType()
     {
         return !is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'people' : 'businesses') :
@@ -655,6 +638,8 @@ class Application extends Model
             foreach ($this->purchases()->get() as $purchase) {
                 $total_loan_amount += $purchase->required_loan_amount;
             }
+        } else {
+	        $total_loan_amount = $this->loan()->exists() ? $this->loan()->first()->lead_loan_amount : null;
         }
 
         return $total_loan_amount;
@@ -811,5 +796,43 @@ class Application extends Model
     public function getUpdatedAttribute()
     {
         return $this->attributes['updated_at'];
+    }
+
+    public static function createdEvent()
+    {
+        return 'applications.created';
+    }
+
+    public function getChannel()
+    {
+        $domain = tenant()->domains;
+        $tenant = explode('.', array_pop($domain))[0];
+
+        switch ($tenant) {
+            case 'onlineloans':
+                return 'OLOANS';
+                break;
+            case 'loanmarket':
+                return 'LMAF';
+                break;
+            default:
+                return 'NODIFI';
+                break;
+        }
+    }
+
+    public function getPartition()
+    {
+        $domain = tenant()->domains;
+        $tenant = explode('.', array_pop($domain))[0];
+
+        switch ($tenant) {
+            case 'onlineloans':
+                return 'Positive';
+                break;
+            default:
+                return 'Nodifi';
+                break;
+        }
     }
 }

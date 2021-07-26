@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Application\Application;
 use App\Models\Application\EventLog;
 use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
@@ -46,7 +47,9 @@ class EventLogController extends Controller
                 $this->store([ 'user' => $class, 'client' => $data['client'] ]);
 
                 break;
-
+            case Application::createdEvent():
+                $this->store($eventName, $class->application);
+                break;
             default:
 
                 $this->store();
@@ -95,7 +98,7 @@ class EventLogController extends Controller
         $eventLogs->event()->associate($events);
 
         //ip address
-        $eventLogs->ip = \Request::ip();
+        $eventLogs->ip = \Request::server('REMOTE_ADDR');
 
         //flow_id
         if (!empty($flow)) {

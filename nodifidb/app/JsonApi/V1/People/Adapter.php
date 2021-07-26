@@ -3,10 +3,19 @@
 namespace App\JsonApi\V1\People;
 
 use App\JsonApi\V1\BaseAdapter;
+use App\Nodifi\Service;
+use App\Nodifi\Services\EquifaxService;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'people';
+
+    protected function updated($person, $resource)
+    {
+        Service::runMany([
+            'equifax@getCreditScore' => new EquifaxService($person),
+        ]);
+    }
 
     // Relationships
     protected function application()
