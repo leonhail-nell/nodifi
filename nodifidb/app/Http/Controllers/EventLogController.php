@@ -16,7 +16,7 @@ class EventLogController extends Controller
 {
     private $eventName;
 
-    public function create($class, $eventName, $data = [])
+    public function create($event, $eventName, $data = [])
     {
         $this->eventName = $eventName;
 
@@ -25,7 +25,7 @@ class EventLogController extends Controller
             case FlowStatus::createdEvent():
             case FlowStatus::completedEvent():
 
-                $flowStatus = $class->flowStatus;
+                $flowStatus = $event->flowStatus;
                 $application = $flowStatus->application;
                 $flow = $flowStatus->flow;
 
@@ -35,7 +35,7 @@ class EventLogController extends Controller
 
             case Lead::createdEvent():
 
-                $lead = $class->lead;
+                $lead = $event->lead;
                 $application = $lead->application;
 
                 $this->store([ 'application' => $application ]);
@@ -44,12 +44,16 @@ class EventLogController extends Controller
 
             case User::loggedInEvent():
 
-                $this->store([ 'user' => $class, 'client' => $data['client'] ]);
+                $this->store([ 'user' => $event, 'client' => $data['client'] ]);
 
                 break;
+
             case Application::createdEvent():
-                $this->store($eventName, $class->application);
+
+                $this->store([ 'application' => $event->application ]);
+
                 break;
+
             default:
 
                 $this->store();
@@ -106,11 +110,10 @@ class EventLogController extends Controller
         }
 
         // client
-        if ($client = $data['client'] ?? getMiddlewareData('AuthToken', 'auth.client')) {
+        $client = $data['client'] ?? getMiddlewareData('AuthToken', 'auth.client');
 
-            $client = Passport::client()->find($client);
-            $eventLogs->client()->associate($client);
-        }
+        $client = Passport::client()->find($client);
+        $eventLogs->client()->associate($client);
 
         $eventLogs->save();
 
