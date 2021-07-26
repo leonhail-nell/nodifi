@@ -24,11 +24,15 @@ class AuthToken
 
         if (is_null($bearerToken)) return $next($request);
 
-        $token = $this->getToken($bearerToken);
+        $passportToken = $this->getPassportToken($bearerToken);
+
+        $passportClient = $passportToken->client()->first();
+
+        setMiddlewareData(self::class, $passportClient->id ?? null, 'auth.client');
 
         config([
-            'auth.token.active' => $token && $this->isTokenActive($token->expires_at),
-            'auth.token.invalid' => is_null($token),
+            'auth.token.active'  => $passportToken && $this->isTokenActive($passportToken->expires_at),
+            'auth.token.invalid' => is_null($passportToken),
         ]);
 
         return $next($request);
@@ -41,7 +45,7 @@ class AuthToken
         return $token->getClaim('jti');
     }
 
-    private function getToken($bearerToken)
+    private function getPassportToken($bearerToken)
     {
         $tokenId = $this->getTokenId($bearerToken);
 
