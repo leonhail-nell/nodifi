@@ -645,9 +645,9 @@ class Application extends Model
         return $total_loan_amount;
     }
 
-    public static function invitedEvent()
+    public static function inviteEvent()
     {
-        return 'applications.invited';
+        return 'run.invite';
     }
 
     public function getlastFlowStep()

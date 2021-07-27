@@ -394,6 +394,14 @@ return [
 						'label' => "Email",
 						'url'   => "service-email",
 					],
+					[
+						'label' => "Invite to Application",
+						'url'   => "service-invite",
+					],
+					[
+						'label' => "Bid PDF Generation",
+						'url'   => "service-bid",
+					],
 				]
 			],
 

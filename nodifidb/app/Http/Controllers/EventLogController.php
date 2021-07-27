@@ -7,6 +7,7 @@ use App\Models\Application\EventLog;
 use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
 use App\Models\Application\Lead;
+use App\Models\Application\Bid;
 use App\User;
 
 use Illuminate\Support\Facades\Auth;
@@ -22,12 +23,19 @@ class EventLogController extends Controller
 
         switch ($eventName) {
 
+            case Application::createdEvent():
+            case Application::inviteEvent():
+            case Bid::generatedPdfEvent():
+
+                $this->store([ 'application' => $event->application ]);
+                break;
+
             case FlowStatus::createdEvent():
             case FlowStatus::completedEvent():
 
-                $flowStatus = $event->flowStatus;
+                $flowStatus  = $event->flowStatus;
                 $application = $flowStatus->application;
-                $flow = $flowStatus->flow;
+                $flow        = $flowStatus->flow;
 
                 $this->store([ 'application' => $application, 'flow' => $flow ]);
 
@@ -35,7 +43,7 @@ class EventLogController extends Controller
 
             case Lead::createdEvent():
 
-                $lead = $event->lead;
+                $lead        = $event->lead;
                 $application = $lead->application;
 
                 $this->store([ 'application' => $application ]);
@@ -45,12 +53,6 @@ class EventLogController extends Controller
             case User::loggedInEvent():
 
                 $this->store([ 'user' => $event, 'client' => $data['client'] ]);
-
-                break;
-
-            case Application::createdEvent():
-
-                $this->store([ 'application' => $event->application ]);
 
                 break;
 
