@@ -1,58 +1,60 @@
 
-	  
+
 <div class="section">
-	
+
 <!-- 	<h2 class="section-title">Getting Started</h2> -->
-  
+
 	<!-- item -->
-	
+
 	<div class="item" id="introduction">
-	
+
 		<h3 class="item-title">Resources</h3>
-		
+
 		<div class="item-content">
-			
+
 			<p>Nodifi API utilises RESTful resources inline with the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification. CRUD operations are performed on the resources via Get, Post, Patch and Delete methods. Post and Patch methods require a payload to describe the data you wish to write.</p>
-			
+
 			<h4 class="item-title">More Info on Resources</h3>
-				
+
 			<p>Each resource is documented in detail on its page, found under the <strong>Resources</strong> category in the left sidebar menu.</p>
-			
+
 		</div>
-	
+
 	</div>
-	  
+
 
 
 </div>
 
 <hr style="margin-bottom: 50px;">
-	  
+
 <div id="resource-relationships" class="section">
-	
+
 <!-- 	<h2 class="section-title">Getting Started</h2> -->
-  
+
 	<!-- item -->
-	
+
 	<div class="item" id="introduction">
-	
+
 		<h3 class="item-title">Resource Relationships</h3>
-		
+
 		<div class="item-content">
-			
+
 			<h4 class="mb-5">Applications, Groups and FAM Resources</h4>
 			<strong>An Application MUST belong to a Group</strong>
 			<p>An application MUST be related to a group on its creation. So before you create an application, you will need to have a group to reference. Nodifi will set up a group. You should be able to fetch it via the the groups resource.</p>
-			
+
 			<strong>A FAM Resource MUST belong to an Application</strong>
 			<p>A FAM (Finance Application Model) resource is any resource that houses data needed for a finance application e.g. loans, assets, addresses, people, businesses etc. These resources MUST be related to an application on their creation.</p>
-			
+
+            <a class="anchor" id="related-resources"></a>
 			<h3>Related Resources</h3>
 			<p>There are 2 primary ways to navigate to and retrieve related resources.</p>
-			
+
 			<p>
 			<ol>
 				<li>
+            <a class="anchor" id="related-resources__include"></a>
 			<strong>Include Query</strong><br>
 			Use the <code>include</code> query parameter to include related resources in the response document e.g.<br><code>applications/99?include=loan,assets,people</code> will return a document with the application record (id <code>99</code>) as the primary data and the related loan, assets and people records as the included data. See the <a href="https://jsonapi.org/" target="_blank">json:api</a> specification for more details.
 				<ul>
@@ -69,13 +71,14 @@
 				</li>
 			</ol>
 			</p>
-			
-			<h3 id="reference-data-operational-data">Relationships Between Reference Data and Operational Data</h3>
+
+            <a class="anchor" id="relationship-data__excluded"></a>
+			<strong>Excluded Relationship Data</strong>
 			<p>
-				Reference data (RD) resources will sometimes exclude (hide) their relationship data with operational data (OD) resources. This is because reference data is (by definition) for referencing! So many OD records will reference 1 RD record. This bloats the responses payloads and on most cases is unnecessary information. However you can still find what OD record relates to what RD record via the inverse relationship on the OD record. 
+				Some resources will sometimes exclude their relationship data due to the large number of related records. Including them in the payload will result in very slow encoding speed. Hidden relationship data will also not be available for <code>include query</code> (See <a href="#related-resources__include">here</a>)
 			</p>
 			<p>
-				For example, if we had a <code>loans</code> (OD) record (id <code>1</code>) that was related to a <code>kinds</code> (RD) record (id <code>2-2</code>) then if we requested the <code>loans</code> record, we would see the <code>kinds</code> record in it's relationships...
+				For example, if we had a <code>loans</code> record (id <code>1</code>) that was related to a <code>kinds</code> record (id <code>2-2</code>) then if we requested the <code>loans</code> record, we would see the <code>kinds</code> record in it's relationships...
 			</p>
 			<pre>
 				<code>
@@ -94,7 +97,7 @@
                 },
                 ...
             },
-            ...		
+            ...
 				</code>
 			</pre>
 			<p>However, if we made the inverse request (requested the <code>kinds</code> record) we would not expect to see the <code>loans</code> record in the relationships. Instead we will see something like this...
@@ -110,20 +113,34 @@
         "relationships": {
             "loans": {
                 "meta": {
-                    "message": "Related data has been excluded. Read more here ..."
+                    "message": "Related data has been excluded. Use the links provided below. Read more here ..."
+                },
+                "links": {
+                    "related": "{{$api_url}}/kinds/2-2/loans",
+                    "self": "{{$api_url}}/kinds/2-2/relationships/loans"
                 }
             },
-            ...		
+            ...
 				</code>
 			</pre>
-				
-			
-			
+
+            <p>
+            Going to the link in <code>links.related</code> will return the related data resource(s). For example, going to <code>{{$api_url}}/kinds/2-2/loans</code> will return the following payload:
+            </p>
+
+			@include('api-docs.resources.loans.blade.kind-many-related')
+
+            <p>
+            On the other hand, going to the link in <code>links.self</code> will <b>only return the ID</b>(s) of the related data resource(s). <br>For example, going to <code>{{$api_url}}/kinds/2-2/relationships/loans</code> will return the following payload:
+            </p>
+
+			@include('api-docs.resources.loans.blade.kind-many-self')
+
 			<h3>Relationship Update Strategies</h3>
 			<p>
 			When updating (patching) a resource, a strategy can be nominated to control how each relationship is updated. The 3 strategies are <code>attach</code>, <code>detach</code> or <code>replace</code>. If a strategy is not nominated, the <code>attach</code> strategy will be used by default. This functionality is a deviation from the json:api spec. It has been implemented for pragmatic purposes.
 			</p>
-			
+
 			<h4>Attach</h4>
 			<p class="my-4">
 				Adds the payload records to the existing relationship. Does not affect any existing records in the relationship.
@@ -145,7 +162,7 @@
     }
 }
 
-// PATCH request data 
+// PATCH request data
 
 "relationships": {
     "users": {
@@ -156,7 +173,7 @@
             }
         ],
         “meta”: {
-            “strategy”: “attach”  
+            “strategy”: “attach”
         }
     }
 }
@@ -178,10 +195,10 @@
       }
 }
 </code></pre>
-			
+
 			<h4>Detach</h4>
 			<p class="my-4">
-				Detaches the payload records from the relationship (if they exist).	
+				Detaches the payload records from the relationship (if they exist).
 			</p>
 			<p class="my-4">
 				Example using the <code>detach</code> strategy:
@@ -204,7 +221,7 @@
     }
 }
 
-// PATCH request data 
+// PATCH request data
 
 "relationships": {
     "users": {
@@ -215,7 +232,7 @@
             }
         ],
         “meta”: {
-            “strategy”: “detach”  
+            “strategy”: “detach”
         }
     }
 }
@@ -233,7 +250,7 @@
       }
 }
 </code></pre>
-			
+
 			<h4>Replace</h4>
 			<p class="my-4">
 				Clears all existing records in the relationship and replaces with the payload record. This can also be used to clear all records by using an empty array for data.
@@ -259,7 +276,7 @@
     }
 }
 
-// PATCH request data 
+// PATCH request data
 
 "relationships": {
     "users": {
@@ -270,7 +287,7 @@
             }
         ],
         “meta”: {
-            “strategy”: “replace”  
+            “strategy”: “replace”
         }
     }
 }
@@ -288,7 +305,7 @@
       }
 }
 </code></pre>
-			
+
 			<h4>Default</h4>
 			<p class="my-4">
 				When the strategy is not defined, the API will default to the <code>attach</code> strategy.
@@ -310,7 +327,7 @@
     }
 }
 
-// PATCH request data 
+// PATCH request data
 
 "relationships": {
     "users": {
@@ -371,7 +388,7 @@
     }
 }
 
-// PATCH request data 
+// PATCH request data
 
 "relationships": {
     "users": {
@@ -424,14 +441,9 @@
 }
 </code></pre>
 
-	
+
 	</div>
-	  
+
 
 
 </div>
-
-	 
-
-
-	 

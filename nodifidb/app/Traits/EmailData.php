@@ -67,7 +67,7 @@ trait EmailData
             'user-details' => $user_details,
             'token' => $data->token,
             'reset-url' => $data->url,
-            'tenant' => explode(".", tenant()->domains[0])[0],
+            'tenant' => getCurrentTenant(),
         ];
 
         return $data;
@@ -109,7 +109,7 @@ trait EmailData
 	        'token' => $token,
             'guid' => $application->guid,
             'url' => $url,
-            'tenant' => explode(".", tenant()->domains[0])[0],
+            'tenant' => getCurrentTenant(),
             'applicant-details' => [
                         'email' =>  $user->email,
                         'username' =>  $user->username
@@ -121,25 +121,34 @@ trait EmailData
 
     public function getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson)
     {
-        $centralDomain = config('app.env') == "production" ? 'nodifi' : '1nodifi';
-
         $applicantName = $applicantPerson ?
                         "$applicantPerson->first_name $applicantPerson->middle_name $applicantPerson->last_name" :
                         'Guest User';
 
-        $tenant = explode(".", tenant()->domains[0])[0];
+        $nodifiCloudUrl = getNodifiCloudUrl();
         $group = $application->group()->first();
         $slug = $group->slug;
 
         return [
-            'tenant'    => $tenant,
+            'tenant'    => getCurrentTenant(),
             'applicant' => [
                 'name'     => $applicantName,
                 'username' => $applicant->username ?? 'N/A',
                 'email'    => $applicant->email ?? 'N/A',
             ],
-            'url' => "https://$tenant.$centralDomain.cloud/$slug/applications/invite-completed-landing?app=".$application->guid,
+            'url' => "https://$nodifiCloudUrl/$slug/applications/invite-completed-landing?app=".$application->guid,
         ];
+    }
+    
+    public function getErrorFileNoteBody($data)
+    {
+        return [
+            'file-note-body' => $data->Body__c,
+            'sf-lead-id' => $data->Lead__c,
+            'application-id' => $data->Application_Id,
+            'tenant' => explode(".", tenant()->domains[0])[0],
+        ];
+        
     }
 }
 

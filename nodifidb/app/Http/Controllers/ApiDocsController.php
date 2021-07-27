@@ -17,6 +17,7 @@ class ApiDocsController extends Controller
 	private static $RESOURCES;
 	private static $PICKLIST;
 	private static $PICKLIST_MAPPING;
+	private static $SERVICES_FIELDS;
 
 	public function __construct()
 	{
@@ -25,6 +26,7 @@ class ApiDocsController extends Controller
 		self::$RESOURCES        = config('api.docs.resources');
 		self::$PICKLIST         = config('values');
 		self::$PICKLIST_MAPPING = config('api.docs.picklist-mapping');
+		self::$SERVICES_FIELDS  = config('api.docs.services-fields');
 	}
 
      /**
@@ -328,8 +330,9 @@ class ApiDocsController extends Controller
 	    // notes we should include some sort of mapping as to what fields use these values
 
 	    return [
-			'mapping' => self::$PICKLIST_MAPPING,
-			'picklist' => self::$PICKLIST
+			'mapping' 		  => self::$PICKLIST_MAPPING,
+			'picklist' 		  => self::$PICKLIST,
+			'services-fields' => self::$SERVICES_FIELDS,
 		];
 	}
 

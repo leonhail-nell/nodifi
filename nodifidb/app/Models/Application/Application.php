@@ -820,4 +820,37 @@ class Application extends Model
     {
         return 'applications.created';
     }
+
+    public function getChannel()
+    {
+        $domain = tenant()->domains;
+        $tenant = explode('.', array_pop($domain))[0];
+
+        switch ($tenant) {
+            case 'onlineloans':
+                return 'OLOANS';
+                break;
+            case 'loanmarket':
+                return 'LMAF';
+                break;
+            default:
+                return 'NODIFI';
+                break;
+        }
+    }
+
+    public function getPartition()
+    {
+        $domain = tenant()->domains;
+        $tenant = explode('.', array_pop($domain))[0];
+
+        switch ($tenant) {
+            case 'onlineloans':
+                return 'Positive';
+                break;
+            default:
+                return 'Nodifi';
+                break;
+        }
+    }
 }
