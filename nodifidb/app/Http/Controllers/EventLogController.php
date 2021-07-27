@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Application\Application;
-use Illuminate\Http\Request;
 use App\Models\Application\EventLog;
 use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
@@ -12,57 +11,61 @@ use App\Models\Application\Bid;
 use App\User;
 
 use Illuminate\Support\Facades\Auth;
+use Laravel\Passport\Passport;
 
 class EventLogController extends Controller
 {
-    /**
-     * Show the profile for the given user.
-     * $class is the $event object
-     * @return View
-     */
-    public function create($event, $eventName)
+    private $eventName;
+
+    public function create($event, $eventName, $data = [])
     {
+        $this->eventName = $eventName;
+
         switch ($eventName) {
 
             case Application::createdEvent():
             case Application::inviteEvent():
             case Bid::generatedPdfEvent():
 
-                $this->store($eventName, $event->application);
+                $this->store([ 'application' => $event->application ]);
                 break;
 
             case FlowStatus::createdEvent():
             case FlowStatus::completedEvent():
 
-                $flowStatus = $event->flowStatus;
+                $flowStatus  = $event->flowStatus;
                 $application = $flowStatus->application;
-                $flow = $flowStatus->flow;
+                $flow        = $flowStatus->flow;
 
-                $this->store($eventName, $application, $flow);
+                $this->store([ 'application' => $application, 'flow' => $flow ]);
+
                 break;
 
             case Lead::createdEvent():
 
-                $lead = $event->lead;
+                $lead        = $event->lead;
                 $application = $lead->application;
 
-                $this->store($eventName, $application);
+                $this->store([ 'application' => $application ]);
+
                 break;
 
             case User::loggedInEvent():
 
-                $this->store($eventName, null, null, $event);
+                $this->store([ 'user' => $event, 'client' => $data['client'] ]);
+
                 break;
 
             default:
 
-                $this->store($eventName);
+                $this->store();
+
                 break;
         }
 
     }
 
-    public function store($eventName, $application = null, $flow = null, $user = null)
+    public function store($data = [])
     {
 /*
         \Log::info('LISTEN store event_log',
@@ -72,8 +75,11 @@ class EventLogController extends Controller
         'user '. $user
         ]);
 */
+        $application = $data['application'] ?? null;
+        $flow        = $data['flow'] ?? null;
+        $user        = $data['user'] ?? null;
 
-        $events = Event::where('name', $eventName)->first();
+        $events = Event::where('name', $this->eventName)->first();
 
         $eventLogs = new EventLog;
 
@@ -104,6 +110,12 @@ class EventLogController extends Controller
         if (!empty($flow)) {
             $flow->eventLogs()->save($eventLogs);
         }
+
+        // client
+        $client = $data['client'] ?? getMiddlewareData('AuthToken', 'auth.client');
+
+        $client = Passport::client()->find($client);
+        $eventLogs->client()->associate($client);
 
         $eventLogs->save();
 

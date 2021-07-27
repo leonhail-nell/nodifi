@@ -8,7 +8,7 @@ return [
 	'version' => $version,
 
 	'messages' => [
-		'excluded-related' => 'Related data has been excluded. Read more here: ',
+		'relationship-data-excluded' => 'Relationship data has been excluded. Use the links provided below. Read more here: {docs_path}/resources#relationship-data__excluded',
 		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 
@@ -219,7 +219,7 @@ return [
 				'heading' => "Validation",
 				'items'   => [
 					[
-						'label' => "Values",
+						'label' => "Enums",
 						'url'   => "values",
 					],
 				]
@@ -500,5 +500,21 @@ return [
 				'relationship' => 'relationships',
 			],
 		],
+		
+		'services-fields' => [
+			'Quote' => [
+				'loan_product' 						  => 'loan_products',
+				'term_requested'  					  => 'preferred_loan_terms',
+				'payment_terms' 				   	  => 'payment_terms',
+				'residential_status' 				  => 'residential_situations',
+				'employment_type' 					  => 'employment_job_statuses',
+				'credit_history'					  => 'credit_statuses',
+				'business_income_verification_method' => 'income_verification_methods',
+				'asset_type' 						  => 'asset_types',
+				'sub_asset_type' 					  => 'sub_asset_types',
+				'vendor_type' 						  => 'sale_types',
+				'vehicle_condition' 				  => 'conditions'
+			]
+		]
 	],
 ];

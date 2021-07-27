@@ -18,6 +18,8 @@ class NodifiServicesController extends Controller
         'AppConvertService',
         'EquifaxService',
         'InviteApplicantService',
+        'SalesforceLeadToLeadService',
+        'SalesforceLeadToCaseService',
     ];
 
     public function run(Request $request, $serviceName)

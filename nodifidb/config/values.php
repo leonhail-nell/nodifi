@@ -630,4 +630,57 @@ return [
         'Tick n Flick',
         'Scenario'
     ],
+    'loan_products' => [
+        'Consumer Asset',
+        'Commercial Asset'
+    ],
+    'preferred_loan_terms' => [
+        '12',
+        '24',
+        '36',
+        '48',
+        '60',
+        '72',
+        '84'
+    ],
+    'payment_terms' => [
+        'In Arrears',
+        'In Advance'
+    ],
+    'asset_types' => [
+        'Motor Vehicle',
+        'Leisure Goods',
+        'Heavy Vehicles',
+        'Agricultural Machinery',
+        'Yellow Goods',
+        'Other Equipment'
+    ],
+    'sub_asset_types' => [
+        'Boat (Moared)',
+        'Boat (Trailered)',
+        'Camper Trailer',
+        'Caravan',
+        'Horse Float',
+        'Jetski',
+        'Light Trailer',
+        'Marine Engine',
+        'Motorbike (Road Registered)',
+        'Motorhome',
+        'Trail Bike (Unregistered)',
+        'Bus',
+        'Crane',
+        'Prime Mover',
+        'Rigid Truck (> 4.5t)',
+        'Trailer (Truck)',
+        'Agricultural Machinery',
+        'Yellow Goods',
+        'Computer Hardware',
+        'Industrial Plant (Lathes etc)',
+        'Material Handling (Fork Lifts etc)',
+        'Medical Equipment',
+        'Office Equipment (Copiers etc)',
+        'Other (Not Listed)',
+        'POS Systems',
+        'Solar Equipment'
+    ]
 ];
