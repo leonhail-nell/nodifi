@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\Users;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAuthorizer;
 
 class Authorizer extends BaseAuthorizer
@@ -12,7 +13,7 @@ class Authorizer extends BaseAuthorizer
      * note:
      * * overwrote the parent's function to be able to check record level
      */
-    protected function hasRecordPermission($record, $action, $resource)
+    protected function hasRecordPermission($user, $action, $resource)
     {
         if ($this->checkPermissions($action, $resource, 'all')) {
             return $this->accessible();
@@ -20,19 +21,14 @@ class Authorizer extends BaseAuthorizer
 
         if ($this->checkPermissions($action, $resource, 'organisation'))
         {
-            // todo: update logic. Only Temporary Accessible.
-            return $this->accessible();
-        }
-
-        if ($this->checkPermissions($action, $resource, 'group'))
-        {
-            // todo: update logic. Only Temporary Accessible.
-            return $this->accessible();
+            if ( $this->authUser->organisation->users->find($user) ) {
+                return $this->accessible();
+            }
         }
 
         if ($this->checkPermissions($action, $resource, 'own'))
         {
-            $user = $record->id;
+            $user = $user->id;
 
             if ($this->authUser->id == $user) {
                 return $this->accessible();
