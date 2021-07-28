@@ -49,30 +49,26 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function sendUsersApplicantInviteToEditEmail($event)
     {
-
         $user = $event->user;
-
+        $tenant = ucwords(getCurrentTenant());
 		$to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
 
         $emailData = [
-            'to' => $to,
-            'bcc' => config('mail.bcc.web_support.address'),
-            'subject' => "Welcome to " . getCurrentTenant(),
-            'body' =>  $this->getInviteApplicantEmailBody($event),
+            'to'       => $to,
+            'bcc'      => config('mail.bcc.web_support.address'),
+            'subject'  => "Welcome to $tenant",
+            'body'     =>  $this->getInviteApplicantEmailBody($event),
             'template' => 'emails/templates/users/applicant/invite-to-edit',
         ];
 
         $email = new EmailController((object) $emailData);
         $email->sendMail();
 
-
-
-        Log::info('LISTEN sendUsersApplicantInviteToEditEmail' , [
-        	'sent to: '.$to,
-        	'user: '. $event->user->username,
-        	'email: '. $event->user->email
-        	]);
-
+        Log::info('LISTEN sendUsersApplicantInviteToEditEmail', [
+        	"sent to: $to",
+        	"user: {$event->user->username}",
+        	"email: {$event->user->email}",
+        ]);
     }
 
     public function sendUsersStaffFlowCompletedByApplicantEmail($event) {
@@ -97,7 +93,6 @@ class EmailEventSubscriber implements ShouldQueue
         $recipients = $recipients->pluck('email')->toArray();
 
         foreach($recipients as $recipient) {
-
 
             $emailData = [
                 'to' => $recipient,

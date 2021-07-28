@@ -18,10 +18,14 @@ class MappingService extends Service
         $paramValue = explode(",",$this->paramValue());
         $mapping_ids = str_replace(['[',']'],'',$paramValue);
 
-        $sub = $application->sub;
-        if(isset($sub->sf_lead)){
+        $flowStatus = $application->getMostRecentFlowStatus();
+
+        if($flowStatus->completed == 1){
+
             $this->map($application, $mapping_ids);
+
         } else {
+            
             abort(400, "Mapping Service cannot be run as the Application has not yet completed.");
         }
 

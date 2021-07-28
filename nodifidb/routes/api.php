@@ -214,7 +214,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('quote');
                     $relation->hasMany('mapping-results');
                     $relation->hasMany('file-notes');
-                })->middleware('generate.bid', 'invite.applicant');
+                });
 
 
                 $api->resource('loans')->relationships(function ($relation) {

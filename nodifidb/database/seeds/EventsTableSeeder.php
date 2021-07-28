@@ -16,7 +16,7 @@ class EventsTableSeeder extends Seeder
     public function run()
     {
 
-        // truncate the organisations table
+        // truncate the events table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         DB::table(Resources::getTable('events'))->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
@@ -56,7 +56,15 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 5,
-                'name' => $this->resource('applications')::createdEvent(), // note: single of source truth.
+                'name' => $this->resource('applications')::createdEvent(), // note: single source of truth.
+            ],
+            [
+                'id'   => 6,
+                'name' => $this->resource('bids')::generatedPdfEvent()
+            ],
+            [
+                'id'   => 7,
+                'name' => $this->resource('applications')::inviteEvent(),
             ],
         );
     }

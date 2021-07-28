@@ -45,8 +45,8 @@ abstract class BaseSchema extends SchemaProvider
             $relationshipsConfig = config('json-api-v1.schema.relationships');
 
             // * Add links
-            $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
             $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $relationshipsConfig['show_related'];
+            $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
         }
 
         return $relationships;
@@ -57,21 +57,26 @@ abstract class BaseSchema extends SchemaProvider
         return config('json-api-v1.schema.resource.links') ? parent::getResourceLinks($resource) : null;
     }
 
-    protected function getMessage($type)
+    protected function getMessages()
     {
-        $message = config("api.messages.$type");
+        $messages = config('api.messages');
 
-        // additional messages formats
-        switch ($type)
-        {
-            case 'excluded-related':
-                $docsPath = config('api.docs.path');
-                $message .= URL::to("$docsPath/relationships#reference-data-operational-data");
-            break;
+        foreach($messages as $name => $message) {
 
-            default: break;
+            // additional messages formats
+            switch ($name)
+            {
+                case 'relationship-data-excluded':
+                    $docsPath = URL::to(config('api.docs.path'));
+                    $message = str_replace('{docs_path}', $docsPath, $message);
+                break;
+
+                default: break;
+            }
+
+            $messages[$name] = $message;
         }
 
-        return $message;
+        return $messages;
     }
 }
