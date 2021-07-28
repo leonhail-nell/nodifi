@@ -65,12 +65,12 @@ class FlowCompleted implements ShouldQueue
 
         $this->sub = $application->sub;
 
-        $mapping_ids = (strpos($this->flow->slug, 'flow-5') !== false) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2'];
+        $mapping_ids = (strpos($this->flow->slug, 'flow-') !== false) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2'];
         $mappinggService = new MappingService([$application, $mapping_ids]);
         $mappinggService->runProcess();
 
         $mappingResults = $this->application->mappingResults()->get();
-        $application_id = (strpos($this->flow->slug, 'flow-5') !== false) ? $this->application->id : null;
+        $application_id = (strpos($this->flow->slug, 'flow-') !== false) ? $this->application->id : null;
 
         foreach ($mappingResults as $result) {
             if($result->mapping_id == "1-1"){

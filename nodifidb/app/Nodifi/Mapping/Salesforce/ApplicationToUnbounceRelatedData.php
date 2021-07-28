@@ -28,6 +28,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
         'RoleAddressList',
         'PurchaseList',
         'OpportunityList',
+        'IncomeList'
     ];
     
     public function __construct($app_id)
@@ -82,6 +83,11 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
 
                 case "purchaseList":
                     $listData = $lists->getList($purchase_list);
+                    break;
+
+                case "incomeList":
+                    $income_list = $lists->getList($role_list);
+                    array_push($finalJSONList, ["$className" => array_values(DataHelpers::removeItemByKeyFromArray('relationships', $income_list))]);
                     break;
                     
                 default:

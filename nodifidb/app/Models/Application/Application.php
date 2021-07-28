@@ -835,4 +835,11 @@ class Application extends Model
                 break;
         }
     }
+
+    public function getMostRecentFlowStatus()
+    {
+        $flowStatus = $this->flowstatuses;
+        return $flowStatus->sortByDesc('created_at')->first();
+    }
+
 }
