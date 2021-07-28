@@ -31,11 +31,9 @@ class InviteApplicantService extends Service
 
         $user = $this->getUser($email, $firstName, $lastName, $application->creator->organisation);
 
-        if ($application->users()->find($user)) {
-            abort(400, "Cannot invite user [$email] to Application [$application->id]. Already a user of the app.");
+        if ( is_null($application->users()->find($user)) ) {
+            $application->users()->save($user);
         }
-
-        $application->users()->save($user);
 
         event(new Invited($user, $application, $urlRedirect));
 
