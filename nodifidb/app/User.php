@@ -136,13 +136,6 @@ class User extends Authenticatable
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
-    public function hasRole($names)
-    {
-        $names = is_array($names) ? $names : array($names);
-
-        return $this->roles()->whereIn('name', $names)->exists();
-    }
-
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
@@ -161,6 +154,12 @@ class User extends Authenticatable
     public function forgotPasswordEvent()
     {
         return 'users.forgotPassword';
+    }
+
+    public function hasRole($names) {
+        $names = is_array($names) ? $names : array($names);
+
+        return $this->roles()->where('active', 1)->whereIn('name', $names)->exists();
     }
 
     public function hasRoles(Array $roles) {

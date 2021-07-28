@@ -73,7 +73,7 @@ class Adapter extends BaseAdapter
 
         $roles = Resources::getClass('roles');
 
-        $assigners = $authUser ? $authUser->roles()->pluck('id')->toArray() : [];
+        $assigners = $authUser ? $authUser->roles()->where('active', 1)->pluck('id')->toArray() : [];
         $assigners[] = '6-1'; //  add base assignables
 
         foreach($assignees as $data)
