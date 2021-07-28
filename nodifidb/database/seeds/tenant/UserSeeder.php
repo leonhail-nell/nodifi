@@ -45,6 +45,7 @@ class UserSeeder extends Seeder
 
 			$this->addSetting($user, $data['user_settings'] ?? null);
 			$this->addRole($user, $data['roles'] ?? null);
+			$this->addGroups($user, $data['groups'] ?? null);
 
 			// Log::debug('user: '.print_r($user->toArray(), true));
 		}
@@ -63,6 +64,13 @@ class UserSeeder extends Seeder
 		if (is_null($roles)) return;
 
 		$user->roles()->sync($roles);
+	}
+
+	private function addGroups($user, $groups)
+	{
+		if (is_null($groups)) return;
+
+		$user->groups()->sync($groups);
 	}
 
 }
