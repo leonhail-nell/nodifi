@@ -215,7 +215,7 @@ class RolesTableSeeder extends Seeder
 
     private function organisation($type = '') {
 
-        $permissions = $this->permissions::search('read', 'organisation', 'users');
+        $permissions = $this->ids($this->permissions::search('read', 'organisation', 'users'));
 
         return array_merge($permissions, $this->higherPermissions($type, 'organisation'));
     }
