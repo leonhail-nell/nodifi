@@ -45,8 +45,7 @@ class IncomeList
 
                         $flowStatus = $application->getMostRecentFlowStatus();
                         $flow = $flowStatus->flow;
-
-                        $kind           = $relationships['kind']['data']['id'];
+    
                         $accounts       = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                         $type = !empty($relationships['businesses']['data']) ? 'businesses' : 'people';
@@ -61,6 +60,7 @@ class IncomeList
 
                             if ($attributes['income-situation'] != 'Previous') {
 
+                                $kind = $relationships['kind']['data']['id']; 
                                 $list = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
 
                                 if ($list != null)
@@ -72,6 +72,7 @@ class IncomeList
 
                         }else{
 
+                                $kind = $relationships['kind']['data']['id'];
                                 $list = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
 
                                 if ($list != null)
