@@ -52,6 +52,12 @@ class Schema extends BaseSchema
                     return $resource->activeTheme;
                 },
             ],
+
+            'organisation' => [
+                self::DATA => function () use ($resource) {
+                    return $resource->organisation;
+                },
+            ],
         ]);
     }
 }

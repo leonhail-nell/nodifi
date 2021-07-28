@@ -46,4 +46,9 @@ class Adapter extends BaseAdapter
     {
         return $this->belongsTo();
     }
+
+    protected function organisation()
+    {
+        return $this->belongsTo();
+    }
 }
