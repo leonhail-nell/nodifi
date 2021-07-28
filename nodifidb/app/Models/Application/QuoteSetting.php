@@ -172,9 +172,7 @@ class QuoteSetting extends Model
         $resourceIds = [-1]; // default, no records
 
         if ($authUser->canRead('organisation', self::TYPE)) {
-
-            $org = $authUser->organisation->id;
-            $users = Resources::getClass('users')::ofOrg($org, true);
+            $users = $authUser->organisation->users->pluck('id')->toArray();
         }
 
         else if ($authUser->canRead('group', self::TYPE)) {
@@ -183,8 +181,7 @@ class QuoteSetting extends Model
             $users = Resources::getClass('users')::ofGroups($groups, true);
         }
 
-        else if ($authUser->canRead('own', self::TYPE))
-        {
+        else if ($authUser->canRead('own', self::TYPE)) {
             $users = [$authUser->id];
         }
 

@@ -193,9 +193,7 @@ class User extends Authenticatable
         $resourceIds = [-1]; // default, no records
 
         if ($authUser->canRead('organisation', self::TYPE)) {
-
-            $org = $authUser->organisation->id;
-            $resourceIds = self::ofOrg($org, true);
+            $resourceIds = $authUser->organisation->users->pluck('id')->toArray();
         }
 
         else if ($authUser->canRead('own', self::TYPE)) {
@@ -203,15 +201,6 @@ class User extends Authenticatable
         }
 
         return $query->whereIn('id', $resourceIds);
-    }
-
-    public function scopeOfOrg($query, $organistion, $idsOnly = false) {
-
-        $result = $query->whereHas('organisation', function($query) use ($organistion) {
-            $query->where('id', $organistion);
-        });
-
-        return $idsOnly ? $result->pluck('id')->toArray() : $result;
     }
 
     public function scopeOfGroups($query, $groups, $idsOnly = false) {
