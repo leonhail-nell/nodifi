@@ -19,13 +19,7 @@ class SchemaHelpers
             $fieldsValues[$name] = self::getCustomFieldFormat($value, $type);
         }
 
-        /**
-         * note:
-         * * if request is being bypassed, do NOT return any attributes
-         */
-        $isBypass = config('auth.bypass');
-
-        return $isBypass ? [] : $fieldsValues;
+        return $fieldsValues;
     }
 
     private static function getCustomFieldFormat($value, $type) {
