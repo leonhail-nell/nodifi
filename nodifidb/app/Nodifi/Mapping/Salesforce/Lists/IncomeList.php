@@ -6,6 +6,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 use Illuminate\Support\Facades\Log;
+use App\Models\Application\Application;
 
 class IncomeList
 {
@@ -27,6 +28,7 @@ class IncomeList
       
         $this->fo_resource = ['assets','expenses','liabilities'];
         $incomes = isset($resources['incomes']) ? $resources['incomes'] : null;
+
         
         if(is_array($incomes)){
 
@@ -35,27 +37,52 @@ class IncomeList
                     $address_id     = "";
                     $relationships  = $income['relationships'];
                     $attributes     = $income['attributes'];
+                    $application = Application::find($relationships['application']['data']['id']);
+
                     if( !empty($relationships['businesses']['data']) || !empty($relationships['people']['data'])) {
-            
+
+                        // * Get the most recent flow of the application. Application can have more flows. This is a temporary solution.
+
+                        $flowStatus = $application->getMostRecentFlowStatus();
+                        $flow = $flowStatus->flow;
+
                         $kind           = $relationships['kind']['data']['id'];
                         $accounts       = array($relationships['businesses']['data'], $relationships['people']['data']);
 
                         $type = !empty($relationships['businesses']['data']) ? 'businesses' : 'people';
-                     
+
                         if (!empty($relationships['address']['data'])) {
                             $address_id  = $relationships['address']['data']['id'];
                         }
-                        
-                        $list = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
-                        
-                        if($list!=null)
-                            $incomeList[$income['id']] = $list;
-                        
-                        $this->count++;
-                        
+
+                        // * If flow is marketing and Income is Previous, then don't map
+
+                        if (strpos($flow->slug, 'flow-') !== false) {
+
+                            if ($attributes['income-situation'] != 'Previous') {
+
+                                $list = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
+
+                                if ($list != null)
+                                    $incomeList[$income['id']] = $list;
+
+                                $this->count++;
+
+                            }
+
+                        }else{
+
+                                $list = $this->getIncomeMapping($attributes, $address_id, $relationships, $kind, $accounts, $type);
+
+                                if ($list != null)
+                                    $incomeList[$income['id']] = $list;
+
+                                $this->count++;
+
+                        }
+
                     }
             }
-
 
             return $incomeList;
             
