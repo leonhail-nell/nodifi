@@ -7,6 +7,8 @@ use App\Http\Helpers\JsonApi\Resources;
 
 class UserSettingStrictRulesValidator extends Validator
 {
+    private $errorMessage = 'Error in Validation';
+
     // - NOT USED
     public function validate($record, $rule): bool {
        return false;
@@ -18,49 +20,71 @@ class UserSettingStrictRulesValidator extends Validator
         $validation = $rule->data['validation'];
 
         if (method_exists($this, $validation)) {
+
             $this->$validation($attributes, $resource);
-        } else {
+            $this->message = $this->makeMessage($this->passed, $this->errorMessage);
+        }
+        else {
             abort(404, "Error in User-Setting Validation. Validation [$validation] does not exist.");
         }
     }
 
-    protected function userMustHaveOrgIfB2B($attributes, $resource) {
+    private function getOwnerAndB2b($attributes, $resource) {
 
-        $isB2B = array_key_exists('b2b', $attributes) && $attributes['b2b'] === 1;
-        $checkOwnerRelationship = function($owner) {
+        $getOwnerFromRequest = function($resource) {
 
-            list($type, $id) = collect($owner)->first();
+            $owner = $resource->relationships('owner');
 
-            if ($type == 'users') {
+            if (empty($owner)) return null;
 
-                $user = Resources::getClass($type)::find($id);
-                $this->passed = $user->organisation()->exists();
-            }
+            list($type, $id) = collect()->first();
+
+            return Resources::getClass($type)::find($id);
         };
 
-        // * A B2B user-setting can be created and related to a user who's related to an organisation
-        if ($resource->requestMethod() == 'create' && $isB2B && $owner = $resource->relationships('owner')) {
+        switch ($resource->requestMethod()) {
 
-            $checkOwnerRelationship($owner);
-        }
-        // * A user's user-setting can be changed to b2b IF he is related to an organisation
-        else if ($resource->requestMethod() == 'update' && $isB2B) {
+            case 'create':
+                $b2b   = $attributes['b2b'] ?? null;
+                $owner = $getOwnerFromRequest($resource);
+                break;
 
-            $userSetting = $resource->record();
-
-            $owner = $userSetting->owner;
-
-            if ($owner && is_a($userSetting->owner()->first(), \App\User::class)) {
-
-                $user = $userSetting->owner()->first();
-                $this->passed = $user->organisation()->exists();
-            }
-            else if ($owner = $resource->relationships('owner')) {
-
-                $checkOwnerRelationship($owner);
-            }
+            case 'update':
+                $userSetting = $resource->record();
+                $b2b         = $attributes['b2b'] ?? $userSetting->b2b;
+                $owner       = $getOwnerFromRequest($resource) ?? $userSetting->owner;
+                break;
         }
 
-        $this->message = $this->makeMessage($this->passed, "A B2B user (via user-setting) must always have an organistion.");
+        return [ $owner, $b2b ];
+    }
+
+    protected function b2bUserMustHaveOrg($attributes, $resource) {
+
+        list($owner, $b2b) = $this->getOwnerAndB2b($attributes, $resource);
+
+        if ( $owner && is_a($owner, \App\User::class) && $b2b === 1 ) {
+
+            $this->errorMessage = "A B2B user MUST BELONG to an organisation.";
+
+            $this->passed = $owner->organisation->exists();
+        }
+    }
+
+    protected function b2cUserShouldNotHaveOrgAndOrgs($attributes, $resource) {
+
+        list($owner, $b2b) = $this->getOwnerAndB2b($attributes, $resource);
+
+        if ( $owner && is_a($owner, \App\User::class) && $b2b === 0 ) {
+
+            if ($owner->organisation()->exists()) {
+                $this->errorMessage = "A B2C user SHOULD NOT BELONG to an organisation.";
+            }
+            else if ($owner->groups()->exists()) {
+                $this->errorMessage = "A B2C user SHOULD NOT BELONG to any groups.";
+            }
+
+            $this->passed = $owner->organisation()->doesntExist() && $owner->groups()->doesntExist();
+        }
     }
 }

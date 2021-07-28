@@ -8,11 +8,19 @@ return array(
         'resource' => $resource,
         'active' => 1,
         'strict' => 1,
-        'level' => 'field',
-        'field_id' => '42-2', // b2b
+        'level' => 'record',
         'validator' => 'UserSettingStrictRules',
         'data' => [
-            'validation' => 'userMustHaveOrgIfB2B',
+            'validation' => 'b2bUserMustHaveOrg',
+        ],
+        'id' => '2',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserSettingStrictRules',
+        'data' => [
+            'validation' => 'b2cUserShouldNotHaveOrgAndOrgs',
         ],
     ],
 );
