@@ -146,5 +146,10 @@ return array(
         'id'          => '29',
         'active'      => 1,
         'name'        => 'vendor_phone',
+    ],
+    [
+        'id'          => '30',
+        'active'      => 1,
+        'name'        => 'purchase_known',
     ]
 );

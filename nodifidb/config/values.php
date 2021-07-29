@@ -606,6 +606,11 @@ return [
         'Renter - Agent',
         'Renter - Private'
     ],
+    'residential_categories' => [
+        'Renting',
+        'Owner Occupied',
+        'Other'
+    ],
     'application_types' => [
         'Consumer - Individual',
         'Consumer - Individual - Non Borrowing Spouse',
