@@ -41,6 +41,10 @@ class Adapter extends BaseAdapter
         $this->checkRoles($relationships['roles'] ?? null);
     }
 
+    protected function created($user, $resource) {
+        event(new \App\Events\User\Registered($user));
+    }
+
     protected function updating($user, ResourceObject $resource)
     {
         if (isset($resource['password'])) {

@@ -13,37 +13,37 @@ class Schema extends BaseSchema
         return $this->formatRelationships([
             'created-applications' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->createdApplications;
+                    return $resource->createdApplications()->get();
                 },
             ],
             'applications' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->applications;
+                    return $resource->applications()->get();
                 },
             ],
             'roles' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->roles;
+                    return $resource->roles()->get();
                 },
             ],
             'groups' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->groups;
+                    return $resource->groups()->get();
                 },
             ],
             'organisation' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->organisation;
+                    return $resource->organisation()->first();
                 },
             ],
             'user-setting' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->userSetting;
+                    return $resource->userSetting()->first();
                 },
             ],
             'quote-settings' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->quoteSettings;
+                    return $resource->quoteSettings()->get();
                 },
             ],
         ]);

@@ -63,7 +63,6 @@ class User extends Authenticatable
 
     //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
     protected $dispatchesEvents = [
-        'created' => Registered::class,
         'saved'   => Saved::class,
     ];
 

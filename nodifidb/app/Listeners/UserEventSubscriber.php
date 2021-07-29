@@ -28,6 +28,8 @@ class UserEventSubscriber
     {
         $user = $event->user;
 
+        if ($user->roles->find('5-1')) return; // a registered user role was provided in the api request
+
         // default
         $registeredRole = '5-1';
 
@@ -37,6 +39,8 @@ class UserEventSubscriber
     public function addDefaultSetting($event)
     {
         $user = $event->user;
+
+        if ($user->userSetting) return; // a user-setting record was provided in api request
 
         // default
         $setting = [
