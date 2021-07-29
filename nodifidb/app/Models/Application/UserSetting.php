@@ -27,6 +27,16 @@ class UserSetting extends Model
         'b2b'                              => 'integer'
     ];
 
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array
+     */
+    protected $attributes = [
+        'bid' => 0,
+        'b2b' => 0,
+    ];
+
     static $excludeFromSchemaAttributes = [
         'settingable_type'
     ];
