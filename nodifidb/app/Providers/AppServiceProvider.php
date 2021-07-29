@@ -13,6 +13,8 @@ use Illuminate\Queue\Events\JobFailed;
 use Mail;
 use Queue;
 
+use App\Http\Controllers\EmailController;
+
 class AppServiceProvider extends ServiceProvider
 {
 	CONST MODEL_PATH_WINDOWS = 'App\Models\Models.php';
@@ -56,25 +58,28 @@ class AppServiceProvider extends ServiceProvider
             
             $job_id = $event->job->getJobId();
             $tenant = explode(".", tenant()->domains[0])[0];
-            Mail::send('emails.templates.bits.queue-failing', [
-                'job_id' => $job_id,
-                'tenant' => $tenant],
-                function ($m) use ($job_id)
-                {
-                    $m->to([
-                        config('mail.to.sales_support')[0]['address'],
-                        config('mail.to.salesforce_support')[0]['address']
-                    ], 'Queue');
-
-                    $m->cc(config('mail.bcc.web_support.address'));
-                   
-                    $m->from([
-                        config('mail.to.sales_support')[0]['address'],
-                        config('mail.to.salesforce_support')[0]['address']
-                    ], "Tech Support");
-                    $m->subject('Queue Failing');
-                }
-            );
+            $env = ucfirst(config('app.env'));
+            $to = [
+                config('mail.to.sales_support')[0]['address'],
+                config('mail.to.salesforce_support')[0]['address']
+            ];
+            
+            $cc = config('mail.bcc.web_support.address');
+            
+            $emailData = [
+                'to' => $to,
+                'cc' => $cc,
+                'subject' => $env." - Queue Failing",
+                'body' =>  [
+                    'job_id' => $job_id,
+                    'tenant' => $tenant
+                ],
+                'template' => 'emails.templates.bits.queue-failing'
+            ];
+            
+            $email = new EmailController((object) $emailData);
+            $email->sendMail();
+            
         });
 
         // Shows an HTML 404 page, rather than the tenancy package's textual
