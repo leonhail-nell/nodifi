@@ -350,7 +350,7 @@ class SalesforceDataController extends Controller
             'object' => 'Relationship__c',
             'fields_list' => self::getBrokerContactFieldList(),
             'conditions' => [
-                "Active__c = true",
+                "NV2_Active__c = true",
                 "Contact_Email1__c='$email'"
             ],
         );
