@@ -343,15 +343,18 @@ class SalesforceDataController extends Controller
             ];
     }
 
-    public static function fetchBrokerContactById($email)
+    public static function fetchBrokerContactById($username)
     {
+        // * strip username then get the Rel Id
+        $id = substr($username, strpos($username, ".") + 1);
+        $relationshipId = 'rel-' . $id;
 
         $query_input_data = array(
             'object' => 'Relationship__c',
             'fields_list' => self::getBrokerContactFieldList(),
             'conditions' => [
-                "NV2_Active__c = true",
-                "Contact_Email1__c='$email'"
+                //"NV2_Active__c = true",
+                "Name='$relationshipId'"
             ],
         );
 

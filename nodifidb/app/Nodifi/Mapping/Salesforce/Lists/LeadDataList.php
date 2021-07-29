@@ -98,11 +98,11 @@ class LeadDataList
         if (!empty($application)) {
 
             if (!empty($application->creator()->first())) {
-                $intoducer_email = $application->creator()->first()->email;
+                $intoducer_username = $application->creator()->first()->username;
                 // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
 
-                if ($intoducer_email != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_email);
+                if ($intoducer_username != null) {
+                    $introducer = Helpers::getIntroducer($intoducer_username);
 
                     if (is_array($introducer)) {
                         $lead_data += $introducer;
