@@ -52,10 +52,10 @@ class LeadToCaseData extends ApplicationData
         if (!empty($application)) {
 
             if (!empty($application->creator()->first())) {
-                $intoducer_email = $application->creator()->first()->email;
+                $intoducer_username = $application->creator()->first()->username;
 
-                if ($intoducer_email != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_email, false, 'Case');
+                if ($intoducer_username != null) {
+                    $introducer = Helpers::getIntroducer($intoducer_username, false, 'Case');
 
                     if (is_array($introducer)) {
                         $finalJSONList += $introducer;
