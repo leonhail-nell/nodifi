@@ -173,4 +173,40 @@ return array(
             ]
         ]
     ],
+    [
+        "id" => "14",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-6", // residential_category
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "15",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-6", // residential_category
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.residential_categories'))
+        ]
+    ],
+    [
+        "id" => "16",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-6", // residential_category
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ]
 );

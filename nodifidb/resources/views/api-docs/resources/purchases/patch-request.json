@@ -3,6 +3,7 @@
         "type": "purchases",
         "id": "1",
         "attributes": {
+            "purchase-known": "Yes",
             "purchase-price": 296800.61,
             "cash-deposit": 164.253,
             "trade-in-amount": 1628911.31,

@@ -478,7 +478,8 @@ return [
 			],
 
 			'Occupancies' => [
-				'residential_situation'        => 'residential_situations'
+				'residential_situation'        => 'residential_situations',
+				'residential_category'		   => 'residential_categories'
 			],
 
 			'People' => [
@@ -492,6 +493,7 @@ return [
 			],
 
 			'Purchases' => [
+				'purchase_known'     => 'boolean',
 				'condition'          => 'conditions',
 				'registration_state' => 'states',
 			],
@@ -500,7 +502,7 @@ return [
 				'relationship' => 'relationships',
 			],
 		],
-		
+
 		'services-fields' => [
 			'Quote' => [
 				'loan_product' 						  => 'loan_products',

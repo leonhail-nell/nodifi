@@ -1545,4 +1545,40 @@ return array(
             "rule" => "nullable"
         ]
     ],
+    [
+        "id" => "111",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-30", // purchase_known
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ],
+    [
+        "id" => "112",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-30", // purchase_known
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ]
+    ],
+    [
+        "id" => "113",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "9-30", // purchase_known
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
+    ]
 );
