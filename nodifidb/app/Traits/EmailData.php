@@ -140,6 +140,16 @@ trait EmailData
         ];
     }
     
+    public static function getErrorPushtoSF($data)
+    {
+        return [
+            'application-id' => $data->record,
+            'sf-error-message' => $data->message,
+            'sf-object' => $data->objectAPI,
+            'tenant' => explode(".", tenant()->domains[0])[0]
+        ];
+    }
+    
     public function getErrorFileNoteBody($data)
     {
         return [
