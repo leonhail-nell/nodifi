@@ -169,7 +169,7 @@ class LeadCompleted implements ShouldQueue
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c'  =>      $lead->finance_for_business_purposes,
-            "Loan_Type__c"                      =>      $lead->loan_type,
+            "Loan_Type__c"                      =>      $lead->loan_type
             "Bypass_Dupecheck__c"               =>      true,
             'Email'                             =>      $lead->person_1_email,
             'FirstName'                         =>      $lead->person_1_first_name,

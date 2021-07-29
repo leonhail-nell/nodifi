@@ -3,12 +3,12 @@
 	
 	<div style="border-radius: 16px; background: #fff; padding: 40px;">
 	
-		<img src="{{ URL::to('/assets/tenant/'.$tenant.'/img/logo.png') }}" style="width:200px; margin-bottom: 26px;">
+		<img src="{{ URL::to('/assets/tenant/'.$body['tenant'].'/img/logo.png') }}" style="width:200px; margin-bottom: 26px;">
 		
 		<div>
 			<h1 style="margin-bottom: 30px;">Something's broke.</h1>
 			<p> While the queue was processing, a job has failed.</p>
-			<p>Job ID: {{ $job_id }}</p>
+			<p>Job ID: {{ $body['job_id'] }}</p>
 			<p>I retried it 3 times, before giving up.</p>
 			<p>It's now in the failed_jobs table.</p>
 		</div>
