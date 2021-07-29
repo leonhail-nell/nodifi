@@ -114,11 +114,7 @@ class ApplicationToRelatedData extends ApplicationData
                             $key = strtolower(Str::plural(str_replace('List','',$className)));
                             $foLinks[$key] = $listData;
                             
-                            if($className=="incomeList"){
-                            
-                                array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray('relationships',$listData))]);
-                            }
-                            
+                            array_push($finalJSONList,["$className" => array_values(DataHelpers::removeItemByKeyFromArray('relationships',$listData))]);                         
                         
                         } else {
                         
