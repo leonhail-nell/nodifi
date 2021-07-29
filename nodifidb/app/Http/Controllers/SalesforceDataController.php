@@ -10,8 +10,12 @@ use Illuminate\Support\Str;
 
 ini_set("soap.wsdl_cache_enabled", 0);
 
+use App\Traits\EmailData;
+use App\Http\Controllers\EmailController;
+
 class SalesforceDataController extends Controller
 {
+    use EmailData;
 
     public static function insertSalesforceObj($sf_object,$lead_data, $application_id)
     {
@@ -339,15 +343,18 @@ class SalesforceDataController extends Controller
             ];
     }
 
-    public static function fetchBrokerContactById($email)
+    public static function fetchBrokerContactById($username)
     {
+        // * strip username then get the Rel Id
+        $id = substr($username, strpos($username, ".") + 1);
+        $relationshipId = 'rel-' . $id;
 
         $query_input_data = array(
             'object' => 'Relationship__c',
             'fields_list' => self::getBrokerContactFieldList(),
             'conditions' => [
-                "Active__c = true",
-                "Contact_Email1__c='$email'"
+                //"NV2_Active__c = true",
+                "Name='$relationshipId'"
             ],
         );
 
@@ -678,8 +685,11 @@ class SalesforceDataController extends Controller
                 $error = [
                     'record'        =>      $id,
                     'message'       =>      $result[0]->errors[0]->{'message'},
+                    'objectAPI'     =>      $object_api,
                     'statusCode'    =>      $result[0]->errors[0]->{'statusCode'}
                 ];
+                
+                self::sendEmailSFError($error, "Create");
 
                 Log::info('Exception Error: Create Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
                 return $error;
@@ -718,8 +728,11 @@ class SalesforceDataController extends Controller
                 $error = [
                     'record'        =>      $id,
                     'message'       =>      $result[0]->errors[0]->{'message'},
+                    'objectAPI'     =>      $object_api,
                     'statusCode'    =>      $result[0]->errors[0]->{'statusCode'}
                 ];
+                
+                self::sendEmailSFError($error, "Update");
 
                 Log::info('Exception Error: Update Salesforce Data Error (SF Object: ' . $object_api . ')', $error);
                 return $error;
@@ -736,6 +749,31 @@ class SalesforceDataController extends Controller
         }
     }
 
+    public static function sendEmailSFError($error,$action)
+    {
+        $to = [
+            config('mail.to.sales_support')[0]['address'],
+            config('mail.to.salesforce_support')[0]['address']
+        ];
+        $bcc = config('mail.bcc.web_support.address');
+        $env = ucfirst(config('app.env'));
+        
+        if($env == 'Production'){
+            $to = ['chris.sims@positivegroup.com.au','tim.wells@positivegroup.com.au'];
+        } 
+        
+        $emailData = [
+            'to' => $to,
+            'bcc' => $bcc,
+            'subject' => $env." - ".$action." Salesforce Data Error",
+            'body' =>  self::getErrorPushtoSF((object) $error),
+            'template' => 'emails/templates/bits/error-sf-push'
+        ];
+        
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
+    }
+    
     public static function fetchConvertedOpportunity($lead_id)
     {
         $query_input_data = array(

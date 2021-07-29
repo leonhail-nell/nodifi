@@ -799,11 +799,12 @@ class LeadRelatedDataHelpers
         return [$asset_type, $sub_asset_type];
     }
 
-    public static function getIntroducer($email, $isSupport = false, $sf_object = 'Leads')
+    public static function getIntroducer($username, $isSupport = false, $sf_object = 'Leads')
     {
 
+        // $username = "NODI.055576";
         $salesforce = new SalesforceDataController();
-        $broker = $salesforce->fetchBrokerContactById($email);
+        $broker = $salesforce->fetchBrokerContactById($username);
         
         if ($broker != null) {
 

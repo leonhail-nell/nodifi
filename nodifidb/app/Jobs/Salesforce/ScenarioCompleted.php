@@ -183,11 +183,11 @@ class ScenarioCompleted implements ShouldQueue
         if (!empty(self::$application)) {
 
             if (!empty(self::$application->creator()->first())) {
-                $intoducer_email = self::$application->creator()->first()->email;
+                $intoducer_username = self::$application->creator()->first()->username;
                 // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
 
-                if ($intoducer_email != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_email, false, 'Case');
+                if ($intoducer_username != null) {
+                    $introducer = Helpers::getIntroducer($intoducer_username, false, 'Case');
 
                     if (is_array($introducer)) {
                         $finalJSONList += $introducer;
