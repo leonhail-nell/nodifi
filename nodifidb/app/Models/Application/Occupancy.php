@@ -10,6 +10,7 @@ class Occupancy extends Model
         'start_date',
         'end_date',
         'residential_situation',
+        'residential_category',
         'occupancy_situation',
         'estimated_term_in_months',
     ];
@@ -31,6 +32,7 @@ class Occupancy extends Model
         'start_date'                 => 'datetime:Y-m-d',
         'end_date'                   => 'datetime:Y-m-d',
         'residential_situation'      => 'string',
+        'residential_category'       => 'string',
         'occupancy_situation'        => 'string',
         'estimated_term_in_months'   => 'integer',
         'created_at'                 => 'datetime',

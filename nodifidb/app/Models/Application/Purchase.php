@@ -8,6 +8,7 @@ class Purchase extends Model
 {
     protected $fillable = [
         'kind_id',
+        'purchase_known',
         'purchase_price',
         'cash_deposit',
         'trade_in_amount',
@@ -54,6 +55,7 @@ class Purchase extends Model
     protected $casts = [
         'id'                      => 'integer',
         'kind_id'                 => 'string',
+        'purchase_known'          => 'string',
         'purchase_price'          => 'double',
         'cash_deposit'            => 'double',
         'trade_in_amount'         => 'double',
