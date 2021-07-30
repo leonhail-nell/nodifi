@@ -5,14 +5,10 @@ namespace App\Nodifi\ValidationEngine\Validators;
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
 
-/**
- * This validator checks if resource has a particular related record based on the the resource, min and max constraints
- *
- * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
- */
-
 class UserStrictRulesValidator extends Validator
 {
+    private $errorMessage = 'Error in Validation';
+
     // - NOT USED
     public function validate($record, $rule): bool {
        return false;
@@ -24,8 +20,11 @@ class UserStrictRulesValidator extends Validator
         $validation = $rule->data['validation'];
 
         if (method_exists($this, $validation)) {
+
             $this->$validation($attributes, $resource);
-        } else {
+            $this->message = $this->makeMessage($this->passed, $this->errorMessage);
+        }
+        else {
             abort(404, "Error in User Validation. Validation [$validation] does not exist.");
         }
     }
@@ -36,9 +35,8 @@ class UserStrictRulesValidator extends Validator
 
         $activeEmailDoesntExist = Resources::getClass('users')::where([ 'email' => $attributes['email'], 'active' => 1 ])->doesntExist();
 
-        $this->passed = $activeEmailDoesntExist;
-
-        $this->message = $this->makeMessage($this->passed, "Email is already in use.");
+        $this->errorMessage = "Email is already in use.";
+        $this->passed       = $activeEmailDoesntExist;
     }
 
     private function uniqueUsername($attributes) {
@@ -47,12 +45,13 @@ class UserStrictRulesValidator extends Validator
 
         $usernameDoesntExist = Resources::getClass('users')::where('username', $attributes['username'])->doesntExist();
 
-        $this->passed = $usernameDoesntExist;
-
-        $this->message = $this->makeMessage($this->passed, "Username is already in use.");
+        $this->errorMessage = "Username is already in use.";
+        $this->passed       = $usernameDoesntExist;
     }
 
     private function passwordIsRequired($attributes, $resource) {
+
+        $this->errorMessage = "Password is required and must not be empty.";
 
         if ($resource->requestMethod() == 'create') {
             $this->passed = isset($attributes['password']) && !empty($attributes['password']);
@@ -60,33 +59,73 @@ class UserStrictRulesValidator extends Validator
         else if ($resource->requestMethod() == 'update' && array_key_exists('password', $attributes)) {
             $this->passed = !empty($attributes['password']);
         }
-
-        $this->message = $this->makeMessage($this->passed, "Password is required and must not be empty.");
     }
 
     public function orgIsRequiredIfB2B($attributes, $resource) {
 
         $userSetting = $resource->relationships('user-setting');
 
-        if ($userSetting) {
+        if ( empty($userSetting) ) return;
 
-            list($type, $id) = collect($userSetting)->first();
+        list($type, $id) = collect($userSetting)->first();
 
-            $userSetting = Resources::getClass($type)::find($id);
-            $isB2B = $userSetting->b2b === 1;
+        $userSetting = Resources::getClass($type)::find($id);
+        $isB2B = $userSetting->b2b === 1;
 
-            $isRelatingToOrg = !empty($resource->relationships('organisation'));
+        $isRelatingToOrg = !empty($resource->relationships('organisation'));
 
-            if ($resource->requestMethod() == 'create' && $isB2B) {
-                $this->passed = $isRelatingToOrg;
-            }
-            else if ($resource->requestMethod() == 'update' && $isB2B) {
+        // --------------------------------------------------------------------
 
-                $user = $resource->record();
-                $this->passed = $user->organisation()->exists() || $isRelatingToOrg;
-            }
+        $this->errorMessage = "A B2B user MUST HAVE an organistion.";
+
+        if ($resource->requestMethod() == 'create' && $isB2B) {
+            $this->passed = $isRelatingToOrg;
+        }
+        else if ($resource->requestMethod() == 'update' && $isB2B) {
+
+            $user = $resource->record();
+            $this->passed = $user->organisation()->exists() || $isRelatingToOrg;
+        }
+    }
+
+    private function getUserSetting($resource) {
+
+        $getRelated = function($resource, $type) {
+
+            $data = $resource->relationships($type);
+
+            if (empty($data)) return null;
+
+            list($type, $id) = collect($data)->first();
+
+            return Resources::getClass($type)::find($id);
+        };
+
+        switch ($resource->requestMethod()) {
+
+            case 'create':
+                $userSetting = $getRelated($resource, 'user-setting');
+                break;
+
+            case 'update':
+                $user  = $resource->record();
+                $userSetting = $getRelated($resource, 'user-setting') ?? $user->userSetting;
+                break;
         }
 
-        $this->message = $this->makeMessage($this->passed, "A B2B user (via user-setting) must always have an organistion.");
+        return $userSetting;
+    }
+
+    public function validateGroupAndOrgRelationship($attributes, $resource) {
+
+        $userSetting = $this->getUserSetting($resource);
+
+        if ( $userSetting && $userSetting->b2b === 1) return;
+
+        $this->errorMessage = "A B2C user SHOULD NOT belong to an organisation or to any groups.";
+
+        if ( in_array($resource->requestMethod(), ['create', 'update']) ) {
+            $this->passed = empty($resource->relationships('groups')) && empty($resource->relationships('organisation'));
+        }
     }
 }

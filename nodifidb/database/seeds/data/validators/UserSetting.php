@@ -4,6 +4,7 @@ $resource = 'user-settings';
 
 return array(
     [
+
         'id' => '1',
         'resource' => $resource,
         'active' => 1,
@@ -13,6 +14,8 @@ return array(
         'data' => [
             'validation' => 'b2bUserMustHaveOrg',
         ],
+    ],
+    [
         'id' => '2',
         'resource' => $resource,
         'active' => 1,
@@ -22,5 +25,5 @@ return array(
         'data' => [
             'validation' => 'b2cUserShouldNotHaveOrgAndOrgs',
         ],
-    ],
+    ]
 );

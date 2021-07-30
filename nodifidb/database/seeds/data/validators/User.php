@@ -76,4 +76,15 @@ return array(
             'validation' => 'orgIsRequiredIfB2B',
         ],
     ],
+    [
+        'id' => '7',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserStrictRules',
+        'data' => [
+            'validation' => 'validateGroupAndOrgRelationship',
+        ],
+    ],
 );

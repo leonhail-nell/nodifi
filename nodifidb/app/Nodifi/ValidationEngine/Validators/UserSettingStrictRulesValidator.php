@@ -37,7 +37,7 @@ class UserSettingStrictRulesValidator extends Validator
 
             if (empty($owner)) return null;
 
-            list($type, $id) = collect()->first();
+            list($type, $id) = collect($owner)->first();
 
             return Resources::getClass($type)::find($id);
         };
@@ -67,7 +67,7 @@ class UserSettingStrictRulesValidator extends Validator
 
             $this->errorMessage = "A B2B user MUST BELONG to an organisation.";
 
-            $this->passed = $owner->organisation->exists();
+            $this->passed = $owner->organisation()->exists();
         }
     }
 
