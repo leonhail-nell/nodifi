@@ -148,11 +148,11 @@ class Filter {
     private function filterRelationship($relationship, $operator, $value) {
 
         list($alias, $field) = array_pad( explode('.', $relationship), 2, null );
+        $relationship = $this->resourceRelationships[$alias];
 
         if ($field) {
 
             $field = $this->formatField($field);
-            $relationship = $this->resourceRelationships[$alias];
 
             $resourceInstance = new $this->resourceClass;
             $relatedResourceTable = $resourceInstance->{$relationship}()->getRelated()->getTable();
