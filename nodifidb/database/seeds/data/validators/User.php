@@ -87,4 +87,15 @@ return array(
             'validation' => 'validateGroupAndOrgRelationship',
         ],
     ],
+    [
+        'id' => '8',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserStrictRules',
+        'data' => [
+            'validation' => 'validateGroupsToOrgGroups',
+        ],
+    ],
 );

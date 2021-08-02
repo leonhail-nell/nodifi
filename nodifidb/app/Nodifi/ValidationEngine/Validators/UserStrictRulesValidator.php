@@ -88,28 +88,35 @@ class UserStrictRulesValidator extends Validator
         }
     }
 
-    private function getUserSetting($resource) {
+    private function getRelated($resource, $type, $singleRecord = true) {
+        $data = $resource->relationships($type);
 
-        $getRelated = function($resource, $type) {
+        if (empty($data)) return null;
 
-            $data = $resource->relationships($type);
-
-            if (empty($data)) return null;
+        if ($singleRecord) {
 
             list($type, $id) = collect($data)->first();
 
-            return Resources::getClass($type)::find($id);
-        };
+            $related = Resources::getClass($type)::find($id);
+        }
+        else {
+            $related = $data;
+        }
+
+        return $related;
+    }
+
+    private function getUserSetting($resource) {
 
         switch ($resource->requestMethod()) {
 
             case 'create':
-                $userSetting = $getRelated($resource, 'user-setting');
+                $userSetting = $this->getRelated($resource, 'user-setting');
                 break;
 
             case 'update':
                 $user  = $resource->record();
-                $userSetting = $getRelated($resource, 'user-setting') ?? $user->userSetting;
+                $userSetting = $this->getRelated($resource, 'user-setting') ?? $user->userSetting;
                 break;
         }
 
@@ -126,6 +133,35 @@ class UserStrictRulesValidator extends Validator
 
         if ( in_array($resource->requestMethod(), ['create', 'update']) ) {
             $this->passed = empty($resource->relationships('groups')) && empty($resource->relationships('organisation'));
+        }
+    }
+
+    public function validateGroupsToOrgGroups($attributes, $resource) {
+
+        if (!in_array($resource->requestMethod(), ['create', 'update'])) return;
+
+        switch ($resource->requestMethod()) {
+
+            case 'create':
+                $org = $this->getRelated($resource, 'organisation');
+                $groups = $this->getRelated($resource, 'groups', $singleRecord = false) ?? [];
+                break;
+
+            case 'update':
+                $user  = $resource->record();
+                $org = $this->getRelated($resource, 'organisation') ?? $user->organisation;
+                $groups = $this->getRelated($resource, 'groups', $singleRecord = false) ?? $user->groups;
+                break;
+        }
+
+
+        $this->errorMessage = "Related group(s) should be under the user's organisation.";
+
+        foreach($groups as $group) {
+            // a b2b user is already assumed
+            $this->passed = $org->groups->find($group)->isNotEmpty();
+
+            if ( !$this->passed ) break;
         }
     }
 }

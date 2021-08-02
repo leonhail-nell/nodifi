@@ -792,7 +792,7 @@ class UsersTableSeeder extends UserSeeder
 				// Group roles (manager & viewer)
 
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => '2',
 					'groups'			=> ['2'],
 					'active'			=> '1',
 					'username' 			=> 'group2_app_manager',
@@ -806,7 +806,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => '2',
 					'groups'			=> ['2'],
 					'active'			=> '1',
 					'username' 			=> 'group2_app_viewer',
@@ -820,7 +820,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => '3',
 					'groups'			=> ['3'],
 					'active'			=> '1',
 					'username' 			=> 'group3_app_manager',
@@ -834,7 +834,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => '3',
 					'groups'			=> ['3'],
 					'active'			=> '1',
 					'username' 			=> 'group3_app_viewer',
