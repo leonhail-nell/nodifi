@@ -70,14 +70,12 @@ class Kernel extends HttpKernel
         'integrators.only'     => \App\Http\Middleware\IntegratorsOnly::class,
         'auth.token'           => \App\Http\Middleware\AuthToken::class,
         'debug'                => \App\Http\Middleware\Debug::class,
-        'generate.bid'         => \App\Http\Middleware\GenerateBid::class,
         'nodifi.services'      => \App\Http\Middleware\NodifiServices::class,
         'resource.calculate'   => \App\Http\Middleware\Calculation::class,
         'guest.app.validation' => \App\Http\Middleware\GuestAppValidation::class,
-        'lead.expand' => \App\Http\Middleware\LeadExpand::class,
-        'resource.links' => \App\Http\Middleware\ResourceLinks::class,
-        'invite.applicant' => \App\Http\Middleware\InviteApplicant::class,
-        'wildcard.include' => \App\Http\Middleware\WildcardInclude::class
+        'lead.expand'          => \App\Http\Middleware\LeadExpand::class,
+        'resource.links'       => \App\Http\Middleware\ResourceLinks::class,
+        'wildcard.include'     => \App\Http\Middleware\WildcardInclude::class
     ];
 
     /**

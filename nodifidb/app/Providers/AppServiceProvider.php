@@ -9,6 +9,11 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
 use Illuminate\Support\Facades\Config;
 use Laravel\Passport\Passport;
+use Illuminate\Queue\Events\JobFailed;
+use Mail;
+use Queue;
+
+use App\Http\Controllers\EmailController;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -47,6 +52,35 @@ class AppServiceProvider extends ServiceProvider
 
         // Json-Api
         LaravelJsonApi::defaultApi('v1');
+        
+        Queue::failing(function (JobFailed $event) {
+            // send out an alert email
+            
+            $job_id = $event->job->getJobId();
+            $tenant = explode(".", tenant()->domains[0])[0];
+            $env = ucfirst(config('app.env'));
+            $to = [
+                config('mail.to.sales_support')[0]['address'],
+                config('mail.to.salesforce_support')[0]['address']
+            ];
+            
+            $cc = config('mail.bcc.web_support.address');
+            
+            $emailData = [
+                'to' => $to,
+                'cc' => $cc,
+                'subject' => $env." - Queue Failing",
+                'body' =>  [
+                    'job_id' => $job_id,
+                    'tenant' => $tenant
+                ],
+                'template' => 'emails.templates.bits.queue-failing'
+            ];
+            
+            $email = new EmailController((object) $emailData);
+            $email->sendMail();
+            
+        });
 
         // Shows an HTML 404 page, rather than the tenancy package's textual
         // 404 error.

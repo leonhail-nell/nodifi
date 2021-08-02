@@ -405,7 +405,7 @@ trait BidPDF
             
             $salesforce = new SalesforceDataController();
 
-            $broker = $salesforce::fetchBrokerContactById($user->email);
+            $broker = $salesforce::fetchBrokerContactById($user->username);
             $brokerId = $broker[0]->Id;
             
             return $brokerId;

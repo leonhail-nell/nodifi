@@ -394,6 +394,14 @@ return [
 						'label' => "Email",
 						'url'   => "service-email",
 					],
+					[
+						'label' => "Invite to Application",
+						'url'   => "service-invite",
+					],
+					[
+						'label' => "Bid PDF Generation",
+						'url'   => "service-bid",
+					],
 				]
 			],
 
@@ -470,7 +478,8 @@ return [
 			],
 
 			'Occupancies' => [
-				'residential_situation'        => 'residential_situations'
+				'residential_situation'        => 'residential_situations',
+				'residential_category'		   => 'residential_categories'
 			],
 
 			'People' => [
@@ -484,6 +493,7 @@ return [
 			],
 
 			'Purchases' => [
+				'purchase_known'     => 'boolean',
 				'condition'          => 'conditions',
 				'registration_state' => 'states',
 			],
@@ -492,7 +502,7 @@ return [
 				'relationship' => 'relationships',
 			],
 		],
-		
+
 		'services-fields' => [
 			'Quote' => [
 				'loan_product' 						  => 'loan_products',

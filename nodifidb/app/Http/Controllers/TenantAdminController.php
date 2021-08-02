@@ -269,7 +269,7 @@ class TenantAdminController extends Controller
             ]);
 
             $tenant = tenancy()->find($id);
-            $tenant->data['name'] = $tenantDatabaseSeederClass::TENANT_NAME ?? 'Nodifi';
+            $tenant->data['name'] = property_exists($tenantDatabaseSeederClass, 'TENANT_NAME') ? $tenantDatabaseSeederClass::TENANT_NAME : 'Nodifi';
             $tenant->save();
         }
     }

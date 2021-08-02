@@ -26,5 +26,10 @@ return array(
         'id'          => '5',
         'active'      => 1,
         'name'        => 'estimated_term_in_months',
+    ],
+    [
+        'id'          => '6',
+        'active'      => 1,
+        'name'        => 'residential_category',
     ]
 );
