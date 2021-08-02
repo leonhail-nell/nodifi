@@ -79,30 +79,43 @@ class EmailEventSubscriber implements ShouldQueue
 
         $applicant = $event->authUser; // the user who completed the flow / application
 
-        $noTagInvite    = $flow->tags()->where('name', 'invite')->doesntExist();
-        $isTickAndFlick = $application->leads()->where('form', "Tick n Flick")->exists();
-
-        if ( $noTagInvite || $isTickAndFlick ) return;
-
-        $appPeople = $application->people();
-
-        $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
-
-        $recipients = $application->users();
-        $recipients = $applicant ? $recipients->whereNotIn('id', [$applicant->id]) : $recipients;
-        $recipients = $recipients->pluck('email')->toArray();
-
-        foreach($recipients as $recipient) {
-
-            $emailData = [
-                'to' => $recipient,
-                'subject' => "Application Form Completed",
-                'body' => $this->getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson),
-                'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
-            ];
-
-            $email = new EmailController((object) $emailData);
-            $email->sendMail();
+        $tagInvite = $flow->tags()->where('name', 'invite')->exists();
+        $isTickNFlick = $application->leads()->where('form', "Tick n Flick")->exists();
+        
+		$send = false;
+		
+        if ($tagInvite) {
+	        
+	        if (!$isTickNFlick) {
+		        
+		        $send = true;
+	        }
+	        
+	    } 
+		
+		if ($send) {
+		
+	        $appPeople = $application->people();
+	
+	        $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
+	
+	        $recipients = $application->users();
+	        $recipients = $applicant ? $recipients->whereNotIn('id', [$applicant->id]) : $recipients;
+	        $recipients = $recipients->pluck('email')->toArray();
+	
+	        foreach($recipients as $recipient) {
+	
+	            $emailData = [
+	                'to' => $recipient,
+	                'subject' => "Application Form Completed",
+	                'body' => $this->getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson),
+	                'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
+	            ];
+	
+	            $email = new EmailController((object) $emailData);
+	            $email->sendMail();
+	        }
+        
         }
     }
 
