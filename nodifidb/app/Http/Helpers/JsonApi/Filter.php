@@ -3,6 +3,7 @@
 namespace App\Http\Helpers\JsonApi;
 
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Schema;
 
 class Filter {
 
@@ -146,16 +147,18 @@ class Filter {
 
     private function filterRelationship($relationship, $operator, $value) {
 
-        list($relationship, $field) = array_pad( explode('.', $relationship), 2, null );
+        list($alias, $field) = array_pad( explode('.', $relationship), 2, null );
 
         if ($field) {
 
             $field = $this->formatField($field);
+            $relationship = $this->resourceRelationships[$alias];
 
-            $relatedResource = Resources::getResourceFromRelationship($this->resourceType, $relationship);
+            $resourceInstance = new $this->resourceClass;
+            $relatedResourceTable = $resourceInstance->{$relationship}()->getRelated()->getTable();
 
-            if ( !in_array($field, Resources::getTableColumns($relatedResource)) ) {
-                abort(400, "Related resource's [$relatedResource] field [$field] does not exist. Filter: $relationship.$field");
+            if ( !in_array($field, Schema::getColumnListing($relatedResourceTable)) ) {
+                abort(400, "Related resource's [$alias] field [$field] does not exist. Filter: $alias.$field");
             }
         }
 
@@ -324,7 +327,7 @@ class Filter {
 
             $relationship = explode('.', $value)[0];
 
-            if (in_array($relationship, $this->resourceRelationships)) {
+            if (in_array($relationship, array_keys($this->resourceRelationships)) ) {
                 return 'relationship';
             }
             else {
