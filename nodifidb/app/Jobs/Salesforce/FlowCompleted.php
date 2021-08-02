@@ -119,7 +119,7 @@ class FlowCompleted implements ShouldQueue
 
                 }
 
-                if(strpos($this->flow->slug, 'flow-5') !== false){
+                if(strpos($this->flow->slug, 'flow-') !== false){
 
                     $fileNoteData = [
                         "Lead__c"          => $sf_object_id,
@@ -165,7 +165,7 @@ class FlowCompleted implements ShouldQueue
                     Log::info('Updated Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $lead_id);
                     
                     // * Update FileNote -------------------------------------------------------------------------------------------------------------------
-                    if(strpos($this->flow->slug, 'flow-5') !== false){
+                    if(strpos($this->flow->slug, 'flow-') !== false){
                         
                         $sfFileNote = $salesforce->fetchFileNoteBody($leadData['Id']);
                         
