@@ -21,14 +21,14 @@ class GroupsTableSeeder extends GroupSeeder
                 'name'                    => 'Nodifi Test Group A',
                 'slug'                    => 'nodifi-test-group-a',
                 'themes'                  => [1, 2],
-                'organisation_id'         => 1,
+                'organisation_id'         => 2,
             ],
             [
                 'active_theme_id'         => 3,
                 'name'                    => 'Nodifi Test Group B',
                 'slug'                    => 'nodifi-test-group-b',
                 'themes'                  => [1, 3],
-                'organisation_id'         => 1,
+                'organisation_id'         => 3,
             ],
         );
     }
