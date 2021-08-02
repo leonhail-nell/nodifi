@@ -43,11 +43,11 @@ return [
 
     'loanmarket' => [
 
-            'dat_api_url'       =>  env('ND_LMAF_API_URL'),
-            'dat_username'      =>  env('ND_LMAF_API_USERNAME'),
-            'dat_password'      =>  env('ND_LMAF_API_PASSWORD'),
-            'dat_client_id'     =>  env('ND_LMAF_API_CLIENT_ID'),
-            'dat_client_secret' =>  env('ND_LMAF_API_CLIENT_SECRET'),
+            'dat_api_url'       =>  env('ND_LOANMARKET_API_URL'),
+            'dat_username'      =>  env('ND_LOANMARKET_API_USERNAME'),
+            'dat_password'      =>  env('ND_LOANMARKET_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_LOANMARKET_API_CLIENT_ID'),
+            'dat_client_secret' =>  env('ND_LOANMARKET_API_CLIENT_SECRET'),
     ]
 
 ];
