@@ -777,7 +777,7 @@ class Application extends Model
 
                 $appIds = self::whereHas('group', function($query) use ($groups) {
                     $query->whereIn('id', $groups);
-                });
+                })->pluck('id')->toArray();
             }
 
             else if ($authUser->canRead('group', self::TYPE)) {
@@ -786,7 +786,7 @@ class Application extends Model
 
                 $appIds = self::whereHas('group', function($query) use ($groups) {
                     $query->whereIn('id', $groups);
-                });
+                })->pluck('id')->toArray();
             }
 
             else if ($authUser->canRead('own', self::TYPE))
