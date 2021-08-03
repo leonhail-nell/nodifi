@@ -75,7 +75,7 @@ class QuoteController extends NodifiApiController
                         
                         // get related people (Director) with occupancy
                         $childPartPeople = $application->parts()->where('child_partable_type','people')
-                                            ->where('kind_id', '3-4')
+                                            ->whereIn('kind_id', ['3-4', '3-7'])
                                             ->whereNotNull('child_partable_id')
                                             ->first();                    
                                             
@@ -108,7 +108,7 @@ class QuoteController extends NodifiApiController
                         
                         // get related people (Director)
                         $childPartPeople = $application->parts()->where('child_partable_type','people')
-                                            ->where('kind_id', '3-4')
+                                            ->whereIn('kind_id', ['3-4', '3-7'])
                                             ->whereNotNull('child_partable_id')
                                             ->first();
                                             
