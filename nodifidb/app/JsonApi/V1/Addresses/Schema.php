@@ -24,11 +24,7 @@ class Schema extends BaseSchema
             'location'    => array(),
             'occupancies' => array(),
             'references'  => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+            'validations' => 'exclude',
         ]);
     }
 }

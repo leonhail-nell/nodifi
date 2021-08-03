@@ -12,20 +12,10 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application'  => array(),
-            'address'      => array(),
-            'parent-parts' => array(),
             'kind'         => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
-            // ! [FLEX1-569]
-            // 'parent-loans' => [
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->parentLoans;
-            //     },
-            // ],
+            'parent-parts' => array(),
+            'address'      => array(),
+            'validations' => 'exclude',
         ]);
     }
 }

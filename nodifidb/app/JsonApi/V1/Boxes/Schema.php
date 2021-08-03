@@ -12,11 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application' => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+            'validations' => 'exclude',
         ]);
     }
 }

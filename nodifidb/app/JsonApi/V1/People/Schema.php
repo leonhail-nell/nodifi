@@ -12,29 +12,14 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application'  => array(),
+            'kind'         => array(),
+            'parent-parts' => array(),
             'incomes'      => array(),
             'assets'       => array(),
             'liabilities'  => array(),
             'expenses'     => array(),
             'occupancies'  => array(),
-            'parent-parts' => array(),
-            'kind'         => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
-            // ! [FLEX1-569]
-            // 'parent-loans' => [
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->parentLoans;
-            //     },
-            // ],
-            // 'parent-businesses' => [
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->parentBusinesses;
-            //     },
-            // ],
+            'validations' => 'exclude',
         ]);
     }
 }

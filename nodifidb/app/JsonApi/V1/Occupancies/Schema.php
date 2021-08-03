@@ -14,11 +14,7 @@ class Schema extends BaseSchema
             'application' => array(),
             'address'     => array(),
             'person'      => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+            'validations' => 'exclude',
         ]);
     }
 }

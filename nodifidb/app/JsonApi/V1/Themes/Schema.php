@@ -12,7 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'organisation' => array(),
-            'groups'       => array(),
+            'groups'       => 'exclude',
         ]);
     }
 }

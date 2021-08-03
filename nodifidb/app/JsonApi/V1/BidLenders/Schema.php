@@ -22,11 +22,7 @@ class Schema extends BaseSchema
             //     },
             // ],
             'bid' => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+            'validations' => 'exclude',
         ]);
     }
 }

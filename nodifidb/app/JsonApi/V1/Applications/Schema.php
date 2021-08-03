@@ -36,31 +36,18 @@ class Schema extends BaseSchema
             'references'  => array(),
             'sub'         => array(),
             'creator'     => array(),
-            'users' => [
-                self::DATA => function () use ($resource) {
-                    $users = Resources::filterToLevel('users', $resource->users());
-                    return $users ? $users->get() : [];
-                },
-            ],
+            'users'         => 'exclude',
             'flow-statuses' => array(),
             'step-statuses' => array(),
             'parts'         => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+            'validations' => 'exclude',
             'quote' => [
                 self::DATA => function () use ($resource) {
                     return $resource->quote()->first();
                 },
             ],
-            'mapping-results' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->mappingResults()->get();
-                },
-            ],
-            'file-notes' => array(),
+            'mapping-results' => 'exclude',
+            'file-notes'      => array(),
         ]);
     }
 }

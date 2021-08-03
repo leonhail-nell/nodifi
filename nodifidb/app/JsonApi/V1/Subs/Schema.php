@@ -2,9 +2,7 @@
 
 namespace App\JsonApi\V1\Subs;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseSchema;
-use Illuminate\Support\Facades\Auth;
 
 class Schema extends BaseSchema
 {
@@ -14,11 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application' => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+            'validations' => 'exclude',
         ]);
     }
 }

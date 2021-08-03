@@ -27,7 +27,7 @@ class Schema extends BaseSchema
                     return (Part::find($resource->id)->child) ? $resource->child()->first() : null;
                 },
             ],
-            'validations' => array(),
+            'validations' => 'exclude',
         ]);
     }
 }

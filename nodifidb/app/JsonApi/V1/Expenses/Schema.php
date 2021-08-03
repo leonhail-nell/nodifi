@@ -12,17 +12,13 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'application' => array(),
+            'kind'        => array(),
             'businesses'  => array(),
             'people'      => array(),
             'address'     => array(),
             'assets'      => array(),
             'liabilities' => array(),
-            'kind'        => array(),
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+            'validations' => 'exclude',
         ]);
     }
 }
