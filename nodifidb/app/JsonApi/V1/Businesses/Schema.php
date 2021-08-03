@@ -10,35 +10,19 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'addresses' => [
+        return $this->formatRelationships($resource, [
+            'addresses'    => array(),
+            'application'  => array(),
+            'assets'       => array(),
+            'expenses'     => array(),
+            'incomes'      => array(),
+            'liabilities'  => array(),
+            'parent-parts' => array(),
+            'child-parts'  => array(),
+            'kind'         => array(),
+            'validations' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->addresses;
-                },
-            ],
-            'application' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->application;
-                },
-            ],
-            'assets' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->assets;
-                },
-            ],
-            'expenses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->expenses;
-                },
-            ],
-            'incomes' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->incomes;
-                },
-            ],
-            'liabilities' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->liabilities;
+                    return $resource->validations()->get();
                 },
             ],
             // ! [FLEX1-569]
@@ -62,26 +46,6 @@ class Schema extends BaseSchema
             //         return $resource->parentLoans;
             //     },
             // ],
-            'parent-parts' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->parentParts;
-                },
-            ],
-            'child-parts' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->childParts;
-                },
-            ],
-            'kind' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->kind;
-                },
-            ],
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
         ]);
     }
 }

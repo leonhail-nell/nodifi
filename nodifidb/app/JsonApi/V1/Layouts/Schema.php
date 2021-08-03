@@ -10,17 +10,9 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'steps' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->steps;
-                },
-            ],
-            'spaces' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->spaces;
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'steps'  => array(),
+            'spaces' => array(),
         ]);
     }
 }

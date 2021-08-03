@@ -12,7 +12,7 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
+        return $this->formatRelationships($resource, [
             'users'        => 'excluded',
             'applications' => 'excluded',
 
@@ -22,17 +22,8 @@ class Schema extends BaseSchema
             //     },
             // ],
 
-            'themes' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->themes;
-                },
-            ],
-
-            'active-theme' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->activeTheme;
-                },
-            ],
+            'themes'       => array(),
+            'active-theme' => array(),
         ]);
     }
 }

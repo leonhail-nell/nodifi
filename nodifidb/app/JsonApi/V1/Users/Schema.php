@@ -10,42 +10,14 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'created-applications' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->createdApplications;
-                },
-            ],
-            'applications' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->applications;
-                },
-            ],
-            'roles' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->roles;
-                },
-            ],
-            'groups' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->groups;
-                },
-            ],
-            'organisation' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->organisation;
-                },
-            ],
-            'user-setting' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->userSetting;
-                },
-            ],
-            'quote-settings' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->quoteSettings;
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'created-applications' => array(),
+            'applications'         => array(),
+            'roles'                => array(),
+            'groups'               => array(),
+            'organisation'         => array(),
+            'user-setting'         => array(),
+            'quote-settings'       => array(),
         ]);
     }
 }

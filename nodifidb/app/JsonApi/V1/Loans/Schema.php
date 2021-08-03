@@ -10,10 +10,13 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'application' => [
+        return $this->formatRelationships($resource, [
+            'application' => array(),
+            'child-parts' => array(),
+            'kind'        => array(),
+            'validations' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->application;
+                    return $resource->validations()->get();
                 },
             ],
             // ! [FLEX1-569]
@@ -32,21 +35,6 @@ class Schema extends BaseSchema
             //         return $resource->references;
             //     },
             // ],
-            'child-parts' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->childParts;
-                },
-            ],
-            'kind' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->kind;
-                },
-            ],
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
         ]);
     }
 }
