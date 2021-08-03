@@ -476,6 +476,12 @@ class BaseData
 			'config' => 'b2c/flow-7-2-1.json',
 		],
 
+		// FLEX1-5006
+		[
+			'slug' => 'flow-8-1',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/flow-8-1.json',
+		]
 	];
 
 	public static function flows()
