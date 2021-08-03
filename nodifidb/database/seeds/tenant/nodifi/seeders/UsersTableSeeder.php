@@ -595,7 +595,6 @@ class UsersTableSeeder extends UserSeeder
 				// test users 31 - 35
 
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user31',
 					'email'    			=> 'nodifi.user31@nodifi.com.au',
@@ -607,7 +606,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user32',
 					'email'    			=> 'nodifi.user32@nodifi.com.au',
@@ -619,7 +617,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user33',
 					'email'    			=> 'nodifi.user33@nodifi.com.au',
@@ -631,7 +628,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user34',
 					'email'    			=> 'nodifi.user34@nodifi.com.au',
@@ -643,7 +639,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user35',
 					'email'    			=> 'nodifi.user35@nodifi.com.au',
