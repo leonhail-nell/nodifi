@@ -11,7 +11,7 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
+        return $this->formatRelationships($resource, [
             'loans'       => 'exclude',
             'people'      => 'exclude',
             'businesses'  => 'exclude',
@@ -22,16 +22,8 @@ class Schema extends BaseSchema
             'expenses'    => 'exclude',
             'references'  => 'exclude',
             'parts'       => 'exclude',
-            'children' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->children;
-                },
-            ],
-            'parent' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->parent;
-                },
-            ],
+            'children'    => array(),
+            'parent'      => array(),
         ]);
     }
 }

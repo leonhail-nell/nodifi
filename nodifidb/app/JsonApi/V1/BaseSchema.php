@@ -38,7 +38,7 @@ abstract class BaseSchema extends SchemaProvider
         return [];
     }
 
-    protected function formatRelationships($relationships)
+    protected function formatRelationships($resource, $relationships)
     {
         $messages = $this->getMessages();
 
@@ -61,11 +61,17 @@ abstract class BaseSchema extends SchemaProvider
             }
             else {
 
-                $relationshipsConfig = config('json-api-v1.schema.relationships');
+                $config = config('json-api-v1.schema.relationships');
 
                 // * Add links
-                $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $relationshipsConfig['show_related'];
-                $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
+                $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $config['show_related'];
+                $data[self::SHOW_SELF]    = $data[self::SHOW_SELF]    ?? $config['show_self'];
+                $data[self::DATA]         = $data[self::DATA]         ?? function () use ($resource, $alias) {
+
+                    $_relationship = str_replace('-', '', lcfirst(ucwords($alias, '-')));
+
+                    return $resource->$_relationship;
+                };
             }
         }
 
