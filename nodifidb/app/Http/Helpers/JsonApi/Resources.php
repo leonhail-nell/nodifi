@@ -169,10 +169,10 @@ class Resources
         $related = self::getRelated($resource);
 
         $aliases = [];
-        foreach($related as $resource => $alias) {
-            $path = is_null($alias) ? $resource : $alias;
+        foreach($related as $relationship => $alias) {
+            $path = is_null($alias) ? $relationship : $alias;
 
-            $aliases[$path] = $resource;
+            $aliases[$path] = $relationship;
         }
 
         return $aliases;
