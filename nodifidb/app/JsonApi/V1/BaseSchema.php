@@ -57,7 +57,7 @@ abstract class BaseSchema extends SchemaProvider
                 $data[self::SHOW_SELF] = true;
             }
             else if ($data == 'hide') {
-                continue; // do not show anything in api
+                unset($relationships[$alias]);
             }
             else {
 
