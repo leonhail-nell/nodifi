@@ -35,14 +35,14 @@ class UserSeeder extends Seeder
 					'remember_token'    => 'yes',
 					'password'          => bcrypt($data['password']),
 					'active'			=> $data['active'],
-					'organisation_id'   => $data['organisation_id'],
 				]
 			);
 
 			$user->save();
 
 			$this->addSetting($user, $data['user_settings'] ?? null);
-			$this->addRole($user, $data['roles'] ?? null);
+			$this->addRoles($user, $data['roles'] ?? []);
+			$this->addOrg($user, $data['organisation_id'] ?? null);
 			$this->addGroups($user, $data['groups'] ?? null, $data);
 
 			// Log::debug('user: '.print_r($user->toArray(), true));
@@ -50,27 +50,47 @@ class UserSeeder extends Seeder
 
     }
 
-	private function addSetting($user, $setting)
-	{
-		if (is_null($setting)) return;
+	private function addSetting($user, $setting) {
 
-		$user->userSetting()->updateOrCreate(['settingable_id' => $user->id], $setting);
+		$userSetting = $user->userSetting();
+
+		if (is_null($setting)) {
+			$userSetting->delete();
+		}
+		else {
+			$userSetting->updateOrCreate(['settingable_id' => $user->id], $setting);
+		}
 	}
 
-	private function addRole($user, $roles)
-	{
-		if (is_null($roles)) return;
-
+	private function addRoles($user, $roles) {
 		$user->roles()->sync($roles);
 	}
 
-	private function addGroups($user, $groups, $data)
-	{
-		if (is_null($groups)) return;
+	private function addOrg($user, $org) {
+
+		if ( $org && $this->isB2C($user) ) {
+			dd([ "message" => "Cannot add org to B2C user", "email" => $user->email ]);
+		}
+
+		$org = Resources::getClass('organisations')::find($org);
+		$user->organisation()->associate($org)->save();
+	}
+
+	private function addGroups($user, $groups, $data) {
+
+		if ( $groups && $this->isB2C($user) ) {
+			dd([ "message" => "Cannot add group(s) to B2C user", "email" => $user->email ]);
+		}
+
+		if ( is_null($groups) ) {
+			$user->groups()->sync([]); return;
+		}
 
 		// * validate if group belongs to Org
 
-		$org = Resources::getClass('organisations')::find($data['organisation_id']);
+		$org = Resources::getClass('organisations')::find($data['organisation_id'] ?? null);
+
+		if ( is_null($org) ) return;
 
 		foreach($groups as $group) {
 
@@ -89,4 +109,7 @@ class UserSeeder extends Seeder
 		$user->groups()->sync($groups);
 	}
 
+	private function isB2C($user) {
+		return $user->userSetting->b2b === 0;
+	}
 }
