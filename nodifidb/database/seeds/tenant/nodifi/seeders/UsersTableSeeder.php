@@ -787,6 +787,34 @@ class UsersTableSeeder extends UserSeeder
 				// Group roles (manager & viewer)
 
 				[
+					'organisation_id'   => '1',
+					'groups'			=> ['1'],
+					'active'			=> '1',
+					'username' 			=> 'group1_app_manager',
+					'email'    			=> 'app_manager@group1.com',
+					'password' 			=> '7x#R9%S#jpiL',
+					'roles'    			=> ['3-1', '5-1'], // group app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '1',
+					'groups'			=> ['1'],
+					'active'			=> '1',
+					'username' 			=> 'group1_app_viewer',
+					'email'    			=> 'app_viewer@group1.com',
+					'password' 			=> 'UpEHJ3%Ym8*9',
+					'roles'    			=> ['3-2', '5-1'], // group app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
 					'organisation_id'   => '2',
 					'groups'			=> ['2'],
 					'active'			=> '1',
