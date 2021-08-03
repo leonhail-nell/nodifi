@@ -40,13 +40,33 @@ abstract class BaseSchema extends SchemaProvider
 
     protected function formatRelationships($relationships)
     {
-        foreach($relationships as &$data)
-        {
-            $relationshipsConfig = config('json-api-v1.schema.relationships');
+        $messages = $this->getMessages();
 
-            // * Add links
-            $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $relationshipsConfig['show_related'];
-            $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
+        foreach($relationships as $alias => &$data)
+        {
+            if ($data == 'exclude') {
+
+                $data = [];
+
+                $data[self::META] = function () use ($messages) {
+                    return [
+	                    "message" => $messages['relationship-data-excluded'],
+                    ];
+                };
+                $data[self::SHOW_RELATED] = true;
+                $data[self::SHOW_SELF] = true;
+            }
+            else if ($data == 'hide') {
+                continue; // do not show anything in api
+            }
+            else {
+
+                $relationshipsConfig = config('json-api-v1.schema.relationships');
+
+                // * Add links
+                $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $relationshipsConfig['show_related'];
+                $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
+            }
         }
 
         return $relationships;
