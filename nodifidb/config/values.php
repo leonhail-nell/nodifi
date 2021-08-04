@@ -593,7 +593,7 @@ return [
         'Other',
         'Solar Energy',
         'Tax Debt',
-        'Travel Vehicle',
+        'Travel',
         'Repairs',
         'Wedding',
     ],
