@@ -1,1809 +1,1615 @@
 {
-  "flow": {
-    		"redirect": {
-    			"on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
-    			"on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
-    		},
-    		"steps": [
-    			{
-    				"name": "Do you know what car you are buying?",
-    				"icon": "mdi-car-hatchback",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"settings": [
-    										{
-    											"name": "field-name",
-    											"value": "is-car-known",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "Yes",
-    													"value": "yes"
-    												},
-    												{
-    													"text": "No",
-    													"value": "no"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant"
-                            },
-                            "attribute": "purchase-known"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "Where are you buying your new car from?",
-    				"icon": "mdi-car-hatchback",
-    				"can-bypass": 0,
-            "states" : {
-              "included": {
-                "methods" : [
-                  {
-                    "side": "client",
-                    "name": "evaluateConditions",
-                    "arguments": {
-                      "operator": null,
-                      "conditions": [
-                        {
-                          "operator": "eq",
-                          "attribute": "purchase-known",
-                          "record": {
-                            "keyword": "purchase"
-                          },
-                          "value": "Yes"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"settings": [
-    										{
-    											"name": "field-name",
-    											"value": "new-car-source",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "Dealer",
-    													"value": "dealer"
-    												},
-    												{
-    													"text": "Private Seller",
-    													"value": "private-seller"
-    												},
-    												{
-    													"text": "I am refinancing my current vehicle",
-    													"value": "vehicle-refinance"
-    												},
-    												{
-    													"text": "I don't know",
-    													"value": "unknown"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "loan"
-                            },
-                            "attribute": "sale-type"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "What type of car are you buying?",
-    				"icon": "mdi-car-hatchback",
-    				"can-bypass": 0,
-            "states" : {
-              "included": {
-                "methods" : [
-                  {
-                    "side": "client",
-                    "name": "evaluateConditions",
-                    "arguments": {
-                      "operator": null,
-                      "conditions": [
-                        {
-                          "operator": "eq",
-                          "attribute": "purchase-known",
-                          "record": {
-                            "keyword": "purchase"
-                          },
-                          "value": "Yes"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "NvicInput1"
-    									},
-    									"subscriptions": [],
-    									"settings": [
-    										{
-    											"name": "fields",
-    											"value": [
-    												{
-    													"text": "Make",
-    													"value": "car-make"
-    												},
-    												{
-    													"text": "Model",
-    													"value": "car-model"
-    												},
-    												{
-    													"text": "Year",
-    													"value": "car-year"
-    												},
-    												{
-    													"text": "Variant",
-    													"value": "car-variant"
-    												}
-    											],
-                          "context": "component"
-    										}
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "Please select your car?",
-    				"icon": "mdi-car-hatchback",
-    				"can-bypass": 0,
-            "states" : {
-              "included": {
-                "methods" : [
-                  {
-                    "side": "client",
-                    "name": "evaluateConditions",
-                    "arguments": {
-                      "operator": null,
-                      "conditions": [
-                        {
-                          "operator": "eq",
-                          "attribute": "purchase-known",
-                          "record": {
-                            "keyword": "purchase"
-                          },
-                          "value": "Yes"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "NvicFinder1"
-    									},
-    									"subscriptions": [],
-    									"settings": [
-    										{
-    											"name": "name",
-    											"value": "selected-car",
-                          "context": "component"
-    										}
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "What condition is the car in?",
-    				"icon": "mdi-car-hatchback",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [],
-    									"settings": [
-    										{
-    											"name": "field-name",
-    											"value": "car-condition",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "grid",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "New",
-    													"value": "new"
-    												},
-    												{
-    													"text": "Used",
-    													"value": "used"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "purchase"
-                            },
-                            "attribute": "condition"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "How much are you paying your new car for?",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "ui",
-    											"value": "text",
-                          "context": "component"
-    										},
-    										{
-    											"name": "prefix",
-    											"value": "$",
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "purchase"
-                            },
-                            "attribute": "purchase-price"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "How much are you contibuting towards your new car?",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "PurchaseEditor2"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "What is your budgeted repayment amount (per month)?",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "field-id",
-    											"value": "2-28",
-                          "context": "component"
-    										},
-    										{
-    											"name": "field-name",
-    											"value": "budgeted-payment-amount",
-                          "context": "component"
-    										},
-    										{
-    											"name": "resource",
-    											"value": "loans",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui",
-    											"value": "text",
-                          "context": "component"
-    										},
-    										{
-    											"name": "prefix",
-    											"value": "$",
-                          "context": "component"
-    										},
-    										{
-    											"name": "validation-rules",
-    											"value": "numeric|nullable",
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "loan"
-                            },
-                            "attribute": "budgeted-payment-amount"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "Your credit history",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "field-id",
-    											"value": "4-26",
-                          "context": "component"
-    										},
-    										{
-    											"name": "field-name",
-    											"value": "credit-status",
-                          "context": "component"
-    										},
-    										{
-    											"name": "resource",
-    											"value": "people",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "list",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "Excellent",
-    													"value": "No Infringements",
-    													"icon": "mdi-emoticon-happy-outline"
-    												},
-    												{
-    													"text": "Average",
-    													"value": "Paid Infringements",
-    													"icon": "mdi-emoticon-neutral-outline"
-    												},
-    												{
-    													"text": "Poor",
-    													"value": "Unpaid Infringements",
-    													"icon": "mdi-emoticon-sad-outline"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant"
-                            },
-                            "attribute": "credit-status"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								},
-    								{
-    									"component": {
-    										"name": "InfoBox1"
-    									},
-    									"subscriptions": [],
-    									"settings": [
-    										{
-    											"name": "name",
-    											"value": "credit-status-excellent-average-poor",
-                          "context": "component"
-    										}
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "Have you previously been bankrupt?",
-    				"icon": "mdi-file-chart-outline",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [],
-    									"settings": [
-    										{
-    											"name": "field-name",
-    											"value": "has-been-bankrupt",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "grid",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "Yes",
-    													"value": "yes"
-    												},
-    												{
-    													"text": "No",
-    													"value": "no"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant"
-                            },
-                            "attribute": "previous-bankrupt"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "What is your current living situation?",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "list",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "I live in my property",
-    													"value": "Own Property"
-    												},
-    												{
-    													"text": "I rent",
-    													"value": "Renting"
-    												},
-    												{
-    													"text": "Other",
-    													"value": "Other"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant-current-occupancy"
-                            },
-                            "attribute": "residential-category"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "Are you currently paying a mortgage?",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-            "states" : {
-              "included": {
-                "methods" : [
-                  {
-                    "side": "client",
-                    "name": "evaluateConditions",
-                    "arguments": {
-                      "operator": null,
-                      "conditions": [
-                        {
-                          "operator": "eq",
-                          "attribute": "residential-category",
-                          "record": {"keyword": "primary-applicant-current-occupancy"},
-                          "value": "Owner Occupied"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "list",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "Yes",
-    													"value": "mortgaged"
-    												},
-    												{
-    													"text": "No, I own my property outright",
-    													"value": "Own Property"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant-current-occupancy"
-                            },
-                            "attribute": "residential-situation"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "Describe your rental situation",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-            "states" : {
-              "included": {
-                "methods" : [
-                  {
-                    "side": "client",
-                    "name": "evaluateConditions",
-                    "arguments": {
-                      "operator": null,
-                      "conditions": [
-                        {
-                          "operator": "eq",
-                          "attribute": "residential-category",
-                          "record": {"keyword": "primary-applicant-current-occupancy"},
-                          "value": "Renting"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "list",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "I rent privately",
-    													"value": "Private renter"
-    												},
-    												{
-    													"text": "I rent through an agent",
-    													"value": "Agent renter"
-    												},
-    												{
-    													"text": "I am a border",
-    													"value": "Border"
-    												},
-    												{
-    													"text": "My employer provides my accommodation",
-    													"value": "Provided accommodation"
-    												},
-    												{
-    													"text": "I live with my parents",
-    													"value": "Living with Parents"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant-current-occupancy"
-                            },
-                            "attribute": "residential-situation"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "Your residential history",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "ResidentialHistoryEditor4"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-          {
-    				"name": "What is your current employment status?",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "list",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "Employed by a company",
-    													"value": "PAYG Employment"
-    												},
-    												{
-    													"text": "Self employed",
-    													"value": "Self-Employed"
-    												},
-    												{
-    													"text": "Unemployed",
-    													"value": "No Income"
-    												},
-    												{
-    													"text": "Other Income",
-    													"value": "Other Income"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant-current-income"
-                            },
-                            "relationship": "kind"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-          {
-    				"name": "What is your business structure?",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-            "states" : {
-              "included": {
-                "methods" : [
-                  {
-                    "side": "client",
-                    "name": "evaluateConditions",
-                    "arguments": {
-                      "operator": null,
-                      "conditions": [
-                        {
-                          "operator": "eq",
-                          "relationship": "kind",
-                          "record": {"keyword": "primary-applicant-current-income"},
-                          "value": {
-                            "data": {
-                                        "type": "kinds",
-                                        "id": "12-29"
-                                      }
-                                }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "list",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "Sole trader",
-    													"value": "Sole Trader"
-    												},
-    												{
-    													"text": "Company",
-    													"value": "Company"
-    												},
-    												{
-    													"text": "Other",
-    													"value": "Other"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant-current-income"
-                            },
-                            "attribute": "employment-job-status"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-          {
-    				"name": "How often do you work?",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-            "states" : {
-              "included": {
-                "methods" : [
-                  {
-                    "side": "client",
-                    "name": "evaluateConditions",
-                    "arguments": {
-                      "operator": null,
-                      "conditions": [
-                        {
-                          "operator": "has",
-                          "relationship": "kind",
-                          "record": {"keyword": "primary-applicant-current-income"},
-                          "value": {
-                            "data": {
-                                        "type": "kinds",
-                                        "id": "12-28"
-                                      }
-                                }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-    				"layout": {
-    					"name": "FullWidth1",
-    					"spaces": [
-    						{
-    							"name": "Header",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "DynamicField1"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": [
-    										{
-    											"name": "ui",
-    											"value": "radio",
-                          "context": "component"
-    										},
-    										{
-    											"name": "ui-view",
-    											"value": "list",
-                          "context": "component"
-    										},
-    										{
-    											"name": "options",
-    											"value": [
-    												{
-    													"text": "Full-time",
-    													"value": "Full Time"
-    												},
-    												{
-    													"text": "Part-time",
-    													"value": "Part Time"
-    												},
-    												{
-    													"text": "Casual",
-    													"value": "Casual"
-    												},
-                            {
-    													"text": "Other Income",
-    													"value": "Other Income"
-    												}
-    											],
-                          "context": "component"
-    										},
-                        {
-                          "name": "dynamic-settings",
-                          "value": {
-                            "record": {
-                              "keyword": "primary-applicant-current-income"
-                            },
-                            "attribute": "employment-job-status"
-                          },
-                          "context": "component"
-                        }
-    									]
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-    							]
-    						}
-    					]
-    				}
-    			},
-    			{
-    				"name": "Your employment history",
-    				"icon": "mdi-",
-    				"can-bypass": 0,
-    				"layout": {
-    					"name": "FullWidth1",
-  					"spaces": [
-  						{
-  							"name": "Header",
-  							"blocks": [
-    								{
-    									"component": {
-    										"name": "Header2"
-    									},
-    									"subscriptions": [],
-    									"settings": []
-    								},
-    								{
-    									"component": {
-    										"name": "StepIndicator2"
-    									},
-    									"subscriptions": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Page",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepHeader2"
-    									},
-    									"subscriptions": []
-    								},
-    								{
-    									"component": {
-    										"name": "EmploymentHistoryEditor3"
-    									},
-    									"subscriptions": [
-    										"Stepable"
-    									],
-    									"settings": []
-    								}
-    							]
-    						},
-    						{
-    							"name": "Footer",
-    							"blocks": [
-    								{
-    									"component": {
-    										"name": "StepIncrementer2"
-    									},
-    									"subscriptions": [
-    										"Navable"
-    									]
-    								}
-  						]
-  					}
-  				]
-  			}
-  		}
-  	]
-  }
+	"flow": {
+		"redirect": {
+			"on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+			"on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
+		},
+		"steps": [
+			{
+				"name": "Do you know what car you are buying?",
+				"icon": "mdi-car-hatchback",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "primary-applicant"
+												},
+												"attribute": "purchase-known",
+												"ui": "radio",
+												"options": [
+													{
+														"text": "Yes",
+														"value": "yes"
+													},
+													{
+														"text": "No",
+														"value": "no"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Where are you buying your new car from?",
+				"icon": "mdi-car-hatchback",
+				"can-bypass": 0,
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "evaluateConditions",
+								"arguments": {
+									"operator": null,
+									"conditions": [
+										{
+											"operator": "eq",
+											"attribute": "purchase-known",
+											"record": {
+												"keyword": "purchase"
+											},
+											"value": "Yes"
+										}
+									]
+								}
+							}
+						]
+					}
+				},
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "loan"
+												},
+												"attribute": "sale-type",
+												"ui": "radio",
+												"options": [
+													{
+														"text": "Dealer",
+														"value": "dealer"
+													},
+													{
+														"text": "Private Seller",
+														"value": "private-seller"
+													},
+													{
+														"text": "I am refinancing my current vehicle",
+														"value": "vehicle-refinance"
+													},
+													{
+														"text": "I don't know",
+														"value": "unknown"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "What type of car are you buying?",
+				"icon": "mdi-car-hatchback",
+				"can-bypass": 0,
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "evaluateConditions",
+								"arguments": {
+									"operator": null,
+									"conditions": [
+										{
+											"operator": "eq",
+											"attribute": "purchase-known",
+											"record": {
+												"keyword": "purchase"
+											},
+											"value": "Yes"
+										}
+									]
+								}
+							}
+						]
+					}
+				},
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "NvicInput1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "fields",
+											"value": [
+												{
+													"text": "Make",
+													"value": "car-make"
+												},
+												{
+													"text": "Model",
+													"value": "car-model"
+												},
+												{
+													"text": "Year",
+													"value": "car-year"
+												},
+												{
+													"text": "Variant",
+													"value": "car-variant"
+												}
+											],
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Please select your car?",
+				"icon": "mdi-car-hatchback",
+				"can-bypass": 0,
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "evaluateConditions",
+								"arguments": {
+									"operator": null,
+									"conditions": [
+										{
+											"operator": "eq",
+											"attribute": "purchase-known",
+											"record": {
+												"keyword": "purchase"
+											},
+											"value": "Yes"
+										}
+									]
+								}
+							}
+						]
+					}
+				},
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "NvicFinder1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "name",
+											"value": "selected-car",
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "What condition is the car in?",
+				"icon": "mdi-car-hatchback",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "purchase"
+												},
+												"attribute": "condition",
+												"ui": "radio",
+												"ui-view": "grid",
+												"options": [
+													{
+														"text": "New",
+														"value": "new"
+													},
+													{
+														"text": "Used",
+														"value": "used"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "How much are you paying your new car for?",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "purchase"
+												},
+												"attribute": "purchase-price",
+												"ui": "text",
+												"prefix": "$"
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "How much are you contibuting towards your new car?",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "PurchaseEditor2"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "What is your budgeted repayment amount (per month)?",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "loan"
+												},
+												"attribute": "budgeted-payment-amount",
+												"ui": "text",
+												"prefix": "$",
+												"validation-rules": "numeric|nullable"
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Your credit history",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "primary-applicant"
+												},
+												"attribute": "credit-status",
+												"ui": "radio",
+												"ui-view": "list",
+												"options": [
+													{
+														"text": "Excellent",
+														"value": "No Infringements",
+														"icon": "mdi-emoticon-happy-outline"
+													},
+													{
+														"text": "Average",
+														"value": "Paid Infringements",
+														"icon": "mdi-emoticon-neutral-outline"
+													},
+													{
+														"text": "Poor",
+														"value": "Unpaid Infringements",
+														"icon": "mdi-emoticon-sad-outline"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								},
+								{
+									"component": {
+										"name": "InfoBox1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "name",
+											"value": "credit-status-excellent-average-poor",
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Have you previously been bankrupt?",
+				"icon": "mdi-file-chart-outline",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+												"keyword": "primary-applicant"
+												},
+												"attribute": "previous-bankrupt",
+												"ui": "radio",
+												"ui-view": "grid",
+												"options": [
+													{
+														"text": "Yes",
+														"value": "yes"
+													},
+													{
+														"text": "No",
+														"value": "no"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "What is your current living situation?",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "primary-applicant-current-occupancy"
+												},
+												"attribute": "residential-category",
+												"ui": "radio",
+												"ui-view": "list",
+												"options": [
+													{
+														"text": "I live in my property",
+														"value": "Own Property"
+													},
+													{
+														"text": "I rent",
+														"value": "Renting"
+													},
+													{
+														"text": "Other",
+														"value": "Other"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Are you currently paying a mortgage?",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "evaluateConditions",
+								"arguments": {
+									"operator": null,
+									"conditions": [
+										{
+										"operator": "eq",
+										"attribute": "residential-category",
+										"record": {"keyword": "primary-applicant-current-occupancy"},
+										"value": "Owner Occupied"
+										}
+									]
+								}
+							}
+						]
+					}
+				},
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "primary-applicant-current-occupancy"
+												},
+												"attribute": "residential-situation",
+												"ui": "radio",
+												"ui-view": "list",
+												"options": [
+													{
+														"text": "Yes",
+														"value": "mortgaged"
+													},
+													{
+														"text": "No, I own my property outright",
+														"value": "Own Property"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Describe your rental situation",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "evaluateConditions",
+								"arguments": {
+									"operator": null,
+									"conditions": [
+										{
+										"operator": "eq",
+										"attribute": "residential-category",
+										"record": {"keyword": "primary-applicant-current-occupancy"},
+										"value": "Renting"
+										}
+									]
+								}
+							}
+						]
+					}
+				},
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "primary-applicant-current-occupancy"
+												},
+												"attribute": "residential-situation",
+												"ui": "radio",
+												"ui-view": "list",
+												"options": [
+													{
+														"text": "I rent privately",
+														"value": "Private renter"
+													},
+													{
+														"text": "I rent through an agent",
+														"value": "Agent renter"
+													},
+													{
+														"text": "I am a border",
+														"value": "Border"
+													},
+													{
+														"text": "My employer provides my accommodation",
+														"value": "Provided accommodation"
+													},
+													{
+														"text": "I live with my parents",
+														"value": "Living with Parents"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Your residential history",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "ResidentialHistoryEditor4"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "What is your current employment status?",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "primary-applicant-current-income"
+												},
+												"relationship": "kind",
+												"ui": "radio",
+												"ui-view": "list",
+												"options": [
+													{
+														"text": "Employed by a company",
+														"value": "PAYG Employment"
+													},
+													{
+														"text": "Self employed",
+														"value": "Self-Employed"
+													},
+													{
+														"text": "Unemployed",
+														"value": "No Income"
+													},
+													{
+														"text": "Other Income",
+														"value": "Other Income"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "What is your business structure?",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "evaluateConditions",
+								"arguments": {
+									"operator": null,
+									"conditions": [
+										{
+										"operator": "eq",
+										"relationship": "kind",
+										"record": {"keyword": "primary-applicant-current-income"},
+										"value": {
+											"data": {
+														"type": "kinds",
+														"id": "12-29"
+													}
+												}
+										}
+									]
+								}
+							}
+						]
+					}
+				},
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "primary-applicant-current-income"
+												},
+												"attribute": "employment-job-status",
+												"ui": "radio",
+												"ui-view": "list",
+												"options": [
+													{
+														"text": "Sole trader",
+														"value": "Sole Trader"
+													},
+													{
+														"text": "Company",
+														"value": "Company"
+													},
+													{
+														"text": "Other",
+														"value": "Other"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "How often do you work?",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "client",
+								"name": "evaluateConditions",
+								"arguments": {
+									"operator": null,
+									"conditions": [
+										{
+											"operator": "has",
+											"relationship": "kind",
+											"record": {"keyword": "primary-applicant-current-income"},
+											"value": {
+												"data": {
+													"type": "kinds",
+													"id": "12-28"
+												}
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				},
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "DynamicField1"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "dynamic-settings",
+											"value": {
+												"record": {
+													"keyword": "primary-applicant-current-income"
+												},
+												"attribute": "employment-job-status",
+												"ui": "radio",
+												"ui-view": "list",
+												"options": [
+													{
+														"text": "Full-time",
+														"value": "Full Time"
+													},
+													{
+														"text": "Part-time",
+														"value": "Part Time"
+													},
+													{
+														"text": "Casual",
+														"value": "Casual"
+													},
+													{
+														"text": "Other Income",
+														"value": "Other Income"
+													}
+												]
+											},
+											"context": "component"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Your employment history",
+				"icon": "mdi-",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "EmploymentHistoryEditor3"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": []
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
 }
