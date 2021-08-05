@@ -55,11 +55,11 @@
 												"options": [
 													{
 														"text": "Yes",
-														"value": "yes"
+														"value": "Yes"
 													},
 													{
 														"text": "No",
-														"value": "no"
+														"value": "No"
 													}
 												]
 											},
@@ -80,7 +80,7 @@
 					"included": {
 						"methods" : [
 							{
-								"side": "client",
+								"side": "server",
 								"name": "evaluateConditions",
 								"arguments": {
 									"operator": null,
@@ -145,19 +145,15 @@
 												"options": [
 													{
 														"text": "Dealer",
-														"value": "dealer"
+														"value": "Dealer"
 													},
 													{
 														"text": "Private Seller",
-														"value": "private-seller"
+														"value": "Private Sale"
 													},
 													{
 														"text": "I am refinancing my current vehicle",
-														"value": "vehicle-refinance"
-													},
-													{
-														"text": "I don't know",
-														"value": "unknown"
+														"value": "Refinance"
 													}
 												]
 											},
@@ -191,7 +187,7 @@
 					"included": {
 						"methods" : [
 							{
-								"side": "client",
+								"side": "server",
 								"name": "evaluateConditions",
 								"arguments": {
 									"operator": null,
@@ -296,7 +292,7 @@
 					"included": {
 						"methods" : [
 							{
-								"side": "client",
+								"side": "server",
 								"name": "evaluateConditions",
 								"arguments": {
 									"operator": null,
@@ -428,11 +424,11 @@
 												"options": [
 													{
 														"text": "New",
-														"value": "new"
+														"value": "New"
 													},
 													{
 														"text": "Used",
-														"value": "used"
+														"value": "Used"
 													}
 												]
 											},
@@ -824,11 +820,11 @@
 												"options": [
 													{
 														"text": "Yes",
-														"value": "yes"
+														"value": "Yes"
 													},
 													{
 														"text": "No",
-														"value": "no"
+														"value": "No"
 													}
 												]
 											},
@@ -908,7 +904,7 @@
 												"options": [
 													{
 														"text": "I live in my property",
-														"value": "Own Property"
+														"value": "Owner Occupied"
 													},
 													{
 														"text": "I rent",
@@ -950,7 +946,7 @@
 					"included": {
 						"methods" : [
 							{
-								"side": "client",
+								"side": "server",
 								"name": "evaluateConditions",
 								"arguments": {
 									"operator": null,
@@ -1017,11 +1013,11 @@
 												"options": [
 													{
 														"text": "Yes",
-														"value": "mortgaged"
+														"value": "Mortgage - Owner Occupied"
 													},
 													{
 														"text": "No, I own my property outright",
-														"value": "Own Property"
+														"value": "Own Outright"
 													}
 												]
 											},
@@ -1055,7 +1051,7 @@
 					"included": {
 						"methods" : [
 							{
-								"side": "client",
+								"side": "server",
 								"name": "evaluateConditions",
 								"arguments": {
 									"operator": null,
@@ -1122,23 +1118,23 @@
 												"options": [
 													{
 														"text": "I rent privately",
-														"value": "Private renter"
+														"value": "Renter - Private"
 													},
 													{
 														"text": "I rent through an agent",
-														"value": "Agent renter"
+														"value": "Renter - Agent"
 													},
 													{
-														"text": "I am a border",
-														"value": "Border"
+														"text": "I am a boarder",
+														"value": "Boarder"
 													},
 													{
 														"text": "My employer provides my accommodation",
-														"value": "Provided accommodation"
+														"value": "Employer Provided"
 													},
 													{
 														"text": "I live with my parents",
-														"value": "Living with Parents"
+														"value": "Living With Parents"
 													}
 												]
 											},
@@ -1325,7 +1321,7 @@
 					"included": {
 						"methods" : [
 							{
-								"side": "client",
+								"side": "server",
 								"name": "evaluateConditions",
 								"arguments": {
 									"operator": null,
@@ -1397,15 +1393,15 @@
 												"options": [
 													{
 														"text": "Sole trader",
-														"value": "Sole Trader"
+														"value": "Self-Employed - Sole-Trader"
 													},
 													{
 														"text": "Company",
-														"value": "Company"
+														"value": "Self-Employed - Company"
 													},
 													{
 														"text": "Other",
-														"value": "Other"
+														"value": "Self-Employed - Other"
 													}
 												]
 											},
@@ -1439,7 +1435,7 @@
 					"included": {
 						"methods" : [
 							{
-								"side": "client",
+								"side": "server",
 								"name": "evaluateConditions",
 								"arguments": {
 									"operator": null,
@@ -1511,11 +1507,11 @@
 												"options": [
 													{
 														"text": "Full-time",
-														"value": "Full Time"
+														"value": "Full-Time"
 													},
 													{
 														"text": "Part-time",
-														"value": "Part Time"
+														"value": "Part-Time"
 													},
 													{
 														"text": "Casual",
