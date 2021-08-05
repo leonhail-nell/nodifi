@@ -24,7 +24,7 @@
         }
 */
 		body {
-			background: #f6f8fb;
+			background: #201547;
 		}
 		.well {
 			background: white;
@@ -43,9 +43,11 @@
 
 				<div class="well p-5 mt-5  mx-auto" style="max-width: 400px;">
 
-					<div class="logo mx-auto mb-5 mt-4" style="height:60px; width:180px;"></div>
+					<div class="logo mx-auto mb-5 mt-4" style="height:30px; width:180px;">
+						<img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="180">
+					</div>
 
-			        <p align="center">Please login to continue</p><br />
+			        <p align="center" style="margin-bottom: 0px;">Please login to continue</p><br />
 
 			        @if (count($errors) > 0)
 			            @foreach($errors->all() as $error)
