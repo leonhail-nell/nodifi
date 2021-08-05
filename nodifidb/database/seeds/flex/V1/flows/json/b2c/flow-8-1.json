@@ -459,8 +459,8 @@
 				}
 			},
 			{
-				"name": "How much are you paying your new car for?",
-				"icon": "mdi-",
+				"name": "How much are you buying your new car for?",
+				"icon": "mdi-attach-money",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -534,7 +534,7 @@
 			},
 			{
 				"name": "How much are you contibuting towards your new car?",
-				"icon": "mdi-",
+				"icon": "mdi-attach-money",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -595,7 +595,7 @@
 			},
 			{
 				"name": "What is your budgeted repayment amount (per month)?",
-				"icon": "mdi-",
+				"icon": "mdi-attach-money",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -670,7 +670,7 @@
 			},
 			{
 				"name": "Your credit history",
-				"icon": "mdi-",
+				"icon": "mdi-file-chart-outline",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -856,7 +856,7 @@
 			},
 			{
 				"name": "What is your current living situation?",
-				"icon": "mdi-",
+				"icon": "mdi-home",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -944,7 +944,7 @@
 			},
 			{
 				"name": "Are you currently paying a mortgage?",
-				"icon": "mdi-",
+				"icon": "mdi-home",
 				"can-bypass": 0,
 				"states" : {
 					"included": {
@@ -1049,7 +1049,7 @@
 			},
 			{
 				"name": "Describe your rental situation",
-				"icon": "mdi-",
+				"icon": "mdi-home",
 				"can-bypass": 0,
 				"states" : {
 					"included": {
@@ -1166,7 +1166,7 @@
 			},
 			{
 				"name": "Your residential history",
-				"icon": "mdi-",
+				"icon": "mdi-home",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -1227,7 +1227,7 @@
 			},
 			{
 				"name": "What is your current employment status?",
-				"icon": "mdi-",
+				"icon": "mdi-work",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -1319,7 +1319,7 @@
 			},
 			{
 				"name": "What is your business structure?",
-				"icon": "mdi-",
+				"icon": "mdi-work",
 				"can-bypass": 0,
 				"states" : {
 					"included": {
@@ -1433,7 +1433,7 @@
 			},
 			{
 				"name": "How often do you work?",
-				"icon": "mdi-",
+				"icon": "mdi-work",
 				"can-bypass": 0,
 				"states" : {
 					"included": {
@@ -1551,7 +1551,7 @@
 			},
 			{
 				"name": "Your employment history",
-				"icon": "mdi-",
+				"icon": "mdi-work",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
