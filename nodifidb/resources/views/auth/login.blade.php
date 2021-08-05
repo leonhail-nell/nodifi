@@ -1,3 +1,12 @@
+<?php 
+	$bgcolor = '';
+
+	if(isset(tenant()->domains))
+		$bgcolor = '#f6f8fb';
+	else
+		$bgcolor = '#201547';
+	
+?>
 <!DOCTYPE html>
 <html>
 
@@ -24,7 +33,7 @@
         }
 */
 		body {
-			background: #201547;
+			background: <?php echo $bgcolor; ?>;
 		}
 		.well {
 			background: white;
