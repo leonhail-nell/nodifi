@@ -22,8 +22,16 @@ class StepStatus extends FlexModel
         'flow_status_id'           => 'integer',
         'step_id'                  => 'integer',
         'value'                    => 'string',
+        'included'                 => 'integer',
+        'enabled'                  => 'integer',
         'created_at'               => 'datetime',
         'updated_at'               => 'datetime',
+    ];
+
+    // default values
+    protected $attributes = [
+        'included' => 1,
+        'enabled'  => 1,
     ];
 
     protected const FOREIGN_KEY_NAME = 'step_status_id';
