@@ -43,9 +43,9 @@
 									"component": {
 										"name": "DynamicField1"
 									},
-				                    "subscriptions": [
-				                    	"Stepable"
-				                    ],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "dynamicSettings",
@@ -70,13 +70,13 @@
 										}
 									]
 								},
-				                {
-				                	"component": {
-				                		"name": "StepIncrementer2"
-				                	},
-				                	"subscriptions": [
-				                    	"Navable"
-				                	],
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
 									"settings": [
 										{
 											"name": "hideNextButton",
@@ -84,7 +84,7 @@
 											"context": "component"
 										}
 									]
-				                }
+								}
 							]
 						}
 					]
@@ -94,9 +94,9 @@
 				"name": "Where are you buying your new car from?",
 				"icon": "mdi-car-hatchback",
 				"can-bypass": 0,
-				"states" : {
+				"states": {
 					"included": {
-						"methods" : [
+						"methods": [
 							{
 								"side": "server",
 								"name": "evaluateConditions",
@@ -104,7 +104,7 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "eq",
+											"operator": "=",
 											"attribute": "purchase-known",
 											"record": {
 												"keyword": "purchase"
@@ -151,9 +151,9 @@
 									"component": {
 										"name": "DynamicField1"
 									},
-				                    "subscriptions": [
-				                    	"Stepable"
-				                    ],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "dynamicSettings",
@@ -182,21 +182,21 @@
 										}
 									]
 								},
-				                {
-				                  "component": {
-				                    "name": "StepIncrementer2"
-				                  },
-				                  "subscriptions": [
-				                    "Navable"
-				                  ],
-								  "settings": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
 										{
 											"name": "hideNextButton",
 											"value": 1,
 											"context": "component"
 										}
-								  ]
-				                }
+									]
+								}
 							]
 						},
 						{
@@ -219,9 +219,9 @@
 				"name": "What type of car are you buying?",
 				"icon": "mdi-car-hatchback",
 				"can-bypass": 0,
-				"states" : {
+				"states": {
 					"included": {
-						"methods" : [
+						"methods": [
 							{
 								"side": "server",
 								"name": "evaluateConditions",
@@ -229,7 +229,7 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "eq",
+											"operator": "=",
 											"attribute": "purchase-known",
 											"record": {
 												"keyword": "purchase"
@@ -276,19 +276,19 @@
 									"component": {
 										"name": "NvicInput1"
 									},
-				                    "subscriptions": [
-				                    	"Stepable"
-				                    ],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": []
 								},
-				                {
-				                  "component": {
-				                    "name": "StepIncrementer2"
-				                  },
-				                  "subscriptions": [
-				                    "Navable"
-				                  ]
-				                }
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
+								}
 							]
 						},
 						{
@@ -311,9 +311,9 @@
 				"name": "Please select your car",
 				"icon": "mdi-car-hatchback",
 				"can-bypass": 0,
-				"states" : {
+				"states": {
 					"included": {
-						"methods" : [
+						"methods": [
 							{
 								"side": "server",
 								"name": "evaluateConditions",
@@ -321,7 +321,7 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "eq",
+											"operator": "=",
 											"attribute": "purchase-known",
 											"record": {
 												"keyword": "purchase"
@@ -368,26 +368,26 @@
 									"component": {
 										"name": "NvicFinder1"
 									},
-				                    "subscriptions": [
-				                    	"Stepable"
-				                    ],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": []
 								},
-				                {
-				                  "component": {
-				                    "name": "StepIncrementer2"
-				                  },
-				                  "subscriptions": [
-				                    "Navable"
-				                  ],
-								  "settings": [
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
 										{
 											"name": "hideNextButton",
 											"value": 1,
 											"context": "component"
 										}
-								  ]
-				                }
+									]
+								}
 							]
 						},
 						{
@@ -444,9 +444,9 @@
 									"component": {
 										"name": "DynamicField1"
 									},
-				                    "subscriptions": [
-				                    	"Stepable"
-				                    ],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "dynamicSettings",
@@ -880,15 +880,15 @@
 									"component": {
 										"name": "DynamicField1"
 									},
-				                    "subscriptions": [
-				                    	"Stepable"
-				                    ],
+									"subscriptions": [
+										"Stepable"
+									],
 									"settings": [
 										{
 											"name": "dynamicSettings",
 											"value": {
 												"record": {
-												"keyword": "primary-applicant"
+													"keyword": "primary-applicant"
 												},
 												"attribute": "previous-bankrupt",
 												"ui": "radio",
@@ -1044,9 +1044,9 @@
 				"name": "Are you currently paying a mortgage?",
 				"icon": "mdi-home",
 				"can-bypass": 0,
-				"states" : {
+				"states": {
 					"included": {
-						"methods" : [
+						"methods": [
 							{
 								"side": "server",
 								"name": "evaluateConditions",
@@ -1054,10 +1054,12 @@
 									"operator": null,
 									"conditions": [
 										{
-										"operator": "eq",
-										"attribute": "residential-category",
-										"record": {"keyword": "primary-applicant-current-occupancy"},
-										"value": "Owner Occupied"
+											"operator": "=",
+											"attribute": "residential-category",
+											"record": {
+												"keyword": "primary-applicant-current-occupancy"
+											},
+											"value": "Owner Occupied"
 										}
 									]
 								}
@@ -1162,9 +1164,9 @@
 				"name": "Describe your rental situation",
 				"icon": "mdi-home",
 				"can-bypass": 0,
-				"states" : {
+				"states": {
 					"included": {
-						"methods" : [
+						"methods": [
 							{
 								"side": "server",
 								"name": "evaluateConditions",
@@ -1172,10 +1174,12 @@
 									"operator": null,
 									"conditions": [
 										{
-										"operator": "eq",
-										"attribute": "residential-category",
-										"record": {"keyword": "primary-applicant-current-occupancy"},
-										"value": "Renting"
+											"operator": "=",
+											"attribute": "residential-category",
+											"record": {
+												"keyword": "primary-applicant-current-occupancy"
+											},
+											"value": "Renting"
 										}
 									]
 								}
@@ -1464,9 +1468,9 @@
 				"name": "What is your business structure?",
 				"icon": "mdi-work",
 				"can-bypass": 0,
-				"states" : {
+				"states": {
 					"included": {
-						"methods" : [
+						"methods": [
 							{
 								"side": "server",
 								"name": "evaluateConditions",
@@ -1474,15 +1478,17 @@
 									"operator": null,
 									"conditions": [
 										{
-										"operator": "eq",
-										"relationship": "kind",
-										"record": {"keyword": "primary-applicant-current-income"},
-										"value": {
-											"data": {
-														"type": "kinds",
-														"id": "12-29"
-													}
+											"operator": "=",
+											"relationship": "kind",
+											"record": {
+												"keyword": "primary-applicant-current-income"
+											},
+											"value": {
+												"data": {
+													"type": "kinds",
+													"id": "12-29"
 												}
+											}
 										}
 									]
 								}
@@ -1591,9 +1597,9 @@
 				"name": "How often do you work?",
 				"icon": "mdi-work",
 				"can-bypass": 0,
-				"states" : {
+				"states": {
 					"included": {
-						"methods" : [
+						"methods": [
 							{
 								"side": "server",
 								"name": "evaluateConditions",
@@ -1601,9 +1607,11 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "has",
+											"operator": "=",
 											"relationship": "kind",
-											"record": {"keyword": "primary-applicant-current-income"},
+											"record": {
+												"keyword": "primary-applicant-current-income"
+											},
 											"value": {
 												"data": {
 													"type": "kinds",
