@@ -71,18 +71,19 @@
 									]
 								},
 				                {
-				                  "component": {
-				                    "name": "StepIncrementer2"
-				                  },
-				                  "subscriptions": [
-				                    "Navable"
-				                  ],
-								  "settings": [
+				                	"component": {
+				                		"name": "StepIncrementer2"
+				                	},
+				                	"subscriptions": [
+				                    	"Navable"
+				                	],
+									"settings": [
 										{
 											"name": "hideNextButton",
-											"value": 1
+											"value": 1,
+											"context": "component"
 										}
-								  ]
+									]
 				                }
 							]
 						}
@@ -191,7 +192,8 @@
 								  "settings": [
 										{
 											"name": "hideNextButton",
-											"value": 1
+											"value": 1,
+											"context": "component"
 										}
 								  ]
 				                }
@@ -381,7 +383,8 @@
 								  "settings": [
 										{
 											"name": "hideNextButton",
-											"value": 1
+											"value": 1,
+											"cotext": "component"
 										}
 								  ]
 				                }
@@ -468,6 +471,14 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
 								}
 							]
 						},
@@ -476,11 +487,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -543,6 +552,14 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
 								}
 							]
 						},
@@ -551,11 +568,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -604,6 +619,14 @@
 										"Stepable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
 								}
 							]
 						},
@@ -612,11 +635,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -679,6 +700,14 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
 								}
 							]
 						},
@@ -687,11 +716,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -783,6 +810,21 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
 								}
 							]
 						},
@@ -791,11 +833,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -867,6 +907,21 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
 								}
 							]
 						},
@@ -875,11 +930,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -955,6 +1008,21 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
 								}
 							]
 						},
@@ -963,11 +1031,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -1060,6 +1126,21 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
 								}
 							]
 						},
@@ -1068,11 +1149,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -1177,6 +1256,21 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
 								}
 							]
 						},
@@ -1185,11 +1279,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -1238,6 +1330,14 @@
 										"Stepable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
 								}
 							]
 						},
@@ -1246,11 +1346,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -1330,6 +1428,21 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
 								}
 							]
 						},
@@ -1338,11 +1451,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -1444,6 +1555,21 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
 								}
 							]
 						},
@@ -1452,11 +1578,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -1562,6 +1686,21 @@
 											"context": "component"
 										}
 									]
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									],
+									"settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1,
+											"context": "component"
+										}
+									]
 								}
 							]
 						},
@@ -1570,11 +1709,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -1623,6 +1760,14 @@
 										"Stepable"
 									],
 									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIncrementer2"
+									},
+									"subscriptions": [
+										"Navable"
+									]
 								}
 							]
 						},
@@ -1631,11 +1776,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
