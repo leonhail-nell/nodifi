@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\StepStatuses;
 
+use App\Events\StepStatus\Updated;
 use App\JsonApi\V1\BaseAdapter;
 
 class Adapter extends BaseAdapter
@@ -23,6 +24,8 @@ class Adapter extends BaseAdapter
 
     protected function updating($stepStatus, $resource) {
         $this->checkApplicationRelationship($stepStatus, 'update');
+
+        event(new Updated($stepStatus));
     }
 
     protected function checkApplicationRelationship($record, $action, $relationship = 'flow-status')
