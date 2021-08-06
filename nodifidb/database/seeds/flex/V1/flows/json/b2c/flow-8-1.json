@@ -43,6 +43,9 @@
 									"component": {
 										"name": "DynamicField1"
 									},
+				                    "subscriptions": [
+				                    	"Stepable"
+				                    ],
 									"settings": [
 										{
 											"name": "dynamic-settings",
@@ -133,6 +136,9 @@
 									"component": {
 										"name": "DynamicField1"
 									},
+				                    "subscriptions": [
+				                    	"Stepable"
+				                    ],
 									"settings": [
 										{
 											"name": "dynamic-settings",
@@ -240,31 +246,10 @@
 									"component": {
 										"name": "NvicInput1"
 									},
-									"subscriptions": [],
-									"settings": [
-										{
-											"name": "fields",
-											"value": [
-												{
-													"text": "Make",
-													"value": "car-make"
-												},
-												{
-													"text": "Model",
-													"value": "car-model"
-												},
-												{
-													"text": "Year",
-													"value": "car-year"
-												},
-												{
-													"text": "Variant",
-													"value": "car-variant"
-												}
-											],
-											"context": "component"
-										}
-									]
+				                    "subscriptions": [
+				                    	"Stepable"
+				                    ],
+									"settings": []
 								}
 							]
 						},
@@ -345,14 +330,10 @@
 									"component": {
 										"name": "NvicFinder1"
 									},
-									"subscriptions": [],
-									"settings": [
-										{
-											"name": "name",
-											"value": "selected-car",
-											"context": "component"
-										}
-									]
+				                    "subscriptions": [
+				                    	"Stepable"
+				                    ],
+									"settings": []
 								}
 							]
 						},
@@ -410,7 +391,9 @@
 									"component": {
 										"name": "DynamicField1"
 									},
-									"subscriptions": [],
+				                    "subscriptions": [
+				                    	"Stepable"
+				                    ],
 									"settings": [
 										{
 											"name": "dynamic-settings",
@@ -504,7 +487,8 @@
 												},
 												"attribute": "purchase-price",
 												"ui": "text",
-												"prefix": "$"
+												"prefix": "$",
+												"validation-rules": "numeric"
 											},
 											"context": "component"
 										}
@@ -640,7 +624,7 @@
 												"attribute": "budgeted-payment-amount",
 												"ui": "text",
 												"prefix": "$",
-												"validation-rules": "numeric|nullable"
+												"validation-rules": "numeric"
 											},
 											"context": "component"
 										}
@@ -806,7 +790,9 @@
 									"component": {
 										"name": "DynamicField1"
 									},
-									"subscriptions": [],
+				                    "subscriptions": [
+				                    	"Stepable"
+				                    ],
 									"settings": [
 										{
 											"name": "dynamic-settings",
