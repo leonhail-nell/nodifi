@@ -48,7 +48,7 @@
 				                    ],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "primary-applicant"
@@ -69,7 +69,21 @@
 											"context": "component"
 										}
 									]
-								}
+								},
+				                {
+				                  "component": {
+				                    "name": "StepIncrementer2"
+				                  },
+				                  "subscriptions": [
+				                    "Navable"
+				                  ],
+								  "settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1
+										}
+								  ]
+				                }
 							]
 						}
 					]
@@ -141,7 +155,7 @@
 				                    ],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "loan"
@@ -166,7 +180,21 @@
 											"context": "component"
 										}
 									]
-								}
+								},
+				                {
+				                  "component": {
+				                    "name": "StepIncrementer2"
+				                  },
+				                  "subscriptions": [
+				                    "Navable"
+				                  ],
+								  "settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1
+										}
+								  ]
+				                }
 							]
 						},
 						{
@@ -250,7 +278,15 @@
 				                    	"Stepable"
 				                    ],
 									"settings": []
-								}
+								},
+				                {
+				                  "component": {
+				                    "name": "StepIncrementer2"
+				                  },
+				                  "subscriptions": [
+				                    "Navable"
+				                  ]
+				                }
 							]
 						},
 						{
@@ -270,7 +306,7 @@
 				}
 			},
 			{
-				"name": "Please select your car?",
+				"name": "Please select your car",
 				"icon": "mdi-car-hatchback",
 				"can-bypass": 0,
 				"states" : {
@@ -334,7 +370,21 @@
 				                    	"Stepable"
 				                    ],
 									"settings": []
-								}
+								},
+				                {
+				                  "component": {
+				                    "name": "StepIncrementer2"
+				                  },
+				                  "subscriptions": [
+				                    "Navable"
+				                  ],
+								  "settings": [
+										{
+											"name": "hideNextButton",
+											"value": 1
+										}
+								  ]
+				                }
 							]
 						},
 						{
@@ -396,7 +446,7 @@
 				                    ],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "purchase"
@@ -480,7 +530,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "purchase"
@@ -616,7 +666,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "loan"
@@ -691,7 +741,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "primary-applicant"
@@ -795,7 +845,7 @@
 				                    ],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 												"keyword": "primary-applicant"
@@ -879,7 +929,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "primary-applicant-current-occupancy"
@@ -988,7 +1038,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "primary-applicant-current-occupancy"
@@ -1093,7 +1143,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "primary-applicant-current-occupancy"
@@ -1250,7 +1300,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "primary-applicant-current-income"
@@ -1368,7 +1418,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "primary-applicant-current-income"
@@ -1482,7 +1532,7 @@
 									],
 									"settings": [
 										{
-											"name": "dynamic-settings",
+											"name": "dynamicSettings",
 											"value": {
 												"record": {
 													"keyword": "primary-applicant-current-income"
