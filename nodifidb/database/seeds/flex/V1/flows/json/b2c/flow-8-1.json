@@ -384,7 +384,7 @@
 										{
 											"name": "hideNextButton",
 											"value": 1,
-											"cotext": "component"
+											"context": "component"
 										}
 								  ]
 				                }
