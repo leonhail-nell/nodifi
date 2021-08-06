@@ -1,50 +1,121 @@
 {
     "data": {
         "type": "kinds",
-        "id": "2-2",
+        "id": "10-27",
         "attributes": {
-            "name": "Company",
-            "resource": "loans",
-            "deactivated-at": null
+            "name": "Machinery",
+            "resource": "assets",
+            "deactivated-at": null,
+            "created-at": "2021-07-29 05:04:37",
+            "updated-at": "2021-07-29 05:04:37"
         },
         "relationships": {
             "loans": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/loans",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/loans"
+                }
             },
             "people": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/people",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/people"
+                }
             },
             "businesses": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/businesses",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/businesses"
+                }
             },
             "purchases": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/purchases",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/purchases"
+                }
             },
             "assets": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/assets",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/assets"
+                }
             },
             "liabilities": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/liabilities",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/liabilities"
+                }
             },
             "incomes": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/incomes",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/incomes"
+                }
             },
             "expenses": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/expenses",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/expenses"
+                }
             },
             "references": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/references",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/references"
+                }
             },
             "parts": {
-                "data": []
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/parts",
+                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/parts"
+                }
             },
             "children": {
-                "data": []
+                "data": [
+                    {
+                        "type": "kinds",
+                        "id": "10-28"
+                    },
+                    {
+                        "type": "kinds",
+                        "id": "10-29"
+                    }
+                ]
             },
             "parent": {
                 "data": {
                     "type": "kinds",
-                    "id": "2-1"
+                    "id": "10-17"
                 }
             }
         }

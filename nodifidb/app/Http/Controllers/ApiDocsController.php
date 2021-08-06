@@ -6,6 +6,7 @@ use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\URL;
+use App\Models\Application\Kind;
 
 class ApiDocsController extends Controller
 {
@@ -56,7 +57,14 @@ class ApiDocsController extends Controller
 
 	    $data['resource'] = $this->getResourceForPage($page);
 
+		// specific use for kinds resource as the scope of this is vast
 		if ($data['resource']) {
+			if ($data['resource']['plural'] == 'kinds') {
+				$data['kinds'] = $this->getKindsByHeirarchy();
+				dd($data['kinds']);
+				$data['parent_kinds'] = $this->getParentKinds($data['kinds']);
+			}
+
 		    if ($data['resource']['build-examples']) {
 			    $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
 		    }
@@ -64,6 +72,19 @@ class ApiDocsController extends Controller
 
         return view("api-docs.index", compact(['data']));
     }
+
+	private function getKindsByHeirarchy() {
+		// $kinds = Kind::get();
+		// foreach ($kinds as $kind) {
+		// 	$id = $kind->id;
+		// 	$kind->id = str_replace("")intval(substr($id, strpos($id, "-") + 1));
+		// }
+		return Kind::orderByRaw('id')->get();
+	}
+
+	private function getParentKinds($kinds) {
+		return $kinds->where('parent_kind_id', null)->get();
+	}
 
     protected function getMenuWithClass($menu, $page) {
 
