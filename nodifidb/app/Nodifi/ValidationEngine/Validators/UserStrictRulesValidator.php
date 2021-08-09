@@ -150,10 +150,11 @@ class UserStrictRulesValidator extends Validator
             case 'update':
                 $user  = $resource->record();
                 $org = $this->getRelated($resource, 'organisation') ?? $user->organisation;
-                $groups = $this->getRelated($resource, 'groups', $singleRecord = false) ?? $user->groups->pluck('id')->toArray();
+
+                $groups = $user->groups->pluck('id')->toArray(); // get current user groups
+                $groups = array_merge($groups, $this->getRelated($resource, 'groups', $singleRecord = false) ?? []); // get groups being added in through the request
                 break;
         }
-
 
         $this->errorMessage = "Related group(s) should be under the user's organisation.";
 
