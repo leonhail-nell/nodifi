@@ -51,7 +51,7 @@
 											"name": "dynamicSettings",
 											"value": {
 												"record": {
-													"keyword": "primary-applicant"
+													"keyword": "purchase"
 												},
 												"attribute": "purchase-known",
 												"ui": "radio",
@@ -206,11 +206,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
