@@ -100,7 +100,7 @@ class UserStrictRulesValidator extends Validator
             $related = Resources::getClass($type)::find($id);
         }
         else {
-            $related = $data;
+            $related = array_map(function ($record) { return $record[1]; }, $data);
         }
 
         return $related;
@@ -150,7 +150,7 @@ class UserStrictRulesValidator extends Validator
             case 'update':
                 $user  = $resource->record();
                 $org = $this->getRelated($resource, 'organisation') ?? $user->organisation;
-                $groups = $this->getRelated($resource, 'groups', $singleRecord = false) ?? $user->groups;
+                $groups = $this->getRelated($resource, 'groups', $singleRecord = false) ?? $user->groups->pluck('id')->toArray();
                 break;
         }
 
