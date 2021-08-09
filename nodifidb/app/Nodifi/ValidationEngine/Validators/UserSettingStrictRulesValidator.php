@@ -65,7 +65,7 @@ class UserSettingStrictRulesValidator extends Validator
 
         if ( $owner && is_a($owner, \App\User::class) && $b2b === 1 ) {
 
-            $this->errorMessage = "A B2B user MUST BELONG to an organisation.";
+            $this->errorMessage = "A B2B user must belong to an organisation.";
 
             $this->passed = $owner->organisation()->exists();
         }
@@ -78,10 +78,10 @@ class UserSettingStrictRulesValidator extends Validator
         if ( $owner && is_a($owner, \App\User::class) && $b2b === 0 ) {
 
             if ($owner->organisation()->exists()) {
-                $this->errorMessage = "A B2C user SHOULD NOT BELONG to an organisation.";
+                $this->errorMessage = "A B2C user should not belong to an organisation.";
             }
             else if ($owner->groups()->exists()) {
-                $this->errorMessage = "A B2C user SHOULD NOT BELONG to any groups.";
+                $this->errorMessage = "A B2C user should not belong to any groups.";
             }
 
             $this->passed = $owner->organisation()->doesntExist() && $owner->groups()->doesntExist();
