@@ -158,8 +158,8 @@ class UserStrictRulesValidator extends Validator
         $this->errorMessage = "Related group(s) should be under the user's organisation.";
 
         foreach($groups as $group) {
-            // a b2b user is already assumed
-            $this->passed = $org->groups->find($group)->isNotEmpty();
+
+            $this->passed = $org->groups()->where('id', $group)->exists();
 
             if ( !$this->passed ) break;
         }
