@@ -19,6 +19,7 @@
             "retail-value": 29000,
             "applicant-type": "people",
             "residential-status": "Renter Agent",
+            "property-owner": "No",
             "employment-type": "Full Time",
             "credit-history": "Paid Infringements",
             "requested-broker-fee": "2500.0",
