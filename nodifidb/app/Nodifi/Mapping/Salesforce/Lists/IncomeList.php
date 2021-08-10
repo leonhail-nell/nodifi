@@ -188,7 +188,7 @@ class IncomeList
     private function getRelatedRole($accounts)
     {
         $relatedRole = Helpers::getRoleBelongsToFO($accounts, $this->roleList);
-        $countRelatedRole = count(explode('; ',$relatedRole));
+        $countRelatedRole = count(explode(';',$relatedRole));
         
         if($countRelatedRole > 1){
         
