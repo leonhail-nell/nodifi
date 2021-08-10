@@ -7,7 +7,7 @@
 		"steps": [
 			{
 				"name": "Do you know what car you are buying?",
-				"icon": "mdi-car-hatchback",
+				"icon": "mdi-car",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -51,10 +51,11 @@
 											"name": "dynamicSettings",
 											"value": {
 												"record": {
-													"keyword": "primary-applicant"
+													"keyword": "purchase"
 												},
 												"attribute": "purchase-known",
 												"ui": "radio",
+												"ui-view": "grid",
 												"options": [
 													{
 														"text": "Yes",
@@ -92,7 +93,7 @@
 			},
 			{
 				"name": "Where are you buying your new car from?",
-				"icon": "mdi-car-hatchback",
+				"icon": "mdi-car",
 				"can-bypass": 0,
 				"states": {
 					"included": {
@@ -163,6 +164,7 @@
 												},
 												"attribute": "sale-type",
 												"ui": "radio",
+												"ui-view": "list",
 												"options": [
 													{
 														"text": "Dealer",
@@ -204,11 +206,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -217,7 +217,7 @@
 			},
 			{
 				"name": "What type of car are you buying?",
-				"icon": "mdi-car-hatchback",
+				"icon": "mdi-car",
 				"can-bypass": 0,
 				"states": {
 					"included": {
@@ -296,11 +296,9 @@
 							"blocks": [
 								{
 									"component": {
-										"name": "StepIncrementer2"
+										"name": "Footer1"
 									},
-									"subscriptions": [
-										"Navable"
-									]
+									"subscriptions": []
 								}
 							]
 						}
@@ -309,7 +307,7 @@
 			},
 			{
 				"name": "Please select your car",
-				"icon": "mdi-car-hatchback",
+				"icon": "mdi-car",
 				"can-bypass": 0,
 				"states": {
 					"included": {
@@ -394,12 +392,10 @@
 							"name": "Footer",
 							"blocks": [
 								{
-									"component": {
-										"name": "StepIncrementer2"
-									},
-									"subscriptions": [
-										"Navable"
-									]
+								"component": {
+									"name": "Footer1"
+								},
+								"subscriptions": []
 								}
 							]
 						}
@@ -408,7 +404,7 @@
 			},
 			{
 				"name": "What condition is the car in?",
-				"icon": "mdi-car-hatchback",
+				"icon": "mdi-car",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -498,7 +494,7 @@
 			},
 			{
 				"name": "How much are you buying your new car for?",
-				"icon": "mdi-attach-money",
+				"icon": "mdi-file-document-edit-outline",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -579,7 +575,7 @@
 			},
 			{
 				"name": "How much are you contributing towards your new car?",
-				"icon": "mdi-attach-money",
+				"icon": "mdi-file-document-edit-outline",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -613,7 +609,7 @@
 								},
 								{
 									"component": {
-										"name": "PurchaseEditor2"
+										"name": "PurchaseEditor3"
 									},
 									"subscriptions": [
 										"Stepable"
@@ -646,7 +642,7 @@
 			},
 			{
 				"name": "What is your budgeted repayment amount (per month)?",
-				"icon": "mdi-attach-money",
+				"icon": "mdi-file-document-edit-outline",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -727,7 +723,7 @@
 			},
 			{
 				"name": "Your credit history",
-				"icon": "mdi-file-chart-outline",
+				"icon": "mdi-file-document-edit-outline",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -844,7 +840,7 @@
 			},
 			{
 				"name": "Have you previously been bankrupt?",
-				"icon": "mdi-file-chart-outline",
+				"icon": "mdi-file-chart",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -941,7 +937,7 @@
 			},
 			{
 				"name": "What is your current living situation?",
-				"icon": "mdi-home",
+				"icon": "mdi-file-chart",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -1361,7 +1357,7 @@
 			},
 			{
 				"name": "What is your current employment status?",
-				"icon": "mdi-work",
+				"icon": "mdi-handshake",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -1466,7 +1462,7 @@
 			},
 			{
 				"name": "What is your business structure?",
-				"icon": "mdi-work",
+				"icon": "mdi-handshake",
 				"can-bypass": 0,
 				"states": {
 					"included": {
@@ -1591,7 +1587,7 @@
 			},
 			{
 				"name": "How often do you work?",
-				"icon": "mdi-work",
+				"icon": "mdi-handshake",
 				"can-bypass": 0,
 				"states": {
 					"included": {
@@ -1720,7 +1716,7 @@
 			},
 			{
 				"name": "Your employment history",
-				"icon": "mdi-work",
+				"icon": "mdi-handshake",
 				"can-bypass": 0,
 				"layout": {
 					"name": "FullWidth1",
@@ -1779,6 +1775,132 @@
 										"name": "Footer1"
 									},
 									"subscriptions": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Quote",
+				"icon": "mdi-comment-quote-outline",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
+										"name": "StepIndicator2"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Footer",
+							"blocks": [
+								{
+									"component": {
+										"name": "Footer1"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "StepHeader2"
+									},
+									"subscriptions": []
+								},
+								{
+									"component": {
+										"name": "QuoteResult3"
+									},
+									"subscriptions": [
+										"Stepable"
+									],
+									"settings": [
+										{
+											"name": "hideLenderNames",
+											"value": 0,
+											"context": "component"
+										},
+										{
+											"name": "customerDiscountRate",
+											"value": 1.0,
+											"context": "component"
+										},
+										{
+											"name": "originationFee",
+											"value": 495.00,
+											"context": "component"
+										},
+										{
+											"name": "disclaimer",
+											"value": "assumed-parameters",
+											"context": "component"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Submit",
+				"icon": "mdi-check-decagram",
+				"can-bypass": 0,
+				"layout": {
+					"name": "FullWidth1",
+					"spaces": [
+						{
+							"name": "Header",
+							"blocks": [
+								{
+									"component": {
+										"name": "Header2"
+									},
+									"subscriptions": [],
+									"settings": []
+								}
+							]
+							},
+							{
+								"name": "Footer",
+								"blocks": [
+								{
+									"component": {
+										"name": "Footer1"
+									},
+									"subscriptions": []
+								}
+							]
+						},
+						{
+							"name": "Page",
+							"blocks": [
+								{
+									"component": {
+										"name": "CallToAction2"
+									},
+									"subscriptions": [
+										"Stepable"
+									]
 								}
 							]
 						}
