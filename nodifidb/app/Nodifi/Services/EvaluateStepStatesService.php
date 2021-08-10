@@ -103,7 +103,15 @@ class EvaluateStepStatesService extends Service
             switch ($keyword) {
 
                 case 'purchase':
-                    $record = $this->app->purchases();
+
+                    $record = $this->app->purchases()->first();
+
+                break;
+
+                case 'primary-applicant':
+
+                    $record = $this->app->primaryApplicant();
+
                 break;
 
                 case 'primary-applicant-current-occupancy':
@@ -111,7 +119,7 @@ class EvaluateStepStatesService extends Service
                     $primaryApplicant = $this->app->primaryApplicant();
 
                     if ( $primaryApplicant ) {
-                        $occupancy = $primaryApplicant->occupancies()->where('occupancy_situation', 'Current');
+                        $occupancy = $primaryApplicant->occupancies()->where('occupancy_situation', 'Current')->first();
                     }
 
                     $record = $occupancy ?? null;
@@ -123,7 +131,7 @@ class EvaluateStepStatesService extends Service
                     $primaryApplicant = $this->app->primaryApplicant();
 
                     if ( $primaryApplicant ) {
-                        $income = $primaryApplicant->incomes()->where('income_situation', 'Current');
+                        $income = $primaryApplicant->incomes()->where('income_situation', 'Current')->first();
                     }
 
                     $record = $income ?? null;
@@ -150,11 +158,19 @@ class EvaluateStepStatesService extends Service
 
         if ($relationship = $data['relationship'] ?? false) {
 
-            $record = $record->first();
             $result = $record->$relationship()->where($attribute, $operator, $conditionValue)->exists();
 
         } else {
-            $result = $record->where($attribute, $operator, $conditionValue)->exists();
+
+            /**
+             * ! note:
+             *
+             * - when "where" is used on a record (e.g. Person), it searches the whole resource again.
+             * - so here we filter that using the record's ID and we now return a query builder
+             * - now we can now use the where(attribute, operator, value) feature
+             */
+            $result = $record->where('id', $record->id)->where($attribute, $operator, $conditionValue)->exists();
+
         }
 
         return $result;
@@ -162,8 +178,8 @@ class EvaluateStepStatesService extends Service
 
     protected function evaluateConditions($args) {
 
+        $operator   = $args['operator'] ?? 'and'; // can be AND / OR. Default: and
         $conditions = $args['conditions'];
-        $operator   = $args['operator']; // can be AND / OR
 
         // when there are no conditions, we automatically 'enable' and/or 'include' this state
         if ( empty($conditions) ) return 1;
@@ -172,17 +188,26 @@ class EvaluateStepStatesService extends Service
 
         foreach ($conditions as $data) {
 
-            $record = $this->getRecord($data['record']);
+            if ($data['conditions'] ?? false) {
 
-            $passed = $this->evaluate($record, $data);
+                $result = $this->evaluateConditions($data);
 
-            $results[] = $passed ? 'true' : 'false';
+                $results[] = $result === 1 ? 'true' : 'false';
+            }
+            else {
+
+                $record = $this->getRecord($data['record']);
+
+                $passed = $this->evaluate($record, $data);
+
+                $results[] = $passed ? 'true' : 'false';
+            }
         }
 
         if ( $operator == 'and' ) {
             $state = in_array('false', $results) ? 0 : 1; // if any of the results is false, return 0 else 1
         }
-        else if ( is_null($operator) || $operator == 'or' ) {
+        else if ( $operator == 'or' ) {
             $state = in_array('true', $results) ? 1 : 0; // if any of results is true, return 1 else 0
         }
 

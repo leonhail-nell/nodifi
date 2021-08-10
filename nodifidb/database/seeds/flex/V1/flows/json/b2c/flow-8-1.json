@@ -105,11 +105,11 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "=",
-											"attribute": "purchase-known",
 											"record": {
 												"keyword": "purchase"
 											},
+											"attribute": "purchase-known",
+											"operator": "=",
 											"value": "Yes"
 										}
 									]
@@ -229,11 +229,11 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "=",
-											"attribute": "purchase-known",
 											"record": {
 												"keyword": "purchase"
 											},
+											"attribute": "purchase-known",
+											"operator": "=",
 											"value": "Yes"
 										}
 									]
@@ -319,11 +319,11 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "=",
-											"attribute": "purchase-known",
 											"record": {
 												"keyword": "purchase"
 											},
+											"attribute": "purchase-known",
+											"operator": "=",
 											"value": "Yes"
 										}
 									]
@@ -1050,11 +1050,11 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "=",
-											"attribute": "residential-category",
 											"record": {
 												"keyword": "primary-applicant-current-occupancy"
 											},
+											"attribute": "residential-category",
+											"operator": "=",
 											"value": "Owner Occupied"
 										}
 									]
@@ -1170,11 +1170,11 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "=",
-											"attribute": "residential-category",
 											"record": {
 												"keyword": "primary-applicant-current-occupancy"
 											},
+											"attribute": "residential-category",
+											"operator": "=",
 											"value": "Renting"
 										}
 									]
@@ -1474,12 +1474,12 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "=",
-											"relationship": "kind",
-											"attribute": "id",
 											"record": {
 												"keyword": "primary-applicant-current-income"
 											},
+											"relationship": "kind",
+											"attribute": "id",
+											"operator": "=",
 											"value":  "12-29"
 										}
 									]
@@ -1599,12 +1599,12 @@
 									"operator": null,
 									"conditions": [
 										{
-											"operator": "=",
-											"relationship": "kind",
-											"attribute": "id",
 											"record": {
 												"keyword": "primary-applicant-current-income"
 											},
+											"relationship": "kind",
+											"attribute": "id",
+											"operator": "=",
 											"value":  "12-28"
 										}
 									]

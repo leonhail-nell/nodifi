@@ -61,7 +61,10 @@ class SetupAppFlowSeeder extends Seeder
         );
 
         // * primary applicant
-        $primaryApplicant = $app->people()->create([]);
+        $primaryApplicant = $app->people()->create([
+            'first_name' => 'James',
+            'last_name' => 'Peterson',
+        ]);
 
         $part = $primaryApplicant->parentParts()->create([
             'kind_id' => '3-2', // Applicant
