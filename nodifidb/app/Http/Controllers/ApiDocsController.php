@@ -97,6 +97,7 @@ class ApiDocsController extends Controller
             foreach ($branch[$parentKindId] as $keyBranch => $itemBranch) {
 				if(!isset($itemBranch['parent_kind_id'])) {
 					$mark_up .= "<strong>".$itemBranch['name']." Kinds</strong>";
+					$mark_up .= "<li><span class='kind-id-label'>id: </span><span class='kind-id-value'>".$itemBranch['id']."</span> | <span class='kind-name-label'>name: </span><span class='kind-name-value'>".$itemBranch['name']."</span>";
 				} else {
 					$mark_up .= "<li><span class='kind-id-label'>id: </span><span class='kind-id-value'>".$itemBranch['id']."</span> | <span class='kind-name-label'>name: </span><span class='kind-name-value'>".$itemBranch['name']."</span>";
 				}
