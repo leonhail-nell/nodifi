@@ -60,9 +60,8 @@ class ApiDocsController extends Controller
 		// specific use for kinds resource as the scope of this is vast
 		if ($data['resource']) {
 			if ($data['resource']['plural'] == 'kinds') {
-				$data['kinds'] = $this->getKindsByHeirarchy();
-				dd($data['kinds']);
-				$data['parent_kinds'] = $this->getParentKinds($data['kinds']);
+				$kinds = $this->getKinds();
+				$data['kinds'] = $this->buildTree($kinds, []);
 			}
 
 		    if ($data['resource']['build-examples']) {
@@ -73,18 +72,44 @@ class ApiDocsController extends Controller
         return view("api-docs.index", compact(['data']));
     }
 
-	private function getKindsByHeirarchy() {
-		// $kinds = Kind::get();
-		// foreach ($kinds as $kind) {
-		// 	$id = $kind->id;
-		// 	$kind->id = str_replace("")intval(substr($id, strpos($id, "-") + 1));
-		// }
-		return Kind::orderByRaw('id')->get();
+	private function getKinds()
+	{
+		return Kind::orderByRaw('CONVERT(id, UNSIGNED) asc')->get()->toArray();
 	}
 
-	private function getParentKinds($kinds) {
-		return $kinds->where('parent_kind_id', null)->get();
-	}
+	private function buildTree(array $elements, array $branch, $parentKindId=null)
+	{
+        // group elements by parents if it does not comes on the parameters
+        if (empty($branch)) {
+            $branch = array();
+
+            foreach ($elements as $element) {
+                $branch[$element["parent_kind_id"]][$element["id"]] = $element;
+            }
+        }
+
+		$mark_up = '';
+
+        // echo the childs referenced by the parentId parameter
+        if (isset($branch[$parentKindId])) {
+            $mark_up .= "<ul>";
+
+            foreach ($branch[$parentKindId] as $keyBranch => $itemBranch) {
+				if(!isset($itemBranch['parent_kind_id'])) {
+					$mark_up .= "<strong>".$itemBranch['name']." Kinds</strong>";
+				} else {
+					$mark_up .= "<li><span class='kind-id-label'>id: </span><span class='kind-id-value'>".$itemBranch['id']."</span> | <span class='kind-name-label'>name: </span><span class='kind-name-value'>".$itemBranch['name']."</span>";
+				}
+                $mark_up .= $this->buildTree($elements, $branch, $itemBranch["id"]); // iterate with the actual Id to check if this record have childs
+                $mark_up .= "</li>";
+            }
+
+            $mark_up .= "</ul>";
+        }
+
+		return $mark_up;
+    }
+
 
     protected function getMenuWithClass($menu, $page) {
 
