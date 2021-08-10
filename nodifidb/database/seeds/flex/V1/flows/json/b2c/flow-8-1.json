@@ -578,7 +578,7 @@
 				}
 			},
 			{
-				"name": "How much are you contibuting towards your new car?",
+				"name": "How much are you contributing towards your new car?",
 				"icon": "mdi-attach-money",
 				"can-bypass": 0,
 				"layout": {
@@ -1480,15 +1480,11 @@
 										{
 											"operator": "=",
 											"relationship": "kind",
+											"attribute": "id",
 											"record": {
 												"keyword": "primary-applicant-current-income"
 											},
-											"value": {
-												"data": {
-													"type": "kinds",
-													"id": "12-29"
-												}
-											}
+											"value":  "12-29"
 										}
 									]
 								}
@@ -1609,15 +1605,11 @@
 										{
 											"operator": "=",
 											"relationship": "kind",
+											"attribute": "id",
 											"record": {
 												"keyword": "primary-applicant-current-income"
 											},
-											"value": {
-												"data": {
-													"type": "kinds",
-													"id": "12-28"
-												}
-											}
+											"value":  "12-28"
 										}
 									]
 								}

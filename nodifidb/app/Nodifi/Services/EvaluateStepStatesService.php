@@ -11,6 +11,7 @@ class EvaluateStepStatesService extends Service
     protected $allowedActions = ['update'];
 
     private $app;
+    private $currentStep;
 
     protected function runService() {
         $this->process();
@@ -30,6 +31,8 @@ class EvaluateStepStatesService extends Service
 
             // check if the step-status doesn't belong to the step with state
             if ( is_null($stepWithState) ) continue;
+
+            $this->currentStep = $stepStatus->step;
 
             $this->evaluateStepState($stepStatus, $stepWithState['states']);
         }
@@ -76,11 +79,11 @@ class EvaluateStepStatesService extends Service
             $method = $methodData['name'];
             $args   = json_decode($methodData['arguments'], true);
 
-            // if ( !method_exists($this, $method) ) abort(500, "State method does not exist. [$method]");
-            if ( !method_exists($this, $method) ) continue; // ! TEMP
+            if ( !method_exists($this, $method) ) abort(500, "Step State Error: Method doesn't exist [Method: $method]");
 
             $stepState = $this->$method($args);
 
+            // - for now, when one of the methods fails, it'll no longer do the consequent methods
             if ($stepState === 0) break;
         }
 
@@ -127,13 +130,9 @@ class EvaluateStepStatesService extends Service
 
                 break;
             }
-
-            if ( $record->doesntExist() ) {
-                abort(404, "Record - keyword not found [$keyword]");
-            }
         }
 
-        if ( is_null($record) ) {
+        if ( is_null($record) || $record->doesntExist() ) {
             abort(404, "Record - not found " . json_encode($record));
         }
 
@@ -142,111 +141,26 @@ class EvaluateStepStatesService extends Service
 
     private function evaluate($record, $data) {
 
-        $result = 'true';
-
         $operator       = $data['operator'];
         $conditionValue = $data['value'];
 
-        // todo: check relationship and field. Should we validate this in the flow config or here?
-        // - i think we should do it in the config to prevent error on api call.
-        // - but how will we determine which resource and field, we'll need to update the config structure
+        if ( !array_key_exists('attribute', $data) ) abort(500, "Step State Error: Missing attribute on condition [Step: {$this->currentStep->name}]");
 
-        if ( array_key_exists('attribute', $data) ) {
+        $attribute = str_replace('-', '_', $data['attribute']);
 
-            $attribute = str_replace('-', '_', $data['attribute']);
-
-            $result = $record->where($attribute, $operator, $conditionValue)->exists();
-        }
-
-        else if ( array_key_exists('relationship', $data) ) {
-
-            // * Better relationship alternative?
-            /**
-             * ,{
-             * 	"operator": "=",
-             * 	"relationship": "kind.id",
-             * 	"record": {
-             * 		"keyword": "primary-applicant-current-income"
-             * 	},
-             * 	"value": "12-29"
-             * }
-             *
-             * or
-             *
-             * ,{
-             * 	"operator": "=",
-             * 	"relationship": "kind",
-             * 	"attribute": "id",
-             * 	"record": {
-             * 		"keyword": "primary-applicant-current-income"
-             * 	},
-             * 	"value": "12-29"
-             * }
-             */
-            // list($relationship, $field) = explode('.', $data['relationship']);
-
-
-            $relationship = $data['relationship'];
-            $id           = $conditionValue['data']['id'];
+        if ($relationship = $data['relationship'] ?? false) {
 
             $record = $record->first();
-            $result = $record->$relationship()->where('id', $operator, $id)->exists();
+            $result = $record->$relationship()->where($attribute, $operator, $conditionValue)->exists();
+
+        } else {
+            $result = $record->where($attribute, $operator, $conditionValue)->exists();
         }
-
-        // if ( array_key_exists('attribute', $data) ) {
-
-        //     $attribute = str_replace('-', '_', $data['attribute']);
-
-        //     $recordValue = $record->$attribute;
-
-        //     switch ($operator) {
-        //         case '=':  $result = $conditionValue === $recordValue; break;
-        //         case '!=': $result = $conditionValue !== $recordValue; break;
-        //         case '>':  $result = $conditionValue > $recordValue;   break;
-        //         case '<':  $result = $conditionValue < $recordValue;   break;
-        //         case '>=': $result = $conditionValue >= $recordValue;  break;
-        //         case '<=': $result = $conditionValue <= $recordValue;  break;
-        //     }
-        // }
-        // else if ( array_key_exists('relationship', $data) ) {
-
-            // * Better relationship alternative?
-            /**
-             * ,{
-             * 	"operator": "=",
-             * 	"relationship": "kind.id",
-             * 	"record": {
-             * 		"keyword": "primary-applicant-current-income"
-             * 	},
-             * 	"value": "12-29"
-             * }
-             *
-             * or
-             *
-             * ,{
-             * 	"operator": "=",
-             * 	"relationship": "kind",
-             * 	"attribute": "id",
-             * 	"record": {
-             * 		"keyword": "primary-applicant-current-income"
-             * 	},
-             * 	"value": "12-29"
-             * }
-             */
-            // list($relationship, $field) = explode('.', $data['relationship']);
-
-        //     $relationship = $data['relationship'];
-        //     $id           = $conditionValue['data']['id'];
-
-        //     $result = $record->$relationship()->where('id', $operator, $id)->exists();
-        // }
 
         return $result;
     }
 
     protected function evaluateConditions($args) {
-
-        // dd([__FUNCTION__, $args]);
 
         $conditions = $args['conditions'];
         $operator   = $args['operator']; // can be AND / OR
