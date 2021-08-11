@@ -6,6 +6,7 @@ use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\URL;
+use App\Models\Application\Kind;
 
 class ApiDocsController extends Controller
 {

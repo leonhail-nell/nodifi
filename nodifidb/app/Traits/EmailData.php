@@ -136,7 +136,7 @@ trait EmailData
                 'username' => $applicant->username ?? 'N/A',
                 'email'    => $applicant->email ?? 'N/A',
             ],
-            'url' => "https://$nodifiCloudUrl/$slug/applications/invite-completed-landing?app=".$application->guid,
+            'url' => "$nodifiCloudUrl/$slug/applications/invite-completed-landing?app=".$application->guid,
         ];
     }
     

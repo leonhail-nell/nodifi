@@ -87,7 +87,11 @@ class User extends Authenticatable
     // - source: https://laravel.com/docs/6.x/passport#customizing-the-username-field
     public function findForPassport($value)
     {
-        return $this->where('username', $value)->orWhere('email', $value)->where('active', 1)->first();
+        $usernameOrEmail = function($query) use ($value) {
+            return $query->where('username', $value)->orWhere('email', $value);
+        };
+
+        return $this->where($usernameOrEmail)->where('active', 1)->first();
     }
 
     public function creator()
