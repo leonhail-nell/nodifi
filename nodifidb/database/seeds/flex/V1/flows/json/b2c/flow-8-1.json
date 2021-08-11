@@ -1409,19 +1409,19 @@
 												"options": [
 													{
 														"text": "Employed by a company",
-														"value": "PAYG Employment"
+														"value": "12-28"
 													},
 													{
 														"text": "Self employed",
-														"value": "Self-Employed"
+														"value": "12-29"
 													},
 													{
 														"text": "Unemployed",
-														"value": "No Income"
+														"value": "12-23"
 													},
 													{
 														"text": "Other Income",
-														"value": "Other Income"
+														"value": "12-26"
 													}
 												]
 											},
