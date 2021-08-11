@@ -1,4 +1,3 @@
-@include('api-docs.bits.resource-structure', ['kinds' => $data['kinds']])
 
 @include('api-docs.bits.resource-headers', ['data' => $data])
 
