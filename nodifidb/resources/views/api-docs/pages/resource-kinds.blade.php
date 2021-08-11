@@ -53,15 +53,16 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>Kinds are references and classifies the type of FAM resource which they belong to.
-			<br />
-
-			e.g. There are different "kinds" for the loans resource (Individual, Company, Partnership, etc.)</p>
+			<p>Read operations for the {{ $data['resource']['plural'] }} resource. Kinds are references and classify the type of <a href="help-glossary#fam">FAM</a> resource which they belong to e.g. There are different "kinds" for the loans resource (Individual, Company, Partnership, etc.)
+			<br><br>
+			The kinds resource also contains self-referencing hierarchical data. The hierarchies can be resolved by following the <code>parent</code> and <code>children</code> relationships for each kind e.g. the hierarchy for the "Camper Trailer" kind can be resolved as "Purchase" (kind id 9-1) > "Leisure Goods" (kind id 9-3) > "Camper Trailer" (kind id 9-6). See the "Structure" section below where all kinds have been resolved into hierarchical representation.
+			</p>
+			
 
 		    @include('api-docs.resources.kinds.blade.structure', ['kinds' => $data['kinds']])
 
 			@include('api-docs.bits.resource', ['data' => $data])
-
+			
 		</div>
 
 	</div>
