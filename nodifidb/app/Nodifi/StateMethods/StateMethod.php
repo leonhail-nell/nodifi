@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Nodifi\StateMethods;
+
+use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
+
+class StateMethod {
+
+    use EvaluateConditionsMethod;
+
+    const VALID_RESULTS = [0, 1];
+
+    private $app;
+    private $currentStep;
+
+    // You can add global functionality throughout all methods here
+
+    public function __construct($application, $currentStep)
+    {
+        $this->app         = $application;
+        $this->currentStep = $currentStep;
+    }
+
+    public function run($method, $args) {
+
+        if ( !method_exists($this, $method) ) abort(500, "StateMethod Error: Method does not exist. [$method]");
+
+        $result = $this->$method($args);
+
+        if ( !in_array($result, self::VALID_RESULTS) ) abort(500, "StateMethod Error: Result is invalid for $method. [$result]");
+
+        return $result;
+    }
+}
