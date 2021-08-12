@@ -141,7 +141,7 @@ class EvaluateStepStatesService extends Service
         }
 
         if ( is_null($record) || $record->doesntExist() ) {
-            abort(404, "Record - not found " . json_encode($record));
+            abort(404, "Record - not found " . json_encode($data));
         }
 
         return $record;
