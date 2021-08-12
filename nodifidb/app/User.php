@@ -195,7 +195,18 @@ class User extends Authenticatable
         $resourceIds = [-1]; // default, no records
 
         if ($authUser->canRead('organisation', self::TYPE)) {
-            $resourceIds = $authUser->organisation->users->pluck('id')->toArray();
+
+            $org = $authUser->organisation;
+
+            $orgUsers = $org->users->pluck('id')->toArray();
+
+            $orgApps = $org->applications()->whereHas('users')->get()->all();
+            $appUsers = array_map(function($app) {
+                return $app->users->pluck('id')->toArray();
+            }, $orgApps);
+            $appUsers = collect($appUsers)->flatten()->unique()->all();
+
+            $resourceIds = array_merge($orgUsers, $appUsers);
         }
 
         else if ($authUser->canRead('own', self::TYPE)) {

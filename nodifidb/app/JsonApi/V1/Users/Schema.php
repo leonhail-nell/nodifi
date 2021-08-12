@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\Users;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseSchema;
 
 class Schema extends BaseSchema
@@ -18,7 +19,7 @@ class Schema extends BaseSchema
             ],
             'applications' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->applications()->get();
+                    return Resources::filterToLevel('applications', $resource->applications())->get();
                 },
             ],
             'roles' => [

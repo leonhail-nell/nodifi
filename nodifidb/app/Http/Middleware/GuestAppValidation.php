@@ -22,7 +22,7 @@ class GuestAppValidation
     {
         list($resourceType, $id) = parseUrl($request);
 
-        if ($this->userHasPermissions($request, $resourceType)) return $next($request);
+        if ($this->userHasPermissions($request, $resourceType, $id)) return $next($request);
 
         $resource = Resources::getClass($resourceType);
 
@@ -55,7 +55,6 @@ class GuestAppValidation
                 $this->getGuid($request);
             }
         }
-
 
         return $next($request);
     }
@@ -115,7 +114,7 @@ class GuestAppValidation
     //     }
     // }
 
-    private function userHasPermissions($request, $resourceType) {
+    private function userHasPermissions($request, $resourceType, $id) {
 
         try
         {
@@ -127,7 +126,35 @@ class GuestAppValidation
 
             if (is_null($action)) abort(400, "Undefined HTTP Method [$action]");
 
+            $resource = Resources::getClass($resourceType)::find($id);
+
+            $_getApp = function() use ($resource) {
+                return $resource && method_exists($resource, 'application') ? $resource->application : null;
+            };
+
+            $app = ($resourceType == 'applications') ? $resource : $_getApp();
+
+            if ( is_null($app) ) return true;
+
             if ($user->hasPermission($action, $resourceType, 'all')) return true;
+
+            if ($user->hasPermission($action, $resourceType, 'organisation')) {
+
+                $appGroup = $app->group()->first();
+
+                if ( $appGroup->organisation && ($appGroup->organisation->id === $user->organisation->id) ) {
+                    return true;
+                }
+            }
+
+            if ($user->hasPermission($action, $resourceType, 'group')) {
+
+                $appGroup = $app->group()->first();
+
+                if ( $user->groups()->where('id', $appGroup->id)->exists() ) {
+                    return true;
+                }
+            }
         }
         catch (\Throwable $th) {
             //throw $th;

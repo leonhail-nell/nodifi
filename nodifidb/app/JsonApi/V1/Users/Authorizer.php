@@ -2,7 +2,6 @@
 
 namespace App\JsonApi\V1\Users;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAuthorizer;
 
 class Authorizer extends BaseAuthorizer
@@ -21,7 +20,17 @@ class Authorizer extends BaseAuthorizer
 
         if ($this->checkPermissions($action, $resource, 'organisation'))
         {
-            if ( $this->authUser->organisation->users->find($user) ) {
+            $authOrg = $this->authUser->organisation;
+
+            $isUserUnderOrg = !is_null($authOrg->users->find($user));
+
+            $orgGroups = $authOrg->groups->pluck('id')->toArray() ?: [-1];
+
+            $hasAppUnderOrg = $user->applications()->whereHas('group', function($query) use ($orgGroups) {
+                return $query->whereIn('id', $orgGroups);
+            })->exists();
+
+            if ( $isUserUnderOrg || $hasAppUnderOrg ) {
                 return $this->accessible();
             }
         }

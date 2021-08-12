@@ -58,6 +58,11 @@ class Organisation extends Model
         return $this->hasMany('\App\Models\Application\Group');
     }
 
+    public function applications()
+    {
+        return $this->hasManyThrough(Application::class, Group::class);
+    }
+
     public function getCasts()
     {
         return $this->casts;
