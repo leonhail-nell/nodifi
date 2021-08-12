@@ -3,6 +3,7 @@
         "type": "loans",
         "id": "1",
         "attributes": {
+            "loan-type": "Asset Finance",
             "lead-purpose": "Car Loan",
             "lead-loan-amount": 50000,
             "client-ideal-repayment": 300,
