@@ -76,7 +76,7 @@ class UserStrictRulesValidator extends Validator
 
         // --------------------------------------------------------------------
 
-        $this->errorMessage = "A B2B user MUST HAVE an organistion.";
+        $this->errorMessage = "A B2B user must have an organistion.";
 
         if ($resource->requestMethod() == 'create' && $isB2B) {
             $this->passed = $isRelatingToOrg;
@@ -129,7 +129,7 @@ class UserStrictRulesValidator extends Validator
 
         if ( $userSetting && $userSetting->b2b === 1) return;
 
-        $this->errorMessage = "A B2C user SHOULD NOT belong to an organisation or to any groups.";
+        $this->errorMessage = "A B2C user should not belong to an organisation or to any groups.";
 
         if ( in_array($resource->requestMethod(), ['create', 'update']) ) {
             $this->passed = empty($resource->relationships('groups')) && empty($resource->relationships('organisation'));
