@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Nodifi\Service;
+use Illuminate\Support\Facades\Log;
 
 class EvaluateStepStatesService extends Service
 {
@@ -141,7 +142,10 @@ class EvaluateStepStatesService extends Service
         }
 
         if ( is_null($record) || $record->doesntExist() ) {
-            abort(404, "Record - not found " . json_encode($data));
+
+            Log::info("StateMethod Warning: Record - not found", array_merge(['application' => $this->app->id, 'current-step' => $this->currentStep->id], $data));
+
+            $record = null;
         }
 
         return $record;
@@ -198,7 +202,8 @@ class EvaluateStepStatesService extends Service
 
                 $record = $this->getRecord($data['record']);
 
-                $passed = $this->evaluate($record, $data);
+                // - if record doesn't exist yet in current step, resolve to false by default.
+                $passed = $record ? $this->evaluate($record, $data) : false;
 
                 $results[] = $passed ? 'true' : 'false';
             }
