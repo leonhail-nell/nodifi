@@ -11,6 +11,12 @@ class EvaluateStepStatesService extends Service
 
     protected $allowedActions = ['update'];
 
+    // - if you want to prioritise states, add them here
+    const STATE_PRIORITIES = [
+        'included',
+        'enabled',
+    ];
+
     protected function runService() {
         $this->process();
     }
@@ -25,14 +31,15 @@ class EvaluateStepStatesService extends Service
 
         foreach($stepStatuses as $stepStatus) {
 
-            $stepWithState = $stepsWithStates->where('id', $stepStatus->step->id)->first();
+            $stepStates = $stepsWithStates->where('id', $stepStatus->step->id)->first();
+            $states     = $stepStates['data'] ?? null;
 
             // check if the step-status doesn't belong to the step with state
-            if ( is_null($stepWithState) ) continue;
+            if ( is_null($states) ) continue;
 
             $this->currentStep = $stepStatus->step;
 
-            $this->evaluateStepState($stepStatus, $stepWithState['states']);
+            $this->evaluateStates($stepStatus, $states);
         }
     }
 
@@ -47,27 +54,48 @@ class EvaluateStepStatesService extends Service
 
         return collect(array_map(function($step) {
             return [
-                'id'     => $step['id'],
-                'states' => $step['states'],
+                'id'   => $step['id'],
+                'data' => $step['states'],
             ];
         }, $steps));
     }
 
-    private function evaluateStepState($status, $states) {
+    private function evaluateStates($stepStatus, $states) {
 
-        // * where $type can be 'included' / 'enabled'
-        foreach ($states as $type => $data) {
+        $orderedStates = $this->getOrderedStates($stateTypes = array_keys($states));
 
-            $serverMethods = array_filter($data['methods'], function($method) {
-                return $method['side'] == 'server';
-            });
+        foreach($orderedStates as $state) {
 
-            $stepState = $this->runMethods($serverMethods);
+            $data = $states[$state];
 
-            $status->$type = $stepState;
+            $stateResult = $this->runMethods($this->filterServerSideMethods($data['methods']));
+
+            $stepStatus->$state = $stateResult;
+            $stepStatus->save();
+        }
+    }
+
+    private function getOrderedStates($states) {
+
+        $orderedStates = array_filter(self::STATE_PRIORITIES, function ($state) use ($states) {
+            return in_array($state, $states);
+        });
+
+        foreach($states as $state) {
+
+            if ( !in_array($state, $orderedStates) )  {
+
+                $orderedStates[] = $state;
+            }
         }
 
-        $status->save();
+        return $orderedStates;
+    }
+
+    private function filterServerSideMethods($methods) {
+        return array_filter($methods, function($method) {
+            return $method['side'] == 'server';
+        });
     }
 
     private function runMethods($data) {
