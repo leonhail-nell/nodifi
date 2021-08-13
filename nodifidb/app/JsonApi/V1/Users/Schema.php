@@ -14,7 +14,7 @@ class Schema extends BaseSchema
         return $this->formatRelationships([
             'created-applications' => [
                 self::DATA => function () use ($resource) {
-                    return $resource->createdApplications()->get();
+                    return Resources::filterToLevel('applications', $resource->createdApplications())->get();
                 },
             ],
             'applications' => [
