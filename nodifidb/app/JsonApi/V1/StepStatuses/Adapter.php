@@ -24,7 +24,9 @@ class Adapter extends BaseAdapter
 
     protected function updating($stepStatus, $resource) {
         $this->checkApplicationRelationship($stepStatus, 'update');
+    }
 
+    protected function updated($stepStatus, $resource) {
         event(new Updated($stepStatus));
     }
 

@@ -143,7 +143,8 @@ class BaseData {
 
     const METHOD_TYPES = [
         [ 'side' => 'client', 'name' => 'allPreviousStepsAreValid' ],
-        [ 'side' => 'server', 'name' => 'evaluateConditions' ]
+        [ 'side' => 'server', 'name' => 'evaluateConditions' ],
+        [ 'side' => 'server', 'name' => 'allPreviousStepsAreValid' ],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

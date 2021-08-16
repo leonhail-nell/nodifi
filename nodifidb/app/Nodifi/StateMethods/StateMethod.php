@@ -2,11 +2,13 @@
 
 namespace App\Nodifi\StateMethods;
 
+use App\Nodifi\StateMethods\Traits\AllPreviousStepsAreValidMethod;
 use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
 
 class StateMethod {
 
     use EvaluateConditionsMethod;
+    use AllPreviousStepsAreValidMethod;
 
     const VALID_RESULTS = [0, 1];
 
