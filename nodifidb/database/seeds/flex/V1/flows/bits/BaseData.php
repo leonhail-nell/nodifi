@@ -481,7 +481,79 @@ class BaseData
 			'slug' => 'flow-8-1',
 			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
 			'config' => 'b2c/flow-8-1.json',
-		]
+		],
+
+		// FLEX1-5857 (allPreviousStepsAreValid convert to BE)
+		[
+			'slug' => 'b2b-consumer-asset-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-consumer-asset-3.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-consumer-personal-3.json',
+		],
+		[
+			'slug' => 'b2b-commercial-asset-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-commercial-asset-3.json',
+		],
+		[
+			'slug' => 'b2b-commercial-funding-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-commercial-funding-3.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-commercial-individual-asset-3.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-funding-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-commercial-individual-funding-3.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-consumer-personal-bid-3.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-bid-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-consumer-asset-bid-3.json',
+		],
+		[
+			'slug' => 'b2c-consumer-asset-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-consumer-asset-4.json',
+		],
+		[
+			'slug' => 'b2c-consumer-personal-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-consumer-personal-4.json',
+		],
+		[
+			'slug' => 'b2c-commercial-asset-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-commercial-asset-4.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-commercial-funding-4.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-commercial-individual-asset-4.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-commercial-individual-funding-4.json',
+		],
 	];
 
 	public static function flows()
