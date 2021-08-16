@@ -12,13 +12,15 @@ class StateMethod {
 
     private $app;
     private $currentStep;
+    private $currentStatus;
 
     // You can add global functionality throughout all methods here
 
-    public function __construct($application, $currentStep)
+    public function __construct($application, $currentStep, $currentStatus)
     {
-        $this->app         = $application;
-        $this->currentStep = $currentStep;
+        $this->app           = $application;
+        $this->currentStep   = $currentStep;
+        $this->currentStatus = $currentStatus;
     }
 
     public function run($method, $args) {

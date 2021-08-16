@@ -5,11 +5,16 @@ namespace App\Nodifi\Services;
 use App\Nodifi\Service;
 use App\Nodifi\StateMethods\StateMethod;
 
+// - setup test: php artisan tenant:seed --class=SetupAppFlowSeeder --tenants=
 class EvaluateStepStatesService extends Service
 {
     protected $name = 'evaluate-states';
 
     protected $allowedActions = ['update'];
+
+    private $app;
+    private $currentStepStatus;
+    private $currentStep;
 
     // - if you want to prioritise states, add them here
     const STATE_PRIORITIES = [
@@ -37,7 +42,8 @@ class EvaluateStepStatesService extends Service
             // check if the step-status doesn't belong to the step with state
             if ( is_null($states) ) continue;
 
-            $this->currentStep = $stepStatus->step;
+            $this->currentStepStatus = $stepStatus;
+            $this->currentStep       = $stepStatus->step;
 
             $this->evaluateStates($stepStatus, $states);
         }
@@ -105,7 +111,7 @@ class EvaluateStepStatesService extends Service
             $method = $methodData['name'];
             $args   = json_decode($methodData['arguments'], true);
 
-            $stateMethod = new StateMethod($this->app, $this->currentStep);
+            $stateMethod = new StateMethod($this->app, $this->currentStep, $this->currentStepStatus);
             $stepState = $stateMethod->run($method, $args);
 
             // - for now, when one of the methods fails, it'll no longer do the consequent methods
