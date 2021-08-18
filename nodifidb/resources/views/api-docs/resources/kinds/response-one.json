@@ -15,8 +15,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/loans",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/loans"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/loans",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/loans"
                 }
             },
             "people": {
@@ -24,8 +24,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/people",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/people"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/people",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/people"
                 }
             },
             "businesses": {
@@ -33,8 +33,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/businesses",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/businesses"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/businesses",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/businesses"
                 }
             },
             "purchases": {
@@ -42,8 +42,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/purchases",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/purchases"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/purchases",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/purchases"
                 }
             },
             "assets": {
@@ -51,8 +51,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/assets",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/assets"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/assets",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/assets"
                 }
             },
             "liabilities": {
@@ -60,8 +60,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/liabilities",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/liabilities"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/liabilities",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/liabilities"
                 }
             },
             "incomes": {
@@ -69,8 +69,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/incomes",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/incomes"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/incomes",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/incomes"
                 }
             },
             "expenses": {
@@ -78,8 +78,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/expenses",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/expenses"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/expenses",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/expenses"
                 }
             },
             "references": {
@@ -87,8 +87,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/references",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/references"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/references",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/references"
                 }
             },
             "parts": {
@@ -96,8 +96,8 @@
                     "message": "Relationship data has been excluded....."
                 },
                 "links": {
-                    "self": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/relationships/parts",
-                    "related": "http://nodifi.nodifidb.test/api/v1/kinds/10-27/parts"
+                    "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/parts",
+                    "related": "http://tenant.domain/api/v1/kinds/10-27/parts"
                 }
             },
             "children": {

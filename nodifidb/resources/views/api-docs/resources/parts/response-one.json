@@ -29,6 +29,15 @@
                     "type": "people",
                     "id": "1"
                 }
+            },
+            "validations": {
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/parts/1/relationships/validations",
+                    "related": "http://tenant.domain/api/v1/parts/1/validations"
+                }
             }
         }
     }

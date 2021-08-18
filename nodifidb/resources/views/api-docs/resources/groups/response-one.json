@@ -8,28 +8,31 @@
         },
         "relationships": {
             "users": {
-                "data": [
-                    {
-                        "type": "users",
-                        "id": "1"
-                    },
-                    {
-                        "type": "users",
-                        "id": "2"
-                    }
-                ]
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/groups/1/relationships/users",
+                    "related": "http://tenant.domain/api/v1/groups/1/users"
+                }
             },
             "applications": {
-                "data": [
-                    {
-                        "type": "applications",
-                        "id": "1"
-                    },
-                    {
-                        "type": "applications",
-                        "id": "2"
-                    }
-                ]
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/groups/1/relationships/applications",
+                    "related": "http://tenant.domain/api/v1/groups/1/applications"
+                }
+            },
+            "themes": {
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/groups/1/relationships/themes",
+                    "related": "http://tenant.domain/api/v1/groups/1/themes"
+                }
             },
             "creator": {
                 "data": {

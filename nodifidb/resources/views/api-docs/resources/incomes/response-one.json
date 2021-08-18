@@ -96,6 +96,15 @@
                     "type": "kinds",
                     "id": "9-3"
                 }
+            },
+            "validations": {
+                "meta": {
+                    "message": "Relationship data has been excluded....."
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/incomes/1/relationships/validations",
+                    "related": "http://tenant.domain/api/v1/incomes/1/validations"
+                }
             }
         }
     }
