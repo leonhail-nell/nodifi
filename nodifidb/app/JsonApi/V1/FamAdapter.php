@@ -35,59 +35,45 @@ class FamAdapter extends BaseAdapter
          * note:
          * * if user can read all records of a resource, do not filter out
          */
-        if ($authUser && $authUser->canRead('all', $this->resourceType)) return;
+        if ($authUser->canRead('all', $this->resourceType)) return;
 
         $appIds = [-1]; // default, no records
         $applications = Resources::getClass('applications');
 
         $hasBasePermission = Resources::hasBasePermissions('read', $this->resourceType);
 
-        /**
+         /**
          * note:
-         * * IF auth user can read guest resources
-         * * OR Base (role) has permission to access guest resources
+         * * If Base (role) has permission to access guest resources
          * * THEN Include guest apps
          */
-        if (($authUser && $authUser->canRead('guest', $this->resourceType)) || $hasBasePermission) {
-
-            $guids = getMiddlewareData('GuestAppValidation');
+        if (Resources::hasBasePermissions('read', $this->resourceType, 'guest') && $guids = getMiddlewareData('GuestAppValidation')) {
             $appIds = $applications::guestApps()->whereIn('guid', $guids)->pluck('id')->toArray();
         }
 
-        // todo
-        // if ($authUser && $authUser->canRead('organisation', $this->resourceType)) {}
-        // if ($authUser && $authUser->canRead('group', $this->resourceType)) {}
+        if ( is_null($authUser) ) return $query->whereIn('application_id', $appIds);
 
-        /**
-         * note:
-         * * If authenticated user can access own, also get own apps
-         */
-        if ($authUser && $authUser->canRead('organisation', $this->resourceType)) {
+        if ($authUser->canRead('own', $this->resourceType)) {
+
+            $authApps = $authUser->applications->pluck('id')->toArray();
+            $appIds = array_merge($authApps, $appIds);
+        }
+
+        if ($authUser->canRead('organisation', $this->resourceType)) {
 
             $authUserOrg = $authUser->organisation;
-
-            $apps = $applications::whereHas('group', function($query) use ($authUserOrg) {
-
-                $orgGroups = $authUserOrg->groups->pluck('id')->toArray();
-                $query->whereIn('id', $orgGroups);
-
-            });
+            $authUserGroups = $authUserOrg->groups->pluck('id')->toArray();
         }
-        else if ($authUser && $authUser->canRead('group', $this->resourceType)) {
+        else if ($authUser->canRead('group', $this->resourceType)) {
 
             $authUserGroups = $authUser->groups->pluck('id')->toArray();
-
-            $apps = $applications::whereHas('group', function($query) use ($authUserGroups) {
-
-                $query->where('id', $authUserGroups);
-
-            });
-        }
-        else if ($authUser && $authUser->canRead('own', $this->resourceType)) {
-            $apps = $authUser->applications;
         }
 
-        $appIds = array_merge($appIds, $apps->pluck('id')->toArray());
+        $accessibleApps = $applications::whereHas('group', function($query) use ($authUserGroups) {
+            $query->whereIn('id', $authUserGroups);
+        });
+
+        $appIds = array_merge($appIds, $accessibleApps->pluck('id')->toArray());
 
         if ( is_null($this->appRelationship) ) { // * direct application relationship
             $query->whereIn('application_id', $appIds);

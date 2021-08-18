@@ -24,13 +24,7 @@ class Authorizer extends BaseAuthorizer
 
             $isUserUnderOrg = !is_null($authOrg->users->find($user));
 
-            $orgGroups = $authOrg->groups->pluck('id')->toArray() ?: [-1];
-
-            $hasAppUnderOrg = $user->applications()->whereHas('group', function($query) use ($orgGroups) {
-                return $query->whereIn('id', $orgGroups);
-            })->exists();
-
-            if ( $isUserUnderOrg || $hasAppUnderOrg ) {
+            if ( $isUserUnderOrg ) {
                 return $this->accessible();
             }
         }
