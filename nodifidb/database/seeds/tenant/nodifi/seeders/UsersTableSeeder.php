@@ -793,7 +793,7 @@ class UsersTableSeeder extends UserSeeder
 					'username' 			=> 'group1_app_manager',
 					'email'    			=> 'app_manager@group1.com',
 					'password' 			=> '7x#R9%S#jpiL',
-					'roles'    			=> ['3-1', '5-1'], // group app manager
+					'roles'    			=> ['4-1', '5-1'], // group app manager
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,
@@ -807,7 +807,7 @@ class UsersTableSeeder extends UserSeeder
 					'username' 			=> 'group1_app_viewer',
 					'email'    			=> 'app_viewer@group1.com',
 					'password' 			=> 'UpEHJ3%Ym8*9',
-					'roles'    			=> ['3-2', '5-1'], // group app viewer
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,
@@ -821,7 +821,7 @@ class UsersTableSeeder extends UserSeeder
 					'username' 			=> 'group2_app_manager',
 					'email'    			=> 'app_manager@group2.com',
 					'password' 			=> 'AmA$CvRp52c5',
-					'roles'    			=> ['3-1', '5-1'], // group app manager
+					'roles'    			=> ['4-1', '5-1'], // group app manager
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,
@@ -835,7 +835,7 @@ class UsersTableSeeder extends UserSeeder
 					'username' 			=> 'group2_app_viewer',
 					'email'    			=> 'app_viewer@group2.com',
 					'password' 			=> 'Q&Som9oiCmPR',
-					'roles'    			=> ['3-2', '5-1'], // group app viewer
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,
@@ -849,7 +849,7 @@ class UsersTableSeeder extends UserSeeder
 					'username' 			=> 'group3_app_manager',
 					'email'    			=> 'app_manager@group3.com',
 					'password' 			=> 'ZLPSoxSv4*k#',
-					'roles'    			=> ['3-1', '5-1'], // group app manager
+					'roles'    			=> ['4-1', '5-1'], // group app manager
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,
@@ -863,7 +863,7 @@ class UsersTableSeeder extends UserSeeder
 					'username' 			=> 'group3_app_viewer',
 					'email'    			=> 'app_viewer@group3.com',
 					'password' 			=> 'VS3SSWosBe@w',
-					'roles'    			=> ['3-2', '5-1'], // group app viewer
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,

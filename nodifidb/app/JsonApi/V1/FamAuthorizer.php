@@ -44,7 +44,7 @@ class FamAuthorizer extends BaseAuthorizer
         {
             $appGroup = $application->group;
 
-            if ( $this->authUser->groups->where('id', $appGroup->id)->exists() ) {
+            if ( $this->authUser->groups()->where('id', $appGroup->id)->exists() ) {
                 return $this->accessible();
             }
         }
