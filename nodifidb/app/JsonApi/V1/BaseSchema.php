@@ -40,21 +40,19 @@ abstract class BaseSchema extends SchemaProvider
 
     protected function formatRelationships($resource, $relationships)
     {
-        $messages = $this->getMessages();
-
         foreach($relationships as $alias => &$data)
         {
             if ($data == 'exclude') {
 
                 $data = [];
 
-                $data[self::META] = function () use ($messages) {
+                $data[self::META] = function () {
                     return [
-	                    "message" => $messages['relationship-data-excluded'],
+	                    "data-excluded" => 1,
                     ];
                 };
-                $data[self::SHOW_RELATED] = true;
-                $data[self::SHOW_SELF] = true;
+                $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? true;
+                $data[self::SHOW_SELF]    = $data[self::SHOW_SELF]    ?? true;
             }
             else if ($data == 'hide') {
                 unset($relationships[$alias]);
@@ -85,28 +83,5 @@ abstract class BaseSchema extends SchemaProvider
     public function getResourceLinks($resource)
     {
         return config('json-api-v1.schema.resource.links') ? parent::getResourceLinks($resource) : null;
-    }
-
-    protected function getMessages()
-    {
-        $messages = config('api.messages');
-
-        foreach($messages as $name => $message) {
-
-            // additional messages formats
-            switch ($name)
-            {
-                case 'relationship-data-excluded':
-                    $docsPath = URL::to(config('api.docs.path'));
-                    $message = str_replace('{docs_path}', $docsPath, $message);
-                break;
-
-                default: break;
-            }
-
-            $messages[$name] = $message;
-        }
-
-        return $messages;
     }
 }

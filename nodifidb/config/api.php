@@ -8,13 +8,12 @@ return [
 	'version' => $version,
 
 	'messages' => [
-		'relationship-data-excluded' => 'Relationship data has been excluded. Use the links provided below. Read more here: {docs_path}/resources#relationship-data__excluded',
 		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 
 	'docs' => [
 
-		'path' => "api/docs/$version",
+		'path' => "api/docs/$version", // URL::to(config('api.docs.path')) to get full url
 
 		'resources' => [
 
