@@ -12,7 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'field' => array(),
-            'flows' => array(),
+            'flows' => 'exclude',
             'validations' => 'exclude',
         ]);
     }
