@@ -231,5 +231,11 @@
 	ul.values-list li {
 		margin-bottom: 0;
 	}
+	a.anchor {
+		display: block;
+		position: relative;
+		top: -110px;
+		visibility: hidden;
+	}
 
 </style>

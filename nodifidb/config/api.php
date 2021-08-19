@@ -209,6 +209,10 @@ return [
 						'label' => "Services",
 						'url'   => "services",
 					],
+					[
+						'label' => "Meta",
+						'url'   => "meta",
+					],
 				]
 			],
 
