@@ -12,7 +12,7 @@
         "relationships": {
             "loans": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/loans",
@@ -21,7 +21,7 @@
             },
             "people": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/people",
@@ -30,7 +30,7 @@
             },
             "businesses": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/businesses",
@@ -39,7 +39,7 @@
             },
             "purchases": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/purchases",
@@ -48,7 +48,7 @@
             },
             "assets": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/assets",
@@ -57,7 +57,7 @@
             },
             "liabilities": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/liabilities",
@@ -66,7 +66,7 @@
             },
             "incomes": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/incomes",
@@ -75,7 +75,7 @@
             },
             "expenses": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/expenses",
@@ -84,7 +84,7 @@
             },
             "references": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/references",
@@ -93,7 +93,7 @@
             },
             "parts": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/kinds/10-27/relationships/parts",

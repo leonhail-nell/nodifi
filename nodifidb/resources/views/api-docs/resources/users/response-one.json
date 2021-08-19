@@ -9,7 +9,7 @@
         "relationships": {
             "created-applications": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/users/1/relationships/created-applications",
@@ -18,7 +18,7 @@
             },
             "applications": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/users/1/relationships/applications",
@@ -51,7 +51,7 @@
             },
             "quote-settings": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/users/1/relationships/quote-settings",

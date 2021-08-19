@@ -188,7 +188,7 @@
             },
             "users": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/applications/1/relationships/users",

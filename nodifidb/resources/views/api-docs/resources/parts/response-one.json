@@ -32,7 +32,7 @@
             },
             "validations": {
                 "meta": {
-                    "message": "Relationship data has been excluded....."
+                    "data-excluded": 1
                 },
                 "links": {
                     "self": "http://tenant.domain/api/v1/parts/1/relationships/validations",
