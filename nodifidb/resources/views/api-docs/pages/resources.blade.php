@@ -62,8 +62,8 @@
 					<strong>Wildcard Include</strong> - all related records can be retrieved using a wildcard e.g. <code>applications/99?include=*</code> will return a document with the application record (id <code>99</code>) as the primary data and all related records as included data.
 					</li>
 				</ul>
-				
-				
+
+
 				</li>
 				<li>
 			<strong>Related Resource Endpoint</strong><br>
@@ -113,7 +113,7 @@
         "relationships": {
             "loans": {
                 "meta": {
-                    "message": "Related data has been excluded. Use the links provided below. Read more here ..."
+                    "data-excluded": 1
                 },
                 "links": {
                     "related": "{{$api_url}}/kinds/2-2/loans",
@@ -136,6 +136,17 @@
 
 			@include('api-docs.resources.loans.blade.kind-many-self')
 
+            <a class="anchor" id="relationship-data__filtered"></a>
+			<strong>Filtered Relationship Data</strong>
+			<p>
+				There are times when a user doesn't have access to all related records because his role. He can determine this when the relationship has a <code>meta</code> property with a a key-value of <code>data-filtered-by-auth: 1</code>.
+			</p>
+
+            @include('api-docs.getting-started.meta-relationships-filtered')
+
+            <p><span style="color:red">*</span> This <b>only</b> applies if a record <code>has-many</code> related records of a resource.</p>
+
+            <a class="anchor" id="relationship-update-strategies"></a>
 			<h3>Relationship Update Strategies</h3>
 			<p>
 			When updating (patching) a resource, a strategy can be nominated to control how each relationship is updated. The 3 strategies are <code>attach</code>, <code>detach</code> or <code>replace</code>. If a strategy is not nominated, the <code>attach</code> strategy will be used by default. This functionality is a deviation from the json:api spec. It has been implemented for pragmatic purposes.

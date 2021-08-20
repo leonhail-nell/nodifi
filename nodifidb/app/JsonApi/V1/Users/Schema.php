@@ -2,7 +2,6 @@
 
 namespace App\JsonApi\V1\Users;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseSchema;
 
 class Schema extends BaseSchema
@@ -11,42 +10,28 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'created-applications' => [
+        return $this->formatRelationships($resource, [
+            'user-setting'         => array(),
+            'roles'                => array(),
+            'organisation'         => array(),
+            'groups'               => array(),
+            'quote-settings'       => 'exclude',
+            'created-applications' => 'exclude',
+            /*
+            [
                 self::DATA => function () use ($resource) {
                     return Resources::filterToLevel('applications', $resource->createdApplications())->get();
                 },
-            ],
-            'applications' => [
+            ]
+             */
+            'applications'         => 'exclude',
+            /*
+            [
                 self::DATA => function () use ($resource) {
                     return Resources::filterToLevel('applications', $resource->applications())->get();
                 },
-            ],
-            'roles' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->roles()->get();
-                },
-            ],
-            'groups' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->groups()->get();
-                },
-            ],
-            'organisation' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->organisation()->first();
-                },
-            ],
-            'user-setting' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->userSetting()->first();
-                },
-            ],
-            'quote-settings' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->quoteSettings()->get();
-                },
-            ],
+            ]
+             */
         ]);
     }
 }
