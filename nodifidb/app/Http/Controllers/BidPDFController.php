@@ -99,11 +99,15 @@ class BidPDFController extends Controller
         $tenant_id = array();
         $tenants = tenancy()->all();
         
+        Log::info("moveExpireFiles:",$tenants->toArray());
+        
         foreach ($tenants as $tenant) {
-            $bidsFolder = base_path("public\\tenant\\".$tenant->id."\\files\\bids");
+            $bidsFolder = base_path("public/tenant/".$tenant->id."/files/bids");
+            
+            Log::info("bidsFolder:",array('bids folder' => $bidsFolder));
             
             if(file_exists($bidsFolder)){
-                $expire_file_path = base_path("public\\tenant\\".$tenant->id."\\expired-files");
+                $expire_file_path = base_path("public/tenant/".$tenant->id."/expired-files");
                 
                 self::recurseCopy($bidsFolder,$expire_file_path,'bids');
                 
@@ -120,7 +124,7 @@ class BidPDFController extends Controller
         if(!file_exists($dst)) 
             mkdir($dst);
             
-        file_put_contents($dst.'\\.htaccess',"Deny from all");
+        file_put_contents($dst.'/.htaccess',"Deny from all");
             
         if ($childFolder!='') {
             if(!file_exists($dst.'/'.$childFolder))
