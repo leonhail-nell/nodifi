@@ -104,7 +104,7 @@ class BidPDFController extends Controller
         foreach ($tenants as $tenant) {
             $bidsFolder = base_path("public/tenant/".$tenant->id."/files/bids");
             
-            Log::info("bidsFolder:",array('bids folder' => $bidsFolder));
+            // Log::info("bidsFolder:",array('bids folder' => $bidsFolder));
             
             if(file_exists($bidsFolder)){
                 $expire_file_path = base_path("public/tenant/".$tenant->id."/expired-files");
