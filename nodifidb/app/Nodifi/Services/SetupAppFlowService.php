@@ -13,6 +13,11 @@ class SetupAppFlowService extends Service
     protected function runService()
     {
         $this->setClassVars();
+
+        if (is_null($this->param)) {
+            abort(400, "Setup app flow Service must contain a flow.");
+        }
+
         $this->setupFlow();
     }
 
@@ -22,13 +27,15 @@ class SetupAppFlowService extends Service
                         ->orWhere('slug', $this->param)
                         ->first();
 
+        if (is_null($flow)) {
+            abort(400, "Flow is invalid.");
+        }
+
         $flow_status = new \App\Models\Flex\FlowStatus();
         $flow_status->application()->associate($this->application);
         $flow_status->flow()->associate($flow);
         $flow_status->current_step = 1;
         $flow_status->save();
-
-
 
         $steps = $flow->steps()->get();
 
