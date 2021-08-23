@@ -4,7 +4,8 @@
         "id": "1",
         "attributes": {
             "bid": 0,
-            "b2b": 1
+            "b2b": 1,
+            "locked-rate": 0
         },
         "relationships": {
             "owner": {
