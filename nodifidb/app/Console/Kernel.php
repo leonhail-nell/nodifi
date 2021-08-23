@@ -28,7 +28,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')
         //          ->hourly();
-        $schedule->job(new MoveExpireBidFiles)->everyFifteenMinutes();
+        // $schedule->job(new MoveExpireBidFiles)->everyFifteenMinutes();
     }
 
     /**
