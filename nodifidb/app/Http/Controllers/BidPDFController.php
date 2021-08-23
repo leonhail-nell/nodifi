@@ -96,16 +96,20 @@ class BidPDFController extends Controller
    
    public static function moveExpireFiles()
    {
-        $host = request()->getHost();
-        $tenant = tenancy()->findByDomain($host);
+        $tenant_id = array();
+        $tenants = tenancy()->all();
         
-        $file_path = base_path("public\\tenant\\".$tenant->id."\\files\\bids");
-        $expire_file_path = base_path("public\\tenant\\".$tenant->id."\\expired-files");
-        
-        self::recurseCopy($file_path,$expire_file_path,'bids');
-        
-        Log::info('Files has been moved to '.$expire_file_path.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
-        
+        foreach ($tenants as $tenant) {
+            $bidsFolder = base_path("public\\tenant\\".$tenant->id."\\files\\bids");
+            
+            if(file_exists($bidsFolder)){
+                $expire_file_path = base_path("public\\tenant\\".$tenant->id."\\expired-files");
+                
+                self::recurseCopy($bidsFolder,$expire_file_path,'bids');
+                
+                Log::info('Files has been moved to '.$expire_file_path.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
+            }
+        }
    }
    
    
@@ -138,6 +142,11 @@ class BidPDFController extends Controller
                                 unlink($src . '/' . $file);
                                 if(self::is_dir_empty($src))
                                     rmdir( $src );
+                            } else {
+                                if(file_exists($dst)){
+                                    unlink($dst . "/.htaccess");
+                                    rmdir($dst);
+                                } 
                             }
                         }
                         
@@ -161,6 +170,11 @@ class BidPDFController extends Controller
                                 unlink($src . '/' . $file);
                                 if(self::is_dir_empty($src))
                                     rmdir( $src );
+                            } else {
+                                if(file_exists($dst)){
+                                    unlink($dst . "/.htaccess");
+                                    rmdir($dst);
+                                } 
                             }
                         }
                             
