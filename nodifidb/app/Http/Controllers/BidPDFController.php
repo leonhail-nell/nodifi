@@ -142,6 +142,11 @@ class BidPDFController extends Controller
                                 unlink($src . '/' . $file);
                                 if(self::is_dir_empty($src))
                                     rmdir( $src );
+                            } else {
+                                if(file_exists($dst)){
+                                    unlink($dst . "/.htaccess");
+                                    rmdir($dst);
+                                } 
                             }
                         }
                         
@@ -165,6 +170,11 @@ class BidPDFController extends Controller
                                 unlink($src . '/' . $file);
                                 if(self::is_dir_empty($src))
                                     rmdir( $src );
+                            } else {
+                                if(file_exists($dst)){
+                                    unlink($dst . "/.htaccess");
+                                    rmdir($dst);
+                                } 
                             }
                         }
                             
