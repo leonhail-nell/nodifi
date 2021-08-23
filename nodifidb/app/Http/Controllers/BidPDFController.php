@@ -96,11 +96,19 @@ class BidPDFController extends Controller
    
    public static function moveExpireFiles()
    {
-        $host = request()->getHost();
-        $tenant = tenancy()->findByDomain($host);
+        // $host = request()->getHost();
+        $tenant_id = array();
+        $tenants = tenancy()->all();
         
-        $file_path = base_path("public\\tenant\\".$tenant->id."\\files\\bids");
-        $expire_file_path = base_path("public\\tenant\\".$tenant->id."\\expired-files");
+        foreach ($tenants as $tenant) {
+            $bidsFolder = base_path("public\\tenant\\".$tenant->id."\\files\\bids");
+            
+            if(file_exists($bidsFolder))
+                array_push($tenant_id,$tenant->id);
+        }
+        
+        $file_path = base_path("public\\tenant\\".$tenant_id[0]."\\files\\bids");
+        $expire_file_path = base_path("public\\tenant\\".$tenant_id[0]."\\expired-files");
         
         self::recurseCopy($file_path,$expire_file_path,'bids');
         
