@@ -99,7 +99,7 @@ class BidPDFController extends Controller
         $tenant_id = array();
         $tenants = tenancy()->all();
         
-        Log::info("moveExpireFiles:",$tenants->toArray());
+        // Log::info("moveExpireFiles:",$tenants->toArray());
         
         foreach ($tenants as $tenant) {
             $bidsFolder = base_path("public/tenant/".$tenant->id."/files/bids");
