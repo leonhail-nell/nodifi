@@ -10,7 +10,8 @@ class UserSetting extends Model
         'settingable_id',
         'settingable_type',
         'bid',
-        'b2b'
+        'b2b',
+        'locked_rate'
     ];
 
     /**
@@ -23,7 +24,8 @@ class UserSetting extends Model
         'settingable_id'                   => 'integer',
         'settingable_type'                 => 'string',
         'bid'                              => 'integer',
-        'b2b'                              => 'integer'
+        'b2b'                              => 'integer',
+        'locked_rate'                      => 'integer'
     ];
     
     static $excludeFromSchemaAttributes = [
