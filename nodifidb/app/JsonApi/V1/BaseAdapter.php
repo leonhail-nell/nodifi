@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\AdapterHelpers as Helper;
 use App\Http\Helpers\JsonApi\Filter;
+use App\Http\Helpers\JsonApi\Filters\ComplexFilter;
 use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
@@ -65,7 +66,7 @@ class BaseAdapter extends AbstractAdapter
 
         Resources::filterToLevel($this->resourceType, $query);
 
-        (new Filter($this->resourceType, $query, $filters))->run();
+        (new ComplexFilter($this->resourceType, $query, $filters))->run();
 
         Helper::filterFields($this->resourceType, $query, $filters);
         Helper::filterRelationships($this->resourceType, $query, $filters);
