@@ -49,6 +49,15 @@
                     "type": "kinds",
                     "id": "13-18"
                 }
+            },
+            "validations": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/purchases/1/relationships/validations",
+                    "related": "http://tenant.domain/api/v1/purchases/1/validations"
+                }
             }
         }
     }

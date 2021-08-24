@@ -10,22 +10,10 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'application' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->application;
-                },
-            ],
-            'kind' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->kind;
-                },
-            ],
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'application' => array(),
+            'kind'        => array(),
+            'validations' => 'exclude',
         ]);
     }
 

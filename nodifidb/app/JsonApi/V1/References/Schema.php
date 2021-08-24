@@ -10,38 +10,12 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'application' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->application;
-                },
-            ],
-            'address' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->address;
-                },
-            ],
-            // ! [FLEX1-569]
-            // 'parent-loans' => [
-            //     self::DATA => function () use ($resource) {
-            //         return $resource->parentLoans;
-            //     },
-            // ],
-            'parent-parts' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->parentParts;
-                },
-            ],
-            'kind' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->kind;
-                },
-            ],
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'application'  => array(),
+            'kind'         => array(),
+            'parent-parts' => array(),
+            'address'      => array(),
+            'validations' => 'exclude',
         ]);
     }
 }

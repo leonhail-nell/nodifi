@@ -11,25 +11,10 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'themes' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->themes;
-                },
-            ],
-
-            'users' => [
-                self::DATA => function () use ($resource) {
-                    $users = Resources::filterToLevel('users', $resource->users());
-                    return $users ? $users->get() : [];
-                },
-            ],
-
-            'user-setting' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->userSetting;
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'themes' => 'exclude',
+            'users'  => 'exclude',
+            'user-setting' => array(),
         ]);
     }
 }
