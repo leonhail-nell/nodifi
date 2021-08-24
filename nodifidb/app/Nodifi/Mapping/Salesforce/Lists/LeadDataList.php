@@ -235,6 +235,7 @@ class LeadDataList
         $required_loan_amunt = isset($this->purchase_list[0]['Required_Loan_Amount__c']) ? $this->purchase_list[0]['Required_Loan_Amount__c'] : null;
         $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
         $loan_type = $this->getLeadLoanType($attributes);
+        $pos_path = ($loan_type == 'Unsecured Personal Loan' || $loan_type == 'Business Funding' || $loan_type == 'Property') ? 'LPA - Loan' : 'LPA - Purchases';
 
         return  [
 
@@ -255,7 +256,7 @@ class LeadDataList
             "From_Positive_Path__c"             =>      false,
             "Latest_Comment__c"                 =>      null,
             "Lead_Creation_Method__c"           =>      "Frontend Load",
-            "Positive_Path_Latest_Screen__c"    =>      "LPA - Roles",
+            "Positive_Path_Latest_Screen__c"    =>      $pos_path,
             "Selected_Path__c"                  =>      "Lead Preliminary Assessment",
             "Stage__c"                          =>      "Open",
             "Status"                            =>      "New",
