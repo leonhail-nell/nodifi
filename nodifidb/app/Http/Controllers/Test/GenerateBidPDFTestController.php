@@ -6,11 +6,18 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use PDF;
 
+use App\Http\Helpers\Tests\CommonHelpers;
+
+
 class GenerateBidPDFTestController extends Controller
 {
+
+
+  const CONFIG_PATH_WINDOWS = 'storage\app\dat\tests';
+  const CONFIG_PATH_LINUX     = 'storage/app/dat/tests';
+
     public function index ()
     {
-
         $pdfData = [
             "your_broker" => [
               "Client Name" => "John Smith",
@@ -324,14 +331,31 @@ class GenerateBidPDFTestController extends Controller
               "logo_url" => "https://s3-ap-southeast-2.amazonaws.com/lm-shared-assets/BYOB/HomewardFinance-V-RGB-onBlue_07-08-50-30776.png"
             ]
         ];
-        $pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
+
+
+       $pdfData = $this->createDummyData();
+
+
+        // $pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
+        $pdf = PDF::loadView('pdf.pdf-test', compact('pdfData'));
         $pdf->setOption('margin-left', 0)
         ->setOption('margin-right', 0)
         ->setOption('margin-top', 0)
         ->setOption('margin-bottom', 0)
         ->setOption('dpi', 96)
         ->setOption('disable-smart-shrinking', true)
-        ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
+        ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1)); 
         return $pdf->setPaper('a4')->stream("test.pdf"); //for testing purpose
     }
+
+
+  private function createDummyData()
+  {
+    $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\dummy_pdf.php' : self::CONFIG_PATH_LINUX . '/dummy_pdf.php';
+    $dummyPath = base_path($path);
+    $dummyData = include($dummyPath);
+
+    return $dummyData;
+  
+  }
 }
