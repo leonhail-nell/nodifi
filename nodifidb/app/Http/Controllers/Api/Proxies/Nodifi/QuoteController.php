@@ -180,6 +180,17 @@ class QuoteController extends NodifiApiController
         $map_columns = $quoteSetting->toArray();
 
         foreach ($map_columns as $key => $data) {
+
+            // * Fix the value of loan product
+            if($key == 'loan_product'){
+                $data = str_replace('Secured','Asset',$data);
+            }
+
+            // * No Motor Vehicle for sub asset type
+            if ($key == 'sub_asset_type') {
+                if($data == 'Motor Vehicle')
+                    $data = "";
+            }
             
             if(ProxyHelpers::isNotExclude($key))
                 $result["data"]["attributes"][$key] = $data;

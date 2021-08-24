@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Nodifi\Service;
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Controllers\GeneratePDFController;
 
 class GeneratePDFService extends Service
 {
@@ -23,16 +24,33 @@ class GeneratePDFService extends Service
             abort(400, "Must contain data.file attribute.");
         }
 
+        switch ($request['file']) {
+            case 'application-pdf':
+                if (!array_key_exists('application-id', $request)) {
+                    abort(400, "Must contain data.application-id attribute.");
+                }
+                $response = GeneratePDFController::applicationPDF($request['application-id']);
+                break;
+            case 'quote-pdf':
+                if (!array_key_exists('quote-setting-id', $request)) {
+                    abort(400, "Must contain data.quote-setting-id attribute.");
+                }
+                $response = GeneratePDFController::quotePDF($request['quote-setting-id']);
+                break;
+            default:
+                abort(400, "File type is not supported of this service.");
+                break;
+        }
+
         //* Generate PDF in test mode
 
         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1)  {
             
             $response = $this->createDummyData();
-
-            $this->responseData   = $response['data'];
-            $this->responseStatus = $response['status'];
-
         }
+
+        $this->responseData   = $response['data'];
+        $this->responseStatus = $response['status'];
 
     }
 
