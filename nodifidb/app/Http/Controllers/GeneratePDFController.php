@@ -37,13 +37,13 @@ class GeneratePDFController extends Controller
     }
 
     
-    public static function applicationPDF()
+    public static function applicationPDF($id)
     {
         // * do the application data here.
 
     }
 
-    public static function quotePDF()
+    public static function quotePDF($id)
     {
 
         // * do the quote data here

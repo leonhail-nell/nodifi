@@ -26,13 +26,19 @@ class GeneratePDFService extends Service
 
         switch ($request['file']) {
             case 'application-pdf':
-                GeneratePDFController::applicationPDF();
+                if (!array_key_exists('application-id', $request)) {
+                    abort(400, "Must contain data.application-id attribute.");
+                }
+                GeneratePDFController::applicationPDF($request['application-id']);
                 break;
             case 'quote-pdf':
-            GeneratePDFController::quotePDF();
+                if (!array_key_exists('quote-setting-id', $request)) {
+                    abort(400, "Must contain data.quote-setting-id attribute.");
+                }
+                GeneratePDFController::quotePDF($request['quote-setting-id']);
                 break;
             default:
-                # code...
+                abort(400, "File type is not supported of this service.");
                 break;
         }
 
