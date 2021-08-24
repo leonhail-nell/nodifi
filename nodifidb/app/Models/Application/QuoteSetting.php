@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class QuoteSetting extends Model
 {
@@ -167,30 +168,30 @@ class QuoteSetting extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    public static function allAccessible($user): Collection
     {
-        if ( is_null($authUser) ) return $query->where('id', -1);
+        $records = collect([]);
 
-        $resourceIds = [-1]; // default, no records
+        if ( is_null($user) ) return $records;
 
-        if ($authUser->canRead('organisation', self::TYPE)) {
-            $users = $authUser->organisation->users->pluck('id')->toArray();
+        if ($user->canRead('organisation', self::TYPE)) {
+            $users = $user->organisation->users->pluck('id')->toArray();
         }
 
-        else if ($authUser->canRead('group', self::TYPE)) {
+        else if ($user->canRead('group', self::TYPE)) {
 
-            $groups = $authUser->groups()->pluck('id')->toArray();
-            $users = Resources::getClass('users')::ofGroups($groups, true);
+            $groups = $user->groups()->pluck('id')->toArray();
+            $users = Resources::getClass('users')::ofGroups($groups)->pluck('id')->toArray();
         }
 
-        else if ($authUser->canRead('own', self::TYPE)) {
-            $users = [$authUser->id];
+        else if ($user->canRead('own', self::TYPE)) {
+            $users = [$user->id];
         }
 
-        $resourceIds = self::whereHas('owner', function($query) use ($users) {
+        $records = $records->merge(self::whereHas('owner', function($query) use ($users) {
             $query->whereIn('id', $users);
-        })->pluck('id')->toArray();
+        })->get());
 
-        return $query->whereIn('id', array_unique($resourceIds));
+        return $records;
     }
 }

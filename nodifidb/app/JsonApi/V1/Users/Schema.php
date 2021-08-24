@@ -16,22 +16,8 @@ class Schema extends BaseSchema
             'organisation'         => array(),
             'groups'               => array(),
             'quote-settings'       => 'exclude',
-            'created-applications' => 'exclude',
-            /*
-            [
-                self::DATA => function () use ($resource) {
-                    return Resources::filterToLevel('applications', $resource->createdApplications())->get();
-                },
-            ]
-             */
-            'applications'         => 'exclude',
-            /*
-            [
-                self::DATA => function () use ($resource) {
-                    return Resources::filterToLevel('applications', $resource->applications())->get();
-                },
-            ]
-             */
+            'created-applications' => 'filter-by-auth',
+            'applications'         => 'filter-by-auth',
         ]);
     }
 }

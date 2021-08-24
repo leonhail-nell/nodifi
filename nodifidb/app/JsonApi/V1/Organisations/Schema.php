@@ -14,14 +14,6 @@ class Schema extends BaseSchema
             'themes' => 'exclude',
             'groups' => 'exclude',
             'users'  => 'exclude',
-            /*
-            [
-                self::DATA => function () use ($resource) {
-                    $users = Resources::filterToLevel('users', $resource->users());
-                    return $users ? $users->get() : [];
-                },
-            ]
-             */
             'user-setting' => array(),
         ]);
     }

@@ -11,22 +11,6 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        $usersCount = $resource->users()->count();
-        $users = Resources::filterToLevel('users', $resource->users());
-        $authFiltered = $usersCount !== 0 ? $users->count() < $usersCount : false;
-
-        $usersData = [
-            self::DATA => $users->get()
-        ];
-
-        if ($authFiltered) {
-            $usersData[self::META] = function () {
-                return [
-                    "data-filtered-by-auth" => "1",
-                ];
-            };
-        }
-
         return $this->formatRelationships($resource, [
             'addresses'   => array(),
             'assets'      => array(),
@@ -50,8 +34,8 @@ class Schema extends BaseSchema
             'purchases'   => array(),
             'references'  => array(),
             'sub'         => array(),
-            'creator'     => array(),
-            'users'         => 'exclude',
+            'creator'     => 'filter-by-auth',
+            'users'       => 'filter-by-auth',
             'flow-statuses' => array(),
             'step-statuses' => array(),
             'parts'         => array(),

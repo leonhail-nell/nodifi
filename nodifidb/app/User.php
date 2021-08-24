@@ -7,6 +7,7 @@ use App\Events\User\Saved;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Collection;
 use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
@@ -188,32 +189,30 @@ class User extends Authenticatable
         return $this->hasPermission('read', $resource, $level);
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    public static function allAccessible($user): Collection
     {
-        if (is_null($authUser)) return $query->where('id', -1);
+        $records = collect([]);
 
-        $resourceIds = [-1]; // default, no records
+        if (is_null($user)) return $records;
 
-        if ($authUser->canRead('organisation', self::TYPE)) {
+        if ($user->canRead('organisation', self::TYPE)) {
 
-            $org = $authUser->organisation;
+            $org = $user->organisation;
 
-            $resourceIds = $org->users->pluck('id')->toArray();
+            $records = $records->merge($org->users()->get());
         }
 
-        else if ($authUser->canRead('own', self::TYPE)) {
-            $resourceIds = [$authUser->id];
+        if ($user->canRead('own', self::TYPE)) {
+            $records = $records->merge([$user]);
         }
 
-        return $query->whereIn('id', $resourceIds);
+        return $records;
     }
 
-    public function scopeOfGroups($query, $groups, $idsOnly = false) {
+    public function scopeOfGroups($query, $groups) {
 
-        $result = $query->whereHas('groups', function($query) use ($groups) {
+        return $query->whereHas('groups', function($query) use ($groups) {
             $query->whereIn('id', $groups);
         });
-
-        return $idsOnly ? $result->pluck('id')->toArray() : $result;
     }
 }

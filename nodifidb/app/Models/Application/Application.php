@@ -753,57 +753,49 @@ class Application extends Model
         return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    public static function allAccessible($user): Collection
     {
-        $appIds = [-1]; // default no apps
-        $guestApps = [];
+        $records = collect([]);
 
-        // /**
-        //  * note:
-        //  * * Get all guest app regardless of app group (since guest users don't have groups)
-        //  */
-        $guids = getMiddlewareData('GuestAppValidation');
+        if ($guids = getMiddlewareData('GuestAppValidation') &&
+            Resources::hasBasePermissions('read', 'applications', 'guest')) {
 
-        if ($guids && $hasBasePermission('read', 'guest')) {
-            $guestApps = self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray();
+            $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());
         }
 
-        if ($authUser)
+        if ( is_null($user) ) return $records;
+
+        $groups = [];
+        $_filterByGroups = function($query) use ($groups) {
+            $query->whereIn('id', $groups);
+        };
+
+        if ($user->canRead('organisation', self::TYPE)) {
+
+            $organisation = $user->organisation;
+            $groups = $organisation->groups->pluck('id')->toArray();
+        }
+
+        else if ($user->canRead('group', self::TYPE)) {
+            $groups = $user->groups->pluck('id')->toArray();
+        }
+
+        if ($groups) {
+            $records = $records->merge(self::whereHas('group', $_filterByGroups)->get());
+        }
+
+        if ($user->canRead('own', self::TYPE))
         {
-            if ($authUser->canRead('organisation', self::TYPE)) {
+            $records = $records->merge(self::whereHas('creator', function($query) use ($user) {
+                $query->where('id', $user->id);
+            })->get());
 
-                $organisation = $authUser->organisation;
-                $groups = $organisation->groups->pluck('id')->toArray();
-
-                $appIds = self::whereHas('group', function($query) use ($groups) {
-                    $query->whereIn('id', $groups);
-                })->pluck('id')->toArray();
-            }
-
-            else if ($authUser->canRead('group', self::TYPE)) {
-
-                $groups = $authUser->groups->pluck('id')->toArray();
-
-                $appIds = self::whereHas('group', function($query) use ($groups) {
-                    $query->whereIn('id', $groups);
-                })->pluck('id')->toArray();
-            }
-
-            else if ($authUser->canRead('own', self::TYPE))
-            {
-                $creatorApps = self::whereHas('creator', function($query) use ($authUser) {
-                    $query->where('id', $authUser->id);
-                })->pluck('id')->toArray();
-
-                $userApps = self::whereHas('users', function($query) use ($authUser) {
-                    $query->where('id', $authUser->id);
-                })->pluck('id')->toArray();
-
-                $appIds = array_merge($creatorApps, $userApps);
-            }
+            $records = $records->merge(self::whereHas('users', function($query) use ($user) {
+                $query->where('id', $user->id);
+            })->get());
         }
 
-        return $query->whereIn('id', array_unique(array_merge($appIds, $guestApps)));
+        return $records;
     }
 
     public function getCreatedAttribute()
