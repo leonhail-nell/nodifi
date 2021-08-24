@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Nodifi\Service;
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Controllers\GeneratePDFController;
 
 class GeneratePDFService extends Service
 {
@@ -21,6 +22,18 @@ class GeneratePDFService extends Service
         // * Validate Request
         if (!array_key_exists('file', $request)) {
             abort(400, "Must contain data.file attribute.");
+        }
+
+        switch ($request['file']) {
+            case 'application-pdf':
+                GeneratePDFController::applicationPDF();
+                break;
+            case 'quote-pdf':
+            GeneratePDFController::quotePDF();
+                break;
+            default:
+                # code...
+                break;
         }
 
         //* Generate PDF in test mode
