@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use PDF;
 
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Controllers\GeneratePDFController;
 
 
 class GenerateBidPDFTestController extends Controller
@@ -333,8 +334,7 @@ class GenerateBidPDFTestController extends Controller
         ];
 
 
-       $pdfData = $this->createDummyData();
-
+       $pdfData = $this->createDummyData(); // app data
 
         // $pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
         $pdf = PDF::loadView('pdf.pdf-test', compact('pdfData'));
@@ -351,9 +351,11 @@ class GenerateBidPDFTestController extends Controller
 
   private function createDummyData()
   {
-    $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\dummy_pdf.php' : self::CONFIG_PATH_LINUX . '/dummy_pdf.php';
+    $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\quote_dummy.json' : self::CONFIG_PATH_LINUX . '/quote_dummy.json';
     $dummyPath = base_path($path);
-    $dummyData = include($dummyPath);
+    // $dummyData = include($dummyPath); //* uncomment this if you want to test the app pdf
+
+    $dummyData = json_decode(file_get_contents($dummyPath), true); //* comment this if you want to test app pdf
 
     return $dummyData;
   
