@@ -15,3 +15,4 @@ mix.js('resources/js/app.js', 'public/js')
     .sass('resources/sass/app.scss', 'public/css');
 
 mix.sass('resources/sass/pdf/bid.scss', 'public/assets/css');
+mix.sass('resources/sass/pdf/app-pdf.scss', 'public/assets/css');

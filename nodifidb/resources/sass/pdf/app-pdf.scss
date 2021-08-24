@@ -1,0 +1,91 @@
+
+
+.document {
+    // height: 1169.5px; // LOC A4 Height
+    height: 1342.5px; // DEV A4 Height
+    // border: 1px solid turquoise;
+	position: relative;
+    background-color: white;
+    padding: 50px;
+
+    .header {
+        border-bottom: 2px solid #009cde;
+
+        .title {
+            font-size: 25px;
+            font-weight: bold;
+            color:#009cde;
+        }
+
+        .app-id {
+            float: right;
+            margin-top: -35px;
+            color: #009cde;
+            font-size: 19px; 
+            font-weight: bold;
+        }
+
+        .sub-title {
+            color: #211447;
+            font-weight: bold;
+            font-size: 30px;
+        }
+    }
+
+    .content {
+        padding-top: 20px;
+
+        .sub-content {
+            padding-top: 10px;
+            padding-bottom: 10px;
+
+            .sub-content-title {
+                padding-bottom: 20px;
+                color: #211447;
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            .table-content {
+                width: 100%;
+
+                & > tbody > tr:nth-child(odd) {
+                    background:#f7f9fa;
+                }
+
+                & > tbody > tr > td {
+                    width: 100%;
+                    padding: 7px;
+                    color: #211447;
+                    border-radius: 10px;
+
+                    .td-data {
+                        font-size: 11px;
+                    }
+                }
+
+            }
+
+        }
+    }
+
+    .footer {
+        position: absolute;
+        bottom: 35px;
+        width: 100%;
+
+        .info {
+            width: 25%;
+            margin-top: -20px;
+            padding-top: 20px;
+            float: right;
+            margin-right: 100px;
+            border-top: 2px solid #009cde;
+
+            & > table > tbody > tr > td {
+                font-size: 8px;
+            }
+        }
+    }
+
+}
