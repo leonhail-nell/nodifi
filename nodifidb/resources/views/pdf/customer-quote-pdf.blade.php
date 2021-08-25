@@ -188,21 +188,6 @@
                     <td>
                         <table style="width: 100%;">
                             <tr>
-                                <td style="width: 40%; font-weight: bold;">Brokerage:</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        ${{number_format($lender['actual-payment']['broker-fee'], 2)}}
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                    
-                </tr>
-                <tr>
-                    <td>
-                        <table style="width: 100%;">
-                            <tr>
                                 <td style="width: 40%; font-weight: bold;">Bank Setup:</td>
                                 @foreach($lenders as $lender)
                                     <td style="width: 20%;">
