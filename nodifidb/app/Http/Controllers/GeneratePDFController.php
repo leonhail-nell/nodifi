@@ -18,7 +18,7 @@ class GeneratePDFController extends Controller
 
     // * Use this method to generate the pdf
 
-    public function generatePDF($filePath, $blade, $pdfData, $resource)
+    public static function generatePDF($filePath, $blade, $pdfData, $resource = null)
     {
 
         $pdf = PDF::loadView("$blade", compact('pdfData'));
@@ -33,8 +33,8 @@ class GeneratePDFController extends Controller
             ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
         $pdf->save($filePath);
 
-        $resource->file_url = URL::to('/' . $filePath);
-        $resource->save();
+        // $resource->file_url = URL::to('/' . $filePath);
+        // $resource->save();
 
     }
 
@@ -47,19 +47,24 @@ class GeneratePDFController extends Controller
 
     }
 
-    public static function quotePDF($id)
+    public static function quotePDF($request)
     {
+        $id = $request['quote-setting-id'];
+        $fileType = $request['file'];
+
+
+        $host = request()->getHost();
+        $tenant = tenancy()->findByDomain($host);
 
         // * do the quote data here
         $quote = QuoteSetting::find($id);
 
+        // * get the quote
         $quoteController = new QuoteController();
         $quoteController->runQuoteSetting($quote);
         
         if (!empty($quote->quote->results)) {
-            
             $quoteResult = json_decode($quote->quote->results, true);
-
         }
 
         $pdfData = [
@@ -87,13 +92,18 @@ class GeneratePDFController extends Controller
 
         ];
 
+        $fileName = "$fileType.pdf";
+        $blade = 'bid.app-pdf';
+        $filePath = "tenant/" . $tenant->id . "/files/bids/" . $fileType . "/$quote->guid/" . $fileName;
+
+        self::generatePDF($filePath, $blade, $pdfData, $quote);
+
         return [
             'status' => 200,
-            'data'   => $pdfData
+            'data'   => [
+                'file-url' => $filePath
+            ]
         ];
-
-  
-        // $this->generatePDF($filePath, $blade, $pdfData, $resource);
 
 
     }

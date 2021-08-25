@@ -35,7 +35,7 @@ class GeneratePDFService extends Service
                 if (!array_key_exists('quote-setting-id', $request)) {
                     abort(400, "Must contain data.quote-setting-id attribute.");
                 }
-                $response = GeneratePDFController::quotePDF($request['quote-setting-id']);
+                $response = GeneratePDFController::quotePDF($request);
                 break;
             default:
                 abort(400, "File type is not supported of this service.");
