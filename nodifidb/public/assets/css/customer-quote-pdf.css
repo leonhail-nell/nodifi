@@ -1,0 +1,106 @@
+.document {
+  height: 1342.5px;
+  position: relative;
+  background-color: white;
+  padding: 50px;
+}
+
+.document .header > table > tbody > tr > td {
+  color: #211447;
+  font-size: 10px;
+}
+
+.document .content {
+  margin-top: 60px;
+  width: 100%;
+}
+
+.document .content > table {
+  width: 100%;
+}
+
+.document .content .app-info {
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.document .content .app-info .title {
+  color: red;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.document .content .app-info .body {
+  text-align: center;
+  font-size: 10px;
+}
+
+.document .content .app-info .body > span {
+  font-weight: bold;
+}
+
+.document .content .table-content {
+  border: 2px solid #f7f9fa;
+  border-radius: 10px;
+  width: 100%;
+  height: 200px;
+}
+
+.document .content .table-content .table-content-title {
+  color: #211447;
+  font-weight: bold;
+  padding: 10px;
+  border-bottom: 2px solid #f7f9fa;
+}
+
+.document .content .table-content .table-content-data {
+  padding: 10px;
+}
+
+.document .content .table-content .table-content-data .key {
+  color: #211447;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.document .content .table-content .table-content-data .data {
+  font-size: 10px;
+}
+
+.document .content .lender-table {
+  width: 100%;
+  padding: 12px;
+  margin-top: 40px;
+}
+
+.document .content .lender-table .title {
+  padding-bottom: 10px;
+  font-size: 19px;
+  font-weight: bold;
+  color: #211447;
+}
+
+.document .content .lender-table > tbody > tr:nth-child(even) {
+  background: #f7f9fa;
+}
+
+.document .content .lender-table > tbody > tr > td {
+  width: 100%;
+  padding: 7px;
+  color: #211447;
+  border-radius: 10px;
+}
+
+.document .footer {
+  position: absolute;
+  bottom: 5px;
+  width: 85%;
+}
+
+.document .footer > p {
+  font-size: 9px;
+  text-align: center;
+}
+
