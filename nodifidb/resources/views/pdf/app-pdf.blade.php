@@ -248,27 +248,6 @@
 
             </div>
             
-            <div class="sub-content">
-
-                <div class="sub-content-title">
-                    Reference
-                </div>
-                <table class="table-content">
-                    @foreach($pdfData['John Smith']['Reference'] as $key => $referece)
-                        <tr>
-                            <td>
-                                <table style="width: 100%">
-                                    <tr>
-                                        <td style="width: 40%">{{$key}}</td><td class="td-data">{{$referece}}</td>
-                                    </tr>
-                                </table>
-                            </td>
-                        </tr>
-                    @endforeach
-                </table>
-
-            </div>
-            
         </div>
         
         <!-- {{print_r($pdfData['John Smith']['Financial Summary'])}} -->
@@ -327,7 +306,46 @@
         </div>
 
     </div>
+
     <!-- page 5 -->
+    <div class="document">
+        <div class="header">
+            <div class="title">
+                <div>Applicant</div>
+                <div class="app-id">#092323232</div>
+            </div>
+            
+            <p class="sub-title">John Smith</p>
+        </div>
+
+        <div class="content">
+            
+            <div class="sub-content">
+
+                <div class="sub-content-title">
+                    Reference
+                </div>
+                <table class="table-content">
+                    @foreach($pdfData['John Smith']['Reference'] as $key => $referece)
+                        <tr>
+                            <td>
+                                <table style="width: 100%">
+                                    <tr>
+                                        <td style="width: 40%">{{$key}}</td><td class="td-data">{{$referece}}</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    @endforeach
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- page 6 -->
     <div class="document">
         <div class="header">
             <div class="title">
