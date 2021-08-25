@@ -31,6 +31,6 @@ class MoveExpireBidFiles implements ShouldQueue
      */
     public function handle()
     {
-        BidPDFController::moveExpireFiles();
+        BidPDFController::moveExpireFiles("bids");
     }
 }
