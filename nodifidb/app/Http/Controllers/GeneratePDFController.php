@@ -51,7 +51,7 @@ class GeneratePDFController extends Controller
     {
         $id = $request['quote-setting-id'];
         $fileType = $request['file'];
-
+        $lenders = $request['selected-lenders'];
 
         $host = request()->getHost();
         $tenant = tenancy()->findByDomain($host);
@@ -65,6 +65,16 @@ class GeneratePDFController extends Controller
         
         if (!empty($quote->quote->results)) {
             $quoteResult = json_decode($quote->quote->results, true);
+
+            foreach ($quoteResult['lenders'] as $key => $value) {
+ 
+               if(in_array($key, $lenders)){
+
+                    $lenderResult[] = $value;
+
+               }
+  
+            }
         }
 
         $pdfData = [
@@ -87,10 +97,15 @@ class GeneratePDFController extends Controller
                 'Year' => $quote->vehicle_year,
             ],
             'Product Comparison' => [
-                $quoteResult
+                $lenderResult
             ]
 
         ];
+
+        // return [
+        //     'status' => 200,
+        //     'data'   => $pdfData
+        // ];
 
         $fileName = "$fileType.pdf";
         $blade = 'bid.app-pdf';
