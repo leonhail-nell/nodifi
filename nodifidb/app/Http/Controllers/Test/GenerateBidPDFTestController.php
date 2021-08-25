@@ -339,7 +339,7 @@ class GenerateBidPDFTestController extends Controller
        // dd($pdfData);
 
         //$pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
-        $pdf = PDF::loadView('pdf.non-customer-quote-pdf', compact('pdfData'));
+        $pdf = PDF::loadView('pdf.quote-pdf', compact('pdfData'));
         $pdf->setOption('margin-left', 0)
         ->setOption('margin-right', 0)
         ->setOption('margin-top', 0)
