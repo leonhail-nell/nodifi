@@ -15,52 +15,16 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'application' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->application;
-                },
-            ],
-            'assets' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->assets;
-                },
-            ],
-            'businesses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->businesses;
-                },
-            ],
-            'expenses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->expenses;
-                },
-            ],
-            'incomes' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->incomes;
-                },
-            ],
-            'location' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->location;
-                },
-            ],
-            'occupancies' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->occupancies;
-                },
-            ],
-            'references' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->references;
-                },
-            ],
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'application' => array(),
+            'assets'      => array(),
+            'businesses'  => array(),
+            'expenses'    => array(),
+            'incomes'     => array(),
+            'location'    => array(),
+            'occupancies' => array(),
+            'references'  => array(),
+            'validations' => 'exclude',
         ]);
     }
 }
