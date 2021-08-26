@@ -66,7 +66,7 @@
                                 <table>
                                     @foreach($pdfData['Purchase Details'] as $key => $purchase)
                                         <tr>
-                                            <td style="width: 70%;" class="key">{{$key}}:</td>
+                                            <td style="width: 60%;" class="key">{{$key}}:</td>
                                             <td class="data">{{$purchase}}</td>
                                         </tr>
                                     @endforeach
