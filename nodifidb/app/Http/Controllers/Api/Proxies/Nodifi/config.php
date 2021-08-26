@@ -287,6 +287,7 @@ $dropdown = [
             "Boat (Moared)" => "Boat - Moared",
             "Boat (Trailered)" => "Boat - Trailered",
             "Camper Trailer" => "Camper Trailer",
+            "Motorbike (Road Registered)" => "Motorbike - Road Registered"
         ],
         "residential_status" => [
             "Living With Parents" => "Living with Parents",
