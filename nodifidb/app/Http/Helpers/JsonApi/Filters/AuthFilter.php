@@ -14,23 +14,27 @@ class AuthFilter extends Filter {
 
         $this->user = Auth::user();
 
-        if ( $this->canReadAll() || !method_exists($this->resourceClass, 'allAccessible') ) return $this->query;
+        $defaultRecords = $this->query;
+        $records        = $this->canReadAll() ? $defaultRecords : ($this->getRecords() ?? $defaultRecords);
 
-        $records = $this->getRecords();
-
-        return $this->query->whereIn('id', $records);
+        return $records;
     }
 
     private function canReadAll() {
         return $this->user && $this->user->canRead('all', $this->resourceType);
     }
 
-    private function getRecords() {
+    protected function getRecords() {
+
+        if ( !method_exists($this->resourceClass, 'allAccessible')) return null;
 
         $records = $this->resourceClass::allAccessible($this->user);
 
-        if ( !is_a($records, Collection::class) ) abort(500, "AuthFilter Error: Method must return a Collection");
+        if ( !is_a($records, Collection::class) ) abort(500, "AuthFilter Error: Records must be a collection");
 
-        return $records->isNotEmpty() ? array_unique($records->pluck('id')->toArray()) : [-1];
+        $noRecords = [-1];
+        $records = $records->isNotEmpty() ? array_unique($records->pluck('id')->toArray()) : $noRecords;
+
+        return $this->query->whereIn('id', $records);
     }
 }

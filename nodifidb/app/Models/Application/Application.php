@@ -663,9 +663,9 @@ class Application extends Model
 
     }
 
-    // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-2161
+    // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-5871
     public function isGuest() {
-        return $this->creator()->doesntExist() && $this->users()->doesntExist();
+        return $this->creator()->doesntExist();
     }
 
     public function accessible($action)
@@ -757,7 +757,7 @@ class Application extends Model
     {
         $records = collect([]);
 
-        if ($guids = getMiddlewareData('GuestAppValidation') &&
+        if (($guids = getMiddlewareData('GuestAppValidation')) &&
             Resources::hasBasePermissions('read', 'applications', 'guest')) {
 
             $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());
@@ -766,9 +766,6 @@ class Application extends Model
         if ( is_null($user) ) return $records;
 
         $groups = [];
-        $_filterByGroups = function($query) use ($groups) {
-            $query->whereIn('id', $groups);
-        };
 
         if ($user->canRead('organisation', self::TYPE)) {
 
@@ -781,6 +778,11 @@ class Application extends Model
         }
 
         if ($groups) {
+
+            $_filterByGroups = function($query) use ($groups) {
+                $query->whereIn('id', $groups);
+            };
+
             $records = $records->merge(self::whereHas('group', $_filterByGroups)->get());
         }
 
