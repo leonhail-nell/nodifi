@@ -1,18 +1,31 @@
 .document {
-  height: 1342.5px;
+  height: 1123.5px;
   position: relative;
   background-color: white;
-  padding: 50px;
 }
 
-.document .header > table > tbody > tr > td {
+.document .header {
+  padding: 30px;
+  border-bottom: 7px solid #211447;
+}
+
+.document .header .title {
+  float: right;
+  margin-top: -45px;
+  font-size: 19px;
   color: #211447;
-  font-size: 10px;
+  font-weight: bold;
+}
+
+.document .header .title .sub-title {
+  font-size: 12px;
+  color: #211447;
 }
 
 .document .content {
-  margin-top: 60px;
+  margin-top: 6px;
   width: 100%;
+  padding: 30px;
 }
 
 .document .content > table {
@@ -41,18 +54,24 @@
   font-weight: bold;
 }
 
-.document .content .table-content {
-  border: 2px solid #f7f9fa;
-  border-radius: 10px;
-  width: 100%;
-  height: 200px;
+.document .content .table-content-title {
+  background-color: #e4e5e6;
+  color: #211447;
+  font-size: 13px;
+  text-align: center;
+  padding: 10px;
+  border-left: 2px solid #8976c0;
+  border-top: 2px solid #8976c0;
+  border-right: 2px solid #8976c0;
 }
 
-.document .content .table-content .table-content-title {
-  color: #211447;
-  font-weight: bold;
-  padding: 10px;
-  border-bottom: 2px solid #f7f9fa;
+.document .content .table-content {
+  border-bottom: 2px solid #8976c0;
+  border-left: 2px solid #8976c0;
+  border-right: 2px solid #8976c0;
+  width: 100%;
+  margin-top: -2px;
+  height: 230px;
 }
 
 .document .content .table-content .table-content-data {
@@ -60,7 +79,6 @@
 }
 
 .document .content .table-content .table-content-data .key {
-  color: #211447;
   font-weight: bold;
   font-size: 11px;
 }
@@ -72,7 +90,7 @@
 .document .content .lender-table {
   width: 100%;
   padding: 12px;
-  margin-top: 40px;
+  margin-top: 10px;
 }
 
 .document .content .lender-table .title {
@@ -82,21 +100,39 @@
   color: #211447;
 }
 
-.document .content .lender-table > tbody > tr:nth-child(even) {
+.document .content .lender-table .thead {
+  margin-top: 10px;
+  padding: 10px;
+  color: #211447;
+  text-align: center;
+  font-size: 11px;
+}
+
+.document .content .lender-table > tbody > tr:nth-child(odd) {
   background: #f7f9fa;
 }
 
 .document .content .lender-table > tbody > tr > td {
   width: 100%;
-  padding: 7px;
+  text-align: center;
+  padding: 10px;
+  font-size: 11px;
   color: #211447;
-  border-radius: 10px;
+}
+
+.document .content .lender-table > tbody {
+  border: 2px solid #f7f9fa;
 }
 
 .document .footer {
   position: absolute;
-  bottom: 5px;
-  width: 85%;
+  bottom: 2px;
+  padding: 30px;
+}
+
+.document .footer > div {
+  font-weight: bold;
+  text-align: center;
 }
 
 .document .footer > p {

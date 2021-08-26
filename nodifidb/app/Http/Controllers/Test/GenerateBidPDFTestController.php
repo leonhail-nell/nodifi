@@ -347,7 +347,7 @@ class GenerateBidPDFTestController extends Controller
         ->setOption('dpi', 96)
         ->setOption('disable-smart-shrinking', true)
         ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1)); 
-        return $pdf->setPaper('legal')->stream("test.pdf"); //for testing purpose
+        return $pdf->setPaper('a4')->stream("test.pdf"); //for testing purpose
 
         //return view('pdf.app-pdf', compact('pdfData'));
     }

@@ -2,19 +2,8 @@
 
     $lenders = [];
 
-    foreach($pdfData['Product Comparison'][0] as $lender) {
+    foreach($pdfData['Product Comparison'][0]['lenders'] as $lender) {
         array_push($lenders, $lender);
-    }
-
-    if(sizeof($lenders) > 3) {
-        $new_lenders = [];
-
-        for($i = 0; $i < 3; $i++) {
-            array_push($new_lenders, $lenders[$i]);
-        }
-
-        $lenders = $new_lenders;
-
     }
 
 ?>
@@ -36,20 +25,13 @@
 
         <div class="header">
 
-            <table>
-                <tr>
-                    <td style="width: 56%;">
-                        <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
-                    </td>
-                    <td style="width: 20%;">
-                        <div>1300 989 493</div>
-                        <div>info@nodifi.com.au</div>
-                    </td>
-                    <td style="width: 15%;">
-                        <div>962 South Road, Edwardstown SA 5039</div>
-                    </td>
-                </tr>
-            </table>
+            <div class="img">
+                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+            </div>
+            <div class="title">
+                <div>INDICATIVE FINANCE QUOTE</div>
+                <div class="sub-title">Quote ID: {{$pdfData['Quote ID']}}</div>
+            </div>
             
         </div>
 
@@ -58,16 +40,18 @@
             <table>
                 <tr>
                     <td style="width: 25%;">
+                        <div class="table-content-title">
+                            Preferred Loan Requirements
+                        </div>
                         <div class="table-content">
-                            <div class="table-content-title">
-                                Applicant
-                            </div>
                             <div class="table-content-data">
                                 <table>
-                                    @foreach($pdfData['Applicant'] as $key => $applicant)
+                                    @foreach($pdfData['Preferred Loan Requirements'] as $key => $loan)
                                         <tr>
-                                            <td style="width: 60%;" class="key">{{$key}}</td>
-                                            <td class="data">{{$applicant}}</td>
+                                            @if($loan)
+                                                <td style="width: 70%;" class="key">{{$key}}:</td>
+                                                <td class="data">{{$loan}}</td>
+                                            @endif
                                         </tr>
                                     @endforeach
                                 </table>
@@ -76,16 +60,18 @@
                     </td>
                     <td style="width: 1%;"></td>
                     <td style="width: 25%;">
+                        <div class="table-content-title">
+                            Purchase Details
+                        </div>
                         <div class="table-content">
-                            <div class="table-content-title">
-                                Loan
-                            </div>
                             <div class="table-content-data">
                                 <table>
-                                    @foreach($pdfData['Loan'] as $key => $loan)
+                                    @foreach($pdfData['Purchase Details'] as $key => $purchase)
                                         <tr>
-                                            <td style="width: 60%;" class="key">{{$key}}:</td>
-                                            <td class="data">{{$loan}}</td>
+                                            @if($purchase)
+                                                <td style="width: 70%;" class="key">{{$key}}:</td>
+                                                <td class="data">{{$purchase}}</td>
+                                            @endif
                                         </tr>
                                     @endforeach
                                 </table>
@@ -94,16 +80,25 @@
                     </td>
                     <td style="width: 1%;"></td>
                     <td style="width: 25%;">
+                        <div class="table-content-title">
+                            Key Information
+                        </div>
                         <div class="table-content">
-                            <div class="table-content-title">
-                                Asset
-                            </div>
                             <div class="table-content-data">
                                 <table>
-                                    @foreach($pdfData['Asset'] as $key => $asset)
+                                    @foreach($pdfData['Key Information'] as $key => $information)
                                         <tr>
-                                            <td style="width: 60%;" class="key">{{$key}}:</td>
-                                            <td class="data">{{$asset}}</td>
+                                            @if($information)
+                                                @if($key == 'Income Verification')
+                                                    @if($pdfData['Key Information']['ABN Reg. Date'] != '' && $pdfData['Key Information']['GST Reg. Date'] != '')
+                                                        <td style="width: 60%;" class="key">{{$key}}:</td>
+                                                        <td class="data">{{$information}}</td>
+                                                    @endif
+                                                @else
+                                                    <td style="width: 60%;" class="key">{{$key}}:</td>
+                                                    <td class="data">{{$information}}</td>
+                                                @endif
+                                            @endif
                                         </tr>
                                     @endforeach
                                 </table>
@@ -114,125 +109,48 @@
             </table>
 
             <table class="lender-table">
-                <tr>
-                    <td class="title">
-                        <table style="width: 100%;">
-                            <tr>
-                                <td style="width: 40%;">Product Comparison</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        <img src="{{ url('assets/lender/img/'.$lender['logo-class'].'.png') }}" width="100">
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table style="width: 100%;">
-                            <tr>
-                                <td style="width: 40%;  font-weight: bold;">Monthly Repayment:</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        ${{number_format($lender['actual-payment']['monthly-payment'], 2)}}
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table style="width: 100%;">
-                            <tr>
-                                <td style="width: 40%; font-weight: bold;">Rate:</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        {{$lender['actual-payment']['base-rate']}}%
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table style="width: 100%;">
-                            <tr>
-                                <td style="width: 40%; font-weight: bold;">Term (Months):</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        {{$lender['actual-payment']['term-in-months']}}
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table style="width: 100%;">
-                            <tr>
-                                <td style="width: 40%; font-weight: bold;">Amount Financed:</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        ${{number_format($lender['actual-payment']['naf'], 2)}}
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table style="width: 100%;">
-                            <tr>
-                                <td style="width: 40%; font-weight: bold;">Bank Setup:</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        ${{number_format($lender['actual-payment']['bank-fees'], 2)}}
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table style="width: 100%;">
-                            <tr>
-                                <td style="width: 40%; font-weight: bold;">Origination Fee:</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        ${{number_format($lender['actual-payment']['commission-inc-gst'], 2)}}
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table style="width: 100%;">
-                            <tr>
-                                <td style="width: 40%; font-weight: bold;">Monthly Account:</td>
-                                @foreach($lenders as $lender)
-                                    <td style="width: 20%;">
-                                        ${{number_format($lender['actual-payment']['commission-inc-gst'], 2)}}
-                                    </td>
-                                @endforeach
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
+                <thead>
+                    <th style="width: 20%;" class="thead">LENDER</th>
+                    <th style="width: 11%;" class="thead">LOAN TERM</th>
+                    <th style="width: 11%;" class="thead">CUSTOMER RATE</th>
+                    <th style="width: 11%;" class="thead">BALLOON PAYMENT</th>
+                    <th style="width: 11%;" class="thead">BANK FEES</th>
+                    <th style="width: 11%;" class="thead">ORIGINATION FEE</th>
+                    <th style="width: 11%;" class="thead">MONTHLY PAYMENT</th>
+                </thead>
+                @foreach($lenders as $lender)
+                    <tr>
+                        <td style="width: 20%;">
+                            <img src="{{ url('assets/lender/img/'.$lender['logo-class'].'.png') }}" width="80">
+                        </td>
+                        <td style="width: 11%;">
+                            {{$lender['actual-payment']['term-in-months']}} months
+                        </td>
+                        <td style="width: 11%;">
+                            {{$lender['actual-payment']['customer-rate']}}%
+                        </td>
+                        <td style="width: 11%;">
+                            ${{number_format($lender['actual-payment']['balloon'], 2)}}
+                        </td>
+                        <td style="width: 11%;">
+                            ${{number_format($lender['actual-payment']['bank-fees'], 2)}}
+                        </td>
+                        <td style="width: 11%;">
+                            ${{number_format($lender['actual-payment']['broker-fee'], 2)}}
+                        </td>
+                        <td style="width: 11%;">
+                            ${{number_format($lender['actual-payment']['monthly-payment'], 2)}}
+                        </td>
+                    </tr>
+                @endforeach
             </table>
 
         </div>
 
         <div class="footer">
+            <div class="title">DISCLAIMER</div>
             <p>
-                This document has been produced for quoting purposes only. This document does not constitute an approval with any financier. figures quoted in this document are estimates only. The figures are accurate at the time of production (23 july 2021). The figures may change at any given time without notice.
+                This document has been produced for indicative quoting purposes only. It does not constitute an approval or letter of offer in any form. All of the information in this document should be used only as a guide. All figures are estimates only and should not be relied upon other than for the purpose of providing a reasonable estimate. This figures are subject to change without notice.
             </p>
         </div>
 
