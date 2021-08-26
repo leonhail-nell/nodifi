@@ -2,7 +2,7 @@
 
     $lenders = [];
 
-    foreach($pdfData['Product Comparison'][0] as $lender) {
+    foreach($pdfData['Product Comparison'][0]['lenders'] as $lender) {
         array_push($lenders, $lender);
     }
 
@@ -30,7 +30,7 @@
             </div>
             <div class="title">
                 <div>INDICATIVE FINANCE QUOTE</div>
-                <div class="sub-title">Quote ID: {{$pdfData['Applicant']['Quote']}} - {{$pdfData['Applicant']['Name']}}</div>
+                <div class="sub-title">Quote ID: {{$pdfData['Quote ID']}}</div>
             </div>
             
         </div>
@@ -46,17 +46,19 @@
                         <div class="table-content">
                             <div class="table-content-data">
                                 <table>
-                                    @foreach($pdfData['Applicant'] as $key => $applicant)
+                                    @foreach($pdfData['Preferred Loan Requirements'] as $key => $loan)
                                         <tr>
-                                            <td style="width: 60%;" class="key">{{$key}}</td>
-                                            <td class="data">{{$applicant}}</td>
+                                            @if($loan)
+                                                <td style="width: 70%;" class="key">{{$key}}:</td>
+                                                <td class="data">{{$loan}}</td>
+                                            @endif
                                         </tr>
                                     @endforeach
                                 </table>
                             </div>
                         </div>
                     </td>
-                    <td style="width: 2%;"></td>
+                    <td style="width: 1%;"></td>
                     <td style="width: 25%;">
                         <div class="table-content-title">
                             Purchase Details
@@ -64,17 +66,19 @@
                         <div class="table-content">
                             <div class="table-content-data">
                                 <table>
-                                    @foreach($pdfData['Loan'] as $key => $loan)
+                                    @foreach($pdfData['Purchase Details'] as $key => $purchase)
                                         <tr>
-                                            <td style="width: 60%;" class="key">{{$key}}:</td>
-                                            <td class="data">{{$loan}}</td>
+                                            @if($purchase)
+                                                <td style="width: 70%;" class="key">{{$key}}:</td>
+                                                <td class="data">{{$purchase}}</td>
+                                            @endif
                                         </tr>
                                     @endforeach
                                 </table>
                             </div>
                         </div>
                     </td>
-                    <td style="width: 2%;"></td>
+                    <td style="width: 1%;"></td>
                     <td style="width: 25%;">
                         <div class="table-content-title">
                             Key Information
@@ -82,10 +86,19 @@
                         <div class="table-content">
                             <div class="table-content-data">
                                 <table>
-                                    @foreach($pdfData['Asset'] as $key => $asset)
+                                    @foreach($pdfData['Key Information'] as $key => $information)
                                         <tr>
-                                            <td style="width: 60%;" class="key">{{$key}}:</td>
-                                            <td class="data">{{$asset}}</td>
+                                            @if($information)
+                                                @if($key == 'Income Verification')
+                                                    @if($pdfData['Key Information']['ABN Reg. Date'] != '' && $pdfData['Key Information']['GST Reg. Date'] != '')
+                                                        <td style="width: 60%;" class="key">{{$key}}:</td>
+                                                        <td class="data">{{$information}}</td>
+                                                    @endif
+                                                @else
+                                                    <td style="width: 60%;" class="key">{{$key}}:</td>
+                                                    <td class="data">{{$information}}</td>
+                                                @endif
+                                            @endif
                                         </tr>
                                     @endforeach
                                 </table>
@@ -137,7 +150,7 @@
         <div class="footer">
             <div class="title">DISCLAIMER</div>
             <p>
-                This document has been produced for quoting purposes only. This document does not constitute an approval with any financier. figures quoted in this document are estimates only. The figures are accurate at the time of production (23 july 2021). The figures may change at any given time without notice.
+                This document has been produced for indicative quoting purposes only. It does not constitute an approval or letter of offer in any form. All of the information in this document should be used only as a guide. All figures are estimates only and should not be relied upon other than for the purpose of providing a reasonable estimate. This figures are subject to change without notice.
             </p>
         </div>
 

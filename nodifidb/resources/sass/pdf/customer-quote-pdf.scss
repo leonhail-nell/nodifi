@@ -58,12 +58,14 @@
         }
 
         .table-content-title {
-            background-color: #211447;
-            color: white;
-            font-weight: bold;
+            background-color: #e4e5e6;
+            color: #211447;
+            font-size: 13px;
             text-align: center;
             padding: 10px;
-            border-bottom: 2px solid #f7f9fa;
+            border-left: 2px solid #8976c0;
+            border-top: 2px solid #8976c0;
+            border-right: 2px solid #8976c0;
         }
 
         .table-content {
@@ -78,7 +80,6 @@
                 padding: 10px;
 
                 .key {
-                    color: #211447;
                     font-weight: bold;
                     font-size: 11px;
                 }
@@ -103,14 +104,14 @@
             }
 
             .thead {
-                color: white;
-                border-right: 6px solid white;
-                background-color: #211447;
+                margin-top: 10px;
+                padding: 10px;
+                color: #211447;
                 text-align: center;
-                font-size: 12px;
+                font-size: 11px;
             }
 
-            & > tbody > tr:nth-child(even) {
+            & > tbody > tr:nth-child(odd) {
                 background:#f7f9fa;
             }
 
@@ -130,8 +131,8 @@
 
     .footer {
         position: absolute;
-        bottom: 5px;
-        padding: 20px;
+        bottom: 2px;
+        padding: 30px;
 
         & > div {
             font-weight: bold;
