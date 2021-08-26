@@ -8,7 +8,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-use App\Http\Controllers\BidPDFController;
+use App\Http\Controllers\FileExpireController;
 
 class MoveExpireBidFiles implements ShouldQueue
 {
@@ -31,6 +31,6 @@ class MoveExpireBidFiles implements ShouldQueue
      */
     public function handle()
     {
-        BidPDFController::moveExpireFiles("bids");
+        FileExpireController::moveExpireFiles("bids");
     }
 }
