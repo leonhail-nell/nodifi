@@ -10,10 +10,17 @@ use Illuminate\Queue\SerializesModels;
 
 use App\Http\Controllers\FileExpireController;
 
-class MoveExpireBidFiles implements ShouldQueue
+class MoveExpireFiles implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
+    
+    // * Add the folders here
+    private const FOLDER_NAMES = [
+        'bids',
+        'quote-pdf',
+        'application-pdf'
+    ];
+    
     /**
      * Create a new job instance.
      *
@@ -31,6 +38,6 @@ class MoveExpireBidFiles implements ShouldQueue
      */
     public function handle()
     {
-        FileExpireController::moveExpireFiles("bids");
+        FileExpireController::moveExpireFiles(self::FOLDER_NAMES);
     }
 }
