@@ -48,10 +48,8 @@
                                 <table>
                                     @foreach($pdfData['Preferred Loan Requirements'] as $key => $loan)
                                         <tr>
-                                            @if($loan)
-                                                <td style="width: 70%;" class="key">{{$key}}:</td>
-                                                <td class="data">{{$loan}}</td>
-                                            @endif
+                                            <td style="width: 70%;" class="key">{{$key}}:</td>
+                                            <td class="data">{{$loan}}</td>
                                         </tr>
                                     @endforeach
                                 </table>
@@ -68,10 +66,8 @@
                                 <table>
                                     @foreach($pdfData['Purchase Details'] as $key => $purchase)
                                         <tr>
-                                            @if($purchase)
-                                                <td style="width: 70%;" class="key">{{$key}}:</td>
-                                                <td class="data">{{$purchase}}</td>
-                                            @endif
+                                            <td style="width: 60%;" class="key">{{$key}}:</td>
+                                            <td class="data">{{$purchase}}</td>
                                         </tr>
                                     @endforeach
                                 </table>
