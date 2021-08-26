@@ -9,26 +9,31 @@ use Carbon\Carbon;
 
 class FileExpireController extends Controller
 {
-   public static function moveExpireFiles($path)
+    
+   public static function moveExpireFiles($folders)
    {
-        $tenant_id = array();
         $tenants = tenancy()->all();
         
-        Log::info("moveExpireFiles:",$tenants->toArray());
+        Log::info("moveExpireFiles method called. Tenants: ",$tenants->toArray());
         
-        foreach ($tenants as $tenant) {
-            $folder = base_path("public/tenant/".$tenant->id."/files/".$path);
+        foreach ($folders as $folder) {
             
-            Log::info("folder:",array('folder' => $folder));
-            
-            if(file_exists($folder)){
-                $expire_file_path = base_path("public/tenant/".$tenant->id."/expired-files");
+            foreach ($tenants as $tenant) {
+                $folderPath = base_path("public/tenant/".$tenant->id."/files/".$folder);
                 
-                self::recurseCopy($folder,$expire_file_path,$path);
+                Log::info("folderPath:",array('folder' => $folderPath));
                 
-                Log::info('Files has been moved to '.$expire_file_path.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
+                if(file_exists($folderPath)){
+                    $expireFilePath = base_path("public/tenant/".$tenant->id."/expired-files");
+                    
+                    self::recurseCopy($folderPath,$expireFilePath,$folder);
+                    
+                    Log::info('Files has been moved to '.$expireFilePath.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
+                }
             }
+            
         }
+        
    }
    
    
@@ -38,8 +43,6 @@ class FileExpireController extends Controller
         
         if(!file_exists($dst)) 
             mkdir($dst);
-            
-        file_put_contents($dst.'/.htaccess',"Deny from all");
             
         if ($childFolder!='') {
             if(!file_exists($dst.'/'.$childFolder))
@@ -58,12 +61,14 @@ class FileExpireController extends Controller
                             if(Carbon::parse($filelastmodified)->addSeconds((config('files.default.minutes_until_expiry')*60))->isPast()){
                                 
                                 copy($src . '/' . $file, $dst.'/'.$childFolder . '/' . $file);
+                                file_put_contents($dst.'/.htaccess',"Options -Indexes\nRewriteRule ^ *.pdf [L]");
                                 unlink($src . '/' . $file);
                                 if(self::is_dir_empty($src))
                                     rmdir( $src );
                             } else {
                                 if(file_exists($dst)){
-                                    unlink($dst . "/.htaccess");
+                                    if(file_exists(($dst . "/.htaccess")))
+                                        unlink($dst . "/.htaccess");
                                     rmdir($dst);
                                 } 
                             }
@@ -86,12 +91,14 @@ class FileExpireController extends Controller
                             if(Carbon::parse($filelastmodified)->addSeconds((config('files.default.minutes_until_expiry')*60))->isPast()){
                                 
                                 copy($src . '/' . $file, $dst.'/'.$childFolder . '/' . $file);
+                                file_put_contents($dst.'/.htaccess',"Options -Indexes\nRewriteRule ^ *.pdf [L]");
                                 unlink($src . '/' . $file);
                                 if(self::is_dir_empty($src))
                                     rmdir( $src );
                             } else {
                                 if(file_exists($dst)){
-                                    unlink($dst . "/.htaccess");
+                                    if(file_exists(($dst . "/.htaccess")))
+                                        unlink($dst . "/.htaccess");
                                     rmdir($dst);
                                 } 
                             }
