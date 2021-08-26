@@ -11,29 +11,30 @@ class FileExpireController extends Controller
 {
    public static function moveExpireFiles($path)
    {
-        $tenant_id = array();
+        Log::info("Start moving expired files. Path => " . $path);
+
         $tenants = tenancy()->all();
         
-        Log::info("moveExpireFiles:",$tenants->toArray());
-        
         foreach ($tenants as $tenant) {
+
             $folder = base_path("public/tenant/".$tenant->id."/files/".$path);
             
-            Log::info("folder:",array('folder' => $folder));
+            Log::info("Folder : ",array('folder' => $folder));
             
             if(file_exists($folder)){
+
                 $expire_file_path = base_path("public/tenant/".$tenant->id."/expired-files");
                 
                 self::recurseCopy($folder,$expire_file_path,$path);
                 
-                Log::info('Files has been moved to '.$expire_file_path.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
+                Log::info('Files successfully moved to '.$expire_file_path.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
             }
         }
    }
    
    
-   public static function recurseCopy($src,$dst, $childFolder='') { 
-
+   public static function recurseCopy($src,$dst, $childFolder='') 
+   {
         $dir = opendir($src);
         
         if(!file_exists($dst)) 
@@ -105,7 +106,8 @@ class FileExpireController extends Controller
         closedir($dir); 
     }
     
-    public static function is_dir_empty($dir) {
+    public static function is_dir_empty($dir) 
+    {
         $handle = opendir($dir);
         while (false !== ($entry = readdir($handle))) {
           if ($entry != "." && $entry != "..") {
@@ -115,6 +117,6 @@ class FileExpireController extends Controller
         }
         closedir($handle);
         return true;
-      }
+    }
        
 }

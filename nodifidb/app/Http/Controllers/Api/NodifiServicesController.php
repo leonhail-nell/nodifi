@@ -20,7 +20,7 @@ class NodifiServicesController extends Controller
         'InviteApplicantService',
         'SalesforceLeadToLeadService',
         'SalesforceLeadToCaseService',
-        'GeneratePDFService',
+        'MakeFileService',
     ];
 
     public function run(Request $request, $serviceName)
