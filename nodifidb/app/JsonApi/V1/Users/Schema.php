@@ -16,8 +16,8 @@ class Schema extends BaseSchema
             'organisation'         => array(),
             'groups'               => array(),
             'quote-settings'       => 'exclude',
-            'created-applications' => 'filter-by-auth',
-            'applications'         => 'filter-by-auth',
+            'created-applications' => 'exclude',
+            'applications'         => 'exclude',
         ]);
     }
 }

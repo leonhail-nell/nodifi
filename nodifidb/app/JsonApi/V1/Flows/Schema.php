@@ -12,8 +12,8 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'steps'            => array(),
-            'statuses'         => array(),
-            'step-statuses'    => array(),
+            'statuses'         => 'exclude',
+            'step-statuses'    => 'exclude',
             'validation-rules' => array(),
             'fields'           => array(),
         ]);
