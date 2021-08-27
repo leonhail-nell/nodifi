@@ -23,8 +23,7 @@ class SetupAppFlowService extends Service
 
     private function setupFlow()
     {
-        $flow = Flow::where('id', $this->param)
-                        ->orWhere('slug', $this->param)
+        $flow = Flow::where('slug', $this->param)
                         ->first();
 
         if (is_null($flow)) {
