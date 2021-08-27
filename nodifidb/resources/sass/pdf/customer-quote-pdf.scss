@@ -8,7 +8,10 @@
     background-color: white;
 
     .header {
-        padding: 30px;
+        margin-left: 30px;      
+        margin-right: 30px;      
+        padding-top: 30px;  
+        padding-bottom: 30px;  
         border-bottom: 7px solid #211447;
 
         .title {
@@ -19,6 +22,7 @@
             font-weight: bold;
 
             .sub-title {
+                float: right;
                 font-size: 12px;
                 color: #211447;
             }
@@ -27,7 +31,6 @@
     }
 
     .content {
-        margin-top: 6px;
         width: 100%;
         padding: 30px;
 
@@ -74,17 +77,23 @@
             border-right: 2px solid #8976c0;
             width: 100%;
             margin-top: -2px;
-            height: 230px;
+            height: 240px;
 
             .table-content-data {
                 padding: 10px;
+                display: flex;
+                justify-content: space-between;
 
                 .key {
-                    font-weight: bold;
+                    padding: 5px;
                     font-size: 11px;
+                    font-weight: bold;
                 }
 
                 .data {
+                    margin-top: -27px;
+                    float: right;
+                    padding: 5px;
                     font-size: 10px;
                 }
             }
@@ -117,10 +126,13 @@
 
             & > tbody > tr > td {
                 width: 100%;
-                text-align: center;
-                padding: 10px;
+                padding: 7px;
                 font-size: 11px;
                 color: #211447;
+            }
+
+            .lender-data {
+                text-align: center;
             }
 
             & > tbody {
