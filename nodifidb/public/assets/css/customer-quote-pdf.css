@@ -21,6 +21,7 @@
 }
 
 .document .header .title .sub-title {
+  float: right;
   font-size: 12px;
   color: #211447;
 }
