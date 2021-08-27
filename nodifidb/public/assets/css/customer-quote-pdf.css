@@ -84,12 +84,14 @@
 }
 
 .document .content .table-content .table-content-data .key {
+  width: 60%;
   padding: 5px;
   font-size: 11px;
   font-weight: bold;
 }
 
 .document .content .table-content .table-content-data .data {
+  width: 40%;
   margin-top: -27px;
   float: right;
   padding: 5px;
@@ -129,8 +131,7 @@
 }
 
 .document .content .lender-table > tbody > tr > td {
-  width: 100%;
-  padding: 7px;
+  padding: 10px;
   font-size: 11px;
   color: #211447;
 }
