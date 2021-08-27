@@ -35,7 +35,13 @@
                 "data": []
             },
             "validations": {
-                "data": []
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/bids/1/relationships/validations",
+                    "related": "http://tenant.domain/api/v1/bids/1/validations"
+                }
             }
         }
     }

@@ -8,28 +8,22 @@
         },
         "relationships": {
             "created-applications": {
-                "data": [
-                    {
-                        "type": "applications",
-                        "id": "1"
-                    },
-                    {
-                        "type": "applications",
-                        "id": "2"
-                    }
-                ]
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/users/1/relationships/created-applications",
+                    "related": "http://tenant.domain/api/v1/users/1/created-applications"
+                }
             },
             "applications": {
-                "data": [
-                    {
-                        "type": "applications",
-                        "id": "1"
-                    },
-                    {
-                        "type": "applications",
-                        "id": "2"
-                    }
-                ]
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/users/1/relationships/applications",
+                    "related": "http://tenant.domain/api/v1/users/1/applications"
+                }
             },
             "role": {
                 "data": {
@@ -53,6 +47,15 @@
                 "data": {
                     "type": "organisations",
                     "id": "1"
+                }
+            },
+            "quote-settings": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/users/1/relationships/quote-settings",
+                    "related": "http://tenant.domain/api/v1/users/1/quote-settings"
                 }
             }
         }

@@ -89,6 +89,16 @@
                         "id": "2"
                     }
                 ]
+            },
+            "validations": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/addresses/1/relationships/validations",
+                    "related": "http://tenant.domain/api/v1/addresses/1/validations"
+                }
             }
-
+        }
+    }
 }
