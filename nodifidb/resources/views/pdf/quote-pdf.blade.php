@@ -45,14 +45,12 @@
                         </div>
                         <div class="table-content">
                             <div class="table-content-data">
-                                <table>
-                                    @foreach($pdfData['Preferred Loan Requirements'] as $key => $loan)
-                                        <tr>
-                                            <td style="width: 70%;" class="key">{{$key}}:</td>
-                                            <td class="data">{{$loan}}</td>
-                                        </tr>
-                                    @endforeach
-                                </table>
+                                @foreach($pdfData['Preferred Loan Requirements'] as $key => $loan)
+                                    <div>
+                                        <div class="key">{{$key}}:</div>
+                                        <div class="data">{{$loan}}</div>
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
                     </td>
@@ -63,14 +61,12 @@
                         </div>
                         <div class="table-content">
                             <div class="table-content-data">
-                                <table>
-                                    @foreach($pdfData['Purchase Details'] as $key => $purchase)
-                                        <tr>
-                                            <td style="width: 60%;" class="key">{{$key}}:</td>
-                                            <td class="data">{{$purchase}}</td>
-                                        </tr>
-                                    @endforeach
-                                </table>
+                                @foreach($pdfData['Purchase Details'] as $key => $purchase)
+                                    <div>
+                                        <div class="key">{{$key}}:</div>
+                                        <div class="data">{{$purchase}}</div>
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
                     </td>
@@ -81,23 +77,21 @@
                         </div>
                         <div class="table-content">
                             <div class="table-content-data">
-                                <table>
-                                    @foreach($pdfData['Key Information'] as $key => $information)
-                                        <tr>
-                                            @if($information)
-                                                @if($key == 'Income Verification')
-                                                    @if($pdfData['Key Information']['ABN Reg. Date'] != '' && $pdfData['Key Information']['GST Reg. Date'] != '')
-                                                        <td style="width: 60%;" class="key">{{$key}}:</td>
-                                                        <td class="data">{{$information}}</td>
-                                                    @endif
-                                                @else
-                                                    <td style="width: 60%;" class="key">{{$key}}:</td>
-                                                    <td class="data">{{$information}}</td>
+                                @foreach($pdfData['Key Information'] as $key => $information)
+                                    <div>
+                                        @if($information)
+                                            @if($key == 'Income Verification')
+                                                @if($pdfData['Key Information']['ABN Reg. Date'] != '' && $pdfData['Key Information']['GST Reg. Date'] != '')
+                                                    <div class="key">{{$key}}:</div>
+                                                    <div class="data">{{$information}}</div>
                                                 @endif
+                                            @else
+                                                <div class="key">{{$key}}:</div>
+                                                <div class="data">{{$information}}</div>
                                             @endif
-                                        </tr>
-                                    @endforeach
-                                </table>
+                                        @endif
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
                     </td>
@@ -106,35 +100,35 @@
 
             <table class="lender-table">
                 <thead>
-                    <th style="width: 20%;" class="thead">LENDER</th>
-                    <th style="width: 11%;" class="thead">LOAN TERM</th>
-                    <th style="width: 11%;" class="thead">CUSTOMER RATE</th>
-                    <th style="width: 11%;" class="thead">BALLOON PAYMENT</th>
-                    <th style="width: 11%;" class="thead">BANK FEES</th>
-                    <th style="width: 11%;" class="thead">ORIGINATION FEE</th>
-                    <th style="width: 11%;" class="thead">MONTHLY PAYMENT</th>
+                    <th style="width: 28%;" class="thead">LENDER</th>
+                    <th style="width: 5%;" class="thead">LOAN TERM</th>
+                    <th style="width: 5%;" class="thead">CUSTOMER RATE</th>
+                    <th style="width: 5%;" class="thead">BALLOON PAYMENT</th>
+                    <th style="width: 5%;" class="thead">BANK FEES</th>
+                    <th style="width: 5%;" class="thead">ORIGINATION FEE</th>
+                    <th style="width: 5%;" class="thead">MONTHLY PAYMENT</th>
                 </thead>
                 @foreach($lenders as $lender)
                     <tr>
                         <td style="width: 20%;">
                             <img src="{{ url('assets/lender/img/'.$lender['logo-class'].'.png') }}" width="80">
                         </td>
-                        <td style="width: 11%;">
+                        <td class="lender-data" style="width: 11%;">
                             {{$lender['actual-payment']['term-in-months']}} months
                         </td>
-                        <td style="width: 11%;">
+                        <td class="lender-data" style="width: 11%;">
                             {{$lender['actual-payment']['customer-rate']}}%
                         </td>
-                        <td style="width: 11%;">
+                        <td class="lender-data" style="width: 11%;">
                             ${{number_format($lender['actual-payment']['balloon'], 2)}}
                         </td>
-                        <td style="width: 11%;">
+                        <td class="lender-data" style="width: 11%;">
                             ${{number_format($lender['actual-payment']['bank-fees'], 2)}}
                         </td>
-                        <td style="width: 11%;">
+                        <td class="lender-data" style="width: 11%;">
                             ${{number_format($lender['actual-payment']['broker-fee'], 2)}}
                         </td>
-                        <td style="width: 11%;">
+                        <td class="lender-data" style="width: 11%;">
                             ${{number_format($lender['actual-payment']['monthly-payment'], 2)}}
                         </td>
                     </tr>
