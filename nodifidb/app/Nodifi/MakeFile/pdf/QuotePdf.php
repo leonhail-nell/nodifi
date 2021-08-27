@@ -7,6 +7,8 @@ use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Controllers\GeneratePDFController;
 use App\Models\Application\QuoteSetting;
 
+use URL;
+
 class QuotePdf
 {
 
@@ -81,7 +83,7 @@ class QuotePdf
         return [
             'status' => 200,
             'data'   => [
-                'file-url' => $filePath
+                'file-url' => URL::to('/'. $filePath)
             ]
         ];
     }
