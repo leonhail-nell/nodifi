@@ -63,15 +63,15 @@
   font-size: 13px;
   text-align: center;
   padding: 10px;
-  border-left: 2px solid #8976c0;
-  border-top: 2px solid #8976c0;
-  border-right: 2px solid #8976c0;
+  border-left: 2px solid #211447;
+  border-top: 2px solid #211447;
+  border-right: 2px solid #211447;
 }
 
 .document .content .table-content {
-  border-bottom: 2px solid #8976c0;
-  border-left: 2px solid #8976c0;
-  border-right: 2px solid #8976c0;
+  border-bottom: 2px solid #211447;
+  border-left: 2px solid #211447;
+  border-right: 2px solid #211447;
   width: 100%;
   margin-top: -2px;
   height: 240px;
@@ -115,6 +115,13 @@
   color: #211447;
   text-align: center;
   font-size: 11px;
+}
+
+.document .content .lender-table .thead-lender {
+  color: #211447;
+  text-align: center;
+  font-size: 11px;
+  padding-bottom: 15px;
 }
 
 .document .content .lender-table > tbody > tr:nth-child(odd) {
