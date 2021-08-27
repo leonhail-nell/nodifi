@@ -100,7 +100,7 @@
 
             <table class="lender-table">
                 <thead>
-                    <th style="width: 28%;" class="thead">LENDER</th>
+                    <th style="width: 28%;" class="thead-lender">LENDER</th>
                     <th style="width: 5%;" class="thead">LOAN TERM</th>
                     <th style="width: 5%;" class="thead">CUSTOMER RATE</th>
                     <th style="width: 5%;" class="thead">BALLOON PAYMENT</th>
