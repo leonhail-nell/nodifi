@@ -9,19 +9,39 @@ use Schema;
 
 trait AppPDF
 {
+    public static function getRelatedRole($resource)
+    {
+        $busArr = array();
+        $peopleArr = array();
+        $people = $resource->people;
+        if ($people) {
+            foreach ($people as $key => $person) {
+                $peopleArr[] = $person->first_name . ' ' . $person->last_name;
+            }
+        }
+
+        $businesses = $resource->businesses;
+        if ($businesses) {
+            foreach ($businesses as $key => $business) {
+                $busArr[] = $business->business_name;
+            }
+        }
+        // $busArr[] = 'Test Business';
+        $ownersArr = array_merge($busArr, $peopleArr);
+
+        $owners = implode(",", $ownersArr);
+
+        return $owners;
+
+
+    }
 
     public static function getExpenses($expenses)
     {
         $array = array();
-
         foreach ($expenses as $key => $expense) {
 
-            $people = $expense->people;
-            foreach ($people as $key => $person) {
-                $ownersArr[] = $person->first_name . ' ' . $person->last_name;
-            }
-
-            $owners = implode(";", $ownersArr);
+            $owners = self::getRelatedRole($expense);
 
             $kind = Helpers::getKindName('Expense', $expense->kind->id);
 
@@ -60,7 +80,8 @@ trait AppPDF
 
             }
 
-            unset($ownersArr);
+            $owners = "";
+
         }
 
         if ($livingArr) {
@@ -76,12 +97,7 @@ trait AppPDF
         $combined = [];
         foreach ($resource as $key => $res) {
 
-            $people = $res->people;
-            foreach ($people as $key => $person) {
-                $ownersArr[] = $person->first_name . ' ' . $person->last_name;
-            }
-
-            $owners = implode(",", $ownersArr);
+            $owners = self::getRelatedRole($res);
 
             $Rel = $res->$relatedResource;
 
@@ -122,12 +138,14 @@ trait AppPDF
 
             switch ($className) {
                 case 'Asset':
+                    $relAddress = $res->address;
                     $array[] = [
                         'id' => $res->id,
                         'type' => $kind,
                         'owners' => $owners,
                         'link' => $link == null ? '' : "$substr:" . $link,
                         'value' => self::formatMoney($res->asset_value),
+                        'address'=> self::getAddress($relAddress) ?? ""
                     ];
                     break;
 
@@ -152,7 +170,7 @@ trait AppPDF
                     # code...
                     break;
             }
-            unset($ownersArr);
+            $owners = "";
         }
 
         return [$array, $combined];
@@ -165,6 +183,16 @@ trait AppPDF
         }
 
         return "";
+    }
+
+    public static function getAddress($address)
+    {
+        if ($address) {
+            return $address->street_number . ' ' .  $address->street_name . ' ' .
+                $address->street_type . ' ' . $address->suburb . ', ' . $address->state .
+                $address->postcode;
+        }
+
     }
 
 
