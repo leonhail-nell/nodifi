@@ -189,7 +189,7 @@ trait AppPDF
     {
         if ($address) {
             return $address->street_number . ' ' .  $address->street_name . ' ' .
-                $address->street_type . ' ' . $address->suburb . ', ' . $address->state .
+                $address->street_type . ' ' . $address->suburb . ', ' . $address->state . ', '.
                 $address->postcode;
         }
 
