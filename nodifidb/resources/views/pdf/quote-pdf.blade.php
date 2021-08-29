@@ -101,12 +101,12 @@
             <table class="lender-table">
                 <thead>
                     <th style="width: 28%;" class="thead-lender">LENDER</th>
-                    <th style="width: 5%;" class="thead">LOAN TERM</th>
-                    <th style="width: 5%;" class="thead">CUSTOMER RATE</th>
-                    <th style="width: 5%;" class="thead">BALLOON PAYMENT</th>
-                    <th style="width: 5%;" class="thead">BANK FEES</th>
-                    <th style="width: 5%;" class="thead">ORIGINATION FEE</th>
-                    <th style="width: 5%;" class="thead">MONTHLY PAYMENT</th>
+                    <th style="width: 5%;" class="thead"><div>LOAN</div><div>TERM</div></th>
+                    <th style="width: 5%;" class="thead"><div>CUSTOMER</div><div>RATE</div></th>
+                    <th style="width: 5%;" class="thead"><div>BALLOON</div><div>PAYMENT</div></th>
+                    <th style="width: 5%;" class="thead"><div>BANK</div><div>FEES</div></th>
+                    <th style="width: 5%;" class="thead"><div>ORIGINATION</div><div>FEE</div></th>
+                    <th style="width: 5%;" class="thead"><div>MONTHLY</div><div>PAYMENT</div></th>
                 </thead>
                 @foreach($lenders as $lender)
                     <tr>
