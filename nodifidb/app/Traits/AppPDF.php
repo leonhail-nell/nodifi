@@ -91,7 +91,7 @@ trait AppPDF
 
     public static function getExpenses($expenses)
     {
-        $array = array();
+        $array = $livingArr = array();
         $combined = 0;
         foreach ($expenses as $key => $expense) {
 
@@ -139,7 +139,7 @@ trait AppPDF
             }
         }
 
-        if ($livingArr) {
+        if (!empty($livingArr)) {
             $array += $livingArr;
         }
 
