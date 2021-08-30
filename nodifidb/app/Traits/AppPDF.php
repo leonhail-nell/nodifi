@@ -8,6 +8,8 @@ use Schema;
 use App\Models\Application\Person;
 use App\Models\Application\Business;
 use Illuminate\Support\Str;
+
+// use Faker\Provider\Person;
 trait AppPDF
 {
 
@@ -334,6 +336,71 @@ trait AppPDF
             $business = Business::find($calcPrimaryId);
             return $business->business_name; // * is this business name or trading name?
         }
+    }
+
+    public static function getRoleName($resource, $id)
+    {
+        if ($resource == 'businesses') {
+            $business = Business::find($id);
+            return $business->business_legal_name;
+        }else{
+            $person = Person::find($id);
+            return $person->first_name .' '. $person->last_name;
+        }
+
+    }
+
+    public static function getBusinessStructure($parts)
+    {
+        foreach ($parts as $key => $part) {
+
+            $partKind = Helpers::getKindName('Part', $part->kind->id);
+
+            if ($part->parent->type == 'loans') {
+
+                $childResources = ($part->child->type == 'businesses') ? 'Business' : 'Person';
+                $recordKinds = Helpers::getKindName($childResources, $part->child->kind->id);
+                $recordNames = self::getRoleName($part->child->type, $part->child->id);
+
+                // $primaryApplicant = $recordKinds;
+
+                $idss[$partKind.' - '.$recordNames] = $recordKinds;
+
+                // $kk = recordKinds;
+
+            }
+            
+            if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
+
+                $childResource = ($part->child->type == 'businesses') ? 'Business' : 'Person';
+                $recordKind = Helpers::getKindName($childResource, $part->child->kind->id);
+                $recordName = self::getRoleName($part->child->type, $part->child->id);
+
+                $parentName = self::getRoleName($part->parent->type, $part->parent->id);
+                $parentResource = ($part->parent->type == 'businesses') ? 'Business' : 'Person';
+                $parentKind = Helpers::getKindName($parentResource, $part->parent->kind->id);
+
+                $ids[$partKind.' - '.$parentName]['kind'] = $parentKind; //* is this sorted per part kind or per parent kind?
+                $ids[$partKind.' - '.$parentName]['children'][] = [$recordName, $part->child->id, $partKind, $recordKind];
+
+            }
+
+        }
+
+        $x = 0;
+        foreach ($idss as $key => $value) {
+
+            if ($x == 0) {
+                $newArr[$key]['data'] = $recordKinds;
+            }
+           
+            $newArr[$key]['children'] = [$ids];
+
+            $x++;
+        }
+        
+        return $newArr;
+
     }
 
 }

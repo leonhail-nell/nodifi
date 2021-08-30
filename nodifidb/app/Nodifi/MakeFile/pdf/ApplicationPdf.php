@@ -18,6 +18,7 @@ class ApplicationPdf
       Log::info('Start Processing PDF For Application ' . $id);
 
       $application = Application::find($id);
+      $parts = $application->parts;
       $loan = $application->loan;
       $loanType = Helpers::getKindName('Loan', $loan->kind->id);
       $calculation = $application->calculation;
@@ -33,6 +34,15 @@ class ApplicationPdf
       $pdfData['Application References'] = []; //* TODO
 
       $roles = self::getRoles($application);
+
+      $businessArr = self::getBusinessStructure($parts);
+
+      return [
+         'status' => 200,
+         'data'   => $businessArr
+      ];
+
+      dd($businessArr);
 
       // * Get details per role
 
