@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 trait AppPDF
 {
     public static $vendor_type;
-    public static $loan_type;
+    public static $loan_kind;
 
     public static function getOwners($resource)
     {
@@ -376,8 +376,8 @@ trait AppPDF
                 $loan_kind = null;
             }
 
-            $loan_pdf['kind'] = $loan_kind;
-            $loan_pdf['loan_type'] = self::$loan_type = $loan->loan_type;
+            $loan_pdf['kind'] = self::$loan_kind = $loan_kind;
+            $loan_pdf['loan_type'] = $loan->loan_type;
             $loan_pdf['required_loan_amount'] = self::formatMoney($loan->lead_loan_amount);
             $loan_pdf['requested_loan_term'] = $loan->quoted_term_months;
             $loan_pdf['vendor_type'] = self::$vendor_type = $loan->sale_type;
