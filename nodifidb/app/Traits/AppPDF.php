@@ -192,7 +192,7 @@ trait AppPDF
     public static function getAssetLiabilities($resource, $className, $relatedResource, $linkResource)
     {
         $creditLimit = $amountOwing = $monthlyPayment = $assetValue = 0;
-        $combined = [];
+        $combined = $array = [];
 
         foreach ($resource as $key => $res)
         {

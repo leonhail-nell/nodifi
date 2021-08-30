@@ -53,14 +53,14 @@ class ApplicationPdf
                $pdfData['Business Structure'] = []; //* TODO
             }
 
-            $pdfData[$roleName]['Role Type'] = $roleType;
+            $pdfData['Applicants'][$roleName]['Role Type'] = $roleType;
 
             //* add other details here, please create methods inside the trait
-            $pdfData[$roleName]["Detailed Information - $roleName    $roleType"] = self::getDetailedInformationOfRole($role);
+            $pdfData['Applicants'][$roleName]["Detailed Information - $roleName    $roleType"] = self::getDetailedInformationOfRole($role);
 
-            $pdfData[$roleName]["Address History - $roleName"] = self::getAddressHistoryOfRole($role, $application);
+            $pdfData['Applicants'][$roleName]["Address History - $roleName"] = self::getAddressHistoryOfRole($role, $application);
 
-            $pdfData[$roleName]['Incomes'] = self::getIncomes($role, $roleName);
+            $pdfData['Applicants'][$roleName]['Incomes'] = self::getIncomes($role, $roleName);
          }
 
       }
@@ -71,11 +71,11 @@ class ApplicationPdf
       $liabilities = $application->liabilities;
       $expenses = $application->expenses;
 
-      list($pdfData['Assets'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
+      list($pdfData['Assets']['Data'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
 
-      list($pdfData['Liabilities'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
+      list($pdfData['Liabilities']['Data'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
 
-      list($pdfData['General Expenses'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
+      list($pdfData['General Expenses']['Data'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
 
       // * Temporary return the data
       return [
