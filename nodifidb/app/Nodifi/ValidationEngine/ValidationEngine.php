@@ -8,12 +8,10 @@ use App\Models\Application\Field;
 use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
-use App\Nodifi\ValidationEngine\ValidatorInterface;
 use App\Nodifi\ValidationEngine\Validators\Validator;
 use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
+use App\Nodifi\ValidationEngine\Validators\StrictRulesValidator;
 use Illuminate\Support\Facades\Config;
-use CloudCreativity\LaravelJsonApi\Document\Error;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
 
 /**
  * An abstract class containing static functions that allow
@@ -230,6 +228,13 @@ abstract class ValidationEngine
 
                 return $message;
             }
+        }
+
+        $validator = new StrictRulesValidator();
+        $validator->validateRequest($resource, new ValidationRule);
+
+        if ( !$validator->passed() ) {
+            return $validator->message();
         }
 
         return null;

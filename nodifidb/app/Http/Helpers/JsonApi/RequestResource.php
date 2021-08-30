@@ -93,4 +93,8 @@ class RequestResource
 
         return $method;
     }
+
+    public static function formatRelationshipAlias($alias) {
+        return str_replace('-', '', lcfirst(ucwords($alias, '-')));
+    }
 }
