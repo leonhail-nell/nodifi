@@ -237,5 +237,18 @@
 		top: -110px;
 		visibility: hidden;
 	}
+	.resource-table-subhead {
+		font-weight: bold;
+	}
+	.resource-description ul {
+		/*
+		list-style: none;
+		padding-left: 0;
+		*/
+		margin-bottom: 0;
+	}
+	.resource-description ul li {
+		margin-bottom: 0;
+	}
 
 </style>

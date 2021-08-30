@@ -66,7 +66,146 @@
 					</tbody>
 				</table>
 			</div>
-
+			
+			<h4 id="service-payload-attributes">Route Service Attributes</h4>
+			
+			<p>When the quote is run via the route service ( <code>run/quote</code> ) the request body must contain a payload of quote settings.</p>
+			
+			<div class="table-responsive mb-5">
+				<table class="table table-striped table-sm">
+					<thead>
+						<tr>
+							<th>Attribute</th>
+							<th>Value</th>
+							<th>Description</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td colspan="3"><span class="resource-table-subhead">Required Attributes</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>loan-product</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td>
+								<span class="resource-description">Categorisation of the loan.
+									<br>
+									Accepted values are:  
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.loan_products')])
+									
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>amount-required</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">Requested required loan amount ($).</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>term-requested</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td>
+								<span class="resource-description">Requested loan term (months).
+									<br>
+									Accepted values are: 
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.preferred_loan_terms')])
+									
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>balloon-requested</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">Requested balloon amount ($).</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>payment-terms</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">
+									Requested payment terms.
+									<br>
+									Accepted values are: 
+									
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.payment_terms')])
+									
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>payment-terms</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">
+								Residential status of the primary person on the loan.
+								<br>
+								Accepted values are: 
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.residential_situations')])
+									
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>employment-type</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Employment types of the primary person on the loan. Accepted values are: 
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.employment_job_statuses')])
+									
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>credit-history</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">Credit history categorisation. Accepted values are: 
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.credit_statuses')])
+									
+								</span>
+							</td>
+						</tr>
+						
+						<! -- Conditionally Required Attributes -->
+						
+						<tr>
+							<td colspan="3"><span class="resource-table-subhead">Conditionally Required Attributes</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>business-income-verification-method</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td>
+								<span class="resource-description">
+								Income verification method for primary business.
+								<br>
+								Required if <code>loan-product == "Commercial Asset"</code>
+								<br>
+								Accepted values are:
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.income_verification_methods')])
+									
+								</span>
+							</td>
+						</tr>
+						
+						<! -- Optional Attributes -->
+						
+						<tr>
+							<td colspan="3"><span class="resource-table-subhead">Optional Attributes</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>aaa-bbb</code></span></td>
+							<td><span class="resource-value"><code>enum</code></span></td>
+							<td><span class="resource-description">aaaa</td>
+						</tr>
+						
+						
+					</tbody>
+				</table>
+			</div>
+						
+employment-type
 			<h4>Examples</h4>
 
 			<div class="example" id="example-post">
