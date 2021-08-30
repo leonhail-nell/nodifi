@@ -10,6 +10,8 @@ use App\Models\Application\Business;
 use Illuminate\Support\Str;
 trait AppPDF
 {
+    public static $vendor_type;
+    public static $loan_type;
 
     public static function getOwners($resource)
     {
@@ -18,7 +20,7 @@ trait AppPDF
         $people = $resource->people;
 
         if ($people) {
-            
+
             foreach ($people as $key => $person) {
 
                 if (!empty($person->kind)) {
@@ -48,7 +50,7 @@ trait AppPDF
     {
         $incomesArr = array();
 
-        foreach ($role->incomes as $key => $income) 
+        foreach ($role->incomes as $key => $income)
         {
             // * always check if object has related kind
 
@@ -66,7 +68,7 @@ trait AppPDF
                     }
                 }
 
-                $incomesArr[] = 
+                $incomesArr[] =
                 [
                     'Income Situation' => $income->income_situation . ' - ' . $roleName,
                     'Income Type' => Helpers::getKindName('Part', $income->kind->id),
@@ -80,7 +82,7 @@ trait AppPDF
 
                 ];
 
-            }                  
+            }
         }
 
         return $incomesArr;
@@ -162,7 +164,7 @@ trait AppPDF
                             $r->asset_value == $lkr->asset_value
                         ) {
                             // echo $r->kind->id . ' == ' . $lkr->kind->id;
-                            // echo "<br>";                       
+                            // echo "<br>";
                             $link =  $key + 1;
                         }
                         break;
@@ -177,7 +179,7 @@ trait AppPDF
                         break;
 
                     default:
-                        Log::debug('No Related Resource Define');
+                        Log::debug('No Related Resource Defined');
                         break;
                 }
             }
@@ -192,7 +194,7 @@ trait AppPDF
         $creditLimit = $amountOwing = $monthlyPayment = $assetValue = 0;
         $combined = [];
 
-        foreach ($resource as $key => $res) 
+        foreach ($resource as $key => $res)
         {
 
             // * make sure it has related kind, else don't include
@@ -202,9 +204,9 @@ trait AppPDF
                 $kind = Helpers::getKindName($className, $res->kind->id);
 
                 $owners = self::getOwners($res);
-                
+
                 $link = self::getLinkResource($linkResource, $relatedResource, $res);
-               
+
                 $substr = substr($className, 0, 1);
 
                 switch ($className) {
@@ -216,7 +218,7 @@ trait AppPDF
                             'Owners' => $owners,
                             'Link' => $link == null ? '' : "$substr:" . $link,
                             'Amount' => self::formatMoney($res->asset_value),
-                            'Address' => self::getAddress($relAddress) ?? ""  
+                            'Address' => self::getAddress($relAddress) ?? ""
                         ];
                         $combined = self::formatMoney($assetValue += $res->asset_value);
                         break;
@@ -231,7 +233,7 @@ trait AppPDF
                             'Credit Limit' => self::formatMoney($res->credit_limit),
                             'Monthly Payment' => self::formatMoney($res->amount_financed),
                         ];
-                        
+
                         $combined = [
                             'Combined Credit Limits' => self::formatMoney($creditLimit += $res->credit_limit),
                             'Combined Liabilities' => self::formatMoney($amountOwing += $res->amount_owing),
@@ -260,6 +262,14 @@ trait AppPDF
         return "";
     }
 
+    public static function formatDate($date)
+    {
+        if($date!=null)
+            return $date->format('d M Y');
+        else
+            return $date;
+    }
+
     public static function getAddress($address)
     {
         if ($address) {
@@ -280,7 +290,7 @@ trait AppPDF
                 if (!empty($person->kind)) {
                     $peopleArr[] = $person;
                 }
-                
+
             }
         }
 
@@ -290,7 +300,7 @@ trait AppPDF
                 if (!empty($business->kind)) {
                     $busArr[] = $business;
                 }
-                
+
             }
         }
 
@@ -315,25 +325,276 @@ trait AppPDF
         ];
     }
 
+    public static function getApplicantInfoToMap()
+    {
+        return [
+            'first_name',
+            'middle_name',
+            'last_name',
+            'date_of_birth',
+            'mobile_phone',
+            'other_phone',
+            'email',
+            'gender',
+            'marital_status',
+            'number_of_dependants',
+            'age_of_dependants'
+        ];
+    }
+
     public static function formatLabel($field)
     {
         $str = str_replace('_', ' ', $field);
         return ucwords($str);
     }
 
-    public static function getPrimnaryApplicant($calculation)
+    public static function getPrimaryApplicant($application)
     {
-        $calcResource = $calculation->primary_applicant_type;
-        $calcPrimaryId = $calculation->primary_applicant_id;
+        $primary_applicant_type = $application->primaryApplicantType();
 
-        if ($calcResource == 'people') {
-            $person = Person::find($calcPrimaryId);
+        if ($primary_applicant_type === 'people') {
+            $person = $application->primaryApplicant();
             return $person->first_name . ' - ' . $person->last_name;
-        } else {
-
-            $business = Business::find($calcPrimaryId);
+        } else { // * business primary applicant type
+            $business = $application->primaryBusiness();
             return $business->business_name; // * is this business name or trading name?
         }
     }
 
+    public static function getLoanData($application)
+    {
+        if ($application->loan()->exists()) {
+
+            $loan = $application->loan()->first();
+
+            if ($loan->kind()->exists()) {
+                $kind_id = $loan->kind()->first()->id;
+                $className = get_class($loan);
+                $baseClass = class_basename($className);
+                $loan_kind = Helpers::getKindName($baseClass, $kind_id);
+            } else {
+                $loan_kind = null;
+            }
+
+            $loan_pdf['kind'] = $loan_kind;
+            $loan_pdf['loan_type'] = self::$loan_type = $loan->loan_type;
+            $loan_pdf['required_loan_amount'] = $loan->lead_loan_amount;
+            $loan_pdf['requested_loan_term'] = $loan->quoted_term_months;
+            $loan_pdf['vendor_type'] = self::$vendor_type = $loan->sale_type;
+            $loan_pdf['requested_payment_frequency'] = $loan->requested_payment_frequency;
+            $loan_pdf['payment_terms'] = $loan->quoted_payment_terms;
+            $loan_pdf['budget_payment_amount'] = $loan->budgeted_payment_amount;
+            $loan_pdf['balloon'] = $loan->quoted_balloon;
+
+            return self::getFormattedKeys($loan_pdf);
+        }
+
+        abort(400, "Loan is non-existent for this application.");
+    }
+
+    public static function getPurchasesData($application)
+    {
+        $purchases = $application->purchases()->get();
+
+        if (count($purchases) > 0) {
+
+            foreach ($purchases as $purchase) {
+
+                if ($purchase->kind()->exists()) {
+                    $kind_id = $purchase->kind()->first()->id;
+                    $className = get_class($purchase);
+                    $baseClass = class_basename($className);
+                    $purchase_kind = Helpers::getKindName($baseClass, $kind_id);
+                } else {
+                    $purchase_kind = null;
+                }
+
+                $purchases_pdf[] = [
+                    'purchase_type' => $purchase_kind,
+                    'condition' => $purchase->condition,
+                    'year' => $purchase->year_of_manufacture,
+                    'make' => $purchase->make,
+                    'model' => $purchase->model,
+                    'variant' => $purchase->variant,
+                    'nvic' => $purchase->nvic,
+                    'purchase_price' => $purchase->purchase_price,
+                    'cash_deposit' => $purchase->cash_deposit,
+                    'trade_value' => $purchase->trade_value,
+                    'trade_description' => $purchase->trade_in_description,
+                    'payout_value' => $purchase->payout_amount,
+                    'payout_to' => $purchase->payout_to,
+                    'vendor_details' => self::$vendor_type.' - '.$purchase->vendor_name,
+                    'vendor_address' => null, // to be advised
+                    'vendor_phone' => $purchase->vendor_phone,
+
+                    // * add'l fields. will comment out for now
+                    // $purchase_pdf['trade_in_amount'] = $purchase->trade_in_amount;
+                    // $purchase_pdf['amount_required_sum'] = $purchase->required_loan_amount;
+                    // $purchase_pdf['vendor_found'] = $purchase->vendor_known;
+                ];
+
+                foreach ($purchases_pdf as $purchase_pdf) {
+                    $purchase_pdfs[] = self::getFormattedKeys($purchase_pdf);
+                }
+            }
+
+            return $purchase_pdfs;
+        }
+
+        return null;
+    }
+
+    public static function getReferencesData($application)
+    {
+        $references = $application->references()->get();
+
+        if (count($references) > 0) {
+            foreach ($references as $reference) {
+
+                if ($reference->kind()->exists()) {
+                    $kind_id = $reference->kind()->first()->id;
+                    $className = get_class($reference);
+                    $baseClass = class_basename($className);
+                    $reference_kind = Helpers::getKindName($baseClass, $kind_id);
+                } else {
+                    $reference_kind = null;
+                }
+
+                $address = $reference->address()->first();
+
+                $references_pdf[] = [
+                    'reference_type' => $reference_kind,
+                    'reference_business_name' => $reference->business_name ?? null,
+                    'reference_name' => $reference->name ?? null,
+                    'address' => self::getAddress($address),
+
+                    // * add'l fields. will comment out for now
+                    // 'relationship' => $reference->relationship;
+                    // 'phone' => $reference->phone;
+                ];
+            }
+
+            $references_pdf[] = self::getFormattedKeys($references_pdf);
+
+            return array_filter($references_pdf);
+        }
+
+        abort(400, 'Reference/s for this application is non-existent.');
+    }
+
+    public static function getDetailedInformationOfRole($role)
+    {
+        $infoArr = [];
+
+        // * always check if object has related kind
+
+        if (!empty($role->kind))
+        {
+
+            $fields = self::getApplicantInfoToMap();
+
+            foreach ($fields as $key => $field) {
+
+                $data[self::formatLabel($field)] = $role->$field;
+
+                if (is_numeric($role->$field)) {
+                    $data[self::formatLabel($field)] = self::formatMoney($role->$field);
+                }
+            }
+
+            $infoArr['Personal'] =
+            [
+                'First Name' => $role->first_name,
+                'Middle Name' => $role->middle_name ?? null,
+                'Last Name' => $role->last_name,
+                'Date of Birth' => self::formatDate($role->date_of_birth),
+                'Mobile Number' => $role->mobile_phone,
+                'Other Phone' => $role->other_phone ?? null,
+                'Email Address' => $role->email,
+                'Gender' => $role->gender,
+                'Marital Status' => $role->marital_status,
+                'Number of Dependants' => $role->number_of_dependants,
+                'Age of Dependants' => $role->age_of_dependants ?? null
+            ];
+
+            $infoArr['Identification'] =
+            [
+                'Drivers Licence State' => $role->drivers_licence_state,
+                'Drivers Licence Number' => $role->drivers_licence_number,
+                'Licence Card Number' => $role->drivers_licence_card_number ?? null,
+                'Expiry Date' => self::formatDate($role->drivers_licence_expiry),
+                'Medicare Card Number' => $role->medicare_number,
+                'Position on Card' => null, // * to be advised
+                'Primary Country of Citizenship' => $role->primary_country_of_citizenship,
+                'Secondary Country of Citizenship' => $role->secondary_country_of_citizenship ?? null,
+                'Visa Number' => $role->visa ?? null,
+                'Visa Expiry' => $role->visa_expiry_date ?? null
+            ];
+
+            $infoArr['Credit History'] =
+            [
+                'Credit File Status' => $role->credit_status,
+                'Previously Bankrupt?' => $role->previous_bankrupt,
+                'Bankruptcy Status' => $role->bankruptcy_status ?? null,
+                'Bankruptcy Declared' => self::formatDate($role->bankruptcy_declared_date) ?? null,
+                'Bankruptcy Discharged' => self::formatDate($role->bankruptcy_discharged_date) ?? null,
+            ];
+
+        }
+
+        return $infoArr;
+
+    }
+
+    public static function getAddressHistoryOfRole($role, $application)
+    {
+        $addressArr = [];
+
+        $primary_applicant_type = $application->primaryApplicantType();
+
+        if ($primary_applicant_type === 'people') {
+            $occupancies = $role->occupancies()
+                                ->orderBy('start_date','desc')->get();
+
+            foreach ($occupancies as $occupancy) {
+
+                $address = $occupancy->address()->first();
+
+                $addressArr[] =
+                [
+                    'Full Address' => self::getAddress($address),
+                    'Residential Type' => $occupancy->residential_situation,
+                    'Start' => self::formatDate($occupancy->start_date),
+                    'End' => $occupancy->occupancy_situation === 'Current' ? 'Current Address' : self::formatDate($occupancy->end_date)
+                ];
+            }
+
+            return $addressArr;
+        } else { // * primary applicant is business
+            $address = $role->address()->first();
+
+            $addressArr[] =
+            [
+                'Full Address' => self::getAddress($address),
+                'Residential Type' => null,
+                'Start' => null,
+                'End' => null
+            ];
+        }
+    }
+
+    public static function getFormattedKeys($data)
+    {
+        if (!is_array($data)) {
+            $data = $data->toArray();
+        }
+
+        foreach ($data as $key => $value) {
+            $newKey = ucwords(str_replace("_", " ", $key));
+            $data[$newKey] = $data[$key];
+            unset($data[$key]);
+        }
+
+        return $data;
+    }
 }

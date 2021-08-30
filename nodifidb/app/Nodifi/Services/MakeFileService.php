@@ -16,10 +16,17 @@ class MakeFileService extends Service
     const CONFIG_PATH_WINDOWS = 'storage\app\dat\tests';
     const CONFIG_PATH_LINUX     = 'storage/app/dat/tests';
 
+    const FILE_TYPES = [
+        'application-pdf', // Application PDF
+        'quote-pdf', // Quote (Customer Facing) PDF
+        'quote-non-customer-facing-pdf', // Quote (Non-Customer Facing) PDF
+    ];
+
     public function runService()
     {
         $data = $this->data();
         $request = $data['data'];
+        $this->validateRequest($request);
 
         // * Validate Request
         if (!array_key_exists('file', $request)) {
@@ -47,7 +54,7 @@ class MakeFileService extends Service
         //* Generate PDF in test mode
 
         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1)  {
-            
+
             $response = $this->createDummyData();
         }
 
@@ -56,6 +63,37 @@ class MakeFileService extends Service
 
     }
 
+    private function validateRequest($request)
+    {
+        if (!array_key_exists('file', $request)) {
+            abort(400, "Must contain data.file attribute.");
+        } else {
+            if (!in_array($request['file'], self::FILE_TYPES)) {
+                abort(400, "File type is not supported for this service.");
+            } else {
+                switch ($request['file']) {
+                    case 'application-pdf':
+                        if (!array_key_exists('application-id', $request)) {
+                            abort(400, "Must contain data.application-id attribute.");
+                        }
+
+                        if (!is_integer($request['application-id'])) {
+                            abort(400, "Application id must be an integer");
+                        }
+                    break;
+                    case 'quote-pdf':
+                        if (!array_key_exists('quote-setting-id', $request)) {
+                            abort(400, "Must contain data.quote-setting-id attribute.");
+                        }
+
+                        if (!is_integer($request['quote-setting-id'])) {
+                            abort(400, "Quote setting id must be an integer");
+                        }
+                    break;
+                }
+            }
+        }
+    }
 
     private function createDummyData()
     {
@@ -64,7 +102,7 @@ class MakeFileService extends Service
         $dummyData = include($dummyPath);
 
         if ($dummyData) {
-            
+
             return [
                 'status' => 200,
                 'data'   => $dummyData
