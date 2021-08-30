@@ -325,7 +325,7 @@ trait AppPDF
         ];
     }
 
-    public static function getApplicantInfoToMap()
+    public static function getRoleDetailedInfoToMap()
     {
         return [
             'first_name',
@@ -378,13 +378,13 @@ trait AppPDF
 
             $loan_pdf['kind'] = $loan_kind;
             $loan_pdf['loan_type'] = self::$loan_type = $loan->loan_type;
-            $loan_pdf['required_loan_amount'] = $loan->lead_loan_amount;
+            $loan_pdf['required_loan_amount'] = self::formatMoney($loan->lead_loan_amount);
             $loan_pdf['requested_loan_term'] = $loan->quoted_term_months;
             $loan_pdf['vendor_type'] = self::$vendor_type = $loan->sale_type;
             $loan_pdf['requested_payment_frequency'] = $loan->requested_payment_frequency;
             $loan_pdf['payment_terms'] = $loan->quoted_payment_terms;
-            $loan_pdf['budget_payment_amount'] = $loan->budgeted_payment_amount;
-            $loan_pdf['balloon'] = $loan->quoted_balloon;
+            $loan_pdf['budget_payment_amount'] = self::formatMoney($loan->budgeted_payment_amount);
+            $loan_pdf['balloon'] = self::formatMoney($loan->quoted_balloon);
 
             return self::getFormattedKeys($loan_pdf);
         }
@@ -417,11 +417,11 @@ trait AppPDF
                     'model' => $purchase->model,
                     'variant' => $purchase->variant,
                     'nvic' => $purchase->nvic,
-                    'purchase_price' => $purchase->purchase_price,
-                    'cash_deposit' => $purchase->cash_deposit,
-                    'trade_value' => $purchase->trade_value,
+                    'purchase_price' => self::formatMoney($purchase->purchase_price),
+                    'cash_deposit' => self::formatMoney($purchase->cash_deposit),
+                    'trade_value' => self::formatMoney($purchase->trade_value),
                     'trade_description' => $purchase->trade_in_description,
-                    'payout_value' => $purchase->payout_amount,
+                    'payout_value' => self::formatMoney($purchase->payout_amount),
                     'payout_to' => $purchase->payout_to,
                     'vendor_details' => self::$vendor_type.' - '.$purchase->vendor_name,
                     'vendor_address' => null, // to be advised
@@ -432,10 +432,10 @@ trait AppPDF
                     // $purchase_pdf['amount_required_sum'] = $purchase->required_loan_amount;
                     // $purchase_pdf['vendor_found'] = $purchase->vendor_known;
                 ];
+            }
 
-                foreach ($purchases_pdf as $purchase_pdf) {
-                    $purchase_pdfs[] = self::getFormattedKeys($purchase_pdf);
-                }
+            foreach ($purchases_pdf as $purchase_pdf) {
+                $purchase_pdfs[] = self::getFormattedKeys($purchase_pdf);
             }
 
             return $purchase_pdfs;
@@ -482,16 +482,16 @@ trait AppPDF
         abort(400, 'Reference/s for this application is non-existent.');
     }
 
-    public static function getDetailedInformationOfRole($role)
+    public static function getRoleData($role, $roleName, $application)
     {
-        $infoArr = [];
+        $dataArr = [];
 
         // * always check if object has related kind
 
         if (!empty($role->kind))
         {
 
-            $fields = self::getApplicantInfoToMap();
+            $fields = self::getRoleDetailedInfoToMap();
 
             foreach ($fields as $key => $field) {
 
@@ -502,47 +502,52 @@ trait AppPDF
                 }
             }
 
-            $infoArr['Personal'] =
+            $dataArr['Detailed Information'] =
             [
-                'First Name' => $role->first_name,
-                'Middle Name' => $role->middle_name ?? null,
-                'Last Name' => $role->last_name,
-                'Date of Birth' => self::formatDate($role->date_of_birth),
-                'Mobile Number' => $role->mobile_phone,
-                'Other Phone' => $role->other_phone ?? null,
-                'Email Address' => $role->email,
-                'Gender' => $role->gender,
-                'Marital Status' => $role->marital_status,
-                'Number of Dependants' => $role->number_of_dependants,
-                'Age of Dependants' => $role->age_of_dependants ?? null
+                'Personal' =>
+                [
+                    'First Name' => $role->first_name,
+                    'Middle Name' => $role->middle_name ?? null,
+                    'Last Name' => $role->last_name,
+                    'Date of Birth' => self::formatDate($role->date_of_birth),
+                    'Mobile Number' => $role->mobile_phone,
+                    'Other Phone' => $role->other_phone ?? null,
+                    'Email Address' => $role->email,
+                    'Gender' => $role->gender,
+                    'Marital Status' => $role->marital_status,
+                    'Number of Dependants' => $role->number_of_dependants,
+                    'Age of Dependants' => $role->age_of_dependants ?? null
+                ],
+                'Identification' =>
+                [
+                    'Drivers Licence State' => $role->drivers_licence_state,
+                    'Drivers Licence Number' => $role->drivers_licence_number,
+                    'Licence Card Number' => $role->drivers_licence_card_number ?? null,
+                    'Expiry Date' => self::formatDate($role->drivers_licence_expiry),
+                    'Medicare Card Number' => $role->medicare_number,
+                    'Position on Card' => null, // * to be advised
+                    'Primary Country of Citizenship' => $role->primary_country_of_citizenship,
+                    'Secondary Country of Citizenship' => $role->secondary_country_of_citizenship ?? null,
+                    'Visa Number' => $role->visa ?? null,
+                    'Visa Expiry' => $role->visa_expiry_date ?? null
+                ],
+                'Credit History' =>
+                [
+                    'Credit File Status' => $role->credit_status,
+                    'Previously Bankrupt?' => $role->previous_bankrupt,
+                    'Bankruptcy Status' => $role->bankruptcy_status ?? null,
+                    'Bankruptcy Declared' => self::formatDate($role->bankruptcy_declared_date) ?? null,
+                    'Bankruptcy Discharged' => self::formatDate($role->bankruptcy_discharged_date) ?? null,
+                ]
             ];
 
-            $infoArr['Identification'] =
-            [
-                'Drivers Licence State' => $role->drivers_licence_state,
-                'Drivers Licence Number' => $role->drivers_licence_number,
-                'Licence Card Number' => $role->drivers_licence_card_number ?? null,
-                'Expiry Date' => self::formatDate($role->drivers_licence_expiry),
-                'Medicare Card Number' => $role->medicare_number,
-                'Position on Card' => null, // * to be advised
-                'Primary Country of Citizenship' => $role->primary_country_of_citizenship,
-                'Secondary Country of Citizenship' => $role->secondary_country_of_citizenship ?? null,
-                'Visa Number' => $role->visa ?? null,
-                'Visa Expiry' => $role->visa_expiry_date ?? null
-            ];
+            $dataArr['Address History'] = self::getAddressHistoryOfRole($role, $application);
 
-            $infoArr['Credit History'] =
-            [
-                'Credit File Status' => $role->credit_status,
-                'Previously Bankrupt?' => $role->previous_bankrupt,
-                'Bankruptcy Status' => $role->bankruptcy_status ?? null,
-                'Bankruptcy Declared' => self::formatDate($role->bankruptcy_declared_date) ?? null,
-                'Bankruptcy Discharged' => self::formatDate($role->bankruptcy_discharged_date) ?? null,
-            ];
+            $dataArr['Incomes'] = self::getIncomes($role, $roleName, $application);
 
         }
 
-        return $infoArr;
+        return $dataArr;
 
     }
 
@@ -568,19 +573,24 @@ trait AppPDF
                     'End' => $occupancy->occupancy_situation === 'Current' ? 'Current Address' : self::formatDate($occupancy->end_date)
                 ];
             }
-
-            return $addressArr;
         } else { // * primary applicant is business
-            $address = $role->address()->first();
+            $addresses = $role->addresses()
+                                ->orderBy('created_at','desc')->get();
 
-            $addressArr[] =
-            [
-                'Full Address' => self::getAddress($address),
-                'Residential Type' => null,
-                'Start' => null,
-                'End' => null
-            ];
+            foreach ($addresses as $address) {
+
+                $addressArr[] =
+                [
+                    'Full Address' => self::getAddress($address),
+                    'Residential Type' => null,
+                    'Start' => null,
+                    'End' => null
+                ];
+
+            }
         }
+
+        return $addressArr;
     }
 
     public static function getFormattedKeys($data)
