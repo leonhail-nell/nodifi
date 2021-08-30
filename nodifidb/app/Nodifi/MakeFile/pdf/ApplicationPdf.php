@@ -56,14 +56,14 @@ class ApplicationPdf
                $pdfData['Business Structure'] = []; //* TODO
             }
 
-            $pdfData[$roleName]['Role Type'] = $roleType;
+            $pdfData['Applicants'][$roleName]['Role Type'] = $roleType;
 
             //* add other details here, please create methods inside the trait
-            $pdfData[$roleName]['Detailed Informnation'] = [];
+            $pdfData['Applicants'][$roleName]['Detailed Informnation'] = []; //* TODO
 
-            $pdfData[$roleName]['Address History'] = [];
+            $pdfData['Applicants'][$roleName]['Address History'] = []; //* TODO
 
-            $pdfData[$roleName]['Incomes'] = self::getIncomes($role, $roleName);
+            $pdfData['Applicants'][$roleName]['Incomes'] = self::getIncomes($role, $roleName);
             
          }
 
