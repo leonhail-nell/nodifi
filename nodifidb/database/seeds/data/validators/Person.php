@@ -1740,7 +1740,79 @@ return [
         "field_id" => "4-29", // visa
         "validator" => "Laravel",
         "data" => [
-            "rule" => "sometimes"
-        ]
-    ]
+            "rule" => "sometimes",
+        ],
+    ],
+    [
+        "id" => "133",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-4", // date_of_birth
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "134",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-13", // visa_expiry_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "135",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-16", // bankruptcy_declared_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "136",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-17", // bankruptcy_discharge_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "137",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-22", // drivers_licence_expiry
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "138",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "4-24", // passport_expiry
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
 ];

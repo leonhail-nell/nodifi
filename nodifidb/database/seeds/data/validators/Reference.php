@@ -490,7 +490,18 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "sometimes",
-        ]
-    ]
-
+        ],
+    ],
+    [
+        "id" => "32",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "6-5", // date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
 );
