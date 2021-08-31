@@ -59,13 +59,15 @@
 							<td><span
 									class="resource-endpoint"><code>applications/{id}?run-quote&include=quote</code></span>
 							</td>
-							<td><span class="resource-description">Runs a quote in the applications after its updated as specified by <code>{id}</code>. It gets its values from the application and supporting FAM records.</span></td>
+							<td><span class="resource-description">Runs a quote in the applications after its updated as specified by <code>{id}</code>. It gets its values from the application and supporting <a href="help-glossary#fam">FAM</a> records.</span></td>
 							<td><a class="btn btn-tertiary" href="#example-get-application">Go to Example</a></td>
 						</tr>
 
 					</tbody>
 				</table>
 			</div>
+			
+			<!-- Attributes -->
 			
 			<h4 id="service-payload-attributes">Attributes</h4>
 			
@@ -456,6 +458,265 @@
 					</tbody>
 				</table>
 			</div>
+			
+			
+			<h4 id="service-payload-attributes" style="margin-bottom:40px;">Mapping</h4>
+			
+			<h3>Mapping from Applications</h3>
+			
+			<p>As mentioned in the <strong>Requests</strong> section, when the quote is run via the query service on the <code>applications</code> resource ( <code>applications/{id}?run-quote&include=quote</code> ) the service gets the data from the application's <a href="help-glossary#fam">FAM</a> records and maps these values into attributes needed to produce a quote. This means that the attributes do not need to be defined in the request payload.</p>
+			
+			<p>The rules of <a href="#required-attributes" target="_self">required attributes</a>, <a href="#conditionally-required-attributes" target="_self">conditionally required attributes</a> and <a href="#optional-attributes" target="_self">optional attributes</a> still apply, so if these fields are required in the payload on the route service, then their mapped values are required to be populated in the <a href="help-glossary#fam">FAM</a> records on the query service.</p>
+			
+			<div class="table-wrapper overflow-auto  mb-5">
+				
+				<div class="table-responsive" style="min-width: 1400px;">
+					<table class="table table-striped table-sm v-align-top">
+						<thead>
+							<tr>
+								<th>FAM Resource</th>
+								<th>FAM Record (keyword)</th>
+								<th>FAM Field</th>
+								<th>Quote Attribute</th>
+								<th>Description</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>kind.name</code></span></td>
+								<td><span class="resource-quote-attribute"><code>loan-product</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								
+								{{-- Note: Planned FAM field change to  "requested-required-loan-amount" --}}
+								<td><span class="resource-fam-field"><code>required-loan-amount</code></span></td> 
+								
+								<td><span class="resource-quote-attribute"><code>amount-required</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								
+								{{-- Note: Planned FAM field change  "requested-term-months" --}}
+								<td><span class="resource-fam-field"><code>quoted-term-months</code></span></td>
+								
+								<td><span class="resource-quote-attribute"><code>term-requested</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								
+								{{-- Note: Planned FAM field change  "requested-balloon" --}}
+								<td><span class="resource-fam-field"><code>quoted-balloon</code></span></td>
+								
+								<td><span class="resource-quote-attribute"><code>balloon-requested</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								
+								{{-- Note: Planned FAM field change  "requested-payment-terms" --}}
+								<td><span class="resource-fam-field"><code>quoted-payment-terms</code></span></td>
+								
+								<td><span class="resource-quote-attribute"><code>payment-terms</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-current-occupancy</code></span></td>
+								<td><span class="resource-fam-field"><code>residential-status</code></span></td>
+								<td><span class="resource-quote-attribute"><code>residential-status</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-current-income</code></span></td>
+								<td><span class="resource-fam-field"><code>employment-type</code></span></td>
+								<td><span class="resource-quote-attribute"><code>employment-type</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>credit-history</code></span></td>
+								<td><span class="resource-quote-attribute"><code>credit-history</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>businesses</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-business</code></span></td>
+								<td><span class="resource-fam-field"><code>income-verification-method</code></span></td>
+								<td><span class="resource-quote-attribute"><code>business-income-verification-method</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>comprehensive-credit-score</code></span></td>
+								<td><span class="resource-quote-attribute"><code>credit-score-range</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>comprehensive-credit-score</code></span></td>
+								<td><span class="resource-quote-attribute"><code>credit-score-range</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>asset-type</code></span></td>
+								<td>
+									<span class="resource-description">
+										<code>asset-type</code> is mapped from the <code>purchase.kind</code> relationship.
+										<br>
+										Mapping logic:
+<pre><code>
+if (!purchase.kind.children) {
+	// purchase.kind is a lowest-depth-kind
+	asset-type = purchase.kind.parent.name 
+} else {
+	asset-type = purchase.kind.name 
+}
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>sub-asset-type</code></span></td>
+								<td>
+									<span class="resource-description">
+										<code>sub-asset-type</code> is mapped from the <code>purchase.kind</code> relationship.
+										<br>
+										Mapping logic:
+<pre><code>
+if (!purchase.kind.children) {
+	// purchase.kind is a lowest-depth-kind
+	sub-asset-type = purchase.kind.name 
+} 
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>sale-type</code></span></td>
+								<td><span class="resource-quote-attribute"><code>vendor-type</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>condition</code></span></td>
+								<td><span class="resource-quote-attribute"><code>vehicle-condition</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>year-of-manufacture</code></span></td>
+								<td><span class="resource-quote-attribute"><code>vehicle-year</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>nvic</code></span></td>
+								<td><span class="resource-quote-attribute"><code>nvic</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-broker-fee</code></span></td>
+								<td><span class="resource-quote-attribute"><code>requested-broker-fee</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-broker-fee</code></span></td>
+								<td><span class="resource-quote-attribute"><code>requested-broker-fee</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-writing-rate</code></span></td>
+								<td><span class="resource-quote-attribute"><code>requested-writing-rate</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>customer-discount-rate</code></span></td>
+								<td><span class="resource-quote-attribute"><code>customer-discount-rate</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-current-income</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>term-current-employment</code></span></td>
+								<td>
+									<span class="resource-description">
+									The mapping will prioritise the more accurate dates data if available. Else, it will use the estimated field value.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+x = primary-person-current-income
+if (x.start-date != null && x.end-date != null) {
+	// get days from dates
+	days = x.end-date - x.start-date 
+	// convert days to months
+	term-current-employment = days / 365 * 12
+} else {
+	term-current-employment = x.estimated-term-in-months
+}
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							
+							{{--
+							
+							// note: these fields need to be added to the purchases record before we can map them
+							
+							trade-low
+							trade-value
+							retail-value
+							dealer-retail
+							vehicle-rrp
+							
+							--}}
+							
+						</tbody>
+					</table>
+				</div>
+			
+			</div>
+			
+			<h3>Mapping from Quote Settings</h3>
+			
+			<p>As mentioned in the <strong>Requests</strong> section, when the quote is run via the query service on a <code>quote-settings</code> resource ( <code>quote-settings/{id}?run-quote</code> ) the service gets the data from the <code>quote-settings</code> record and maps these values into the attributes needed to produce a quote. This means that the attributes do not need to be defined in the request payload.</p>
+			
+			<p>The rules of <a href="#required-attributes" target="_self">required attributes</a>, <a href="#conditionally-required-attributes" target="_self">conditionally required attributes</a> and <a href="#optional-attributes" target="_self">optional attributes</a> still apply, so if these fields are required in the payload on the route service, then their mapped values are required to be populated in the <code>quote-settings</code> record on the query service.</p>
+			
 					
 			<h4>Examples</h4>
 

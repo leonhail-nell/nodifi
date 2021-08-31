@@ -275,5 +275,11 @@
 		border-bottom-left-radius: 6px;
 		border-bottom-right-radius: 6px;
 	}
+	.resource-description pre {
+		background: #e2e6ec;
+		padding-bottom: 20px;
+		margin-top: 10px;
+		margin-bottom: 10px;
+	}
 
 </style>
