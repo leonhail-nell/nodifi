@@ -584,9 +584,9 @@
 <pre><code>
 if (!purchase.kind.children) {
 	// purchase.kind is a lowest-depth-kind
-	asset-type = purchase.kind.parent.name 
+	return purchase.kind.parent.name 
 } else {
-	asset-type = purchase.kind.name 
+	return purchase.kind.name 
 }
 </code></pre>
 									</span>
@@ -605,7 +605,7 @@ if (!purchase.kind.children) {
 <pre><code>
 if (!purchase.kind.children) {
 	// purchase.kind is a lowest-depth-kind
-	sub-asset-type = purchase.kind.name 
+	return purchase.kind.name 
 } 
 </code></pre>
 									</span>
@@ -674,7 +674,7 @@ if (!purchase.kind.children) {
 								<td><span class="resource-quote-attribute"><code>term-current-employment</code></span></td>
 								<td>
 									<span class="resource-description">
-									The mapping will prioritise the more accurate dates data if available. Else, it will use the estimated field value.
+									<code>term-current-employment</code> mapping prioritises the more accurate dates data if available. Else, it will use the estimated field value.
 									<br>
 									Mapping logic:
 									<br>
@@ -684,15 +684,200 @@ if (x.start-date != null && x.end-date != null) {
 	// get days from dates
 	days = x.end-date - x.start-date 
 	// convert days to months
-	term-current-employment = days / 365 * 12
+	return days / 365 * 12
 } else {
-	term-current-employment = x.estimated-term-in-months
+	return x.estimated-term-in-months
 }
 </code></pre>
 									</span>
 								</td>
 							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>previous-bankrupt</code></span></td>
+								<td><span class="resource-quote-attribute"><code>previous-bankrupt</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>businesses</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-business</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>abn-registered-term</code></span></td>
+								<td>
+									<span class="resource-description">
+									<code>abn-registered-term</code> maps from the <code>date-registered-abn</code> field.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+// get days from dates
+days = today - primary-business.date-registered-abn
+// convert days to months
+return days / 365 * 12
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>businesses</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-business</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>gst-registered-term</code></span></td>
+								<td>
+									<span class="resource-description">
+									<code>gst-registered-term</code> maps from the <code>date-registered-gst</code> field.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+// get days from dates
+days = today - primary-business.date-registered-gst
+// convert days to months
+return days / 365 * 12
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-previous-income</code></span></td>
+								<td><span class="resource-fam-field"><code>estimated-gap-before-in-weeks</code></span></td>
+								<td><span class="resource-quote-attribute"><code>gap-between-jobs</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>cash-deposit</code></span></td>
+								<td><span class="resource-quote-attribute"><code>deposit</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>purchase-price</code></span></td>
+								<td><span class="resource-quote-attribute"><code>vehicle-purchase-price</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>payout-amount</code></span></td>
+								<td><span class="resource-quote-attribute"><code>payout-amount</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>trade-in-amount</code></span></td>
+								<td><span class="resource-quote-attribute"><code>trade-in-amount</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-previous-income</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>term-previous-employment</code></span></td>
+								<td>
+									<span class="resource-description">
+									<code>term-previous-employment</code> mapping prioritises the more accurate dates data if available. Else, it will use the estimated field value.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+x = primary-person-previous-income
+if (x.start-date != null && x.end-date != null) {
+	// get days from dates
+	days = x.end-date - x.start-date 
+	// convert days to months
+	return days / 365 * 12
+} else {
+	return x.estimated-term-in-months
+}
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-current-occupancy</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>term-current-residential</code></span></td>
+								<td>
+									<span class="resource-description">
+									<code>term-current-residential</code> mapping prioritises the more accurate dates data if available. Else, it will use the estimated field value.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+x = primary-person-current-occupancy
+if (x.start-date != null && x.end-date != null) {
+	// get days from dates
+	days = x.end-date - x.start-date 
+	// convert days to months
+	return days / 365 * 12
+} else {
+	return x.estimated-term-in-months
+}
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-previous-occupancy</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>term-previous-residential</code></span></td>
+								<td>
+									<span class="resource-description">
+									<code>term-previous-residential</code> mapping prioritises the more accurate dates data if available. Else, it will use the estimated field value.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+x = primary-person-previous-occupancy
+if (x.start-date != null && x.end-date != null) {
+	// get days from dates
+	days = x.end-date - x.start-date 
+	// convert days to months
+	return days / 365 * 12
+} else {
+	return x.estimated-term-in-months
+}
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>client-age</code></span></td>
+								<td>
+									<span class="resource-description">
+									<code>client-age</code> maps from the <code>date-of-birth</code> field.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+// get days from dates
+days = today - primary-person.date-of-birth
+// convert days to years
+return days / 365
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>date-of-birth</code></span></td>
+								<td><span class="resource-quote-attribute"><code>date-of-birth</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
 							
+
 							{{--
 							
 							// note: these fields need to be added to the purchases record before we can map them
@@ -717,6 +902,10 @@ if (x.start-date != null && x.end-date != null) {
 			
 			<p>The rules of <a href="#required-attributes" target="_self">required attributes</a>, <a href="#conditionally-required-attributes" target="_self">conditionally required attributes</a> and <a href="#optional-attributes" target="_self">optional attributes</a> still apply, so if these fields are required in the payload on the route service, then their mapped values are required to be populated in the <code>quote-settings</code> record on the query service.</p>
 			
+			<div class="alert alert-primary" role="alert" style="margin-bottom: 40px;">
+			<h4>Work in Progress</h4>
+			<p class="mb-0">The mapping from the <code>quote-settings</code> resource is yet to be documented, though logical assumptions can be made in most cases.</p>
+			</div>
 					
 			<h4>Examples</h4>
 
