@@ -207,6 +207,30 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "nullable"
-        ]
-    ]
+        ],
+    ],
+    [
+        "id" => "17",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-1", // start_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "18",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-2", // end_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
 );
