@@ -54,10 +54,8 @@ class ApplicationPdf
             $roleType = Helpers::getKindName('Part', $kind);
             $roleName = ($baseClass == 'Person') ? $role->first_name . ' ' . $role->last_name : $role->business_name;
 
-            if (self::$loan_kind == 'Individual') {
+            if ($loanType == 'Individual') {
                $pdfData['Key People'][] = $roleType . ' - ' .$role->first_name . ' '. $role->last_name;
-            }else{
-               $pdfData['Business Structure'] = []; //* TODO
             }
 
             //* add other details here, please create methods inside the trait

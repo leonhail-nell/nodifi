@@ -336,22 +336,7 @@ trait AppPDF
         ];
     }
 
-    public static function getRoleDetailedInfoToMap()
-    {
-        return [
-            'first_name',
-            'middle_name',
-            'last_name',
-            'date_of_birth',
-            'mobile_phone',
-            'other_phone',
-            'email',
-            'gender',
-            'marital_status',
-            'number_of_dependants',
-            'age_of_dependants'
-        ];
-    }
+  
 
     public static function formatLabel($field)
     {
@@ -399,39 +384,47 @@ trait AppPDF
     public static function getBusinessStructure($parts)
     {
         $busArr = $busArr = $childArr = $parentArr = [];
+
         foreach ($parts as $key => $part) {
 
-            $partKind = Helpers::getKindName('Part', $part->kind->id);
+            if (!empty($part->kind)) {
 
-            if ($part->parent->type == 'loans') {
+                $partKind = Helpers::getKindName('Part', $part->kind->id);
 
-                list($mostParentKind, $mostParentName) = self::getPartNameAndKind($part->child);
+                if ($part->parent->type == 'loans') {
 
-                $parentArr[$partKind.' - '. $mostParentName] = [];
+                    list($mostParentKind, $mostParentName) = self::getPartNameAndKind($part->child);
 
-                $mostParentArr = [
-                    'Part' => $partKind . ' - ' . $mostParentName,
-                    'Resource' => $mostParentName.' - '. $mostParentKind . ' ID: ' . $part->child->id
-                ];
+                    $parentArr[$partKind.' - '. $mostParentName] = [];
 
-            }
-
-            if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
-
-                list($childKind, $childName) = self::getPartNameAndKind($part->child);
-
-                list($parentKind, $parentName) = self::getPartNameAndKind($part->parent);
-
-                $childArr[$parentKind.' - '.$parentName]['Row'] = [
-                    'Part' => $partKind . ' - ' . $parentName,
-                    'Resource' => $parentName.' - '. $parentKind . ' ID: ' . $part->parent->id
-                ];
-
-                $childArr[$parentKind.' - '.$parentName]['Children'][] =
-                    [
-                    'Part' => $partKind.' - '.$childName,
-                    'Resource' => $childName .' - '. $childKind .' ID: '. $part->child->id
+                    $mostParentArr = [
+                        'Part' => $partKind . ' - ' . $mostParentName,
+                        'Resource' => $mostParentName.' - '. $mostParentKind . ' ID: ' . $part->child->id
                     ];
+
+                }
+
+                if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
+
+                    list($childKind, $childName) = self::getPartNameAndKind($part->child);
+
+                    list($parentKind, $parentName) = self::getPartNameAndKind($part->parent);
+
+                    $childArr[$parentKind.' - '.$parentName]['Row'] = [
+                        'Part' => $partKind . ' - ' . $parentName,
+                        'Resource' => $parentName.' - '. $parentKind . ' ID: ' . $part->parent->id
+                    ];
+
+                    $childArr[$parentKind.' - '.$parentName]['Children'][$partKind . ' - ' . $childName][] =
+                        [
+                            'Row' => [
+                                'Part' => $partKind . ' - ' . $childName,
+                                'Resource' => $childName . ' - ' . $childKind . ' ID: ' . $part->child->id
+                            ]
+                          
+                        ];
+
+                }
 
             }
 
@@ -576,6 +569,47 @@ trait AppPDF
         // abort(400, 'Reference/s for this application is non-existent.');
     }
 
+    public static function getRoleDetailedInfoToMap()
+    {
+        return [
+
+            'Personal' => [
+                'first_name' => 'string',
+                'middle_name' => 'string',
+                'last_name' => 'string',
+                'date_of_birth' => 'date',
+                'mobile_phone' => 'string',
+                'other_phone' => 'string',
+                'email' => 'string',
+                'gender' => 'string',
+                'marital_status' => 'string',
+                'number_of_dependants' => 'string',
+                'age_of_dependants' => 'string',
+            ],
+            'Identification' => [
+                'drivers_licence_state' => 'string',
+                'drivers_licence_number' => 'string',
+                'drivers_licence_card_number' => 'string',
+                'drivers_licence_expiry' => 'date',
+                'medicare_number' => 'string',
+                'primary_country_of_citizenship'=> 'string',
+                'secondary_country_of_citizenship' => 'string',
+                'visa' => 'string',
+                'visa_expiry_date' => 'date',
+                'visa_expiry_date'=> 'date',
+            ],
+            'Credit History' => [
+                'credit_status'=> 'string',
+                'previous_bankrupt' => 'string',
+                'bankruptcy_status' => 'string',
+                'bankruptcy_declared_date' => 'date',
+                'bankruptcy_discharged_date' => 'date',
+            ]
+
+        ];
+    }
+
+
     public static function getRoleData($role, $roleName, $application)
     {
         $dataArr = [];
@@ -587,53 +621,29 @@ trait AppPDF
 
             $fields = self::getRoleDetailedInfoToMap();
 
-            foreach ($fields as $key => $field) {
+            $labels = array_keys($fields);
 
-                $data[self::formatLabel($field)] = $role->$field;
+            $val = null;
 
-                if (is_numeric($role->$field)) {
-                    $data[self::formatLabel($field)] = self::formatMoney($role->$field);
+            foreach ($labels as $key => $lb) {
+
+                foreach ($fields[$lb] as $key => $field) {
+
+                    $val = $role->$key;
+
+                    if ($field == 'date') {
+                        $val = self::formatDate($role->$key);
+                    }
+
+                    if ($field == 'money') {
+                        $val = self::formatMoney($role->$key);
+                    }
+
+
+                    $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
                 }
-            }
 
-            $dataArr['Detailed Information'] =
-            [
-                'Personal' =>
-                [
-                    'First Name' => $role->first_name,
-                    'Middle Name' => $role->middle_name ?? null,
-                    'Last Name' => $role->last_name,
-                    'Date of Birth' => self::formatDate($role->date_of_birth),
-                    'Mobile Number' => $role->mobile_phone,
-                    'Other Phone' => $role->other_phone ?? null,
-                    'Email Address' => $role->email,
-                    'Gender' => $role->gender,
-                    'Marital Status' => $role->marital_status,
-                    'Number of Dependants' => $role->number_of_dependants,
-                    'Age of Dependants' => $role->age_of_dependants ?? null
-                ],
-                'Identification' =>
-                [
-                    'Drivers Licence State' => $role->drivers_licence_state,
-                    'Drivers Licence Number' => $role->drivers_licence_number,
-                    'Licence Card Number' => $role->drivers_licence_card_number ?? null,
-                    'Expiry Date' => self::formatDate($role->drivers_licence_expiry),
-                    'Medicare Card Number' => $role->medicare_number,
-                    'Position on Card' => null, // * to be advised
-                    'Primary Country of Citizenship' => $role->primary_country_of_citizenship,
-                    'Secondary Country of Citizenship' => $role->secondary_country_of_citizenship ?? null,
-                    'Visa Number' => $role->visa ?? null,
-                    'Visa Expiry' => $role->visa_expiry_date ?? null
-                ],
-                'Credit History' =>
-                [
-                    'Credit File Status' => $role->credit_status,
-                    'Previously Bankrupt?' => $role->previous_bankrupt,
-                    'Bankruptcy Status' => $role->bankruptcy_status ?? null,
-                    'Bankruptcy Declared' => self::formatDate($role->bankruptcy_declared_date) ?? null,
-                    'Bankruptcy Discharged' => self::formatDate($role->bankruptcy_discharged_date) ?? null,
-                ]
-            ];
+            }
 
             $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
 
