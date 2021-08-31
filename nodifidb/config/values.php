@@ -662,6 +662,7 @@ return [
         'Yellow Goods',
         'Other Equipment'
     ],
+/*
     'sub_asset_types' => [
         'Boat (Moared)',
         'Boat (Trailered)',
@@ -690,8 +691,10 @@ return [
         'POS Systems',
         'Solar Equipment'
     ],
+*/
     
-    // these are the same values as the sub_asset_types, but they have been organised under their respective asset types
+    // these are the same values as the commented out sub_asset_types, but they have been organised under their respective asset types. 
+    // This was altered to support the quote service page which needs to define the conditional logic around assets and sub-assets 
     
     'heavy_vehicle_sub_asset_types' => [
         'Bus',
@@ -728,4 +731,5 @@ return [
         'Motorbike (Road Registered)',
         'Motorhome',
 	],
+
 ];

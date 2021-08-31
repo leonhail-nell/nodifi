@@ -76,6 +76,9 @@
     .btn.btn-danger:hover {
         background: #fd5457;
     }
+    .alert {
+	    padding: 20px; 
+    }
 	.version {
 		display: inline-block;
 		font-size: 14px;

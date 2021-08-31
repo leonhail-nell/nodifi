@@ -67,9 +67,23 @@
 				</table>
 			</div>
 			
-			<h4 id="service-payload-attributes">Route Service Attributes</h4>
+			<h4 id="service-payload-attributes">Attributes</h4>
 			
-			<p>When the quote is run via the route service ( <code>run/quote</code> ) the request body must contain a payload of quote settings.</p>
+			<p class="mb-3">When the quote is run via the route service ( <code>run/quote</code> ) the request body must contain a payload of quote settings.</p>
+			
+			<p class="mb-3">The quote settings are represented as attributes and fall under 3 categories</p>
+			<ul class="mb-6">
+				<li><a href="#required-attributes" target="_self">Required Attributes</a> - must be defined in request payload.</li>
+				<li><a href="#conditionally-required-attributes" target="_self">Conditionally Required Attributes</a> - must be defined in request payload when conditions are met and should not be defined in request payload when conditions are not met. Conditions are respective to each conditional attribute.</li>
+				<li><a href="#optional-attributes" target="_self">Optional Attributes</a> - Not required to be defined in request payload.</li>
+			</ul>
+			
+			<div class="alert alert-primary" role="alert">
+			<h4>Quote Accuracy</h4>
+			<p class="mb-0">While the <a href="#optional-attributes" target="_self">Optional Attributes</a> are not required, including them in the payload will increase the accuracy of the quote.</p>
+			</div>
+			
+			<p>The attributes for each category are detailed below.</p>
 			
 			<div class="table-responsive mb-5">
 				<table class="table table-striped table-sm v-align-top">
@@ -81,8 +95,11 @@
 						</tr>
 					</thead>
 					<tbody>
+						
+						<!-- Required Attributes -->
+						
 						<tr>
-							<td colspan="3" class="resource-table-subhead bg-dark">Required Attributes</td>
+							<td colspan="3" class="resource-table-subhead bg-dark" id="required-attributes">Required Attributes</td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>loan-product</code></span></td>
@@ -189,16 +206,59 @@
 								
 									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.asset_types')])
 									
+									Note: The <code>sub-asset-type</code> field is conditional on this field's value. See <a href="#conditionally-required-attributes" target="_self">Conditionally Required Attributes</a> for details.
 								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>vendor-type</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">
+									Vendor type for the primary purchase on the application. 
+									<br>
+									Accepted values are: 
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.sale_types')])
+									
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>vehicle-condition</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">
+									Vehicle condition for the primary purchase on the application. 
+									<br>
+									Accepted values are: 
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.conditions')])
+									
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>vehicle-year</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description">
+									Year of manufacture for the primary purchase on the application (YYYY).
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>requested-broker-fee</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td>
+								<span class="resource-description">Requested broker fee ($).</span>
 							</td>
 						</tr>
 						
 						
 						
-						<! -- Conditionally Required Attributes -->
+						
+						<!-- Conditionally Required Attributes -->
 						
 						<tr>
-							<td colspan="3" class="resource-table-subhead bg-dark">Conditionally Required Attributes</td>
+							<td colspan="3" class="resource-table-subhead bg-dark" id="conditionally-required-attributes" >Conditionally Required Attributes</td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>business-income-verification-method</code></span></td>
@@ -217,7 +277,7 @@
 							</td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>asset-sub-type</code></span></td>
+							<td><span class="resource-attribute"><code>sub-asset-type</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">
 									Asset sub-categorisation for the primary purchase on the application.
@@ -251,24 +311,142 @@
 								</span>
 							</td>
 						</tr>
-						
-						<! -- Optional Attributes -->
-						
 						<tr>
-							<td colspan="3" class="resource-table-subhead bg-dark">Optional Attributes</td>
+							<td><span class="resource-attribute"><code>requested-writing-rate</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td>
+								<span class="resource-description">Requested writing rate (%).</span>
+								<br>
+								Required if <code>loan-product == "Commercial Asset"</code>
+							</td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>aaa-bbb</code></span></td>
-							<td><span class="resource-value"><code>enum</code></span></td>
-							<td><span class="resource-description">aaaa</td>
+							<td><span class="resource-attribute"><code>customer-discount-rate</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td>
+								<span class="resource-description">Customer discount rate (%).</span>
+								<br>
+								Required if <code>loan-product == "Consumer Asset"</code>
+							</td>
+						</tr>
+						
+						<!-- Optional Attributes -->
+						
+						<tr>
+							<td colspan="3" class="resource-table-subhead bg-dark" id="optional-attributes">Optional Attributes</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>nvic</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">NVIC for the primary purchase on the application.</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>trade-low</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">Trade low value for the primary purchase on the application ($).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>trade-value</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">Trade value for the primary purchase on the application ($).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>retail-value</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">Retail value for the primary purchase on the application ($).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>dealer-retail</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">Dealer retail value for the primary purchase on the application ($).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>vehicle-rrp</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">Recommended retail price for the primary purchase on the application ($).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>term-current-employment</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description">The duration of current employment for the primary person on the application (months).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>previous-bankrupt</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td>
+								<span class="resource-description">The previous bankruptcy status for the primary person on the application e.g. has the person ever been bankrupt?
+									<br>
+									Accepted values are: 
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.boolean')])
+								</span> 
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>abn-registered-term</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td>
+								<span class="resource-description">The duration that the primary business on the application has had a registered abn (months).
+									<br>
+									Note: this will only affect the quote if <code>loan-product == "Commercial Asset"</code>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>gst-registered-term</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td>
+								<span class="resource-description">The duration that the primary business on the application has been registered fo GST (months).
+									<br>
+									Note: this will only affect the quote if <code>loan-product == "Commercial Asset"</code>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>gap-between-jobs</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description">The duration between current employment and previous employment for the primary person on the application (weeks).</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>deposit</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">The deposit on the primary purchase on the application ($).</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>vehicle-purchase-price</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">The purchase price of the primary purchase on the application ($).</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>payout-amount</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">The payout amount of the primary purchase on the application ($).</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>trade-in-amount</code></span></td>
+							<td><span class="resource-value"><code>float</code></span></td>
+							<td><span class="resource-description">The trade-in amount of the primary purchase on the application ($).</span></td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>term-previous-employment</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description">The duration of previous employment for the primary person on the application (months).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>term-current-residential</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description">The duration of occupancy at the current address for the primary person on the application (months).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>term-previous-residential</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description">The duration of occupancy at the previous address for the primary person on the application (months).</td>
 						</tr>
 						
 						
 					</tbody>
 				</table>
 			</div>
-						
-employment-type
+					
 			<h4>Examples</h4>
 
 			<div class="example" id="example-post">
