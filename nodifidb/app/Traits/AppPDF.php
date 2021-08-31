@@ -100,9 +100,9 @@ trait AppPDF
         $array = $livingArr = array();
         $combined = 0;
 
-        if (empty($expenses)) 
+        if (empty($expenses))
             return [];
-        
+
         foreach ($expenses as $key => $expense) {
 
             $owners = self::getOwners($expense);
@@ -336,7 +336,7 @@ trait AppPDF
         ];
     }
 
-  
+
 
     public static function formatLabel($field)
     {
@@ -415,13 +415,13 @@ trait AppPDF
                         'Resource' => $parentName.' - '. $parentKind . ' ID: ' . $part->parent->id
                     ];
 
-                    $childArr[$parentKind.' - '.$parentName]['Children'][$partKind . ' - ' . $childName][] =
+                    $childArr[$parentKind.' - '.$parentName]['Children'][][$partKind . ' - ' . $childName] =
                         [
                             'Row' => [
                                 'Part' => $partKind . ' - ' . $childName,
                                 'Resource' => $childName . ' - ' . $childKind . ' ID: ' . $part->child->id
                             ]
-                          
+
                         ];
 
                 }

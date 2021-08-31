@@ -34,53 +34,57 @@ class ApplicationPdf
 
       $roles = self::getRoles($application);
 
-      if ($loanType != 'Individual') {
-         $pdfData['Business Structure'] = self::getBusinessStructure($parts);
-      }
-
-      // * Get details per role
-
-      foreach ($roles as $key => $role) {
-
-         $parentPart = $role->parentParts->first();
-
-         // * Check if role has related parent parts
-
-         if ($parentPart) {
-
-            $kind = $parentPart->kind->id;
-            $className = get_class($role);
-            $baseClass = class_basename($className);
-            $roleType = Helpers::getKindName('Part', $kind);
-            $roleName = ($baseClass == 'Person') ? $role->first_name . ' ' . $role->last_name : $role->business_name;
-
-            if ($loanType == 'Individual') {
-               $pdfData['Key People'][] = $roleType . ' - ' .$role->first_name . ' '. $role->last_name;
-            }
-
-            //* add other details here, please create methods inside the trait
-            $pdfData['Applicants'][][$roleName] = self::getRoleData($role, $roleName, $application);
+      if ($roles) {
+         if ($loanType != 'Individual') {
+            $pdfData['Business Structure'] = self::getBusinessStructure($parts);
          }
 
+         // * Get details per role
+
+         foreach ($roles as $key => $role) {
+
+            $parentPart = $role->parentParts->first();
+
+            // * Check if role has related parent parts
+
+            if ($parentPart) {
+
+               $kind = $parentPart->kind->id;
+               $className = get_class($role);
+               $baseClass = class_basename($className);
+               $roleType = Helpers::getKindName('Part', $kind);
+               $roleName = ($baseClass == 'Person') ? $role->first_name . ' ' . $role->last_name : $role->business_name;
+
+               if ($loanType == 'Individual') {
+                  $pdfData['Key People'][] = $roleType . ' - ' .$role->first_name . ' '. $role->last_name;
+               }
+
+               //* add other details here, please create methods inside the trait
+               $pdfData['Applicants'][][$roleName] = self::getRoleData($role, $roleName, $application);
+            }
+
+         }
+
+         // * Combination pdf data
+
+         $assets = $application->assets;
+         $liabilities = $application->liabilities;
+         $expenses = $application->expenses;
+
+         list($pdfData['Assets']['Data'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
+
+         list($pdfData['Liabilities']['Data'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
+
+         list($pdfData['General Expenses']['Data'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
+
+         // * Temporary return the data
+         return [
+            'status' => 200,
+            'data'   => $pdfData
+         ];
+      } else {
+         abort(400, "Roles are required.");
       }
-
-      // * Combination pdf data
-
-      $assets = $application->assets;
-      $liabilities = $application->liabilities;
-      $expenses = $application->expenses;
-
-      list($pdfData['Assets']['Data'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
-
-      list($pdfData['Liabilities']['Data'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
-
-      list($pdfData['General Expenses']['Data'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
-
-      // * Temporary return the data
-      return [
-         'status' => 200,
-         'data'   => $pdfData
-      ];
 
    }
 }
