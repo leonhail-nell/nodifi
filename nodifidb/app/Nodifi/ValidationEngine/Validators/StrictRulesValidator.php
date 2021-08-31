@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Support\Str;
 
 // * General Strict Validations
 
@@ -63,8 +64,10 @@ class StrictRulesValidator extends Validator
             }
 
             if ( !$this->passed ) {
+
                 $relResourceType = Resources::getClass($type, true);
-                $this->message = "Relationship Error: Resource [$relResourceType] is already related."; break;
+                $resourceType = Str::afterLast($resourceType, "\\");
+                $this->message = "Relationship Error: $relResourceType is already related to a $resourceType."; break;
             }
         }
     }
