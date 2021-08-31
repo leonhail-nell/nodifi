@@ -72,7 +72,7 @@
 			<p>When the quote is run via the route service ( <code>run/quote</code> ) the request body must contain a payload of quote settings.</p>
 			
 			<div class="table-responsive mb-5">
-				<table class="table table-striped table-sm">
+				<table class="table table-striped table-sm v-align-top">
 					<thead>
 						<tr>
 							<th>Attribute</th>
@@ -82,7 +82,7 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td colspan="3"><span class="resource-table-subhead">Required Attributes</span></td>
+							<td colspan="3" class="resource-table-subhead bg-dark">Required Attributes</td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>loan-product</code></span></td>
@@ -137,7 +137,7 @@
 							<td><span class="resource-attribute"><code>payment-terms</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">
-								Residential status of the primary person on the loan.
+								Residential status of the primary person on the application.
 								<br>
 								Accepted values are: 
 								
@@ -149,7 +149,10 @@
 						<tr>
 							<td><span class="resource-attribute"><code>employment-type</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Employment types of the primary person on the loan. Accepted values are: 
+							<td><span class="resource-description">
+									Employment type for the primary person on the application.
+									<br>
+									Accepted values are: 
 								
 									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.employment_job_statuses')])
 									
@@ -159,18 +162,43 @@
 						<tr>
 							<td><span class="resource-attribute"><code>credit-history</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">Credit history categorisation. Accepted values are: 
+							<td><span class="resource-description">
+									Credit history categorisation for the primary person on the application. 
+									<br>
+									Accepted values are: 
 								
 									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.credit_statuses')])
 									
 								</span>
 							</td>
 						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>comprehensive-credit-score</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description">Credit score for the primary person on the application.
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>asset-type</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">
+									Asset categorisation for the primary purchase on the application.
+									<br>
+									Accepted values are: 
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.asset_types')])
+									
+								</span>
+							</td>
+						</tr>
+						
+						
 						
 						<! -- Conditionally Required Attributes -->
 						
 						<tr>
-							<td colspan="3"><span class="resource-table-subhead">Conditionally Required Attributes</span></td>
+							<td colspan="3" class="resource-table-subhead bg-dark">Conditionally Required Attributes</td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>business-income-verification-method</code></span></td>
@@ -188,11 +216,46 @@
 								</span>
 							</td>
 						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>asset-sub-type</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">
+									Asset sub-categorisation for the primary purchase on the application.
+									<br>
+									
+									Required if <code>asset-type == "Heavy Vehicle"</code> 
+									<br>
+									Accepted values are: 
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.heavy_vehicle_sub_asset_types')])
+									
+									Required if <code>asset-type == "Agricultural Machinery"</code> 
+									<br>
+									Accepted values are: 
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.agricultural_machinery_sub_asset_types')])
+									
+									Required if <code>asset-type == "Yellow Goods"</code> 
+									<br>
+									Accepted values are: 
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.yellow_goods_sub_asset_types')])
+									
+									Required if <code>asset-type == "Other Equipment"</code> 
+									<br>
+									Accepted values are: 
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.other_equipment_sub_asset_types')])
+									
+									Required if <code>asset-type == "Leisure Goods"</code> 
+									<br>
+									Accepted values are: 
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.leisure_goods_sub_asset_types')])
+									
+								</span>
+							</td>
+						</tr>
 						
 						<! -- Optional Attributes -->
 						
 						<tr>
-							<td colspan="3"><span class="resource-table-subhead">Optional Attributes</span></td>
+							<td colspan="3" class="resource-table-subhead bg-dark">Optional Attributes</td>
 						</tr>
 						<tr>
 							<td><span class="resource-attribute"><code>aaa-bbb</code></span></td>

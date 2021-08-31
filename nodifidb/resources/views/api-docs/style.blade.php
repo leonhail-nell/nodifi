@@ -92,6 +92,7 @@
 		background-color: #f6f8fb !important;
 	}
 	.bg-dark {
+		color: #fff;
 		background-color: #201547 !important;
 	}
 	.bg-light a {
@@ -191,6 +192,12 @@
 		padding: 10px 10px 10px 20px;
 		vertical-align: middle;
 	}
+	.table.v-align-top {
+		vertical-align: top;
+	}
+	.table.v-align-top tr td {
+		vertical-align: top;
+	}
 	.section ul {
 		margin-bottom: 30px;
 	}
@@ -240,15 +247,30 @@
 	.resource-table-subhead {
 		font-weight: bold;
 	}
+
+		
 	.resource-description ul {
-		/*
 		list-style: none;
+		margin: 10px 10px 10px 0px;
 		padding-left: 0;
-		*/
-		margin-bottom: 0;
+		display: block;
 	}
 	.resource-description ul li {
-		margin-bottom: 0;
+		width: auto;
+		background: rgb(227 231 239 / 25%);
+		padding: 4px 12px;
+		margin: 0;
+	}
+	.resource-description ul li:nth-child(odd) {
+		background: rgb(199 207 222 / 25%);
+	}
+	.resource-description ul li:first-child {
+		border-top-left-radius: 6px;
+		border-top-right-radius: 6px;
+	}
+	.resource-description ul li:last-child {
+		border-bottom-left-radius: 6px;
+		border-bottom-right-radius: 6px;
 	}
 
 </style>

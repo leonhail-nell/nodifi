@@ -689,5 +689,43 @@ return [
         'Other (Not Listed)',
         'POS Systems',
         'Solar Equipment'
-    ]
+    ],
+    
+    // these are the same values as the sub_asset_types, but they have been organised under their respective asset types
+    
+    'heavy_vehicle_sub_asset_types' => [
+        'Bus',
+        'Crane',
+        'Prime Mover',
+        'Rigid Truck (> 4.5t)',
+        'Trailer (Truck)'
+	],
+    'agricultural_machinery_sub_asset_types' => [
+        'Agricultural Machinery',
+	],
+    'yellow_goods_sub_asset_types' => [
+        'Yellow Goods',
+	],
+    'other_equipment_sub_asset_types' => [
+        'Computer Hardware',
+        'Industrial Plant (Lathes etc)',
+        'Material Handling (Fork Lifts etc)',
+        'Medical Equipment',
+        'Office Equipment (Copiers etc)',
+        'Other (Not Listed)',
+        'POS Systems',
+        'Solar Equipment'
+	],
+    'leisure_goods_sub_asset_types' => [
+	    'Boat (Moared)',
+        'Boat (Trailered)',
+        'Camper Trailer',
+        'Caravan',
+        'Horse Float',
+        'Jetski',
+        'Light Trailer',
+        'Marine Engine',
+        'Motorbike (Road Registered)',
+        'Motorhome',
+	],
 ];
