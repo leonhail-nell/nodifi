@@ -1153,4 +1153,16 @@ return array(
             "rule" => "sometimes",
         ]
     ],
+    [
+        "id" => "76",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "13-5", // end_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
 );
