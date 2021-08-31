@@ -36,7 +36,7 @@ trait AppPDF
             foreach ($businesses as $key => $business) {
 
                 if (!empty($business->kind)) {
-                    $busArr[] = $business->business_name;
+                    $busArr[] = $business->business_legal_name;
                 }
             }
         }
@@ -95,6 +95,10 @@ trait AppPDF
     {
         $array = $livingArr = array();
         $combined = 0;
+
+        if (empty($expenses)) 
+            return [];
+        
         foreach ($expenses as $key => $expense) {
 
             $owners = self::getOwners($expense);
@@ -359,7 +363,7 @@ trait AppPDF
             return $person->first_name . ' - ' . $person->last_name;
         } else { // * business primary applicant type
             $business = $application->primaryBusiness();
-            return $business->business_name; // * is this business name or trading name?
+            return $business->business_legal_name;
         }
     }
 
@@ -564,7 +568,7 @@ trait AppPDF
             return array_filter($references_pdf);
         }
 
-        abort(400, 'Reference/s for this application is non-existent.');
+        // abort(400, 'Reference/s for this application is non-existent.');
     }
 
     public static function getRoleData($role, $roleName, $application)
