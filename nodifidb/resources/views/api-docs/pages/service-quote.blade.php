@@ -482,6 +482,12 @@
 							</tr>
 						</thead>
 						<tbody>
+							
+							<!-- Businesses -->
+							
+							<tr>
+								<td colspan="5" class="resource-table-subhead bg-dark" id="fam-mapping-businesses">Businesses</td>
+							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>businesses</code></span></td>
 								<td><span class="resource-fam-record"><code>primary-business</code></span></td>
@@ -528,6 +534,12 @@ return days / 365 * 12
 </code></pre>
 									</span>
 								</td>
+							</tr>
+							
+							<!-- Incomes -->
+							
+							<tr>
+								<td colspan="5" class="resource-table-subhead bg-dark" id="fam-mapping-incomes">Incomes</td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
@@ -593,6 +605,12 @@ if (x.start-date != null && x.end-date != null) {
 									</span>
 								</td>
 							</tr>
+							
+							<!-- Loans -->
+							
+							<tr>
+								<td colspan="5" class="resource-table-subhead bg-dark" id="fam-mapping-loans">Loans</td>
+							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>loans</code></span></td>
 								<td><span class="resource-fam-record"><code>loan</code></span></td>
@@ -644,6 +662,12 @@ if (x.start-date != null && x.end-date != null) {
 								<td><span class="resource-fam-field"><code>customer-discount-rate</code></span></td>
 								<td><span class="resource-quote-attribute"><code>customer-discount-rate</code></span></td>
 								<td><span class="resource-description"></span></td>
+							</tr>
+							
+							<!-- Occupancies -->
+							
+							<tr>
+								<td colspan="5" class="resource-table-subhead bg-dark" id="fam-mapping-occupancies">Occupancies</td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
@@ -702,6 +726,12 @@ if (x.start-date != null && x.end-date != null) {
 									</span>
 								</td>
 							</tr>
+							
+							<!-- People -->
+							
+							<tr>
+								<td colspan="5" class="resource-table-subhead bg-dark" id="fam-mapping-people">People</td>
+							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>people</code></span></td>
 								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
@@ -756,6 +786,12 @@ return days / 365
 								<td><span class="resource-fam-field"><code>previous-bankrupt</code></span></td>
 								<td><span class="resource-quote-attribute"><code>previous-bankrupt</code></span></td>
 								<td><span class="resource-description"></span></td>
+							</tr>
+							
+							<!-- Purchases -->
+							
+							<tr>
+								<td colspan="5" class="resource-table-subhead bg-dark" id="fam-mapping-businesses">Purchases</td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
