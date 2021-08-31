@@ -68,4 +68,52 @@ return array(
             "rule" => "date_format:Y-m-d",
         ],
     ],
+    [
+        "id" => "6",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "37-1", // settlement_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable",
+        ],
+    ],
+    [
+        "id" => "7",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "37-2", // application_created_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable",
+        ],
+    ],
+    [
+        "id" => "8",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "37-3", // approval_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable",
+        ],
+    ],
+    [
+        "id" => "9",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "37-4", // closed_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable",
+        ],
+    ],
 );
