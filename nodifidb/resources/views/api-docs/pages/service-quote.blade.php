@@ -75,7 +75,7 @@
 			<ul class="mb-6">
 				<li><a href="#required-attributes" target="_self">Required Attributes</a> - must be defined in request payload.</li>
 				<li><a href="#conditionally-required-attributes" target="_self">Conditionally Required Attributes</a> - must be defined in request payload when conditions are met and should not be defined in request payload when conditions are not met. Conditions are respective to each conditional attribute.</li>
-				<li><a href="#optional-attributes" target="_self">Optional Attributes</a> - Not required to be defined in request payload.</li>
+				<li><a href="#optional-attributes" target="_self">Optional Attributes</a> - not required to be defined in request payload.</li>
 			</ul>
 			
 			<div class="alert alert-primary" role="alert">
@@ -190,9 +190,9 @@
 							</td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>comprehensive-credit-score</code></span></td>
+							<td><span class="resource-attribute"><code>credit-score-range</code></span></td>
 							<td><span class="resource-value"><code>integer</code></span></td>
-							<td><span class="resource-description">Credit score for the primary person on the application.
+							<td><span class="resource-description">The comprehensive credit score for the primary person on the application.
 								</span>
 							</td>
 						</tr>
@@ -440,6 +440,16 @@
 							<td><span class="resource-attribute"><code>term-previous-residential</code></span></td>
 							<td><span class="resource-value"><code>integer</code></span></td>
 							<td><span class="resource-description">The duration of occupancy at the previous address for the primary person on the application (months).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>client-age</code></span></td>
+							<td><span class="resource-value"><code>integer</code></span></td>
+							<td><span class="resource-description">The age of the primary person on the application (years).</td>
+						</tr>
+						<tr>
+							<td><span class="resource-attribute"><code>date-of-birth</code></span></td>
+							<td><span class="resource-value"><code>date</code></span></td>
+							<td><span class="resource-description">The date of birth of the primary person on the application (YYYY-MM-DD).</td>
 						</tr>
 						
 						
