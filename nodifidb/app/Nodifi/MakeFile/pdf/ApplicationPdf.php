@@ -21,17 +21,16 @@ class ApplicationPdf
       $parts = $application->parts;
       $loan = $application->loan;
       $loanType = Helpers::getKindName('Loan', $loan->kind->id);
-      $calculation = $application->calculation;
 
-      $primaryApplicant = self::getPrimnaryApplicant($calculation);
+      $primaryApplicant = self::getPrimaryApplicant($application);
 
-      $pdfData['Finance Application'] = 'Application ID: ' . '#000' . $application->id . ' - ' .  $primaryApplicant;
+      $pdfData['Finance Application'] = 'Application ID: ' . sprintf('%08d', $application->id) . ' - ' .  $primaryApplicant;
 
-      $pdfData['Loan Requirements'] = []; //* TODO
+      $pdfData['Loan Requirements'] = self::getLoanData($application);
 
-      $pdfData['Purchases'] = []; //* TODO
+      $pdfData['Purchases'] = self::getPurchasesData($application);
 
-      $pdfData['Application References'] = []; //* TODO
+      $pdfData['Application References'] = self::getReferencesData($application);
 
       $roles = self::getRoles($application);
 
@@ -55,25 +54,20 @@ class ApplicationPdf
             $roleType = Helpers::getKindName('Part', $kind);
             $roleName = ($baseClass == 'Person') ? $role->first_name . ' ' . $role->last_name : $role->business_name;
 
-            if ($loanType == 'Individual') {
-               $pdfData['Key People'][] = $roleType . ' ' .$role->first_name . ' '. $role->last_name;
+            if (self::$loan_kind == 'Individual') {
+               $pdfData['Key People'][] = $roleType . ' - ' .$role->first_name . ' '. $role->last_name;
+            }else{
+               $pdfData['Business Structure'] = []; //* TODO
             }
 
-            $pdfData['Applicants'][$roleName]['Role Type'] = $roleType;
-
             //* add other details here, please create methods inside the trait
-            $pdfData['Applicants'][$roleName]['Detailed Informnation'] = []; //* TODO
-
-            $pdfData['Applicants'][$roleName]['Address History'] = []; //* TODO
-
-            $pdfData['Applicants'][$roleName]['Incomes'] = self::getIncomes($role, $roleName);
-            
+            $pdfData['Applicants'][][$roleName] = self::getRoleData($role, $roleName, $application);
          }
 
       }
 
       // * Combination pdf data
-      
+
       $assets = $application->assets;
       $liabilities = $application->liabilities;
       $expenses = $application->expenses;
@@ -83,7 +77,7 @@ class ApplicationPdf
       list($pdfData['Liabilities']['Data'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
 
       list($pdfData['General Expenses']['Data'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
-      
+
       // * Temporary return the data
       return [
          'status' => 200,

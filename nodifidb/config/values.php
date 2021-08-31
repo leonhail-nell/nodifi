@@ -370,6 +370,8 @@ return [
         'Travel',
         'Illness',
         'Prison',
+        'Unpaid Maternity Leave',
+        'Other Reason'
     ],
     'income_verification_methods' => [
         'Full Documentation',
