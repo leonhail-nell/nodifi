@@ -403,14 +403,14 @@ trait AppPDF
                 list($mostParentKind, $mostParentName) = self::getPartNameAndKind($part->child);
 
                 $parentArr[$partKind.' - '. $mostParentName] = [];
-                
+
                 $mostParentArr = [
                     'Part' => $partKind . ' - ' . $mostParentName,
                     'Resource' => $mostParentName.' - '. $mostParentKind . ' ID: ' . $part->child->id
                 ];
 
             }
-            
+
             if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
 
                 list($childKind, $childName) = self::getPartNameAndKind($part->child);
@@ -422,7 +422,7 @@ trait AppPDF
                     'Resource' => $parentName.' - '. $parentKind . ' ID: ' . $part->parent->id
                 ];
 
-                $childArr[$parentKind.' - '.$parentName]['Children'][] = 
+                $childArr[$parentKind.' - '.$parentName]['Children'][] =
                     [
                     'Part' => $partKind.' - '.$childName,
                     'Resource' => $childName .' - '. $childKind .' ID: '. $part->child->id
@@ -445,7 +445,7 @@ trait AppPDF
 
             $x++;
         }
-        
+
         return $busArr;
 
     }
@@ -630,7 +630,7 @@ trait AppPDF
                 ]
             ];
 
-            $dataArr['Address History'] = self::getAddressHistoryOfRole($role, $application);
+            $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
 
             $dataArr['Incomes'] = self::getIncomes($role, $roleName, $application);
 
@@ -640,13 +640,11 @@ trait AppPDF
 
     }
 
-    public static function getAddressHistoryOfRole($role, $application)
+    public static function getAddressHistoryOfRole($role)
     {
         $addressArr = [];
 
-        $primary_applicant_type = $application->primaryApplicantType();
-
-        if ($primary_applicant_type === 'people') {
+        if ($role instanceof \App\Models\Application\Person) {
             $occupancies = $role->occupancies()
                                 ->orderBy('start_date','desc')->get();
 
@@ -662,7 +660,7 @@ trait AppPDF
                     'End' => $occupancy->occupancy_situation === 'Current' ? 'Current Address' : self::formatDate($occupancy->end_date)
                 ];
             }
-        } else { // * primary applicant is business
+        } else { // * is business
             $addresses = $role->addresses()
                                 ->orderBy('created_at','desc')->get();
 
