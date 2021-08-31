@@ -483,220 +483,10 @@
 						</thead>
 						<tbody>
 							<tr>
-								<td><span class="resource-fam-resource"><code>loans</code></span></td>
-								<td><span class="resource-fam-record"><code>loan</code></span></td>
-								<td><span class="resource-fam-field"><code>kind.name</code></span></td>
-								<td><span class="resource-quote-attribute"><code>loan-product</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								
-								{{-- Note: Planned FAM field change to  "requested-required-loan-amount" --}}
-								<td><span class="resource-fam-field"><code>required-loan-amount</code></span></td> 
-								
-								<td><span class="resource-quote-attribute"><code>amount-required</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								
-								{{-- Note: Planned FAM field change  "requested-term-months" --}}
-								<td><span class="resource-fam-field"><code>quoted-term-months</code></span></td>
-								
-								<td><span class="resource-quote-attribute"><code>term-requested</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								
-								{{-- Note: Planned FAM field change  "requested-balloon" --}}
-								<td><span class="resource-fam-field"><code>quoted-balloon</code></span></td>
-								
-								<td><span class="resource-quote-attribute"><code>balloon-requested</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>loans</code></span></td>
-								<td><span class="resource-fam-record"><code>loan</code></span></td>
-								
-								{{-- Note: Planned FAM field change  "requested-payment-terms" --}}
-								<td><span class="resource-fam-field"><code>quoted-payment-terms</code></span></td>
-								
-								<td><span class="resource-quote-attribute"><code>payment-terms</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
-								<td><span class="resource-fam-record"><code>primary-person-current-occupancy</code></span></td>
-								<td><span class="resource-fam-field"><code>residential-status</code></span></td>
-								<td><span class="resource-quote-attribute"><code>residential-status</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
-								<td><span class="resource-fam-record"><code>primary-person-current-income</code></span></td>
-								<td><span class="resource-fam-field"><code>employment-type</code></span></td>
-								<td><span class="resource-quote-attribute"><code>employment-type</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>people</code></span></td>
-								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
-								<td><span class="resource-fam-field"><code>credit-history</code></span></td>
-								<td><span class="resource-quote-attribute"><code>credit-history</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
 								<td><span class="resource-fam-resource"><code>businesses</code></span></td>
 								<td><span class="resource-fam-record"><code>primary-business</code></span></td>
 								<td><span class="resource-fam-field"><code>income-verification-method</code></span></td>
 								<td><span class="resource-quote-attribute"><code>business-income-verification-method</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>people</code></span></td>
-								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
-								<td><span class="resource-fam-field"><code>comprehensive-credit-score</code></span></td>
-								<td><span class="resource-quote-attribute"><code>credit-score-range</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>people</code></span></td>
-								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
-								<td><span class="resource-fam-field"><code>comprehensive-credit-score</code></span></td>
-								<td><span class="resource-quote-attribute"><code>credit-score-range</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field">See description.</span></td>
-								<td><span class="resource-quote-attribute"><code>asset-type</code></span></td>
-								<td>
-									<span class="resource-description">
-										<code>asset-type</code> is mapped from the <code>purchase.kind</code> relationship.
-										<br>
-										Mapping logic:
-<pre><code>
-if (!purchase.kind.children) {
-	// purchase.kind is a lowest-depth-kind
-	return purchase.kind.parent.name 
-} else {
-	return purchase.kind.name 
-}
-</code></pre>
-									</span>
-								</td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field">See description.</span></td>
-								<td><span class="resource-quote-attribute"><code>sub-asset-type</code></span></td>
-								<td>
-									<span class="resource-description">
-										<code>sub-asset-type</code> is mapped from the <code>purchase.kind</code> relationship.
-										<br>
-										Mapping logic:
-<pre><code>
-if (!purchase.kind.children) {
-	// purchase.kind is a lowest-depth-kind
-	return purchase.kind.name 
-} 
-</code></pre>
-									</span>
-								</td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>loans</code></span></td>
-								<td><span class="resource-fam-record"><code>loan</code></span></td>
-								<td><span class="resource-fam-field"><code>sale-type</code></span></td>
-								<td><span class="resource-quote-attribute"><code>vendor-type</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field"><code>condition</code></span></td>
-								<td><span class="resource-quote-attribute"><code>vehicle-condition</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field"><code>year-of-manufacture</code></span></td>
-								<td><span class="resource-quote-attribute"><code>vehicle-year</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field"><code>nvic</code></span></td>
-								<td><span class="resource-quote-attribute"><code>nvic</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>loans</code></span></td>
-								<td><span class="resource-fam-record"><code>loan</code></span></td>
-								<td><span class="resource-fam-field"><code>requested-broker-fee</code></span></td>
-								<td><span class="resource-quote-attribute"><code>requested-broker-fee</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>loans</code></span></td>
-								<td><span class="resource-fam-record"><code>loan</code></span></td>
-								<td><span class="resource-fam-field"><code>requested-broker-fee</code></span></td>
-								<td><span class="resource-quote-attribute"><code>requested-broker-fee</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>loans</code></span></td>
-								<td><span class="resource-fam-record"><code>loan</code></span></td>
-								<td><span class="resource-fam-field"><code>requested-writing-rate</code></span></td>
-								<td><span class="resource-quote-attribute"><code>requested-writing-rate</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>loans</code></span></td>
-								<td><span class="resource-fam-record"><code>loan</code></span></td>
-								<td><span class="resource-fam-field"><code>customer-discount-rate</code></span></td>
-								<td><span class="resource-quote-attribute"><code>customer-discount-rate</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
-								<td><span class="resource-fam-record"><code>primary-person-current-income</code></span></td>
-								<td><span class="resource-fam-field">See description.</span></td>
-								<td><span class="resource-quote-attribute"><code>term-current-employment</code></span></td>
-								<td>
-									<span class="resource-description">
-									<code>term-current-employment</code> mapping prioritises the more accurate dates data if available. Else, it will use the estimated field value.
-									<br>
-									Mapping logic:
-									<br>
-<pre><code>
-x = primary-person-current-income
-if (x.start-date != null && x.end-date != null) {
-	// get days from dates
-	days = x.end-date - x.start-date 
-	// convert days to months
-	return days / 365 * 12
-} else {
-	return x.estimated-term-in-months
-}
-</code></pre>
-									</span>
-								</td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>people</code></span></td>
-								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
-								<td><span class="resource-fam-field"><code>previous-bankrupt</code></span></td>
-								<td><span class="resource-quote-attribute"><code>previous-bankrupt</code></span></td>
 								<td><span class="resource-description"></span></td>
 							</tr>
 							<tr>
@@ -741,37 +531,41 @@ return days / 365 * 12
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-current-income</code></span></td>
+								<td><span class="resource-fam-field"><code>employment-type</code></span></td>
+								<td><span class="resource-quote-attribute"><code>employment-type</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-current-income</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>term-current-employment</code></span></td>
+								<td>
+									<span class="resource-description">
+									<code>term-current-employment</code> mapping prioritises the more accurate dates data if available. Else, it will use the estimated field value.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+x = primary-person-current-income
+if (x.start-date != null && x.end-date != null) {
+	// get days from dates
+	days = x.end-date - x.start-date 
+	// convert days to months
+	return days / 365 * 12
+} else {
+	return x.estimated-term-in-months
+}
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
 								<td><span class="resource-fam-record"><code>primary-person-previous-income</code></span></td>
 								<td><span class="resource-fam-field"><code>estimated-gap-before-in-weeks</code></span></td>
 								<td><span class="resource-quote-attribute"><code>gap-between-jobs</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field"><code>cash-deposit</code></span></td>
-								<td><span class="resource-quote-attribute"><code>deposit</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field"><code>purchase-price</code></span></td>
-								<td><span class="resource-quote-attribute"><code>vehicle-purchase-price</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field"><code>payout-amount</code></span></td>
-								<td><span class="resource-quote-attribute"><code>payout-amount</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
-								<td><span class="resource-fam-record"><code>purchase</code></span></td>
-								<td><span class="resource-fam-field"><code>trade-in-amount</code></span></td>
-								<td><span class="resource-quote-attribute"><code>trade-in-amount</code></span></td>
 								<td><span class="resource-description"></span></td>
 							</tr>
 							<tr>
@@ -798,6 +592,65 @@ if (x.start-date != null && x.end-date != null) {
 </code></pre>
 									</span>
 								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>kind.name</code></span></td>
+								<td><span class="resource-quote-attribute"><code>loan-product</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								
+								{{-- Note: Planned FAM field change  "requested-payment-terms" --}}
+								<td><span class="resource-fam-field"><code>quoted-payment-terms</code></span></td>
+								
+								<td><span class="resource-quote-attribute"><code>payment-terms</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>sale-type</code></span></td>
+								<td><span class="resource-quote-attribute"><code>vendor-type</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-broker-fee</code></span></td>
+								<td><span class="resource-quote-attribute"><code>requested-broker-fee</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-broker-fee</code></span></td>
+								<td><span class="resource-quote-attribute"><code>requested-broker-fee</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>requested-writing-rate</code></span></td>
+								<td><span class="resource-quote-attribute"><code>requested-writing-rate</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>loans</code></span></td>
+								<td><span class="resource-fam-record"><code>loan</code></span></td>
+								<td><span class="resource-fam-field"><code>customer-discount-rate</code></span></td>
+								<td><span class="resource-quote-attribute"><code>customer-discount-rate</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person-current-occupancy</code></span></td>
+								<td><span class="resource-fam-field"><code>residential-status</code></span></td>
+								<td><span class="resource-quote-attribute"><code>residential-status</code></span></td>
+								<td><span class="resource-description"></span></td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
@@ -874,6 +727,153 @@ return days / 365
 								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
 								<td><span class="resource-fam-field"><code>date-of-birth</code></span></td>
 								<td><span class="resource-quote-attribute"><code>date-of-birth</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>credit-history</code></span></td>
+								<td><span class="resource-quote-attribute"><code>credit-history</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>comprehensive-credit-score</code></span></td>
+								<td><span class="resource-quote-attribute"><code>credit-score-range</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>comprehensive-credit-score</code></span></td>
+								<td><span class="resource-quote-attribute"><code>credit-score-range</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>people</code></span></td>
+								<td><span class="resource-fam-record"><code>primary-person</code></span></td>
+								<td><span class="resource-fam-field"><code>previous-bankrupt</code></span></td>
+								<td><span class="resource-quote-attribute"><code>previous-bankrupt</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								
+								{{-- Note: Planned FAM field change to  "requested-required-loan-amount" --}}
+								<td><span class="resource-fam-field"><code>required-loan-amount</code></span></td> 
+								
+								<td><span class="resource-quote-attribute"><code>amount-required</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								
+								{{-- Note: Planned FAM field change  "requested-term-months" --}}
+								<td><span class="resource-fam-field"><code>quoted-term-months</code></span></td>
+								
+								<td><span class="resource-quote-attribute"><code>term-requested</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								
+								{{-- Note: Planned FAM field change  "requested-balloon" --}}
+								<td><span class="resource-fam-field"><code>quoted-balloon</code></span></td>
+								
+								<td><span class="resource-quote-attribute"><code>balloon-requested</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>asset-type</code></span></td>
+								<td>
+									<span class="resource-description">
+										<code>asset-type</code> is mapped from the <code>purchase.kind</code> relationship.
+										<br>
+										Mapping logic:
+<pre><code>
+if (!purchase.kind.children) {
+	// purchase.kind is a lowest-depth-kind
+	return purchase.kind.parent.name 
+} else {
+	return purchase.kind.name 
+}
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-quote-attribute"><code>sub-asset-type</code></span></td>
+								<td>
+									<span class="resource-description">
+										<code>sub-asset-type</code> is mapped from the <code>purchase.kind</code> relationship.
+										<br>
+										Mapping logic:
+<pre><code>
+if (!purchase.kind.children) {
+	// purchase.kind is a lowest-depth-kind
+	return purchase.kind.name 
+} 
+</code></pre>
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>condition</code></span></td>
+								<td><span class="resource-quote-attribute"><code>vehicle-condition</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>year-of-manufacture</code></span></td>
+								<td><span class="resource-quote-attribute"><code>vehicle-year</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>nvic</code></span></td>
+								<td><span class="resource-quote-attribute"><code>nvic</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>cash-deposit</code></span></td>
+								<td><span class="resource-quote-attribute"><code>deposit</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>purchase-price</code></span></td>
+								<td><span class="resource-quote-attribute"><code>vehicle-purchase-price</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>payout-amount</code></span></td>
+								<td><span class="resource-quote-attribute"><code>payout-amount</code></span></td>
+								<td><span class="resource-description"></span></td>
+							</tr>
+							<tr>
+								<td><span class="resource-fam-resource"><code>purchases</code></span></td>
+								<td><span class="resource-fam-record"><code>purchase</code></span></td>
+								<td><span class="resource-fam-field"><code>trade-in-amount</code></span></td>
+								<td><span class="resource-quote-attribute"><code>trade-in-amount</code></span></td>
 								<td><span class="resource-description"></span></td>
 							</tr>
 							
