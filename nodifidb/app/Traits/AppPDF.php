@@ -65,6 +65,10 @@ trait AppPDF
 
                     $data[self::formatLabel($field)] = $income->$field;
 
+                    if ($field == 'employer_address') {
+                        $data['Employer Address'] = self::getAddress($income->address);
+                    }
+
                     if (is_numeric($income->$field)) {
                         $data[self::formatLabel($field)] = self::formatMoney($income->$field);
                     }
@@ -72,7 +76,7 @@ trait AppPDF
 
                 $incomesArr[] =
                 [
-                    'Income Situation' => $income->income_situation . ' - ' . $roleName,
+                    'Income Situation' => $income->income_situation . ' Income - ' . $roleName,
                     'Income Type' => Helpers::getKindName('Part', $income->kind->id),
                     'Income Start Date' => date("d/m/Y", strtotime($income->start_date)),
                     'Income End Date' =>  date("d/m/Y", strtotime($income->end_date)),
@@ -278,7 +282,7 @@ trait AppPDF
 
     public static function getAddress($address)
     {
-        if ($address) {
+        if (!empty($address)) {
             return $address->street_number . ' ' .  $address->street_name . ' ' .
                 $address->street_type . ' ' . $address->suburb . ', ' . $address->state . ', '.
                 $address->postcode;
@@ -328,6 +332,7 @@ trait AppPDF
             'bonus_monthly_net',
             'commission_monthly_net',
             'work_allowance_net_monthly',
+            'employer_address'
         ];
     }
 
@@ -393,7 +398,7 @@ trait AppPDF
 
     public static function getBusinessStructure($parts)
     {
-        $busArr = $busArr = [];
+        $busArr = $busArr = $childArr = $parentArr = [];
         foreach ($parts as $key => $part) {
 
             $partKind = Helpers::getKindName('Part', $part->kind->id);
