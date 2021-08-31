@@ -35,14 +35,9 @@ class ApplicationPdf
 
       $roles = self::getRoles($application);
 
-      $businessArr = self::getBusinessStructure($parts);
-
-      return [
-         'status' => 200,
-         'data'   => $businessArr
-      ];
-
-      dd($businessArr);
+      if ($loanType != 'Individual') {
+         $pdfData['Business Structure'] = self::getBusinessStructure($parts);
+      }
 
       // * Get details per role
 
@@ -62,8 +57,6 @@ class ApplicationPdf
 
             if ($loanType == 'Individual') {
                $pdfData['Key People'][] = $roleType . ' ' .$role->first_name . ' '. $role->last_name;
-            }else{
-               $pdfData['Business Structure'] = []; //* TODO
             }
 
             $pdfData['Applicants'][$roleName]['Role Type'] = $roleType;

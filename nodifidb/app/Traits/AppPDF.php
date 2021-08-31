@@ -350,56 +350,74 @@ trait AppPDF
 
     }
 
+    public static function getPartNameAndKind($part)
+    {
+        // * $part can be a $part->child or $part->parent
+
+        $resource = ($part->type == 'businesses') ? 'Business' : 'Person';
+        $kind = Helpers::getKindName($resource, $part->kind->id);
+        $name = self::getRoleName($part->type, $part->id);
+
+        return [$kind, $name];
+
+    }
+
     public static function getBusinessStructure($parts)
     {
+        $busArr = $busArr = [];
         foreach ($parts as $key => $part) {
 
             $partKind = Helpers::getKindName('Part', $part->kind->id);
 
             if ($part->parent->type == 'loans') {
 
-                $childResources = ($part->child->type == 'businesses') ? 'Business' : 'Person';
-                $recordKinds = Helpers::getKindName($childResources, $part->child->kind->id);
-                $recordNames = self::getRoleName($part->child->type, $part->child->id);
+                list($mostParentKind, $mostParentName) = self::getPartNameAndKind($part->child);
 
-                // $primaryApplicant = $recordKinds;
-
-                $idss[$partKind.' - '.$recordNames] = $recordKinds;
-
-                // $kk = recordKinds;
+                $parentArr[$partKind.' - '. $mostParentName] = [];
+                
+                $mostParentArr = [
+                    'Part' => $partKind . ' - ' . $mostParentName,
+                    'Resource' => $mostParentName.' - '. $mostParentKind . ' ID: ' . $part->child->id
+                ];
 
             }
             
             if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
 
-                $childResource = ($part->child->type == 'businesses') ? 'Business' : 'Person';
-                $recordKind = Helpers::getKindName($childResource, $part->child->kind->id);
-                $recordName = self::getRoleName($part->child->type, $part->child->id);
+                list($childKind, $childName) = self::getPartNameAndKind($part->child);
 
-                $parentName = self::getRoleName($part->parent->type, $part->parent->id);
-                $parentResource = ($part->parent->type == 'businesses') ? 'Business' : 'Person';
-                $parentKind = Helpers::getKindName($parentResource, $part->parent->kind->id);
+                list($parentKind, $parentName) = self::getPartNameAndKind($part->parent);
 
-                $ids[$partKind.' - '.$parentName]['kind'] = $parentKind; //* is this sorted per part kind or per parent kind?
-                $ids[$partKind.' - '.$parentName]['children'][] = [$recordName, $part->child->id, $partKind, $recordKind];
+                $childArr[$parentKind.' - '.$parentName]['Row'] = [
+                    'Part' => $partKind . ' - ' . $parentName,
+                    'Resource' => $parentName.' - '. $parentKind . ' ID: ' . $part->parent->id
+                ];
+
+                $childArr[$parentKind.' - '.$parentName]['Children'][] = 
+                    [
+                    'Part' => $partKind.' - '.$childName,
+                    'Resource' => $childName .' - '. $childKind .' ID: '. $part->child->id
+                    ];
 
             }
 
         }
 
+        // * Add the most parent to children
+
         $x = 0;
-        foreach ($idss as $key => $value) {
+        foreach ($parentArr as $key => $value) {
 
             if ($x == 0) {
-                $newArr[$key]['data'] = $recordKinds;
+                $busArr[$key]['Row'] = $mostParentArr;
             }
-           
-            $newArr[$key]['children'] = [$ids];
+
+            $busArr[$key]['Children'] = [$childArr];
 
             $x++;
         }
         
-        return $newArr;
+        return $busArr;
 
     }
 
