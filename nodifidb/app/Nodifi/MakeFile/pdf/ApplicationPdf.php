@@ -13,11 +13,23 @@ class ApplicationPdf
 {
    use AppPDF;
 
-   public static function pdf($id)
+   public static function pdf($request)
    {
+      $id = $request['application-id'];
+      $file = $request['file'];
+
+      $host = request()->getHost();
+      $tenant = tenancy()->findByDomain($host);
+
       Log::info('Start Processing PDF For Application ' . $id);
 
       $application = Application::find($id);
+
+      // * check if application is existing
+      if (is_null($application)) {
+         abort(400, 'Unable to generate application PDF. Application record does not exist');
+      }
+
       $parts = $application->parts;
       $loan = $application->loan;
       $loanType = Helpers::getKindName('Loan', $loan->kind->id);
@@ -75,11 +87,18 @@ class ApplicationPdf
 
          list($pdfData['General Expenses']['Data'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
 
-         // * Temporary return the data
-         return [
-            'status' => 200,
-            'data'   => $pdfData
-         ];
+         // * uncomment this to see the data
+         // return [
+         //    'status' => 200,
+         //    'data'   => $pdfData
+         // ];
+
+         $fileName = "$file.pdf";
+         $blade = "pdf.$file";
+         $filePath = "tenant/" . $tenant->id . "/files/" . $file . "/$application->guid/" . $fileName;
+
+         GeneratePDFController::generatePDF($filePath, $blade, $pdfData, $application);
+
       } else {
          abort(400, "Roles are required.");
       }

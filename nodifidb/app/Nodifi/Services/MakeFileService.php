@@ -38,7 +38,7 @@ class MakeFileService extends Service
                 if (!array_key_exists('application-id', $request)) {
                     abort(400, "Must contain data.application-id attribute.");
                 }
-                $response = ApplicationPdf::pdf($request['application-id']);
+                $response = ApplicationPdf::pdf($request);
                 break;
             case 'quote-pdf':
                 if (!array_key_exists('quote-setting-id', $request)) {
