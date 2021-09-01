@@ -364,7 +364,7 @@
             
         @endif
 
-        @if($key == 'Applicants')
+        @if($key == 'Applicants' && isset($pdfData['Applicants']))
             @foreach($pdfData['Applicants'] as $applicant)
 
                 @foreach($applicant as $key => $data)
