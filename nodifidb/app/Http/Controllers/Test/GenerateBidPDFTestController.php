@@ -338,7 +338,7 @@ class GenerateBidPDFTestController extends Controller
 
        // dd($pdfData);
 
-        // $pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
+        //$pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
         $pdf = PDF::loadView('pdf.application-pdf', compact('pdfData'));
         $pdf->setOption('margin-left', 0)
         ->setOption('margin-right', 0)
@@ -346,7 +346,7 @@ class GenerateBidPDFTestController extends Controller
         ->setOption('margin-bottom', 0)
         ->setOption('dpi', 96)
         ->setOption('disable-smart-shrinking', true)
-        ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1)); 
+        ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
         return $pdf->setPaper('a4')->stream("test.pdf"); //for testing purpose
 
         //return view('pdf.app-pdf', compact('pdfData'));
@@ -362,6 +362,6 @@ class GenerateBidPDFTestController extends Controller
     $dummyData = json_decode(file_get_contents($dummyPath), true); //* comment this if you want to test app pdf
 
     return $dummyData;
-  
+
   }
 }
