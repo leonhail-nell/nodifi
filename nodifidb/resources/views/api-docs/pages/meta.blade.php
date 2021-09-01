@@ -5,33 +5,37 @@
         <h3 class="item-title">Meta</h3>
 
         <div class="item-content">
+	        
+			<p class="mb-3">Meta is non-standard meta-information that doesn't fit into the standard json:api resource schema (See more <a href="https://jsonapi.org/format/#document-meta">here</a>). In Nodifi API, meta is used:</p>
 
-            <p>Meta are additional information on the record that's not required by the JSON:API Spec. (See more <a
-                    href="https://jsonapi.org/format/#document-meta">here</a>)</p>
+            <ul>
+	            <li>In the response payload, to give additional information to the client.</li>
+	            <li>In the request payload, to give additional instructions to the server.</li>
+	        </ul>
 
-            <p>These can be found in different parts of a response payload. </p>
+			<h3 class="item-title">Examples</h3>
+        
+            <h4 class="item-title">Get (Index) Requests</h3>
 
-            <h4 class="item-title">GET (INDEX) Requests</h3>
-
+            <p class="mb-4">The meta information on this kind of request contains <b>page</b> information.</p>
+            
             @include('api-docs.getting-started.meta-top-level')
 
-            <p><span style="color:red">*</span> The meta information on this kind of request contains <b>page</b> information.</p>
-
-            <h4 class="item-title">In a record's relationships property</h4>
+            <h4 class="item-title">In a Record's Relationships Property</h4>
+            
+			<p class="mb-4">The meta information on this means that the data for a record's relationship is <b>excluded</b> (See more information <a href="resources#relationship-data__excluded">here</a>).</p>
 
             @include('api-docs.getting-started.meta-relationship-excluded')
 
-            <p><span style="color:red">*</span> The meta information on this means that the data for a record's relationship is <b>excluded</b> (See more information <a href="resources#relationship-data__excluded">here</a>)</p>
-
+            <p class="mb-4">The meta information on this means that the data for a record's relationship is <b>filtered</b> (See more information <a href="resources#relationship-data__filtered">here</a>).</p>
+            
             @include('api-docs.getting-started.meta-relationships-filtered')
 
-            <p><span style="color:red">*</span> The meta information on this means that the data for a record's relationship is <b>filtered</b> (See more information <a href="resources#relationship-data__filtered">here</a>)</p>
-
-            <h4 class="item-title">PATCH Requests</h3>
-
+            <h4 class="item-title">Patch Requests</h3>
+	            
+            <p class="mb-4">This meta is used to determine how to update a record's relationships (See more information <a href="resources#relationship-update-strategies">here</a>).</p>
+            
             @include('api-docs.getting-started.meta-update-strategy')
-
-            <p><span style="color:red">*</span> This meta is used to determine how to update a record's relationships (See more information <a href="resources#relationship-update-strategies">here</a>)</p>
 
         </div>
     </div>

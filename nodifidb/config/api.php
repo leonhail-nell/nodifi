@@ -213,6 +213,10 @@ return [
 						'label' => "Meta",
 						'url'   => "meta",
 					],
+					[
+						'label' => "Keywords",
+						'url'   => "keywords"
+					],
 				]
 			],
 
