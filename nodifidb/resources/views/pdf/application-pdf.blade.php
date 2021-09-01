@@ -183,7 +183,7 @@
                                 <div class="purchase">
                                     @foreach($pdfData['Purchases'] as $purchase)
                                         <div class="purchase-title">
-                                            <div class="purchase-left-title">{{$purchase['Purchase Type']}} - {{$purchase['Condition']}} - {{$purchase['Year']}} {{$purchase['Make']}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}</div>
+                                            <div class="purchase-left-title">{{$purchase['Purchase Type']}}{{isset($purchase['Condition']) ? ' - '.$purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}</div>
                                             <div class="purchase-right-title">Purchase Price: {{$purchase['Purchase Price']}}</div>
                                         </div>
                                         <div class="body">
@@ -191,7 +191,7 @@
                                                 <span>Cash Deposit:</span> {{$purchase['Cash Deposit']}} - <span>Trade Value:</span> {{$purchase['Trade Value']}} - <span>Trade Description:</span> {{$purchase['Trade Description']}} - <span>Payout Value:</span> {{$purchase['Payout Value']}} - <span>Payout To:</span> {{$purchase['Payout To']}}
                                             </div>
                                             <div class="body-text">
-                                            <span>Vendor Details:</span> {{$purchase['Vendor Details']}} - <span>Vendor Address:</span> {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : ''}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
+                                            <span>Vendor Details:</span> {{$purchase['Vendor Details']}} <span>Vendor Address:</span> {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : ''}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
                                             </div>
                                         </div>
                                     @endforeach
@@ -399,7 +399,7 @@
                         <div class="content">
                             @if(isset($applicant[$key]['Detailed Information']))
                             <div class="sub-content">
-                                <div class="title">Detailed Information - {{$key}}</div>
+                                <div class="title">Detailed Information {{isset($key) ? ' - '.$key : ''}}</div>
                                 <div class="data">
                                     <div class="data-table">
                                         <table style="width: 100%;">
@@ -577,14 +577,14 @@
 
                             @if(isset($applicant[$key]['Address History']))
                             <div class="sub-content" style="margin-top: 30px">
-                                <div class="title">Address History - {{$key}}</div>
+                                <div class="title">Address History {{isset($key) ? ' - '.$key : ''}}</div>
                                 <div class="data">
                                     <table>
                                         @foreach($applicant[$key]['Address History'] as $address)
                                             <tr>
                                                 <td>{{$address['Full Address']}}</td>
                                                 <td>{{$address['Residential Type']}}</td>
-                                                <td>Start: {{$address['End']}} - End: {{$address['Start']}}</td>
+                                                <td>{{$address['Start'] ? 'Start: '.$address['Start'] : ''}}{{$address['End'] ? ' - End: '.$address['End'] : ''}}</td>
                                             </tr>
                                         @endforeach
                                     </table>
@@ -631,12 +631,12 @@
                                         <div class="title">
                                             <div>{{$incomes['Income Situation']}}</div>
                                             <div class="right">
-                                                {{$incomes['Income Type']}} - Start Date: {{$incomes['Income Start Date']}} - End: {{$incomes['Income End Date']}}
+                                                {{isset($incomes['Income Type']) ? $incomes['Income Type'].' - ' : ''}}{{isset($incomes['Income Start Date']) ? 'Start Date: '.$incomes['Income Start Date'] : ''}}{{isset($incomes['Income End Date']) ? ' - End: '.$incomes['Income End Date'] : ''}}
                                             </div>
                                         </div>
                                         <div class="data">
 
-                                            <div class="sub-data">{{$incomes['Employer Name']}} - ABN: {{$incomes['Employer ABN']}}</div>
+                                            <div class="sub-data">{{$incomes['Employer Name']}}{{$incomes['Employer ABN'] ? ' - ABN: '.$incomes['Employer ABN'] : ''}}</div>
                                             <div class="sub-data float-right">Contact Person: {{$incomes['Emnployer Contact Person']}}</div>
                                             <div class="sub-data">{{$incomes['Data']['Employer Address']}}</div>
                                             <div class="sub-data float-right">Contact Number: {{$incomes['Employer Contact Number']}}</div>
