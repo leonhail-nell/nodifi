@@ -50,7 +50,7 @@ trait AppPDF
 
     public static function getIncomes($role, $roleName)
     {
-        $incomesArr = array();
+        $incomesArr = null;
 
         foreach ($role->incomes as $key => $income)
         {
@@ -101,7 +101,7 @@ trait AppPDF
         $combined = 0;
 
         if (empty($expenses))
-            return [];
+            return null;
 
         foreach ($expenses as $key => $expense) {
 
@@ -287,6 +287,7 @@ trait AppPDF
                 $address->street_type . ' ' . $address->suburb . ', ' . $address->state . ', '.
                 $address->postcode;
         }
+        return null;
 
     }
 
@@ -383,7 +384,8 @@ trait AppPDF
 
     public static function getBusinessStructure($parts)
     {
-        $busArr = $busArr = $childArr = $parentArr = [];
+        $childArr = $parentArr = [];
+        $busArr = null;
 
         foreach ($parts as $key => $part) {
 
@@ -565,6 +567,7 @@ trait AppPDF
 
             return array_filter($references_pdf);
         }
+        return null;
 
         // abort(400, 'Reference/s for this application is non-existent.');
     }
@@ -612,7 +615,7 @@ trait AppPDF
 
     public static function getRoleData($role, $roleName, $application, $loanType)
     {
-        $dataArr = [];
+        $dataArr = null;
 
         // * always check if object has related kind
 
@@ -663,7 +666,7 @@ trait AppPDF
 
     public static function getAddressHistoryOfRole($role)
     {
-        $addressArr = [];
+        $addressArr = null;
 
         if ($role instanceof \App\Models\Application\Person) {
             $occupancies = $role->occupancies()
