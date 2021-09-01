@@ -466,7 +466,7 @@ trait AppPDF
             $loan_pdf['kind'] = self::$loan_kind = $loan_kind;
             $loan_pdf['loan_type'] = $loan->loan_type;
             $loan_pdf['required_loan_amount'] = self::formatMoney($loan->lead_loan_amount);
-            $loan_pdf['requested_loan_term'] = $loan->quoted_term_months;
+            $loan_pdf['requested_loan_term'] = $loan->quoted_term_months.' Months';
             $loan_pdf['vendor_type'] = self::$vendor_type = $loan->sale_type;
             $loan_pdf['requested_payment_frequency'] = $loan->requested_payment_frequency;
             $loan_pdf['payment_terms'] = $loan->quoted_payment_terms;
