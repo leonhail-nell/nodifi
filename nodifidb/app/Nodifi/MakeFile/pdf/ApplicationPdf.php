@@ -9,6 +9,8 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Traits\AppPDF;
 use Illuminate\Support\Facades\Log;
 
+use URL;
+
 class ApplicationPdf
 {
    use AppPDF;
@@ -98,6 +100,13 @@ class ApplicationPdf
          $filePath = "tenant/" . $tenant->id . "/files/" . $file . "/$application->guid/" . $fileName;
 
          GeneratePDFController::generatePDF($filePath, $blade, $pdfData, $application);
+
+         return [
+            'status' => 200,
+            'data'   => [
+               'file-url' => URL::to('/'. $filePath)
+            ]
+        ];
 
       } else {
          abort(400, "Roles are required.");
