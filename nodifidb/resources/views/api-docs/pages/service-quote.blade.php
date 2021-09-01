@@ -153,19 +153,6 @@
 							</td>
 						</tr>
 						<tr>
-							<td><span class="resource-attribute"><code>payment-terms</code></span></td>
-							<td><span class="resource-value"><code>string</code></span></td>
-							<td><span class="resource-description">
-								Residential status of the primary person on the application.
-								<br>
-								Accepted values are: 
-								
-									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.residential_situations')])
-									
-								</span>
-							</td>
-						</tr>
-						<tr>
 							<td><span class="resource-attribute"><code>employment-type</code></span></td>
 							<td><span class="resource-value"><code>string</code></span></td>
 							<td><span class="resource-description">
