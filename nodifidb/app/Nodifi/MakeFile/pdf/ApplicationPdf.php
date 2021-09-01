@@ -81,7 +81,9 @@ class ApplicationPdf
                $roleType = Helpers::getKindName('Part', $kind);
                $roleName = ($baseClass == 'Person') ? $role->first_name . ' ' . $role->last_name : $role->business_legal_name;
 
-               $pdfData['Key People'][] = $roleType . ' - ' .$role->first_name . ' '. $role->last_name;
+               if ($baseClass == 'Person') {
+                  $pdfData['Key People'][] = $roleType . ' - ' .$role->first_name . ' '. $role->last_name;
+               }
 
                $pdfData['Applicants'][][$roleName] = self::getRoleData($role, $roleName, $application, $loanType);
             }
