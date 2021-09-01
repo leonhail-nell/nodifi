@@ -599,6 +599,14 @@ return [
         'Repairs',
         'Wedding',
     ],
+    'residential_categories' => [
+        'Renting',
+        'Owner Occupied',
+        'Other'
+    ],
+    
+    // residential_situations are the values needed for FAM record field
+    
     'residential_situations' => [
         'Boarder',
         'Employer Provided',
@@ -608,11 +616,18 @@ return [
         'Renter - Agent',
         'Renter - Private'
     ],
-    'residential_categories' => [
-        'Renting',
-        'Owner Occupied',
-        'Other'
-    ],
+    
+    // residential_statuses are the values needed for the quote service
+    
+    'residential_statuses' => [
+        'Boarder',
+        'Employer Provided',
+        'Living with Parents',
+        'Mortgage',
+        'Own Outright',
+        'Renter Agent',
+        'Renter Private'
+    ],     
     'application_types' => [
         'Consumer - Individual',
         'Consumer - Individual - Non Borrowing Spouse',
