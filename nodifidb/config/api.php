@@ -213,6 +213,10 @@ return [
 						'label' => "Meta",
 						'url'   => "meta",
 					],
+					[
+						'label' => "Keywords",
+						'url'   => "keywords"
+					],
 				]
 			],
 
@@ -416,10 +420,6 @@ return [
 					[
 						'label' => "Glossary",
 						'url'   => "help-glossary"
-					],
-					[
-						'label' => "Keywords",
-						'url'   => "help-keywords"
 					],
 				]
 			],
