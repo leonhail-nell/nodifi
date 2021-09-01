@@ -188,7 +188,7 @@
                                                 <span>Cash Deposit:</span> {{$purchase['Cash Deposit']}} - <span>Trade Value:</span> {{$purchase['Trade Value']}} - <span>Trade Description:</span> {{$purchase['Trade Description']}} - <span>Payout Value:</span> {{$purchase['Payout Value']}} - <span>Payout To:</span> {{$purchase['Payout To']}}
                                             </div>
                                             <div class="body-text">
-                                            <span>Vendor Details:</span> {{$purchase['Vendor Details']}} - <span>Vendor Address:</span> {{$purchase['Vendor Address']}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
+                                            <span>Vendor Details:</span> {{$purchase['Vendor Details']}} - <span>Vendor Address:</span> {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : ''}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
                                             </div>
                                         </div>
                                     @endforeach
@@ -488,7 +488,7 @@
                                                     </td>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Position on Card</div>
-                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Position on Card'] ? $applicant[$key]['Detailed Information']['Identification']['Position on Card'] : '-'}}</div>
+                                                        <div class="data-table-field">{{isset($applicant[$key]['Detailed Information']['Identification']['Position on Card']) ? $applicant[$key]['Detailed Information']['Identification']['Position on Card'] : '-'}}</div>
                                                     </td>
                                                     <td style="width: 50%;">
                                                     </td>
