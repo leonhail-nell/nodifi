@@ -14,7 +14,7 @@
     @foreach($pdfData as $key => $data)
 
         @if($key == 'Loan Requirements')
-            @if(isset($pdfData['Business Structure']))
+            @if(isset($pdfData['Loan Requirements']))
                 <div class="document">
 
                     <div class="header">
@@ -535,7 +535,7 @@
                                         </div>
                                         <div class="data">
 
-                                            <div class="sub-data">{{$incomes['Employer Name']}}{{$incomes['Employer ABN'] ? ' - ABN: '.$incomes['Employer ABN'] : ''}}</div>
+                                            <div class="sub-data">{{$incomes['Employer Name'] ? $incomes['Employer Name'].' -' : ''}}{{$incomes['Employer ABN'] ? ' ABN: '.$incomes['Employer ABN'] : ''}}</div>
                                             <div class="sub-data float-right">Contact Person: {{$incomes['Emnployer Contact Person']}}</div>
                                             <div class="sub-data">{{$incomes['Data']['Employer Address']}}</div>
                                             <div class="sub-data float-right">Contact Number: {{$incomes['Employer Contact Number']}}</div>
@@ -755,7 +755,7 @@
                 <div class="sub-content">
                     <div class="title">
                         <div>General Expenses</div>
-                        <div class="expenses-total">Combined Monthly Payment: {{$pdfData['General Expenses']['Combined Monthly Payment']}}</div>
+                        <div class="right">Combined Monthly Payment: {{$pdfData['General Expenses']['Combined Monthly Payment']}}</div>
                     </div>
                     <div class="data">
                         <table>
