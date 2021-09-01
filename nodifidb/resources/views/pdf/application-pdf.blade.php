@@ -25,7 +25,7 @@
                         <div class="title">
                             <div>FINANCE APPLICATION</div>
                         </div>
-                        <div class="sub-title">Application ID: {{$pdfData['Finance Application']}}</div>
+                        <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
                     </div>
 
@@ -216,7 +216,7 @@
                         <div class="title">
                             <div>FINANCE APPLICATION</div>
                         </div>
-                        <div class="sub-title">Application ID: {{$pdfData['Finance Application']}}</div>
+                        <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
                     </div>
 
@@ -291,7 +291,7 @@
                             <div class="title">
                                 <div>FINANCE APPLICATION</div>
                             </div>
-                            <div class="sub-title">Application ID: {{$pdfData['Finance Application']}}</div>
+                            <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
                         </div>
 
@@ -520,7 +520,7 @@
                                 <div class="title">
                                     <div>FINANCE APPLICATION</div>
                                 </div>
-                                <div class="sub-title">Application ID: {{$pdfData['Finance Application']}}</div>
+                                <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
                             </div>
 
@@ -647,7 +647,7 @@
                 <div class="title">
                     <div>FINANCE APPLICATION</div>
                 </div>
-                <div class="sub-title">Application ID: {{$pdfData['Finance Application']}}</div>
+                <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
             </div>
 
@@ -746,7 +746,7 @@
                 <div class="title">
                     <div>FINANCE APPLICATION</div>
                 </div>
-                <div class="sub-title">Application ID: {{$pdfData['Finance Application']}}</div>
+                <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
             </div>
 
