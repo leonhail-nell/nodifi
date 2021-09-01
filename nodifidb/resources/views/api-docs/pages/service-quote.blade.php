@@ -614,9 +614,24 @@ if (x.start-date != null && x.end-date != null) {
 							<tr>
 								<td><span class="resource-fam-resource"><code>loans</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#loan"><code>loan</code></a></span></td>
-								<td><span class="resource-fam-field"><code>kind.name</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
 								<td><span class="resource-quote-attribute"><code>loan-product</code></span></td>
-								<td><span class="resource-description"></span></td>
+								<td>
+									<span class="resource-description">
+									<code>loan-product</code> maps from the <code>loans</code> record's related <code>kinds</code> record's <code>id</code>.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+if (loan.kind.id == "2-5") {
+	// is "Individual" loan kind
+	return "Consumer Asset"
+} else {
+	return "Commercial Asset"
+}
+</code></pre>
+									</span>
+								</td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>loans</code></span></td>
