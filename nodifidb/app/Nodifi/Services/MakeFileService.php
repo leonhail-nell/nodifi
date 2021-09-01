@@ -51,13 +51,6 @@ class MakeFileService extends Service
                 break;
         }
 
-        //* Generate PDF in test mode
-
-        if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1)  {
-
-            $response = $this->createDummyData();
-        }
-
         $this->responseData   = $response['data'];
         $this->responseStatus = $response['status'];
 

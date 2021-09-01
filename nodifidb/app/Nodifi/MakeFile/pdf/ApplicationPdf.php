@@ -102,11 +102,14 @@ class ApplicationPdf
 
          list($pdfData['General Expenses']['Data'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
 
-         // * uncomment this to see the data
-         return [
-            'status' => 200,
-            'data'   => $pdfData
-         ];
+         //* Generate pdf data in test mode
+
+         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1)  {
+            return [
+               'status' => 200,
+               'data'   => $pdfData
+            ];
+         }
 
          $fileName = "$file.pdf";
          $blade = "pdf.$file";
