@@ -808,7 +808,8 @@
 
             </div>
         @endif
-        @if($key == 'General Expenses')
+
+        @if($key == 'General Expenses' && isset($pdfData['General Expenses']))
             <div class="document">
 
                 <div class="header">
