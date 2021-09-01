@@ -77,7 +77,7 @@ trait AppPDF
                 $incomesArr[] =
                 [
                     'Income Situation' => $income->income_situation . ' Income - ' . $roleName,
-                    'Income Type' => Helpers::getKindName('Part', $income->kind->id),
+                    'Income Type' => Helpers::getKindName('Income', $income->kind->id),
                     'Income Start Date' => date("d/m/Y", strtotime($income->start_date)),
                     'Income End Date' =>  date("d/m/Y", strtotime($income->end_date)),
                     'Employer Name' => $income->employer_name, //* will ask chris what is the abn field and if the person is self employed
