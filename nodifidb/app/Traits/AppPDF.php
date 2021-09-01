@@ -618,37 +618,45 @@ trait AppPDF
 
         if (!empty($role->kind))
         {
-            $fields = self::getRoleDetailedInfoToMap();
+            if ($role instanceof \App\Models\Application\Person) {
+                $fields = self::getRoleDetailedInfoToMap();
 
-            $labels = array_keys($fields);
+                $labels = array_keys($fields);
 
-            $val = null;
+                $val = null;
 
-            foreach ($labels as $key => $lb) {
+                foreach ($labels as $key => $lb) {
 
-                foreach ($fields[$lb] as $key => $field) {
+                    foreach ($fields[$lb] as $key => $field) {
 
-                    $val = $role->$key;
+                        $val = $role->$key;
 
-                    if ($field == 'date') {
-                        $val = self::formatDate($role->$key);
+                        if ($field == 'date') {
+                            $val = self::formatDate($role->$key);
+                        }
+
+                        if ($field == 'money') {
+                            $val = self::formatMoney($role->$key);
+                        }
+
+                        if ($loanType === 'Individual') {
+                            $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
+                        }
                     }
 
-                    if ($field == 'money') {
-                        $val = self::formatMoney($role->$key);
-                    }
-
-                    if ($loanType === 'Individual') {
-                        $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
-                    }
                 }
 
+                $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
+
+                $dataArr['Incomes'] = self::getIncomes($role, $roleName, $application);
+
+            } else {
+                // * Business model
+
+                $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
+
+                $dataArr['Incomes'] = self::getIncomes($role, $roleName, $application);
             }
-
-            $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
-
-            $dataArr['Incomes'] = self::getIncomes($role, $roleName, $application);
-
         }
 
         return $dataArr;
