@@ -48,7 +48,8 @@ class ApplicationPdf
 
       $roles = self::getRoles($application);
 
-      if ($roles) {
+      if (count($roles) > 0) {
+
          if ($loanType != 'Individual') {
             $pdfData['Business Structure'] = self::getBusinessStructure($parts);
          }
@@ -57,6 +58,19 @@ class ApplicationPdf
 
          foreach ($roles as $key => $role) {
 
+            $className = get_class($role);
+            $baseClass = class_basename($className);
+
+            if ($baseClass == 'Person') {
+               if (is_null($role->first_name) && is_null($role->last_name)) {
+                  abort(400, "First name and last name are required.");
+               }
+            } else {
+               if (is_null($role->business_legal_name)) {
+                  abort(400, "Business legal name is required.");
+               }
+            }
+
             $parentPart = $role->parentParts->first();
 
             // * Check if role has related parent parts
@@ -64,8 +78,6 @@ class ApplicationPdf
             if ($parentPart) {
 
                $kind = $parentPart->kind->id;
-               $className = get_class($role);
-               $baseClass = class_basename($className);
                $roleType = Helpers::getKindName('Part', $kind);
                $roleName = ($baseClass == 'Person') ? $role->first_name . ' ' . $role->last_name : $role->business_legal_name;
 
