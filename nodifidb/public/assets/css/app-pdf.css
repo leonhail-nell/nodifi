@@ -1,85 +1,253 @@
 .document {
-  height: 1342.5px;
+  height: 1123.5px;
   position: relative;
   background-color: white;
-  padding: 50px;
+}
+
+.document .float-right {
+  float: right;
+  margin-top: -17px;
+  padding-right: 5px;
 }
 
 .document .header {
-  border-bottom: 2px solid #009cde;
+  margin-left: 30px;
+  margin-right: 30px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-bottom: 7px solid #211447;
 }
 
 .document .header .title {
-  font-size: 25px;
-  font-weight: bold;
-  color: #009cde;
-}
-
-.document .header .app-id {
   float: right;
-  margin-top: -35px;
-  color: #009cde;
+  margin-top: -45px;
   font-size: 19px;
+  color: #211447;
   font-weight: bold;
 }
 
 .document .header .sub-title {
+  margin-top: -15px;
+  float: right;
+  font-size: 12px;
   color: #211447;
-  font-weight: bold;
-  font-size: 30px;
 }
 
 .document .content {
-  padding-top: 20px;
+  width: 100%;
+  padding: 30px;
 }
 
 .document .content .sub-content {
-  padding-top: 10px;
-  padding-bottom: 10px;
+  border: 2px solid #211447;
 }
 
-.document .content .sub-content .sub-content-title {
-  padding-bottom: 20px;
+.document .content .sub-content .title {
+  background-color: #e4e5e6;
+  padding-left: 20px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  font-size: 12px;
+  font-weight: bold;
   color: #211447;
-  font-size: 20px;
+}
+
+.document .content .sub-content .title .asset-total {
+  float: right;
+  margin-top: -22px;
+  padding-top: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  padding-right: 20px;
+}
+
+.document .content .sub-content .title .liabilities-total > table > tbody > tr > td {
+  font-size: 11px;
   font-weight: bold;
 }
 
-.document .content .sub-content .table-content {
+.document .content .sub-content .title .expenses-total {
+  float: right;
+  margin-top: -22px;
+  padding-top: 5px;
+  padding-right: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.document .content .sub-content .title .right {
+  float: right;
+  margin-top: -19px;
+  padding-right: 20px;
+}
+
+.document .content .sub-content .data {
+  font-size: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 15px;
+  padding-bottom: 15px;
   width: 100%;
 }
 
-.document .content .sub-content .table-content > tbody > tr:nth-child(odd) {
+.document .content .sub-content .data .structure .right {
+  float: right;
+  margin-top: -19px;
+  padding-right: 5px;
+}
+
+.document .content .sub-content .data .structure ul.tree,
+.document .content .sub-content .data .structure ul.tree ul {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-right: 5px;
+}
+
+.document .content .sub-content .data .structure ul.tree ul {
+  margin-left: 10px;
+}
+
+.document .content .sub-content .data .structure ul.tree li {
+  padding: 0px 6px;
+  line-height: 20px;
+  border-left: 3px solid #e4e5e6;
+}
+
+.document .content .sub-content .data .structure ul.tree li:last-child {
+  border-left: none;
+  margin-left: 5px;
+}
+
+.document .content .sub-content .data .structure ul.tree li:before {
+  position: relative;
+  top: -0.3em;
+  height: 3em;
+  width: 12px;
+  color: white;
+  border-bottom: 3px solid #e4e5e6;
+  content: "";
+  display: inline-block;
+  left: -7px;
+}
+
+.document .content .sub-content .data .structure ul.tree li:last-child:before {
+  height: 3em;
+  margin-top: 1px;
+  margin-left: -4px;
+  width: 18px;
+  border-left: 3px solid #e4e5e6;
+}
+
+.document .content .sub-content .data .structure .box {
+  margin-top: -27px;
+  margin-left: 5px;
+  padding: 5px;
+  background-color: #f7f9fa;
+  border: 2px solid #e4e5e6;
+}
+
+.document .content .sub-content .data .sub-data {
+  padding-right: 5px;
+  padding-left: 5px;
+  font-size: 12px;
+  color: #211447;
+  font-weight: bold;
+}
+
+.document .content .sub-content .data > table {
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.document .content .sub-content .data > table > tbody > tr {
+  border: 2px solid #e4e5e6;
+}
+
+.document .content .sub-content .data > table > tbody > tr > td {
+  padding: 10px;
+}
+
+.document .content .sub-content .data > table > tbody > tr:nth-child(odd) {
   background: #f7f9fa;
 }
 
-.document .content .sub-content .table-content > tbody > tr > td {
-  width: 100%;
-  padding: 7px;
-  color: #211447;
-  border-radius: 10px;
+.document .content .sub-content .data .right {
+  float: right;
 }
 
-.document .content .sub-content .table-content > tbody > tr > td .td-data {
-  font-size: 11px;
+.document .content .sub-content .data .data-table .data-table-title {
+  padding-left: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #211447;
+}
+
+.document .content .sub-content .data .data-table .data-table-label {
+  padding-left: 5px;
+  padding-right: 5px;
+  margin-bottom: -5px;
+}
+
+.document .content .sub-content .data .data-table .data-table-field {
+  padding: 5px;
+  margin: 5px;
+  border: 2px solid #e4e5e6;
+}
+
+.document .content .sub-content .data .key-people > table > tbody > tr > td > div {
+  padding: 5px;
+  margin: 5px;
+  border: 2px solid #e4e5e6;
+  background-color: #f7f9fa;
+}
+
+.document .content .sub-content .data .purchase .purchase-title {
+  margin-top: 10px;
+  background-color: #f7f9fa;
+  border: 2px solid #e4e5e6;
+  padding: 5px;
+}
+
+.document .content .sub-content .data .purchase .purchase-title .purchase-left-title {
+  padding: 5px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.document .content .sub-content .data .purchase .purchase-title .purchase-right-title {
+  float: right;
+  margin-top: -20px;
+  padding-right: 18px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.document .content .sub-content .data .purchase .body {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.document .content .sub-content .data .purchase .body .body-text {
+  font-size: 8px;
+  padding: 7px;
+  text-align: center;
+  border-right: 2px solid #e4e5e6;
+  border-left: 2px solid #e4e5e6;
+  border-bottom: 2px solid #e4e5e6;
+}
+
+.document .content .sub-content .data .purchase .body .body-text > span {
+  font-weight: bold;
 }
 
 .document .footer {
   position: absolute;
-  bottom: 35px;
-  width: 100%;
-}
-
-.document .footer .info {
-  width: 25%;
-  margin-top: -20px;
-  padding-top: 20px;
-  float: right;
-  margin-right: 100px;
-  border-top: 2px solid #009cde;
-}
-
-.document .footer .info > table > tbody > tr > td {
-  font-size: 8px;
+  width: 92.5%;
+  margin: 30px;
+  bottom: 5px;
+  border-bottom: 7px solid #211447;
 }
 

@@ -57,10 +57,8 @@ class ApplicationPdf
 
                if ($loanType == 'Individual') {
                   $pdfData['Key People'][] = $roleType . ' - ' .$role->first_name . ' '. $role->last_name;
+                  $pdfData['Applicants'][][$roleName] = self::getRoleData($role, $roleName, $application);
                }
-
-               //* add other details here, please create methods inside the trait
-               $pdfData['Applicants'][][$roleName] = self::getRoleData($role, $roleName, $application);
             }
 
          }

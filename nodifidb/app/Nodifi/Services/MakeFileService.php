@@ -77,8 +77,8 @@ class MakeFileService extends Service
                             abort(400, "Must contain data.application-id attribute.");
                         }
 
-                        if (!is_integer($request['application-id'])) {
-                            abort(400, "Application id must be an integer");
+                        if (!is_numeric($request['application-id'])) {
+                            abort(400, "Application id must be a number");
                         }
                     break;
                     case 'quote-pdf':
@@ -86,8 +86,8 @@ class MakeFileService extends Service
                             abort(400, "Must contain data.quote-setting-id attribute.");
                         }
 
-                        if (!is_integer($request['quote-setting-id'])) {
-                            abort(400, "Quote setting id must be an integer");
+                        if (!is_numeric($request['quote-setting-id'])) {
+                            abort(400, "Quote setting id must be a number");
                         }
                     break;
                 }
