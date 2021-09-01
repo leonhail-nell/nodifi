@@ -639,9 +639,7 @@ trait AppPDF
                             $val = self::formatMoney($role->$key);
                         }
 
-                        if ($loanType === 'Individual') {
-                            $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
-                        }
+                        $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
                     }
 
                 }
