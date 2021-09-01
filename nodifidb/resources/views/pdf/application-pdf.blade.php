@@ -205,7 +205,7 @@
                                 <table>
                                     @foreach($pdfData['Application References'] as $key => $reference)
                                         <tr>
-                                            <td>{{$reference['reference_type']}} - {{$reference['reference_business_name']}} - {{$reference['reference_name']}} - {{$reference['address']}}</td>
+                                            <td>{{$reference['reference_type']}} {{$reference['reference_business_name'] ? ' - '.$reference['reference_business_name'] : ''}} {{$reference['reference_name'] ? ' - '.$reference['reference_name'] : ''}} {{$reference['address'] ? ' - '.$reference['address'] : ''}}</td>
                                         </tr>
                                     @endforeach
                                 </table>
