@@ -170,6 +170,8 @@
                     </div>
 
                     <div class="content">
+
+                        @if(isset($pdfData['Purchases']))
                         <div class="sub-content">
                             <div class="title">
                                 Purchases
@@ -193,6 +195,7 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
 
                         <div class="sub-content" style="margin-top: 30px">
                             <div class="title">
@@ -404,7 +407,7 @@
                                                                 </td>
                                                                 <td style="width: 50%;">
                                                                     <div class="data-table-label">Date of Birth</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Date of Birth'] ? $applicant[$key]['Detailed Information']['Personal']['Date of Birth'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Date Of Birth'] ? $applicant[$key]['Detailed Information']['Personal']['Date Of Birth'] : '-'}}</div>
                                                                 </td>
                                                             </tr>
                                                         </table>
@@ -414,7 +417,7 @@
                                                 <tr>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Mobile Number</div>
-                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Mobile Number'] ? $applicant[$key]['Detailed Information']['Personal']['Mobile Number'] : '-'}}</div>
+                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Mobile Phone'] ? $applicant[$key]['Detailed Information']['Personal']['Mobile Phone'] : '-'}}</div>
                                                     </td>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Other Phone</div>
@@ -422,7 +425,7 @@
                                                     </td>
                                                     <td style="width: 50%;">
                                                         <div class="data-table-label">Email Address</div>
-                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Email Address'] ? $applicant[$key]['Detailed Information']['Personal']['Email Address'] : '-'}}</div>
+                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Email'] ? $applicant[$key]['Detailed Information']['Personal']['Email'] : '-'}}</div>
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -439,11 +442,11 @@
                                                             <tr>
                                                                 <td style="width: 50%;">
                                                                     <div class="data-table-label">Number of Dependants</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Number of Dependants'] ? $applicant[$key]['Detailed Information']['Personal']['Number of Dependants'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Number Of Dependants'] ? $applicant[$key]['Detailed Information']['Personal']['Number Of Dependants'] : '-'}}</div>
                                                                 </td>
                                                                 <td style="width: 50%;">
                                                                     <div class="data-table-label">Age of Dependants</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Age of Dependants'] ? $applicant[$key]['Detailed Information']['Personal']['Age of Dependants'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Age Of Dependants'] ? $applicant[$key]['Detailed Information']['Personal']['Age Of Dependants'] : '-'}}</div>
                                                                 </td>
                                                             </tr>
                                                         </table>
@@ -467,11 +470,11 @@
                                                             <tr>
                                                                 <td style="width: 50%;">
                                                                     <div class="data-table-label">Licence Card Number</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Licence Card Number'] ? $applicant[$key]['Detailed Information']['Identification']['Licence Card Number'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Drivers Licence Card Number'] ? $applicant[$key]['Detailed Information']['Identification']['Drivers Licence Card Number'] : '-'}}</div>
                                                                 </td>
                                                                 <td style="width: 50%;">
                                                                     <div class="data-table-label">Expiry Date</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Expiry Date'] ? $applicant[$key]['Detailed Information']['Identification']['Expiry Date'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Visa Expiry Date'] ? $applicant[$key]['Detailed Information']['Identification']['Visa Expiry Date'] : '-'}}</div>
                                                                 </td>
                                                             </tr>
                                                         </table>
@@ -481,7 +484,7 @@
                                                 <tr>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Medicare Card Number</div>
-                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Medicare Card Number'] ? $applicant[$key]['Detailed Information']['Identification']['Medicare Card Number'] : '-'}}</div>
+                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Medicare Number'] ? $applicant[$key]['Detailed Information']['Identification']['Medicare Number'] : '-'}}</div>
                                                     </td>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Position on Card</div>
@@ -493,22 +496,22 @@
                                                 <tr>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Primary Country of Citizenship</div>
-                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Primary Country of Citizenship'] ? $applicant[$key]['Detailed Information']['Identification']['Primary Country of Citizenship'] : '-'}}</div>
+                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Primary Country Of Citizenship'] ? $applicant[$key]['Detailed Information']['Identification']['Primary Country Of Citizenship'] : '-'}}</div>
                                                     </td>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Secondary Country of Citizenship</div>
-                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Secondary Country of Citizenship'] ? $applicant[$key]['Detailed Information']['Identification']['Secondary Country of Citizenship'] : '-'}}</div>
+                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Secondary Country Of Citizenship'] ? $applicant[$key]['Detailed Information']['Identification']['Secondary Country Of Citizenship'] : '-'}}</div>
                                                     </td>
                                                     <td style="width: 50%;">
                                                         <table style="width: 100%;">
                                                             <tr>
                                                                 <td style="width: 50%;">
                                                                     <div class="data-table-label">Visa Number</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Visa Number'] ? $applicant[$key]['Detailed Information']['Identification']['Visa Number'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Visa'] ? $applicant[$key]['Detailed Information']['Identification']['Visa'] : '-'}}</div>
                                                                 </td>
                                                                 <td style="width: 50%;">
                                                                     <div class="data-table-label">Visa Expiry</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Visa Expiry'] ? $applicant[$key]['Detailed Information']['Identification']['Visa Expiry'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Visa Expiry Date'] ? $applicant[$key]['Detailed Information']['Identification']['Visa Expiry Date'] : '-'}}</div>
                                                                 </td>
                                                             </tr>
                                                         </table>
@@ -521,7 +524,7 @@
                                                 <tr>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Credit File Status</div>
-                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Credit File Status'] ? $applicant[$key]['Detailed Information']['Credit History']['Credit File Status'] : '-'}}</div>
+                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Credit Status'] ? $applicant[$key]['Detailed Information']['Credit History']['Credit Status'] : '-'}}</div>
                                                     </td>
                                                     <td style="width: 75%;">
                                                     </td>
@@ -529,7 +532,7 @@
                                                 <tr>
                                                     <td style="width: 25%;">
                                                         <div class="data-table-label">Previously Bankrupt?</div>
-                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Previously Bankrupt?'] ? $applicant[$key]['Detailed Information']['Credit History']['Previously Bankrupt?'] : '-'}}</div>
+                                                        <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Previous Bankrupt'] ? $applicant[$key]['Detailed Information']['Credit History']['Previous Bankrupt'] : '-'}}</div>
                                                     </td>
                                                     <td style="width: 75%;">
                                                         <table style="width: 100%;">
@@ -540,11 +543,11 @@
                                                                 </td>
                                                                 <td style="width: 33%;">
                                                                     <div class="data-table-label">Bankruptcy Declared</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Declared'] ? $applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Declared'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Declared Date'] ? $applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Declared Date'] : '-'}}</div>
                                                                 </td>
                                                                 <td style="width: 33%;">
                                                                     <div class="data-table-label">Bankruptcy Discharged</div>
-                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Discharged'] ? $applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Discharged'] : '-'}}</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Discharged Date'] ? $applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Discharged Date'] : '-'}}</div>
                                                                 </td>
                                                             </tr>
                                                         </table>
@@ -611,7 +614,7 @@
 
                                             <div class="sub-data">{{$incomes['Employer Name']}} - ABN: {{$incomes['Employer ABN']}}</div>
                                             <div class="sub-data float-right">Contact Person: {{$incomes['Emnployer Contact Person']}}</div>
-                                            <div class="sub-data">{address}</div>
+                                            <div class="sub-data">{{$incomes['Data']['Employer Address']}}</div>
                                             <div class="sub-data float-right">Contact Number: {{$incomes['Employer Contact Number']}}</div>
 
                                             <div class="data-table" style="margin-top: 10px;">
@@ -709,7 +712,7 @@
             @endforeach
         @endif
 
-        @if($key == 'Assets')
+        @if($key == 'Assets' && isset($pdfData['Assets']))
             <div class="document">
 
                 <div class="header">
@@ -759,44 +762,45 @@
                         </div>
                     </div>
 
-                    <div class="sub-content" style="margin-top: 30px;">
-                        <div class="title">
-                            <div>Liabilities</div>
-                            <div class="liabilities-total">
+                    @if(isset($pdfData['Liabilities']))
+                        <div class="sub-content" style="margin-top: 30px;">
+                            <div class="title">
+                                <div>Liabilities</div>
+                                <div class="liabilities-total">
+                                    <table>
+                                        <tr>
+                                            <td style="width: 33%;">Combined Credit Limits: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Credit Limits']}}</td>
+                                            <td style="width: 33%; padding-left: 15px;">Combined Liabilities: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Liabilities']}}</td>
+                                            <td style="width: 33%;">Combined Monthly Payment: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Monthly Payment']}}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="data">
                                 <table>
+
                                     <tr>
-                                        <td style="width: 33%;">Combined Credit Limits: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Credit Limits']}}</td>
-                                        <td style="width: 33%; padding-left: 15px;">Combined Liabilities: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Liabilities']}}</td>
-                                        <td style="width: 33%;">Combined Monthly Payment: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Monthly Payment']}}</td>
+                                        <td style="width: 5%">ID</td>
+                                        <td style="width: 25%">Asset Type and Description</td>
+                                        <td style="width: 15%">Owners</td>
+                                        <td style="width: 5%">Link</td>
+                                        <td style="width: 15%">Amount Owning</td>
+                                        <td style="width: 20%">Credit Limit</td>
+                                        <td style="width: 15%">Monthly Payment</td>
                                     </tr>
+
+                                    @foreach($pdfData['Liabilities']['Data'] as $key => $asset)
+                                            <tr>
+                                                @foreach($asset as $key => $data)
+                                                    <td><div>{{$asset[$key]}}</div></td>
+                                                @endforeach
+                                            </tr>
+                                    @endforeach
+                                    
                                 </table>
                             </div>
                         </div>
-                        <div class="data">
-                            <table>
-
-                                <tr>
-                                    <td style="width: 5%">ID</td>
-                                    <td style="width: 25%">Asset Type and Description</td>
-                                    <td style="width: 15%">Owners</td>
-                                    <td style="width: 5%">Link</td>
-                                    <td style="width: 15%">Amount Owning</td>
-                                    <td style="width: 20%">Credit Limit</td>
-                                    <td style="width: 15%">Monthly Payment</td>
-                                </tr>
-
-                                @foreach($pdfData['Liabilities']['Data'] as $key => $asset)
-                                        <tr>
-                                            @foreach($asset as $key => $data)
-                                                <td><div>{{$asset[$key]}}</div></td>
-                                            @endforeach
-                                        </tr>
-                                @endforeach
-                                
-                            </table>
-                        </div>
-                    </div>
-
+                    @endif
                 </div>
 
                 <div class="footer">
