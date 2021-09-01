@@ -253,8 +253,19 @@
 								<span class="resource-description">Requested broker fee ($).</span>
 							</td>
 						</tr>
-						
-						
+						<tr>
+							<td><span class="resource-attribute"><code>residential-status</code></span></td>
+							<td><span class="resource-value"><code>string</code></span></td>
+							<td><span class="resource-description">
+									Residential status for the primary person on the application. 
+									<br>
+									Accepted values are: 
+								
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.residential_statuses')])
+									
+								</span>
+							</td>
+						</tr>
 						
 						
 						<!-- Conditionally Required Attributes -->
@@ -687,9 +698,35 @@ if (loan.kind.id == "2-5") {
 							<tr>
 								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#primary-person-current-occupancy"><code>primary-person-current-occupancy</code></a></span></td>
-								<td><span class="resource-fam-field"><code>residential-status</code></span></td>
+								<td><span class="resource-fam-field">See description.</span></td>
 								<td><span class="resource-quote-attribute"><code>residential-status</code></span></td>
-								<td><span class="resource-description"></span></td>
+								<td>
+									<span class="resource-description">
+									<code>residential-status</code> maps from the <code>occupancies</code> record's <code>residential-situation</code> attribute.
+									<br>
+									Mapping logic:
+									<br>
+<pre><code>
+x = primary-person-current-occupancy.residential-situation
+
+if (x == "Boarder") {
+	return "Boarder"
+} else if (x == "Employer Provided") {
+	return "Employer Provided"
+} else if (x == "Living With Parents") {
+	return "Living with Parents"
+} else if (x == "Mortgage - Owner Occupied") {
+	return "Mortgage"
+} else if (x == "Own Outright") {
+	return "Own Outright"
+} else if (x == "Renter - Agent") {
+	return "Renter Agent"
+} else if (x == "Renter - Renter - Private") {
+	return "Renter Private"
+} 
+</code></pre>
+									</span>
+								</td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
