@@ -57,7 +57,7 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => [ "12-29" ],
+                "required" => ["12-29"],
                 "optional" => ["12-28"]
             ]
         ]
@@ -72,7 +72,7 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => [ "12-23", "12-25", "12-26", "12-27" ],
+                "required" => ["12-23", "12-25", "12-26", "12-27"],
                 "optional" => []
             ]
         ]
@@ -241,7 +241,7 @@ return array(
         'validator' => 'RequiredByKinds',
         'data' => [
             "kinds" => [
-                "required" => ["12-28","12-29"],
+                "required" => ["12-28", "12-29"],
                 "optional" => []
             ]
         ]
@@ -2017,6 +2017,54 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "sometimes",
-        ]
-    ]
+        ],
+    ],
+    [
+        "id" => "140",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-13", // end_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "141",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-32", // self_employed_date_registered_abn
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "142",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-33", // self_employed_date_registered_gst
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "143",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-35", // start_date
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
 );
