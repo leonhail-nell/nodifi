@@ -49,8 +49,10 @@
 				</div>
 			@endforeach
 			
+			{{-- Dave Note: ATM the only service documented here is the quote, which is now documented more comprehensively on the quote service page. In future, we will likely move all enum definitions to be listed on their individual service and resource pages. 
+			
 			<h3>Service Fields</h3>
-
+			
 			<p>These tables detail what service fields use what value lists.</p>
 			
 			@foreach($data['values']['services-fields'] as $service => $fields)
@@ -80,6 +82,8 @@
 					</table>
 				</div>
 			@endforeach
+			
+			--}}
 			
 			<h3>Enum Value Lists</h3>
 
