@@ -842,4 +842,31 @@ class Application extends Model
         return $flowStatus->sortByDesc('created_at')->first();
     }
 
+    public function getPrimaryPerson()
+    {
+        if ($this->primaryApplicantType() != "businesses") {
+
+           $resource = $this->primaryApplicant();
+
+        } else {
+
+            // if Commercial, get related people record (Director)
+            $childPartPeople = $this->parts()->where('child_partable_type', 'people')
+                ->whereIn('kind_id', ['3-4', '3-7'])
+                ->whereNotNull('child_partable_id')
+                ->first();
+
+            if (!empty($childPartPeople)) {
+
+                $resource = $this->application->people()
+                    ->where('id', $childPartPeople->child_partable_id)
+                    ->first();
+           } else {
+                $resource = null;
+            }
+        }
+
+        return $resource;
+    }
+
 }
