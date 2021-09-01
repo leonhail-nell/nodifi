@@ -281,5 +281,8 @@
 		margin-top: 10px;
 		margin-bottom: 10px;
 	}
+	.keyword-description p {
+		margin-bottom: 15px;
+	}
 
 </style>

@@ -417,6 +417,10 @@ return [
 						'label' => "Glossary",
 						'url'   => "help-glossary"
 					],
+					[
+						'label' => "Keywords",
+						'url'   => "help-keywords"
+					],
 				]
 			],
 		],
