@@ -610,7 +610,7 @@ trait AppPDF
     }
 
 
-    public static function getRoleData($role, $roleName, $application)
+    public static function getRoleData($role, $roleName, $application, $loanType)
     {
         $dataArr = [];
 
@@ -618,7 +618,6 @@ trait AppPDF
 
         if (!empty($role->kind))
         {
-
             $fields = self::getRoleDetailedInfoToMap();
 
             $labels = array_keys($fields);
@@ -639,8 +638,9 @@ trait AppPDF
                         $val = self::formatMoney($role->$key);
                     }
 
-
-                    $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
+                    if ($loanType === 'Individual') {
+                        $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
+                    }
                 }
 
             }

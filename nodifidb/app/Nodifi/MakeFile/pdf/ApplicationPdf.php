@@ -67,12 +67,12 @@ class ApplicationPdf
                $className = get_class($role);
                $baseClass = class_basename($className);
                $roleType = Helpers::getKindName('Part', $kind);
-               $roleName = ($baseClass == 'Person') ? $role->first_name . ' ' . $role->last_name : $role->business_name;
+               $roleName = ($baseClass == 'Person') ? $role->first_name . ' ' . $role->last_name : $role->business_legal_name;
 
                if ($loanType == 'Individual') {
                   $pdfData['Key People'][] = $roleType . ' - ' .$role->first_name . ' '. $role->last_name;
-                  $pdfData['Applicants'][][$roleName] = self::getRoleData($role, $roleName, $application);
                }
+               $pdfData['Applicants'][][$roleName] = self::getRoleData($role, $roleName, $application, $loanType);
             }
 
          }
