@@ -197,6 +197,7 @@
                         </div>
                         @endif
 
+                        @if(isset($pdfData['Application References']))
                         <div class="sub-content" style="margin-top: 30px">
                             <div class="title">
                                 Application References
@@ -211,6 +212,7 @@
                                 </table>
                             </div>
                         </div>
+                        @endif
 
                     </div>
 
@@ -339,6 +341,7 @@
                             </div>
                         </div>
 
+                        @if(isset($pdfData['Application References']))
                         <div class="sub-content" style="margin-top: 30px">
                             <div class="title">
                                 Application References
@@ -353,6 +356,7 @@
                                 </table>
                             </div>
                         </div>
+                        @endif
 
                     </div>
 
