@@ -9,7 +9,6 @@ use Webpatser\Uuid\Uuid;
 class QuoteSetting extends Model
 {
     protected $fillable = [
-        'guid',
         'active',
         'name',
         'loan_product',

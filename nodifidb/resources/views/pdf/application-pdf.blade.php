@@ -769,7 +769,9 @@
                         <table>
                             <tr>
                                 <td style="width: 70%;">General Expenses</td>
-                                <td style="width: 30%;">Combined Monthly Payment: {{$pdfData['General Expenses']['Combined Monthly Payment']}}</td>
+                                <td style="width: 30%;">
+                                    Combined Monthly Payment: {{$pdfData['General Expenses']['Combined Monthly Payment']}}
+                                </td>
                             </tr>
                         </table>
                     </div>
