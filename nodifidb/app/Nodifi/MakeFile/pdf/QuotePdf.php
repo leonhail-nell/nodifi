@@ -83,7 +83,7 @@ class QuotePdf
         }
 
 
-        // $pdfData['Product Comparison'] = json_decode($quoteLenders, true);
+        $pdfData['Product Comparison'] = $quoteLenders;
 
         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1) {
                  
