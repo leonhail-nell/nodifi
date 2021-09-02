@@ -81,6 +81,14 @@
                         </div>
                         @endif
 
+                        <?php 
+
+                            if(isset($pdfData['Key People'])) {
+                                $key_people = array_chunk($pdfData['Key People'], 2);
+                            }
+                        
+                        ?>
+
                         @if(isset($pdfData['Key People']))
                             <div class="sub-content" style="margin-top: 30px">
                                 <div class="title">
@@ -88,10 +96,11 @@
                                 </div>
                                 <div class="data">
                                     <div class="key-people">
-                                        @if(sizeOf($pdfData['Key People']) >= 2)
-                                            <table style="width: 100%">
+                                        <table style="width: 100%">
+                                            @foreach($key_people as $people)
                                                 <tr>
-                                                    @foreach($pdfData['Key People'] as $key)
+
+                                                    @foreach($people as $key)
                                                         <td style="width: 50%">
                                                             <div>
                                                                 {{$key}}
@@ -99,14 +108,8 @@
                                                         </td>
                                                     @endforeach
                                                 </tr>
-                                            </table>
-                                        @else
-                                            @foreach($pdfData['Key People'] as $key)
-                                                <div>
-                                                    {{$key}}
-                                                </div>
-                                            @endforeach
-                                        @endif
+                                             @endforeach
+                                        </table>
                                     </div>
                                 </div>
                             </div>
