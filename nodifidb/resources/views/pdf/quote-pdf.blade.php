@@ -2,9 +2,12 @@
 
     $lenders = [];
 
-    foreach($pdfData['Product Comparison'][0] as $lender) {
-        array_push($lenders, $lender);
+    if (sizeof($pdfData['Product Comparison']) > 0) {
+        foreach($pdfData['Product Comparison'] as $lender) {
+            array_push($lenders, $lender);
+        }
     }
+    
 
 ?>
 
