@@ -29,7 +29,7 @@
                 <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
             </div>
             <div class="title">
-                <div>INDICATIVE FINANCE QUOTE</div>
+                <div>Indicative Finance Quote</div>
                 <div class="sub-title">Quote ID: {{$pdfData['Quote ID']}}</div>
             </div>
             

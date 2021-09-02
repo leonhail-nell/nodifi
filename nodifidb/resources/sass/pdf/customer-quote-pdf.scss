@@ -15,12 +15,16 @@
         .title {
             float: right;
             margin-top: -45px;
+            font-family: 'Times New Roman', Times, serif;
             font-size: 19px;
             color: #211447;
             font-weight: bold;
 
             .sub-title {
                 float: right;
+                margin-top: -5px;
+                font-family: Arial;
+                font-weight: lighter;
                 font-size: 12px;
                 color: #211447;
             }
@@ -31,6 +35,7 @@
     .content {
         width: 100%;
         padding: 30px;
+        font-family: 'Times New Roman', Times, serif;
 
         & > table {
             width: 100%;
@@ -43,14 +48,13 @@
 
             .title {
                 color: red;
-                font-size: 20px;
-                font-weight: bold;
+                font-size: 12px;
                 text-align: center;
             }
 
             .body {
                 text-align: center;
-                font-size: 10px;
+                font-size: 9px;
 
                 & > span {
                     font-weight: bold;
@@ -61,9 +65,9 @@
         .table-content-title {
             background-color: #f7f9fa;
             color: #211447;
-            font-size: 13px;
+            letter-spacing: 0.9px;
+            font-size: 10px;
             font-weight: bold;
-            text-align: center;
             padding: 10px;
             border-left: 2px solid #f7f9fa;
             border-top: 2px solid #f7f9fa;
@@ -76,7 +80,7 @@
             border-right: 2px solid #f7f9fa;
             width: 100%;
             margin-top: -2px;
-            height: 240px;
+            height: 210px;
 
             .table-content-data {
                 padding: 10px;
@@ -86,7 +90,7 @@
                 .key {
                     width: 60%;
                     padding: 5px;
-                    font-size: 11px;
+                    font-size: 9px;
                     font-weight: bold;
                 }
 
@@ -95,7 +99,8 @@
                     margin-top: -27px;
                     float: right;
                     padding: 5px;
-                    font-size: 10px;
+                    font-size: 8px;
+                    font-weight: lighter;
                 }
             }
 
@@ -134,8 +139,7 @@
 
             & > tbody > tr > td {
                 padding: 10px;
-                font-size: 11px;
-                color: #211447;
+                font-size: 9px;
             }
 
             .lender-data {
@@ -150,18 +154,19 @@
 
     .footer {
         position: absolute;
-        bottom: 2px;
+        bottom: 1px;
         padding: 30px;
 
         & > div {
             font-weight: bold;
+            font-size: 9px;
             text-align: center;
         }
 
         & > p {
-            font-size: 9px;
+            font-size: 8px;
             text-align: center;
-            padding: 2px;
+            padding: 4px;
             border-bottom: 3px solid #211447;
         }
     }
