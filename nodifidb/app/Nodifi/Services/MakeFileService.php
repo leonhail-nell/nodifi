@@ -19,7 +19,6 @@ class MakeFileService extends Service
     const FILE_TYPES = [
         'application-pdf', // Application PDF
         'quote-pdf', // Quote (Customer Facing) PDF
-        'quote-non-customer-facing-pdf', // Quote (Non-Customer Facing) PDF
     ];
 
     public function runService()
@@ -35,15 +34,9 @@ class MakeFileService extends Service
 
         switch ($request['file']) {
             case 'application-pdf':
-                if (!array_key_exists('application-id', $request)) {
-                    abort(400, "Must contain data.application-id attribute.");
-                }
                 $response = ApplicationPdf::pdf($request);
                 break;
             case 'quote-pdf':
-                if (!array_key_exists('quote-setting-id', $request)) {
-                    abort(400, "Must contain data.quote-setting-id attribute.");
-                }
                 $response = QuotePdf::pdf($request);
                 break;
             default:
@@ -81,6 +74,10 @@ class MakeFileService extends Service
 
                         if (!is_numeric($request['quote-setting-id'])) {
                             abort(400, "Quote setting id must be a number");
+                        }
+
+                        if (!array_key_exists('selected-lenders', $request)) {
+                            abort(400, "Must contain data.selected-lenders attribute.");
                         }
                     break;
                 }
