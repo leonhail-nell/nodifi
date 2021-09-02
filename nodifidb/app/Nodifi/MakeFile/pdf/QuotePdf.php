@@ -35,7 +35,7 @@ class QuotePdf
         $quoteLenders = [];
         foreach ($quoteResult['lenders'] as $key => $qr) {
             
-            if (in_array($key, $selectedLenders)) {
+            if (in_array($qr['name'], $selectedLenders)) {
                 
                 $quoteLenders[] = $qr;
 
@@ -82,7 +82,8 @@ class QuotePdf
             }
         }
 
-        $pdfData['Product Comparison'] = $quoteLenders ?? null;
+
+        // $pdfData['Product Comparison'] = json_decode($quoteLenders, true);
 
         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1) {
                  
