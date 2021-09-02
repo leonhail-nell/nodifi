@@ -23,7 +23,7 @@
                             <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
                         </div>
                         <div class="title">
-                            <div>FINANCE APPLICATION</div>
+                            <div>Finance Application</div>
                         </div>
                         <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
@@ -102,9 +102,7 @@
 
                                                     @foreach($people as $key)
                                                         <td style="width: 50%">
-                                                            <div>
-                                                                {{$key}}
-                                                            </div>
+                                                            {{$key}}
                                                         </td>
                                                     @endforeach
                                                 </tr>
@@ -226,7 +224,7 @@
                             <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
                         </div>
                         <div class="title">
-                            <div>FINANCE APPLICATION</div>
+                            <div>Finance Application</div>
                         </div>
                         <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
@@ -301,7 +299,7 @@
                                 <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
                             </div>
                             <div class="title">
-                                <div>FINANCE APPLICATION</div>
+                                <div>Finance Application</div>
                             </div>
                             <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
@@ -530,7 +528,7 @@
                                     <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
                                 </div>
                                 <div class="title">
-                                    <div>FINANCE APPLICATION</div>
+                                    <div>Finance Application</div>
                                 </div>
                                 <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
@@ -756,7 +754,7 @@
                     <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
                 </div>
                 <div class="title">
-                    <div>FINANCE APPLICATION</div>
+                    <div>Finance Application</div>
                 </div>
                 <div class="sub-title">{{$pdfData['Finance Application']}}</div>
 
