@@ -182,19 +182,28 @@
                                 </div>
                             </div>
                         @else
-                            @if(isset($pdfData['Application References']))
+                            @if(isset($pdfData['Purchases']))
                                 <div class="sub-content" style="margin-top: 30px">
                                     <div class="title">
-                                        Application References
+                                        Purchases
                                     </div>
                                     <div class="data">
-                                        <table>
-                                            @foreach($pdfData['Application References'] as $key => $reference)
-                                                <tr>
-                                                    <td>{{$reference['reference_type']}} {{$reference['reference_business_name'] ? ' - '.$reference['reference_business_name'] : ''}} {{$reference['reference_name'] ? ' - '.$reference['reference_name'] : ''}} {{$reference['address'] ? ' - '.$reference['address'] : ''}}</td>
-                                                </tr>
+                                        <div class="purchase">
+                                            @foreach($pdfData['Purchases'] as $purchase)
+                                                <div class="purchase-title">
+                                                    <div class="purchase-left-title">{{$purchase['Purchase Type']}}{{isset($purchase['Condition']) ? ' - '.$purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}</div>
+                                                    <div class="purchase-right-title">Purchase Price: {{$purchase['Purchase Price']}}</div>
+                                                </div>
+                                                <div class="body">
+                                                    <div class="body-text">
+                                                        <span>Cash Deposit:</span> {{$purchase['Cash Deposit']}} - <span>Trade Value:</span> {{$purchase['Trade Value']}} - <span>Trade Description:</span> {{$purchase['Trade Description']}} - <span>Payout Value:</span> {{$purchase['Payout Value']}} - <span>Payout To:</span> {{$purchase['Payout To']}}
+                                                    </div>
+                                                    <div class="body-text">
+                                                    <span>Vendor Details:</span> {{$purchase['Vendor Details']}} <span>Vendor Address:</span> {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : ''}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
+                                                    </div>
+                                                </div>
                                             @endforeach
-                                        </table>
+                                        </div>
                                     </div>
                                 </div>
                             @endif
@@ -222,7 +231,7 @@
 
                     <div class="content">
 
-                        @if(isset($pdfData['Purchases']))
+                        @if(isset($pdfData['Purchases']) && isset($pdfData['Business Structure']))
                             <div class="sub-content">
                                 <div class="title">
                                     Purchases
@@ -248,8 +257,8 @@
                             </div>
                         @endif
 
-                        @if(isset($pdfData['Application References']) && isset($pdfData['Business Structure']))
-                            <div class="sub-content" style="margin-top: 30px">
+                        @if(isset($pdfData['Application References']))
+                            <div class="sub-content" style="{{ isset($pdfData['Business Structure']) ? 'margin-top: 30px' : '' }}">
                                 <div class="title">
                                     Application References
                                 </div>
@@ -754,8 +763,12 @@
 
                 <div class="sub-content">
                     <div class="title">
-                        <div>General Expenses</div>
-                        <div class="right">Combined Monthly Payment: {{$pdfData['General Expenses']['Combined Monthly Payment']}}</div>
+                        <table>
+                            <tr>
+                                <td style="width: 70%;">General Expenses</td>
+                                <td style="width: 30%;">Combined Monthly Payment: {{$pdfData['General Expenses']['Combined Monthly Payment']}}</td>
+                            </tr>
+                        </table>
                     </div>
                     <div class="data">
                         <table>
