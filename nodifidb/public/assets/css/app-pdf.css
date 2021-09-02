@@ -14,13 +14,12 @@
   margin-left: 30px;
   margin-right: 30px;
   padding-top: 30px;
-  padding-bottom: 30px;
-  border-bottom: 7px solid #211447;
 }
 
 .document .header .title {
   float: right;
   margin-top: -45px;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 19px;
   color: #211447;
   font-weight: bold;
@@ -29,7 +28,7 @@
 .document .header .sub-title {
   margin-top: -15px;
   float: right;
-  font-size: 12px;
+  font-size: 11px;
   color: #211447;
 }
 
@@ -38,16 +37,13 @@
   padding: 30px;
 }
 
-.document .content .sub-content {
-  border: 2px solid #211447;
-}
-
 .document .content .sub-content .title {
   background-color: #e4e5e6;
-  padding-left: 20px;
+  padding-left: 10px;
   padding-top: 7px;
   padding-bottom: 7px;
-  font-size: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
   font-weight: bold;
   color: #211447;
 }
@@ -83,10 +79,6 @@
 
 .document .content .sub-content .data {
   font-size: 10px;
-  padding-left: 20px;
-  padding-right: 20px;
-  padding-top: 15px;
-  padding-bottom: 15px;
   width: 100%;
 }
 
@@ -178,6 +170,17 @@
   float: right;
 }
 
+.document .content .sub-content .data .data-table {
+  width: 100%;
+}
+
+.document .content .sub-content .data .data-table > table > tbody > tr > td {
+  padding: 2px;
+  border-bottom: 2px solid #f7f9fa;
+  border-right: 2px solid #f7f9fa;
+  border-left: 2px solid #f7f9fa;
+}
+
 .document .content .sub-content .data .data-table .data-table-title {
   padding-left: 6px;
   font-size: 12px;
@@ -188,20 +191,30 @@
 .document .content .sub-content .data .data-table .data-table-label {
   padding-left: 5px;
   padding-right: 5px;
+  font-style: italic;
+  font-size: 8px;
   margin-bottom: -5px;
 }
 
 .document .content .sub-content .data .data-table .data-table-field {
-  padding: 5px;
   margin: 5px;
-  border: 2px solid #e4e5e6;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 100;
+  font-size: 11px;
 }
 
-.document .content .sub-content .data .key-people > table > tbody > tr > td > div {
-  padding: 5px;
-  margin: 5px;
-  border: 2px solid #e4e5e6;
-  background-color: #f7f9fa;
+.document .content .sub-content .data .key-people {
+  width: 100%;
+}
+
+.document .content .sub-content .data .key-people > table > tbody > tr > td {
+  width: 100%;
+  padding: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  border-bottom: 2px solid #f7f9fa;
+  border-left: 2px solid #f7f9fa;
+  border-right: 2px solid #f7f9fa;
 }
 
 .document .content .sub-content .data .purchase .purchase-title {
@@ -248,6 +261,6 @@
   width: 92.5%;
   margin: 30px;
   bottom: 5px;
-  border-bottom: 7px solid #211447;
+  border-bottom: 3px solid #211447;
 }
 
