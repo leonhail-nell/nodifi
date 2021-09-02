@@ -8,12 +8,16 @@ use Schema;
 use App\Models\Application\Person;
 use App\Models\Application\Business;
 use Illuminate\Support\Str;
+use App\Http\Helpers\Tests\CommonHelpers;
 
 // use Faker\Provider\Person;
 trait AppPDF
 {
     public static $vendor_type;
     public static $loan_kind;
+
+    public static $config_path_windows   = 'app\Nodifi\MakeFile\pdf\field';
+    public static $config_path_linux     = 'app/Nodifi/MakeFile/pdf/field';
 
     public static function getOwners($resource)
     {
@@ -622,15 +626,16 @@ trait AppPDF
         if (!empty($role->kind))
         {
             if ($role instanceof \App\Models\Application\Person) {
-                $fields = self::getRoleDetailedInfoToMap();
+                
+                $fields = self::getFields();
 
-                $labels = array_keys($fields);
+                $labels = array_keys($fields['Application PDF']['Detailed Information']);
 
                 $val = null;
 
                 foreach ($labels as $key => $lb) {
 
-                    foreach ($fields[$lb] as $key => $field) {
+                    foreach ($fields['Application PDF']['Detailed Information'][$lb] as $key => $field) {
 
                         $val = $role->$key;
 
@@ -717,5 +722,13 @@ trait AppPDF
         }
 
         return $data;
+    }
+
+    public static function getFields()
+    {
+        $path = CommonHelpers::isWindows() ? self::$config_path_windows . '\fields.php' : self::$config_path_linux . '/fields.php';
+        $basePath = base_path($path);
+        return include($basePath);
+    
     }
 }

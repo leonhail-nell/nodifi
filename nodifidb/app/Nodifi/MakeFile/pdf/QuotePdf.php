@@ -6,11 +6,12 @@ use App\Nodifi\Service;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Controllers\GeneratePDFController;
 use App\Models\Application\QuoteSetting;
-
+use App\Traits\AppPDF;
 use URL;
 
 class QuotePdf
 {
+    use AppPDF;
 
     public static function pdf($request)
     {
@@ -42,43 +43,46 @@ class QuotePdf
 
         }
 
-        $pdfData = [
-            'Quote ID' => '#000' . $qs->id . ' - ' . $qs->name,
-            'Preferred Loan Requirements' => [
-                'Date Calculated' => date('d/m/Y'),
-                'Loan Type' => str_replace('Secured', '', $qs->loan_product),
-                'Loan Term' => $qs->term_requested . ' Months',
-                'Payment Terms' => $qs->payment_terms,
-                'Balloon' => '$'. number_format($qs->balloon_requested),
-                'Purchase Price' => '$'. number_format($qs-> vehicle_purchase_price),
-                'Deposit / Trade' =>'$'. number_format(($qs->deposit + $qs->trade_value) - $qs->payout_amount),
-                'Loan Amount' => '$'. number_format($qs-> amount_required),
-            ],
-            'Purchase Details' => [
-                'Asset Type' => $qs->asset_type,
-                'Vendor Type' => $qs->vendor_type,
-                'Condition' => $qs->vehicle_condition,
-                'Year' => $qs->vehicle_year,
-                'Make' => $qs->vehicle_make,
-                'Model' => $qs->vehicle_model,
-                'Variant' => $qs->vehicle_variant,
-                'NVIC Number' => $qs->nvic,
-            ],
-            'Key Information' => [
-                'Income Verification' => $qs->business_income_verification_method,
-                'ABN Reg. Date' => $qs->abn_registered_term,
-                'GST Reg. Date' => $qs->gst_registered_term,
-                'Residential Status' => $qs->residential_status,
-                'Employment Type' => $qs->employment_type,
-                'Credit History' => $qs->credit_history,
-                'Previous Bankrupt' => $qs->previous_bankrupt,
-                'Est. Comp Credit Score' => $qs->credit_score_range
-            ],
-            'Product Comparison' => [
-                $quoteLenders
-            ]
+        $pdfData = [];
+        $fields = self::getFields();
+        $labels = array_keys($fields['Quote PDF']);
+        $pdfData['Quote ID'] = '#000' . $qs->id . ' - ' . $qs->name;
 
-        ];
+        $val = null;
+        foreach ($labels as $key => $lb) {
+
+            foreach ($fields['Quote PDF'][$lb] as $key => $field) {
+
+                switch ($field['type']) {
+                    case 'date':
+                        $val = self::formatDate($qs->$key);
+                        break;
+                    case 'money':
+                        $val = self::formatMoney($qs->$key);
+                        break;
+                    default:
+                        $val = $qs->$key;
+                        break;
+                }
+
+                // * Special Conditions
+                if ($key == 'term_requested') {
+                    $val = $val . ' Months';
+                }
+
+                if ($key == 'loan_type') {
+                    $val = str_replace('Secured', '', $qs->$key);
+                }
+
+                if ($key == 'payout_amount') {
+                   $val = (($qs->deposit + $qs->trade_value) - $qs->$key);
+                }
+
+                $pdfData[$lb][$field['label']] = $val;
+            }
+        }
+
+        $pdfData['Product Comparison'] = $quoteLenders ?? null;
 
         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1) {
                  
