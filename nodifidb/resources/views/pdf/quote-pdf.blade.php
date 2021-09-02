@@ -100,35 +100,35 @@
 
             <table class="lender-table">
                 <thead>
-                    <th style="width: 28%;" class="thead-lender">LENDER</th>
-                    <th style="width: 5%;" class="thead"><div>LOAN</div><div>TERM</div></th>
-                    <th style="width: 5%;" class="thead"><div>CUSTOMER</div><div>RATE</div></th>
-                    <th style="width: 5%;" class="thead"><div>BALLOON</div><div>PAYMENT</div></th>
-                    <th style="width: 5%;" class="thead"><div>BANK</div><div>FEES</div></th>
-                    <th style="width: 5%;" class="thead"><div>ORIGINATION</div><div>FEE</div></th>
-                    <th style="width: 5%;" class="thead"><div>MONTHLY</div><div>PAYMENT</div></th>
+                    <th style="width: 10%;" class="thead">Lender</th>
+                    <th style="width: 10%;" class="thead">Loan Term</th>
+                    <th style="width: 15%;" class="thead">Customer Rate</th>
+                    <th style="width: 17%;" class="thead">Balloon Payment</th>
+                    <th style="width: 10%;" class="thead">Bank Fees</th>
+                    <th style="width: 15%;" class="thead">Origination Fee</th>
+                    <th style="width: 17%;" class="thead">Monthly Payment</th>
                 </thead>
                 @foreach($lenders as $lender)
                     <tr>
-                        <td style="width: 20%;">
+                        <td style="width: 10%;">
                             <img src="{{ url('assets/lender/img/'.$lender['logo-class'].'.png') }}" width="80">
                         </td>
-                        <td class="lender-data" style="width: 11%;">
+                        <td class="lender-data" style="width: 12%;">
                             {{$lender['actual-payment']['term-in-months']}} months
                         </td>
-                        <td class="lender-data" style="width: 11%;">
+                        <td class="lender-data" style="width: 12%;">
                             {{$lender['actual-payment']['customer-rate']}}%
                         </td>
-                        <td class="lender-data" style="width: 11%;">
+                        <td class="lender-data" style="width: 12%;">
                             ${{number_format($lender['actual-payment']['balloon'], 2)}}
                         </td>
-                        <td class="lender-data" style="width: 11%;">
+                        <td class="lender-data" style="width: 12%;">
                             ${{number_format($lender['actual-payment']['bank-fees'], 2)}}
                         </td>
-                        <td class="lender-data" style="width: 11%;">
+                        <td class="lender-data" style="width: 12%;">
                             ${{number_format($lender['actual-payment']['broker-fee'], 2)}}
                         </td>
-                        <td class="lender-data" style="width: 11%;">
+                        <td class="lender-data" style="width: 12%;">
                             ${{number_format($lender['actual-payment']['monthly-payment'], 2)}}
                         </td>
                     </tr>
