@@ -2,7 +2,7 @@
 
     $lenders = [];
 
-    foreach($pdfData['Product Comparison'][0]['lenders'] as $lender) {
+    foreach($pdfData['Product Comparison'][0] as $lender) {
         array_push($lenders, $lender);
     }
 
