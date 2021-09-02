@@ -14,8 +14,10 @@ class QuotePdf
 
     public static function pdf($request)
     {
+
         $id = $request['quote-setting-id'];
         $file = $request['file'];
+        $selectedLenders = $request['selected-lenders'];
 
         $host = request()->getHost();
         $tenant = tenancy()->findByDomain($host);
@@ -28,6 +30,17 @@ class QuotePdf
         }
 
         $quoteResult = json_decode($qs->quote->results, true);
+
+        $quoteLenders = [];
+        foreach ($quoteResult['lenders'] as $key => $qr) {
+            
+            if (in_array($key, $selectedLenders)) {
+                
+                $quoteLenders[] = $qr;
+
+            }
+
+        }
 
         $pdfData = [
             'Quote ID' => '#000' . $qs->id . ' - ' . $qs->name,
@@ -62,17 +75,19 @@ class QuotePdf
                 'Est. Comp Credit Score' => $qs->credit_score_range
             ],
             'Product Comparison' => [
-                $quoteResult
+                $quoteLenders
             ]
 
         ];
 
-        //* uncomment this to see the data
+        if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1) {
+                 
+            return [
+                'status' => 200,
+                'data'   => $pdfData
+            ];
 
-        // return [
-        //     'status' => 200,
-        //     'data'   => $pdfData
-        // ];
+        }
 
         $fileName = "$file.pdf";
         $blade = "pdf.$file";
