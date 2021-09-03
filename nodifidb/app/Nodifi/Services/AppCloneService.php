@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Services;
 
+use App\Events\Application\Cloned;
 use App\Nodifi\CalculationEngine;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Service;
@@ -89,6 +90,8 @@ class AppCloneService extends Service
                     'clone-application-id'  => $this->clone->id,
                 ]
             ];
+
+            event(new Cloned($this->app, $this->clone));
         }
     }
 
@@ -103,7 +106,7 @@ class AppCloneService extends Service
 
             $this->cloneRelationships($this->app, $this->clone, $relationships);
 
-            CalculationEngine::calculateValuesInApplication($this->clone);
+            // CalculationEngine::calculateValuesInApplication($this->clone);
 
         } catch (Exception $e) {
 
@@ -113,7 +116,7 @@ class AppCloneService extends Service
 
             $this->responseStatus = 500;
             $this->responseData = [
-                'message' => 'Relationship clone error. Application clone deleted.',
+                'message' => 'Relationship clone error. Cloned data deleted.',
                 'data' => [
                     'error' => $e->getMessage(),
                     'trace' => $e->getTrace(),

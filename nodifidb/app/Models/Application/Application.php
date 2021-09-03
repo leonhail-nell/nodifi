@@ -60,6 +60,12 @@ class Application extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
 
+    const EVENTS = [
+        'created' => 'applications.created',
+        'invite'  => 'run.invite',
+        'clone'   => 'run.clone',
+    ];
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -645,11 +651,6 @@ class Application extends Model
         return $total_loan_amount;
     }
 
-    public static function inviteEvent()
-    {
-        return 'run.invite';
-    }
-
     public function getlastFlowStep()
     {
         $flowStatus = $this->flowStatuses()->first();
@@ -796,11 +797,6 @@ class Application extends Model
     public function getUpdatedAttribute()
     {
         return $this->attributes['updated_at'];
-    }
-
-    public static function createdEvent()
-    {
-        return 'applications.created';
     }
 
     public function getChannel()
