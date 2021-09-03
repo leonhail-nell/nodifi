@@ -62,7 +62,10 @@ class GuestAppValidation
 
     private function checkRelatedApplication($request) {
 
-        $data = json_decode($request->getContent(), true)['data'];
+        $data = json_decode($request->getContent(), true)['data'] ?? null;
+
+        if (is_null($data)) return;
+
         $noRelationships = !array_key_exists('relationships', $data);
 
         if ( $noRelationships || !array_key_exists('application', $data['relationships']) ) return;
