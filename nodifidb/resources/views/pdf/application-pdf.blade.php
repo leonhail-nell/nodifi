@@ -89,7 +89,7 @@
                         
                         ?>
 
-                        @if(isset($pdfData['Key People']))
+                        @if(isset($pdfData['Key People']) && !isset($pdfData['Business Structure']))
                             <div class="sub-content" style="margin-top: 30px">
                                 <div class="title">
                                     Key People
@@ -182,89 +182,121 @@
                                     @endforeach
                                 </div>
                             </div>
-                        @else
-                            @if(isset($pdfData['Purchases']))
-                                <div class="sub-content" style="margin-top: 30px">
-                                    <div class="title">
-                                        Purchases
-                                    </div>
-                                    <div class="data">
-                                        <div class="purchase">
-                                            @foreach($pdfData['Purchases'] as $purchase)
-                                                <div class="purchase-title">
-                                                    <div class="purchase-left-title">{{$purchase['Purchase Type']}}{{isset($purchase['Condition']) ? ' - '.$purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}</div>
-                                                    <div class="purchase-right-title">Purchase Price: {{$purchase['Purchase Price']}}</div>
-                                                </div>
-                                                <div class="body">
-                                                    <div class="body-text">
-                                                        <span>Cash Deposit:</span> {{$purchase['Cash Deposit']}} - <span>Trade Value:</span> {{$purchase['Trade Value']}} - <span>Trade Description:</span> {{$purchase['Trade Description']}} - <span>Payout Value:</span> {{$purchase['Payout Value']}} - <span>Payout To:</span> {{$purchase['Payout To']}}
-                                                    </div>
-                                                    <div class="body-text">
-                                                    <span>Vendor Details:</span> {{$purchase['Vendor Details']}} <span>Vendor Address:</span> {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : ''}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
                         @endif
 
-                    </div>
-
-                    <div class="footer">
-                    </div>
-
-                </div>
-
-                <div class="document">
-                    <div class="header">
-
-                        <div class="img">
-                            <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
-                        </div>
-                        <div class="title">
-                            <div>Finance Application</div>
-                        </div>
-                        <div class="sub-title">{{$pdfData['Finance Application']}}</div>
-
-                    </div>
-
-                    <div class="content">
-
-                        @if(isset($pdfData['Purchases']) && isset($pdfData['Business Structure']))
-                            <div class="sub-content">
+                        @if(isset($pdfData['Purchases']))
+                            <?php $purchase_index = 1; ?>
+                            <div class="sub-content" style="margin-top: 30px">
                                 <div class="title">
                                     Purchases
                                 </div>
                                 <div class="data">
                                     <div class="purchase">
-                                        @foreach($pdfData['Purchases'] as $purchase)
-                                            <div class="purchase-title">
-                                                <div class="purchase-left-title">{{$purchase['Purchase Type']}}{{isset($purchase['Condition']) ? ' - '.$purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}</div>
-                                                <div class="purchase-right-title">Purchase Price: {{$purchase['Purchase Price']}}</div>
-                                            </div>
-                                            <div class="body">
-                                                <div class="body-text">
-                                                    <span>Cash Deposit:</span> {{$purchase['Cash Deposit']}} - <span>Trade Value:</span> {{$purchase['Trade Value']}} - <span>Trade Description:</span> {{$purchase['Trade Description']}} - <span>Payout Value:</span> {{$purchase['Payout Value']}} - <span>Payout To:</span> {{$purchase['Payout To']}}
+                                    @foreach($pdfData['Purchases'] as $purchase)
+                                        <div class="purchase-title">
+                                            <div class="purchase-left-title">
+                                                <div>
+                                                    {{$purchase_index}}. {{$purchase['Purchase Type']}}
                                                 </div>
-                                                <div class="body-text">
-                                                <span>Vendor Details:</span> {{$purchase['Vendor Details']}} <span>Vendor Address:</span> {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : ''}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
+                                                <div>
+                                                    {{isset($purchase['Condition']) ? $purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}
                                                 </div>
                                             </div>
-                                        @endforeach
+                                            <div class="purchase-right-title">
+                                                <div>
+                                                    Purchase Price: {{$purchase['Purchase Price']}}
+                                                </div>
+                                                <div>
+                                                    Cash Deposit: {{$purchase['Cash Deposit']}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="body">
+                                            <div class="data-table">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">
+                                                                Trade Value:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{$purchase['Trade Value'] ? $purchase['Trade Value'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%;">
+                                                            <table style="width: 100%;">
+                                                                <tr>
+                                                                    <td style="width: 50%;">
+                                                                        <div class="data-table-label">
+                                                                            Trade Description:
+                                                                        </div>
+                                                                        <div class="data-table-field">
+                                                                            {{$purchase['Trade Description'] ? $purchase['Trade Description'] : '-'}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td style="width: 50%;">
+                                                                        <div class="data-table-label">
+                                                                            Payout Value:
+                                                                        </div>
+                                                                        <div class="data-table-field">
+                                                                            {{$purchase['Payout Value'] ? $purchase['Payout Value'] : '-'}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">
+                                                                Payout To:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{$purchase['Payout To'] ? $purchase['Payout To'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">
+                                                                Vendor Details:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{$purchase['Vendor Details'] ? $purchase['Vendor Details'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%;">
+                                                            <div class="data-table-label">
+                                                                Vendor Address:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">
+                                                                Vendor Phone:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{$purchase['Vendor Phone'] ? $purchase['Vendor Phone'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <?php $purchase_index++ ?>
+                                    @endforeach
                                     </div>
                                 </div>
                             </div>
                         @endif
 
-                        @if(isset($pdfData['Application References']))
-                            <div class="sub-content" style="{{ isset($pdfData['Business Structure']) ? 'margin-top: 30px' : '' }}">
+                        @if(isset($pdfData['Application References']) && !isset($pdfData['Business Structure']))
+                            <div class="sub-content" style="margin-top: 30px;">
                                 <div class="title">
                                     Application References
                                 </div>
                                 <div class="data">
-                                    <table>
+                                    <table class="loan-pages">
                                         @foreach($pdfData['Application References'] as $key => $reference)
                                             <tr>
                                                 <td>{{$reference['reference_type']}} {{$reference['reference_business_name'] ? ' - '.$reference['reference_business_name'] : ''}} {{$reference['reference_name'] ? ' - '.$reference['reference_name'] : ''}} {{$reference['address'] ? ' - '.$reference['address'] : ''}}</td>
@@ -279,7 +311,50 @@
 
                     <div class="footer">
                     </div>
+
                 </div>
+
+                @if(isset($pdfData['Business Structure']))
+                    <div class="document">
+                        <div class="header">
+
+                            <div class="img">
+                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            </div>
+                            <div class="title">
+                                <div>Finance Application</div>
+                            </div>
+                            <div class="sub-title">{{$pdfData['Finance Application']}}</div>
+
+                        </div>
+
+                        <div class="content">
+
+                            @if(isset($pdfData['Application References']))
+                                <div class="sub-content">
+                                    <div class="title">
+                                        Application References
+                                    </div>
+                                    <div class="data">
+                                        <table class="loan-pages">
+                                            @foreach($pdfData['Application References'] as $key => $reference)
+                                                <tr>
+                                                    <td>{{$reference['reference_type']}} {{$reference['reference_business_name'] ? ' - '.$reference['reference_business_name'] : ''}} {{$reference['reference_name'] ? ' - '.$reference['reference_name'] : ''}} {{$reference['address'] ? ' - '.$reference['address'] : ''}}</td>
+                                                </tr>
+                                            @endforeach
+                                        </table>
+                                    </div>
+                                </div>
+                            @endif
+
+                        </div>
+
+                        <div class="footer">
+                        </div>
+                    </div>
+                @endif
+
+                
             @endif
             
         @endif
@@ -326,8 +401,10 @@
                                                     <table style="width: 100%;">
                                                         <tr>
                                                             <td style="width: 50%;">
-                                                                <div class="data-table-label">Last Name</div>
-                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Last Name'] ? $applicant[$key]['Detailed Information']['Personal']['Last Name'] : '-'}}</div>
+                                                                <div>
+                                                                    <div class="data-table-label">Last Name</div>
+                                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Last Name'] ? $applicant[$key]['Detailed Information']['Personal']['Last Name'] : '-'}}</div>
+                                                                </div>
                                                             </td>
                                                             <td style="width: 50%;">
                                                                 <div class="data-table-label">Date of Birth</div>
@@ -667,32 +744,48 @@
                     <div class="sub-content">
                         <div class="title">
                             <div>Assets</div>
-                            <div class="asset-total">Combined Asset Value: {{$pdfData['Assets']['Combined Asset Value']}}</div>
                         </div>
                         <div class="data">
-                            <table>
+                            <table class="general-pages">
 
                                 <tr>
                                     <td style="width: 10%">ID</td>
-                                    <td style="width: 30%">Asset Type and Description</td>
+                                    <td style="width: 10%">Link</td>
+                                    <td style="width: 55%">Asset Type and Description</td>
                                     <td style="width: 20%">Owners</td>
-                                    <td style="width: 35%">Link</td>
                                     <td style="width: 15%">Value</td>
                                 </tr>
-
+                                            
                                 @foreach($pdfData['Assets']['Data'] as $key => $asset)
-                                        <tr>
-                                            @foreach($asset as $key => $data)
-                                                @if($key == 'Type')
-                                                    <td><div>{{$asset['Type']}}</div><div>{{$asset['Address']}}</div></td>
-                                                @elseif($key != 'Address')
-                                                    <td>{{$data}}</td>
-                                                @endif
-                                                
-                                            @endforeach
-                                        </tr>
+                                    <tr>
+                                        <td class="td-text">{{$asset['Id']}}</td>
+                                        <td class="td-text">{{$asset['Link']}}</td>
+                                        <td class="td-text">
+                                            <div>{{$asset['Type']}}</div>
+                                            <div>{{$asset['Address']}}</div>
+                                        </td class="td-text">
+                                        <td class="td-text">{{$asset['Address']}}</td>
+                                        <td class="td-text">{{$asset['Amount']}}</td>
+                                    </tr>
                                 @endforeach
                                 
+                            </table>
+                        </div>
+                        <div class="data-footer">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 75%;"></td>
+                                    <td style="width: 25%;">
+                                        <div class="right">
+                                            <div>
+                                                Combined Asset Value:
+                                            </div>
+                                            <div class="right">
+                                                {{$pdfData['Assets']['Combined Asset Value']}}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
                             </table>
                         </div>
                     </div>
@@ -702,37 +795,67 @@
                     <div class="sub-content" style="margin-top: 30px;">
                         <div class="title">
                             <div>Liabilities</div>
-                            <div class="liabilities-total">
-                                <table>
-                                    <tr>
-                                        <td style="width: 33%;">Combined Credit Limits: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Credit Limits']}}</td>
-                                        <td style="width: 33%; padding-left: 15px;">Combined Liabilities: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Liabilities']}}</td>
-                                        <td style="width: 33%;">Combined Monthly Payment: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Monthly Payment']}}</td>
-                                    </tr>
-                                </table>
-                            </div>
                         </div>
                         <div class="data">
-                            <table>
+                            <table class="general-pages">
 
                                 <tr>
                                     <td style="width: 5%">ID</td>
-                                    <td style="width: 25%">Asset Type and Description</td>
-                                    <td style="width: 15%">Owners</td>
-                                    <td style="width: 5%">Link</td>
-                                    <td style="width: 15%">Amount Owning</td>
-                                    <td style="width: 20%">Credit Limit</td>
-                                    <td style="width: 15%">Monthly Payment</td>
+                                    <td style="width: 10%">Link</td>
+                                    <td style="width: 30%">Asset Type and Description</td>
+                                    <td style="width: 20%">Owners</td>
+                                    <td style="width: 10%">Credit Limit</td>
+                                    <td style="width: 10%">Amount Owning</td>
+                                    <td style="width: 10%">Monthly Payment</td>
                                 </tr>
 
-                                @foreach($pdfData['Liabilities']['Data'] as $key => $asset)
-                                        <tr>
-                                            @foreach($asset as $key => $data)
-                                                <td><div>{{$asset[$key]}}</div></td>
-                                            @endforeach
-                                        </tr>
+                                @foreach($pdfData['Liabilities']['Data'] as $key => $liability)
+                                    <tr>
+                                        <td class="td-text">{{$liability['Id']}}</td>
+                                        <td class="td-text">{{$liability['Link']}}</td>
+                                        <td class="td-text">
+                                            <div>{{$liability['Type']}}</div>
+                                            <div>{{$liability['Type']}}</div>
+                                        </td class="td-text">
+                                        <td class="td-text">{{$liability['Owners']}}</td>
+                                        <td class="td-text">{{$liability['Credit Limit']}}</td>
+                                        <td class="td-text">{{$liability['Amount']}}</td>
+                                        <td class="td-text">{{$liability['Monthly Payment']}}</td>
+                                    </tr>
                                 @endforeach
                                 
+                            </table>
+                        </div>
+                        <div class="data-footer">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 30%;">
+                                        <div>
+                                            Combined Credit Limits: 
+                                        </div>
+                                        <div>
+                                            {{$pdfData['Liabilities']['Combined Liabilities']['Combined Credit Limits']}}
+                                        </div>
+                                    </td>
+                                    <td style="width: 35%; text-align: center;">
+                                        <div>
+                                            Combined Liabilities: 
+                                        </div>
+                                        <div>
+                                            {{$pdfData['Liabilities']['Combined Liabilities']['Combined Liabilities']}}
+                                        </div>
+                                    </td>
+                                    <td style="width: 30%;">
+                                        <div class="right">
+                                            <div>
+                                                Combined Monthly Payment:
+                                            </div>
+                                            <div class="right">
+                                                {{$pdfData['Liabilities']['Combined Liabilities']['Combined Monthly Payment']}}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
                             </table>
                         </div>
                     </div>
@@ -766,20 +889,17 @@
                     <div class="title">
                         <table>
                             <tr>
-                                <td style="width: 70%;">General Expenses</td>
-                                <td style="width: 30%;">
-                                    Combined Monthly Payment: {{$pdfData['General Expenses']['Combined Monthly Payment']}}
-                                </td>
+                                <td style="width: 100%;">General Expenses</td>
                             </tr>
                         </table>
                     </div>
                     <div class="data">
-                        <table>
+                        <table class="general-pages">
 
                             <tr>
                                 <td style="width: 30%">Expense Type</td>
-                                <td style="width: 55%">Owners</td>
-                                <td style="width: 15%">Monthly Payment</td>
+                                <td style="width: 50%">Owners</td>
+                                <td style="width: 20%">Monthly Payment</td>
                             </tr>
 
                             @foreach($pdfData['General Expenses']['Data'] as $key => $asset)
@@ -790,6 +910,23 @@
                                     </tr>
                             @endforeach
                             
+                        </table>
+                    </div>
+                    <div class="data-footer">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 72%;"></td>
+                                <td style="width: 28%;">
+                                    <div class="right">
+                                        <div>
+                                            Combined Monthly Payment:
+                                        </div>
+                                        <div class="right">
+                                            {{$pdfData['General Expenses']['Combined Monthly Payment']}}
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
                         </table>
                     </div>
                 </div>
