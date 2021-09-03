@@ -125,6 +125,19 @@ class UsersTableSeeder extends UserSeeder
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
+					'username' 			=> 'developer',
+					'email'    			=> 'developer@nodifi.com.au',
+					'password' 			=> 'S]J|L7p@oPZG',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
 					'username' 			=> 'dev.user1',
 					'email'    			=> 'dev.positivegroup@gmail.com',
 					'password' 			=> '40]LFz9F2w(e',
