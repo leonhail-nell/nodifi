@@ -164,6 +164,18 @@ return [
             ],
 */
         ],
+
+        'web_dev_support' => [
+            'address' => [
+                'dave.Longbottom@positivegroup.com.au',
+                'vianca.aquino@positivegroup.com.au', 
+                'mary.tapar@positivelendingsolutions.com.au',
+                'ralph.sison@positivegroup.com.au',
+                'juan.garcia@positivegroup.com.au',
+                'chris.sims@positivegroup.com.au'
+            ],
+            'name' => 'Devs',
+        ]
     ],
     
     'bcc' => [
