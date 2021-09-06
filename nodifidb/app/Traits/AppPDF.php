@@ -664,6 +664,8 @@ trait AppPDF
                     $data[$field['label']] = $val;
                 }
 
+                $dataArr['Business Details'] = $data;
+
 
                 $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
 
