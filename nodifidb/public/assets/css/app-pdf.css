@@ -226,16 +226,15 @@
   padding-right: 5px;
   font-style: italic;
   font-size: 8px;
-  color: #4b4b4b;
   margin-bottom: -5px;
 }
 
 .document .content .sub-content .data .data-table .data-table-field {
   margin: 5px;
   font-family: Arial, Helvetica, sans-serif;
-  font-weight: 100;
-  color: #4b4b4b;
-  font-size: 12px;
+  font-weight: lighter;
+  font-size: 11px;
+  color: #2c2c2c;
 }
 
 .document .content .sub-content .data .key-people {
