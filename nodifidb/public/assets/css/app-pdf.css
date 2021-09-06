@@ -28,6 +28,7 @@
 .document .header .sub-title {
   margin-top: -15px;
   float: right;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 11px;
   color: #211447;
 }
@@ -43,7 +44,7 @@
   padding-top: 7px;
   padding-bottom: 7px;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   color: #211447;
 }
 
@@ -71,7 +72,7 @@
   margin-top: -10px;
   background-color: #e4e5e6;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   padding: 5px;
   color: #211447;
 }
@@ -177,9 +178,14 @@
 }
 
 .document .content .sub-content .data .general-pages .td-text {
-  font-size: 11px;
+  font-size: 12px;
   font-family: Arial, Helvetica, sans-serif;
-  color: #676768;
+  color: #4b4b4b;
+}
+
+.document .content .sub-content .data .loan-pages {
+  font-size: 12px;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .document .content .sub-content .data .loan-pages > tbody > tr:nth-child(even) {
@@ -220,7 +226,7 @@
   padding-right: 5px;
   font-style: italic;
   font-size: 8px;
-  color: #676768;
+  color: #4b4b4b;
   margin-bottom: -5px;
 }
 
@@ -228,8 +234,8 @@
   margin: 5px;
   font-family: Arial, Helvetica, sans-serif;
   font-weight: 100;
-  color: #676768;
-  font-size: 11px;
+  color: #4b4b4b;
+  font-size: 12px;
 }
 
 .document .content .sub-content .data .key-people {
@@ -257,12 +263,20 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.document .content .sub-content .data .purchase .purchase-title .purchase-left-title .sub-title {
+  color: #4b4b4b;
+}
+
 .document .content .sub-content .data .purchase .purchase-title .purchase-right-title {
   float: right;
   margin-top: -43px;
   padding-right: 18px;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
+}
+
+.document .content .sub-content .data .purchase .purchase-title .purchase-right-title .sub-title {
+  color: #4b4b4b;
 }
 
 .document .footer {
