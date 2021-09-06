@@ -52,7 +52,7 @@ trait AppPDF
         return $owners;
     }
 
-    public static function getIncomes($role, $roleName)
+    public static function getIncomes($role, $roleName, $fields)
     {
         $incomesArr = null;
 
@@ -62,36 +62,36 @@ trait AppPDF
 
             if (!empty($income->kind))
             {
+                foreach ($fields['Application PDF']['Incomes'] as $key => $field) {
+                    $val = $income->$key;
 
-                $fields = self::getIncomeToMap();
-
-                foreach ($fields as $key => $field) {
-
-                    $data[self::formatLabel($field)] = $income->$field;
-
-                    if ($field == 'employer_address') {
-                        $data['Employer Address'] = self::getAddress($income->address);
+                    switch ($key) {
+                        case 'income_situation' :
+                            $value = $income->key.' Income';
+                        break;
+                        case 'income_type' :
+                            $val = Helpers::getKindName('Income', $income->kind->id);
+                        break;
+                        case 'employer_address' :
+                        case 'business_address' :
+                        case 'rental_property_address' :
+                            $val = self::getAddress($income->address);
+                        break;
+                        case 'income_amount' :
+                            $val = $income->net_monthly_amount;
+                        break;
                     }
 
-                    if (is_numeric($income->$field)) {
-                        $data[self::formatLabel($field)] = self::formatMoney($income->$field);
+                    if ($field['type'] == 'date') {
+                        $val = self::formatDate($income->$key);
+                    } else if ($field['type'] == 'money') {
+                        $val = self::formatMoney($income->$key);
                     }
+
+                    $data[$field['label']] = $val;
                 }
 
-                $incomesArr[] =
-                [
-                    'Income Situation' => $income->income_situation . ' Income - ' . $roleName,
-                    'Income Type' => Helpers::getKindName('Income', $income->kind->id),
-                    'Income Start Date' => date("d/m/Y", strtotime($income->start_date)),
-                    'Income End Date' =>  date("d/m/Y", strtotime($income->end_date)),
-                    'Employer Name' => $income->employer_name, //* will ask chris what is the abn field and if the person is self employed
-                    'Employer ABN' => $income->abn,
-                    'Emnployer Contact Person' =>  $income->employment_contact_person,
-                    'Employer Contact Number' =>  $income->contact_person_direct_mobile, //* not sure if this is the field
-                    'Data' => $data
-
-                ];
-
+                $incomesArr[] = $data;
             }
         }
 
@@ -273,7 +273,7 @@ trait AppPDF
             return '$' . number_format((int) $amount);
         }
 
-        return "";
+        return null;
     }
 
     public static function formatDate($date)
@@ -323,25 +323,6 @@ trait AppPDF
 
         return $roles;
     }
-
-    public static function getIncomeToMap()
-    {
-        return [
-            'employment_job_status',
-            'job_title',
-            'gross_annual_income',
-            'net_standard_pay',
-            'income_period',
-            'net_monthly_amount',
-            'overtime_pay_monthly_net',
-            'bonus_monthly_net',
-            'commission_monthly_net',
-            'work_allowance_net_monthly',
-            'employer_address'
-        ];
-    }
-
-
 
     public static function formatLabel($field)
     {
@@ -625,9 +606,9 @@ trait AppPDF
 
         if (!empty($role->kind))
         {
+            $fields = self::getFields();
+
             if ($role instanceof \App\Models\Application\Person) {
-                
-                $fields = self::getFields();
 
                 $labels = array_keys($fields['Application PDF']['Detailed Information']);
 
@@ -654,14 +635,14 @@ trait AppPDF
 
                 $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
 
-                $dataArr['Incomes'] = self::getIncomes($role, $roleName, $application);
+                $dataArr['Incomes'] = self::getIncomes($role, $roleName, $fields);
 
             } else {
                 // * Business model
 
                 $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
 
-                $dataArr['Incomes'] = self::getIncomes($role, $roleName, $application);
+                $dataArr['Incomes'] = self::getIncomes($role, $roleName, $fields);
             }
         }
 
@@ -729,6 +710,6 @@ trait AppPDF
         $path = CommonHelpers::isWindows() ? self::$config_path_windows . '\fields.php' : self::$config_path_linux . '/fields.php';
         $basePath = base_path($path);
         return include($basePath);
-    
+
     }
 }

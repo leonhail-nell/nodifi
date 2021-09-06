@@ -131,17 +131,143 @@ return
                 'secondary_country_of_citizenship' => 'string',
                 'visa' => 'string',
                 'visa_expiry_date' => 'date',
-                'visa_expiry_date' => 'date',
             ],
             'Credit History' => [
                 'credit_status' => 'string',
                 'previous_bankrupt' => 'string',
                 'bankruptcy_status' => 'string',
                 'bankruptcy_declared_date' => 'date',
-                'bankruptcy_discharged_date' => 'date',
+                'bankruptcy_discharge_date' => 'date',
+            ]
+        ],
+        'Incomes' => [
+            'income_situation' => [
+                'type' => 'string',
+                'label' => 'Income Situation'
+            ],
+            'income_type' => [
+                'type' => 'string',
+                'label' => 'Income Type'
+            ],
+            'employer_name' => [
+                'type' => 'string',
+                'label' => 'Employer Name'
+            ],
+            'abn' => [
+                'type' => 'string',
+                'label' => 'Employer ABN'
+            ],
+            'start_date' => [
+                'type' => 'date',
+                'label' => 'Start Date'
+            ],
+            'end_date' => [
+                'type' => 'date',
+                'label' => 'End Date'
+            ],
+            'employer_address' => [
+                'type' => 'string',
+                'label' => 'Employer Address'
+            ],
+            'employment_contact_person' => [
+                'type' => 'string',
+                'label' => 'Contact Person'
+            ],
+            'contact_person_direct_mobile' => [
+                'type' => 'string',
+                'label' => 'Contact Number'
+            ],
+            'employment_job_status' => [
+                'type' => 'string',
+                'label' => 'Job Status'
+            ],
+            'job_title' => [
+                'type' => 'string',
+                'label' => 'Job Title'
+            ],
+            'employment_on_probation' => [
+                'type' => 'string',
+                'label' => 'On Probation'
+            ],
+            'gross_annual_income' => [
+                'type' => 'money',
+                'label' => 'Gross Annual Income'
+            ],
+            'net_standard_pay' => [
+                'type' => 'money',
+                'label' => 'Net Standard Pay'
+            ],
+            'income_period' => [
+                'type' => 'string',
+                'label' => 'Income Frequency'
+            ],
+            'net_monthly_amount' => [
+                'type' => 'money',
+                'label' => 'Net Monthly Income'
+            ],
+            'overtime_pay_monthly_net' => [
+                'type' => 'money',
+                'label' => 'Overtime Income'
+            ],
+            'bonus_monthly_net' => [
+                'type' => 'money',
+                'label' => 'Bonus Income'
+            ],
+            'commission_monthly_net' => [
+                'type' => 'money',
+                'label' => 'Commission Income'
+            ],
+            'work_allowance_net_monthly' => [
+                'type' => 'money',
+                'label' => 'Allowance Income'
+            ],
+            'business_name' => [
+                'type' => 'string',
+                'label' => 'Business Name'
+            ],
+            'business_address' => [
+                'type' => 'string',
+                'label' => 'Business Address'
+            ],
+            'self_employed_gst_registered' => [
+                'type' => 'string',
+                'label' => 'GST Registered'
+            ],
+            'self_employed_date_registered_gst' => [
+                'type' => 'date',
+                'label' => 'GST Registered Date'
+            ],
+            'nature_of_business' => [
+                'type' => 'string',
+                'label' => 'Nature of Business'
+            ],
+            'no_income_reason' => [
+                'type' => 'string',
+                'label' => 'Reason for No Income'
+            ],
+            'additional_notes' => [
+                'type' => 'string',
+                'label' => 'Additional Notes'
+            ],
+            'income_amount' => [
+                'type' => 'money',
+                'label' => 'Income Amount'
+            ],
+            'rental_property_address' => [
+                'type' => 'string',
+                'label' => 'Rental Property Address'
+            ],
+            'other_benefit_description' => [
+                'type' => 'string',
+                'label' => 'Rental Property Address'
+            ],
+            'income_additional_comments' => [
+                'type' => 'string',
+                'label' => 'Additional Notes'
             ]
         ]
-       
+
+
     ]
 
 ];
