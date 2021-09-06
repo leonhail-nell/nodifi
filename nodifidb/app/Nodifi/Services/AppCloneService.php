@@ -16,10 +16,17 @@ class AppCloneService extends Service
 
     protected $clone;
     private $success = true;
+    private $clonesContainer = [];
 
-    const NON_CLONEABLE_RESOURCES = [
-        'Application', 'User', 'Calculation', 'Group',
-        'Kind', 'Validation'
+    const UNCLONABLE_RESOURCES = [
+        'User', 'Group', 'Kind', 'Validation',
+        'Flow', 'Step',
+    ];
+
+    const NON_RELATABLE_RESOURCES = [
+        'Calculation', 'Sub', 'Purchase',
+        'Box', 'Bid', 'BidLender', 'Quote',
+        'MappingResult', 'FileNote', 'Lead',
     ];
 
     protected $clonedResources = [];
@@ -106,7 +113,7 @@ class AppCloneService extends Service
 
             $this->cloneRelationships($this->app, $this->clone, $relationships);
 
-            // CalculationEngine::calculateValuesInApplication($this->clone);
+            $this->createNewRelated();
 
         } catch (Exception $e) {
 
@@ -125,15 +132,19 @@ class AppCloneService extends Service
         }
     }
 
-    private function cloneRelationships($parent, $clone, $relationships) {
+    private function cloneRelationships($parent, $clone, $relationships, $source = '') {
 
         // debug
-        // if ($clone instanceof \App\Models\Application\Person) dd($relationships);
+        // if ($clone instanceof \App\Models\Application\Application) {
+        //     $this->clone->delete(); dd($relationships);
+        // }
 
         foreach($relationships as $relationship) {
 
             // debug
-            // if ($clone instanceof \App\Models\Application\Person && $relationship == 'parentParts') dd('here');
+            // if ($clone instanceof \App\Models\Application\Asset && $relationship == 'address') {
+            //     dd([get_class($parent), get_class($clone), $source, collect($clone->$relationship)->isNotEmpty()]);
+            // }
 
             if ( collect($parent->$relationship)->isEmpty() || collect($clone->$relationship)->isNotEmpty() ) continue;
 
@@ -144,50 +155,41 @@ class AppCloneService extends Service
 
             foreach($relResource as $resource) {
 
-                $resourceClone = null;
+                $resourceClone = $this->getClone($resource);
 
-                // if the relationship is a morphTo (e.g. part->child()) the resourceClone needs to be saved and associated
-                if ( $parent->$relationship() instanceof \Illuminate\Database\Eloquent\Relations\MorphTo  ) {
+                if ( is_null($resourceClone) && $this->isCloneable($relModelClass) ) {
 
                     $resourceClone = $resource->replicate($this->getExcludedFields($relModelInstance));
-
-                    if ( array_key_exists('application_id', $resource->toArray()) ) {
-                        $resourceClone->application_id = $this->clone->id;
-                    }
-
                     $resourceClone->save();
 
-                    $clone->$relationship()->associate($resourceClone)->save();
-
-                    $this->cloneRelationships($resource, $resourceClone, $relResRelationships);
-                }
-                else if ( $this->isCloneable($relModelClass) ) {
-
-                    $resourceClone = $resource->replicate($this->getExcludedFields($relModelInstance));
-
-                    $resourceClone = $clone->$relationship()->create($resourceClone->toArray());
+                    $this->clonesContainer[] = [
+                        'type'      => $relModelClass,
+                        'parent_id' => $resource->id,
+                        'clone'     => $resourceClone,
+                    ];
 
                     if ( method_exists($resourceClone, 'application') ) {
-
-                        $resourceClone->application()->associate($this->clone);
-                        $resourceClone->save();
+                        $resourceClone->application()->associate($this->clone)->save();
                     }
 
-                    $this->cloneRelationships($resource, $resourceClone, $relResRelationships);
+                    $this->saveOrAssociate($clone, $relationship, $resourceClone);
+
+                    $this->cloneRelationships($resource, $resourceClone, $relResRelationships, get_class($parent));
                 }
-                else {
-
-                    if (method_exists($clone->$relationship(), 'save')) {
-                        $clone->$relationship()->save($resource);
-                    }
-                    else {
-                        $clone->$relationship()->associate($resource);
-                    }
+                else if ( $this->isRelatable($relModelClass) ) {
+                    $this->saveOrAssociate($clone, $relationship, $resourceClone ?? $resource);
                 }
 
                 $clone->save();
             }
         }
+    }
+
+    private function createNewRelated() {
+
+        $this->clone->sub()->create([]);
+
+        CalculationEngine::calculateValuesInApplication($this->clone);
     }
 
     private function getRelationships($resource) {
@@ -198,8 +200,22 @@ class AppCloneService extends Service
         return $related instanceof \Illuminate\Database\Eloquent\Collection ? collect($related) : collect([$related]);
     }
 
+    private function getClone($resource) {
+
+        $data = collect($this->clonesContainer)
+                    ->where('type', get_class($resource))
+                    ->where('parent_id', $resource->id)
+                    ->first();
+
+        return $data['clone'] ?? null;
+    }
+
     private function isCloneable($modelClass) {
-        return !in_array(Str::afterLast($modelClass, '\\'), self::NON_CLONEABLE_RESOURCES);
+        return !in_array(Str::afterLast($modelClass, '\\'), self::UNCLONABLE_RESOURCES);
+    }
+
+    private function isRelatable($modelClass) {
+        return !in_array(Str::afterLast($modelClass, '\\'), self::NON_RELATABLE_RESOURCES);
     }
 
     private function getExcludedFields($model) {
@@ -211,5 +227,15 @@ class AppCloneService extends Service
         });
 
         return $fields;
+    }
+
+    private function saveOrAssociate($resource, $relationship, $record) {
+
+        if (method_exists($resource->$relationship(), 'save')) {
+            $resource->$relationship()->save($record);
+        }
+        else {
+            $resource->$relationship()->associate($record)->save();
+        }
     }
 }
