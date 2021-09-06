@@ -140,6 +140,44 @@ return
                 'bankruptcy_discharge_date' => 'date',
             ]
         ],
+        'Business Details' => [
+            'role_type' => [
+                'type' => 'string',
+                'label' => 'Role Type'
+            ],
+            'business_legal_name' => [
+                'type' => 'string',
+                'label' => 'Business Entity Name'
+            ],
+            'abn_number' => [
+                'type' => 'string',
+                'label' => 'ABN'
+            ],
+            'acn_number' => [
+                'type' => 'string',
+                'label' => 'ACN'
+            ],
+            'date_registered_abn' => [
+                'type' => 'date',
+                'label' => 'Date Registered ABN'
+            ],
+            'date_registered_gst' => [
+                'type' => 'date',
+                'label' => 'Date Registered GST'
+            ],
+            'registered_business_name' => [
+                'type' => 'string',
+                'label' => 'Registered Business Name'
+            ],
+            'nature_of_business' => [
+                'type' => 'string',
+                'label' => 'Nature of Business'
+            ],
+            'business_address' => [
+                'type' => 'string',
+                'label' => 'Business Address'
+            ],
+        ],
         'Incomes' => [
             'income_situation' => [
                 'type' => 'string',

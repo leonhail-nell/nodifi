@@ -67,7 +67,7 @@ trait AppPDF
 
                     switch ($key) {
                         case 'income_situation' :
-                            $value = $income->key.' Income';
+                            $val = $income->key.' Income';
                         break;
                         case 'income_type' :
                             $val = Helpers::getKindName('Income', $income->kind->id);
@@ -87,6 +87,8 @@ trait AppPDF
                     } else if ($field['type'] == 'money') {
                         $val = self::formatMoney($income->$key);
                     }
+
+                    $data['Role Name'] = $roleName;
 
                     $data[$field['label']] = $val;
                 }
@@ -639,6 +641,29 @@ trait AppPDF
 
             } else {
                 // * Business model
+
+                foreach ($fields['Application PDF']['Business Details'] as $key => $field) {
+
+                    $val = $role->$key;
+
+                    switch ($key) {
+                        case 'role_type' :
+                            $val = $role;
+                        break;
+                        case 'business_address' :
+                            $val = self::getAddress($role->address);
+                        break;
+                    }
+
+                    if ($field['type'] == 'date') {
+                        $val = self::formatDate($role->$key);
+                    } else if ($field['type'] == 'money') {
+                        $val = self::formatMoney($role->$key);
+                    }
+
+                    $data[$field['label']] = $val;
+                }
+
 
                 $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
 
