@@ -297,7 +297,7 @@ return
             ],
             'other_benefit_description' => [
                 'type' => 'string',
-                'label' => 'Rental Property Address'
+                'label' => 'Other Benefits Descriptions'
             ],
             'income_additional_comments' => [
                 'type' => 'string',
