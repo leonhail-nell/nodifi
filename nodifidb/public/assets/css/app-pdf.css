@@ -181,12 +181,14 @@
 .document .content .sub-content .data .general-pages .td-text {
   font-size: 12px;
   font-family: Arial, Helvetica, sans-serif;
-  color: #2c2c2c;
+  font-weight: 100;
+  color: #3d3d3d;
 }
 
 .document .content .sub-content .data .loan-pages {
   font-size: 12px;
-  color: #2c2c2c;
+  font-weight: 100;
+  color: #3d3d3d;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -234,9 +236,11 @@
 .document .content .sub-content .data .data-table .data-table-field {
   margin: 5px;
   font-family: Arial, Helvetica, sans-serif;
-  font-weight: lighter;
+  font-weight: 100;
+  color: #3d3d3d;
   font-size: 12px;
-  color: #2c2c2c;
+  font-weight: 100;
+  color: #3d3d3d;
 }
 
 .document .content .sub-content .data .key-people {
@@ -265,7 +269,8 @@
 }
 
 .document .content .sub-content .data .purchase .purchase-title .purchase-left-title .sub-title {
-  color: #2c2c2c;
+  font-weight: 100;
+  color: #3d3d3d;
 }
 
 .document .content .sub-content .data .purchase .purchase-title .purchase-right-title {
@@ -277,7 +282,8 @@
 }
 
 .document .content .sub-content .data .purchase .purchase-title .purchase-right-title .sub-title {
-  color: #2c2c2c;
+  font-weight: 100;
+  color: #3d3d3d;
 }
 
 .document .footer {
