@@ -35,57 +35,15 @@ class AppCloneService extends Service
     {
         $data = $this->data()['data'] ?? null;
 
-        if ( is_null($data) ) {
+        $this->validateRequest($data);
 
-            $this->responseStatus = 400;
-            $this->responseData = [
-                'message' => 'The member data is required.'
-            ];
+        if ($this->responseStatus != 200) return;
 
-            return;
-        }
+        $this->app = Resources::getClass('applications')::find($data['source-application-id']);
 
-        $appId = $data['source-application-id'] ?? null;
+        $this->validateApp();
 
-        if ( is_null($appId)) {
-
-            $this->responseStatus = 400;
-            $this->responseData = [
-                'message' => 'The member data.source-application-id is required.'
-            ];
-
-            return;
-        }
-
-        $app = Resources::getClass('applications')::find($appId);
-
-        if ( is_null($app)) {
-
-            $this->responseStatus = 404;
-            $this->responseData = [
-                'message' => 'Application not found.',
-                'data' => [
-                    'source-application-id' => $appId,
-                ]
-            ];
-
-            return;
-        }
-
-        if ( !$app->accessible('update') )
-        {
-            $this->responseStatus = 403;
-            $this->responseData = [
-                'message' => 'Forbidden Access.',
-                'data' => [
-                    'source-application-id' => $appId,
-                ]
-            ];
-
-            return;
-        }
-
-        $this->app = $app;
+        if ($this->responseStatus != 200) return;
 
         $this->clone();
 
@@ -93,12 +51,52 @@ class AppCloneService extends Service
             $this->responseData = [
                 'message' => 'Application cloned successfully.',
                 'data' => [
-                    'source-application-id' => $appId,
+                    'source-application-id' => $this->app->id,
                     'clone-application-id'  => $this->clone->id,
                 ]
             ];
 
             event(new Cloned($this->app, $this->clone));
+        }
+    }
+
+    private function validateRequest($data) {
+
+        if ( is_null($data) ) {
+
+            $this->responseStatus = 400;
+            $this->responseData = [
+                'message' => 'The member data is required.'
+            ];
+        }
+
+        else if ( !array_key_exists('source-application-id', $data) ) {
+
+            $this->responseStatus = 400;
+            $this->responseData = [
+                'message' => 'The member data.source-application-id is required.'
+            ];
+        }
+    }
+
+    private function validateApp() {
+
+        $app = $this->app;
+
+        if ( is_null($app)) {
+
+            $this->responseStatus = 404;
+            $this->responseData = [
+                'message' => 'Source application not found.',
+            ];
+        }
+
+        else if ( !$app->accessible('update') )
+        {
+            $this->responseStatus = 403;
+            $this->responseData = [
+                'message' => 'Forbidden Access.',
+            ];
         }
     }
 
