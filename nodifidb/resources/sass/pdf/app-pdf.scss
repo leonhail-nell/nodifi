@@ -48,7 +48,8 @@
                 padding-top: 7px;
                 padding-bottom: 7px;
                 font-family: Arial, Helvetica, sans-serif;
-                font-size: 16px;
+                font-size: 14px;
+                font-weight: 700;
                 color: #211447;
 
                 .liabilities-total {
@@ -189,13 +190,14 @@
                     .td-text {
                         font-size: 12px;
                         font-family: Arial, Helvetica, sans-serif;
-                        color: #4b4b4b;
+                        color: rgb(44, 44, 44);
                     }
 
                 }
 
                 .loan-pages {
                     font-size: 12px;
+                    color: rgb(44, 44, 44);
                     font-family: Arial, Helvetica, sans-serif;
 
                     & > tbody > tr:nth-child(even) {
@@ -236,16 +238,15 @@
                         padding-right: 5px;
                         font-style: italic;
                         font-size: 8px;
-                        color: #4b4b4b;
                         margin-bottom: -5px;
                     }
 
                     .data-table-field {
                         margin: 5px;
                         font-family: Arial, Helvetica, sans-serif;
-                        font-weight: 100;
-                        color: #4b4b4b;
+                        font-weight: lighter;
                         font-size: 12px;
+                        color: rgb(44, 44, 44);
                     }
                 }
 
@@ -274,7 +275,7 @@
                             font-family: Arial, Helvetica, sans-serif;
 
                             .sub-title {
-                                color: #4b4b4b;
+                                color: rgb(44, 44, 44);
                             }
                         }
     
@@ -286,7 +287,7 @@
                             font-size: 12px;
 
                             .sub-title {
-                                color: #4b4b4b;
+                                color: rgb(44, 44, 44);
                             }
                         }
 
