@@ -198,7 +198,7 @@
                                                 <div>
                                                     {{$purchase_index}}. {{$purchase['Purchase Type']}}
                                                 </div>
-                                                <div>
+                                                <div class="sub-title">
                                                     {{isset($purchase['Condition']) ? $purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}
                                                 </div>
                                             </div>
@@ -206,7 +206,7 @@
                                                 <div>
                                                     Purchase Price: {{$purchase['Purchase Price']}}
                                                 </div>
-                                                <div>
+                                                <div class="sub-title">
                                                     Cash Deposit: {{$purchase['Cash Deposit']}}
                                                 </div>
                                             </div>
@@ -565,7 +565,7 @@
                             <div class="sub-content" style="margin-top: 30px">
                                 <div class="title">Address History {{isset($key) ? ' - '.$key : ''}}</div>
                                 <div class="data">
-                                    <table>
+                                    <table class="loan-pages">
                                         @foreach($applicant[$key]['Address History'] as $address)
                                             <tr>
                                                 <td>{{$address['Full Address']}}</td>
@@ -774,8 +774,8 @@
                         <div class="data-footer">
                             <table style="width: 100%;">
                                 <tr>
-                                    <td style="width: 75%;"></td>
-                                    <td style="width: 25%;">
+                                    <td style="width: 70%;"></td>
+                                    <td style="width: 30%;">
                                         <div class="right">
                                             <div>
                                                 Combined Asset Value:
@@ -905,7 +905,7 @@
                             @foreach($pdfData['General Expenses']['Data'] as $key => $asset)
                                     <tr>
                                         @foreach($asset as $key => $data)
-                                            <td>{{$data}}</td>
+                                            <td class="td-text">{{$data}}</td>
                                         @endforeach
                                     </tr>
                             @endforeach
@@ -915,8 +915,8 @@
                     <div class="data-footer">
                         <table style="width: 100%;">
                             <tr>
-                                <td style="width: 72%;"></td>
-                                <td style="width: 28%;">
+                                <td style="width: 70%;"></td>
+                                <td style="width: 30%;">
                                     <div class="right">
                                         <div>
                                             Combined Monthly Payment:

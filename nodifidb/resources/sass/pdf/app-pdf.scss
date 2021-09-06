@@ -30,6 +30,7 @@
         .sub-title {
             margin-top: -15px;
             float: right;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 11px;
             color: #211447;
         }
@@ -47,7 +48,7 @@
                 padding-top: 7px;
                 padding-bottom: 7px;
                 font-family: Arial, Helvetica, sans-serif;
-                font-size: 14px;
+                font-size: 16px;
                 color: #211447;
 
                 .liabilities-total {
@@ -79,7 +80,7 @@
                 margin-top: -10px;
                 background-color: #e4e5e6;
                 font-family: Arial, Helvetica, sans-serif;
-                font-size: 14px;
+                font-size: 16px;
                 padding: 5px;
                 color: #211447;
 
@@ -186,14 +187,17 @@
                         font-family: Arial, Helvetica, sans-serif;
                     }
                     .td-text {
-                        font-size: 11px;
+                        font-size: 12px;
                         font-family: Arial, Helvetica, sans-serif;
-                        color: #676768;
+                        color: #4b4b4b;
                     }
 
                 }
 
                 .loan-pages {
+                    font-size: 12px;
+                    font-family: Arial, Helvetica, sans-serif;
+
                     & > tbody > tr:nth-child(even) {
                         background:#f7f9fa;
                     }
@@ -232,7 +236,7 @@
                         padding-right: 5px;
                         font-style: italic;
                         font-size: 8px;
-                        color: #676768;
+                        color: #4b4b4b;
                         margin-bottom: -5px;
                     }
 
@@ -240,8 +244,8 @@
                         margin: 5px;
                         font-family: Arial, Helvetica, sans-serif;
                         font-weight: 100;
-                        color: #676768;
-                        font-size: 11px;
+                        color: #4b4b4b;
+                        font-size: 12px;
                     }
                 }
 
@@ -268,6 +272,10 @@
                             padding: 5px;
                             font-size: 12px;
                             font-family: Arial, Helvetica, sans-serif;
+
+                            .sub-title {
+                                color: #4b4b4b;
+                            }
                         }
     
                         .purchase-right-title {
@@ -276,6 +284,10 @@
                             padding-right: 18px;
                             font-family: Arial, Helvetica, sans-serif;
                             font-size: 12px;
+
+                            .sub-title {
+                                color: #4b4b4b;
+                            }
                         }
 
                     }
