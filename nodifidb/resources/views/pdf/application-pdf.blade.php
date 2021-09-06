@@ -829,7 +829,7 @@
                         <div class="data-footer">
                             <table style="width: 100%;">
                                 <tr>
-                                    <td style="width: 30%;">
+                                    <td style="width: 27%;">
                                         <div>
                                             Combined Credit Limits: 
                                         </div>
@@ -845,7 +845,7 @@
                                             {{$pdfData['Liabilities']['Combined Liabilities']['Combined Liabilities']}}
                                         </div>
                                     </td>
-                                    <td style="width: 30%;">
+                                    <td style="width: 33%;">
                                         <div class="right">
                                             <div>
                                                 Combined Monthly Payment:
@@ -915,8 +915,8 @@
                     <div class="data-footer">
                         <table style="width: 100%;">
                             <tr>
-                                <td style="width: 70%;"></td>
-                                <td style="width: 30%;">
+                                <td style="width: 65%;"></td>
+                                <td style="width: 35%;">
                                     <div class="right">
                                         <div>
                                             Combined Monthly Payment:
