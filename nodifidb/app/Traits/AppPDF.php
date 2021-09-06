@@ -648,7 +648,11 @@ trait AppPDF
 
                     switch ($key) {
                         case 'role_type' :
-                            $val = $role;
+                            $kind_id = $role->kind()->first()->id;
+                            $className = get_class($role);
+                            $baseClass = class_basename($className);
+                            $role_kind = Helpers::getKindName($baseClass, $kind_id);
+                            $val = $role_kind;
                         break;
                         case 'business_address' :
                             $val = self::getAddress($role->address);
