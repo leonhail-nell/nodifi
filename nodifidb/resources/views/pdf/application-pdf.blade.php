@@ -299,7 +299,15 @@
                                     <table class="loan-pages">
                                         @foreach($pdfData['Application References'] as $key => $reference)
                                             <tr>
-                                                <td>{{$reference['reference_type']}} {{$reference['reference_business_name'] ? ' - '.$reference['reference_business_name'] : ''}} {{$reference['reference_name'] ? ' - '.$reference['reference_name'] : ''}} {{$reference['address'] ? ' - '.$reference['address'] : ''}}</td>
+                                                <td style="width: 20%;">{{$reference['reference_type']}}</td>
+                                                <td style="width: 70%;">
+                                                    <div>
+                                                        {{$reference['reference_name'] ? ' '.$reference['reference_name'] : ''}}
+                                                    </div>
+                                                    <div>
+                                                        {{$reference['address'] ? ' '.$reference['address'] : ''}}
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </table>
@@ -339,7 +347,15 @@
                                         <table class="loan-pages">
                                             @foreach($pdfData['Application References'] as $key => $reference)
                                                 <tr>
-                                                    <td>{{$reference['reference_type']}} {{$reference['reference_business_name'] ? ' - '.$reference['reference_business_name'] : ''}} {{$reference['reference_name'] ? ' - '.$reference['reference_name'] : ''}} {{$reference['address'] ? ' - '.$reference['address'] : ''}}</td>
+                                                    <td style="width: 20%;">{{$reference['reference_type']}}</td>
+                                                    <td style="width: 70%;">
+                                                        <div>
+                                                            {{$reference['reference_name'] ? ' '.$reference['reference_name'] : ''}}
+                                                        </div>
+                                                        <div>
+                                                            {{$reference['address'] ? ' '.$reference['address'] : ''}}
+                                                        </div>
+                                                    </td>
                                                 </tr>
                                             @endforeach
                                         </table>
@@ -811,7 +827,10 @@
 
                             @if(isset($applicant[$key]['Address History']) && !isset($applicant[$key]['Business Details']))
                             <div class="sub-content" style="margin-top: 30px">
-                                <div class="title">Address History {{isset($key) ? ' - '.$key : ''}}</div>
+                                <div class="title">
+                                    <div>Address History</div>
+                                    <div class="right">{{isset($key) ? $key : ''}}</div>
+                                </div>
                                 <div class="data">
                                     <table class="loan-pages">
                                         @foreach($applicant[$key]['Address History'] as $address)
