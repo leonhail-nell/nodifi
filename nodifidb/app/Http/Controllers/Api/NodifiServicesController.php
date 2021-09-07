@@ -21,6 +21,7 @@ class NodifiServicesController extends Controller
         'SalesforceLeadToLeadService',
         'SalesforceLeadToCaseService',
         'AppCloneService',
+        'MakeFileService',
     ];
 
     public function run(Request $request, $serviceName)
