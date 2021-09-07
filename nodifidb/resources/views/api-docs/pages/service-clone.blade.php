@@ -7,7 +7,7 @@
 		<div class="item-content">
 
 			<h4>Description</h4>
-			<p>The Clone service provides the user a way to copy an application and all its financial objects. </p>
+			<p>The Clone service provides the user a way to copy an application and all its financial objects. This sets the new application's attribute, <code>clone</code> to 1.</p>
 			<p>This creates copies of the following related resources:</p>
 
 			<ul>
