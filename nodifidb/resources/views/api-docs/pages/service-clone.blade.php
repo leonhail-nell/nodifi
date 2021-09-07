@@ -11,7 +11,7 @@
 			<p>This creates copies of the following related resources:</p>
 
 			<ul>
-				<li>Loan</li>
+				<li>Loan (Only <code>loan-type</code> and <code>finance-for-business-purposes</code> attributes will be copied)</li>
 				<li>Address</li>
 				<li>Occupancy</li>
 				<li>Person</li>
@@ -29,9 +29,10 @@
 			<ul>
 				<li>User</li>
 				<li>Group</li>
+				<li>Kind</li>
 			</ul>
 
-			<p>These are created new:</p>
+			<p>These are re-created:</p>
 
 			<ul>
 				<li>Calculation</li>
