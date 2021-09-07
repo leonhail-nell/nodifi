@@ -67,8 +67,9 @@ trait AppPDF
 
                     switch ($key) {
                         case 'income_situation' :
-                            $val = $income->key.' Income';
+                            $val = $income->$key.' Income';
                         break;
+                        case 'sub_kind_name' :
                         case 'income_type' :
                             $val = Helpers::getKindName('Income', $income->kind->id);
                         break;

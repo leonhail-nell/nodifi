@@ -295,6 +295,10 @@ return
                 'type' => 'string',
                 'label' => 'Rental Property Address'
             ],
+            'sub_kind_name' => [
+                'type' => 'string',
+                'label' => 'Sub Kind Name'
+            ],
             'other_benefit_description' => [
                 'type' => 'string',
                 'label' => 'Other Benefits Descriptions'
@@ -302,6 +306,26 @@ return
             'income_additional_comments' => [
                 'type' => 'string',
                 'label' => 'Additional Notes'
+            ],
+            'income_verification_method' => [
+                'type' => 'string',
+                'label' => 'Income Verification Method'
+            ],
+            'reporting_period' => [
+                'type' => 'string',
+                'label' => 'Financial Reporting Period'
+            ],
+            'revenue' => [
+                'type' => 'money',
+                'label' => 'Annual Revenue'
+            ],
+            'depreciation' => [
+                'type' => 'string',
+                'label' => 'Depreciation and Other Add Backs'
+            ],
+            'profit_before_tax_annual' => [
+                'type' => 'money',
+                'label' => 'Annual Profit Before Tax'
             ]
         ]
 
