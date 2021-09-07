@@ -96,9 +96,9 @@ class ApplicationPdf
          $liabilities = $application->liabilities;
          $expenses = $application->expenses;
 
-         list($pdfData['Applicants'][]['Assets']['Data'], $pdfData['Applicants'][]['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
+         list($pdfData['Assets'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
 
-         list($pdfData['Applicants'][]['Liabilities']['Data'], $pdfData['Applicants'][]['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
+         list($pdfData['Liabilities'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
 
          list($pdfData['General Expenses']['Data'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
 

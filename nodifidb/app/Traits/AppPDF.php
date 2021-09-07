@@ -222,23 +222,11 @@ trait AppPDF
 
                 $owners = self::getOwners($res);
 
-                // * get the type per owner
-
-                $ownersArr = explode(',', $owners);
-
-                foreach ($ownersArr as $owner) {
-                    if ($owner instanceof \App\Models\Application\Person) {
-                        $typeArr[] = 'person';
-                    } else {
-                        $typeArr[] = 'business';
-                    }
-                }
-
                 $link = self::getLinkResource($linkResource, $relatedResource, $res);
 
                 $substr = substr($className, 0, 1);
 
-                if (in_array('business', $typeArr)) {
+                if ($res->businesses()->exists()) {
                     switch ($className) {
                         case 'Asset':
                             $relAddress = $res->address;
@@ -279,6 +267,7 @@ trait AppPDF
                             $array['Person'][] = [
                                 'Id' => $res->id,
                                 'Type' => $kind,
+                                'Owners' => $owners,
                                 'Link' => $link == null ? '' : "$substr:" . $link,
                                 'Amount' => self::formatMoney($res->asset_value),
                                 'Address' => self::getAddress($relAddress) ?? ""
@@ -290,6 +279,7 @@ trait AppPDF
                             $array['Person'][] = [
                                 'Id' => $res->id,
                                 'Type' => $kind,
+                                'Owners' => $owners,
                                 'Link' => $link == null ? '' : "$substr:" . $link,
                                 'Amount' => self::formatMoney($res->amount_owing),
                                 'Credit Limit' => self::formatMoney($res->credit_limit),
