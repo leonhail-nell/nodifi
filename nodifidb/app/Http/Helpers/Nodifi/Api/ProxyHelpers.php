@@ -196,7 +196,7 @@ class ProxyHelpers
                             $employment_type = self::getEmploymentTypeMapping($application_type);
                         }
                         
-                        $value = DataHelpers::sanitizePicklistValues($employment_type);
+                        $value = $employment_type;
                         
                     } else {
                         $value = self::{$callFunction}($resource)->$field;
