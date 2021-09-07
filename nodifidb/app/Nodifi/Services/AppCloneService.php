@@ -18,15 +18,24 @@ class AppCloneService extends Service
     private $success = true;
     private $clonesContainer = [];
 
-    const UNCLONABLE_RESOURCES = [
-        'User', 'Group', 'Kind', 'Validation',
-        'Flow', 'Step',
+    const CLONE_SPECIFIC_FIELDS = [
+        'Loan' => [
+            'loan_type',
+            'finance_for_business_purposes',
+        ],
     ];
 
-    const NON_RELATABLE_RESOURCES = [
-        'Calculation', 'Sub', 'Purchase',
+    const RELATABLE_RESOURCES = [
+        'User', 'Group', 'Kind',
+    ];
+
+    const UNCLONABLE_RESOURCES = [
+        'User', 'Group', 'Kind',
+        'Calculation', 'Lead', 'Purchase',
         'Box', 'Bid', 'BidLender', 'Quote',
-        'MappingResult', 'FileNote', 'Lead',
+        'Sub', 'MappingResult', 'FileNote',
+        'Validation', 'Flow', 'Step',
+        'FlowStatus', 'StepStatus',
     ];
 
     protected $clonedResources = [];
@@ -174,7 +183,7 @@ class AppCloneService extends Service
 
                     $this->cloneRelationships($resource, $resourceClone, $relResRelationships, get_class($parent));
                 }
-                else if ( $this->isRelatable($relModelClass) ) {
+                else if ( $resourceClone || $this->isRelatable($relModelClass) ) {
                     $this->saveOrAssociate($clone, $relationship, $resourceClone ?? $resource);
                 }
 
@@ -209,22 +218,31 @@ class AppCloneService extends Service
     }
 
     private function isCloneable($modelClass) {
-        return !in_array(Str::afterLast($modelClass, '\\'), self::UNCLONABLE_RESOURCES);
+        return !in_array($this->getClassName($modelClass), self::UNCLONABLE_RESOURCES);
     }
 
     private function isRelatable($modelClass) {
-        return !in_array(Str::afterLast($modelClass, '\\'), self::NON_RELATABLE_RESOURCES);
+        return in_array($this->getClassName($modelClass), self::RELATABLE_RESOURCES);
     }
 
     private function getExcludedFields($model) {
 
         $fields = Schema::getColumnListing($model->getTable());
 
-        $fields = array_filter($fields, function($field) {
-            return str_contains($field, '_id');
+        $excluded = array_filter($fields, function($field) {
+            return substr($field, -3) == '_id';
         });
 
-        return $fields;
+        $className = $this->getClassName(get_class($model));
+
+        if ( $includedFields = self::CLONE_SPECIFIC_FIELDS[$className] ?? null ) {
+
+            $excluded = array_merge($excluded, array_filter($fields, function($field) use ($includedFields) {
+                return !in_array($field, $includedFields);
+            }));
+        }
+
+        return $excluded;
     }
 
     private function saveOrAssociate($resource, $relationship, $record) {
@@ -235,5 +253,9 @@ class AppCloneService extends Service
         else {
             $resource->$relationship()->associate($record)->save();
         }
+    }
+
+    private function getClassName($modelClass) {
+        return Str::afterLast($modelClass, '\\');
     }
 }
