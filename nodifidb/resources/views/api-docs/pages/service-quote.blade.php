@@ -248,7 +248,7 @@
 									<br>
 									Accepted values are: 
 								
-									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.residential_statuses')])
+									@include('api-docs.bits.resource-enum-list', ['enumValues' => config('values.residential_situations')])
 									
 								</span>
 							</td>
@@ -542,7 +542,7 @@ return days / 365 * 12
 							<tr>
 								<td><span class="resource-fam-resource"><code>incomes</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#primary-person-current-income"><code>primary-person-current-income</code></a></span></td>
-								<td><span class="resource-fam-field"><code>employment-type</code></span></td>
+								<td><span class="resource-fam-field"><code>employment-job-status</code></span></td>
 								<td><span class="resource-quote-attribute"><code>employment-type</code></span></td>
 								<td><span class="resource-description"></span></td>
 							</tr>
@@ -685,35 +685,9 @@ if (loan.kind.id == "2-5") {
 							<tr>
 								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#primary-person-current-occupancy"><code>primary-person-current-occupancy</code></a></span></td>
-								<td><span class="resource-fam-field">See description.</span></td>
+								<td><span class="resource-fam-field"><code>residential-situation</code></span></td>
 								<td><span class="resource-quote-attribute"><code>residential-status</code></span></td>
-								<td>
-									<span class="resource-description">
-									<code>residential-status</code> maps from the <code>occupancies</code> record's <code>residential-situation</code> attribute.
-									<br>
-									Mapping logic:
-									<br>
-<pre><code>
-x = primary-person-current-occupancy.residential-situation
-
-if (x == "Boarder") {
-	return "Boarder"
-} else if (x == "Employer Provided") {
-	return "Employer Provided"
-} else if (x == "Living With Parents") {
-	return "Living with Parents"
-} else if (x == "Mortgage - Owner Occupied") {
-	return "Mortgage"
-} else if (x == "Own Outright") {
-	return "Own Outright"
-} else if (x == "Renter - Agent") {
-	return "Renter Agent"
-} else if (x == "Renter - Renter - Private") {
-	return "Renter Private"
-} 
-</code></pre>
-									</span>
-								</td>
+								<td><span class="resource-description"></span></td>
 							</tr>
 							<tr>
 								<td><span class="resource-fam-resource"><code>occupancies</code></span></td>
@@ -801,15 +775,8 @@ return days / 365
 							<tr>
 								<td><span class="resource-fam-resource"><code>people</code></span></td>
 								<td><span class="resource-fam-record"><a href="keywords#primary-person"><code>primary-person</code></a></span></td>
-								<td><span class="resource-fam-field"><code>credit-history</code></span></td>
+								<td><span class="resource-fam-field"><code>credit-status</code></span></td>
 								<td><span class="resource-quote-attribute"><code>credit-history</code></span></td>
-								<td><span class="resource-description"></span></td>
-							</tr>
-							<tr>
-								<td><span class="resource-fam-resource"><code>people</code></span></td>
-								<td><span class="resource-fam-record"><a href="keywords#primary-person"><code>primary-person</code></a></span></td>
-								<td><span class="resource-fam-field"><code>comprehensive-credit-score</code></span></td>
-								<td><span class="resource-quote-attribute"><code>credit-score-range</code></span></td>
 								<td><span class="resource-description"></span></td>
 							</tr>
 							<tr>
