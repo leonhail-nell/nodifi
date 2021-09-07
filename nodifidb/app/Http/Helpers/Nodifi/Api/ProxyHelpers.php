@@ -46,11 +46,11 @@ class ProxyHelpers
                         $inputs['customer_discount_rate'] = 0.00;
                     }
                     
-                    if( !is_numeric($inputs['abn_registered_term']) ){
+                    if( !is_numeric($inputs['abn_registered_term']) && $inputs['abn_registered_term'] != null ){
                         $inputs['abn_registered_term'] = floatval(self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
                     }
                     
-                    if( !is_numeric($inputs['gst_registered_term']) ){
+                    if( !is_numeric($inputs['gst_registered_term']) && $inputs['gst_registered_term'] != null ){
                         $inputs['gst_registered_term'] = floatval(self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
                     }
                     

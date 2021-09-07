@@ -2,6 +2,7 @@
     "data": {
         "type": "quote-settings",
         "attributes": {
+            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d",
             "active": 1,
             "name": "consumer",
             "loan-product": "Consumer Asset",
