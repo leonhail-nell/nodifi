@@ -222,44 +222,90 @@ trait AppPDF
 
                 $owners = self::getOwners($res);
 
+                // * get the type per owner
+
+                $ownersArr = explode(',', $owners);
+
+                foreach ($ownersArr as $owner) {
+                    if ($owner instanceof \App\Models\Application\Person) {
+                        $typeArr[] = 'person';
+                    } else {
+                        $typeArr[] = 'business';
+                    }
+                }
+
                 $link = self::getLinkResource($linkResource, $relatedResource, $res);
 
                 $substr = substr($className, 0, 1);
 
-                switch ($className) {
-                    case 'Asset':
-                        $relAddress = $res->address;
-                        $array[] = [
-                            'Id' => $res->id,
-                            'Type' => $kind,
-                            'Owners' => $owners,
-                            'Link' => $link == null ? '' : "$substr:" . $link,
-                            'Amount' => self::formatMoney($res->asset_value),
-                            'Address' => self::getAddress($relAddress) ?? ""
-                        ];
-                        $combined = self::formatMoney($assetValue += $res->asset_value);
-                        break;
+                if (in_array('business', $typeArr)) {
+                    switch ($className) {
+                        case 'Asset':
+                            $relAddress = $res->address;
+                            $array['Business'][] = [
+                                'Id' => $res->id,
+                                'Type' => $kind,
+                                'Link' => $link == null ? '' : "$substr:" . $link,
+                                'Amount' => self::formatMoney($res->asset_value),
+                                'Address' => self::getAddress($relAddress) ?? ""
+                            ];
+                            $combined['Business'] = self::formatMoney($assetValue += $res->asset_value);
+                            break;
 
-                    case 'Liability':
-                        $array[] = [
-                            'Id' => $res->id,
-                            'Type' => $kind,
-                            'Owners' => $owners,
-                            'Link' => $link == null ? '' : "$substr:" . $link,
-                            'Amount' => self::formatMoney($res->amount_owing),
-                            'Credit Limit' => self::formatMoney($res->credit_limit),
-                            'Monthly Payment' => self::formatMoney($res->amount_financed),
-                        ];
+                        case 'Liability':
+                            $array['Business'][] = [
+                                'Id' => $res->id,
+                                'Type' => $kind,
+                                'Link' => $link == null ? '' : "$substr:" . $link,
+                                'Amount' => self::formatMoney($res->amount_owing),
+                                'Credit Limit' => self::formatMoney($res->credit_limit),
+                                'Monthly Payment' => self::formatMoney($res->amount_financed),
+                            ];
 
-                        $combined = [
-                            'Combined Credit Limits' => self::formatMoney($creditLimit += $res->credit_limit),
-                            'Combined Liabilities' => self::formatMoney($amountOwing += $res->amount_owing),
-                            'Combined Monthly Payment' => self::formatMoney($monthlyPayment += $res->amount_financed)
-                        ];
-                        break;
-                    default:
-                        # code...
-                        break;
+                            $combined['Business'] = [
+                                'Combined Credit Limits' => self::formatMoney($creditLimit += $res->credit_limit),
+                                'Combined Liabilities' => self::formatMoney($amountOwing += $res->amount_owing),
+                                'Combined Monthly Payment' => self::formatMoney($monthlyPayment += $res->amount_financed)
+                            ];
+                            break;
+                        default:
+                            # code...
+                            break;
+                    }
+                } else {
+                    switch ($className) {
+                        case 'Asset':
+                            $relAddress = $res->address;
+                            $array['Person'][] = [
+                                'Id' => $res->id,
+                                'Type' => $kind,
+                                'Link' => $link == null ? '' : "$substr:" . $link,
+                                'Amount' => self::formatMoney($res->asset_value),
+                                'Address' => self::getAddress($relAddress) ?? ""
+                            ];
+                            $combined['Person'] = self::formatMoney($assetValue += $res->asset_value);
+                            break;
+
+                        case 'Liability':
+                            $array['Person'][] = [
+                                'Id' => $res->id,
+                                'Type' => $kind,
+                                'Link' => $link == null ? '' : "$substr:" . $link,
+                                'Amount' => self::formatMoney($res->amount_owing),
+                                'Credit Limit' => self::formatMoney($res->credit_limit),
+                                'Monthly Payment' => self::formatMoney($res->amount_financed),
+                            ];
+
+                            $combined['Person'] = [
+                                'Combined Credit Limits' => self::formatMoney($creditLimit += $res->credit_limit),
+                                'Combined Liabilities' => self::formatMoney($amountOwing += $res->amount_owing),
+                                'Combined Monthly Payment' => self::formatMoney($monthlyPayment += $res->amount_financed)
+                            ];
+                            break;
+                        default:
+                            # code...
+                            break;
+                    }
                 }
                 $owners = "";
 
