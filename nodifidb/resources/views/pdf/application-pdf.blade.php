@@ -397,7 +397,7 @@
                         <div class="content">
                             @if(isset($applicant[$key]['Detailed Information']))
                             <div class="sub-content">
-                                <div class="title">Detailed Information {{isset($key) ? ' - '.$key : ''}}</div>
+                                <div class="title">{{isset($key) ? $key : ''}}</div>
                                 <div class="data">
                                     <div class="data-table">
                                         <table style="width: 100%;">
@@ -649,7 +649,7 @@
                                                     <tr>
                                                         <td style="width: 25%;">
                                                             <div class="data-table-label">Income Veriication Method</div>
-                                                            <div class="data-table-field">{{$income['On Probation'] ? $income['On Probation'] : '-'}}</div>
+                                                            <div class="data-table-field">{{$income['Income Verification Method'] ? $income['Income Verification Method'] : '-'}}</div>
                                                         </td>
                                                         <td style="width: 25%;">
                                                         </td>
@@ -660,20 +660,20 @@
                                                     </tr>
                                                     <tr>
                                                         <td style="width: 25%;">
-                                                            <div class="data-table-label">Income Veriication Method</div>
-                                                            <div class="data-table-field">{{$income['On Probation'] ? $income['On Probation'] : '-'}}</div>
+                                                            <div class="data-table-label">Financial Reporting Period</div>
+                                                            <div class="data-table-field">{{$income['Financial Reporting Period'] ? $income['Financial Reporting Period'] : '-'}}</div>
                                                         </td>
                                                         <td style="width: 25%;">
-                                                            <div class="data-table-label">Income Veriication Method</div>
-                                                            <div class="data-table-field">{{$income['On Probation'] ? $income['On Probation'] : '-'}}</div>
+                                                            <div class="data-table-label">Annual Revenue</div>
+                                                            <div class="data-table-field">{{$income['Annual Revenue'] ? $income['Annual Revenue'] : '-'}}</div>
                                                         </td>
                                                         <td style="width: 25%;">
-                                                            <div class="data-table-label">Income Veriication Method</div>
-                                                            <div class="data-table-field">{{$income['On Probation'] ? $income['On Probation'] : '-'}}</div>
+                                                            <div class="data-table-label">Depreciation and Other Add Backs</div>
+                                                            <div class="data-table-field">{{$income['Depreciation and Other Add Backs'] ? $income['Depreciation and Other Add Backs'] : '-'}}</div>
                                                         </td>
                                                         <td style="width: 25%;">
-                                                            <div class="data-table-label">Income Veriication Method</div>
-                                                            <div class="data-table-field">{{$income['On Probation'] ? $income['On Probation'] : '-'}}</div>
+                                                            <div class="data-table-label">Annual Profit Before Tax</div>
+                                                            <div class="data-table-field">{{$income['Annual Profit Before Tax'] ? $income['Annual Profit Before Tax'] : '-'}}</div>
                                                         </td>
                                                     </tr>
                                                 </table>
@@ -683,6 +683,131 @@
                                 </div>
                             </div>
                             @endif
+
+                            @if(isset($applicant[$key]['Business Details']))
+                                @if(isset($pdfData['Assets']['Business']) || isset($pdfData['Liabilities']['Business']))
+
+                                    @if(isset($pdfData['Assets']['Business']))
+                                        <div class="sub-content" style="margin-top: 30px;">
+                                            <div class="title">
+                                                <div>Assets</div>
+                                                <div class="right">{{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}</div>
+                                            </div>
+                                            <div class="data">
+                                                <table class="general-pages">
+
+                                                    <tr>
+                                                        <td style="width: 10%">ID</td>
+                                                        <td style="width: 10%">Link</td>
+                                                        <td style="width: 55%">Asset Type and Description</td>
+                                                        <td style="width: 15%">Value</td>
+                                                    </tr>
+                                                                
+                                                    @foreach($pdfData['Assets']['Business'] as $key => $asset)
+                                                        <tr>
+                                                            <td class="td-text">{{$asset['Id']}}</td>
+                                                            <td class="td-text">{{$asset['Link']}}</td>
+                                                            <td class="td-text">
+                                                                <div>{{$asset['Type']}}</div>
+                                                                <div>{{$asset['Address']}}</div>
+                                                            </td class="td-text">
+                                                            <td class="td-text">{{$asset['Amount']}}</td>
+                                                        </tr>
+                                                    @endforeach
+                                                    
+                                                </table>
+                                            </div>
+                                            <div class="data-footer">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 70%;"></td>
+                                                        <td style="width: 30%;">
+                                                            <div class="right">
+                                                                <div>
+                                                                    Combined Asset Value:
+                                                                </div>
+                                                                <div class="right">
+                                                                    {{$pdfData['Assets']['Combined Asset Value']['Business']}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                    @if(isset($pdfData['Liabilities']['Business']))
+                                        <div class="sub-content" style="margin-top: 30px;">
+                                            <div class="title">
+                                                <div>Liabilities</div>
+                                            </div>
+                                            <div class="data">
+                                                <table class="general-pages">
+
+                                                    <tr>
+                                                        <td style="width: 5%">ID</td>
+                                                        <td style="width: 10%">Link</td>
+                                                        <td style="width: 30%">Asset Type and Description</td>
+                                                        <td style="width: 10%">Credit Limit</td>
+                                                        <td style="width: 10%">Amount Owning</td>
+                                                        <td style="width: 10%">Monthly Payment</td>
+                                                    </tr>
+
+                                                    @foreach($pdfData['Liabilities']['Business'] as $key => $liability)
+                                                        <tr>
+                                                            <td class="td-text">{{$liability['Id']}}</td>
+                                                            <td class="td-text">{{$liability['Link']}}</td>
+                                                            <td class="td-text">
+                                                                <div>{{$liability['Type']}}</div>
+                                                            </td class="td-text">
+                                                            <td class="td-text">{{$liability['Credit Limit']}}</td>
+                                                            <td class="td-text">{{$liability['Amount']}}</td>
+                                                            <td class="td-text">{{$liability['Monthly Payment']}}</td>
+                                                        </tr>
+                                                    @endforeach
+                                                    
+                                                </table>
+                                            </div>
+                                            <div class="data-footer">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 27%;">
+                                                            <div>
+                                                                Combined Credit Limits: 
+                                                            </div>
+                                                            <div>
+                                                                {{$pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Credit Limits']}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 35%; text-align: center;">
+                                                            <div>
+                                                                Combined Liabilities: 
+                                                            </div>
+                                                            <div>
+                                                                {{$pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Liabilities']}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 33%;">
+                                                            <div class="right">
+                                                                <div>
+                                                                    Combined Monthly Payment:
+                                                                </div>
+                                                                <div class="right">
+                                                                    {{$pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Monthly Payment']}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                @endif
+                            @endif
+
+                            
 
                             @if(isset($applicant[$key]['Address History']) && !isset($applicant[$key]['Business Details']))
                             <div class="sub-content" style="margin-top: 30px">
@@ -1063,7 +1188,7 @@
                                                                     Rental Property Address
                                                                 </div>
                                                                 <div class="text-gray">
-                                                                    {{$income['Rental Property Address'] ? 'ABN: '.$income['Rental Property Address'] : '-'}}
+                                                                    {{$income['Rental Property Address'] ? $income['Rental Property Address'] : '-'}}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -1113,10 +1238,10 @@
                                                         <td style="width: 30%">
                                                             <div class="title-sub">
                                                                 <div>
-                                                                    {{$income['Role Name'] ? $income['Role Name'] : '-'}}
+                                                                    {{$income['Sub Kind Name'] ? $income['Sub Kind Name'] : '-'}}
                                                                 </div>
                                                                 <div class="text-gray">
-                                                                    {{$income['Role Name'] ? $income['Role Name'] : '-'}}
+                                                                    {{$income['Other Benefits Descriptions'] ? $income['Other Benefits Descriptions'] : '-'}}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -1576,7 +1701,7 @@
                                                                     Rental Property Address
                                                                 </div>
                                                                 <div class="text-gray">
-                                                                    {{$incomes['Rental Property Address'] ? 'ABN: '.$incomes['Rental Property Address'] : '-'}}
+                                                                    {{$incomes['Rental Property Address'] ? $incomes['Rental Property Address'] : '-'}}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -1626,10 +1751,10 @@
                                                         <td style="width: 30%">
                                                             <div class="title-sub">
                                                                 <div>
-                                                                    {{$incomes['Role Name'] ? $incomes['Role Name'] : '-'}}
+                                                                    {{$incomes['Sub Kind Name'] ? $incomes['Sub Kind Name'] : '-'}}
                                                                 </div>
                                                                 <div class="text-gray">
-                                                                    {{$incomes['Role Name'] ? $incomes['Role Name'] : '-'}}
+                                                                    {{$incomes['Other Benefits Descriptions'] ? $incomes['Other Benefits Descriptions'] : '-'}}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -1706,7 +1831,7 @@
         @endforeach
     @endif
 
-    @if(isset($pdfData['Assets']) || isset($pdfData['Liabilities']))
+    @if(isset($pdfData['Assets']['Person']) || isset($pdfData['Liabilities']['Person']))
         <div class="document">
 
             <div class="header">
@@ -1723,7 +1848,7 @@
 
             <div class="content">
                 
-                @if(isset($pdfData['Assets']))
+                @if(isset($pdfData['Assets']['Person']))
                     <div class="sub-content">
                         <div class="title">
                             <div>Assets</div>
@@ -1739,7 +1864,7 @@
                                     <td style="width: 15%">Value</td>
                                 </tr>
                                             
-                                @foreach($pdfData['Assets']['Data'] as $key => $asset)
+                                @foreach($pdfData['Assets']['Person'] as $key => $asset)
                                     <tr>
                                         <td class="td-text">{{$asset['Id']}}</td>
                                         <td class="td-text">{{$asset['Link']}}</td>
@@ -1747,7 +1872,7 @@
                                             <div>{{$asset['Type']}}</div>
                                             <div>{{$asset['Address']}}</div>
                                         </td class="td-text">
-                                        <td class="td-text">{{$asset['Address']}}</td>
+                                        <td class="td-text">{{$asset['Owners']}}</td>
                                         <td class="td-text">{{$asset['Amount']}}</td>
                                     </tr>
                                 @endforeach
@@ -1764,7 +1889,7 @@
                                                 Combined Asset Value:
                                             </div>
                                             <div class="right">
-                                                {{$pdfData['Assets']['Combined Asset Value']}}
+                                                {{$pdfData['Assets']['Combined Asset Value']['Person']}}
                                             </div>
                                         </div>
                                     </td>
@@ -1774,7 +1899,7 @@
                     </div>
                 @endif
 
-                @if(isset($pdfData['Liabilities']))
+                @if(isset($pdfData['Liabilities']['Person']))
                     <div class="sub-content" style="margin-top: 30px;">
                         <div class="title">
                             <div>Liabilities</div>
@@ -1786,18 +1911,17 @@
                                     <td style="width: 5%">ID</td>
                                     <td style="width: 10%">Link</td>
                                     <td style="width: 30%">Asset Type and Description</td>
-                                    <td style="width: 20%">Owners</td>
+                                    <td style="width: 25%">Owners</td>
                                     <td style="width: 10%">Credit Limit</td>
                                     <td style="width: 10%">Amount Owning</td>
                                     <td style="width: 10%">Monthly Payment</td>
                                 </tr>
 
-                                @foreach($pdfData['Liabilities']['Data'] as $key => $liability)
+                                @foreach($pdfData['Liabilities']['Person'] as $key => $liability)
                                     <tr>
                                         <td class="td-text">{{$liability['Id']}}</td>
                                         <td class="td-text">{{$liability['Link']}}</td>
                                         <td class="td-text">
-                                            <div>{{$liability['Type']}}</div>
                                             <div>{{$liability['Type']}}</div>
                                         </td class="td-text">
                                         <td class="td-text">{{$liability['Owners']}}</td>
@@ -1817,7 +1941,7 @@
                                             Combined Credit Limits: 
                                         </div>
                                         <div>
-                                            {{$pdfData['Liabilities']['Combined Liabilities']['Combined Credit Limits']}}
+                                            {{$pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Credit Limits']}}
                                         </div>
                                     </td>
                                     <td style="width: 35%; text-align: center;">
@@ -1825,7 +1949,7 @@
                                             Combined Liabilities: 
                                         </div>
                                         <div>
-                                            {{$pdfData['Liabilities']['Combined Liabilities']['Combined Liabilities']}}
+                                            {{$pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Liabilities']}}
                                         </div>
                                     </td>
                                     <td style="width: 33%;">
@@ -1834,7 +1958,7 @@
                                                 Combined Monthly Payment:
                                             </div>
                                             <div class="right">
-                                                {{$pdfData['Liabilities']['Combined Liabilities']['Combined Monthly Payment']}}
+                                                {{$pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Monthly Payment']}}
                                             </div>
                                         </div>
                                     </td>
@@ -1843,6 +1967,7 @@
                         </div>
                     </div>
                 @endif
+
             </div>
 
             <div class="footer">
