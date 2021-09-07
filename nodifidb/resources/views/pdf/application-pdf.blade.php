@@ -850,7 +850,7 @@
                                 @foreach($current_income as $income)
                                     <div class="sub-content" style="margin-top: 20px;">
                                         <div class="title">
-                                            <div>{{$income['Income Situation']}} Income</div>
+                                            <div>{{$income['Income Situation']}}</div>
                                             <div class="right">
                                                 {{isset($income['Income Type']) ? $income['Income Type'] : ''}}
                                             </div>
@@ -1363,7 +1363,7 @@
                                 @foreach($app_income as $incomes)
                                     <div class="sub-content" style="margin-top: 30px;">
                                         <div class="title">
-                                            <div>{{$incomes['Income Situation']}} Income</div>
+                                            <div>{{$incomes['Income Situation']}}</div>
                                             <div class="right">
                                                 {{isset($incomes['Income Type']) ? $incomes['Income Type'] : ''}}
                                             </div>
