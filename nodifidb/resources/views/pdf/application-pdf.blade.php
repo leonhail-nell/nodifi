@@ -1530,7 +1530,7 @@
                                             <table style="width: 100%">
                                                 <tr>
                                                     <td style="width: 50%">{{$incomes['Income Situation']}} - {{isset($key) ? $key : ''}}</td>
-                                                    <td style="width: 50%; text-align: right;">
+                                                    <td style="width: 50%; text-align: right; padding-right: 10px;">
                                                         {{isset($incomes['Income Type']) ? $incomes['Income Type'] : ''}}
                                                     </td>
                                                 </tr>
