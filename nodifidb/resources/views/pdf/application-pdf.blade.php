@@ -731,10 +731,8 @@
                                     <table style="width: 100%">
                                         <tr>
                                             <td style="width: 50%">{{$applicant[$key]['Business Details']['Role Type']}}</td>
-                                            <td style="width: 50%">
-                                                <div class="right-align">
-                                                    {{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}
-                                                </div>
+                                            <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                {{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}
                                             </td>
                                         </tr>
                                     </table>
@@ -847,8 +845,14 @@
                                     @if(isset($pdfData['Assets']['Business']))
                                         <div class="sub-content" style="margin-top: 30px;">
                                             <div class="title">
-                                                <div>Assets</div>
-                                                <div class="right">{{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}</div>
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">Assets</td>
+                                                        <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                        {{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}
+                                                        </td>
+                                                    </tr>
+                                                </table>
                                             </div>
                                             <div class="data">
                                                 <table class="general-pages">
@@ -899,8 +903,14 @@
                                     @if(isset($pdfData['Liabilities']['Business']))
                                         <div class="sub-content" style="margin-top: 30px;">
                                             <div class="title">
-                                                <div>Liabilities</div>
-                                                <div class="right">{{$business_name}}</div>
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">Liabilities</td>
+                                                        <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                        {{$business_name}}
+                                                        </td>
+                                                    </tr>
+                                                </table>
                                             </div>
                                             <div class="data">
                                                 <table class="general-pages">
@@ -975,10 +985,8 @@
                                     <table style="width: 100%">
                                         <tr>
                                             <td style="width: 50%">Address History</td>
-                                            <td style="width: 50%">
-                                                <div class="right-align">
+                                            <td style="width: 50%; text-align: right; padding-right: 10px;">
                                                 {{isset($key) ? $key : ''}}
-                                                </div>
                                             </td>
                                         </tr>
                                     </table>
@@ -1005,10 +1013,8 @@
                                             <table style="width: 100%">
                                                 <tr>
                                                     <td style="width: 50%">{{$income['Income Situation']}} - {{isset($key) ? $key : ''}}</td>
-                                                    <td style="width: 50%">
-                                                        <div class="right-align">
-                                                            {{isset($income['Income Type']) ? $income['Income Type'] : ''}}
-                                                        </div>
+                                                    <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                        {{isset($income['Income Type']) ? $income['Income Type'] : ''}}
                                                     </td>
                                                 </tr>
                                             </table>
@@ -1524,10 +1530,8 @@
                                             <table style="width: 100%">
                                                 <tr>
                                                     <td style="width: 50%">{{$incomes['Income Situation']}} - {{isset($key) ? $key : ''}}</td>
-                                                    <td style="width: 50%">
-                                                        <div class="right-align">
-                                                            {{isset($incomes['Income Type']) ? $incomes['Income Type'] : ''}}
-                                                        </div>
+                                                    <td style="width: 50%; text-align: right;">
+                                                        {{isset($incomes['Income Type']) ? $incomes['Income Type'] : ''}}
                                                     </td>
                                                 </tr>
                                             </table>
