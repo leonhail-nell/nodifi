@@ -232,6 +232,33 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
+				
+				// loanmarket dev users (e.g. to test API integrations)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'loanmarket.user1',
+					'email'    			=> 'loanmarket.user1@nodifi.com.au',
+					'password' 			=> 'U1SS66i?$ZbK',
+					'roles'				=> ['5-1', '2-1'], // tenant-app-manager
+					'user_settings'		=> [
+						'bid' => 1,
+						'b2b' => 1,
+					]
+				],
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'loanmarket.user2',
+					'email'    			=> 'loanmarket.user2@nodifi.com.au',
+					'password' 			=> 'I6IsUay}%koW',
+					'roles'				=> ['5-1'], // registered
+					'user_settings'		=> [
+						'bid' => 1,
+						'b2b' => 1,
+					]
+				],
 	        );
 	    }
     }
