@@ -131,7 +131,7 @@ trait AppPDF
                     foreach ($living as $key => $field) {
 
                         $livingArr[] = [
-                            'Type' => self::formatLabel($field),
+                            'Type' => $field === 'living_tv_and_communications' ? str_replace('Tv', 'TV', self::formatLabel($field)) : self::formatLabel($field),
                             'Owners' => $owners,
                             'Amount' => self::formatMoney($expense->$field)
 
@@ -208,7 +208,7 @@ trait AppPDF
 
     public static function getAssetLiabilities($resource, $className, $relatedResource, $linkResource)
     {
-        $creditLimit = $amountOwing = $monthlyPayment = $assetValue = 0;
+        $personCreditLimit = $businessCreditLimit = $personAmountOwing = $businessAmountOwing = $personMonthlyPayment = $businessMonthlyPayment = $personAssetValue = $businessAssetValue = 0;
         $combined = $array = [];
 
         foreach ($resource as $key => $res)
@@ -237,7 +237,7 @@ trait AppPDF
                                 'Amount' => self::formatMoney($res->asset_value),
                                 'Address' => self::getAddress($relAddress) ?? ""
                             ];
-                            $combined['Business'] = self::formatMoney($assetValue += $res->asset_value);
+                            $combined['Business'] = self::formatMoney($businessAssetValue += $res->asset_value);
                             break;
 
                         case 'Liability':
@@ -251,9 +251,9 @@ trait AppPDF
                             ];
 
                             $combined['Business'] = [
-                                'Combined Credit Limits' => self::formatMoney($creditLimit += $res->credit_limit),
-                                'Combined Liabilities' => self::formatMoney($amountOwing += $res->amount_owing),
-                                'Combined Monthly Payment' => self::formatMoney($monthlyPayment += $res->amount_financed)
+                                'Combined Credit Limits' => self::formatMoney($businessCreditLimit += $res->credit_limit),
+                                'Combined Amount Owing' => self::formatMoney($businessAmountOwing += $res->amount_owing),
+                                'Combined Monthly Payment' => self::formatMoney($businessMonthlyPayment += $res->amount_financed)
                             ];
                             break;
                         default:
@@ -272,7 +272,7 @@ trait AppPDF
                                 'Amount' => self::formatMoney($res->asset_value),
                                 'Address' => self::getAddress($relAddress) ?? ""
                             ];
-                            $combined['Person'] = self::formatMoney($assetValue += $res->asset_value);
+                            $combined['Person'] = self::formatMoney($personAssetValue += $res->asset_value);
                             break;
 
                         case 'Liability':
@@ -287,9 +287,9 @@ trait AppPDF
                             ];
 
                             $combined['Person'] = [
-                                'Combined Credit Limits' => self::formatMoney($creditLimit += $res->credit_limit),
-                                'Combined Liabilities' => self::formatMoney($amountOwing += $res->amount_owing),
-                                'Combined Monthly Payment' => self::formatMoney($monthlyPayment += $res->amount_financed)
+                                'Combined Credit Limits' => self::formatMoney($personCreditLimit += $res->credit_limit),
+                                'Combined Amount Owing' => self::formatMoney($personAmountOwing += $res->amount_owing),
+                                'Combined Monthly Payment' => self::formatMoney($personMonthlyPayment += $res->amount_financed)
                             ];
                             break;
                         default:
@@ -425,7 +425,7 @@ trait AppPDF
 
                     $mostParentArr = [
                         'Part' => $partKind . ' - ' . $mostParentName,
-                        'Resource' => $mostParentName.' - '. $mostParentKind . ' ID: ' . $part->child->id
+                        'Resource' => $mostParentKind
                     ];
 
                 }
@@ -438,14 +438,14 @@ trait AppPDF
 
                     $childArr[$parentKind.' - '.$parentName]['Row'] = [
                         'Part' => $partKind . ' - ' . $parentName,
-                        'Resource' => $parentName.' - '. $parentKind . ' ID: ' . $part->parent->id
+                        'Resource' => $parentKind
                     ];
 
                     $childArr[$parentKind.' - '.$parentName]['Children'][][$partKind . ' - ' . $childName] =
                         [
                             'Row' => [
                                 'Part' => $partKind . ' - ' . $childName,
-                                'Resource' => $childName . ' - ' . $childKind . ' ID: ' . $part->child->id
+                                'Resource' => $childKind
                             ]
 
                         ];
@@ -735,7 +735,7 @@ trait AppPDF
                     'Full Address' => self::getAddress($address),
                     'Residential Type' => $occupancy->residential_situation,
                     'Start' => self::formatDate($occupancy->start_date),
-                    'End' => $occupancy->occupancy_situation === 'Current' ? 'Current Address' : self::formatDate($occupancy->end_date)
+                    'End' => $occupancy->occupancy_situation === 'Current' ? 'Current' : self::formatDate($occupancy->end_date)
                 ];
             }
         } else { // * is business
