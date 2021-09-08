@@ -100,6 +100,8 @@
                 width: 100%;
 
                 .structure {
+                    width: 100%;
+
 
                     .right {
                         float: right;
@@ -121,8 +123,8 @@
 
                     ul.tree li {
                         padding: 0px 6px;
-                        line-height: 20px;
-                        border-left: 2px dotted #e4e5e6;
+                        line-height: 18px;
+                        border-left: 2px solid #e4e5e6;
                     }
 
                     ul.tree li:last-child {
@@ -136,23 +138,31 @@
                         height:3em;
                         width:12px;
                         color:white;
-                        border-bottom: 2px dotted #e4e5e6;
+                        border-bottom: 2px solid #e4e5e6;
                         content:"";
                         display:inline-block;
                         left:-7px;
                     }
 
                     ul.tree li:last-child:before {
-                        height: 3em;
+                        height: 2.8em;
                         margin-top: 1px;
                         margin-left: -4px;
                         width: 15px;
-                        border-left: 2px dotted #e4e5e6;   
+                        border-left: 2px solid #e4e5e6;   
                     }
                     
                     .box {
                         margin-top: -27px;
                         margin-left: 5px;
+                        font-size: 12px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        padding: 7px;
+                        background-color: #f7f9fa;
+                    }
+
+                    .box-title {
+                        margin-top: 20px;
                         font-size: 12px;
                         font-family: Arial, Helvetica, sans-serif;
                         padding: 7px;

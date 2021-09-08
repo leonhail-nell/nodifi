@@ -122,60 +122,59 @@
                                     @foreach($pdfData['Business Structure'] as $key => $list)
                                         <div class="structure">
                                             <ul class="tree">
-                                                <li>
-                                                    <div class="box">
-                                                        <div>{{$list['Row']['Part']}}</div>
-                                                        <div class="right">{{$list['Row']['Resource']}}</div>
-                                                    </div>
-                                                    
-                                                    @if(isset($list['Children']) && sizeOf($list['Children']) > 0)
-                                                        <ul>
-                                                        @foreach($list['Children'] as $key => $child)
-                                                            @foreach($list['Children'][$key] as $key => $children)
-                                                                    <li>
-                                                                        <div class="box">
-                                                                            <div>{{$children['Row']['Part']}}</div>
-                                                                            <div class="right">{{$children['Row']['Resource']}}</div>
-                                                                        </div>
 
-                                                                        @if(isset($children['Children']) && sizeOf($children['Children']) > 0)
-                                                                        <ul>
+                                                <div class="box-title">
+                                                    <div>{{$list['Row']['Part']}}</div>
+                                                    <div class="right">{{$list['Row']['Resource']}}</div>
+                                                </div>
+                                                
+                                                @if(isset($list['Children']) && sizeOf($list['Children']) > 0)
+                                                    <ul>
+                                                    @foreach($list['Children'] as $key => $child)
+                                                        @foreach($list['Children'][$key] as $key => $children)
+                                                                <li>
+                                                                    <div class="box">
+                                                                        <div>{{$children['Row']['Part']}}</div>
+                                                                        <div class="right">{{$children['Row']['Resource']}}</div>
+                                                                    </div>
 
-                                                                            @foreach($children['Children'] as $key => $child2)
-                                                                                @foreach($children['Children'][$key] as $key => $children2)
-                                                                                    <li>
-                                                                                        <div class="box">
-                                                                                            <div>{{$children2['Row']['Part']}}</div>
-                                                                                            <div class="right">{{$children2['Row']['Resource']}}</div>
-                                                                                        </div>
-                                                                                        @if(isset($children2['Children']) && sizeOf($children2['Children']) > 0)
-                                                                                            <ul>
+                                                                    @if(isset($children['Children']) && sizeOf($children['Children']) > 0)
+                                                                    <ul>
 
-                                                                                                @foreach($children2['Children'] as $key => $child3)
-                                                                                                    @foreach($children2['Children'][$key] as $key => $children3)
-                                                                                                        <li>
-                                                                                                            <div class="box">
-                                                                                                                <div>{{$children3['Row']['Part']}}</div>
-                                                                                                                <div class="right">{{$children3['Row']['Resource']}}</div>
-                                                                                                            </div>
-                                                                                                        </li>
-                                                                                                    @endforeach
+                                                                        @foreach($children['Children'] as $key => $child2)
+                                                                            @foreach($children['Children'][$key] as $key => $children2)
+                                                                                <li>
+                                                                                    <div class="box">
+                                                                                        <div>{{$children2['Row']['Part']}}</div>
+                                                                                        <div class="right">{{$children2['Row']['Resource']}}</div>
+                                                                                    </div>
+                                                                                    @if(isset($children2['Children']) && sizeOf($children2['Children']) > 0)
+                                                                                        <ul>
+
+                                                                                            @foreach($children2['Children'] as $key => $child3)
+                                                                                                @foreach($children2['Children'][$key] as $key => $children3)
+                                                                                                    <li>
+                                                                                                        <div class="box">
+                                                                                                            <div>{{$children3['Row']['Part']}}</div>
+                                                                                                            <div class="right">{{$children3['Row']['Resource']}}</div>
+                                                                                                        </div>
+                                                                                                    </li>
                                                                                                 @endforeach
-                                                                                            </ul>
+                                                                                            @endforeach
+                                                                                        </ul>
 
-                                                                                        @endif
-                                                                                    </li>
-                                                                                @endforeach
+                                                                                    @endif
+                                                                                </li>
                                                                             @endforeach
-                                                                        </ul>
+                                                                        @endforeach
+                                                                    </ul>
 
-                                                                        @endif
-                                                                    </li>
-                                                            @endforeach
+                                                                    @endif
+                                                                </li>
                                                         @endforeach
-                                                        </ul>
-                                                    @endif
-                                                </li>
+                                                    @endforeach
+                                                    </ul>
+                                                @endif
                                                 
                                             </ul>
                                         </div>
