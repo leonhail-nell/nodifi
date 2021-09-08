@@ -59,9 +59,13 @@ class AppServiceProvider extends ServiceProvider
             $job_id = $event->job->getJobId();
             $tenant = explode(".", tenant()->domains[0])[0];
             $env = ucfirst(config('app.env'));
-            $to = [
-                config('mail.to.web_dev_support')[0]['address'],
-            ];
+            
+            if($env == 'Production'){
+                $to = config('mail.to.web_dev_support.address');
+            } else {
+                $to = config('mail.bcc.web_support.address');
+            }
+            
             
             // $cc = config('mail.bcc.web_support.address');
             
