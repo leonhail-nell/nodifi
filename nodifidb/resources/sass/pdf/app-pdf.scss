@@ -51,9 +51,10 @@
                 padding-top: 7px;
                 padding-bottom: 7px;
                 font-family: Arial, Helvetica, sans-serif;
-                font-size: 12px;
-                font-weight: 700;
+                font-size: 14px;
+                font-weight: 500;
                 color: #211447;
+                width: 100%;
 
                 .liabilities-total {
 
@@ -76,11 +77,6 @@
                 .right {
                     float: right;
                     margin-top: -19px;
-                    padding-right: 10px;
-                }
-
-                .right-align {
-                    float: right;
                     padding-right: 10px;
                 }
             }
