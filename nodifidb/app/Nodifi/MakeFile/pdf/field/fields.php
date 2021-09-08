@@ -320,7 +320,7 @@ return
                 'label' => 'Annual Revenue'
             ],
             'depreciation' => [
-                'type' => 'string',
+                'type' => 'money',
                 'label' => 'Depreciation and Other Add Backs'
             ],
             'profit_before_tax_annual' => [
