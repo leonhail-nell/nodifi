@@ -43,12 +43,16 @@ class QuoteController extends NodifiApiController
         * ProxyHelper line 237 & 251
         */
         
-        $flow_statuses = $application->flowStatuses->first();
-        $flow = $flow_statuses->flow;
         $is_unbounce = false;
-        if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
-
-            $is_unbounce = true;
+        
+        $flow_statuses = $application->flowStatuses->first();
+        
+        if ($flow_statuses) {
+	        $flow = $flow_statuses->flow;
+	        if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
+	
+	            $is_unbounce = true;
+	        }
         }
 
         foreach ($map_columns as $key => $data) {
@@ -180,6 +184,17 @@ class QuoteController extends NodifiApiController
         $map_columns = $quoteSetting->toArray();
 
         foreach ($map_columns as $key => $data) {
+
+            // * Fix the value of loan product
+            if($key == 'loan_product'){
+                $data = str_replace('Secured','Asset',$data);
+            }
+
+            // * No Motor Vehicle for sub asset type
+            if ($key == 'sub_asset_type') {
+                if($data == 'Motor Vehicle')
+                    $data = "";
+            }
             
             if(ProxyHelpers::isNotExclude($key))
                 $result["data"]["attributes"][$key] = $data;

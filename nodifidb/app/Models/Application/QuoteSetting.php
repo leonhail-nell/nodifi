@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Webpatser\Uuid\Uuid;
 
 class QuoteSetting extends Model
 {
@@ -65,11 +66,24 @@ class QuoteSetting extends Model
     ];
 
     /**
+     *  Setup model event hooks for guid
+     */
+
+    public static function boot()
+    {
+        parent::boot();
+        self::creating(function ($model) {
+            $model->guid = (string) Uuid::generate(4);
+        });
+    }
+
+    /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
+        'guid'                                => 'string',
         'active'                              => 'integer',
         'name'                                => 'string',
         'loan_product'                        => 'string',
