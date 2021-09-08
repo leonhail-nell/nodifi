@@ -72,6 +72,11 @@
   padding-right: 10px;
 }
 
+.document .content .sub-content .title .right-align {
+  float: right;
+  padding-right: 10px;
+}
+
 .document .content .sub-content .data-footer {
   margin-top: -10px;
   background-color: #e4e5e6;

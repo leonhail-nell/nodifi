@@ -446,6 +446,54 @@
                     </div>
                 @endif
 
+                @if(isset($pdfData['Application References']) && sizeof($pdfData['Application References']) > 3 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) >= 1)
+                    <div class="document">
+                        <div class="header">
+
+                            <div class="img">
+                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            </div>
+                            <div class="title">
+                                <div>Finance Application</div>
+                            </div>
+                            <div class="sub-title">{{$pdfData['Finance Application']}}</div>
+
+                        </div>
+
+                        <div class="content">
+
+                            @if(isset($pdfData['Application References']))
+                                <div class="sub-content">
+                                    <div class="title">
+                                        Application References
+                                    </div>
+                                    <div class="data">
+                                        <table class="loan-pages">
+                                            @foreach($pdfData['Application References'] as $key => $reference)
+                                                <tr>
+                                                    <td style="width: 20%;">{{$reference['reference_type']}}</td>
+                                                    <td style="width: 70%;">
+                                                        <div>
+                                                            {{$reference['reference_name'] ? ' '.$reference['reference_name'] : ''}}
+                                                        </div>
+                                                        <div>
+                                                            {{$reference['address'] ? ' '.$reference['address'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </table>
+                                    </div>
+                                </div>
+                            @endif
+
+                        </div>
+
+                        <div class="footer">
+                        </div>
+                    </div>
+                @endif
+
                 
             @endif
             
@@ -464,7 +512,7 @@
                     $applicant_incomes = [];
                     $incomes = [];
                 
-                    if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details'])) {
+                    if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']) && sizeof($applicant[$key]['Address History']) < 3) {
                         $current_income = array_splice($applicant[$key]['Incomes'], 0, 1);
                         $incomes = $applicant[$key]['Incomes'];
                     }
@@ -680,10 +728,16 @@
                             @if(isset($applicant[$key]['Business Details']))
                             <div class="sub-content">
                                 <div class="title">
-                                    <div>
-                                        {{$applicant[$key]['Business Details']['Role Type']}}
-                                    </div>
-                                    <div class="right">{{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}</div>
+                                    <table style="width: 100%">
+                                        <tr>
+                                            <td style="width: 50%">{{$applicant[$key]['Business Details']['Role Type']}}</td>
+                                            <td style="width: 50%">
+                                                <div class="right-align">
+                                                    {{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
                                 </div>
                                 <div class="data">
                                     <div class="data-table">
@@ -918,8 +972,16 @@
                             @if(isset($applicant[$key]['Address History']) && !isset($applicant[$key]['Business Details']))
                             <div class="sub-content" style="margin-top: 30px">
                                 <div class="title">
-                                    <div>Address History</div>
-                                    <div class="right">{{isset($key) ? $key : ''}}</div>
+                                    <table style="width: 100%">
+                                        <tr>
+                                            <td style="width: 50%">Address History</td>
+                                            <td style="width: 50%">
+                                                <div class="right-align">
+                                                {{isset($key) ? $key : ''}}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
                                 </div>
                                 <div class="data">
                                     <table class="loan-pages">
@@ -940,12 +1002,16 @@
                                 @foreach($current_income as $income)
                                     <div class="sub-content" style="margin-top: 20px;">
                                         <div class="title">
-                                            <div>{{$income['Income Situation']}} - {{isset($key) ? $key : ''}}</div>
-                                            <div class="right">
-                                                <div>
-                                                    {{isset($income['Income Type']) ? $income['Income Type'] : ''}}
-                                                </div>
-                                            </div>
+                                            <table style="width: 100%">
+                                                <tr>
+                                                    <td style="width: 50%">{{$income['Income Situation']}} - {{isset($key) ? $key : ''}}</td>
+                                                    <td style="width: 50%">
+                                                        <div class="right-align">
+                                                            {{isset($income['Income Type']) ? $income['Income Type'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
                                         </div>
 
                                         @if($income['Income Type'] == 'No Income')
@@ -1455,12 +1521,16 @@
                                 @foreach($app_income as $incomes)
                                     <div class="sub-content" style="margin-top: 30px;">
                                         <div class="title">
-                                            <div>{{$incomes['Income Situation']}} - {{isset($key) ? $key : ''}}</div>
-                                            <div class="right">
-                                                <div>
-                                                    {{isset($incomes['Income Type']) ? $incomes['Income Type'] : ''}}
-                                                </div>
-                                            </div>
+                                            <table style="width: 100%">
+                                                <tr>
+                                                    <td style="width: 50%">{{$incomes['Income Situation']}} - {{isset($key) ? $key : ''}}</td>
+                                                    <td style="width: 50%">
+                                                        <div class="right-align">
+                                                            {{isset($incomes['Income Type']) ? $incomes['Income Type'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
                                         </div>
 
                                         @if($incomes['Income Type'] == 'No Income')
