@@ -94,13 +94,14 @@ class ApplicationPdf
 
          $assets = $application->assets;
          $liabilities = $application->liabilities;
-         $expenses = $application->expenses;
+         $expenses = $application->expenses();
+         $general_expenses = $expenses->doesntHave('liabilities')->get();
 
-         list($pdfData['Assets']['Data'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
+         list($pdfData['Assets'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
 
-         list($pdfData['Liabilities']['Data'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
+         list($pdfData['Liabilities'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
 
-         list($pdfData['General Expenses']['Data'], $pdfData['General Expenses']['Combined Monthly Payment']) = self::getExpenses($expenses);
+         list($pdfData['General Household Expenses']['Data'], $pdfData['General Household Expenses']['Combined Monthly Payment']) = self::getExpenses($general_expenses);
 
          //* Generate pdf data in test mode
 

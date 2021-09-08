@@ -7,6 +7,10 @@
 	position: relative;
     background-color: white;
 
+    .text-gray {
+        color: rgb(51, 51, 51);
+    }
+
     .float-right {
         float: right;
         margin-top: -17px;
@@ -48,17 +52,8 @@
                 padding-bottom: 7px;
                 font-family: Arial, Helvetica, sans-serif;
                 font-size: 14px;
-                font-weight: bold;
+                font-weight: 500;
                 color: #211447;
-
-                .asset-total {
-                    float: right;
-                    margin-top: -22px;
-                    padding-top: 5px;
-                    font-size: 12px;
-                    font-weight: bold;
-                    padding-right: 20px;
-                }
 
                 .liabilities-total {
 
@@ -81,7 +76,22 @@
                 .right {
                     float: right;
                     margin-top: -19px;
-                    padding-right: 20px;
+                    padding-right: 10px;
+                }
+            }
+
+            .data-footer {
+                margin-top: -10px;
+                background-color: #e4e5e6;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 16px;
+                padding: 5px;
+                font-weight: 500;
+                color: #211447;
+
+                .right {
+                    float: right;
+                    padding-right: 5px;
                 }
             }
 
@@ -112,7 +122,7 @@
                     ul.tree li {
                         padding: 0px 6px;
                         line-height: 20px;
-                        border-left:3px solid #e4e5e6;
+                        border-left: 2px dotted #e4e5e6;
                     }
 
                     ul.tree li:last-child {
@@ -126,7 +136,7 @@
                         height:3em;
                         width:12px;
                         color:white;
-                        border-bottom:3px solid #e4e5e6;
+                        border-bottom: 2px dotted #e4e5e6;
                         content:"";
                         display:inline-block;
                         left:-7px;
@@ -136,69 +146,112 @@
                         height: 3em;
                         margin-top: 1px;
                         margin-left: -4px;
-                        width: 18px;
-                        border-left:3px solid #e4e5e6;   
+                        width: 15px;
+                        border-left: 2px dotted #e4e5e6;   
                     }
                     
                     .box {
                         margin-top: -27px;
                         margin-left: 5px;
-                        padding: 5px;
+                        font-size: 12px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        padding: 7px;
                         background-color: #f7f9fa;
-                        border: 2px solid #e4e5e6;
                     }
                 }
 
                 .sub-data {
-                    padding-right: 5px;
-                    padding-left: 5px;
                     font-size: 12px;
-                    color: #211447;
-                    font-weight: bold;
+                    padding: 5px;
+                    background-color: #f7f9fa;
+
+                    .right {
+                        float: right;
+                        padding-right: 10px;
+                    }
+
+                    .title-sub {
+                        padding-left: 10px;
+                    }
+
                 }
 
                 & > table {
                     width: 100%;
-                    margin-top: 10px;
                     margin-bottom: 10px;
                 }
 
-                & > table > tbody > tr{
-                    border: 2px solid #e4e5e6;
+                & > table > tbody > tr {
+                    border: 2px solid #f7f9fa;
                 }
 
-                & > table > tbody > tr > td{
+                & > table > tbody > tr > td {
                     padding: 10px;
                 }
 
-                & > table > tbody > tr:nth-child(odd) {
-                    background:#f7f9fa;
+                .general-pages {
+                    & > tbody > tr:nth-child(odd) {
+                        background:#f7f9fa;
+                    }
+
+                    & > tbody > tr:first-child {
+                        font-size: 12px;
+                        font-family: Arial, Helvetica, sans-serif;
+                    }
+                    .td-text {
+                        font-size: 12px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-weight: 100;
+                        color: rgb(51, 51, 51);
+                    }
+
+                }
+
+                .loan-pages {
+                    font-size: 12px;
+                    font-weight: 100;
+                    color: rgb(51, 51, 51);
+                    font-family: Arial, Helvetica, sans-serif;
+
+                    & > tbody > tr:nth-child(even) {
+                        background:#f7f9fa;
+                    }
                 }
 
                 .right {
                     float: right;
+                    padding-top: -5px;
                 }
 
                 .data-table {
                     width: 100%;
 
                     & > table > tbody > tr > td {
-                        padding: 2px;
+                        padding: 0px;
+                        padding-left: 5px;
                         border-bottom: 2px solid #f7f9fa;
                         border-right: 2px solid #f7f9fa;
                         border-left: 2px solid #f7f9fa;
+
+                        & > table > tbody > tr > td:first-child {
+                            border-right: 2px solid #f7f9fa;
+                        }
                     }
 
                     .data-table-title {
-                        padding-left: 6px;
+                        padding-left: 10px;
+                        background-color: #f6f9fa;
+                        padding-top: 7px;
+                        padding-bottom: 7px;
+                        font-style: italic;
+                        font-family: Arial, Helvetica, sans-serif;
                         font-size: 12px;
-                        font-weight: bold;
-                        color: #211447;
                     }
 
                     .data-table-label {
                         padding-left: 5px;
                         padding-right: 5px;
+                        margin-top: 5px;
                         font-style: italic;
                         font-size: 8px;
                         margin-bottom: -5px;
@@ -208,7 +261,10 @@
                         margin: 5px;
                         font-family: Arial, Helvetica, sans-serif;
                         font-weight: 100;
-                        font-size: 11px;
+                        color: rgb(51, 51, 51);
+                        font-size: 12px;
+                        font-weight: 100;
+                        color: rgb(51, 51, 51);
                     }
                 }
 
@@ -228,43 +284,33 @@
                 .purchase {
 
                     .purchase-title {
-                        margin-top: 10px;
                         background-color: #f7f9fa;
-                        border: 2px solid #e4e5e6;
                         padding: 5px;
 
                         .purchase-left-title {
                             padding: 5px;
-                            font-size: 10px;
-                            font-weight: bold;
+                            font-size: 12px;
+                            font-family: Arial, Helvetica, sans-serif;
+
+                            .sub-title {
+                                font-weight: 100;
+                                color: rgb(51, 51, 51);
+                            }
                         }
     
                         .purchase-right-title {
                             float: right;
-                            margin-top: -20px;
+                            margin-top: -43px;
                             padding-right: 18px;
-                            font-size: 10px;
-                            font-weight: bold;
-                        }
+                            font-family: Arial, Helvetica, sans-serif;
+                            font-size: 12px;
 
-                    }
-
-                    .body {
-                        padding-right: 15px;
-                        padding-left: 15px;
-
-                        .body-text {
-                            font-size: 8px;
-                            padding: 7px;
-                            text-align: center;
-                            border-right: 2px solid #e4e5e6;
-                            border-left: 2px solid #e4e5e6;
-                            border-bottom: 2px solid #e4e5e6;
-
-                            & > span {
-                                font-weight: bold;
+                            .sub-title {
+                                font-weight: 100;
+                                color: rgb(51, 51, 51);
                             }
                         }
+
                     }
                 }
             }
