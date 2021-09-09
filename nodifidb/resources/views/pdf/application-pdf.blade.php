@@ -2165,7 +2165,7 @@
         </div>
     @endif
 
-    @if(isset($pdfData['General Expenses']))
+    @if(isset($pdfData['General Household Expenses']))
         <div class="document">
 
             <div class="header">
