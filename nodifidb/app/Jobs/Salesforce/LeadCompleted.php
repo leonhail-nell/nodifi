@@ -169,7 +169,7 @@ class LeadCompleted implements ShouldQueue
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c'  =>      $lead->finance_for_business_purposes,
-            "Loan_Type__c"                      =>      $lead->loan_type,
+            "Loan_Type__c"                      =>      self::getLeadLoanType($lead),
             "Bypass_Dupecheck__c"               =>      true,
             'Email'                             =>      $lead->person_1_email,
             'FirstName'                         =>      $lead->person_1_first_name,
@@ -269,6 +269,24 @@ class LeadCompleted implements ShouldQueue
         ];
 
         return json_encode($finalJSONList);
+    }
+
+    public static function getLeadLoanType($lead)
+    {
+        if ($lead->loan_type == "Unsecured") {
+
+            if ($lead->finance_for_business_purposes == "Yes") {
+
+                $loan_type = "Business Funding";
+            } else {
+
+                $loan_type = "Unsecured Personal Loan";
+            }
+        } else {
+            $loan_type = $lead->loan_type;
+        }
+
+        return $loan_type;
     }
 }
 ?>
