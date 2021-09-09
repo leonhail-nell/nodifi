@@ -921,7 +921,7 @@
                                                                 <div>{{$asset['Type']}}</div>
                                                                 <div>{{$asset['Address']}}</div>
                                                             </td class="td-text">
-                                                            <td class="td-text"  style="text-align:right">{{$asset['Amount']}}</td>
+                                                            <td class="td-text"  style="text-align:right">{{$asset['Amount'] ? $asset['Amount'] : '-'}}</td>
                                                         </tr>
                                                     @endforeach
 
@@ -966,7 +966,7 @@
                                                         <td style="width: 5%">ID</td>
                                                         <td style="width: 10%">Link</td>
                                                         <td style="width: 55%">Asset Type and Description</td>
-                                                        <td style="width: 10%; text-align:center;">Credit Limit</td>
+                                                        <td style="width: 10%; text-align:center;">Borrowed / Limit</td>
                                                         <td style="width: 10%; text-align:center;">Amount Owing</td>
                                                         <td style="width: 10%; text-align:right;">Monthly Payment</td>
                                                     </tr>
@@ -978,9 +978,9 @@
                                                             <td class="td-text">
                                                                 <div>{{$liability['Type']}}</div>
                                                             </td class="td-text">
-                                                            <td class="td-text" style="text-align:center;">{{$liability['Credit Limit']}}</td>
-                                                            <td class="td-text" style="text-align:center;">{{$liability['Amount']}}</td>
-                                                            <td class="td-text" style="text-align:right;">{{$liability['Monthly Payment']}}</td>
+                                                            <td class="td-text" style="text-align:center;">{{$liability['Credit Limit'] ? $liability['Credit Limit'] : '-'}}</td>
+                                                            <td class="td-text" style="text-align:center;">{{$liability['Amount'] ? $liability['Amount'] : '-'}}</td>
+                                                            <td class="td-text" style="text-align:right;">{{$liability['Monthly Payment'] ? $liability['Monthly Payment'] : '-'}}</td>
                                                         </tr>
                                                     @endforeach
 
@@ -989,15 +989,15 @@
                                             <div class="data-footer">
                                                 <table style="width: 100%;">
                                                     <tr>
-                                                        <td style="width: 27%;">
+                                                        <td style="width: 30%;">
                                                             <div>
-                                                                Combined Credit Limits
+                                                                Combined Borrowed / Limits
                                                             </div>
                                                             <div>
                                                                 {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] : '-'}}
                                                             </div>
                                                         </td>
-                                                        <td style="width: 35%; text-align: center;">
+                                                        <td style="width: 32%; text-align: center;">
                                                             <div>
                                                                 Combined Amount Owing
                                                             </div>
@@ -1094,7 +1094,6 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div style="position: absolute; right: 10px; top: 10px">
                                                                 <div class="right">Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="right text-gray">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1127,7 +1126,6 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1182,7 +1180,6 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1341,7 +1338,6 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1433,7 +1429,6 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1486,7 +1481,6 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1611,7 +1605,7 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1644,7 +1638,7 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1699,14 +1693,14 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
                                                 </table>
                                             </div>
 
-                                            @if($incomes['Income Situation'] == 'Previous')
+                                            @if($incomes['Income Situation'] == 'Previous Income')
                                                 <div class="data-table">
                                                     <table style="width: 100%;">
                                                         <tr>
@@ -1858,7 +1852,7 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1950,7 +1944,7 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -2003,7 +1997,7 @@
                                                         <td style="width: 50%: position: relative;">
                                                             <div class="right">
                                                                 <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -2115,7 +2109,7 @@
                                             <div>{{$asset['Address']}}</div>
                                         </td class="td-text">
                                         <td class="td-text">{{$asset['Owners']}}</td>
-                                        <td class="td-text" style="text-align:right">{{$asset['Amount']}}</td>
+                                        <td class="td-text" style="text-align:right">{{$asset['Amount'] ? $asset['Amount'] : '-'}}</td>
                                     </tr>
                                 @endforeach
 
@@ -2156,7 +2150,7 @@
                                     <td style="width: 20%">Owners</td>
                                     <td style="width: 10%">
                                         <div style="text-align:center">
-                                            Credit Limit
+                                            Borrowed / Limit
                                         </div>
                                     </td>
                                     <td style="width: 10%" style="text-align:center">
@@ -2179,9 +2173,9 @@
                                             <div>{{$liability['Type']}}</div>
                                         </td class="td-text">
                                         <td class="td-text">{{$liability['Owners']}}</td>
-                                        <td class="td-text" style="text-align:center">{{$liability['Credit Limit']}}</td>
-                                        <td class="td-text" style="text-align:center">{{$liability['Amount']}}</td>
-                                        <td class="td-text" style="text-align:right">{{$liability['Monthly Payment']}}</td>
+                                        <td class="td-text" style="text-align:center">{{$liability['Credit Limit'] ? $liability['Credit Limit'] : '-'}}</td>
+                                        <td class="td-text" style="text-align:center">{{$liability['Amount'] ? $liability['Amount'] : '-'}}</td>
+                                        <td class="td-text" style="text-align:right">{{$liability['Monthly Payment'] ? $liability['Monthly Payment'] : '-'}}</td>
                                     </tr>
                                 @endforeach
 
@@ -2190,15 +2184,15 @@
                         <div class="data-footer">
                             <table style="width: 100%;">
                                 <tr>
-                                    <td style="width: 27%;">
+                                    <td style="width: 30%;">
                                         <div>
-                                            Combined Credit Limits
+                                            Combined Borrowed / Limits
                                         </div>
                                         <div>
                                             {{$pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Credit Limits'] : '-'}}
                                         </div>
                                     </td>
-                                    <td style="width: 35%; text-align: center;">
+                                    <td style="width: 32%; text-align: center;">
                                         <div>
                                             Combined Amount Owing
                                         </div>
@@ -2268,7 +2262,7 @@
                                 <tr>
                                     <td class="td-text">{{$asset['Type']}}</td>
                                     <td class="td-text">{{$asset['Owners']}}</td>
-                                    <td class="td-text" style="text-align:right;">{{$asset['Amount']}}</td>
+                                    <td class="td-text" style="text-align:right;">{{$asset['Amount'] ? $asset['Amount'] : '$0'}}</td>
                                 </tr>
                             @endforeach
 
@@ -2277,11 +2271,11 @@
                     <div class="data-footer">
                         <table style="width: 100%;">
                             <tr>
-                                <td style="width: 65%;"></td>
-                                <td style="width: 35%;">
+                                <td style="width: 20%;"></td>
+                                <td style="width: 80%;">
                                     <div class="right">
                                         <div>
-                                            Combined Monthly Payment
+                                            Combined General Monthly Expenses
                                         </div>
                                         <div class="right">
                                             {{$pdfData['General Household Expenses']['Combined General Monthly Expenses']}}
