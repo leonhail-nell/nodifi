@@ -81,12 +81,12 @@
                         </div>
                         @endif
 
-                        <?php 
+                        <?php
 
                             if(isset($pdfData['Key People'])) {
                                 $key_people = array_chunk($pdfData['Key People'], 2);
                             }
-                        
+
                         ?>
 
                         @if(isset($pdfData['Key People']) && !isset($pdfData['Business Structure']))
@@ -127,7 +127,7 @@
                                                     <div>{{$list['Row']['Part']}}</div>
                                                     <div class="right">{{$list['Row']['Resource']}}</div>
                                                 </div>
-                                                
+
                                                 @if(isset($list['Children']) && sizeOf($list['Children']) > 0)
                                                     <ul>
                                                     @foreach($list['Children'] as $key => $child)
@@ -175,7 +175,7 @@
                                                     @endforeach
                                                     </ul>
                                                 @endif
-                                                
+
                                             </ul>
                                         </div>
                                     @endforeach
@@ -541,9 +541,9 @@
                     </div>
                 @endif
 
-                
+
             @endif
-            
+
         @endif
 
     @endforeach
@@ -553,12 +553,12 @@
 
             @foreach($applicant as $key => $data)
 
-                <?php 
+                <?php
 
                     $current_income = [];
                     $applicant_incomes = [];
                     $incomes = [];
-                
+
                     if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']) && sizeof($applicant[$key]['Address History']) < 3) {
                         $current_income = array_splice($applicant[$key]['Incomes'], 0, 1);
                         $incomes = $applicant[$key]['Incomes'];
@@ -593,12 +593,12 @@
                                                 <td style="width: 50%;">
                                                     <div class="data-table-label">Full Name</div>
                                                     <div class="data-table-field">
-                                                        {{$applicant[$key]['Detailed Information']['Personal']['First Name'] ? $applicant[$key]['Detailed Information']['Personal']['First Name'] : ''}} 
-                                                        {{$applicant[$key]['Detailed Information']['Personal']['Middle Name'] ? $applicant[$key]['Detailed Information']['Personal']['Middle Name'] : ''}} 
+                                                        {{$applicant[$key]['Detailed Information']['Personal']['First Name'] ? $applicant[$key]['Detailed Information']['Personal']['First Name'] : ''}}
+                                                        {{$applicant[$key]['Detailed Information']['Personal']['Middle Name'] ? $applicant[$key]['Detailed Information']['Personal']['Middle Name'] : ''}}
                                                         {{$applicant[$key]['Detailed Information']['Personal']['Last Name'] ? $applicant[$key]['Detailed Information']['Personal']['Last Name'] : ''}}
                                                     </div>
                                                 </td>
-                                                
+
                                                 <td style="width: 50%;">
                                                     <table style="width: 100%;">
                                                         <tr>
@@ -611,7 +611,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                             <tr>
                                                 <td style="width: 50%;">
@@ -648,7 +648,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                                 <td style="width: 50%;">
                                                     <table style="width: 100%;">
                                                         <tr>
@@ -663,7 +663,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                         </table>
                                         <table style="width: 100%;">
@@ -691,7 +691,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                             <tr>
                                                 <td style="width: 25%;">
@@ -728,7 +728,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                         </table>
                                         <table style="width: 100%;">
@@ -764,7 +764,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                         </table>
                                     </div>
@@ -883,10 +883,10 @@
                             @if(isset($applicant[$key]['Business Details']))
                                 @if(isset($pdfData['Assets']['Business']) || isset($pdfData['Liabilities']['Business']))
 
-                                    <?php 
+                                    <?php
 
                                         $business_name = $applicant[$key]['Business Details']['Business Entity Name'];
-                                    
+
                                     ?>
 
                                     @if(isset($pdfData['Assets']['Business']))
@@ -912,7 +912,7 @@
                                                             Value
                                                         </td>
                                                     </tr>
-                                                                
+
                                                     @foreach($pdfData['Assets']['Business'] as $key => $asset)
                                                         <tr>
                                                             <td class="td-text">{{$asset['Id']}}</td>
@@ -924,7 +924,7 @@
                                                             <td class="td-text"  style="text-align:right">{{$asset['Amount']}}</td>
                                                         </tr>
                                                     @endforeach
-                                                    
+
                                                 </table>
                                             </div>
                                             <div class="data-footer">
@@ -983,7 +983,7 @@
                                                             <td class="td-text" style="text-align:right;">{{$liability['Monthly Payment']}}</td>
                                                         </tr>
                                                     @endforeach
-                                                    
+
                                                 </table>
                                             </div>
                                             <div class="data-footer">
@@ -1024,7 +1024,7 @@
                                 @endif
                             @endif
 
-                            
+
 
                             @if(isset($applicant[$key]['Address History']) && !isset($applicant[$key]['Business Details']))
                             <div class="sub-content" style="margin-top: 30px">
@@ -1146,7 +1146,7 @@
                                                             <div class="data-table-field">{{$income['Business Name'] ? $income['Business Name'] : '-'}}</div>
                                                         </td>
                                                         <td style="width: 50%;">
-                                                            
+
                                                         </td>
                                                     </tr>
                                                 </table>
@@ -1551,14 +1551,14 @@
                     </div>
                 @endif
 
-                <?php 
+                <?php
 
                     if(sizeof($incomes) > 0) {
 
                         $applicant_incomes = array_chunk($incomes, 4);
-                        
+
                     }
-                
+
                 ?>
 
                 @if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']))
@@ -1663,7 +1663,7 @@
                                                             <div class="data-table-field">{{$income['Business Name'] ? $income['Business Name'] : '-'}}</div>
                                                         </td>
                                                         <td style="width: 50%;">
-                                                            
+
                                                         </td>
                                                     </tr>
                                                 </table>
@@ -2063,11 +2063,11 @@
                             </div>
 
                         </div>
-                        
+
                     @endforeach
                 @endif
 
-                
+
             @endforeach
 
         @endforeach
@@ -2089,7 +2089,7 @@
             </div>
 
             <div class="content">
-                
+
                 @if(isset($pdfData['Assets']['Person']))
                     <div class="sub-content">
                         <div class="title">
@@ -2105,7 +2105,7 @@
                                     <td style="width: 40%">Owners</td>
                                     <td style="width: 10%; text-align:right">Value</td>
                                 </tr>
-                                            
+
                                 @foreach($pdfData['Assets']['Person'] as $key => $asset)
                                     <tr>
                                         <td class="td-text">{{$asset['Id']}}</td>
@@ -2118,7 +2118,7 @@
                                         <td class="td-text" style="text-align:right">{{$asset['Amount']}}</td>
                                     </tr>
                                 @endforeach
-                                
+
                             </table>
                         </div>
                         <div class="data-footer">
@@ -2184,7 +2184,7 @@
                                         <td class="td-text" style="text-align:right">{{$liability['Monthly Payment']}}</td>
                                     </tr>
                                 @endforeach
-                                
+
                             </table>
                         </div>
                         <div class="data-footer">
@@ -2271,7 +2271,7 @@
                                     <td class="td-text" style="text-align:right;">{{$asset['Amount']}}</td>
                                 </tr>
                             @endforeach
-                            
+
                         </table>
                     </div>
                     <div class="data-footer">
@@ -2284,7 +2284,7 @@
                                             Combined Monthly Payment
                                         </div>
                                         <div class="right">
-                                            {{$pdfData['General Household Expenses']['Combined Monthly Payment']}}
+                                            {{$pdfData['General Household Expenses']['Combined General Monthly Expenses']}}
                                         </div>
                                     </div>
                                 </td>
