@@ -302,13 +302,22 @@
                                     <table class="loan-pages">
                                         @foreach($pdfData['Application References'] as $key => $reference)
                                             <tr>
-                                                <td style="width: 20%;">{{$reference['reference_type']}}</td>
-                                                <td style="width: 70%;">
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;left: 10px;top:8px;">
+                                                        {{$reference['Reference Type']}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 60%;">
                                                     <div>
-                                                        {{$reference['reference_name'] ? ' '.$reference['reference_name'] : ''}}
+                                                        {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
                                                     </div>
                                                     <div>
-                                                        {{$reference['address'] ? ' '.$reference['address'] : ''}}
+                                                        {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;right: 10px;top:8px;">
+                                                        {{$reference['Phone Number']}}
                                                     </div>
                                                 </td>
                                             </tr>
@@ -327,13 +336,22 @@
                                     <table class="loan-pages">
                                         @foreach($pdfData['Application References'] as $key => $reference)
                                             <tr>
-                                                <td style="width: 20%;">{{$reference['reference_type']}}</td>
-                                                <td style="width: 70%;">
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;left: 10px;top:8px;">
+                                                        {{$reference['Reference Type']}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 60%;">
                                                     <div>
-                                                        {{$reference['reference_name'] ? ' '.$reference['reference_name'] : ''}}
+                                                        {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
                                                     </div>
                                                     <div>
-                                                        {{$reference['address'] ? ' '.$reference['address'] : ''}}
+                                                        {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;right: 10px;top:8px;">
+                                                        {{$reference['Phone Number']}}
                                                     </div>
                                                 </td>
                                             </tr>
@@ -377,13 +395,22 @@
                                         <table class="loan-pages">
                                             @foreach($pdfData['Application References'] as $key => $reference)
                                                 <tr>
-                                                    <td style="width: 20%;">{{$reference['reference_type']}}</td>
-                                                    <td style="width: 70%;">
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;left: 10px;top:8px;">
+                                                            {{$reference['Reference Type']}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 60%;">
                                                         <div>
-                                                            {{$reference['reference_name'] ? ' '.$reference['reference_name'] : ''}}
+                                                            {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
                                                         </div>
                                                         <div>
-                                                            {{$reference['address'] ? ' '.$reference['address'] : ''}}
+                                                            {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;right: 10px;top:8px;">
+                                                            {{$reference['Phone Number']}}
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -425,13 +452,22 @@
                                         <table class="loan-pages">
                                             @foreach($pdfData['Application References'] as $key => $reference)
                                                 <tr>
-                                                    <td style="width: 20%;">{{$reference['reference_type']}}</td>
-                                                    <td style="width: 70%;">
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;left: 10px;top:8px;">
+                                                            {{$reference['Reference Type']}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 60%;">
                                                         <div>
-                                                            {{$reference['reference_name'] ? ' '.$reference['reference_name'] : ''}}
+                                                            {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
                                                         </div>
                                                         <div>
-                                                            {{$reference['address'] ? ' '.$reference['address'] : ''}}
+                                                            {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;right: 10px;top:8px;">
+                                                            {{$reference['Phone Number']}}
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -473,13 +509,22 @@
                                         <table class="loan-pages">
                                             @foreach($pdfData['Application References'] as $key => $reference)
                                                 <tr>
-                                                    <td style="width: 20%;">{{$reference['reference_type']}}</td>
-                                                    <td style="width: 70%;">
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;left: 10px;top:8px;">
+                                                            {{$reference['Reference Type']}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 60%;">
                                                         <div>
-                                                            {{$reference['reference_name'] ? ' '.$reference['reference_name'] : ''}}
+                                                            {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
                                                         </div>
                                                         <div>
-                                                            {{$reference['address'] ? ' '.$reference['address'] : ''}}
+                                                            {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;right: 10px;top:8px;">
+                                                            {{$reference['Phone Number']}}
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -997,9 +1042,17 @@
                                     <table class="loan-pages">
                                         @foreach($applicant[$key]['Address History'] as $address)
                                             <tr>
-                                                <td>{{$address['Full Address']}}</td>
-                                                <td>{{$address['Residential Type']}}</td>
-                                                <td>{{$address['Start'] ? 'Start: '.$address['Start'] : ''}}{{$address['End'] ? ' - End: '.$address['End'] : ''}}</td>
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;left: 10px;top:10px;">
+                                                        {{$address['Residential Type']}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 40%">{{$address['Full Address']}}</td>
+                                                <td style="width: 40%; position: relative;">
+                                                    <div style="position: absolute;right: 10px;top:10px;">
+                                                        {{$address['Start'] ? 'Start: '.$address['Start'] : ''}}{{$address['End'] ? ' - End: '.$address['End'] : ''}}
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </table>
@@ -1028,7 +1081,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 <div>
                                                                     Reason for No Income
@@ -1038,10 +1091,10 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
-                                                            <div class="right">
-                                                                <div>Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$income['End Date']}}</div>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div style="position: absolute; right: 10px; top: 10px">
+                                                                <div class="right">Start Date: {{$income['Start Date']}}</div>
+                                                                <div class="right text-gray">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1067,14 +1120,14 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$income['Start Date']}}</div>
-                                                                <div>End Date: Current</div>
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1107,7 +1160,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 @if($income['Income Situation'] == 'Previous')
                                                                     <div>
@@ -1126,10 +1179,10 @@
                                                                 @endif
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$income['End Date'] ? $income['End Date'] : 'Current'}}</div>
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1275,7 +1328,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 <div>
                                                                     {{$income['Business Name'] ? $income['Business Name'] : '-'}}
@@ -1285,10 +1338,10 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$income['End Date'] != 'Current' ? $income['End Date'] : 'Current'}}</div>
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1367,7 +1420,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 <div>
                                                                     Rental Property Address
@@ -1377,10 +1430,10 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$income['End Date'] != 'Current' ? $income['End Date'] : 'Current'}}</div>
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1420,7 +1473,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 <div>
                                                                     {{$income['Sub Kind Name'] ? $income['Sub Kind Name'] : '-'}}
@@ -1430,10 +1483,10 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$income['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$income['End Date'] != 'Current' ? $income['End Date'] : 'Current'}}</div>
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$income['End Date']}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1545,7 +1598,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 <div>
                                                                     Reason for No Income
@@ -1555,10 +1608,10 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$incomes['End Date']}}</div>
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1584,14 +1637,14 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$income['Start Date']}}</div>
-                                                                <div>End Date: Current</div>
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1624,7 +1677,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 @if($incomes['Income Situation'] == 'Previous Income')
                                                                     <div>
@@ -1643,10 +1696,10 @@
                                                                 @endif
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$incomes['End Date'] ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1792,7 +1845,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 <div>
                                                                     {{$incomes['Business Name'] ? $incomes['Business Name'] : '-'}}
@@ -1802,10 +1855,10 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1884,7 +1937,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 <div>
                                                                     Rental Property Address
@@ -1894,10 +1947,10 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1937,7 +1990,7 @@
                                             <div class="sub-data">
                                                 <table style="width: 100%">
                                                     <tr>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%">
                                                             <div class="title-sub">
                                                                 <div>
                                                                     {{$incomes['Sub Kind Name'] ? $incomes['Sub Kind Name'] : '-'}}
@@ -1947,10 +2000,10 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td style="width: 30%">
+                                                        <td style="width: 50%: position: relative;">
                                                             <div class="right">
-                                                                <div>Start Date: {{$incomes['Start Date']}}</div>
-                                                                <div class="text-gray">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">End Date: {{$incomes['End Date'] != 'Current' ? $incomes['End Date'] : 'Current'}}</div>
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -2048,8 +2101,8 @@
                                 <tr>
                                     <td style="width: 5%">ID</td>
                                     <td style="width: 10%">Link</td>
-                                    <td style="width: 65%">Asset Type and Description</td>
-                                    <td style="width: 20%">Owners</td>
+                                    <td style="width: 35%">Asset Type and Description</td>
+                                    <td style="width: 40%">Owners</td>
                                     <td style="width: 10%; text-align:right">Value</td>
                                 </tr>
                                             
@@ -2099,11 +2152,23 @@
                                 <tr>
                                     <td style="width: 5%">ID</td>
                                     <td style="width: 10%">Link</td>
-                                    <td style="width: 30%">Asset Type and Description</td>
-                                    <td style="width: 25%">Owners</td>
-                                    <td style="width: 10%">Credit Limit</td>
-                                    <td style="width: 10%">Amount Owing</td>
-                                    <td style="width: 10%">Monthly Payment</td>
+                                    <td style="width: 35%">Asset Type and Description</td>
+                                    <td style="width: 20%">Owners</td>
+                                    <td style="width: 10%">
+                                        <div style="text-align:center">
+                                            Credit Limit
+                                        </div>
+                                    </td>
+                                    <td style="width: 10%" style="text-align:center">
+                                        <div style="text-align:center">
+                                            Amount Owing
+                                        </div>
+                                    </td>
+                                    <td style="width: 10%" style="text-align:right">
+                                        <div style="text-align:right">
+                                            Monthly Payment
+                                        </div>
+                                    </td>
                                 </tr>
 
                                 @foreach($pdfData['Liabilities']['Person'] as $key => $liability)
@@ -2114,9 +2179,9 @@
                                             <div>{{$liability['Type']}}</div>
                                         </td class="td-text">
                                         <td class="td-text">{{$liability['Owners']}}</td>
-                                        <td class="td-text">{{$liability['Credit Limit']}}</td>
-                                        <td class="td-text">{{$liability['Amount']}}</td>
-                                        <td class="td-text">{{$liability['Monthly Payment']}}</td>
+                                        <td class="td-text" style="text-align:center">{{$liability['Credit Limit']}}</td>
+                                        <td class="td-text" style="text-align:center">{{$liability['Amount']}}</td>
+                                        <td class="td-text" style="text-align:right">{{$liability['Monthly Payment']}}</td>
                                     </tr>
                                 @endforeach
                                 
@@ -2184,9 +2249,9 @@
 
                 <div class="sub-content">
                     <div class="title">
-                        <table>
+                        <table style="width: 100%;">
                             <tr>
-                                <td style="width: 100%;">General household Expenses</td>
+                                <td style="width: 100%;">General Household Expenses</td>
                             </tr>
                         </table>
                     </div>
@@ -2196,15 +2261,15 @@
                             <tr>
                                 <td style="width: 30%">Expense Type</td>
                                 <td style="width: 50%">Owners</td>
-                                <td style="width: 20%">Monthly Payment</td>
+                                <td style="width: 20%; text-align:right;">Monthly Payment</td>
                             </tr>
 
                             @foreach($pdfData['General Household Expenses']['Data'] as $key => $asset)
-                                    <tr>
-                                        @foreach($asset as $key => $data)
-                                            <td class="td-text">{{$data}}</td>
-                                        @endforeach
-                                    </tr>
+                                <tr>
+                                    <td class="td-text">{{$asset['Type']}}</td>
+                                    <td class="td-text">{{$asset['Owners']}}</td>
+                                    <td class="td-text" style="text-align:right;">{{$asset['Amount']}}</td>
+                                </tr>
                             @endforeach
                             
                         </table>
