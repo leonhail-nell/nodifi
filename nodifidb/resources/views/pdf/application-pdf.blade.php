@@ -293,7 +293,7 @@
                             </div>
                         @endif
 
-                        @if(isset($pdfData['Application References']) && sizeof($pdfData['Purchases']) <= 2 && sizeof($pdfData['Application References']) < 3 && isset($pdfData['Business Structure']))
+                        @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) <= 2 && sizeof($pdfData['Application References']) < 3 && isset($pdfData['Business Structure']))
                             <div class="sub-content" style="margin-top: 30px;">
                                 <div class="title">
                                     Application References
@@ -350,6 +350,8 @@
 
                 </div>
 
+
+
                 @if(isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) > 2)
                     <div class="document">
                         <div class="header">
@@ -398,7 +400,7 @@
                     </div>
                 @endif
 
-                @if(isset($pdfData['Application References']) && sizeof($pdfData['Application References']) > 2 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) > 1)
+                @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Application References']) > 2 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) > 1)
                     <div class="document">
                         <div class="header">
 
@@ -446,7 +448,7 @@
                     </div>
                 @endif
 
-                @if(isset($pdfData['Application References']) && sizeof($pdfData['Application References']) > 3 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) >= 1)
+                @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Application References']) > 3 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) >= 1)
                     <div class="document">
                         <div class="header">
 
