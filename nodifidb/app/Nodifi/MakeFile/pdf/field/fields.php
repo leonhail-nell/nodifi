@@ -320,15 +320,36 @@ return
                 'label' => 'Annual Revenue'
             ],
             'depreciation' => [
-                'type' => 'string',
+                'type' => 'money',
                 'label' => 'Depreciation and Other Add Backs'
             ],
             'profit_before_tax_annual' => [
                 'type' => 'money',
                 'label' => 'Annual Profit Before Tax'
             ]
+        ],
+        'References' => [
+            'reference_type' => [
+                'type' => 'string',
+                'label' => 'Reference Type'
+            ],
+            'business_name' => [
+                'type' => 'string',
+                'label' => 'Reference Business Name'
+            ],
+            'name' => [
+                'type' => 'string',
+                'label' => 'Reference Name'
+            ],
+            'reference_address' => [
+                'type' => 'string',
+                'label' => 'Address'
+            ],
+            'phone' => [
+                'type' => 'string',
+                'label' => 'Phone Number'
+            ],
         ]
-
 
     ]
 

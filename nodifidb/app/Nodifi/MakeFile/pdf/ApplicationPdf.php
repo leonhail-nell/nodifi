@@ -99,7 +99,7 @@ class ApplicationPdf
 
          list($pdfData['Assets'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
 
-         list($pdfData['Liabilities'], $pdfData['Liabilities']['Combined Liabilities']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
+         list($pdfData['Liabilities'], $pdfData['Liabilities']['Combined Amount Owing']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
 
          list($pdfData['General Household Expenses']['Data'], $pdfData['General Household Expenses']['Combined Monthly Payment']) = self::getExpenses($general_expenses);
 
