@@ -949,7 +949,7 @@
                                                                 Combined Credit Limits
                                                             </div>
                                                             <div>
-                                                                {{$pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Credit Limits'] : '-'}}
+                                                                {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] : '-'}}
                                                             </div>
                                                         </td>
                                                         <td style="width: 35%; text-align: center;">
@@ -957,7 +957,7 @@
                                                                 Combined Amount Owing
                                                             </div>
                                                             <div>
-                                                                {{$pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Amount Owing'] ? $pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Amount Owing'] : '-'}}
+                                                                {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Amount Owing'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Amount Owing'] : '-'}}
                                                             </div>
                                                         </td>
                                                         <td style="width: 33%;">
@@ -966,7 +966,7 @@
                                                                     Combined Monthly Payment
                                                                 </div>
                                                                 <div class="right">
-                                                                    {{$pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Monthly Payment'] ? $pdfData['Liabilities']['Combined Liabilities']['Business']['Combined Monthly Payment'] : '-'}}
+                                                                    {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Monthly Payment'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Monthly Payment'] : '-'}}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -2130,15 +2130,15 @@
                                             Combined Credit Limits
                                         </div>
                                         <div>
-                                            {{$pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Credit Limits'] : '-'}}
+                                            {{$pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Credit Limits'] : '-'}}
                                         </div>
                                     </td>
                                     <td style="width: 35%; text-align: center;">
                                         <div>
-                                            Combined Liabilities
+                                            Combined Amount Owing
                                         </div>
                                         <div>
-                                            {{$pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Amount Owing'] ? $pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Amount Owing'] : '-'}}
+                                            {{$pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Amount Owing'] ? $pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Amount Owing'] : '-'}}
                                         </div>
                                     </td>
                                     <td style="width: 33%;">
@@ -2147,7 +2147,7 @@
                                                 Combined Monthly Payment
                                             </div>
                                             <div class="right">
-                                                {{$pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Monthly Payment'] ? $pdfData['Liabilities']['Combined Liabilities']['Person']['Combined Monthly Payment'] : '-' }}
+                                                {{$pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Monthly Payment'] ? $pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Monthly Payment'] : '-' }}
                                             </div>
                                         </div>
                                     </td>
