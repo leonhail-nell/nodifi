@@ -991,7 +991,7 @@
                                                     <tr>
                                                         <td style="width: 27%;">
                                                             <div>
-                                                                Combined Credit Limits
+                                                                Combined Borrowed / Limits
                                                             </div>
                                                             <div>
                                                                 {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] : '-'}}
@@ -2186,7 +2186,7 @@
                                 <tr>
                                     <td style="width: 27%;">
                                         <div>
-                                            Combined Credit Limits
+                                            Combined Borrowed / Limits
                                         </div>
                                         <div>
                                             {{$pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Credit Limits'] : '-'}}
