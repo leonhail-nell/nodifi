@@ -922,7 +922,7 @@
                                                         <td style="width: 10%">Link</td>
                                                         <td style="width: 55%">Asset Type and Description</td>
                                                         <td style="width: 10%; text-align:center;">Credit Limit</td>
-                                                        <td style="width: 10%; text-align:center;">Amount Owning</td>
+                                                        <td style="width: 10%; text-align:center;">Amount Owing</td>
                                                         <td style="width: 10%; text-align:right;">Monthly Payment</td>
                                                     </tr>
 
@@ -2102,7 +2102,7 @@
                                     <td style="width: 30%">Asset Type and Description</td>
                                     <td style="width: 25%">Owners</td>
                                     <td style="width: 10%">Credit Limit</td>
-                                    <td style="width: 10%">Amount Owning</td>
+                                    <td style="width: 10%">Amount Owing</td>
                                     <td style="width: 10%">Monthly Payment</td>
                                 </tr>
 
@@ -2165,7 +2165,7 @@
         </div>
     @endif
 
-    @if(isset($pdfData['General Expenses']))
+    @if(isset($pdfData['General Household Expenses']))
         <div class="document">
 
             <div class="header">
@@ -2199,7 +2199,7 @@
                                 <td style="width: 20%">Monthly Payment</td>
                             </tr>
 
-                            @foreach($pdfData['General Expenses']['Data'] as $key => $asset)
+                            @foreach($pdfData['General Household Expenses']['Data'] as $key => $asset)
                                     <tr>
                                         @foreach($asset as $key => $data)
                                             <td class="td-text">{{$data}}</td>
@@ -2219,7 +2219,7 @@
                                             Combined Monthly Payment
                                         </div>
                                         <div class="right">
-                                            {{$pdfData['General Expenses']['Combined Monthly Payment']}}
+                                            {{$pdfData['General Household Expenses']['Combined Monthly Payment']}}
                                         </div>
                                     </div>
                                 </td>
