@@ -213,7 +213,6 @@ trait AppPDF
 
         foreach ($resource as $key => $res)
         {
-
             // * make sure it has related kind, else don't include
 
             if (!empty($res->kind)) {
@@ -480,6 +479,31 @@ trait AppPDF
 
             $loan = $application->loan()->first();
 
+            // $fields = self::getFields();
+
+            //     foreach ($fields['Application PDF']['Loan'] as $key => $field) {
+            //         $val = $loan->$key;
+
+            //         switch ($key) {
+            //             case 'reference_type' :
+            //                 $val = Helpers::getKindName('Reference', $loan->kind->id);
+            //             break;
+            //             case 'reference_address' :
+            //                 $val = self::getAddress($loan->address);
+            //             break;
+            //         }
+
+            //         if ($field['type'] == 'date') {
+            //             $val = self::formatDate($loan->$key);
+            //         } else if ($field['type'] == 'money') {
+            //             $val = self::formatMoney($loan->$key);
+            //         }
+
+            //         $data[$field['label']] = $val;
+            //     }
+
+            //     $loanArr[] = $data;
+
             if ($loan->kind()->exists()) {
                 $kind_id = $loan->kind()->first()->id;
                 $className = get_class($loan);
@@ -564,36 +588,36 @@ trait AppPDF
         if (count($references) > 0) {
             foreach ($references as $reference) {
 
-                if ($reference->kind()->exists()) {
-                    $kind_id = $reference->kind()->first()->id;
-                    $className = get_class($reference);
-                    $baseClass = class_basename($className);
-                    $reference_kind = Helpers::getKindName($baseClass, $kind_id);
-                } else {
-                    $reference_kind = null;
+                $fields = self::getFields();
+
+                foreach ($fields['Application PDF']['References'] as $key => $field) {
+                    $val = $reference->$key;
+
+                    switch ($key) {
+                        case 'reference_type' :
+                            $val = Helpers::getKindName('Reference', $reference->kind->id);
+                        break;
+                        case 'reference_address' :
+                            $val = self::getAddress($reference->address);
+                        break;
+                    }
+
+                    if ($field['type'] == 'date') {
+                        $val = self::formatDate($reference->$key);
+                    } else if ($field['type'] == 'money') {
+                        $val = self::formatMoney($reference->$key);
+                    }
+
+                    $data[$field['label']] = $val;
                 }
 
-                $address = $reference->address()->first();
-
-                $references_pdf[] = [
-                    'reference_type' => $reference_kind,
-                    'reference_business_name' => $reference->business_name ?? null,
-                    'reference_name' => $reference->name ?? null,
-                    'address' => self::getAddress($address),
-
-                    // * add'l fields. will comment out for now
-                    // 'relationship' => $reference->relationship;
-                    // 'phone' => $reference->phone;
-                ];
+                $referencesArr[] = $data;
             }
 
-            $references_pdf[] = self::getFormattedKeys($references_pdf);
-
-            return array_filter($references_pdf);
+            return $referencesArr;
         }
-        return null;
 
-        // abort(400, 'Reference/s for this application is non-existent.');
+        return null;
     }
 
     public static function getRoleDetailedInfoToMap()
