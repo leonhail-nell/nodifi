@@ -562,6 +562,8 @@
                     if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']) && sizeof($applicant[$key]['Address History']) < 2) {
                         $current_income = array_splice($applicant[$key]['Incomes'], 0, 1);
                         $incomes = $applicant[$key]['Incomes'];
+                    } else {
+                        $incomes = $applicant[$key]['Incomes'];
                     }
 
                 ?>
