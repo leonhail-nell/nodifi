@@ -327,7 +327,7 @@
                             </div>
                         @endif
 
-                        @if(!isset($pdfData['Business Structure']))
+                        @if(isset($pdfData['Application References']) && !isset($pdfData['Business Structure']))
                             <div class="sub-content" style="margin-top: 30px;">
                                 <div class="title">
                                     Application References
@@ -558,8 +558,8 @@
                     $current_income = [];
                     $applicant_incomes = [];
                     $incomes = [];
-
-                    if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']) && sizeof($applicant[$key]['Address History']) < 3) {
+                
+                    if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']) && sizeof($applicant[$key]['Address History']) < 2) {
                         $current_income = array_splice($applicant[$key]['Incomes'], 0, 1);
                         $incomes = $applicant[$key]['Incomes'];
                     }
