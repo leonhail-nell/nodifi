@@ -327,7 +327,7 @@
                             </div>
                         @endif
 
-                        @if(!isset($pdfData['Business Structure']))
+                        @if(isset($pdfData['Application References']) && !isset($pdfData['Business Structure']))
                             <div class="sub-content" style="margin-top: 30px;">
                                 <div class="title">
                                     Application References
