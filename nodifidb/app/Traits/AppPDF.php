@@ -182,7 +182,7 @@ trait AppPDF
                         ) {
                             // echo $r->kind->id . ' == ' . $lkr->kind->id;
                             // echo "<br>";
-                            $link =  $key + 1;
+                            $link =  $lkr->id;
                         }
                         break;
                     case 'liabilities':
@@ -191,7 +191,7 @@ trait AppPDF
                             $r->amount_financed == $lkr->amount_financed &&
                             $r->amount_owing == $lkr->amount_owing
                         ) {
-                            $link =  $key + 1;
+                            $link =  $lkr->id;
                         }
                         break;
 
@@ -223,8 +223,6 @@ trait AppPDF
 
                 $link = self::getLinkResource($linkResource, $relatedResource, $res);
 
-                $substr = substr($className, 0, 1);
-
                 if ($res->businesses()->exists()) {
                     switch ($className) {
                         case 'Asset':
@@ -232,7 +230,7 @@ trait AppPDF
                             $array['Business'][] = [
                                 'Id' => $res->id,
                                 'Type' => $kind,
-                                'Link' => $link == null ? '' : "$substr:" . $link,
+                                'Link' => $link == null ? '' : "L:" . $link,
                                 'Amount' => self::formatMoney($res->asset_value),
                                 'Address' => self::getAddress($relAddress) ?? ""
                             ];
@@ -243,16 +241,16 @@ trait AppPDF
                             $array['Business'][] = [
                                 'Id' => $res->id,
                                 'Type' => $kind,
-                                'Link' => $link == null ? '' : "$substr:" . $link,
+                                'Link' => $link == null ? '' : "A:" . $link,
                                 'Amount' => self::formatMoney($res->amount_owing),
                                 'Credit Limit' => self::formatMoney($res->credit_limit),
-                                'Monthly Payment' => self::formatMoney($res->amount_financed),
+                                'Monthly Payment' => self::formatMoney(self::getLiabilityMonthlyPayment($res)),
                             ];
 
                             $combined['Business'] = [
                                 'Combined Credit Limits' => self::formatMoney($businessCreditLimit += $res->credit_limit),
                                 'Combined Amount Owing' => self::formatMoney($businessAmountOwing += $res->amount_owing),
-                                'Combined Monthly Payment' => self::formatMoney($businessMonthlyPayment += $res->amount_financed)
+                                'Combined Monthly Payment' => self::formatMoney($businessMonthlyPayment += self::getLiabilityMonthlyPayment($res))
                             ];
                             break;
                         default:
@@ -267,7 +265,7 @@ trait AppPDF
                                 'Id' => $res->id,
                                 'Type' => $kind,
                                 'Owners' => $owners,
-                                'Link' => $link == null ? '' : "$substr:" . $link,
+                                'Link' => $link == null ? '' : "L:" . $link,
                                 'Amount' => self::formatMoney($res->asset_value),
                                 'Address' => self::getAddress($relAddress) ?? ""
                             ];
@@ -279,16 +277,16 @@ trait AppPDF
                                 'Id' => $res->id,
                                 'Type' => $kind,
                                 'Owners' => $owners,
-                                'Link' => $link == null ? '' : "$substr:" . $link,
+                                'Link' => $link == null ? '' : "A:" . $link,
                                 'Amount' => self::formatMoney($res->amount_owing),
                                 'Credit Limit' => self::formatMoney($res->credit_limit),
-                                'Monthly Payment' => self::formatMoney($res->amount_financed),
+                                'Monthly Payment' => self::formatMoney(self::getLiabilityMonthlyPayment($res)),
                             ];
 
                             $combined['Person'] = [
                                 'Combined Credit Limits' => self::formatMoney($personCreditLimit += $res->credit_limit),
                                 'Combined Amount Owing' => self::formatMoney($personAmountOwing += $res->amount_owing),
-                                'Combined Monthly Payment' => self::formatMoney($personMonthlyPayment += $res->amount_financed)
+                                'Combined Monthly Payment' => self::formatMoney($personMonthlyPayment += self::getLiabilityMonthlyPayment($res))
                             ];
                             break;
                         default:
@@ -303,6 +301,49 @@ trait AppPDF
         }
 
         return [$array, $combined];
+    }
+
+    public static function getLiabilityMonthlyPayment($liability)
+    {
+        $expensesSum = 0;
+        $expenses = $liability->expenses;
+
+        if (!empty($expenses)) {
+            
+            $expenses = $liability->expenses;
+
+            foreach ($expenses as $key => $expense) {
+                
+                $expensesArr[] = self::getPayment($expense->payment_amount, $expense->payment_frequency);
+
+            }
+
+        }
+        $expensesSum = !empty($expensesArr) ? array_sum($expensesArr) : 0;
+
+        return  $expensesSum;
+
+        // if ($liability->doesntHave('expenses')) {
+        //     return $liability->amount_financed;
+        // } else {
+        //     $expense = $liability->expenses()->get()->first();
+
+        //     return self::getPayment($expense->payment_amount, $expense->payment_frequency);
+        // }
+    }
+
+    public static function getPayment($amount, $frequency)
+    {
+        switch ($frequency) {
+            case 'Weekly' : return intval($amount * 52 / 12);
+            break;
+            case 'Fortnightly' : return intval($amount * 26 / 12);
+            break;
+            case 'Annual' : return intval($amount / 12);
+            break;
+            default : return $amount;
+            break;
+        }
     }
 
     public static function formatMoney($amount)
