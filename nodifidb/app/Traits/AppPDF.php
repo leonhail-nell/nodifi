@@ -156,11 +156,12 @@ trait AppPDF
             }
         }
 
-        if (!empty($livingArr)) {
-            $array += $livingArr;
-        }
+        // if (!empty($livingArr)) {
+        //     $array += $livingArr;
+        // }
+        $mergeArr = array_merge($array, $livingArr);
 
-        return [$array, self::formatMoney($combined)];
+        return [$mergeArr, self::formatMoney($combined)];
     }
 
     public static function getLinkResource($linkResource, $relatedResource, $resource)
