@@ -416,7 +416,7 @@ trait AppPDF
 
         if ($primary_applicant_type === 'people') {
             $person = $application->primaryApplicant();
-            return $person->first_name . ' - ' . $person->last_name;
+            return $person->first_name . ' ' . $person->last_name;
         } else { // * business primary applicant type
             $business = $application->primaryBusiness();
             return $business->business_legal_name;
@@ -477,20 +477,32 @@ trait AppPDF
 
                     list($parentKind, $parentName) = self::getPartNameAndKind($part->parent);
 
-                    $childArr[$parentKind.' - '.$parentName]['Row'] = [
-                        'Part' => $partKind . ' - ' . $parentName,
-                        'Resource' => $parentKind
-                    ];
+                        if ($parentName == $mostParentName) {
 
-                    $childArr[$parentKind.' - '.$parentName]['Children'][][$partKind . ' - ' . $childName] =
-                        [
-                            'Row' => [
-                                'Part' => $partKind . ' - ' . $childName,
-                                'Resource' => $childKind
-                            ]
+                            $childArr[$childName] = [
+                                'Row' => [
+                                    'Ids' => $part->child->id,
+                                    'Part' => $partKind . ' - ' . $childName,
+                                    'Resource' => $childKind
+                                ]
+                            ];
 
-                        ];
+                        }else{
 
+                            $childArr[$parentName]['Row'] = [
+                                    'Part' => $partKind . ' - ' . $parentName,
+                                    'Resource' => $childKind
+                            ];
+
+
+                            $childArr[$parentName]['Children'][$partKind . ' - ' . $childName][] = [
+                                'Row' => [
+                                    'Id' => $part->child->id,
+                                    'Part' => $partKind . ' - ' . $childName,
+                                    'Resource' => $childKind]
+                                ];
+
+                        }
                 }
 
             }
@@ -501,7 +513,7 @@ trait AppPDF
 
         $x = 0;
         foreach ($parentArr as $key => $value) {
-
+            // echo $key; echo "<br>";
             if ($x == 0) {
                 $busArr[$key]['Row'] = $mostParentArr;
             }
