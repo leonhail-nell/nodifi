@@ -70,7 +70,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
     });
 
-	Route::middleware(['auth.token', 'guest.app.validation', 'resource.links', 'nodifi.services', 'wildcard.include'])->group(function()
+	Route::middleware(['auth.token', 'store.keys', 'guest.app.validation', 'resource.links', 'nodifi.services', 'wildcard.include'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
