@@ -305,13 +305,31 @@ trait AppPDF
 
     public static function getLiabilityMonthlyPayment($liability)
     {
-        if ($liability->doesntHave('expenses')) {
-            return $liability->amount_financed;
-        } else {
-            $expense = $liability->expenses()->get()->first();
+        $expensesSum = 0;
+        $expenses = $liability->expenses;
 
-            return self::getPayment($expense->payment_amount, $expense->payment_frequency);
+        if (!empty($expenses)) {
+            
+            $expenses = $liability->expenses;
+
+            foreach ($expenses as $key => $expense) {
+                
+                $expensesArr[] = self::getPayment($expense->payment_amount, $expense->payment_frequency);
+
+            }
+
         }
+        $expensesSum = !empty($expensesArr) ? array_sum($expensesArr) : 0;
+
+        return  $expensesSum;
+
+        // if ($liability->doesntHave('expenses')) {
+        //     return $liability->amount_financed;
+        // } else {
+        //     $expense = $liability->expenses()->get()->first();
+
+        //     return self::getPayment($expense->payment_amount, $expense->payment_frequency);
+        // }
     }
 
     public static function getPayment($amount, $frequency)
