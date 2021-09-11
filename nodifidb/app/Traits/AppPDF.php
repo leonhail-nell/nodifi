@@ -247,8 +247,8 @@ trait AppPDF
                         'Id' => $liability->id,
                         'Type' => Helpers::getKindName('Liability', $liability->kind->id),
                         'Link' => self::getLinkResource($liability, 'assets'),
-                        'Amount' => self::formatMoney($liability->asset_value),
-                        'Credit Limit' => self::formatMoney($liability->amount_owing),
+                        'Amount' => self::formatMoney($liability->amount_owing),
+                        'Credit Limit' => self::formatMoney($liability->credit_limit),
                         'Monthly Payment' => self::formatMoney(self::getLiabilityMonthlyPayment($liability)),
                     ];
 
@@ -269,7 +269,7 @@ trait AppPDF
                         'Owners' => $owners,
                         'Link' => self::getLinkResource($liability, 'liabilities'),
                         'Amount' => self::formatMoney($liability->amount_owing),
-                        'Credit Limit' => self::formatMoney($liability->amount_owing),
+                        'Credit Limit' => self::formatMoney($liability->credit_limit),
                         'Monthly Payment' => self::formatMoney(self::getLiabilityMonthlyPayment($liability)),
                     ];
 
