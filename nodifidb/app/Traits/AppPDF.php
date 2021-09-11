@@ -139,6 +139,7 @@ trait AppPDF
 
                         $combined += $expense->$field;
                     }
+        
                 } else {
 
                     $array[] = [
@@ -164,138 +165,120 @@ trait AppPDF
         return [$mergeArr, self::formatMoney($combined)];
     }
 
-    public static function getLinkResource($linkResource, $relatedResource, $resource)
+    public static function getLinkResource($resource, $relatedResource)
     {
+        $linkResources = [];
+        $link = ucfirst(substr($relatedResource, 0, 1));
 
-        $link = null;
+        if (!empty($resource->kind)) {
 
-        $Rel = $resource->$relatedResource;
+            $relatedRecord = $resource->$relatedResource;
 
-        foreach ($linkResource as $key => $lkr) {
+            if (!empty($relatedRecord)) {
 
-            foreach ($Rel as $Relkey => $r) {
+                foreach ($relatedRecord as $key => $value) {
 
-                switch ($relatedResource) {
-                    case 'assets':
-                        if (
-                            $r->kind->id == $lkr->kind->id &&
-                            $r->asset_value == $lkr->asset_value
-                        ) {
-                            // echo $r->kind->id . ' == ' . $lkr->kind->id;
-                            // echo "<br>";
-                            $link =  $lkr->id;
-                        }
-                        break;
-                    case 'liabilities':
-                        if (
-                            $r->kind->id == $lkr->kind->id &&
-                            $r->amount_financed == $lkr->amount_financed &&
-                            $r->amount_owing == $lkr->amount_owing
-                        ) {
-                            $link =  $lkr->id;
-                        }
-                        break;
-
-                    default:
-                        Log::debug('No Related Resource Defined');
-                        break;
+                    $linkResources[] = $link . ':' . $value->id;
                 }
             }
         }
 
-        return $link;
+        $linkResource = implode(",", $linkResources);
+
+        return $linkResource ?? null;
 
     }
 
-    public static function getAssetLiabilities($resource, $className, $relatedResource, $linkResource)
+    public static function getAssets($assets)
     {
-        $personCreditLimit = $businessCreditLimit = $personAmountOwing = $businessAmountOwing = $personMonthlyPayment = $businessMonthlyPayment = $personAssetValue = $businessAssetValue = 0;
-        $combined = $array = [];
+        $businessAssetValue = $personAssetValue = 0;
+        $array = $combined = [];
 
-        foreach ($resource as $key => $res)
-        {
-            // * make sure it has related kind, else don't include
+        foreach ($assets as $key => $asset) {
+            
+            if (!empty($asset->kind)) {
 
-            if (!empty($res->kind)) {
+                $relAddress = $asset->address;
 
-                $kind = Helpers::getKindName($className, $res->kind->id);
+                // * Business
+                if($asset->businesses()->exists())
+                {
+                    $array['Business'][] = [
+                        'Id' => $asset->id,
+                        'Type' => Helpers::getKindName('Asset', $asset->kind->id),
+                        'Link' => self::getLinkResource($asset, 'liabilities'),
+                        'Amount' => self::formatMoney($asset->asset_value),
+                        'Address' => self::getAddress($relAddress) ?? ""
+                    ];
+                    $combined['Business'] = self::formatMoney($businessAssetValue += $asset->asset_value);
 
-                $owners = self::getOwners($res);
+                }else{
 
-                $link = self::getLinkResource($linkResource, $relatedResource, $res);
-
-                if ($res->businesses()->exists()) {
-                    switch ($className) {
-                        case 'Asset':
-                            $relAddress = $res->address;
-                            $array['Business'][] = [
-                                'Id' => $res->id,
-                                'Type' => $kind,
-                                'Link' => $link == null ? '' : "L:" . $link,
-                                'Amount' => self::formatMoney($res->asset_value),
-                                'Address' => self::getAddress($relAddress) ?? ""
-                            ];
-                            $combined['Business'] = self::formatMoney($businessAssetValue += $res->asset_value);
-                            break;
-
-                        case 'Liability':
-                            $array['Business'][] = [
-                                'Id' => $res->id,
-                                'Type' => $kind,
-                                'Link' => $link == null ? '' : "A:" . $link,
-                                'Amount' => self::formatMoney($res->amount_owing),
-                                'Credit Limit' => self::formatMoney($res->credit_limit),
-                                'Monthly Payment' => self::formatMoney(self::getLiabilityMonthlyPayment($res)),
-                            ];
-
-                            $combined['Business'] = [
-                                'Combined Credit Limits' => self::formatMoney($businessCreditLimit += $res->credit_limit),
-                                'Combined Amount Owing' => self::formatMoney($businessAmountOwing += $res->amount_owing),
-                                'Combined Monthly Payment' => self::formatMoney($businessMonthlyPayment += self::getLiabilityMonthlyPayment($res))
-                            ];
-                            break;
-                        default:
-                            # code...
-                            break;
-                    }
-                } else {
-                    switch ($className) {
-                        case 'Asset':
-                            $relAddress = $res->address;
-                            $array['Person'][] = [
-                                'Id' => $res->id,
-                                'Type' => $kind,
-                                'Owners' => $owners,
-                                'Link' => $link == null ? '' : "L:" . $link,
-                                'Amount' => self::formatMoney($res->asset_value),
-                                'Address' => self::getAddress($relAddress) ?? ""
-                            ];
-                            $combined['Person'] = self::formatMoney($personAssetValue += $res->asset_value);
-                            break;
-
-                        case 'Liability':
-                            $array['Person'][] = [
-                                'Id' => $res->id,
-                                'Type' => $kind,
-                                'Owners' => $owners,
-                                'Link' => $link == null ? '' : "A:" . $link,
-                                'Amount' => self::formatMoney($res->amount_owing),
-                                'Credit Limit' => self::formatMoney($res->credit_limit),
-                                'Monthly Payment' => self::formatMoney(self::getLiabilityMonthlyPayment($res)),
-                            ];
-
-                            $combined['Person'] = [
-                                'Combined Credit Limits' => self::formatMoney($personCreditLimit += $res->credit_limit),
-                                'Combined Amount Owing' => self::formatMoney($personAmountOwing += $res->amount_owing),
-                                'Combined Monthly Payment' => self::formatMoney($personMonthlyPayment += self::getLiabilityMonthlyPayment($res))
-                            ];
-                            break;
-                        default:
-                            # code...
-                            break;
-                    }
+                    // * Person
+                    $owners = self::getOwners($asset);
+                    $array['Person'][] = [
+                        'Id' => $asset->id,
+                        'Type' => Helpers::getKindName('Asset', $asset->kind->id),
+                        'Owners' => $owners,
+                        'Link' => self::getLinkResource($asset, 'liabilities'),
+                        'Amount' => self::formatMoney($asset->asset_value),
+                        'Address' => self::getAddress($relAddress) ?? ""
+                    ];
+                    $combined['Person'] = self::formatMoney($personAssetValue += $asset->asset_value);
                 }
-                $owners = "";
+            }
+        }
+        return [$array, $combined];
+    }
+
+    public static function getLiabilities($liabilities)
+    {
+        $personCreditLimit = $businessCreditLimit = $personAmountOwing = $businessAmountOwing = $personMonthlyPayment = $businessMonthlyPayment = 0;
+        $array = $combined = [];
+
+        foreach ($liabilities as $key => $liability) {
+
+            if (!empty($liability->kind)) {
+
+                // * Business
+                if ($liability->businesses()->exists()) {
+
+                    $array['Business'][] = [
+                        'Id' => $liability->id,
+                        'Type' => Helpers::getKindName('Liability', $liability->kind->id),
+                        'Link' => self::getLinkResource($liability, 'assets'),
+                        'Amount' => self::formatMoney($liability->asset_value),
+                        'Credit Limit' => self::formatMoney($liability->amount_owing),
+                        'Monthly Payment' => self::formatMoney(self::getLiabilityMonthlyPayment($liability)),
+                    ];
+
+                    $combined['Business'] = [
+                        'Combined Credit Limits' => self::formatMoney($businessCreditLimit += $liability->credit_limit),
+                        'Combined Amount Owing' => self::formatMoney($businessAmountOwing += $liability->amount_owing),
+                        'Combined Monthly Payment' => self::formatMoney($businessMonthlyPayment += self::getLiabilityMonthlyPayment($liability))
+                    ];
+
+                } else {
+
+                    // * Person
+
+                    $owners = self::getOwners($liability);
+                    $array['Person'][] = [
+                        'Id' => $liability->id,
+                        'Type' => Helpers::getKindName('Liability', $liability->kind->id),
+                        'Owners' => $owners,
+                        'Link' => self::getLinkResource($liability, 'liabilities'),
+                        'Amount' => self::formatMoney($liability->amount_owing),
+                        'Credit Limit' => self::formatMoney($liability->amount_owing),
+                        'Monthly Payment' => self::formatMoney(self::getLiabilityMonthlyPayment($liability)),
+                    ];
+
+                    $combined['Person'] = [
+                        'Combined Credit Limits' => self::formatMoney($personCreditLimit += $liability->credit_limit),
+                        'Combined Amount Owing' => self::formatMoney($personAmountOwing += $liability->amount_owing),
+                        'Combined Monthly Payment' => self::formatMoney($personMonthlyPayment += self::getLiabilityMonthlyPayment($liability))
+                    ];
+                }
 
             }
 
@@ -323,14 +306,6 @@ trait AppPDF
         $expensesSum = !empty($expensesArr) ? array_sum($expensesArr) : 0;
 
         return  $expensesSum;
-
-        // if ($liability->doesntHave('expenses')) {
-        //     return $liability->amount_financed;
-        // } else {
-        //     $expense = $liability->expenses()->get()->first();
-
-        //     return self::getPayment($expense->payment_amount, $expense->payment_frequency);
-        // }
     }
 
     public static function getPayment($amount, $frequency)
