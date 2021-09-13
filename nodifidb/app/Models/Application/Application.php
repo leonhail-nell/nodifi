@@ -757,7 +757,7 @@ class Application extends Model
     {
         $records = collect([]);
 
-        if (($guids = getMiddlewareData('GuestAppValidation')) &&
+        if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
             Resources::hasBasePermissions('read', 'applications', 'guest')) {
 
             $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());

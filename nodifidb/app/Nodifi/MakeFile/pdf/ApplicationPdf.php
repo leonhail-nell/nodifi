@@ -36,7 +36,7 @@ class ApplicationPdf
       $loan = $application->loan;
       $loanType = Helpers::getKindName('Loan', $loan->kind->id);
 
-      $primaryApplicant = self::getPrimaryApplicant($application);
+      $primaryApplicant = self::getPrimaryApplicant($application);   
 
       $pdfData['Finance Application'] = 'Application ID: ' . sprintf('%08d', $application->id) . ' - ' .  $primaryApplicant;
 
@@ -92,25 +92,26 @@ class ApplicationPdf
 
          // * Combination pdf data
 
-         $assets = $application->assets;
+         $assets = $application->assets;  
          $liabilities = $application->liabilities;
          $expenses = $application->expenses();
          $general_expenses = $expenses->doesntHave('liabilities')->get();
 
-         list($pdfData['Assets'], $pdfData['Assets']['Combined Asset Value']) = self::getAssetLiabilities($assets, 'Asset', 'liabilities', $liabilities);
+         list($pdfData['Assets'], $pdfData['Assets']['Combined Asset Value']) = self::getAssets($assets);
 
-         list($pdfData['Liabilities'], $pdfData['Liabilities']['Combined Amount Owing']) = self::getAssetLiabilities($liabilities, 'Liability', 'assets', $assets);
+         list($pdfData['Liabilities'], $pdfData['Liabilities']['Combined Amount Owing']) = self::getLiabilities($liabilities);
 
          list($pdfData['General Household Expenses']['Data'], $pdfData['General Household Expenses']['Combined General Monthly Expenses']) = self::getExpenses($general_expenses);
 
          //* Generate pdf data in test mode
 
-         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1)  {
+         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1) {
             return [
                'status' => 200,
                'data'   => $pdfData
             ];
          }
+
 
          $fileName = "$file.pdf";
          $blade = "pdf.$file";

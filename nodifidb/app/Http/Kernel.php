@@ -64,6 +64,7 @@ class Kernel extends HttpKernel
         'throttle'             => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified'             => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'headers'              => \App\Http\Middleware\Headers::class,
+        'store.keys'           => \App\Http\Middleware\StoreKeys::class,
         // 'group.tenants'     => \App\Http\Middleware\GroupTenants::class,
         'resource.validate'    => \App\Http\Middleware\Validation::class,
         'internal.only'        => \App\Http\Middleware\InternalOnly::class,
