@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthFilter extends Filter {
 
-    private $user;
+    protected $user;
 
     public function run() {
 

@@ -69,7 +69,7 @@ class GuestAppValidation
         $applicationId = $data['relationships']['application']['data']['id'];
         $application = Resources::getClass('applications')::find($applicationId);
 
-        if ($application) $this->validateAppGuid($application, $request);
+        if ($application) $this->validateAppGuid($application);
     }
 
     // * Supposed to be used to check related resource (that isn't an application). But can't relate a resource already related to an app
@@ -161,31 +161,23 @@ class GuestAppValidation
         }
     }
 
-    private function validateAppGuid($app, $request)
+    private function validateAppGuid($app)
     {
         if ($app->exists() && $app->isGuest())
         {
-            if ($request->missing('key')) {
+            if (is_null(getMiddlewareData('StoreKeys', 'keys'))) {
                 abort(403, 'Key is required for access.');
             }
 
-            $guid = $this->getGuid($request);
+            $guids = getMiddlewareData('StoreKeys', 'keys.guids');
 
-            if ($app->guid !== $guid) {
+            if (empty($guids)) {
+                abort(400, 'Key needs to have GUID property.');
+            }
+
+            if ( count($guids) === 1 && !in_array($app->guid, $guids) ) {
                 abort(403, "Key is incorrect for this/related application.");
             }
         }
-    }
-
-    private function getGuid($request)
-    {
-        $data = $request->input('key');
-        $guid = $data['guid'] ?? null;
-
-        if (is_null($guid)) abort(400, 'Key needs to have GUID property.');
-
-        setMiddlewareData(self::class, explode(',', $guid));
-
-        return $guid;
     }
 }
