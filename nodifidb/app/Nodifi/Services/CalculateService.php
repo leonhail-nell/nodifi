@@ -20,7 +20,7 @@ class CalculateService extends Service
 
         $data = $this->data()['data'];
 
-        $application = Resources::getClass('applications')::find($data['application_id']);
+        $application = Resources::getClass('applications')::find($data['application-id']);
 
         // if (!in_array($application, $allowedResources)) return;
 
@@ -31,8 +31,8 @@ class CalculateService extends Service
             $this->responseData = [
                 'message'        => 'Application calculation finished.',
                 'data' => [
-                    'application_id' => $application->id,
-                    'calculation_id' => $application->calculation()->first()->id,
+                    'application-id' => $application->id,
+                    'calculation-id' => $application->calculation()->first()->id,
                 ]
             ];
 
@@ -60,16 +60,16 @@ class CalculateService extends Service
                 'message' => 'Request body must contain data attribute.'
             ];
         }
-        else if ( is_null($data['data']['application_id'] ?? null) ) {
+        else if ( is_null($data['data']['application-id'] ?? null) ) {
 
             $this->responseStatus = 400;
             $this->responseData = [
-                'message' => 'Request body must contain data.application_id attribute.'
+                'message' => 'Request body must contain data.application-id attribute.'
             ];
         }
         else {
 
-            $id = $data['data']['application_id'];
+            $id = $data['data']['application-id'];
             $application = Resources::getClass('applications')::find($id);
 
             if ( is_null($application) ) {
