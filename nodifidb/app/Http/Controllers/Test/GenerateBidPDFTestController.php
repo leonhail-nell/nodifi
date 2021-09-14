@@ -349,7 +349,7 @@ class GenerateBidPDFTestController extends Controller
         ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1)); 
         return $pdf->setPaper('a4')->stream("test.pdf"); //for testing purpose
 
-        //return view('pdf.app-pdf', compact('pdfData'));
+        return view('pdf.app-pdf', compact('pdfData'));
     }
 
 
