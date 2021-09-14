@@ -48,7 +48,7 @@
 			<h4>Examples</h4>
 
 			<div class="example" id="example-1">
-				<h6><span class="example-method">Patch</span> <code>applications/{id}?run-calculate</code></span></h6>
+				<h6><span class="example-method">Post</span> <code>run/calculate</code></span></h6>
 				<p>
 
 				Request body:
