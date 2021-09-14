@@ -3,8 +3,8 @@
 {
     "message": "Application calculation finished.",
     "data": {
-        "application_id": 1,
-        "calculation_id": 1
+        "application-id": 1,
+        "calculation-id": 1
     }
 }
 </code>

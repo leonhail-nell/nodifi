@@ -2,7 +2,7 @@
 <code>
 {
     "data": {
-        "application_id": 1
+        "application-id": 1
     }
 }
 </code>
