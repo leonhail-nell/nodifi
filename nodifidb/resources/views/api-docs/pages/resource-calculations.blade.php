@@ -1,18 +1,18 @@
 
 <div class="section">
-	
+
 	<div class="item">
-	
+
 		<h3 class="item-title">{{ ucfirst($data['resource']['plural']) }}</h3>
-		
+
 		<div class="item-content">
-			
+
 			<h4>Description</h4>
-			<p>CRUD operations for the read-only {{ $data['resource']['plural'] }} resource. The values for this resource are populated from the application's data when the user adds the <code>calculate</code> query to their request. Read more about that on the <a href="<?php echo url(config('api.docs.path').'/service-calculate') ?>">Calculate</a> page.</p>
-			
-			
+			<p>CRUD operations for the read-only {{ $data['resource']['plural'] }} resource. The values for this resource are populated from the application's data after the user runs the <code>calculate</code> service. Read more about that on the <a href="<?php echo url(config('api.docs.path').'/service-calculate') ?>">Calculate</a> page.</p>
+
+
 			<h4 class="pb-3">Attributes</h4>
-			
+
 			 <div class="table-responsive mb-5">
 			    <table class="table table-striped table-sm">
 				   	<thead>
@@ -51,14 +51,12 @@
 					</tbody>
 			    </table>
 			 </div>
-			
-			
+
+
 			@include('api-docs.bits.resource', ['data' => $data])
-		
+
 		</div>
-		
+
 	</div>
 
 </div>
-
-
