@@ -18,13 +18,13 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
         $this->removeB2CUsersOrg();
         $this->removeB2CUsersGroup();
 
-        // * B2B Users
-        $this->relateB2BUsersOrg();
-        $this->relateB2BUsersGroup();
+        // * B2B Users - temporary removed.
+        // $this->relateB2BUsersOrg();
+        // $this->relateB2BUsersGroup();
 
-        $this->relateGroupOneToOrgOne();
+        // $this->relateGroupOneToOrgOne();
 
-        $this->relateAllAppsToGroupOne();
+        // $this->relateAllAppsToGroupOne();
     }
 
     private function getB2CUsers()
