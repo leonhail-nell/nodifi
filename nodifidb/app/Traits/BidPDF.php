@@ -517,6 +517,7 @@ trait BidPDF
     public static function getYourGoals($application)
     {
         $return_data = array();
+        $year = $make = $model = "";
         $loan = $application->loan()->first();
         $kind = $loan->kind()->first();
         
@@ -526,8 +527,13 @@ trait BidPDF
         } else {
             if($kind->name == "Individual"){
 				$purchases = $application->purchases()->first();
+                if (!empty($purchases)) {
+                    $year = $purchases->year;
+                    $make = $purchases->make;
+                    $model = $purchases->model;
+                }
                 $return_data['What are you looking to do?'] = "Obtain a secured loan for personal use";
-                $return_data['Immediate Goals and Objectives'] = "Borrow $ ".number_format($loan->lead_loan_amount,2)." to purchase a ".$purchases->year." ".$purchases->make." ".$purchases->model;
+                $return_data['Immediate Goals and Objectives'] = "Borrow $ ".number_format($loan->lead_loan_amount,2)." to purchase a ".$year." ".$make." ".$model;
             }
         }
         

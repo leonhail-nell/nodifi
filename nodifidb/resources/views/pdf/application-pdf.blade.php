@@ -81,15 +81,15 @@
                         </div>
                         @endif
 
-                        <?php 
+                        <?php
 
                             if(isset($pdfData['Key People'])) {
                                 $key_people = array_chunk($pdfData['Key People'], 2);
                             }
-                        
+
                         ?>
 
-                        @if(isset($pdfData['Key People']))
+                        @if(isset($pdfData['Key People']) && !isset($pdfData['Business Structure']))
                             <div class="sub-content" style="margin-top: 30px">
                                 <div class="title">
                                     Key People
@@ -122,152 +122,238 @@
                                     @foreach($pdfData['Business Structure'] as $key => $list)
                                         <div class="structure">
                                             <ul class="tree">
-                                                <li>
-                                                    <div class="box">
-                                                        <div>{{$list['Row']['Part']}}</div>
-                                                        <div class="right">{{$list['Row']['Resource']}}</div>
-                                                    </div>
-                                                    
-                                                    @if(isset($list['Children']) && sizeOf($list['Children']) > 0)
-                                                        <ul>
-                                                        @foreach($list['Children'] as $key => $child)
-                                                            @foreach($list['Children'][$key] as $key => $children)
-                                                                    <li>
-                                                                        <div class="box">
-                                                                            <div>{{$children['Row']['Part']}}</div>
-                                                                            <div class="right">{{$children['Row']['Resource']}}</div>
-                                                                        </div>
 
-                                                                        @if(isset($children['Children']) && sizeOf($children['Children']) > 0)
-                                                                        <ul>
+                                                <div class="box-title">
+                                                    <div>{{$list['Row']['Part']}}</div>
+                                                    <div class="right">{{$list['Row']['Resource']}}</div>
+                                                </div>
 
-                                                                            @foreach($children['Children'] as $key => $child2)
-                                                                                @foreach($children['Children'][$key] as $key => $children2)
-                                                                                    <li>
-                                                                                        <div class="box">
-                                                                                            <div>{{$children2['Row']['Part']}}</div>
-                                                                                            <div class="right">{{$children2['Row']['Resource']}}</div>
-                                                                                        </div>
-                                                                                        @if(isset($children2['Children']) && sizeOf($children2['Children']) > 0)
-                                                                                            <ul>
+                                                @if(isset($list['Children']) && sizeOf($list['Children']) > 0)
+                                                    <ul>
+                                                    @foreach($list['Children'] as $key => $child)
+                                                        @foreach($list['Children'][$key] as $key => $children)
+                                                                <li>
+                                                                    <div class="box">
+                                                                        <div>{{$children['Row']['Part']}}</div>
+                                                                        <div class="right">{{$children['Row']['Resource']}}</div>
+                                                                    </div>
 
-                                                                                                @foreach($children2['Children'] as $key => $child3)
-                                                                                                    @foreach($children2['Children'][$key] as $key => $children3)
-                                                                                                        <li>
-                                                                                                            <div class="box">
-                                                                                                                <div>{{$children3['Row']['Part']}}</div>
-                                                                                                                <div class="right">{{$children3['Row']['Resource']}}</div>
-                                                                                                            </div>
-                                                                                                        </li>
-                                                                                                    @endforeach
+                                                                    @if(isset($children['Children']) && sizeOf($children['Children']) > 0)
+                                                                    <ul>
+
+                                                                        @foreach($children['Children'] as $key => $child2)
+                                                                            @foreach($children['Children'][$key] as $key => $children2)
+                                                                                <li>
+                                                                                    <div class="box">
+                                                                                        <div>{{$children2['Row']['Part']}}</div>
+                                                                                        <div class="right">{{$children2['Row']['Resource']}}</div>
+                                                                                    </div>
+                                                                                    @if(isset($children2['Children']) && sizeOf($children2['Children']) > 0)
+                                                                                        <ul>
+
+                                                                                            @foreach($children2['Children'] as $key => $child3)
+                                                                                                @foreach($children2['Children'][$key] as $key => $children3)
+                                                                                                    <li>
+                                                                                                        <div class="box">
+                                                                                                            <div>{{$children3['Row']['Part']}}</div>
+                                                                                                            <div class="right">{{$children3['Row']['Resource']}}</div>
+                                                                                                        </div>
+                                                                                                    </li>
                                                                                                 @endforeach
-                                                                                            </ul>
+                                                                                            @endforeach
+                                                                                        </ul>
 
-                                                                                        @endif
-                                                                                    </li>
-                                                                                @endforeach
+                                                                                    @endif
+                                                                                </li>
                                                                             @endforeach
-                                                                        </ul>
+                                                                        @endforeach
+                                                                    </ul>
 
-                                                                        @endif
-                                                                    </li>
-                                                            @endforeach
+                                                                    @endif
+                                                                </li>
                                                         @endforeach
-                                                        </ul>
-                                                    @endif
-                                                </li>
-                                                
+                                                    @endforeach
+                                                    </ul>
+                                                @endif
+
                                             </ul>
                                         </div>
                                     @endforeach
                                 </div>
                             </div>
-                        @else
-                            @if(isset($pdfData['Purchases']))
-                                <div class="sub-content" style="margin-top: 30px">
-                                    <div class="title">
-                                        Purchases
-                                    </div>
-                                    <div class="data">
-                                        <div class="purchase">
-                                            @foreach($pdfData['Purchases'] as $purchase)
-                                                <div class="purchase-title">
-                                                    <div class="purchase-left-title">{{$purchase['Purchase Type']}}{{isset($purchase['Condition']) ? ' - '.$purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}</div>
-                                                    <div class="purchase-right-title">Purchase Price: {{$purchase['Purchase Price']}}</div>
-                                                </div>
-                                                <div class="body">
-                                                    <div class="body-text">
-                                                        <span>Cash Deposit:</span> {{$purchase['Cash Deposit']}} - <span>Trade Value:</span> {{$purchase['Trade Value']}} - <span>Trade Description:</span> {{$purchase['Trade Description']}} - <span>Payout Value:</span> {{$purchase['Payout Value']}} - <span>Payout To:</span> {{$purchase['Payout To']}}
-                                                    </div>
-                                                    <div class="body-text">
-                                                    <span>Vendor Details:</span> {{$purchase['Vendor Details']}} <span>Vendor Address:</span> {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : ''}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
                         @endif
 
-                    </div>
-
-                    <div class="footer">
-                    </div>
-
-                </div>
-
-                <div class="document">
-                    <div class="header">
-
-                        <div class="img">
-                            <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
-                        </div>
-                        <div class="title">
-                            <div>Finance Application</div>
-                        </div>
-                        <div class="sub-title">{{$pdfData['Finance Application']}}</div>
-
-                    </div>
-
-                    <div class="content">
-
-                        @if(isset($pdfData['Purchases']) && isset($pdfData['Business Structure']))
-                            <div class="sub-content">
+                        @if(isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) <= 3)
+                            <?php $purchase_index = 1; ?>
+                            <div class="sub-content" style="margin-top: 30px">
                                 <div class="title">
                                     Purchases
                                 </div>
                                 <div class="data">
                                     <div class="purchase">
-                                        @foreach($pdfData['Purchases'] as $purchase)
-                                            <div class="purchase-title">
-                                                <div class="purchase-left-title">{{$purchase['Purchase Type']}}{{isset($purchase['Condition']) ? ' - '.$purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}</div>
-                                                <div class="purchase-right-title">Purchase Price: {{$purchase['Purchase Price']}}</div>
-                                            </div>
-                                            <div class="body">
-                                                <div class="body-text">
-                                                    <span>Cash Deposit:</span> {{$purchase['Cash Deposit']}} - <span>Trade Value:</span> {{$purchase['Trade Value']}} - <span>Trade Description:</span> {{$purchase['Trade Description']}} - <span>Payout Value:</span> {{$purchase['Payout Value']}} - <span>Payout To:</span> {{$purchase['Payout To']}}
+                                    @foreach($pdfData['Purchases'] as $purchase)
+                                        <div class="purchase-title">
+                                            <div class="purchase-left-title">
+                                                <div>
+                                                    {{$purchase_index}}. {{$purchase['Purchase Type']}}
                                                 </div>
-                                                <div class="body-text">
-                                                <span>Vendor Details:</span> {{$purchase['Vendor Details']}} <span>Vendor Address:</span> {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : ''}} - <span>Vendor Phone:</span> {{$purchase['Vendor Phone']}}
+                                                <div class="sub-title">
+                                                    {{isset($purchase['Condition']) ? $purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}
                                                 </div>
                                             </div>
-                                        @endforeach
+                                            <div class="purchase-right-title">
+                                                <div>
+                                                    <div class="right">
+                                                        Purchase Price: {{$purchase['Purchase Price']}}
+                                                    </div>
+                                                </div>
+                                                <div class="sub-title">
+                                                    <div class="right">
+                                                        Cash Deposit: {{$purchase['Cash Deposit']}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="body">
+                                            <div class="data-table">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">
+                                                                Trade Value:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{$purchase['Trade Value'] ? $purchase['Trade Value'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%;">
+                                                            <table style="width: 100%;">
+                                                                <tr>
+                                                                    <td style="width: 50%;">
+                                                                        <div class="data-table-label">
+                                                                            Trade Description:
+                                                                        </div>
+                                                                        <div class="data-table-field">
+                                                                            {{$purchase['Trade Description'] ? $purchase['Trade Description'] : '-'}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td style="width: 50%;">
+                                                                        <div class="data-table-label">
+                                                                            Payout Value:
+                                                                        </div>
+                                                                        <div class="data-table-field">
+                                                                            {{$purchase['Payout Value'] ? $purchase['Payout Value'] : '-'}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">
+                                                                Payout To:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{$purchase['Payout To'] ? $purchase['Payout To'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">
+                                                                Vendor Details:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{$purchase['Vendor Details'] ? $purchase['Vendor Details'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%;">
+                                                            <div class="data-table-label">
+                                                                Vendor Address:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">
+                                                                Vendor Phone:
+                                                            </div>
+                                                            <div class="data-table-field">
+                                                                {{$purchase['Vendor Phone'] ? $purchase['Vendor Phone'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <?php $purchase_index++ ?>
+                                    @endforeach
                                     </div>
                                 </div>
                             </div>
                         @endif
 
-                        @if(isset($pdfData['Application References']))
-                            <div class="sub-content" style="{{ isset($pdfData['Business Structure']) ? 'margin-top: 30px' : '' }}">
+                        @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) <= 2 && sizeof($pdfData['Application References']) < 3 && isset($pdfData['Business Structure']))
+                            <div class="sub-content" style="margin-top: 30px;">
                                 <div class="title">
                                     Application References
                                 </div>
                                 <div class="data">
-                                    <table>
+                                    <table class="loan-pages">
                                         @foreach($pdfData['Application References'] as $key => $reference)
                                             <tr>
-                                                <td>{{$reference['reference_type']}} {{$reference['reference_business_name'] ? ' - '.$reference['reference_business_name'] : ''}} {{$reference['reference_name'] ? ' - '.$reference['reference_name'] : ''}} {{$reference['address'] ? ' - '.$reference['address'] : ''}}</td>
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;left: 10px;top:8px;">
+                                                        {{$reference['Reference Type']}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 60%;">
+                                                    <div>
+                                                        {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
+                                                    </div>
+                                                    <div>
+                                                        {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;right: 10px;top:8px;">
+                                                        {{$reference['Phone Number']}}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </table>
+                                </div>
+                            </div>
+                        @endif
+
+                        @if(isset($pdfData['Application References']) && !isset($pdfData['Business Structure']))
+                            <div class="sub-content" style="margin-top: 30px;">
+                                <div class="title">
+                                    Application References
+                                </div>
+                                <div class="data">
+                                    <table class="loan-pages">
+                                        @foreach($pdfData['Application References'] as $key => $reference)
+                                            <tr>
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;left: 10px;top:8px;">
+                                                        {{$reference['Reference Type']}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 60%;">
+                                                    <div>
+                                                        {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
+                                                    </div>
+                                                    <div>
+                                                        {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;right: 10px;top:8px;">
+                                                        {{$reference['Phone Number']}}
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </table>
@@ -279,9 +365,185 @@
 
                     <div class="footer">
                     </div>
+
                 </div>
+
+
+
+                @if(isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) > 2)
+                    <div class="document">
+                        <div class="header">
+
+                            <div class="img">
+                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            </div>
+                            <div class="title">
+                                <div>Finance Application</div>
+                            </div>
+                            <div class="sub-title">{{$pdfData['Finance Application']}}</div>
+
+                        </div>
+
+                        <div class="content">
+
+                            @if(isset($pdfData['Application References']))
+                                <div class="sub-content">
+                                    <div class="title">
+                                        Application References
+                                    </div>
+                                    <div class="data">
+                                        <table class="loan-pages">
+                                            @foreach($pdfData['Application References'] as $key => $reference)
+                                                <tr>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;left: 10px;top:8px;">
+                                                            {{$reference['Reference Type']}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 60%;">
+                                                        <div>
+                                                            {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
+                                                        </div>
+                                                        <div>
+                                                            {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;right: 10px;top:8px;">
+                                                            {{$reference['Phone Number']}}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </table>
+                                    </div>
+                                </div>
+                            @endif
+
+                        </div>
+
+                        <div class="footer">
+                        </div>
+                    </div>
+                @endif
+
+                @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Application References']) > 2 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) > 1)
+                    <div class="document">
+                        <div class="header">
+
+                            <div class="img">
+                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            </div>
+                            <div class="title">
+                                <div>Finance Application</div>
+                            </div>
+                            <div class="sub-title">{{$pdfData['Finance Application']}}</div>
+
+                        </div>
+
+                        <div class="content">
+
+                            @if(isset($pdfData['Application References']))
+                                <div class="sub-content">
+                                    <div class="title">
+                                        Application References
+                                    </div>
+                                    <div class="data">
+                                        <table class="loan-pages">
+                                            @foreach($pdfData['Application References'] as $key => $reference)
+                                                <tr>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;left: 10px;top:8px;">
+                                                            {{$reference['Reference Type']}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 60%;">
+                                                        <div>
+                                                            {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
+                                                        </div>
+                                                        <div>
+                                                            {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;right: 10px;top:8px;">
+                                                            {{$reference['Phone Number']}}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </table>
+                                    </div>
+                                </div>
+                            @endif
+
+                        </div>
+
+                        <div class="footer">
+                        </div>
+                    </div>
+                @endif
+
+                @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Application References']) > 3 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) >= 1)
+                    <div class="document">
+                        <div class="header">
+
+                            <div class="img">
+                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            </div>
+                            <div class="title">
+                                <div>Finance Application</div>
+                            </div>
+                            <div class="sub-title">{{$pdfData['Finance Application']}}</div>
+
+                        </div>
+
+                        <div class="content">
+
+                            @if(isset($pdfData['Application References']))
+                                <div class="sub-content">
+                                    <div class="title">
+                                        Application References
+                                    </div>
+                                    <div class="data">
+                                        <table class="loan-pages">
+                                            @foreach($pdfData['Application References'] as $key => $reference)
+                                                <tr>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;left: 10px;top:8px;">
+                                                            {{$reference['Reference Type']}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 60%;">
+                                                        <div>
+                                                            {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
+                                                        </div>
+                                                        <div>
+                                                            {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 20%; position: relative;">
+                                                        <div style="position: absolute;right: 10px;top:8px;">
+                                                            {{$reference['Phone Number']}}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </table>
+                                    </div>
+                                </div>
+                            @endif
+
+                        </div>
+
+                        <div class="footer">
+                        </div>
+                    </div>
+                @endif
+
+
             @endif
-            
+
         @endif
 
     @endforeach
@@ -290,6 +552,22 @@
         @foreach($pdfData['Applicants'] as $applicant)
 
             @foreach($applicant as $key => $data)
+
+                <?php
+
+                    $current_income = [];
+                    $applicant_incomes = [];
+                    $incomes = [];
+                
+                    if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']) && isset($applicant[$key]['Address History']) && sizeof($applicant[$key]['Address History']) < 2) {
+                        $current_income = array_splice($applicant[$key]['Incomes'], 0, 1);
+                        $incomes = $applicant[$key]['Incomes'];
+                    } else {
+                        $incomes = $applicant[$key]['Incomes'];
+                    }
+
+                ?>
+
                 @if(isset($applicant[$key]['Detailed Information']) || isset($applicant[$key]['Address History']))
                     <div class="document">
 
@@ -308,26 +586,25 @@
                         <div class="content">
                             @if(isset($applicant[$key]['Detailed Information']))
                             <div class="sub-content">
-                                <div class="title">Detailed Information {{isset($key) ? ' - '.$key : ''}}</div>
+                                <div class="title">{{isset($key) ? $key : ''}}</div>
                                 <div class="data">
                                     <div class="data-table">
                                         <table style="width: 100%;">
                                             <div class="data-table-title">Personal</div>
                                             <tr>
-                                                <td style="width: 25%;">
-                                                    <div class="data-table-label">First Name</div>
-                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['First Name'] ? $applicant[$key]['Detailed Information']['Personal']['First Name'] : '-'}}</div>
+                                                <td style="width: 50%;">
+                                                    <div class="data-table-label">Full Name</div>
+                                                    <div class="data-table-field">
+                                                        {{$applicant[$key]['Detailed Information']['Personal']['First Name'] ? $applicant[$key]['Detailed Information']['Personal']['First Name'] : ''}}
+                                                        {{$applicant[$key]['Detailed Information']['Personal']['Middle Name'] ? $applicant[$key]['Detailed Information']['Personal']['Middle Name'] : ''}}
+                                                        {{$applicant[$key]['Detailed Information']['Personal']['Last Name'] ? $applicant[$key]['Detailed Information']['Personal']['Last Name'] : ''}}
+                                                    </div>
                                                 </td>
-                                                <td style="width: 25%;">
-                                                    <div class="data-table-label">Middle Name</div>
-                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Middle Name'] ? $applicant[$key]['Detailed Information']['Personal']['Middle Name'] : '-'}}</div>
-                                                </td>
+
                                                 <td style="width: 50%;">
                                                     <table style="width: 100%;">
                                                         <tr>
                                                             <td style="width: 50%;">
-                                                                <div class="data-table-label">Last Name</div>
-                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Last Name'] ? $applicant[$key]['Detailed Information']['Personal']['Last Name'] : '-'}}</div>
                                                             </td>
                                                             <td style="width: 50%;">
                                                                 <div class="data-table-label">Date of Birth</div>
@@ -336,16 +613,22 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                             <tr>
-                                                <td style="width: 25%;">
-                                                    <div class="data-table-label">Mobile Number</div>
-                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Mobile Phone'] ? $applicant[$key]['Detailed Information']['Personal']['Mobile Phone'] : '-'}}</div>
-                                                </td>
-                                                <td style="width: 25%;">
-                                                    <div class="data-table-label">Other Phone</div>
-                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Other Phone'] ? $applicant[$key]['Detailed Information']['Personal']['Other Phone'] : '-'}}</div>
+                                                <td style="width: 50%;">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Mobile Number</div>
+                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Mobile Phone'] ? $applicant[$key]['Detailed Information']['Personal']['Mobile Phone'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Other Phone</div>
+                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Other Phone'] ? $applicant[$key]['Detailed Information']['Personal']['Other Phone'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
                                                 </td>
                                                 <td style="width: 50%;">
                                                     <div class="data-table-label">Email Address</div>
@@ -353,14 +636,21 @@
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width: 25%;">
-                                                    <div class="data-table-label">Gender</div>
-                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Gender'] ? $applicant[$key]['Detailed Information']['Personal']['Gender'] : '-'}}</div>
+                                                <td style="width: 50%;">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Gender</div>
+                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Gender'] ? $applicant[$key]['Detailed Information']['Personal']['Gender'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Marital Status</div>
+                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Marital Status'] ? $applicant[$key]['Detailed Information']['Personal']['Marital Status'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
                                                 </td>
-                                                <td style="width: 25%;">
-                                                    <div class="data-table-label">Marital Status</div>
-                                                    <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Personal']['Marital Status'] ? $applicant[$key]['Detailed Information']['Personal']['Marital Status'] : '-'}}</div>
-                                                </td>
+
                                                 <td style="width: 50%;">
                                                     <table style="width: 100%;">
                                                         <tr>
@@ -375,7 +665,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                         </table>
                                         <table style="width: 100%;">
@@ -403,7 +693,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                             <tr>
                                                 <td style="width: 25%;">
@@ -440,7 +730,7 @@
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                         </table>
                                         <table style="width: 100%;">
@@ -471,12 +761,12 @@
                                                             </td>
                                                             <td style="width: 33%;">
                                                                 <div class="data-table-label">Bankruptcy Discharged</div>
-                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Discharged Date'] ? $applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Discharged Date'] : '-'}}</div>
+                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Discharge Date'] ? $applicant[$key]['Detailed Information']['Credit History']['Bankruptcy Discharge Date'] : '-'}}</div>
                                                             </td>
                                                         </tr>
                                                     </table>
                                                 </td>
-                                                
+
                                             </tr>
                                         </table>
                                     </div>
@@ -484,22 +774,771 @@
                             </div>
                             @endif
 
-                            @if(isset($applicant[$key]['Address History']))
-                            <div class="sub-content" style="margin-top: 30px">
-                                <div class="title">Address History {{isset($key) ? ' - '.$key : ''}}</div>
+                            @if(isset($applicant[$key]['Business Details']))
+                            <div class="sub-content">
+                                <div class="title">
+                                    <table style="width: 100%">
+                                        <tr>
+                                            <td style="width: 50%">{{$applicant[$key]['Business Details']['Role Type']}}</td>
+                                            <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                {{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
                                 <div class="data">
-                                    <table>
+                                    <div class="data-table">
+                                        <table style="width: 100%;">
+                                            <div class="data-table-title">Business Details</div>
+                                            <tr>
+                                                <td style="width: 25%;">
+                                                    <div class="data-table-label">ABN</div>
+                                                    <div class="data-table-field">{{$applicant[$key]['Business Details']['ABN'] ? $applicant[$key]['Business Details']['ABN'] : '-'}}</div>
+                                                </td>
+                                                <td style="width: 25%;">
+                                                    <div class="data-table-label">ACN</div>
+                                                    <div class="data-table-field">{{$applicant[$key]['Business Details']['ACN'] ? $applicant[$key]['Business Details']['ACN'] : '-'}}</div>
+                                                </td>
+                                                <td style="width: 50%;">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Date Registered ABN</div>
+                                                                <div class="data-table-field">{{$applicant[$key]['Business Details']['Date Registered ABN'] ? $applicant[$key]['Business Details']['Date Registered ABN'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Date Registered GST</div>
+                                                                <div class="data-table-field">{{$applicant[$key]['Business Details']['Date Registered GST'] ? $applicant[$key]['Business Details']['Date Registered GST'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="width: 25%;">
+                                                    <div class="data-table-label">Registered Business Name</div>
+                                                    <div class="data-table-field">{{$applicant[$key]['Business Details']['Registered Business Name'] ? $applicant[$key]['Business Details']['Registered Business Name'] : '-'}}</div>
+                                                </td>
+                                                <td style="width: 25%;">
+                                                    <div class="data-table-label">Nature of Business</div>
+                                                    <div class="data-table-field">{{$applicant[$key]['Business Details']['Nature of Business'] ? $applicant[$key]['Business Details']['Nature of Business'] : '-'}}</div>
+                                                </td>
+                                                <td style="width: 50%;">
+                                                    <div class="data-table-label">Business Address</div>
+                                                    <div class="data-table-field">{{$applicant[$key]['Business Details']['Business Address'] ? $applicant[$key]['Business Details']['Business Address'] : '-'}}</div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
+
+                            @if(isset($applicant[$key]['Incomes']) && isset($applicant[$key]['Business Details']))
+                            <div class="sub-content">
+                                <div class="sub-content">
+                                    <div class="data">
+                                        <div class="data-table">
+                                            <div class="data-table-title">
+                                                <div>Income Details</div>
+                                            </div>
+                                            @foreach($applicant[$key]['Incomes'] as $income)
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">Income Veriication Method</div>
+                                                            <div class="data-table-field">{{$income['Income Verification Method'] ? $income['Income Verification Method'] : '-'}}</div>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">Financial Reporting Period</div>
+                                                            <div class="data-table-field">{{$income['Financial Reporting Period'] ? $income['Financial Reporting Period'] : '-'}}</div>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">Annual Revenue</div>
+                                                            <div class="data-table-field">{{$income['Annual Revenue'] ? $income['Annual Revenue'] : '-'}}</div>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">Depreciation and Other Add Backs</div>
+                                                            <div class="data-table-field">{{$income['Depreciation and Other Add Backs'] ? $income['Depreciation and Other Add Backs'] : '-'}}</div>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">Annual Profit Before Tax</div>
+                                                            <div class="data-table-field">{{$income['Annual Profit Before Tax'] ? $income['Annual Profit Before Tax'] : '-'}}</div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
+
+                            @if(isset($applicant[$key]['Business Details']))
+                                @if(isset($pdfData['Assets']['Business']) || isset($pdfData['Liabilities']['Business']))
+
+                                    <?php
+
+                                        $business_name = $applicant[$key]['Business Details']['Business Entity Name'];
+
+                                    ?>
+
+                                    @if(isset($pdfData['Assets']['Business']))
+                                        <div class="sub-content" style="margin-top: 30px;">
+                                            <div class="title">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">Assets</td>
+                                                        <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                        {{$applicant[$key]['Business Details']['Business Entity Name'] ? $applicant[$key]['Business Details']['Business Entity Name'] : '-'}}
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                            <div class="data">
+                                                <table class="general-pages">
+
+                                                    <tr>
+                                                        <td style="width: 5%">ID</td>
+                                                        <td style="width: 10%">Link</td>
+                                                        <td style="width: 75%">Asset Type and Description</td>
+                                                        <td style="width: 10%; text-align:right">
+                                                            Value
+                                                        </td>
+                                                    </tr>
+
+                                                    @foreach($pdfData['Assets']['Business'] as $key => $asset)
+                                                        <tr>
+                                                            <td class="td-text">{{$asset['Id']}}</td>
+                                                            <td class="td-text">{{$asset['Link']}}</td>
+                                                            <td class="td-text">
+                                                                <div>{{$asset['Type']}}</div>
+                                                                <div>{{$asset['Address']}}</div>
+                                                            </td class="td-text">
+                                                            <td class="td-text"  style="text-align:right">{{$asset['Amount'] ? $asset['Amount'] : '-'}}</td>
+                                                        </tr>
+                                                    @endforeach
+
+                                                </table>
+                                            </div>
+                                            <div class="data-footer">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 70%;"></td>
+                                                        <td style="width: 30%;">
+                                                            <div class="right">
+                                                                <div>
+                                                                    Combined Asset Value
+                                                                </div>
+                                                                <div class="right">
+                                                                    {{$pdfData['Assets']['Combined Asset Value']['Business'] ? $pdfData['Assets']['Combined Asset Value']['Business'] : '-'}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                    @if(isset($pdfData['Liabilities']['Business']))
+                                        <div class="sub-content" style="margin-top: 30px;">
+                                            <div class="title">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">Liabilities</td>
+                                                        <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                        {{$business_name}}
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                            <div class="data">
+                                                <table class="general-pages">
+
+                                                    <tr>
+                                                        <td style="width: 5%">ID</td>
+                                                        <td style="width: 10%">Link</td>
+                                                        <td style="width: 55%">Asset Type and Description</td>
+                                                        <td style="width: 10%; text-align:center;">Borrowed / Limit</td>
+                                                        <td style="width: 10%; text-align:center;">Amount Owing</td>
+                                                        <td style="width: 10%; text-align:right;">Monthly Payment</td>
+                                                    </tr>
+
+                                                    @foreach($pdfData['Liabilities']['Business'] as $key => $liability)
+                                                        <tr>
+                                                            <td class="td-text">{{$liability['Id']}}</td>
+                                                            <td class="td-text">{{$liability['Link']}}</td>
+                                                            <td class="td-text">
+                                                                <div>{{$liability['Type']}}</div>
+                                                            </td class="td-text">
+                                                            <td class="td-text" style="text-align:center;">{{$liability['Credit Limit'] ? $liability['Credit Limit'] : '-'}}</td>
+                                                            <td class="td-text" style="text-align:center;">{{$liability['Amount'] ? $liability['Amount'] : '-'}}</td>
+                                                            <td class="td-text" style="text-align:right;">{{$liability['Monthly Payment'] ? $liability['Monthly Payment'] : '-'}}</td>
+                                                        </tr>
+                                                    @endforeach
+
+                                                </table>
+                                            </div>
+                                            <div class="data-footer">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 30%;">
+                                                            <div>
+                                                                Combined Borrowed / Limits
+                                                            </div>
+                                                            <div>
+                                                                {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Credit Limits'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 32%; text-align: center;">
+                                                            <div>
+                                                                Combined Amount Owing
+                                                            </div>
+                                                            <div>
+                                                                {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Amount Owing'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Amount Owing'] : '-'}}
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 33%;">
+                                                            <div class="right">
+                                                                <div>
+                                                                    Combined Monthly Payment
+                                                                </div>
+                                                                <div class="right">
+                                                                    {{$pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Monthly Payment'] ? $pdfData['Liabilities']['Combined Amount Owing']['Business']['Combined Monthly Payment'] : '-'}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                @endif
+                            @endif
+
+
+
+                            @if(isset($applicant[$key]['Address History']) && !isset($applicant[$key]['Business Details']))
+                            <div class="sub-content" style="margin-top: 30px">
+                                <div class="title">
+                                    <table style="width: 100%">
+                                        <tr>
+                                            <td style="width: 50%">Address History</td>
+                                            <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                {{isset($key) ? $key : ''}}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="data">
+                                    <table class="loan-pages">
                                         @foreach($applicant[$key]['Address History'] as $address)
                                             <tr>
-                                                <td>{{$address['Full Address']}}</td>
-                                                <td>{{$address['Residential Type']}}</td>
-                                                <td>{{$address['Start'] ? 'Start: '.$address['Start'] : ''}}{{$address['End'] ? ' - End: '.$address['End'] : ''}}</td>
+                                                <td style="width: 20%; position: relative;">
+                                                    <div style="position: absolute;left: 10px;top:10px;">
+                                                        {{$address['Residential Type']}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 40%">{{$address['Full Address']}}</td>
+                                                <td style="width: 40%; position: relative;">
+                                                    <div style="position: absolute;right: 10px;top:10px;">
+                                                        {{$address['Start'] ? 'Start: '.$address['Start'] : ''}}{{$address['End'] ? ' - End: '.$address['End'] : ''}}
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </table>
                                 </div>
                             </div>
                             @endif
+
+                            @if(isset($current_income) && sizeof($current_income) > 0 && !isset($applicant[$key]['Business Details']))
+                            <div class="sub-content" style="margin-top: 30px">
+                                @foreach($current_income as $income)
+                                    <div class="sub-content" style="margin-top: 20px;">
+                                        <div class="title">
+                                            <table style="width: 100%">
+                                                <tr>
+                                                    <td style="width: 50%">{{$income['Income Situation']}} - {{isset($key) ? $key : ''}}</td>
+                                                    <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                        {{isset($income['Income Type']) ? $income['Income Type'] : ''}}
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+
+                                        @if($income['Income Type'] == 'No Income')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                <div>
+                                                                    Reason for No Income
+                                                                </div>
+                                                                <div class="text-gray">
+                                                                    {{$income['Reason for No Income'] ? $income['Reason for No Income'] : ''}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div style="position: absolute; right: 10px; top: 10px">
+                                                                <div class="right">Start Date: {{$income['Start Date']}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            <div class="data-table">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 100%;">
+                                                            <div class="data-table-label">Additional Notes</div>
+                                                            <div class="data-table-field">{{$income['Job Status'] ? $income['Job Status'] : '-'}}</div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                        </div>
+
+                                        @elseif($income['Income Type'] == 'Company Director')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            <div class="data-table">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">Employment Job Status</div>
+                                                            <div class="data-table-field">{{$income['Job Status'] ? $income['Job Status'] : '-'}}</div>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="data-table-label">Business Name</div>
+                                                            <div class="data-table-field">{{$income['Business Name'] ? $income['Business Name'] : '-'}}</div>
+                                                        </td>
+                                                        <td style="width: 50%;">
+
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                        </div>
+
+                                        @elseif($income['Income Type'] == 'PAYG Employment')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                @if($income['Income Situation'] == 'Previous')
+                                                                    <div>
+                                                                        {{$income['Employer Name'] ? $income['Employer Name'] : '-'}}{{$income['Employer ABN'] ? ' - ABN: '.$income['Employer ABN'] : '-'}}
+                                                                    </div>
+                                                                    <div class="text-gray">
+                                                                        {{$income['Employer Address'] ? $income['Employer Address'] : '-'}}
+                                                                    </div>
+                                                                @else
+                                                                    <div>
+                                                                        {{$income['Employer Name'] ? $income['Employer Name'] : '-'}}
+                                                                    </div>
+                                                                    <div class="text-gray">
+                                                                        {{$income['Employer ABN'] ? 'ABN: '.$income['Employer ABN'] : '-'}}
+                                                                    </div>
+                                                                @endif
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            @if($income['Income Situation'] == 'Previous Income')
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Employment Job Status</div>
+                                                                <div class="data-table-field">{{$income['Job Status'] ? $income['Job Status'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Job Title</div>
+                                                                <div class="data-table-field">{{$income['Job Title'] ? $income['Job Title'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @else
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Employer Address</div>
+                                                                <div class="data-table-field">{{$income['Employer Address'] ? $income['Employer Address'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Contact Person</div>
+                                                                            <div class="data-table-field">{{$income['Contact Person'] ? $income['Contact Person'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Contact Number</div>
+                                                                            <div class="data-table-field">{{$income['Contact Number'] ? $income['Contact Number'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Employment Job Status</div>
+                                                                <div class="data-table-field">{{$income['Job Status'] ? $income['Job Status'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Job Title</div>
+                                                                <div class="data-table-field">{{$income['Job Title'] ? $income['Job Title'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">On Probation</div>
+                                                                            <div class="data-table-field">{{$income['On Probation'] ? $income['On Probation'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Gross Annual Income</div>
+                                                                            <div class="data-table-field">{{$income['Gross Annual Income'] ? $income['Gross Annual Income'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Net Standard Pay</div>
+                                                                <div class="data-table-field">{{$income['Net Standard Pay'] ? $income['Net Standard Pay'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Frequency</div>
+                                                                <div class="data-table-field">{{$income['Income Frequency'] ? $income['Income Frequency'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Net Monthly Income</div>
+                                                                            <div class="data-table-field">{{$income['Net Monthly Income'] ? $income['Net Monthly Income'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <div class="data-table-title">
+                                                        Net Monthly Allowances and Additional Income
+                                                    </div>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Overtime Income</div>
+                                                                <div class="data-table-field">{{$income['Overtime Income'] ? $income['Overtime Income'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Bonus Income</div>
+                                                                <div class="data-table-field">{{$income['Bonus Income'] ? $income['Bonus Income'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Commission Income</div>
+                                                                            <div class="data-table-field">{{$income['Commission Income'] ? $income['Commission Income'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Allowance Income</div>
+                                                                            <div class="data-table-field">{{$income['Allowance Income'] ? $income['Allowance Income'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @endif
+
+                                        </div>
+
+                                        @elseif($income['Income Type'] == 'Self-Employed')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                <div>
+                                                                    {{$income['Business Name'] ? $income['Business Name'] : '-'}}
+                                                                </div>
+                                                                <div class="text-gray">
+                                                                    {{$income['Employer ABN'] ? 'ABN: '.$income['Employer ABN'] : '-'}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            @if($income['Income Situation'] == 'Previous Income')
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Business Address</div>
+                                                                <div class="data-table-field">{{$income['Business Address'] ? $income['Business Address'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Nature of Business</div>
+                                                                <div class="data-table-field">{{$income['Nature of Business'] ? $income['Nature of Business'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @else
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Employer Address</div>
+                                                                <div class="data-table-field">{{$income['Employer Address'] ? $income['Employer Address'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">GST Registered</div>
+                                                                            <div class="data-table-field">{{$income['GST Registered'] ? $income['GST Registered'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">GST Registered Date</div>
+                                                                            <div class="data-table-field">{{$income['GST Registered Date'] ? $income['GST Registered Date'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Nature of Business</div>
+                                                                <div class="data-table-field">{{$income['Nature of Business'] ? $income['Nature of Business'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Gross Annual Income</div>
+                                                                            <div class="data-table-field">{{$income['Gross Annual Income'] ? $income['Gross Annual Income'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Net Monthly Income</div>
+                                                                            <div class="data-table-field">{{$income['Net Monthly Income'] ? $income['Net Monthly Income'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @endif
+
+                                        </div>
+
+                                        @elseif($income['Income Type'] == 'Rental Income')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                <div>
+                                                                    Rental Property Address
+                                                                </div>
+                                                                <div class="text-gray">
+                                                                    {{$income['Rental Property Address'] ? $income['Rental Property Address'] : '-'}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            @if($income['Income Situation'] == 'Previous Income')
+                                                <!-- no data -->
+                                            @else
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Amount</div>
+                                                                <div class="data-table-field">{{$income['Income Amount'] ? $income['Income Amount'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Frequency</div>
+                                                                <div class="data-table-field">{{$income['Income Frequency'] ? $income['Income Frequency'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Net Monthly Income</div>
+                                                                <div class="data-table-field">{{$income['Net Monthly Income'] ? $income['Net Monthly Income'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @endif
+
+                                        </div>
+
+                                        @else
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                <div>
+                                                                    {{$income['Sub Kind Name'] ? $income['Sub Kind Name'] : '-'}}
+                                                                </div>
+                                                                <div class="text-gray">
+                                                                    {{$income['Other Benefits Descriptions'] ? $income['Other Benefits Descriptions'] : '-'}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$income['Start Date']}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            @if($income['Income Situation'] == 'Previous Income')
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 100%;">
+                                                                <div class="data-table-label">Additional Notes</div>
+                                                                <div class="data-table-field">{{$income['Additional Notes'] ? $income['Additional Notes'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @else
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Amount</div>
+                                                                <div class="data-table-field">{{$income['Income Amount'] ? $income['Income Amount'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Frequency</div>
+                                                                <div class="data-table-field">{{$income['Income Frequency'] ? $income['Income Frequency'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Net Monthly Income</div>
+                                                                <div class="data-table-field">{{$income['Net Monthly Income'] ? $income['Net Monthly Income'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 100%;">
+                                                                <div class="data-table-label">Additional Notes</div>
+                                                                <div class="data-table-field">{{$income['Additional Notes'] ? $income['Additional Notes'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @endif
+
+                                        </div>
+                                        @endif
+
+                                    </div>
+                                @endforeach
+                            </div>
+                            @endif
+
                         </div>
 
                         <div class="footer">
@@ -508,16 +1547,17 @@
                     </div>
                 @endif
 
-                <?php 
+                <?php
 
-                    if(isset($applicant[$key]['Incomes'])) {
+                    if(isset($incomes) && sizeof($incomes) > 0) {
 
-                        $applicant_incomes = array_chunk($applicant[$key]['Incomes'], 3);
-                        
+                        $applicant_incomes = array_chunk($incomes, 4);
+
                     }
-                
+
                 ?>
-                @if(isset($applicant[$key]['Incomes']))
+
+                @if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']))
                     @foreach($applicant_incomes as $app_income)
 
                         <div class="document">
@@ -534,100 +1574,483 @@
 
                             </div>
 
-                            <div class="content" style="margin-top: -20px;">
+                            <div class="content" style="margin-top: -30px;">
                                 @foreach($app_income as $incomes)
-                                    <div class="sub-content" style="margin-top: 20px;">
+                                    <div class="sub-content" style="margin-top: 30px;">
                                         <div class="title">
-                                            <div>{{$incomes['Income Situation']}}</div>
-                                            <div class="right">
-                                                {{isset($incomes['Income Type']) ? $incomes['Income Type'].' - ' : ''}}{{isset($incomes['Income Start Date']) ? 'Start Date: '.$incomes['Income Start Date'] : ''}}{{isset($incomes['Income End Date']) ? ' - End: '.$incomes['Income End Date'] : ''}}
-                                            </div>
+                                            <table style="width: 100%">
+                                                <tr>
+                                                    <td style="width: 50%">{{$incomes['Income Situation']}} - {{isset($key) ? $key : ''}}</td>
+                                                    <td style="width: 50%; text-align: right; padding-right: 10px;">
+                                                        {{isset($incomes['Income Type']) ? $incomes['Income Type'] : ''}}
+                                                    </td>
+                                                </tr>
+                                            </table>
                                         </div>
+
+                                        @if($incomes['Income Type'] == 'No Income')
                                         <div class="data">
 
-                                            <div class="sub-data">{{$incomes['Employer Name'] ? $incomes['Employer Name'].' -' : ''}}{{$incomes['Employer ABN'] ? ' ABN: '.$incomes['Employer ABN'] : ''}}</div>
-                                            <div class="sub-data float-right">Contact Person: {{$incomes['Emnployer Contact Person']}}</div>
-                                            <div class="sub-data">{{$incomes['Data']['Employer Address']}}</div>
-                                            <div class="sub-data float-right">Contact Number: {{$incomes['Employer Contact Number']}}</div>
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                <div>
+                                                                    Reason for No Income
+                                                                </div>
+                                                                <div class="text-gray">
+                                                                    {{$incomes['Reason for No Income'] ? $incomes['Reason for No Income'] : ''}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
 
-                                            <div class="data-table" style="margin-top: 10px;">
+                                            <div class="data-table">
+                                                <table style="width: 100%;">
+                                                    <tr>
+                                                        <td style="width: 100%;">
+                                                            <div class="data-table-label">Additional Notes</div>
+                                                            <div class="data-table-field">{{$incomes['Job Status'] ? $incomes['Job Status'] : '-'}}</div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                        </div>
+
+                                        @elseif($incomes['Income Type'] == 'Company Director')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            <div class="data-table">
                                                 <table style="width: 100%;">
                                                     <tr>
                                                         <td style="width: 25%;">
                                                             <div class="data-table-label">Employment Job Status</div>
-                                                            <div class="data-table-field">{{$incomes['Data']['Employment Job Status'] ? $incomes['Data']['Employment Job Status'] : '-'}}</div>
+                                                            <div class="data-table-field">{{$income['Job Status'] ? $income['Job Status'] : '-'}}</div>
                                                         </td>
                                                         <td style="width: 25%;">
-                                                            <div class="data-table-label">Job Title</div>
-                                                            <div class="data-table-field">{{$incomes['Data']['Job Title'] ? $incomes['Data']['Job Title'] : '-'}}</div>
+                                                            <div class="data-table-label">Business Name</div>
+                                                            <div class="data-table-field">{{$income['Business Name'] ? $income['Business Name'] : '-'}}</div>
                                                         </td>
                                                         <td style="width: 50%;">
-                                                            <table style="width: 100%;">
-                                                                <tr>
-                                                                    <td style="width: 50%;">
-                                                                    </td>
-                                                                    <td style="width: 50%;">
-                                                                        <div class="data-table-label">Gross Annual Income</div>
-                                                                        <div class="data-table-field">{{$incomes['Data']['Gross Annual Income'] ? $incomes['Data']['Gross Annual Income'] : '-'}}</div>
-                                                                    </td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                                <table style="width: 100%;">
-                                                    <tr>
-                                                        <td style="width: 25%;">
-                                                            <div class="data-table-label">Net Standard Pay</div>
-                                                            <div class="data-table-field">{{$incomes['Data']['Net Standard Pay'] ? $incomes['Data']['Net Standard Pay'] : '-'}}</div>
-                                                        </td>
-                                                        <td style="width: 25%;">
-                                                            <div class="data-table-label">Income Frequency</div>
-                                                            <div class="data-table-field">{{$incomes['Data']['Income Period'] ? $incomes['Data']['Income Period'] : '-'}}</div>
-                                                        </td>
-                                                        <td style="width: 50%;">
-                                                            <table style="width: 100%;">
-                                                                <tr>
-                                                                    <td style="width: 50%;">
-                                                                    </td>
-                                                                    <td style="width: 50%;">
-                                                                        <div class="data-table-label">Net Monthly Income</div>
-                                                                        <div class="data-table-field">{{$incomes['Data']['Net Monthly Amount'] ? $incomes['Data']['Net Monthly Amount'] : '-'}}</div>
-                                                                    </td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                                <table style="width: 100%;">
-                                                    <tr>
-                                                        <td style="width: 25%;">
-                                                            <div class="data-table-label">Overtime Pay (monthly net)</div>
-                                                            <div class="data-table-field">{{$incomes['Data']['Overtime Pay Monthly Net'] ? $incomes['Data']['Overtime Pay Monthly Net'] : '-'}}</div>
-                                                        </td>
-                                                        <td style="width: 25%;">
-                                                            <div class="data-table-label">Bonus (monthly net)</div>
-                                                            <div class="data-table-field">{{$incomes['Data']['Bonus Monthly Net'] ? $incomes['Data']['Bonus Monthly Net'] : '-'}}</div>
-                                                        </td>
-                                                        <td style="width: 50%;">
-                                                            <table style="width: 100%;">
-                                                                <tr>
-                                                                    <td style="width: 50%;">
-                                                                        <div class="data-table-label">Commission (monthly net)</div>
-                                                                        <div class="data-table-field">{{$incomes['Data']['Commission Monthly Net'] ? $incomes['Data']['Commission Monthly Net'] : '-'}}</div>
-                                                                    </td>
-                                                                    <td style="width: 50%;">
-                                                                        <div class="data-table-label">Work Allowance (monthly net)</div>
-                                                                        <div class="data-table-field">{{$incomes['Data']['Work Allowance Net Monthly'] ? $incomes['Data']['Work Allowance Net Monthly'] : '-'}}</div>
-                                                                    </td>
-                                                                </tr>
-                                                            </table>
+
                                                         </td>
                                                     </tr>
                                                 </table>
                                             </div>
 
                                         </div>
+
+                                        @elseif($incomes['Income Type'] == 'PAYG Employment')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                @if($incomes['Income Situation'] == 'Previous Income')
+                                                                    <div>
+                                                                        {{$incomes['Employer Name'] ? $incomes['Employer Name'] : '-'}}{{$incomes['Employer ABN'] ? ' - ABN: '.$incomes['Employer ABN'] : '-'}}
+                                                                    </div>
+                                                                    <div class="text-gray">
+                                                                        {{$incomes['Employer Address'] ? $incomes['Employer Address'] : '-'}}
+                                                                    </div>
+                                                                @else
+                                                                    <div>
+                                                                        {{$incomes['Employer Name'] ? $incomes['Employer Name'] : '-'}}
+                                                                    </div>
+                                                                    <div class="text-gray">
+                                                                        {{$incomes['Employer ABN'] ? 'ABN: '.$incomes['Employer ABN'] : '-'}}
+                                                                    </div>
+                                                                @endif
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            @if($incomes['Income Situation'] == 'Previous Income')
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Employment Job Status</div>
+                                                                <div class="data-table-field">{{$incomes['Job Status'] ? $incomes['Job Status'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Job Title</div>
+                                                                <div class="data-table-field">{{$incomes['Job Title'] ? $incomes['Job Title'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @else
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Employer Address</div>
+                                                                <div class="data-table-field">{{$incomes['Employer Address'] ? $incomes['Employer Address'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Contact Person</div>
+                                                                            <div class="data-table-field">{{$incomes['Contact Person'] ? $incomes['Contact Person'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Contact Number</div>
+                                                                            <div class="data-table-field">{{$incomes['Contact Number'] ? $incomes['Contact Number'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Employment Job Status</div>
+                                                                <div class="data-table-field">{{$incomes['Job Status'] ? $incomes['Job Status'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Job Title</div>
+                                                                <div class="data-table-field">{{$incomes['Job Title'] ? $incomes['Job Title'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">On Probation</div>
+                                                                            <div class="data-table-field">{{$incomes['On Probation'] ? $incomes['On Probation'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Gross Annual Income</div>
+                                                                            <div class="data-table-field">{{$incomes['Gross Annual Income'] ? $incomes['Gross Annual Income'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Net Standard Pay</div>
+                                                                <div class="data-table-field">{{$incomes['Net Standard Pay'] ? $incomes['Net Standard Pay'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Frequency</div>
+                                                                <div class="data-table-field">{{$incomes['Income Frequency'] ? $incomes['Income Frequency'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Net Monthly Income</div>
+                                                                            <div class="data-table-field">{{$incomes['Net Monthly Income'] ? $incomes['Net Monthly Income'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <div class="data-table-title">
+                                                        Net Monthly Allowances and Additional Income
+                                                    </div>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Overtime Income</div>
+                                                                <div class="data-table-field">{{$incomes['Overtime Income'] ? $incomes['Overtime Income'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Bonus Income</div>
+                                                                <div class="data-table-field">{{$incomes['Bonus Income'] ? $incomes['Bonus Income'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Commission Income</div>
+                                                                            <div class="data-table-field">{{$incomes['Commission Income'] ? $incomes['Commission Income'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Allowance Income</div>
+                                                                            <div class="data-table-field">{{$incomes['Allowance Income'] ? $incomes['Allowance Income'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @endif
+
+                                        </div>
+
+                                        @elseif($incomes['Income Type'] == 'Self-Employed')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                <div>
+                                                                    {{$incomes['Business Name'] ? $incomes['Business Name'] : '-'}}
+                                                                </div>
+                                                                <div class="text-gray">
+                                                                    {{$incomes['Employer ABN'] ? 'ABN: '.$incomes['Employer ABN'] : '-'}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            @if($incomes['Income Situation'] == 'Previous Income')
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Business Address</div>
+                                                                <div class="data-table-field">{{$incomes['Business Address'] ? $incomes['Business Address'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Nature of Business</div>
+                                                                <div class="data-table-field">{{$incomes['Nature of Business'] ? $incomes['Nature of Business'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @else
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Employer Address</div>
+                                                                <div class="data-table-field">{{$incomes['Employer Address'] ? $incomes['Employer Address'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">GST Registered</div>
+                                                                            <div class="data-table-field">{{$incomes['GST Registered'] ? $incomes['GST Registered'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">GST Registered Date</div>
+                                                                            <div class="data-table-field">{{$incomes['GST Registered Date'] ? $incomes['GST Registered Date'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">Nature of Business</div>
+                                                                <div class="data-table-field">{{$incomes['Nature of Business'] ? $incomes['Nature of Business'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <table style="width: 100%;">
+                                                                    <tr>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Gross Annual Income</div>
+                                                                            <div class="data-table-field">{{$incomes['Gross Annual Income'] ? $incomes['Gross Annual Income'] : '-'}}</div>
+                                                                        </td>
+                                                                        <td style="width: 50%;">
+                                                                            <div class="data-table-label">Net Monthly Income</div>
+                                                                            <div class="data-table-field">{{$incomes['Net Monthly Income'] ? $incomes['Net Monthly Income'] : '-'}}</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @endif
+
+                                        </div>
+
+                                        @elseif($incomes['Income Type'] == 'Rental Income')
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                <div>
+                                                                    Rental Property Address
+                                                                </div>
+                                                                <div class="text-gray">
+                                                                    {{$incomes['Rental Property Address'] ? $incomes['Rental Property Address'] : '-'}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            @if($incomes['Income Situation'] == 'Previous Income')
+                                                <!-- no data -->
+                                            @else
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Amount</div>
+                                                                <div class="data-table-field">{{$incomes['Income Amount'] ? $incomes['Income Amount'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Frequency</div>
+                                                                <div class="data-table-field">{{$incomes['Income Frequency'] ? $incomes['Income Frequency'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Net Monthly Income</div>
+                                                                <div class="data-table-field">{{$incomes['Net Monthly Income'] ? $incomes['Net Monthly Income'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @endif
+
+                                        </div>
+
+                                        @else
+                                        <div class="data">
+
+                                            <div class="sub-data">
+                                                <table style="width: 100%">
+                                                    <tr>
+                                                        <td style="width: 50%">
+                                                            <div class="title-sub">
+                                                                <div>
+                                                                    {{$incomes['Sub Kind Name'] ? $incomes['Sub Kind Name'] : '-'}}
+                                                                </div>
+                                                                <div class="text-gray">
+                                                                    {{$incomes['Other Benefits Descriptions'] ? $incomes['Other Benefits Descriptions'] : '-'}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 50%: position: relative;">
+                                                            <div class="right">
+                                                                <div style="text-align: right">Start Date: {{$incomes['Start Date']}}</div>
+                                                                <div class="text-gray" style="text-align: right">{{$incomes['Income Situation'] == 'Previous Income' ? 'End Date: '.$incomes['End Date'] : '-'}}</div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            @if($incomes['Income Situation'] == 'Previous Income')
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 100%;">
+                                                                <div class="data-table-label">Additional Notes</div>
+                                                                <div class="data-table-field">{{$incomes['Additional Notes'] ? $incomes['Additional Notes'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @else
+                                                <div class="data-table">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Amount</div>
+                                                                <div class="data-table-field">{{$incomes['Income Amount'] ? $incomes['Income Amount'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Income Frequency</div>
+                                                                <div class="data-table-field">{{$incomes['Income Frequency'] ? $incomes['Income Frequency'] : '-'}}</div>
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                            </td>
+                                                            <td style="width: 25%;">
+                                                                <div class="data-table-label">Net Monthly Income</div>
+                                                                <div class="data-table-field">{{$incomes['Net Monthly Income'] ? $incomes['Net Monthly Income'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 100%;">
+                                                                <div class="data-table-label">Additional Notes</div>
+                                                                <div class="data-table-field">{{$incomes['Additional Notes'] ? $incomes['Additional Notes'] : '-'}}</div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            @endif
+
+                                        </div>
+                                        @endif
+
                                     </div>
                                 @endforeach
                             </div>
@@ -636,17 +2059,17 @@
                             </div>
 
                         </div>
-                        
+
                     @endforeach
                 @endif
 
-                
+
             @endforeach
 
         @endforeach
     @endif
 
-    @if(isset($pdfData['Assets']) || isset($pdfData['Liabilities']))
+    @if(isset($pdfData['Assets']['Person']) || isset($pdfData['Liabilities']['Person']))
         <div class="document">
 
             <div class="header">
@@ -662,81 +2085,139 @@
             </div>
 
             <div class="content">
-                
-                @if(isset($pdfData['Assets']))
+
+                @if(isset($pdfData['Assets']['Person']))
                     <div class="sub-content">
                         <div class="title">
                             <div>Assets</div>
-                            <div class="asset-total">Combined Asset Value: {{$pdfData['Assets']['Combined Asset Value']}}</div>
                         </div>
                         <div class="data">
-                            <table>
-
-                                <tr>
-                                    <td style="width: 10%">ID</td>
-                                    <td style="width: 30%">Asset Type and Description</td>
-                                    <td style="width: 20%">Owners</td>
-                                    <td style="width: 35%">Link</td>
-                                    <td style="width: 15%">Value</td>
-                                </tr>
-
-                                @foreach($pdfData['Assets']['Data'] as $key => $asset)
-                                        <tr>
-                                            @foreach($asset as $key => $data)
-                                                @if($key == 'Type')
-                                                    <td><div>{{$asset['Type']}}</div><div>{{$asset['Address']}}</div></td>
-                                                @elseif($key != 'Address')
-                                                    <td>{{$data}}</td>
-                                                @endif
-                                                
-                                            @endforeach
-                                        </tr>
-                                @endforeach
-                                
-                            </table>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($pdfData['Liabilities']))
-                    <div class="sub-content" style="margin-top: 30px;">
-                        <div class="title">
-                            <div>Liabilities</div>
-                            <div class="liabilities-total">
-                                <table>
-                                    <tr>
-                                        <td style="width: 33%;">Combined Credit Limits: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Credit Limits']}}</td>
-                                        <td style="width: 33%; padding-left: 15px;">Combined Liabilities: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Liabilities']}}</td>
-                                        <td style="width: 33%;">Combined Monthly Payment: {{$pdfData['Liabilities']['Combined Liabilities']['Combined Monthly Payment']}}</td>
-                                    </tr>
-                                </table>
-                            </div>
-                        </div>
-                        <div class="data">
-                            <table>
+                            <table class="general-pages">
 
                                 <tr>
                                     <td style="width: 5%">ID</td>
-                                    <td style="width: 25%">Asset Type and Description</td>
-                                    <td style="width: 15%">Owners</td>
-                                    <td style="width: 5%">Link</td>
-                                    <td style="width: 15%">Amount Owning</td>
-                                    <td style="width: 20%">Credit Limit</td>
-                                    <td style="width: 15%">Monthly Payment</td>
+                                    <td style="width: 10%">Link</td>
+                                    <td style="width: 35%">Asset Type and Description</td>
+                                    <td style="width: 40%">Owners</td>
+                                    <td style="width: 10%; text-align:right">Value</td>
                                 </tr>
 
-                                @foreach($pdfData['Liabilities']['Data'] as $key => $asset)
-                                        <tr>
-                                            @foreach($asset as $key => $data)
-                                                <td><div>{{$asset[$key]}}</div></td>
-                                            @endforeach
-                                        </tr>
+                                @foreach($pdfData['Assets']['Person'] as $key => $asset)
+                                    <tr>
+                                        <td class="td-text">{{$asset['Id']}}</td>
+                                        <td class="td-text">{{$asset['Link']}}</td>
+                                        <td class="td-text">
+                                            <div>{{$asset['Type']}}</div>
+                                            <div>{{$asset['Address']}}</div>
+                                        </td class="td-text">
+                                        <td class="td-text">{{$asset['Owners']}}</td>
+                                        <td class="td-text" style="text-align:right">{{$asset['Amount'] ? $asset['Amount'] : '-'}}</td>
+                                    </tr>
                                 @endforeach
-                                
+
+                            </table>
+                        </div>
+                        <div class="data-footer">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 70%;"></td>
+                                    <td style="width: 30%;">
+                                        <div class="right">
+                                            <div>
+                                                Combined Asset Value
+                                            </div>
+                                            <div class="right">
+                                                {{$pdfData['Assets']['Combined Asset Value']['Person'] ? $pdfData['Assets']['Combined Asset Value']['Person'] : '-'}}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
                             </table>
                         </div>
                     </div>
                 @endif
+
+                @if(isset($pdfData['Liabilities']['Person']))
+                    <div class="sub-content" style="margin-top: 30px;">
+                        <div class="title">
+                            <div>Liabilities</div>
+                        </div>
+                        <div class="data">
+                            <table class="general-pages">
+
+                                <tr>
+                                    <td style="width: 5%">ID</td>
+                                    <td style="width: 10%">Link</td>
+                                    <td style="width: 35%">Asset Type and Description</td>
+                                    <td style="width: 20%">Owners</td>
+                                    <td style="width: 10%">
+                                        <div style="text-align:center">
+                                            Borrowed / Limit
+                                        </div>
+                                    </td>
+                                    <td style="width: 10%" style="text-align:center">
+                                        <div style="text-align:center">
+                                            Amount Owing
+                                        </div>
+                                    </td>
+                                    <td style="width: 10%" style="text-align:right">
+                                        <div style="text-align:right">
+                                            Monthly Payment
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                @foreach($pdfData['Liabilities']['Person'] as $key => $liability)
+                                    <tr>
+                                        <td class="td-text">{{$liability['Id']}}</td>
+                                        <td class="td-text">{{$liability['Link']}}</td>
+                                        <td class="td-text">
+                                            <div>{{$liability['Type']}}</div>
+                                        </td class="td-text">
+                                        <td class="td-text">{{$liability['Owners']}}</td>
+                                        <td class="td-text" style="text-align:center">{{$liability['Credit Limit'] ? $liability['Credit Limit'] : '-'}}</td>
+                                        <td class="td-text" style="text-align:center">{{$liability['Amount'] ? $liability['Amount'] : '-'}}</td>
+                                        <td class="td-text" style="text-align:right">{{$liability['Monthly Payment'] ? $liability['Monthly Payment'] : '-'}}</td>
+                                    </tr>
+                                @endforeach
+
+                            </table>
+                        </div>
+                        <div class="data-footer">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 30%;">
+                                        <div>
+                                            Combined Borrowed / Limits
+                                        </div>
+                                        <div>
+                                            {{$pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Credit Limits'] ? $pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Credit Limits'] : '-'}}
+                                        </div>
+                                    </td>
+                                    <td style="width: 32%; text-align: center;">
+                                        <div>
+                                            Combined Amount Owing
+                                        </div>
+                                        <div>
+                                            {{$pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Amount Owing'] ? $pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Amount Owing'] : '-'}}
+                                        </div>
+                                    </td>
+                                    <td style="width: 33%;">
+                                        <div class="right">
+                                            <div>
+                                                Combined Monthly Payment
+                                            </div>
+                                            <div class="right">
+                                                {{$pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Monthly Payment'] ? $pdfData['Liabilities']['Combined Amount Owing']['Person']['Combined Monthly Payment'] : '-' }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                @endif
+
             </div>
 
             <div class="footer">
@@ -745,7 +2226,7 @@
         </div>
     @endif
 
-    @if(isset($pdfData['General Expenses']))
+    @if(isset($pdfData['General Household Expenses']))
         <div class="document">
 
             <div class="header">
@@ -764,32 +2245,46 @@
 
                 <div class="sub-content">
                     <div class="title">
-                        <table>
+                        <table style="width: 100%;">
                             <tr>
-                                <td style="width: 70%;">General Expenses</td>
-                                <td style="width: 30%;">
-                                    Combined Monthly Payment: {{$pdfData['General Expenses']['Combined Monthly Payment']}}
-                                </td>
+                                <td style="width: 100%;">General Household Expenses</td>
                             </tr>
                         </table>
                     </div>
                     <div class="data">
-                        <table>
+                        <table class="general-pages">
 
                             <tr>
                                 <td style="width: 30%">Expense Type</td>
-                                <td style="width: 55%">Owners</td>
-                                <td style="width: 15%">Monthly Payment</td>
+                                <td style="width: 50%">Owners</td>
+                                <td style="width: 20%; text-align:right;">Monthly Payment</td>
                             </tr>
 
-                            @foreach($pdfData['General Expenses']['Data'] as $key => $asset)
-                                    <tr>
-                                        @foreach($asset as $key => $data)
-                                            <td>{{$data}}</td>
-                                        @endforeach
-                                    </tr>
+                            @foreach($pdfData['General Household Expenses']['Data'] as $key => $asset)
+                                <tr>
+                                    <td class="td-text">{{$asset['Type']}}</td>
+                                    <td class="td-text">{{$asset['Owners']}}</td>
+                                    <td class="td-text" style="text-align:right;">{{$asset['Amount'] ? $asset['Amount'] : '$0'}}</td>
+                                </tr>
                             @endforeach
-                            
+
+                        </table>
+                    </div>
+                    <div class="data-footer">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 20%;"></td>
+                                <td style="width: 80%;">
+                                    <div class="right">
+                                        <div>
+                                            Combined General Monthly Expenses
+                                        </div>
+                                        <div class="right">
+                                            {{$pdfData['General Household Expenses']['Combined General Monthly Expenses']}}
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
                         </table>
                     </div>
                 </div>

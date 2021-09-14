@@ -14,7 +14,7 @@ class FileExpireController extends Controller
    {
         $tenants = tenancy()->all();
 
-        Log::info("Start moving expired files. Folders => " . $folders);
+        Log::info("Start moving expired files." , array('Folders' => $folders));
         
         foreach ($folders as $folder) {
             
