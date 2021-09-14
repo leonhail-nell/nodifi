@@ -303,7 +303,7 @@ return array(
         "field_id" => "9-6", // payout_to"
         "validator" => "Laravel",
         "data" => [
-            "rule" => "max:10"
+            "rule" => "max:50"
         ]
     ],
     [
