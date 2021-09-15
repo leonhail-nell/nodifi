@@ -2175,7 +2175,7 @@
                                                                 <td style="width: 5%; padding: 10px;">ID</td>
                                                                 <td style="width: 10%; padding: 10px;">Link</td>
                                                                 <td style="width: 35%; padding: 10px;">Asset Type and Description</td>
-                                                                <td style="width: 20%; padding: 10px;">Owners</td>
+                                                                <td style="width: 40%; padding: 10px;">Owners</td>
                                                                 <td style="width: 10%; padding: 10px; text-align:right">Value</td>
                                                             </tr>
                                                         </table>
