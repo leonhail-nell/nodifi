@@ -402,7 +402,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('fields');
             })->readOnly();
 
-            $api->resource('flow-statuses')->relationships(function ($relation) {
+            $api->resource('flow-statuses')->controller('FlowStatusController')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasOne('flow');
                 $relation->hasMany('step-statuses');
