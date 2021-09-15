@@ -315,8 +315,12 @@
   min-height: 50px;
 }
 
+.document .content .sub-content .data-table-bg > table {
+  border: 2px solid #f7f9fa;
+}
+
 .document .content .sub-content .data-table-bg > table > tbody > tr > td {
-  font-size: 12px;
+  font-size: 10px;
   font-family: Arial, Helvetica, sans-serif;
   font-weight: 100;
   color: #333333;
