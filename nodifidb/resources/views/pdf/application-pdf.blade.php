@@ -2092,6 +2092,7 @@
                 }
 
                 $combine['Combined-Assets'] = $pdfData['Assets']['Combined Asset Value'];
+                $combine['identify'] = "assets";
 
                 array_push($all_obj, $combine);
 
@@ -2115,12 +2116,13 @@
                 }
 
                 $combine['Combined-Liabilities'] = $pdfData['Liabilities']['Combined Amount Owing'];
+                $combine['identify'] = "liabilities";
 
                 array_push($all_obj, $combine);
 
             }
 
-            if(isset($pdfData['General Household Expenses']['Data'])) {
+            if(isset($pdfData['General Household Expenses']['Data']) && sizeof($pdfData['General Household Expenses']['Data']) > 0) {
                 $title['Title'] = "General Household Expenses";
                 array_push($all_obj, $title);
 
@@ -2134,12 +2136,13 @@
                 }
 
                 $combine['Combined-Expenses'] = $pdfData['General Household Expenses']['Combined General Monthly Expenses'];
+                $combine['identify'] = "expense";
 
                 array_push($all_obj, $combine);
 
             }
             
-            $chunk_array = array_chunk($all_obj, 14);
+            $chunk_array = array_chunk($all_obj, 13);
 
         ?>
 
@@ -2324,7 +2327,25 @@
                                                 </tr>
                                             </table>
                                         </tr>
-                                    @elseif(isset($all[$i]['Combined-Liabilities']))
+                                    @elseif(isset($all[$i]['identify']) && $all[$i]['identify'] == 'expense')
+                                        <div class="data-footer">
+                                            <table style="width: 100%;">
+                                                <tr>
+                                                    <td style="width: 20%;"></td>
+                                                    <td style="width: 80%;">
+                                                        <div class="right">
+                                                            <div>
+                                                                Combined General Monthly Expenses
+                                                            </div>
+                                                            <div class="right">
+                                                                {{$all[$i]['Combined-Expenses']}}
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    @elseif(isset($all[$i]['identify']) && $all[$i]['identify'] == 'liabilities')
                                         <div class="data-footer">
                                             <table style="width: 100%;">
                                                 <tr>
@@ -2357,7 +2378,7 @@
                                                 </tr>
                                             </table>
                                         </div>
-                                    @elseif(isset($all[$i]['Combined-Assets']))
+                                    @elseif(isset($all[$i]['identify']) && $all[$i]['identify'] == 'assets')
                                         <div class="data-footer">
                                             <table style="width: 100%;">
                                                 <tr>
@@ -2375,27 +2396,9 @@
                                                 </tr>
                                             </table>
                                         </div>
-                                    @elseif(isset($all[$i]['Combined-Expenses']))
-                                        <div class="data-footer">
-                                            <table style="width: 100%;">
-                                                <tr>
-                                                    <td style="width: 20%;"></td>
-                                                    <td style="width: 80%;">
-                                                        <div class="right">
-                                                            <div>
-                                                                Combined General Monthly Expenses
-                                                            </div>
-                                                            <div class="right">
-                                                                {{$all[$i]['Combined-Expenses']}}
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </div>
                                     @endif
                                 @endif
-                                
+
                             @endfor
                         </table>
                     </div>
