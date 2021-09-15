@@ -461,6 +461,7 @@ return [
 				'no_income_reason'           => 'no_income_reasons',
 				'reporting_period'           => 'reporting_periods',
 				'same_industry'              => 'boolean',
+				'situation_casual_under_20_hours' => 'boolean'
 			],
 
 			'Leads' => [

@@ -191,5 +191,10 @@ return array(
         'id'          => '38',
         'active'      => 1,
         'name'        => 'work_allowance_net_monthly',
+    ],
+    [
+        'id'          => '39',
+        'active'      => 1,
+        'name'        => 'situation_casual_under_20_hours',
     ]
 );
