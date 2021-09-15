@@ -2218,9 +2218,9 @@
                                             <td style="width: 100%">
                                                 <table style="width: 100%; font-weight: bold">
                                                     <tr>
-                                                        <td style="width: 30%; padding: 20px;">Expense Type</td>
-                                                        <td style="width: 50%; padding: 20px;">Owners</td>
-                                                        <td style="width: 20%; padding: 20px; text-align:right;">Monthly Payment</td>
+                                                        <td style="width: 30%; padding: 10px;">Expense Type</td>
+                                                        <td style="width: 50%; padding: 10px;">Owners</td>
+                                                        <td style="width: 20%; padding: 10px; text-align:right;">Monthly Payment</td>
                                                     </tr>
                                                 </table>
                                             </td>
