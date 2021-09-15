@@ -74,7 +74,6 @@
 }
 
 .document .content .sub-content .data-footer {
-  margin-top: -10px;
   background-color: #e4e5e6;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
@@ -181,7 +180,6 @@
 
 .document .content .sub-content .data > table {
   width: 100%;
-  margin-bottom: 10px;
 }
 
 .document .content .sub-content .data > table > tbody > tr {
@@ -192,7 +190,7 @@
   padding: 10px;
 }
 
-.document .content .sub-content .data .general-pages > tbody > tr:nth-child(odd) {
+.document .content .sub-content .data .general-pages tbody > tr:nth-child(odd) {
   background: #f7f9fa;
 }
 
@@ -308,6 +306,22 @@
 }
 
 .document .content .sub-content .data .purchase .purchase-title .purchase-right-title .sub-title {
+  font-weight: 100;
+  color: #333333;
+}
+
+.document .content .sub-content .data-table-bg > table:nth-child(odd) {
+  background: #f7f9fa;
+  min-height: 50px;
+}
+
+.document .content .sub-content .data-table-bg > table {
+  border: 2px solid #f7f9fa;
+}
+
+.document .content .sub-content .data-table-bg > table > tbody > tr > td {
+  font-size: 10px;
+  font-family: Arial, Helvetica, sans-serif;
   font-weight: 100;
   color: #333333;
 }

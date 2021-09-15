@@ -357,7 +357,7 @@ trait AppPDF
         $people = $resource->people;
         if ($people) {
             foreach ($people as $key => $person) {
-                if (!empty($person->kind)) {
+                if (!empty($person->kind) && $person->parentParts->isNotEmpty()) {
                     $peopleArr[] = $person;
                 }
 
@@ -367,7 +367,7 @@ trait AppPDF
         $businesses = $resource->businesses;
         if ($businesses) {
             foreach ($businesses as $key => $business) {
-                if (!empty($business->kind)) {
+                if (!empty($business->kind) && $business->parentParts->isNotEmpty()) {
                     $busArr[] = $business;
                 }
 
