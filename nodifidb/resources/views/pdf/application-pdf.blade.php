@@ -1044,12 +1044,12 @@
                                     <table class="loan-pages">
                                         @foreach($applicant[$key]['Address History'] as $address)
                                             <tr>
-                                                <td style="width: 20%; position: relative;">
+                                                <td style="width: 30%; position: relative;">
                                                     <div style="position: absolute;left: 10px;top:10px;">
                                                         {{$address['Residential Type']}}
                                                     </div>
                                                 </td>
-                                                <td style="width: 40%">{{$address['Full Address']}}</td>
+                                                <td style="width: 30%">{{$address['Full Address']}}</td>
                                                 <td style="width: 40%; position: relative;">
                                                     <div style="position: absolute;right: 10px;top:10px;">
                                                         {{$address['Start'] ? 'Start: '.$address['Start'] : ''}}{{$address['End'] ? ' - End: '.$address['End'] : ''}}
