@@ -2139,7 +2139,7 @@
 
             }
             
-            $chunk_array = array_chunk($all_obj, 16);
+            $chunk_array = array_chunk($all_obj, 14);
 
         ?>
 
@@ -2170,7 +2170,7 @@
                                             <table style="width: 100%">
                                                 <tr>
                                                     <td style="width: 100%">
-                                                        <table style="width: 100%">
+                                                        <table style="width: 100%; font-weight: bold">
                                                             <tr>
                                                                 <td style="width: 5%; padding: 10px;">ID</td>
                                                                 <td style="width: 10%; padding: 10px;">Link</td>
@@ -2187,7 +2187,7 @@
                                         <div class="title" style="margin-top: 30px;">Liabilities</div>
                                         <tr>
                                             <td style="width: 100%">
-                                                <table style="width: 100%">
+                                                <table style="width: 100%; font-weight: bold">
                                                     <tr>
                                                         <td style="width: 5%; padding: 10px;">ID</td>
                                                         <td style="width: 10%; padding: 10px;">Link</td>
@@ -2216,11 +2216,11 @@
                                         <div class="title" style="margin-top: 30px;">General Household Expenses</div>
                                         <tr>
                                             <td style="width: 100%">
-                                                <table style="width: 100%">
+                                                <table style="width: 100%; font-weight: bold">
                                                     <tr>
-                                                        <td style="width: 30%; padding: 20px;">Expense Type</td>
-                                                        <td style="width: 50%; padding: 20px;">Owners</td>
-                                                        <td style="width: 20%; padding: 20px; text-align:right;">Monthly Payment</td>
+                                                        <td style="width: 30%; padding: 10px;">Expense Type</td>
+                                                        <td style="width: 50%; padding: 10px;">Owners</td>
+                                                        <td style="width: 20%; padding: 10px; text-align:right;">Monthly Payment</td>
                                                     </tr>
                                                 </table>
                                             </td>
@@ -2229,42 +2229,98 @@
                                 @else
                                     @if(isset($all[$i]['Object-Type']) && $all[$i]['Object-Type'] == 'Assets')
                                         <tr>
-                                            <table style="width: 100%;">
+                                            <table style="width: 100%; table-layout: fixed;">
                                                 <tr>
-                                                    <td style="width: 5%; padding: 10px;">{{isset($all[$i]['Id']) ? $all[$i]['Id'] : '-'}}</td>
-                                                    <td style="width: 10%; padding: 10px;">{{isset($all[$i]['Link']) ? $all[$i]['Link'] : '-'}}</td>
-                                                    <td style="width: 35%; padding: 10px;">
-                                                        <div>{{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}</div>
-                                                        <div>{{isset($all[$i]['Address']) ? $all[$i]['Address'] : '-'}}</div>
+                                                    <td style="width: 5%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Id']) ? $all[$i]['Id'] : '-'}}
+                                                        </div>
                                                     </td>
-                                                    <td style="width: 40%; padding: 10px;">{{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}</td>
-                                                    <td style="width: 10%; padding: 10px; text-align:right">{{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '-'}}</td>
+                                                    <td style="width: 10%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Link']) ? $all[$i]['Link'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 35%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            <div>{{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}</div>
+                                                            <div>{{isset($all[$i]['Address']) ? $all[$i]['Address'] : '-'}}</div>
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 40%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 10%; padding: 10px; text-align:right">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '-'}}
+                                                        </div>
+                                                    </td>
                                                 </tr>
                                             </table>
                                         </tr>
                                     @elseif(isset($all[$i]['Object-Type']) && $all[$i]['Object-Type'] == 'Liabilities')
                                         <tr>
-                                            <table style="width: 100%;">
+                                            <table style="width: 100%; table-layout: fixed;">
                                                 <tr>
-                                                    <td style="width: 5%; padding: 10px;">{{isset($all[$i]['Id']) ? $all[$i]['Id'] : '-'}}</td>
-                                                    <td style="width: 10%; padding: 10px;">{{isset($all[$i]['Link']) ? $all[$i]['Link'] : '-'}}</td>
-                                                    <td style="width: 35%; padding: 10px;">
-                                                        <div>{{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}</div>
+                                                    <td style="width: 5%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Id']) ? $all[$i]['Id'] : '-'}}
+                                                        </div>
                                                     </td>
-                                                    <td style="width: 20%; padding: 10px;">{{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}</td>
-                                                    <td style="width: 10%; padding: 10px; text-align:center">{{isset($all[$i]['Credit Limit']) ? $all[$i]['Credit Limit'] : '-'}}</td>
-                                                    <td style="width: 10%; padding: 10px; text-align:center">{{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '-'}}</td>
-                                                    <td style="width: 10%; padding: 10px; text-align:right">{{isset($all[$i]['Monthly Payment']) ? $all[$i]['Monthly Payment'] : '-'}}</td>
+                                                    <td style="width: 10%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Link']) ? $all[$i]['Link'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 35%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 20%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 10%; padding: 10px; text-align:center">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Credit Limit']) ? $all[$i]['Credit Limit'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 10%; padding: 10px; text-align:center">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 10%; padding: 10px; text-align:right">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Monthly Payment']) ? $all[$i]['Monthly Payment'] : '-'}}
+                                                        </div>
+                                                    </td>
                                                 </tr>
                                             </table>
                                         </tr>
                                     @elseif(isset($all[$i]['Object-Type']) && $all[$i]['Object-Type'] == 'Expenses')
                                         <tr class="tab">
-                                            <table style="width: 100%;">
+                                            <table style="width: 100%; table-layout: fixed;">
                                                 <tr>
-                                                    <td style="width: 30%; padding: 20px;">{{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}</td>
-                                                    <td style="width: 50%; padding: 20px;">{{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}</td>
-                                                    <td style="width: 20%;padding: 20px;text-align:right;">{{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '$0'}}</td>
+                                                    <td style="width: 30%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Type']) ? $all[$i]['Type'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 50%; padding: 10px;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Owners']) ? $all[$i]['Owners'] : '-'}}
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 20%;padding: 10px;text-align:right;">
+                                                        <div style="height: 40px;">
+                                                            {{isset($all[$i]['Amount']) ? $all[$i]['Amount'] : '$0'}}
+                                                        </div>
+                                                    </td>
                                                 </tr>
                                             </table>
                                         </tr>
