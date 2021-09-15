@@ -100,6 +100,7 @@ class BaseData {
         ['name' => 'PurchaseEditor4'],
         ['name' => 'ApplicantEditor3'],
         ['name' => 'ApplicantEditor4'],
+        ['name' => 'EmploymentEditor1']
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.

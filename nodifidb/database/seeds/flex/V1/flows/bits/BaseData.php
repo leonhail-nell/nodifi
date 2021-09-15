@@ -476,6 +476,12 @@ class BaseData
 			'config' => 'b2c/flow-7-2-1.json',
 		],
 
+		// OL Short Flows
+		[
+			'slug' => 'flow-8-2',
+			'description' => "B2C flow 8 for OL short flows",
+			'config' => 'b2c/flow-8-2.json',
+		],
 	];
 
 	public static function flows()
