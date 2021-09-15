@@ -48,6 +48,7 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
         foreach ($b2cUsers as $b2cUser) {
             if ($b2cUser->organisation()->exists()) {
                 $b2cUser->organisation_id = null;
+                $b2cUser->save();
             } else {
                 continue;
             }
