@@ -944,7 +944,7 @@
                                 },
                                 {
                                     "component":{
-                                        "name":"QuoteResult2"
+                                        "name":"QuoteResult5"
                                     },
                                     "subscriptions":[
                                         "Stepable"
