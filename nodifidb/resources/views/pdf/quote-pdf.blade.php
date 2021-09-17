@@ -120,7 +120,7 @@
                             {{$lender['actual-payment']['term-in-months']}} months
                         </td>
                         <td class="lender-data" style="width: 12%;">
-                            {{$lender['actual-payment']['customer-rate']}}%
+                            {{number_format($lender['actual-payment']['customer-rate'], 2)}}%
                         </td>
                         <td class="lender-data" style="width: 12%;">
                             ${{number_format($lender['actual-payment']['balloon'], 2)}}
