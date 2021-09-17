@@ -118,7 +118,7 @@
                         }
                     ]
                 },
-                "icon": "mdi-file-chart-outline",
+                "icon": null,
                 "name": "Describe your credit history?"
             },
             {
@@ -214,7 +214,7 @@
                         }
                     ]
                 },
-                "icon": "mdi-car-hatchback",
+                "icon": null,
                 "name": "Describe your living arrangements"
             },
             {
@@ -269,7 +269,7 @@
                                                 "options" : [
                                                     {
                                                         "text" : "I work full-time",
-                                                        "value" : "Full-time"
+                                                        "value" : "Full-Time"
                                                     },
                                                     {
                                                         "text" : "I work part-time",
@@ -314,7 +314,7 @@
                         }
                     ]
                 },
-                "icon": "mdi-car-hatchback",
+                "icon": null,
                 "name": "What is your employment situation?"
             },
             {
@@ -406,7 +406,7 @@
                         }
                     ]
                 },
-                "icon": "mdi-car-hatchback",
+                "icon": null,
                 "states": {
                     "included": {
                         "methods": [
@@ -525,7 +525,7 @@
                         }
                     ]
                 },
-                "icon": "mdi-car-hatchback",
+                "icon": null,
                 "states": {
                     "included": {
                         "methods": [
@@ -640,7 +640,7 @@
                         }
                     ]
                 },
-                "icon": "mdi-car-hatchback",
+                "icon": null,
                 "states": {
                     "included": {
                         "methods": [
@@ -782,7 +782,7 @@
                         ]
                     }
                 },
-                "icon": "mdi-car-hatchback",
+                "icon": null,
                 "name": "What is your employment situation?"
             },
             {
@@ -878,7 +878,7 @@
                         }
                     ]
                 },
-                "icon": "mdi-car-hatchback",
+                "icon": null,
                 "states": {
                     "included": {
                         "methods": [
@@ -913,7 +913,13 @@
                             "name": "Header",
                             "blocks": [
                                 {
-                                    "settings": [],
+                                    "settings": [
+                                        {
+                                            "name":"showRequestACallBack",
+                                            "value":"1",
+                                            "context":"component"
+                                        }
+                                    ],
                                     "component": {
                                         "name": "Header2"
                                     },
@@ -935,13 +941,6 @@
                         {
                             "name":"Page",
                             "blocks":[
-                                {
-                                    "component":{
-                                        "name":"StepHeader2"
-                                    },
-                                    "subscriptions":[],
-                                    "settings":[]
-                                },
                                 {
                                     "component":{
                                         "name":"QuoteResult5"
@@ -971,8 +970,56 @@
                         }
                     ]
                 },
-                "icon": "mdi-comment-quote-outline",
+                "icon": null,
                 "name": "Quote"
+            },
+            {
+                "name": "Apply",
+                "layout": {
+                    "spaces": [
+                        {
+                            "blocks": [
+                                {
+                                    "component": {
+                                        "name": "Header2"
+                                    },
+                                    "settings": [],
+                                    "subscriptions": []
+                                }
+                            ],
+                            "name": "Header"
+                        },
+                        {
+                            "blocks": [
+                                {
+                                    "component": {
+                                        "name": "Footer1"
+                                    },
+                                    "settings": [],
+                                    "subscriptions": []
+                                }
+                            ],
+                            "name": "Footer"
+                        },
+                        {
+                            "blocks": [
+                                {
+                                    "component": {
+                                        "name": "CallToAction3"
+                                    },
+                                    "settings": [],
+                                    "subscriptions": [
+                                        "Stepable"
+                                    ]
+                                }
+                            ],
+                            "name": "Page"
+                        }
+                    ],
+                    "name": "FullWidth1"
+                },
+                "can-bypass": 0,
+                "icon": "mdi-check-decagram"
             }
         ],
         "redirect": {
