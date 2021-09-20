@@ -88,8 +88,8 @@
 				         <td><span class="filter-example-description">Filters for applications that are related to users id 11</span></td>
 				      </tr>
 					  <tr>
-				         <td><span class="filter-example-request"><code>applications?filter[]=[creator=22]</code></span></td>
-				         <td><span class="filter-example-description">Filters for applications who's creator is users id 22. Note that <code>creator</code> is the name of the relationship on the <code>applications</code> resource, as opposed to being the related resource name <code>users</code></span></td>
+				         <td><span class="filter-example-request"><code>applications?filter[]=[owner=22]</code></span></td>
+				         <td><span class="filter-example-description">Filters for applications who's owner is users id 22. Note that <code>owner</code> is the name of the relationship on the <code>applications</code> resource, as opposed to being the related resource name <code>users</code></span></td>
 				      </tr>
 					  <tr>
 				         <td><span class="filter-example-request"><code>assets?filter[]=[application=88,application=99]</code></span></td>

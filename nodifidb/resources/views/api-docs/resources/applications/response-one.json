@@ -180,7 +180,7 @@
                     }
                 ]
             },
-            "creator": {
+            "owner": {
                 "data": {
                     "type": "users",
                     "id": "1"

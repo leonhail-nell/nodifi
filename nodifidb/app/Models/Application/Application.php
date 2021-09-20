@@ -45,7 +45,7 @@ class Application extends Model
         'id'=>'integer',
         'guid'=>'string',
         'group_id' => 'integer',
-        'created_by_user_id'=>'integer',
+        'owner_user_id'=>'integer',
         'meta_data' => 'string',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
@@ -69,7 +69,7 @@ class Application extends Model
     public function getRelated()
     {
         return [
-            'creator'        => null,
+            'owner'        => null,
             'users'          => null,
             'loan'           => null,
             'box'            => null,
@@ -120,9 +120,9 @@ class Application extends Model
      */
 
 
-    public function creator()
+    public function owner()
     {
-        return $this->belongsTo('\App\User', 'created_by_user_id', 'id');
+        return $this->belongsTo('\App\User', 'owner_user_id', 'id');
     }
 
     public function users()
@@ -665,7 +665,7 @@ class Application extends Model
 
     // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-5871
     public function isGuest() {
-        return $this->creator()->doesntExist();
+        return $this->owner()->doesntExist();
     }
 
     public function accessible($action)
@@ -707,12 +707,12 @@ class Application extends Model
 
             if ($authUser->hasPermission($action, $resource, 'own'))
             {
-                $creatorAndUsers = array_merge(
-                    $this->creator()->pluck('id')->toArray(),
+                $ownerAndUsers = array_merge(
+                    $this->owner()->pluck('id')->toArray(),
                     $this->users()->pluck('id')->toArray()
                 );
 
-                if (in_array($authUser->id, $creatorAndUsers)) {
+                if (in_array($authUser->id, $ownerAndUsers)) {
                     $accessible = true;
                 }
             }
@@ -788,7 +788,7 @@ class Application extends Model
 
         if ($user->canRead('own', self::TYPE))
         {
-            $records = $records->merge(self::whereHas('creator', function($query) use ($user) {
+            $records = $records->merge(self::whereHas('owner', function($query) use ($user) {
                 $query->where('id', $user->id);
             })->get());
 
