@@ -7,6 +7,7 @@ use App\Events\User\Saved;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Collection;
 use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
@@ -63,7 +64,6 @@ class User extends Authenticatable
 
     //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
     protected $dispatchesEvents = [
-        'created' => Registered::class,
         'saved'   => Saved::class,
     ];
 
@@ -115,29 +115,6 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Role');
     }
 
-    public function hasRoles(Array $roles) {
-        return $this->roles()->whereIn('id', $roles)->exists();
-    }
-
-    public function hasPermission($actions, $resources, $levels = null)
-    {
-        $filter = function ($query) use ($actions, $resources, $levels)
-        {
-            $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
-
-            $query->whereIn('id', $ids);
-        };
-
-        $hasPermission = $this->roles()->whereHas('permissions', $filter)->exists();
-        $hasBasePermission = Resources::hasBasePermissions($actions, $resources, $levels);
-
-        return $hasPermission || $hasBasePermission;
-    }
-
-    public function canRead($level, $resource) {
-        return $this->hasPermission('read', $resource, $level);
-    }
-
     public function groups()
     {
         return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
@@ -163,13 +140,6 @@ class User extends Authenticatable
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
-    public function hasRole($names)
-    {
-        $names = is_array($names) ? $names : array($names);
-
-        return $this->roles()->whereIn('name', $names)->exists();
-    }
-
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
@@ -190,38 +160,59 @@ class User extends Authenticatable
         return 'users.forgotPassword';
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    public function hasRole($names) {
+        $names = is_array($names) ? $names : array($names);
+
+        return $this->roles()->where('active', 1)->whereIn('name', $names)->exists();
+    }
+
+    public function hasRoles(Array $roles) {
+        return $this->roles()->where('active', 1)->whereIn('id', $roles)->exists();
+    }
+
+    public function hasPermission($actions, $resources, $levels = null)
     {
-        if (is_null($authUser)) {
+        $filter = function ($query) use ($actions, $resources, $levels)
+        {
+            $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
 
-            if ($hasBasePermission('read')) {
-                /**
-                 * note:
-                 * * if ever in the future we'll allow the base role to have access to the users resource
-                 * * add that filter here
-                 */
-            } else {
-                /**
-                 * note:
-                 * * because this filterToLevel is also called upon resource creation (e.g. application has a relationship with users),
-                 * * we need to allow it temporarily, we do this by querying an unknown record
-                 */
-                return $query->where('id', -1);
-            }
+            $query->whereIn('id', $ids);
+        };
+
+        $hasPermission = $this->roles()->where('active', 1)->whereHas('permissions', $filter)->exists();
+        $hasBasePermission = Resources::hasBasePermissions($actions, $resources, $levels);
+
+        return $hasPermission || $hasBasePermission;
+    }
+
+    public function canRead($level, $resource) {
+        return $this->hasPermission('read', $resource, $level);
+    }
+
+    public static function allAccessible($user): Collection
+    {
+        $records = collect([]);
+
+        if (is_null($user)) return $records;
+
+        if ($user->canRead('organisation', self::TYPE)) {
+
+            $org = $user->organisation;
+
+            $records = $records->merge($org->users()->get());
         }
 
-        if ($authUser->canRead('organisation', self::TYPE)) {
-            // todo $query;
+        if ($user->canRead('own', self::TYPE)) {
+            $records = $records->merge([$user]);
         }
 
-        else if ($authUser->canRead('group', self::TYPE)) {
-            // todo $query;
-        }
+        return $records;
+    }
 
-        else if ($authUser->canRead('own', self::TYPE)) {
-            $query->where('id', $authUser->id);
-        }
+    public function scopeOfGroups($query, $groups) {
 
-        return $query;
+        return $query->whereHas('groups', function($query) use ($groups) {
+            $query->whereIn('id', $groups);
+        });
     }
 }

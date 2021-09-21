@@ -2,11 +2,11 @@
 
 namespace App\JsonApi\V1\People;
 
-use App\JsonApi\V1\BaseAdapter;
+use App\JsonApi\V1\FamAdapter;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EquifaxService;
 
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'people';
 

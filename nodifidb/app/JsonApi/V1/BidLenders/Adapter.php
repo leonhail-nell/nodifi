@@ -3,19 +3,13 @@
 namespace App\JsonApi\V1\BidLenders;
 
 use App\JsonApi\V1\FamAdapter;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
 class Adapter extends FamAdapter
 {
-    protected $resourceType = 'bid-lenders';
-    protected $appRelationship = 'bid';
+    protected $resourceType  = 'bid-lenders';
+    protected $hasAppThrough = 'bid';
 
     // RELATIONSHIPS
-
-    // protected function application()
-    // {
-    //     return $this->belongsTo();
-    // }
 
     protected function bid()
     {

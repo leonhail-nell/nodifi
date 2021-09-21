@@ -14,7 +14,7 @@ class Schema extends BaseSchema
             'blocks'   => array(),
             'flow'     => array(),
             'layout'   => array(),
-            'statuses' => array(),
+            'statuses' => 'exclude',
         ]);
     }
 }

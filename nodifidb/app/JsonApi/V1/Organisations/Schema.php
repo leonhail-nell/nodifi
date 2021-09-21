@@ -2,7 +2,6 @@
 
 namespace App\JsonApi\V1\Organisations;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseSchema;
 
 class Schema extends BaseSchema
@@ -13,6 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'themes' => 'exclude',
+            'groups' => 'exclude',
             'users'  => 'exclude',
             'user-setting' => array(),
         ]);

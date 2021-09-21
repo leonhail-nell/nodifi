@@ -33,7 +33,8 @@ class Organisation extends Model
         return [
             'themes'      => null,
             'users'       => null,
-            'userSetting' => 'user-setting'
+            'userSetting' => 'user-setting',
+            'groups'      => 'groups',
         ];
     }
 
@@ -50,6 +51,16 @@ class Organisation extends Model
     public function userSetting()
     {
         return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
+    }
+
+    public function groups()
+    {
+        return $this->hasMany('\App\Models\Application\Group');
+    }
+
+    public function applications()
+    {
+        return $this->hasManyThrough(Application::class, Group::class);
     }
 
     public function getCasts()

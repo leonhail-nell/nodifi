@@ -22,4 +22,9 @@ class Adapter extends BaseAdapter
     {
         return $this->hasOne();
     }
+
+    protected function groups()
+    {
+        return $this->hasMany();
+    }
 }

@@ -18,29 +18,29 @@ class UsersTableSeeder extends UserSeeder
 			 * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
 			 * * Roles that are here replace the existing roles the user already has if the seeder is re-run
 			 */
-			 
-			
+
+
 
 	        return array(
-		        
-		        // ON PRODUCTION !!! - we will only ever seed the 1 admin user. 
-		        
+
+		        // ON PRODUCTION !!! - we will only ever seed the 1 admin user.
+
 		        // We will then use that user to add other uses via the API (either via Postman or integration)
-		        
+
 		        // This will create the admin (dave) user with a random password that we'll never know.
-		        
+
 		        // Once seeded, we can use tha password reset API endpoints to set the password outside of the codebase.
-		        
+
 		        // Note: Reseeding will not reset the password (this is intended behaviour).
 
 				// dave
-			
+
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'dave',
 					'email'    			=> 'dave.longbottom@positivegroup.com.au',
-					'password' 			=> TenantUserHelpers::randomPassword(), 
+					'password' 			=> TenantUserHelpers::randomPassword(),
 					'roles'				=> ['5-1', '1-1'], // admin
 					'user_settings'		=> [
 						'bid' => 0,
@@ -48,7 +48,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 	        );
-				
+
 
         } else {
 
@@ -61,7 +61,7 @@ class UsersTableSeeder extends UserSeeder
 	        return array(
 
 				// nodifi data admin user (for making calls to this API from the codebase)
-				
+
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
@@ -74,9 +74,9 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				// jitterbit admin user
-				
+
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
@@ -91,7 +91,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				// salesforce admin user
-				
+
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
@@ -106,7 +106,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				// pink panda registered user
-				
+
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
@@ -121,7 +121,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				// internal admin users (for our developers)
-				
+
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
@@ -147,7 +147,7 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
@@ -160,9 +160,9 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				// test users to test user roles and permissions
-				
+
 				[
 					'organisation_id'   => '1',
 					'active'			=> '1',
@@ -235,7 +235,7 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 		        // test users 1 - 10
 
 				[
@@ -608,7 +608,6 @@ class UsersTableSeeder extends UserSeeder
 				// test users 31 - 35
 
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user31',
 					'email'    			=> 'nodifi.user31@nodifi.com.au',
@@ -620,7 +619,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user32',
 					'email'    			=> 'nodifi.user32@nodifi.com.au',
@@ -632,7 +630,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user33',
 					'email'    			=> 'nodifi.user33@nodifi.com.au',
@@ -644,7 +641,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user34',
 					'email'    			=> 'nodifi.user34@nodifi.com.au',
@@ -656,7 +652,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user35',
 					'email'    			=> 'nodifi.user35@nodifi.com.au',
@@ -706,9 +701,9 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				// motorscout
-				
+
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
@@ -716,6 +711,172 @@ class UsersTableSeeder extends UserSeeder
 					'email'    			=> 'motorscout.user1@nodifi.com.au',
 					'password' 			=> '1]2T;2qk2Q,Y',
 					'roles'				=> ['5-1'],
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// Org roles (manager & viewer)
+
+				[
+					'organisation_id'   => '1',
+					'active'			=> '1',
+					'username' 			=> 'org_app_manager',
+					'email'    			=> 'app_manager@org.com',
+					'password' 			=> 'QczKg@WRWf55',
+					'roles'    			=> ['3-1', '5-1'], // org app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '1',
+					'active'			=> '1',
+					'username' 			=> 'org_app_viewer',
+					'email'    			=> 'app_viewer@org.com',
+					'password' 			=> 'dYSxA&3judK4',
+					'roles'    			=> ['3-2', '5-1'], // org app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '2',
+					'active'			=> '1',
+					'username' 			=> 'org2_app_manager',
+					'email'    			=> 'app_manager@org2.com',
+					'password' 			=> 'vYS4T#5KB^WS',
+					'roles'    			=> ['3-1', '5-1'], // org app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '2',
+					'active'			=> '1',
+					'username' 			=> 'org2_app_viewer',
+					'email'    			=> 'app_viewer@org2.com',
+					'password' 			=> '89v%g*8QjYU*',
+					'roles'    			=> ['3-2', '5-1'], // org app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '3',
+					'active'			=> '1',
+					'username' 			=> 'org3_app_manager',
+					'email'    			=> 'app_manager@org3.com',
+					'password' 			=> 'y&CBA3wxZXtg',
+					'roles'    			=> ['3-1', '5-1'], // org app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '3',
+					'active'			=> '1',
+					'username' 			=> 'org3_app_viewer',
+					'email'    			=> 'app_viewer@org3.com',
+					'password' 			=> 'Lk*vaFB22TRD',
+					'roles'    			=> ['3-2', '5-1'], // org app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// Group roles (manager & viewer)
+
+				[
+					'organisation_id'   => '1',
+					'groups'			=> ['1'],
+					'active'			=> '1',
+					'username' 			=> 'group1_app_manager',
+					'email'    			=> 'app_manager@group1.com',
+					'password' 			=> '7x#R9%S#jpiL',
+					'roles'    			=> ['4-1', '5-1'], // group app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '1',
+					'groups'			=> ['1'],
+					'active'			=> '1',
+					'username' 			=> 'group1_app_viewer',
+					'email'    			=> 'app_viewer@group1.com',
+					'password' 			=> 'UpEHJ3%Ym8*9',
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '2',
+					'groups'			=> ['2'],
+					'active'			=> '1',
+					'username' 			=> 'group2_app_manager',
+					'email'    			=> 'app_manager@group2.com',
+					'password' 			=> 'AmA$CvRp52c5',
+					'roles'    			=> ['4-1', '5-1'], // group app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '2',
+					'groups'			=> ['2'],
+					'active'			=> '1',
+					'username' 			=> 'group2_app_viewer',
+					'email'    			=> 'app_viewer@group2.com',
+					'password' 			=> 'Q&Som9oiCmPR',
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '3',
+					'groups'			=> ['3'],
+					'active'			=> '1',
+					'username' 			=> 'group3_app_manager',
+					'email'    			=> 'app_manager@group3.com',
+					'password' 			=> 'ZLPSoxSv4*k#',
+					'roles'    			=> ['4-1', '5-1'], // group app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => '3',
+					'groups'			=> ['3'],
+					'active'			=> '1',
+					'username' 			=> 'group3_app_viewer',
+					'email'    			=> 'app_viewer@group3.com',
+					'password' 			=> 'VS3SSWosBe@w',
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,
