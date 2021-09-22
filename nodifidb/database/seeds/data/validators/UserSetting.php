@@ -25,5 +25,65 @@ return array(
         'data' => [
             'validation' => 'b2cUserShouldNotHaveOrgAndOrgs',
         ],
-    ]
+    ],
+    [
+        "id" => "3",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-3", // noc1_ui_new_app_owner_select
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "integer"
+        ]
+    ],
+    [
+        "id" => "4",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-4", // noc1_ui_new_app_owner_select_me
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "integer"
+        ]
+    ],
+    [
+        "id" => "5",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-5", // noc1_ui_my_apps_user_filter
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "integer"
+        ]
+    ],
+    [
+        "id" => "6",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-6", // attach_to_users_on_applications_created
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "integer"
+        ]
+    ],
+    [
+        "id" => "7",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-7", // attach_to_users_on_applications_updated
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "integer"
+        ]
+    ],
 );

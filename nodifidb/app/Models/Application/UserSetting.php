@@ -13,7 +13,12 @@ class UserSetting extends Model
         'settingable_type',
         'bid',
         'b2b',
-        'locked_rate'
+        'locked_rate',
+        'noc1_ui_new_app_owner_select',
+        'noc1_ui_new_app_owner_select_me',
+        'noc1_ui_my_apps_user_filter',
+        'attach_to_users_on_applications_created',
+        'attach_to_users_on_applications_updated',
     ];
 
     /**
@@ -27,7 +32,12 @@ class UserSetting extends Model
         'settingable_type'                 => 'string',
         'bid'                              => 'integer',
         'b2b'                              => 'integer',
-        'locked_rate'                      => 'integer'
+        'locked_rate'                      => 'integer',
+        'noc1_ui_new_app_owner_select'            => 'integer',
+        'noc1_ui_new_app_owner_select_me'         => 'integer',
+        'noc1_ui_my_apps_user_filter'             => 'integer',
+        'attach_to_users_on_applications_created' => 'integer',
+        'attach_to_users_on_applications_updated' => 'integer',
     ];
 
     /**
