@@ -211,7 +211,7 @@ class RolesTableSeeder extends Seeder
 
     private function tenant($type = '') {
 
-        $userPermissions = $this->ids($this->permissions::search(['read', 'update'], 'all', 'users'));
+        $userPermissions = $this->ids($this->permissions::search('read', 'all', 'users'));
 
         return array_merge($this->higherPermissions($type, 'all'), $userPermissions);
     }
