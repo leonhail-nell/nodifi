@@ -26,6 +26,16 @@ class UpdateFieldsForFlex6216 extends Migration
             $table->tinyInteger('attach_to_users_on_applications_created')->default(0)->after('noc1_ui_my_apps_user_filter');
             $table->tinyInteger('attach_to_users_on_applications_updated')->default(0)->after('attach_to_users_on_applications_created');
         });
+
+        // FLEX1-6278
+        Schema::create('user_preferences', function(Blueprint $table) {
+            $table->increments('id');
+            $table->unsignedInteger('user_id')->nullable();
+            $table->unsignedInteger('active_group_id')->nullable();
+
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->foreign('active_group_id')->references('id')->on('groups');
+        });
     }
 
     /**
@@ -50,5 +60,11 @@ class UpdateFieldsForFlex6216 extends Migration
                 'attach_to_users_on_applications_updated'
             ]);
         });
+
+        // FLEX1-6278
+        Schema::table('user_preferences', function(Blueprint $table) {
+            $table->dropForeign(['user_id', 'active_group_id']);
+        });
+        Schema::dropIfExists('user_preferences');
     }
 }
