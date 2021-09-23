@@ -11,22 +11,11 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        // dd(Part::find($resource->id)->parent);
         return $this->formatRelationships($resource, [
             'application' => array(),
             'kind'        => array(),
-            'parent' => [
-                self::DATA => function () use ($resource) {
-                    // NOTE: This will depend to Laravel instead of JSON API Package because in the package, if its morphTo relationship, the data will be placed to $resource attribute with "able" suffix.
-                    return (Part::find($resource->id)->parent) ? $resource->parent()->first() : null;
-                },
-            ],
-            'child' => [
-                self::DATA => function () use ($resource) {
-                    // NOTE: This will depend to Laravel instead of JSON API Package because in the package, if its morphTo relationship, the data will be placed to its $resource attribute with "able" suffix.
-                    return (Part::find($resource->id)->child) ? $resource->child()->first() : null;
-                },
-            ],
+            'parent'      => array(),
+            'child'       => array(),
             'validations' => 'exclude',
         ]);
     }

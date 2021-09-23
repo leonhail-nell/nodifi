@@ -23,10 +23,6 @@ class ApplicationsController extends JsonApiController
         parent::updated($application, $request);
 
         Service::runMany([
-            new CalculateService([
-                'resource' => 'applications',
-                'record'   => $application,
-            ]),
             new QuoteService([
                 'resource' => 'applications',
                 'record'   => $application,

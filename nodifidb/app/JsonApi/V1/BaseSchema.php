@@ -2,9 +2,9 @@
 
 namespace App\JsonApi\V1;
 
+use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use Neomerx\JsonApi\Schema\SchemaProvider;
 use App\Http\Helpers\JsonApi\SchemaHelpers as Helper;
-use Illuminate\Support\Facades\URL;
 
 abstract class BaseSchema extends SchemaProvider
 {
@@ -64,16 +64,21 @@ abstract class BaseSchema extends SchemaProvider
                 // * Add links
                 $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $config['show_related'];
                 $data[self::SHOW_SELF]    = $data[self::SHOW_SELF]    ?? $config['show_self'];
-                $data[self::DATA]         = $data[self::DATA]         ?? function () use ($resource, $alias, $data) {
 
-                    $_relationship = $data['relationship'] ?? str_replace('-', '', lcfirst(ucwords($alias, '-')));
+                $filter = new RelationshipAuthFilter($this->resourceType, $resource, $alias, $data['relationship'] ?? null);
+                $records = $filter->run();
 
-                    if ( !method_exists(get_class($resource), $_relationship) ) {
-                        abort(500, "Relationship does not exist [$_relationship]. Check resource schema.");
-                    }
-
-                    return $resource->$_relationship;
+                $data[self::DATA] = function () use ($records) {
+                    return $records;
                 };
+
+                if ($filter->isFiltered()) {
+                    $data[self::META] = function () {
+                        return [
+                            "data-filtered-by-auth" => 1,
+                        ];
+                    };
+                }
             }
         }
 

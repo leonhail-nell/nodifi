@@ -86,8 +86,6 @@ class InviteApplicantService extends Service
                 'email' => $email,
                 'active' => 1,
             ]);
-
-            $user->organisation()->associate($organistion)->save();
         }
 
         return $user;

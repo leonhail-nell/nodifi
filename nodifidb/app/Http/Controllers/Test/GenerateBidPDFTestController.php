@@ -349,13 +349,13 @@ class GenerateBidPDFTestController extends Controller
         ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
         return $pdf->setPaper('a4')->stream("test.pdf"); //for testing purpose
 
-        //return view('pdf.app-pdf', compact('pdfData'));
+        //return view('pdf.application-pdf', compact('pdfData'));
     }
 
 
   private function createDummyData()
   {
-    $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\quote_dummy.json' : self::CONFIG_PATH_LINUX . '/quote_dummy.json';
+    $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\quote_dummy.json' : self::CONFIG_PATH_LINUX . '/application_pdf.json';
     $dummyPath = base_path($path);
     // $dummyData = include($dummyPath); //* uncomment this if you want to test the app pdf
 

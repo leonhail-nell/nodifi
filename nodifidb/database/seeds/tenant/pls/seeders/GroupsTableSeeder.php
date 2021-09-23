@@ -14,6 +14,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'name'               => 'Leads',
                 'slug'               => 'leads',
                 'themes'             => [1],
+                'organisation_id'    => 1,
             ],
         );
     }

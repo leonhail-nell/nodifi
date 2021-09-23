@@ -43,12 +43,16 @@ class QuoteController extends NodifiApiController
         * ProxyHelper line 237 & 251
         */
         
-        $flow_statuses = $application->flowStatuses->first();
-        $flow = $flow_statuses->flow;
         $is_unbounce = false;
-        if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
-
-            $is_unbounce = true;
+        
+        $flow_statuses = $application->flowStatuses->first();
+        
+        if ($flow_statuses) {
+	        $flow = $flow_statuses->flow;
+	        if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
+	
+	            $is_unbounce = true;
+	        }
         }
 
         foreach ($map_columns as $key => $data) {

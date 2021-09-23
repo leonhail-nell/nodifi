@@ -26,6 +26,8 @@ class AuthToken
 
         $passportToken = $this->getPassportToken($bearerToken);
 
+        if (is_null($passportToken)) return $next($request);
+
         $passportClient = $passportToken->client()->first();
 
         setMiddlewareData(self::class, $passportClient->id ?? null, 'auth.client');

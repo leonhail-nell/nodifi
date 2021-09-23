@@ -22,7 +22,7 @@ class GuestAppValidation
     {
         list($resourceType, $id) = parseUrl($request);
 
-        if ($this->userHasPermissions($request, $resourceType)) return $next($request);
+        if ($this->userHasPermissions($request, $resourceType, $id)) return $next($request);
 
         $resource = Resources::getClass($resourceType);
 
@@ -56,7 +56,6 @@ class GuestAppValidation
             }
         }
 
-
         return $next($request);
     }
 
@@ -73,7 +72,7 @@ class GuestAppValidation
         $applicationId = $data['relationships']['application']['data']['id'];
         $application = Resources::getClass('applications')::find($applicationId);
 
-        if ($application) $this->validateAppGuid($application, $request);
+        if ($application) $this->validateAppGuid($application);
     }
 
     // * Supposed to be used to check related resource (that isn't an application). But can't relate a resource already related to an app
@@ -118,7 +117,7 @@ class GuestAppValidation
     //     }
     // }
 
-    private function userHasPermissions($request, $resourceType) {
+    private function userHasPermissions($request, $resourceType, $id) {
 
         try
         {
@@ -130,38 +129,58 @@ class GuestAppValidation
 
             if (is_null($action)) abort(400, "Undefined HTTP Method [$action]");
 
+            $resource = Resources::getClass($resourceType)::find($id);
+
+            $_getApp = function() use ($resource) {
+                return $resource && method_exists($resource, 'application') ? $resource->application : null;
+            };
+
+            $app = ($resourceType == 'applications') ? $resource : $_getApp();
+
+            if ( is_null($app) ) return true;
+
             if ($user->hasPermission($action, $resourceType, 'all')) return true;
+
+            if ($user->hasPermission($action, $resourceType, 'organisation')) {
+
+                $appGroup = $app->group()->first();
+
+                if ( $appGroup->organisation && ($appGroup->organisation->id === $user->organisation->id) ) {
+                    return true;
+                }
+            }
+
+            if ($user->hasPermission($action, $resourceType, 'group')) {
+
+                $appGroup = $app->group()->first();
+
+                if ( $user->groups()->where('id', $appGroup->id)->exists() ) {
+                    return true;
+                }
+            }
         }
         catch (\Throwable $th) {
             //throw $th;
         }
     }
 
-    private function validateAppGuid($app, $request)
+    private function validateAppGuid($app)
     {
         if ($app->exists() && $app->isGuest())
         {
-            if ($request->missing('key')) {
+            if (is_null(getMiddlewareData('StoreKeys', 'keys'))) {
                 abort(403, 'Key is required for access.');
             }
 
-            $guid = $this->getGuid($request);
+            $guids = getMiddlewareData('StoreKeys', 'keys.guids');
 
-            if ($app->guid !== $guid) {
+            if (empty($guids)) {
+                abort(400, 'Key needs to have GUID property.');
+            }
+
+            if ( count($guids) === 1 && !in_array($app->guid, $guids) ) {
                 abort(403, "Key is incorrect for this/related application.");
             }
         }
-    }
-
-    private function getGuid($request)
-    {
-        $data = $request->input('key');
-        $guid = $data['guid'] ?? null;
-
-        if (is_null($guid)) abort(400, 'Key needs to have GUID property.');
-
-        setMiddlewareData(self::class, explode(',', $guid));
-
-        return $guid;
     }
 }

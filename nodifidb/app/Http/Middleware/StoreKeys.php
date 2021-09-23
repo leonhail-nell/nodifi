@@ -4,8 +4,9 @@ namespace App\Http\Middleware;
 
 use Closure;
 
-class BypassChecker
+class StoreKeys
 {
+    private $keys;
     /**
      * Handle an incoming request.
      *
@@ -15,9 +16,13 @@ class BypassChecker
      */
     public function handle($request, Closure $next)
     {
-        config([
-            'auth.bypass' => $request->exists('bypass')
-        ]);
+        $this->keys = $request->input('key');
+
+        setMiddlewareData(self::class, $this->keys, 'keys');
+
+        $guids = $this->keys['guid'] ?? null;
+
+        setMiddlewareData(self::class, array_filter(explode(',', $guids)), 'keys.guids');
 
         return $next($request);
     }

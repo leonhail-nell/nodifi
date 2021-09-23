@@ -12,6 +12,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'active-theme' => array(),
+            'organisation' => array(),
             'users'        => 'exclude',
             'applications' => 'exclude',
             'themes'       => 'exclude',

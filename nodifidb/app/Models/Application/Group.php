@@ -27,6 +27,7 @@ class Group extends Model
         'id'              => 'integer',
         'name'            => 'string',
         'slug'            => 'string',
+        'organisation_id' => 'integer',
         'active_theme_id' => 'integer',
         'created_at'      => 'datetime',
         'updated_at'      => 'datetime',
@@ -52,7 +53,8 @@ class Group extends Model
             'applications' => null,
             // 'creator'      => null,
             'themes'       => null,
-            'activeTheme'  => 'active-theme'
+            'activeTheme'  => 'active-theme',
+            'organisation' => null,
         ];
     }
 
@@ -84,6 +86,11 @@ class Group extends Model
     public function activeTheme()
     {
         return $this->belongsTo('\App\Models\Application\Theme');
+    }
+
+    public function organisation()
+    {
+        return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
     public static function foreignKeyName()
