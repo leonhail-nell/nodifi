@@ -20,4 +20,37 @@ return array(
             ]
         ]
     ],
+    [
+        'id'        => '2',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'ApplicationStrictRules',
+        'data' => [
+            'validation' => 'validateOwner',
+        ],
+    ],
+    [
+        'id'        => '3',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'ApplicationStrictRules',
+        'data' => [
+            'validation' => 'validateUsers',
+        ],
+    ],
+    [
+        'id'        => '4',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'ApplicationStrictRules',
+        'data' => [
+            'validation' => 'validateGroup',
+        ],
+    ],
 );

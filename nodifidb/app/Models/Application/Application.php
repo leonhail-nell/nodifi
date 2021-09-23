@@ -817,6 +817,11 @@ class Application extends Model
         return 'applications.created';
     }
 
+    public static function updatedEvent()
+    {
+        return 'applications.updated';
+    }
+
     public function getChannel()
     {
         $domain = tenant()->domains;
