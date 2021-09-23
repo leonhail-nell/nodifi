@@ -195,15 +195,21 @@ class User extends Authenticatable
 
         if (is_null($user)) return $records;
 
-        if ($user->canRead('organisation', self::TYPE)) {
-
-            $org = $user->organisation;
-
-            $records = $records->merge($org->users()->get());
+        if ($user->canRead('all', self::TYPE)) {
+            $records = $records->merge(self::all());
         }
+        else {
 
-        if ($user->canRead('own', self::TYPE)) {
-            $records = $records->merge([$user]);
+            if ($user->canRead('organisation', self::TYPE)) {
+
+                $org = $user->organisation;
+
+                $records = $records->merge($org->users()->get());
+            }
+
+            if ($user->canRead('own', self::TYPE)) {
+                $records = $records->merge([$user]);
+            }
         }
 
         return $records;

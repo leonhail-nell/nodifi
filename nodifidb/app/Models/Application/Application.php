@@ -765,6 +765,8 @@ class Application extends Model
 
         if ( is_null($user) ) return $records;
 
+        if ($user->canRead('all', self::TYPE)) return $records->merge(self::all());
+
         $groups = [];
 
         if ($user->canRead('organisation', self::TYPE)) {
