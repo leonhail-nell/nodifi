@@ -23,8 +23,9 @@ class EventLogController extends Controller
 
         switch ($eventName) {
 
-            case Application::createdEvent():
-            case Application::inviteEvent():
+            case Application::EVENTS['created']:
+            case Application::EVENTS['invite']:
+            case Application::EVENTS['clone']:
             case Bid::generatedPdfEvent():
 
                 $this->store([ 'application' => $event->application ]);
