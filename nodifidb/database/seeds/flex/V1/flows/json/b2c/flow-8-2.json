@@ -261,106 +261,6 @@
                                             "name": "dynamicSettings",
                                             "value": {
                                                 "record" : {
-                                                    "keyword" : "primary-applicant-current-income"
-                                                },
-                                                "attribute" : "employment-job-status",
-                                                "ui" : "radio",
-                                                "ui-view" : "list",
-                                                "options" : [
-                                                    {
-                                                        "text" : "I work full-time",
-                                                        "value" : "Full-Time"
-                                                    },
-                                                    {
-                                                        "text" : "I work part-time",
-                                                        "value" : "Part-Time"
-                                                    },
-                                                    {
-                                                        "text" : "I am self-employed",
-                                                        "value" : "Casual"
-                                                    },
-                                                    {
-                                                        "text" : "Other",
-                                                        "value" : "Other Income"
-                                                    }
-                                                ]
-                                            },
-                                            "context": "component"
-                                        }
-                                    ],
-                                    "component": {
-                                        "name": "DynamicField1"
-                                    },
-                                    "subscriptions": [
-                                        "Stepable"
-                                    ]
-                                },
-                                {
-                                    "settings": [
-                                        {
-                                            "name": "hideNextButton",
-                                            "value": "1",
-                                            "context": "component"
-                                        }
-                                    ],
-                                    "component": {
-                                        "name": "StepIncrementer2"
-                                    },
-                                    "subscriptions": [
-                                        "Navable"
-                                    ]
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "icon": null,
-                "name": "What is your employment situation?"
-            },
-            {
-                "can-bypass": 0,
-                "layout": {
-                    "name": "FullWidth1",
-                    "spaces": [
-                        {
-                            "name": "Header",
-                            "blocks": [
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "Header2"
-                                    },
-                                    "subscriptions": []
-                                },
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "StepIndicator2"
-                                    },
-                                    "subscriptions": []
-                                }
-                            ]
-                        },
-                        {
-                            "name": "Footer",
-                            "blocks": []
-                        },
-                        {
-                            "name": "Page",
-                            "blocks": [
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "StepHeader2"
-                                    },
-                                    "subscriptions": []
-                                },
-                                {
-                                    "settings": [
-                                        {
-                                            "name": "dynamicSettings",
-                                            "value": {
-                                                "record" : {
                                                     "keyword" : "primary-applicant-current-occupancy"
                                                 },
                                                 "attribute" : "residential-situation",
@@ -373,7 +273,7 @@
                                                     },
                                                     {
                                                         "text" : "I own this property outright",
-                                                        "value":"Own Outright"
+                                                        "value" : "Own Outright"
                                                     }
                                                 ]
                                             },
@@ -476,129 +376,10 @@
                                             "name": "dynamicSettings",
                                             "value": {
                                                 "record" : {
-                                                    "keyword" : "primary-applicant-current-income"
-                                                },
-                                                "attribute" : "employment-job-status",
-                                                "ui" : "radio",
-                                                "ui-view" : "list",
-                                                "options" : [
-                                                    {
-                                                        "text" : "I am a sole-trader",
-                                                        "value" : "Self-Employed - Sole-Trader"
-                                                    },
-                                                    {
-                                                        "text" : "I own a company",
-                                                        "value":"Self-Employed - Company"
-                                                    },
-                                                    {
-                                                        "text" : "Other business structure",
-                                                        "value" : "Self-Employed - Other"
-                                                    }
-                                                ]
-                                            },
-                                            "context": "component"
-                                        }
-                                    ],
-                                    "component": {
-                                        "name": "DynamicField1"
-                                    },
-                                    "subscriptions": [
-                                        "Stepable"
-                                    ]
-                                },
-                                {
-                                    "settings": [
-                                        {
-                                            "name": "hideNextButton",
-                                            "value": "1",
-                                            "context": "component"
-                                        }
-                                    ],
-                                    "component": {
-                                        "name": "StepIncrementer2"
-                                    },
-                                    "subscriptions": [
-                                        "Navable"
-                                    ]
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "icon": null,
-                "states": {
-                    "included": {
-                        "methods": [
-                            {
-                                "name": "evaluateConditions",
-                                "arguments": {
-                                    "operator" : null,
-                                    "conditions" : [
-                                        {
-                                            "operator" : "eq",
-                                            "attribute" : "employment-job-status",
-                                            "record" : {
-                                                "keyword" : "primary-applicant-current-income"
-                                            },
-                                            "value" : "Casual"
-                                        }
-                                    ]
-                                },
-                                "side": "server"
-                            }
-                        ]
-                    }
-                },
-                "name": "What is the business structure?"
-            },
-            {
-                "can-bypass": 0,
-                "layout": {
-                    "name": "FullWidth1",
-                    "spaces": [
-                        {
-                            "name": "Header",
-                            "blocks": [
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "Header2"
-                                    },
-                                    "subscriptions": []
-                                },
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "StepIndicator2"
-                                    },
-                                    "subscriptions": []
-                                }
-                            ]
-                        },
-                        {
-                            "name": "Footer",
-                            "blocks": []
-                        },
-                        {
-                            "name": "Page",
-                            "blocks": [
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "StepHeader2"
-                                    },
-                                    "subscriptions": []
-                                },
-                                {
-                                    "settings": [
-                                        {
-                                            "name": "dynamicSettings",
-                                            "value": {
-                                                "record" : {
                                                     "keyword" : "primary-applicant-current-occupancy"
                                                 },
                                                 "attribute" : "residential-situation",
-                                                "ui": "radio",
+                                                "ui" : "radio",
                                                 "ui-view" : "grid",
                                                 "options" : [
                                                     {
@@ -607,7 +388,7 @@
                                                     },
                                                     {
                                                         "text" : "Renting privately",
-                                                        "value":"Renter - Private"
+                                                        "value" : "Renter - Private"
                                                     }
                                                 ]
                                             },
@@ -710,6 +491,344 @@
                                             "name": "dynamicSettings",
                                             "value": {
                                                 "record" : {
+                                                    "keyword" : "primary-applicant-current-occupancy"
+                                                },
+                                                "attribute" : "residential-situation",
+                                                "ui" : "radio",
+                                                "ui-view" : "list",
+                                                "options" : [
+                                                    {
+                                                        "text" : "I am a boarder",
+                                                        "value" : "Boarder"
+                                                    },
+                                                    {
+                                                        "text" : "I live with my parents",
+                                                        "value" : "Living With Parents"
+                                                    },
+                                                    {
+                                                        "text" : "My employer provides my accomodation",
+                                                        "value" : "Employer Provided"
+                                                    }
+                                                ]
+                                            },
+                                            "context": "component"
+                                        }
+                                    ],
+                                    "component": {
+                                        "name": "DynamicField1"
+                                    },
+                                    "subscriptions": [
+                                        "Stepable"
+                                    ]
+                                },
+                                {
+                                    "settings": [
+                                        {
+                                            "name": "hideNextButton",
+                                            "value": "1",
+                                            "context": "component"
+                                        }
+                                    ],
+                                    "component": {
+                                        "name": "StepIncrementer2"
+                                    },
+                                    "subscriptions": [
+                                        "Navable"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "icon": null,
+                "states": {
+                    "included": {
+                        "methods": [
+                            {
+                                "name": "evaluateConditions",
+                                "arguments": {
+                                    "operator" : null,
+                                    "conditions" : [
+                                        {
+                                            "operator" : "eq",
+                                            "attribute" : "residential-category",
+                                            "record" : {
+                                                "keyword" : "primary-applicant-current-occupancy"
+                                            },
+                                            "value" : "Other"
+                                        }
+                                    ]
+                                },
+                                "side": "server"
+                            }
+                        ]
+                    }
+                },
+                "name": "What is your living situation?"
+            },
+            {
+                "can-bypass": 0,
+                "layout": {
+                    "name": "FullWidth1",
+                    "spaces": [
+                        {
+                            "name": "Header",
+                            "blocks": [
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "Header2"
+                                    },
+                                    "subscriptions": []
+                                },
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "StepIndicator2"
+                                    },
+                                    "subscriptions": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Footer",
+                            "blocks": []
+                        },
+                        {
+                            "name": "Page",
+                            "blocks": [
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "StepHeader2"
+                                    },
+                                    "subscriptions": []
+                                },
+                                {
+                                    "settings": [
+                                        {
+                                            "name": "dynamicSettings",
+                                            "value": {
+                                                "record" : {
+                                                    "keyword" : "primary-applicant-current-income"
+                                                },
+                                                "attribute" : "employment-job-status",
+                                                "ui" : "radio",
+                                                "ui-view" : "list",
+                                                "options" : [
+                                                    {
+                                                        "text" : "I work full-time",
+                                                        "value" : "Full-Time"
+                                                    },
+                                                    {
+                                                        "text" : "I work part-time",
+                                                        "value" : "Part-Time"
+                                                    },
+                                                    {
+                                                        "text" : "I am self-employed",
+                                                        "value" : "Self-Employed - Sole-Trader"
+                                                    },
+                                                    {
+                                                        "text" : "Other",
+                                                        "value" : "Other Income"
+                                                    }
+                                                ]
+                                            },
+                                            "context": "component"
+                                        }
+                                    ],
+                                    "component": {
+                                        "name": "DynamicField1"
+                                    },
+                                    "subscriptions": [
+                                        "Stepable"
+                                    ]
+                                },
+                                {
+                                    "settings": [
+                                        {
+                                            "name": "hideNextButton",
+                                            "value": "1",
+                                            "context": "component"
+                                        }
+                                    ],
+                                    "component": {
+                                        "name": "StepIncrementer2"
+                                    },
+                                    "subscriptions": [
+                                        "Navable"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "icon": null,
+                "name": "What is your employment situation?"
+            },
+            {
+                "can-bypass": 0,
+                "layout": {
+                    "name": "FullWidth1",
+                    "spaces": [
+                        {
+                            "name": "Header",
+                            "blocks": [
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "Header2"
+                                    },
+                                    "subscriptions": []
+                                },
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "StepIndicator2"
+                                    },
+                                    "subscriptions": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Footer",
+                            "blocks": []
+                        },
+                        {
+                            "name": "Page",
+                            "blocks": [
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "StepHeader2"
+                                    },
+                                    "subscriptions": []
+                                },
+                                {
+                                    "settings": [
+                                        {
+                                            "name": "dynamicSettings",
+                                            "value": {
+                                                "record" : {
+                                                    "keyword" : "primary-applicant-current-income"
+                                                },
+                                                "attribute" : "employment-job-status",
+                                                "ui" : "radio",
+                                                "ui-view" : "list",
+                                                "options" : [
+                                                    {
+                                                        "text" : "I am a sole-trader",
+                                                        "value" : "Self-Employed - Sole-Trader"
+                                                    },
+                                                    {
+                                                        "text" : "I own a company",
+                                                        "value" : "Self-Employed - Company"
+                                                    },
+                                                    {
+                                                        "text" : "Other business structure",
+                                                        "value" : "Self-Employed - Other"
+                                                    }
+                                                ]
+                                            },
+                                            "context": "component"
+                                        }
+                                    ],
+                                    "component": {
+                                        "name": "DynamicField1"
+                                    },
+                                    "subscriptions": [
+                                        "Stepable"
+                                    ]
+                                },
+                                {
+                                    "settings": [
+                                        {
+                                            "name": "hideNextButton",
+                                            "value": "1",
+                                            "context": "component"
+                                        }
+                                    ],
+                                    "component": {
+                                        "name": "StepIncrementer2"
+                                    },
+                                    "subscriptions": [
+                                        "Navable"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "icon": null,
+                "states": {
+                    "included": {
+                        "methods": [
+                            {
+                                "name": "evaluateConditions",
+                                "arguments": {
+                                    "operator" : null,
+                                    "conditions" : [
+                                        {
+                                            "operator" : "eq",
+                                            "attribute" : "employment-job-status",
+                                            "record" : {
+                                                "keyword" : "primary-applicant-current-income"
+                                            },
+                                            "value" : "Self-Employed - Sole-Trader"
+                                        }
+                                    ]
+                                },
+                                "side": "server"
+                            }
+                        ]
+                    }
+                },
+                "name": "What is the business structure?"
+            },
+            {
+                "can-bypass": 0,
+                "layout": {
+                    "name": "FullWidth1",
+                    "spaces": [
+                        {
+                            "name": "Header",
+                            "blocks": [
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "Header2"
+                                    },
+                                    "subscriptions": []
+                                },
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "StepIndicator2"
+                                    },
+                                    "subscriptions": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Footer",
+                            "blocks": []
+                        },
+                        {
+                            "name": "Page",
+                            "blocks": [
+                                {
+                                    "settings": [],
+                                    "component": {
+                                        "name": "StepHeader2"
+                                    },
+                                    "subscriptions": []
+                                },
+                                {
+                                    "settings": [
+                                        {
+                                            "name": "dynamicSettings",
+                                            "value" : {
+                                                "record" : {
                                                     "keyword" : "primary-applicant"
                                                 },
                                                 "attribute" : "employment-job-status",
@@ -718,7 +837,7 @@
                                                 "options" : [
                                                     {
                                                         "text" : "Casual - Over 20 hours per week",
-                                                        "value":"No"
+                                                        "value" : "No"
                                                     },
                                                     {
                                                         "text" : "Casual - Under 20 hours per week",
@@ -784,125 +903,6 @@
                 },
                 "icon": null,
                 "name": "What is your employment situation?"
-            },
-            {
-                "can-bypass": 0,
-                "layout": {
-                    "name": "FullWidth1",
-                    "spaces": [
-                        {
-                            "name": "Header",
-                            "blocks": [
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "Header2"
-                                    },
-                                    "subscriptions": []
-                                },
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "StepIndicator2"
-                                    },
-                                    "subscriptions": []
-                                }
-                            ]
-                        },
-                        {
-                            "name": "Footer",
-                            "blocks": []
-                        },
-                        {
-                            "name": "Page",
-                            "blocks": [
-                                {
-                                    "settings": [],
-                                    "component": {
-                                        "name": "StepHeader2"
-                                    },
-                                    "subscriptions": []
-                                },
-                                {
-                                    "settings": [
-                                        {
-                                            "name": "dynamicSettings",
-                                            "value" : {
-                                                "record" : {
-                                                    "keyword" : "primary-applicant-current-occupancy"
-                                                },
-                                                "attribute" : "residential-situation",
-                                                "ui" : "radio",
-                                                "ui-view" : "list",
-                                                "options" : [
-                                                    {
-                                                        "text" : "I am a boarder",
-                                                        "value" : "Boarder"
-                                                    },
-                                                    {
-                                                        "text" : "I live with my parents",
-                                                        "value" : "Living With Parents"
-                                                    },
-                                                    {
-                                                        "text" : "My employer provides my accomodation",
-                                                        "value" : "Employer Provided"
-                                                    }
-                                                ]
-                                            },
-                                            "context": "component"
-                                        }
-                                    ],
-                                    "component": {
-                                        "name": "DynamicField1"
-                                    },
-                                    "subscriptions": [
-                                        "Stepable"
-                                    ]
-                                },
-                                {
-                                    "settings": [
-                                        {
-                                            "name": "hideNextButton",
-                                            "value": "1",
-                                            "context": "component"
-                                        }
-                                    ],
-                                    "component": {
-                                        "name": "StepIncrementer2"
-                                    },
-                                    "subscriptions": [
-                                        "Navable"
-                                    ]
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "icon": null,
-                "states": {
-                    "included": {
-                        "methods": [
-                            {
-                                "name": "evaluateConditions",
-                                "arguments": {
-                                    "operator" :null,
-                                    "conditions" : [
-                                        {
-                                            "operator" : "eq",
-                                            "attribute" : "residential-category",
-                                            "record" : {
-                                                "keyword" : "primary-applicant-current-occupancy"
-                                            },
-                                            "value":"Other"
-                                        }
-                                    ]
-                                },
-                                "side": "server"
-                            }
-                        ]
-                    }
-                },
-                "name": "What is your living situation?"
             },
             {
                 "can-bypass": 0,
