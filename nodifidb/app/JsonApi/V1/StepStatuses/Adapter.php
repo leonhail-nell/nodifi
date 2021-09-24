@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\StepStatuses;
 
+use App\Events\StepStatus\Updated;
 use App\JsonApi\V1\FamAdapter;
 
 class Adapter extends FamAdapter
@@ -15,6 +16,10 @@ class Adapter extends FamAdapter
 
     protected function step() {
         return $this->belongsTo();
+    }
+
+    protected function updated($stepStatus, $resource) {
+        event(new Updated($stepStatus));
     }
 
     // ! see note on model
