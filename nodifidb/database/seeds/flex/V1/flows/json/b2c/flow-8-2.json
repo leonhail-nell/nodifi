@@ -316,7 +316,7 @@
                                     "operator" : null,
                                     "conditions" : [
                                         {
-                                            "operator" : "eq",
+                                            "operator" : "=",
                                             "attribute" : "residential-category",
                                             "record" : {
                                                 "keyword" : "primary-applicant-current-occupancy"
@@ -431,7 +431,7 @@
                                     "operator" : null,
                                     "conditions" : [
                                         {
-                                            "operator" : "eq",
+                                            "operator" : "=",
                                             "attribute" : "residential-category",
                                             "record" : {
                                                 "keyword" : "primary-applicant-current-occupancy"
@@ -550,7 +550,7 @@
                                     "operator" : null,
                                     "conditions" : [
                                         {
-                                            "operator" : "eq",
+                                            "operator" : "=",
                                             "attribute" : "residential-category",
                                             "record" : {
                                                 "keyword" : "primary-applicant-current-occupancy"
@@ -769,7 +769,7 @@
                                     "operator" : null,
                                     "conditions" : [
                                         {
-                                            "operator" : "eq",
+                                            "operator" : "=",
                                             "attribute" : "employment-job-status",
                                             "record" : {
                                                 "keyword" : "primary-applicant-current-income"
@@ -887,7 +887,7 @@
                                     "operator" : null,
                                     "conditions" : [
                                         {
-                                            "operator" : "eq",
+                                            "operator" : "=",
                                             "attribute" : "employment-job-status",
                                             "record" : {
                                                 "keyword" : "primary-applicant-current-income"
