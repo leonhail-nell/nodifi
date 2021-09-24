@@ -52,6 +52,15 @@ class UserEventSubscriber
         $user->userSetting()->create($setting);
     }
 
+    public function addDefaultPreference($event)
+    {
+        $user = $event->user;
+
+        if ($user->preference) return; // a user preference record was provided in the api request
+
+        $user->preference()->create([]);
+    }
+
     public function attachCreator($event)
     {
         $authUser = Auth::user();
@@ -69,20 +78,10 @@ class UserEventSubscriber
      */
     public function subscribe($events)
     {
-        $events->listen(
-            Registered::class,
-            UserEventSubscriber::class . '@addDefaultRole'
-        );
-
-        $events->listen(
-            Registered::class,
-            UserEventSubscriber::class . '@addDefaultSetting'
-        );
-
-        $events->listen(
-            Registered::class,
-            UserEventSubscriber::class . '@attachCreator'
-        );
+        $events->listen( Registered::class, self::class . '@addDefaultRole');
+        $events->listen( Registered::class, self::class . '@addDefaultSetting');
+        $events->listen( Registered::class, self::class . '@attachCreator' );
+        $events->listen( Registered::class, self::class . '@addDefaultPreference' );
 
         $events->listen( Invited::class, self::class . '@addDefaultRole' );
         $events->listen( Invited::class, self::class . '@addDefaultSetting' );

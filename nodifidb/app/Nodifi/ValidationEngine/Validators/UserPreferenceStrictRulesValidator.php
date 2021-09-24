@@ -30,24 +30,55 @@ class UserPreferenceStrictRulesValidator extends Validator
 
     protected function canRelateGroup(RequestResource $resource) {
 
-        $userPreference =  Resources::getClass('user-preferences')::find($resource->id());
-        $data = $resource->relationships();
+        if ($resource->requestMethod() == 'create') {
 
-        list($type, $groupId) = array_pad(collect($data['active-group'])->first(), 2, null);
+            $group = $resource->relationships('active-group');
+            $user  = $resource->relationships('user');
 
-        $group = $groupId ? Resources::getClass('groups')::find($groupId) : $userPreference->activeGroup ?? null;
+            if (empty($group) || empty($user)) return;
 
-        if (is_null($group)) return;
+            list($gType, $groupId) = collect($group)->first();
+            list($uType, $userId)  = collect($user)->first();
 
-        list($type, $userId) = array_pad(collect($data['user'])->first(), 2, null);
+            $user = Resources::getClass($uType)::find($userId);
+        }
+        else if ($resource->requestMethod() == 'update') {
 
-        $user = $userId ? Resources::getClass('users')::find($userId) : $userPreference->user ?? null;
+            $_getRecord = function($relationship) use ($resource) {
 
-        if (is_null($user)) return;
+                $userPreference = $resource->record();
 
-        $this->errorMessage = 'Forbidden Access. Group is not part of your organisation.';
-        $this->passed = $user->organisation()->exists() && $user->organisation()->whereHas('groups', function($query) use ($groupId) {
-            $query->where('id', $groupId);
-        })->exists();
+                $data = $resource->relationships($relationship);
+
+                if (!empty($data)) {
+
+                    list($type, $id) = collect($data)->first();
+                    $record = Resources::getClass($type)::find($id);
+                }
+
+                $relationship = str_replace('-', '', lcfirst(ucwords($relationship, '-')));
+
+                return $record ?? $userPreference->$relationship;
+            };
+
+            $group = $_getRecord('active-group');
+            $user  = $_getRecord('user');
+
+            if (is_null($group) || is_null($user)) return;
+
+            $groupId = $group->id;
+        }
+
+        $userSetting = $user->userSetting;
+        $userGroups  = $user->groups->merge($user->organisation->groups)->unique();
+
+        $this->passed = $userSetting->b2b === 1 && !is_null($userGroups->find($groupId));
+
+        if ( is_null($userGroups->find($groupId)) ) {
+            $this->errorMessage = 'Forbidden Access. User cannot be related to the active group.';
+        }
+        else if ($userSetting->b2b === 0) {
+            $this->errorMessage = 'Forbidden Access. B2C User cannot be related to any groups.';
+        }
     }
 }
