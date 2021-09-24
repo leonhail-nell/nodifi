@@ -56,7 +56,7 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 5,
-                'name' => $this->resource('applications')::createdEvent(), // note: single source of truth.
+                'name' => $this->resource('applications')::EVENTS['created'], // note: single source of truth.
             ],
             [
                 'id'   => 6,
@@ -64,11 +64,11 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 7,
-                'name' => $this->resource('applications')::inviteEvent(),
+                'name' => $this->resource('applications')::EVENTS['invite'],
             ],
             [
                 'id'   => 8,
-                'name' => $this->resource('applications')::updatedEvent(),
+                'name' => $this->resource('applications')::EVENTS['clone'],
             ],
         );
     }

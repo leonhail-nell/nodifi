@@ -17,7 +17,7 @@ class Adapter extends BaseAdapter
         $appTemplateService = new AppTemplateService($application);
         $appTemplateService->run();
 
-        event(new Created($application, $application->createdEvent(), []));
+        event(new Created($application, []));
     }
 
     protected function updated(Application $application) {

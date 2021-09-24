@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 class Application extends Model
 {
     protected $fillable = [
-        'group_id',
         'meta_data',
         'archived_at',
     ];
@@ -46,10 +45,12 @@ class Application extends Model
         'guid'=>'string',
         'group_id' => 'integer',
         'owner_user_id'=>'integer',
-        'meta_data' => 'string',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
-        'archived_at' => 'datetime'
+        'clone'                => 'integer',
+        'source_application_id'=> 'integer',
+        'meta_data'            => 'string',
+        'created_at'           => 'datetime',
+        'updated_at'           => 'datetime',
+        'archived_at'          => 'datetime'
     ];
 
     // default `type`
@@ -59,6 +60,12 @@ class Application extends Model
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
+
+    const EVENTS = [
+        'created' => 'applications.created',
+        'invite'  => 'run.invite',
+        'clone'   => 'run.clone',
+    ];
 
     /*
      * ****************************************
@@ -645,11 +652,6 @@ class Application extends Model
         return $total_loan_amount;
     }
 
-    public static function inviteEvent()
-    {
-        return 'run.invite';
-    }
-
     public function getlastFlowStep()
     {
         $flowStatus = $this->flowStatuses()->first();
@@ -810,16 +812,6 @@ class Application extends Model
     public function getUpdatedAttribute()
     {
         return $this->attributes['updated_at'];
-    }
-
-    public static function createdEvent()
-    {
-        return 'applications.created';
-    }
-
-    public static function updatedEvent()
-    {
-        return 'applications.updated';
     }
 
     public function getChannel()
