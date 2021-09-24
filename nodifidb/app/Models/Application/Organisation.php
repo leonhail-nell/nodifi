@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Organisation extends Model
 {
-    public $incrementing = false;
 
     // No mass assignment.
-    protected $fillable = [];
+    protected $fillable = [
+        'name'
+    ];
 
     // The 'data' field is json data.
     protected $casts = [
