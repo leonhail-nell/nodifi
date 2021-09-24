@@ -140,6 +140,11 @@ class User extends Authenticatable
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
+    public function preference()
+    {
+        return $this->hasOne('\App\UserPreference');
+    }
+
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
