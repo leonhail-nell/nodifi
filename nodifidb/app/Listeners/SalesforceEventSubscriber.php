@@ -53,9 +53,14 @@ class SalesforceEventSubscriber implements ShouldQueue
             Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
 
             if (Config::get('app.processing_platform') == 'salesforce') {
-                dispatch(new FlowCompleted($application, $flow));
+
+                $job = new FlowCompleted($application, $flow);
+                $job->handle();
+
             } else {
-                dispatch(new JitterbitFlowCompleted($application->id));
+
+                $job = new JitterbitFlowCompleted($application->id);
+                $job->handle();
             }
 	        
         } else {
@@ -72,11 +77,13 @@ class SalesforceEventSubscriber implements ShouldQueue
             case 'Quick Quote':
             case 'Pre-Approval':
             case 'Credit Check':
-                dispatch(new LeadCompleted($event->lead));
+                $job = new LeadCompleted($event->lead);
+                $job->handle();
                 break;
 
             case 'Scenario':
-                dispatch(new ScenarioCompleted($event->lead));
+                $job = new ScenarioCompleted($event->lead);
+                $job->handle();
                 break;
 
             default:

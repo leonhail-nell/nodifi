@@ -2,6 +2,7 @@
 
 namespace App\Listeners;
 
+use App\Events\Application\Cloned as ApplicationCloned;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Application\Invited as ApplicationInvitation;
 use App\Events\Bid\GeneratedPdf as BidGeneratedPdf;
@@ -48,6 +49,10 @@ class EventLogEventSubscriber
         );
         $events->listen(
             ApplicationInvitation::class,
+            'App\Listeners\EventLogEventSubscriber@log'
+        );
+        $events->listen(
+            ApplicationCloned::class,
             'App\Listeners\EventLogEventSubscriber@log'
         );
     }

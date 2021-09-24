@@ -374,7 +374,7 @@ return [
 						'url'   => "service-abn-lookup"
 					],
 					[
-						'label' => "Calculate",
+						'label' => "Calculate Application",
 						'url'   => "service-calculate",
 					],
 					[
@@ -394,7 +394,7 @@ return [
 						'url'   => "service-template",
 					],
 					[
-						'label' => "Convert",
+						'label' => "Convert Application",
 						'url'   => "service-convert",
 					],
 					[
@@ -408,6 +408,10 @@ return [
 					[
 						'label' => "Bid PDF Generation",
 						'url'   => "service-bid",
+					],
+					[
+						'label' => "Clone Application",
+						'url'   => "service-clone",
 					],
 				]
 			],

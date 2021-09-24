@@ -20,6 +20,14 @@ class OrganisationsTableSeeder extends OrganisationSeeder
                 'id'              => 1,
                 'name'            => 'Nodifi',
             ],
+            [
+                'id'              => 2,
+                'name'            => 'Nodifi-Test-Org-1',
+            ],
+            [
+                'id'              => 3,
+                'name'            => 'Nodifi-Test-Org-2',
+            ],
         );
     }
 }

@@ -2,9 +2,7 @@
 
 namespace App\JsonApi\V1\Applications;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseSchema;
-use Illuminate\Support\Facades\Auth;
 
 class Schema extends BaseSchema
 {
@@ -36,7 +34,7 @@ class Schema extends BaseSchema
             'references'  => array(),
             'sub'         => array(),
             'creator'     => array(),
-            'users'         => 'exclude',
+            'users'       => 'exclude',
             'flow-statuses' => array(),
             'step-statuses' => array(),
             'parts'         => array(),
