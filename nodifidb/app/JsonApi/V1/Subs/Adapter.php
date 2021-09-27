@@ -2,12 +2,9 @@
 
 namespace App\JsonApi\V1\Subs;
 
-use App\JsonApi\V1\BaseAdapter;
-use App\Http\Helpers\JsonApi\Resources;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
+use App\JsonApi\V1\FamAdapter;
 
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'subs';
 

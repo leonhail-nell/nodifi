@@ -2,8 +2,11 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+use Webpatser\Uuid\Uuid;
 
 class QuoteSetting extends Model
 {
@@ -63,11 +66,24 @@ class QuoteSetting extends Model
     ];
 
     /**
+     *  Setup model event hooks for guid
+     */
+
+    public static function boot()
+    {
+        parent::boot();
+        self::creating(function ($model) {
+            $model->guid = (string) Uuid::generate(4);
+        });
+    }
+
+    /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
     protected $casts = [
+        'guid'                                => 'string',
         'active'                              => 'integer',
         'name'                                => 'string',
         'loan_product'                        => 'string',
@@ -166,25 +182,30 @@ class QuoteSetting extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    public static function allAccessible($user): Collection
     {
-        $ids = [-1]; // default, no records
+        $records = collect([]);
 
-        if ($authUser->canRead('organisation', self::TYPE)) {
-            // todo $query filter all records under organisation
+        if ( is_null($user) ) return $records;
+
+        if ($user->canRead('organisation', self::TYPE)) {
+            $users = $user->organisation->users->pluck('id')->toArray();
         }
 
-        else if ($authUser->canRead('group', self::TYPE)) {
-            // todo $query filter all records under group
+        else if ($user->canRead('group', self::TYPE)) {
+
+            $groups = $user->groups()->pluck('id')->toArray();
+            $users = Resources::getClass('users')::ofGroups($groups)->pluck('id')->toArray();
         }
 
-        else if ($authUser->canRead('own', self::TYPE))
-        {
-            $ids = self::whereHas('owner', function($query) use ($authUser) {
-                $query->where('id', $authUser->id);
-            })->pluck('id')->toArray();
+        else if ($user->canRead('own', self::TYPE)) {
+            $users = [$user->id];
         }
 
-        return $query->whereIn('id', array_unique($ids));
+        $records = $records->merge(self::whereHas('owner', function($query) use ($users) {
+            $query->whereIn('id', $users);
+        })->get());
+
+        return $records;
     }
 }

@@ -5,6 +5,7 @@ namespace Database\Seeds\Tenant;
 use App\Models\Application\Group;
 use Illuminate\Database\Seeder;
 use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\JsonApi\Resources;
 
 class GroupSeeder extends Seeder
 {
@@ -29,12 +30,12 @@ class GroupSeeder extends Seeder
     	if (!$this->integrityCheck($data)) {
 			throw new \Exception($this->error);
     	}
-        	
+
         foreach ($data as $record) {
 
             $themes = $record['themes'];
             unset($record['themes']);
-			
+
             $group = Group::updateOrCreate(
                 ['slug' => $record['slug']],
                 $record
@@ -43,7 +44,7 @@ class GroupSeeder extends Seeder
             $group->themes()->sync($themes);
         }
     }
-    
+
        // integrityCheck - theme names must be kebab-case (aside from consistency concerns, they are used as directory names by the Flex App client)
 
     private function integrityCheck($groupsData)

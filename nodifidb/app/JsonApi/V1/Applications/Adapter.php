@@ -25,7 +25,7 @@ class Adapter extends BaseAdapter
         $appTemplateService = new AppTemplateService($application);
         $appTemplateService->run();
 
-        event(new Created($application, $application->createdEvent(), []));
+        event(new Created($application, []));
     }
 
     // We will not use template generation for update for now

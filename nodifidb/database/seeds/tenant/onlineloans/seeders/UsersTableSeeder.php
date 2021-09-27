@@ -60,7 +60,6 @@ class UsersTableSeeder extends UserSeeder
 
 				// nodifi data admin user (for making calls to this API from the codebase)
 				
-				
 				[
 					'organisation_id'	=> '1',
 					'active'			=> '1',
@@ -105,6 +104,19 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				// internal admin users (for our developers)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'developer',
+					'email'    			=> 'developer@nodifi.com.au',
+					'password' 			=> 'S]J|L7p@oPZG',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
 				
 				[
 					'organisation_id'	=> '1',

@@ -2,9 +2,9 @@
 
 namespace App\JsonApi\V1\References;
 
-use App\JsonApi\V1\BaseAdapter;
+use App\JsonApi\V1\FamAdapter;
 
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'references';
 

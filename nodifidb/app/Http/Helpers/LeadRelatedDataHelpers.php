@@ -632,16 +632,17 @@ class LeadRelatedDataHelpers
                     $lead_purpose = 'Bike Loan';
                     break;
                 case 'Caravan':
+                case 'Camper Trailer':
                     $lead_purpose = 'Caravan Loan';
                     break;
                 case 'Boat (Trailered)':
-                case 'Boat - Moared':
+                case 'Boat (Moared)':
                 case 'Jetski':
-                    
+                case 'Marine Engine':
                     $lead_purpose = 'Boat Loan';
-
                     break;
                 default:
+                    $lead_purpose = 'Other Loan';
                     break;
             }
             

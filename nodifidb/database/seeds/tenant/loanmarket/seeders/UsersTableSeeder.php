@@ -57,7 +57,22 @@ class UsersTableSeeder extends UserSeeder
 			 */
 
 	        return array(
-
+				
+				// nodifi data admin user (for making calls to this API from the codebase)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'nodifidata.user1',
+					'email'    			=> 'nodifidata.user1@nodifi.com.au',
+					'password' 			=> 't`fD91Yo=ERw',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
 				// jitterbit admin user
 				
 				[
@@ -73,7 +88,36 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 
+				// salesforce admin user
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'salesforce.user1',
+					'email'    			=> 'salesforce.user1@nodifi.com.au',
+					'password' 			=> '9JijwYi;@:xz',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
+
 				// internal admin users (for our developers)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'developer',
+					'email'    			=> 'developer@nodifi.com.au',
+					'password' 			=> 'S]J|L7p@oPZG',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
 				
 				[
 					'organisation_id'	=> '1',
@@ -185,6 +229,33 @@ class UsersTableSeeder extends UserSeeder
 					'roles'				=> ['5-1', '1-1'], // admin
 					'user_settings'		=> [
 						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+				
+				// loanmarket dev users (e.g. to test API integrations)
+				
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'loanmarket.user1',
+					'email'    			=> 'loanmarket.user1@nodifi.com.au',
+					'password' 			=> 'U1SS66i?$ZbK',
+					'roles'				=> ['5-1', '2-1'], // tenant-app-manager
+					'user_settings'		=> [
+						'bid' => 1,
+						'b2b' => 1,
+					]
+				],
+				[
+					'organisation_id'	=> '1',
+					'active'			=> '1',
+					'username' 			=> 'loanmarket.user2',
+					'email'    			=> 'loanmarket.user2@nodifi.com.au',
+					'password' 			=> 'I6IsUay}%koW',
+					'roles'				=> ['5-1'], // registered
+					'user_settings'		=> [
+						'bid' => 1,
 						'b2b' => 1,
 					]
 				],

@@ -59,16 +59,19 @@ class AppServiceProvider extends ServiceProvider
             $job_id = $event->job->getJobId();
             $tenant = explode(".", tenant()->domains[0])[0];
             $env = ucfirst(config('app.env'));
-            $to = [
-                config('mail.to.sales_support')[0]['address'],
-                config('mail.to.salesforce_support')[0]['address']
-            ];
             
-            $cc = config('mail.bcc.web_support.address');
+            if($env == 'Production'){
+                $to = config('mail.to.web_dev_support.address');
+            } else {
+                $to = config('mail.bcc.web_support.address');
+            }
+            
+            
+            // $cc = config('mail.bcc.web_support.address');
             
             $emailData = [
                 'to' => $to,
-                'cc' => $cc,
+                // 'cc' => $cc,
                 'subject' => $env." - Queue Failing",
                 'body' =>  [
                     'job_id' => $job_id,

@@ -2,6 +2,7 @@
 
 namespace App\Listeners;
 
+use App\Events\Application\Invited;
 use App\Events\User\Registered;
 use App\Http\Controllers\EventLogController;
 use Illuminate\Support\Facades\Auth;
@@ -28,6 +29,8 @@ class UserEventSubscriber
     {
         $user = $event->user;
 
+        if ($user->roles->find('5-1')) return; // a registered user role was provided in the api request or user already has a registered role
+
         // default
         $registeredRole = '5-1';
 
@@ -37,6 +40,8 @@ class UserEventSubscriber
     public function addDefaultSetting($event)
     {
         $user = $event->user;
+
+        if ($user->userSetting) return; // a user-setting record was provided in api request
 
         // default
         $setting = [
@@ -50,10 +55,9 @@ class UserEventSubscriber
     public function attachCreator($event)
     {
         $authUser = Auth::user();
+        $user     = $event->user;
 
-        if (is_null($authUser)) return;
-
-        $user = $event->user;
+        if ( is_null($authUser) || $user->creator ) return; // return if was created through eloquent or user already has creator
 
         $user->creator()->associate($authUser)->save();
     }
@@ -79,5 +83,8 @@ class UserEventSubscriber
             Registered::class,
             UserEventSubscriber::class . '@attachCreator'
         );
+
+        $events->listen( Invited::class, self::class . '@addDefaultRole' );
+        $events->listen( Invited::class, self::class . '@addDefaultSetting' );
     }
 }
