@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant\Pls\Seeders;
 
+use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\ThemeSeeder;
 
 class ThemesTableSeeder extends ThemeSeeder
@@ -20,7 +21,7 @@ class ThemesTableSeeder extends ThemeSeeder
                 'id'              => 1,
                 'name'            => 'Positive Lending Solutions 2021',
                 'slug'            => 'positive-lending-solutions-2021',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('pls')
             ],
         );
     }
