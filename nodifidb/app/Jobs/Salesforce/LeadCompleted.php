@@ -118,41 +118,41 @@ class LeadCompleted implements ShouldQueue
             } else {
 
                 $opportunityID = $salesforce->fetchConvertedOpportunityId($leadSalesforce);
-                
+
                 if(empty($opportunityID)){
-                    
+
                     unset($leadDataJSON['Stage__c']);
                     unset($leadDataJSON['Status']);
-                    
+
                     // * Update Lead -------------------------------------------------------------------------------------------------------------------
-                    
+
                     if(empty($leadSalesforce)){
-                        
+
                         if(!empty($sub->sf_lead)){
                             $leadData['Id'] = $sub->sf_lead;
                         } else {
                             Log::error('Cannot update the lead. No Lead ID found. Lead Id: ' . $lead->id);
                         }
-                        
+
                     } else {
                         $sub->application_number = $salesforce->fetchLeadEnquiryNumber($leadSalesforce);
                         $sub->sf_lead = $leadSalesforce;
                         $sub->save();
 
                         Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $leadSalesforce);
-                        
+
                         $leadData['Id'] = $leadSalesforce;
                     }
-                    
+
                     $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
                     Log::info('Updated Lead Record. Application ID: ' . self::$application->id . ', SF Object ID: ' . $lead_id);
-                    
+
                 } else {
-                    
+
                     Log::error('Cannot update the lead. Lead already converted to an Opportunity. '.$opportunityID);
-                    
+
                 }
-                
+
             }
         } catch (\Throwable $ex) {
 
@@ -196,8 +196,8 @@ class LeadCompleted implements ShouldQueue
 
         if (!empty(self::$application)) {
 
-            if (!empty(self::$application->creator()->first())) {
-                $intoducer_username = self::$application->creator()->first()->username;
+            if (!empty(self::$application->owner()->first())) {
+                $intoducer_username = self::$application->owner()->first()->username;
                 // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
 
                 if ($intoducer_username != null) {

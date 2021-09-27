@@ -97,8 +97,8 @@ class LeadDataList
 
         if (!empty($application)) {
 
-            if (!empty($application->creator()->first())) {
-                $intoducer_username = $application->creator()->first()->username;
+            if (!empty($application->owner()->first())) {
+                $intoducer_username = $application->owner()->first()->username;
                 // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
 
                 if ($intoducer_username != null) {
