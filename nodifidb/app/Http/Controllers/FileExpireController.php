@@ -14,7 +14,7 @@ class FileExpireController extends Controller
    {
         $tenants = tenancy()->all();
 
-        Log::info("Start moving expired files." , array('Folders' => $folders));
+        Log::debug("Start moving expired files." , array('Folders' => $folders));
         
         foreach ($folders as $folder) {
             
@@ -22,7 +22,7 @@ class FileExpireController extends Controller
 
                 $folderPath = base_path("public/tenant/".$tenant->id."/files/".$folder);
                 
-                // Log::info("folderPath:",array('folder' => $folderPath));
+                // Log::debug("folderPath:",array('folder' => $folderPath));
                 
                 if(file_exists($folderPath)){
 
@@ -30,7 +30,7 @@ class FileExpireController extends Controller
                     
                     self::recurseCopy($folderPath,$expireFilePath,$folder);
                     
-                    Log::info('Files successfully moved to '.$expireFilePath.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
+                    Log::debug('Files successfully moved to '.$expireFilePath.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
                 }
             }
             
