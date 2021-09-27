@@ -23,7 +23,7 @@ abstract class OrganisationSeeder extends Seeder
         foreach ($data as $record) {
 
             Organisation::updateOrCreate(
-                ['id' => $record['id']],
+                ['slug' => $record['slug']],
                 $record
             );
             
