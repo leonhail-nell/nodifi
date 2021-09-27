@@ -4,17 +4,16 @@ namespace App\Events\Application;
 
 class Updated
 {
-    public $application, $eventName, $data;
+    public $application, $data;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($application, $eventName, $data = null)
+    public function __construct($application, $data = null)
     {
         $this->application = $application;
-        $this->eventName   = $eventName;
         $this->data        = $data;
     }
 }

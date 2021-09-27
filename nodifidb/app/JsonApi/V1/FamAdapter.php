@@ -33,14 +33,14 @@ class FamAdapter extends BaseAdapter
 
         $application = $record->application;
 
-        event(new FamUpdated($application, $application->updatedEvent()));
+        event(new FamUpdated($application));
     }
 
     protected function updated($record) {
 
         $application = $record->application;
 
-        event(new FamUpdated($application, $application->updatedEvent()));
+        event(new FamUpdated($application));
     }
 
     protected function checkApplicationRelationship($record, $action)
