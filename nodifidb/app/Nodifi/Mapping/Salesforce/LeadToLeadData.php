@@ -50,7 +50,7 @@ class LeadToLeadData extends ApplicationData
             "Channel__c"                        =>      self::$channel,
             "Partition__c"                      =>      self::$partition,
             "NODIFI_Submission_Type__c"         =>      "Lead",
-            
+
         ];
 
         //get introducer
@@ -58,8 +58,8 @@ class LeadToLeadData extends ApplicationData
 
         if (!empty($application)) {
 
-            if (!empty($application->creator()->first())) {
-                $intoducer_username = $application->creator()->first()->username;
+            if (!empty($application->owner()->first())) {
+                $intoducer_username = $application->owner()->first()->username;
                 // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
 
                 if ($intoducer_username != null) {
