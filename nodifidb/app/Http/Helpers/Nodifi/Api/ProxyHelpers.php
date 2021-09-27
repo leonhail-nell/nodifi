@@ -506,7 +506,7 @@ class ProxyHelpers
             return $occupancies->estimated_term_in_months;
         }
 
-        if(is_array($occupancies)){
+        if(!empty($occupancies)){
 
             foreach ($occupancies as $key => $value) {
 
