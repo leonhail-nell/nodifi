@@ -530,4 +530,20 @@ return [
 			]
 		]
 	],
+
+	'guarded-attributes' => [
+
+		/*
+		'resource' => [
+			'action' => [
+				['attributes'], // or table fields/columns
+				['except_levels'], // guarded except for users with these permission levels (e.g. all, organisation, etc.)
+			],
+		],
+		*/
+
+		'user-settings' => [
+			'update' => [ ['b2b'], [] ],
+		],
+	],
 ];

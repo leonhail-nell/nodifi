@@ -71,7 +71,7 @@ class UserSettingStrictRulesValidator extends Validator
         }
     }
 
-    protected function b2cUserShouldNotHaveOrgAndOrgs($attributes, $resource) {
+    protected function b2cUserShouldNotHaveOrgAndGroups($attributes, $resource) {
 
         list($owner, $b2b) = $this->getOwnerAndB2b($attributes, $resource);
 

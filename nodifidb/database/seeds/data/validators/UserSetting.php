@@ -23,7 +23,7 @@ return array(
         'level' => 'record',
         'validator' => 'UserSettingStrictRules',
         'data' => [
-            'validation' => 'b2cUserShouldNotHaveOrgAndOrgs',
+            'validation' => 'b2cUserShouldNotHaveOrgAndGroups',
         ],
     ],
     [

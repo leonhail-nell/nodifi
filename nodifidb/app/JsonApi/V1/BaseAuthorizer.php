@@ -22,8 +22,8 @@ class BaseAuthorizer extends AbstractAuthorizer
         return true;
     }
 
-    protected function forbidden() {
-        abort(403, $this->forbiddenMessage);
+    protected function forbidden($message = null) {
+        abort(403, $message ?? $this->forbiddenMessage);
     }
 
     protected function isGuest()
@@ -40,7 +40,7 @@ class BaseAuthorizer extends AbstractAuthorizer
         $this->authUser = Auth::user();
     }
 
-    protected function hasPermission($action, $resource, $record = null)
+    protected function hasPermission($action, $resource, $record = null, $request = null)
     {
         $action = ($action == 'index') ? 'read' : $action;
 
@@ -49,6 +49,10 @@ class BaseAuthorizer extends AbstractAuthorizer
         }
         else {
             $hasPermission = $this->checkPermissions($action, $resource);
+        }
+
+        if ($hasPermission && in_array($action, ['create', 'update'])) {
+            $this->checkAttributesPermissions($request, $action, $resource);
         }
 
         if ($hasPermission) {
@@ -68,6 +72,26 @@ class BaseAuthorizer extends AbstractAuthorizer
     protected function hasRecordPermission($record, $action, $resource)
     {
         return $this->checkPermissions($action, $resource, 'all');
+    }
+
+    protected function checkAttributesPermissions($request, $action, $resource)
+    {
+        // - TEMPORARY LOGIC. Convert to be database driven.
+        $guardedAttrs = config("api.guarded-attributes.$resource.$action") ?? [];
+
+        list($attributes, $exempted) = array_pad($guardedAttrs, 2, null);
+
+        $requestAttrs = $request->input()['data']['attributes'] ?? null;
+
+        if ( is_null($attributes) || is_null($requestAttrs) ||
+             (!empty($exempted) && $hasPermission = $this->checkPermissions($action, $resource, $exempted))
+        ) {
+            return $this->accessible();
+        }
+
+        foreach($attributes as $name) {
+            if (array_key_exists($name, $requestAttrs)) $this->forbidden("$this->forbiddenMessage. Cannot update attribute. [$name]");
+        }
     }
 
     protected function checkPermissions($actions, $resources, $levels = null)
@@ -121,7 +145,7 @@ class BaseAuthorizer extends AbstractAuthorizer
     {
         $this->authUser();
 
-        $this->hasPermission('create', $this->resourceType);
+        $this->hasPermission('create', $this->resourceType, null, $request);
     }
 
     /**
@@ -157,7 +181,7 @@ class BaseAuthorizer extends AbstractAuthorizer
     {
         $this->authUser();
 
-        $this->hasPermission('update', $this->resourceType, $record);
+        $this->hasPermission('update', $this->resourceType, $record, $request);
     }
 
     /**
