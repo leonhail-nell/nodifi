@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant\Dev\Iselect1\Seeders;
 
+use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\UserSeeder;
 
 
@@ -21,7 +22,7 @@ class UsersTableSeeder extends UserSeeder
 	        return array(
 		        
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('iselect'),
 					'active'			=> '1',
 					'username' 			=> 'iselect1.user1',
 					'email'    			=> 'nodifi.iselect1.user1@iselect.com.au',
@@ -36,7 +37,7 @@ class UsersTableSeeder extends UserSeeder
 				// internal admin users (for our developers)
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('iselect'),
 					'active'			=> '1',
 					'username' 			=> 'dev.user1',
 					'email'    			=> 'dev.positivegroup@gmail.com',
@@ -49,7 +50,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('iselect'),
 					'active'			=> '1',
 					'username' 			=> 'dev.user2',
 					'email'    			=> 'dev2.positivegroup@gmail.com',
@@ -64,9 +65,3 @@ class UsersTableSeeder extends UserSeeder
 	    }
     }
 }
-
-
-
-
-
-

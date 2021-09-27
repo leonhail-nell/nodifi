@@ -4,7 +4,7 @@ namespace Database\Seeds\Tenant\Loanmarket\Seeders;
 
 use Database\Seeds\Tenant\UserSeeder;
 use App\Http\Helpers\TenantUserHelpers;
-
+use App\Models\Application\Organisation;
 
 class UsersTableSeeder extends UserSeeder
 {
@@ -34,7 +34,7 @@ class UsersTableSeeder extends UserSeeder
 				// dave
 			
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'dave',
 					'email'    			=> 'dave.longbottom@positivegroup.com.au',
@@ -61,7 +61,7 @@ class UsersTableSeeder extends UserSeeder
 				// nodifi data admin user (for making calls to this API from the codebase)
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'nodifidata.user1',
 					'email'    			=> 'nodifidata.user1@nodifi.com.au',
@@ -76,7 +76,7 @@ class UsersTableSeeder extends UserSeeder
 				// jitterbit admin user
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'jitterbit.user1',
 					'email'    			=> 'jitterbit.user1@nodifi.com.au',
@@ -91,7 +91,7 @@ class UsersTableSeeder extends UserSeeder
 				// salesforce admin user
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'salesforce.user1',
 					'email'    			=> 'salesforce.user1@nodifi.com.au',
@@ -107,7 +107,7 @@ class UsersTableSeeder extends UserSeeder
 				// internal admin users (for our developers)
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'developer',
 					'email'    			=> 'developer@nodifi.com.au',
@@ -120,7 +120,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'dev.user1',
 					'email'    			=> 'dev.positivegroup@gmail.com',
@@ -133,7 +133,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'dev.user2',
 					'email'    			=> 'dev2.positivegroup@gmail.com',
@@ -148,7 +148,7 @@ class UsersTableSeeder extends UserSeeder
 				// test users to test user roles and permissions
 				
 				[
-					'organisation_id'   => '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username'          => 'admin',
 					'email'             => 'admin@user.com',
@@ -160,7 +160,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_app_manager',
 					'email'    			=> 'app_manager@tenant.com',
@@ -172,7 +172,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_app_viewer',
 					'email'    			=> 'app_viewer@tenant.com',
@@ -184,7 +184,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_user_manager',
 					'email'    			=> 'user_manager@tenant.com',
@@ -196,7 +196,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'org_user_manager',
 					'email'    			=> 'user_manager@org.com',
@@ -208,7 +208,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'group_user_manager',
 					'email'    			=> 'user_manager@group.com',
@@ -221,7 +221,7 @@ class UsersTableSeeder extends UserSeeder
 				],
 				// salesforce admin user
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'salesforce.user1',
 					'email'    			=> 'salesforce.user1@nodifi.com.au',
@@ -236,7 +236,7 @@ class UsersTableSeeder extends UserSeeder
 				// loanmarket dev users (e.g. to test API integrations)
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'loanmarket.user1',
 					'email'    			=> 'loanmarket.user1@nodifi.com.au',
@@ -248,7 +248,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'loanmarket.user2',
 					'email'    			=> 'loanmarket.user2@nodifi.com.au',
