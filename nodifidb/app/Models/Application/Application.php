@@ -62,9 +62,10 @@ class Application extends Model
     protected const FOREIGN_KEY_NAME = 'application_id';
 
     const EVENTS = [
-        'created' => 'applications.created',
-        'invite'  => 'run.invite',
-        'clone'   => 'run.clone',
+        'created'   => 'applications.created',
+        'invite'    => 'run.invite',
+        'clone'     => 'run.clone',
+        'submitted' => 'applications.submitted',
     ];
 
     /*
