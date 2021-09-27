@@ -5,7 +5,6 @@ namespace App\JsonApi\V1\FlowStatuses;
 use App\Events\FlowStatus\Created;
 use App\Events\FlowStatus\Completed;
 use App\JsonApi\V1\FamAdapter;
-use App\Models\Flex\FlowStatus;
 
 class Adapter extends FamAdapter
 {
@@ -25,7 +24,7 @@ class Adapter extends FamAdapter
         return $this->hasMany();
     }
 
-    protected function created(FlowStatus $flowStatus)
+    protected function created($flowStatus)
     {
         if (is_null($flowStatus->highest_step)) {
             $flowStatus->highest_step = $flowStatus->current_step;
@@ -33,6 +32,7 @@ class Adapter extends FamAdapter
         }
 
         if ($flowStatus->completed == 1) {
+            parent::created($flowStatus); // trigger FamUpdated
             event(new Completed($flowStatus, $flowStatus->completedEvent()));
         }else{
             event(new Created($flowStatus, $flowStatus->createdEvent()));
@@ -40,7 +40,7 @@ class Adapter extends FamAdapter
 
     }
 
-    protected function updated(FlowStatus $flowStatus)
+    protected function updated($flowStatus)
     {
         if ($flowStatus->current_step > $flowStatus->highest_step) {
             $flowStatus->highest_step = $flowStatus->current_step;
@@ -48,6 +48,7 @@ class Adapter extends FamAdapter
         }
 
         if ($flowStatus->completed == 1) {
+            parent::updated($flowStatus); // trigger FamUpdated
             event(new Completed($flowStatus, $flowStatus->completedEvent()));
         }
         //JOY: commenting this as old logic in getting the last step of the flow to trigger the event
