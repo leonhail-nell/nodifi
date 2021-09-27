@@ -6,15 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Organisation extends Model
 {
-    public $incrementing = false;
 
     // No mass assignment.
-    protected $fillable = [];
+    protected $fillable = [
+        'name',
+        'slug'
+    ];
 
     // The 'data' field is json data.
     protected $casts = [
         'id'              => 'integer',
         'name'            => 'string',
+        'slug'            => 'string',
         'created_at'      => 'datetime',
         'updated_at'      => 'datetime',
     ];
@@ -71,5 +74,10 @@ class Organisation extends Model
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
+    }
+
+    public function scopeSlug($query, $slug)
+    {
+        return $query->where('slug', $slug)->first()->id;
     }
 }

@@ -17,14 +17,16 @@ abstract class OrganisationSeeder extends Seeder
     public function run()
     {
         // truncate the themes table
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table(Resources::getTable('organisations'))->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $data = $this->data();
 
         foreach ($data as $record) {
-            Organisation::create($record);
+
+            Organisation::updateOrCreate(
+                ['slug' => $record['slug']],
+                $record
+            );
+            
         }
     }
 
