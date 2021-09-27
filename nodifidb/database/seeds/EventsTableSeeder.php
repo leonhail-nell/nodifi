@@ -70,6 +70,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 8,
                 'name' => $this->resource('applications')::EVENTS['clone'],
             ],
+            [
+                'id'   => 9,
+                'name' => $this->resource('applications')::EVENTS['submitted'],
+            ],
         );
     }
 
