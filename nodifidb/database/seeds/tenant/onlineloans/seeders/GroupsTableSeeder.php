@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant\Onlineloans\Seeders;
 
+use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\GroupSeeder;
 
 class GroupsTableSeeder extends GroupSeeder
@@ -14,7 +15,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'name'               => 'Leads',
                 'slug'               => 'leads',
                 'themes'             => [1,2,3,4,5],
-                'organisation_id'    => 1,
+                'organisation_id'    => Organisation::slug('onlineloans'),
             ],
         );
     }
