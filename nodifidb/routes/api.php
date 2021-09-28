@@ -105,14 +105,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('themes');
                 $relation->hasOne('organisation');
                 $relation->hasOne('active-theme', 'theme');
-            })->readOnly();
+            });
 
             $api->resource('organisations')->relationships(function ($relation) {
                 $relation->hasMany('themes');
                 $relation->hasMany('users');
                 $relation->hasMany('groups');
                 $relation->hasOne('user-setting');
-            })->readOnly();
+            });
 
             $api->resource('themes')->relationships(function ($relation) {
                 $relation->hasOne('organisation');

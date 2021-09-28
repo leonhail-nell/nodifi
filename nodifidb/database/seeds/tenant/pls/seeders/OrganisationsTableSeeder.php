@@ -17,8 +17,8 @@ class OrganisationsTableSeeder extends OrganisationSeeder
     {
         return array(
             [
-                'id'              => 1,
                 'name'            => 'Positive Lending Solutions',
+                'slug'            => 'pls',
             ],
         );
     }
