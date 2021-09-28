@@ -16,10 +16,10 @@ class Sandbox1DatabaseSeeder extends Seeder
      */
     public function run()
     {
+        $this->call(OrganisationsTableSeeder::class);
         $this->call(ClientSeeder::class);
         $this->call(ThemesTableSeeder::class);
         $this->call(GroupsTableSeeder::class);
         $this->call(UsersTableSeeder::class);
-        $this->call(OrganisationsTableSeeder::class);
     }
 }
