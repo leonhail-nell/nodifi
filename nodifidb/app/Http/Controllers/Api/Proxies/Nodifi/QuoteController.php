@@ -90,38 +90,22 @@ class QuoteController extends NodifiApiController
                                             ->where('id', $childPartPeople->child_partable_id)
                                             ->first();
                                             
-                            if(!empty($business_people->{$relationship}()->get())){
-                                $resource = $business_people->{$relationship}()->get();
-                            } else {
-                                $resource = null;
-                            }
-                            
                         } else {
-                            
+
                             //get related people (Trustee)
-                            $childPartTrusteePeople = $application->parts()->where('child_partable_type','people')
-                                            ->whereIn('kind_id', ['3-13'])
-                                            ->whereNotNull('child_partable_id')
-                                            ->first();
-                                            
-                            if(!empty($childPartTrusteePeople)){
-                                
-                                $business_trustee_people = $application->people()
-                                            ->where('id', $childPartTrusteePeople->child_partable_id)
-                                            ->first();
-                                            
-                                if(!empty($business_trustee_people->{$relationship}()->get())){
-                                    $resource = $business_trustee_people->{$relationship}()->get();
-                                } else {
-                                    $resource = null;
-                                }
-                               
-                                            
-                            } else {
-                                $resource = null;
-                            }
-                            
+                            $business_people = $application->parts()->where('child_partable_type', 'people')
+                                ->whereIn('kind_id', ['3-13'])
+                                ->whereNotNull('child_partable_id')
+                                ->first();
+
                         }
+
+                        if (!empty($business_people->{$relationship}()->get())) {
+                            $resource = $business_people->{$relationship}()->get();
+                        } else {
+                            $resource = null;
+                        }
+                    
                         
                     }
                 break;
