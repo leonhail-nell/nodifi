@@ -51,12 +51,12 @@ class FamAuthorizer extends BaseAuthorizer
 
         if ($this->checkPermissions($action, $resource, 'own'))
         {
-            $creatorAndUsers = array_merge(
-                $application->creator()->pluck('id')->toArray(),
+            $ownerAndUsers = array_merge(
+                $application->owner()->pluck('id')->toArray(),
                 $application->users()->pluck('id')->toArray()
             );
 
-            if (in_array($this->authUser->id, $creatorAndUsers)) {
+            if (in_array($this->authUser->id, $ownerAndUsers)) {
                 return $this->accessible();
             }
         }
