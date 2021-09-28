@@ -77,13 +77,13 @@ class QuoteController extends NodifiApiController
                         
                     } else {
                         
-                        // get related people (Director) with occupancy
+                        // get related people (Director or Partner) with occupancy
                         $childPartPeople = $application->parts()->where('child_partable_type','people')
                                             ->whereIn('kind_id', ['3-4', '3-7'])
                                             ->whereNotNull('child_partable_id')
                                             ->first();                    
                                             
-                        // Log::info('DEBUG Residential Status: '.json_encode($b->toArray(), JSON_PRETTY_PRINT)); // for debug
+                        // Log::info('DEBUG Residential Status: '.json_encode($childPartPeople->toArray(), JSON_PRETTY_PRINT)); // for debug
                         if(!empty($childPartPeople)){
                             
                             $business_people = $application->people()
@@ -97,7 +97,30 @@ class QuoteController extends NodifiApiController
                             }
                             
                         } else {
-                            $resource = null;
+                            
+                            //get related people (Trustee)
+                            $childPartTrusteePeople = $application->parts()->where('child_partable_type','people')
+                                            ->whereIn('kind_id', ['3-13'])
+                                            ->whereNotNull('child_partable_id')
+                                            ->first();
+                                            
+                            if(!empty($childPartTrusteePeople)){
+                                
+                                $business_trustee_people = $application->people()
+                                            ->where('id', $childPartTrusteePeople->child_partable_id)
+                                            ->first();
+                                            
+                                if(!empty($business_trustee_people->{$relationship}()->get())){
+                                    $resource = $business_trustee_people->{$relationship}()->get();
+                                } else {
+                                    $resource = null;
+                                }
+                               
+                                            
+                            } else {
+                                $resource = null;
+                            }
+                            
                         }
                         
                     }
@@ -110,7 +133,7 @@ class QuoteController extends NodifiApiController
                         
                     } else {
                         
-                        // get related people (Director)
+                        // get related people (Director or Partner)
                         $childPartPeople = $application->parts()->where('child_partable_type','people')
                                             ->whereIn('kind_id', ['3-4', '3-7'])
                                             ->whereNotNull('child_partable_id')
@@ -125,7 +148,23 @@ class QuoteController extends NodifiApiController
                                             ->first();
                                             
                         } else {
-                            $resource = null;
+                            
+                            //get related people (Trustee)
+                            $childPartTrusteePeople = $application->parts()->where('child_partable_type','people')
+                                            ->whereIn('kind_id', ['3-13'])
+                                            ->whereNotNull('child_partable_id')
+                                            ->first();
+                                            
+                            if(!empty($childPartTrusteePeople)){
+                                
+                                $resource = $application->people()
+                                            ->where('id', $childPartTrusteePeople->child_partable_id)
+                                            ->first();
+                                            
+                            } else {
+                                $resource = null;
+                            }
+                            
                         }
                         
                     }
