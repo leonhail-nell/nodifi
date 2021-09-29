@@ -1876,6 +1876,15 @@
 
     </div>
 
+    <!-- Page 24 -->
+    <div class="document" style="background-color:white;">
+
+        <div class="text-center">
+            Design and distribution obligations are intended to help consumers obtain financial products that are appropriate for them. Each product  must have a Target Market Determination (TMD) which specifies the product issuer’s distribution conditions including who the target market of the product is. For more information, or to see the TMD for the recommended product, please ask your broker.
+        </div>
+
+    </div>
+
 
     <!-- Data -->
     <!-- <div class="document  {{$hideData ? 'hidden' : ''}}">
