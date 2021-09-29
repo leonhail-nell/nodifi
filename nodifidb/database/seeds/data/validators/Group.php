@@ -75,9 +75,9 @@ return array(
         "strict" => "1",
         "level" => "field",
         "field_id" => "21-2",
-        "validator" => "Laravel",
+        'validator' => 'CommonStrictRules',
         "data" => [
-            "rule" => 'unique:groups'
+            'validation' => 'uniqueSlug',
         ]
     ]
 );

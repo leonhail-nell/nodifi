@@ -58,9 +58,9 @@ return array(
         "strict" => "1",
         "level" => "field",
         "field_id" => "19-2", // slug
-        "validator" => "Laravel",
+        'validator' => 'CommonStrictRules',
         "data" => [
-            "rule" => 'unique:organisations'
+            'validation' => 'uniqueSlug',
         ]
     ]
 );
