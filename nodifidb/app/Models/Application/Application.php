@@ -45,6 +45,8 @@ class Application extends Model
         'guid'=>'string',
         'group_id' => 'integer',
         'owner_user_id'=>'integer',
+        'clone' => 'integer',
+        'source_application_id'=> 'integer',
         'meta_data' => 'string',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
