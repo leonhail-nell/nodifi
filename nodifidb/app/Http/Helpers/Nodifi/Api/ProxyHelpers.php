@@ -612,5 +612,26 @@ class ProxyHelpers
 
         return $rate;
     }
+    
+    public static function getBusinessPartablePeople($application)
+    {
+        $directorPartnerPeople = $application->parts()->where('child_partable_type','people')
+                                            ->whereIn('kind_id', ['3-4', '3-7'])
+                                            ->whereNotNull('child_partable_id')
+                                            ->first();
+        
+        if(empty($directorPartnerPeople)){
+            
+            $trusteePeople = $application->parts()->where('child_partable_type','people')
+                                            ->whereIn('kind_id', ['3-13'])
+                                            ->whereNotNull('child_partable_id')
+                                            ->first();
+            
+            return $trusteePeople;
+        
+        }                               
+                                            
+        return $directorPartnerPeople;
+    }
 
 }
