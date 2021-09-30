@@ -338,6 +338,14 @@
 
         </div>
 
+        <div class="body-1">
+
+            <p class="text-blue mb-0">Design and Distribution Obligations</p>
+
+            <p class="text-gray">Design and distribution obligations are intended to help consumers obtain financial products that are appropriate for them. Each product  must have a Target Market Determination (TMD) which specifies the product issuer’s distribution conditions including who the target market of the product is. For more information, or to see the TMD for the recommended product, please ask your broker.</p>
+
+        </div>
+
     </div>
 
     <!-- Page 6 -->
@@ -1872,15 +1880,6 @@
 
         <div class="pa-2 warning" style="position: absolute; bottom: 30px; right: 30px; left: 30px;">
             <strong>Disclaimer:</strong> By signing this document you agree to the terms, disclaimers, and acknowledgements set out on the previous page.
-        </div>
-
-    </div>
-
-    <!-- Page 24 -->
-    <div class="document" style="background-color:white;">
-
-        <div class="text-center">
-            Design and distribution obligations are intended to help consumers obtain financial products that are appropriate for them. Each product  must have a Target Market Determination (TMD) which specifies the product issuer’s distribution conditions including who the target market of the product is. For more information, or to see the TMD for the recommended product, please ask your broker.
         </div>
 
     </div>
