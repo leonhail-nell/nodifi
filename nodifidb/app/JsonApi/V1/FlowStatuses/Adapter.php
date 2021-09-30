@@ -49,7 +49,6 @@ class Adapter extends FamAdapter
         }
 
         if ($flowStatus->completed == 1) {
-            event(new AppSubmitted($flowStatus->application));
             event(new Completed($flowStatus, $flowStatus->completedEvent()));
         }
         //JOY: commenting this as old logic in getting the last step of the flow to trigger the event

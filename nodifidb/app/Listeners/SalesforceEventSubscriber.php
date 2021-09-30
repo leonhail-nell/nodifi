@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
+use App\Events\Application\Submitted as AppSubmitted;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
 use Illuminate\Support\Facades\Log;
@@ -10,7 +11,6 @@ use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\LeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
-use App\Nodifi\Services\MappingService;
 use Config;
 
 class SalesforceEventSubscriber implements ShouldQueue
@@ -29,25 +29,25 @@ class SalesforceEventSubscriber implements ShouldQueue
         $isScenario = $application->leads()->where('form', "Scenario")->exists();
         $isTickNFlick = $application->leads()->where('form', "Tick n Flick")->exists();
 
-        // * If the app originated from a tick n flick, then the b2c app will push to sf. 
+        // * If the app originated from a tick n flick, then the b2c app will push to sf.
         // * If the app originated from a scenario, then the b2c app will not push to sf.
         // * If the app originated from a full app, then the b2c app will not push to sf.
-		
+
 		$push = false;
-		
+
         if ($tagInvite) {
-	        
+
 	        if ($isTickNFlick) {
-		        
+
 		        $push = true;
 	        }
 
         } else {
-			
+
 		    $push = true;
-			
-        } 
-        
+
+        }
+
         if ($push) {
 
             Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
@@ -62,12 +62,14 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $job = new JitterbitFlowCompleted($application->id);
                 $job->handle();
             }
-	        
+
+            event(new AppSubmitted($flowStatus->application));
+
         } else {
-	        
+
             Log::info('LISTEN sendFlowCompletedToSalesforce. Do Not Push to Salesforce. ', ['application : ' . $application->id, 'isScenario : ' . $isScenario, 'isTickNFlick : ' . $isTickNFlick]);
         }
-        
+
     }
 
     public function sendLeadCreatedToSalesforce($event)
