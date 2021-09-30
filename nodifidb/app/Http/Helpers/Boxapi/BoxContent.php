@@ -19,7 +19,7 @@ trait BoxContent {
 
 	/* Get the list of items in the mentioned folder */
 	public function getFolderItems($folder_id) {
-		$url = $this->api_url . "/folders/$folder_id/items?limit=1000";
+		$url = $this->api_url . "/folders/$folder_id/items?limit=".config('boxapi.folder_limit');
 		return $this->get($url);
 	}
 
