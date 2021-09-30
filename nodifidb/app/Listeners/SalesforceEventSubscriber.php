@@ -63,7 +63,7 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $job->handle();
             }
 
-            event(new AppSubmitted($flowStatus->application));
+            event(new AppSubmitted($application));
 
         } else {
 
