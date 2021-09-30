@@ -671,6 +671,10 @@ class Application extends Model
         return $this->owner()->doesntExist();
     }
 
+    public function isMine() {
+        return !$this->isGuest() && $this->owner->id == Auth::user()->id;
+    }
+
     public function accessible($action)
     {
         $accessible = false;

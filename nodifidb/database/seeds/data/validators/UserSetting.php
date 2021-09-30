@@ -32,7 +32,7 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "42-3", // noc1_ui_new_app_owner_select
+        "field_id" => "42-3", // can_submit_app_own
         "validator" => "Laravel",
         "data" => [
             "rule" => "integer"
@@ -44,7 +44,7 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "42-4", // noc1_ui_new_app_owner_select_me
+        "field_id" => "42-4", // can_submit_app_others
         "validator" => "Laravel",
         "data" => [
             "rule" => "integer"
@@ -56,7 +56,19 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "42-5", // noc1_ui_my_apps_user_filter
+        "field_id" => "42-5", // can_select_app_owner_own
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "integer"
+        ]
+    ],
+    [
+        "id" => "5",
+        "resource" => $resource,
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-6", // can_select_app_owner_others
         "validator" => "Laravel",
         "data" => [
             "rule" => "integer"
@@ -68,7 +80,7 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "42-6", // attach_to_users_on_applications_created
+        "field_id" => "42-7", // attach_to_users_on_applications_created
         "validator" => "Laravel",
         "data" => [
             "rule" => "integer"
@@ -80,7 +92,7 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "42-7", // attach_to_users_on_applications_updated
+        "field_id" => "42-8", // attach_to_users_on_applications_updated
         "validator" => "Laravel",
         "data" => [
             "rule" => "integer"

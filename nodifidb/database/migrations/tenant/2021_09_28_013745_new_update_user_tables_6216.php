@@ -15,10 +15,11 @@ class NewUpdateUserTables6216 extends Migration
     {
          // FLEX1-6272
          Schema::table('user_settings', function(Blueprint $table) {
-            $table->tinyInteger('noc1_ui_new_app_owner_select')->default(0)->after('locked_rate');
-            $table->tinyInteger('noc1_ui_new_app_owner_select_me')->default(0)->after('noc1_ui_new_app_owner_select');
-            $table->tinyInteger('noc1_ui_my_apps_user_filter')->default(0)->after('noc1_ui_new_app_owner_select_me');
-            $table->tinyInteger('attach_to_users_on_applications_created')->default(0)->after('noc1_ui_my_apps_user_filter');
+            $table->tinyInteger('can_submit_app_own')->default(0)->after('locked_rate');
+            $table->tinyInteger('can_submit_app_others')->default(0)->after('can_submit_app_own');
+            $table->tinyInteger('can_select_app_owner_own')->default(0)->after('can_submit_app_others');
+            $table->tinyInteger('can_select_app_owner_others')->default(0)->after('can_select_app_owner_own');
+            $table->tinyInteger('attach_to_users_on_applications_created')->default(0)->after('can_select_app_owner_others');
             $table->tinyInteger('attach_to_users_on_applications_updated')->default(0)->after('attach_to_users_on_applications_created');
         });
 
@@ -44,9 +45,10 @@ class NewUpdateUserTables6216 extends Migration
          // FLEX1-6272
          Schema::table('user_settings', function(Blueprint $table) {
             $table->dropColumn([
-                'noc1_ui_new_app_owner_select',
-                'noc1_ui_new_app_owner_select_me',
-                'noc1_ui_my_apps_user_filter',
+                'can_submit_app_own',
+                'can_submit_app_others',
+                'can_select_app_owner_own',
+                'can_select_app_owner_others',
                 'attach_to_users_on_applications_created',
                 'attach_to_users_on_applications_updated'
             ]);

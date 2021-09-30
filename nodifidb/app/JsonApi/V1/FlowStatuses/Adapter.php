@@ -2,7 +2,6 @@
 
 namespace App\JsonApi\V1\FlowStatuses;
 
-use App\Events\Application\Submitted as AppSubmitted;
 use App\Events\FlowStatus\Created;
 use App\Events\FlowStatus\Completed;
 use App\JsonApi\V1\FamAdapter;
@@ -50,7 +49,6 @@ class Adapter extends FamAdapter
 
         if ($flowStatus->completed == 1) {
             parent::updated($flowStatus); // trigger FamUpdated
-            event(new AppSubmitted($flowStatus->application));
             event(new Completed($flowStatus, $flowStatus->completedEvent()));
         }
         //JOY: commenting this as old logic in getting the last step of the flow to trigger the event
