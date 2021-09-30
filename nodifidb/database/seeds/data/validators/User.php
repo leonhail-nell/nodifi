@@ -98,4 +98,15 @@ return array(
             'validation' => 'validateGroupsToOrgGroups',
         ],
     ],
+    [
+        'id' => '9',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserStrictRules',
+        'data' => [
+            'validation' => 'cannotUpdateWithActiveGroup',
+        ],
+    ],
 );

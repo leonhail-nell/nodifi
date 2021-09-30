@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\UserPreference;
+namespace App\JsonApi\V1\UserPreferences;
 
 use App\JsonApi\V1\BaseSchema;
 

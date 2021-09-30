@@ -91,6 +91,7 @@ return [
         'mappings'         => \App\Models\Application\Mapping::class,
         'mapping-results'  => \App\Models\Application\MappingResult::class,
         'file-notes'       => \App\Models\Application\FileNote::class,
+        'user-preferences' => \App\UserPreference::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

@@ -133,7 +133,7 @@ class UserStrictRulesValidator extends StrictRulesValidator
             $preference = $resource->record()->preference;
         }
 
-        if ( is_null($preference) ) return;
+        if ( is_null($preference ?? null) ) return;
 
         $roles        = $resource->relationships('roles');
         $groups       = $resource->relationships('groups');

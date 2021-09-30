@@ -84,7 +84,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('user-setting');
                 $relation->hasMany('quote-settings');
                 $relation->hasOne('organisation');
-                $relation->hasOne('preference');
+                $relation->hasOne('preference', 'user-preferences');
             });
 
             $api->resource('user-preferences')->relationships(function ($relation) {

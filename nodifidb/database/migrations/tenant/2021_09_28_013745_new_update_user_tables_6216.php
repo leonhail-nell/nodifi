@@ -27,6 +27,7 @@ class NewUpdateUserTables6216 extends Migration
             $table->increments('id');
             $table->unsignedInteger('user_id')->nullable();
             $table->unsignedInteger('active_group_id')->nullable();
+            $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('active_group_id')->references('id')->on('groups');

@@ -181,7 +181,7 @@ class RolesTableSeeder extends Seeder
     private function admin()
     {
         $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, [
-            'organisations', 'users',
+            'organisations', 'users', 'user-preferences',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
             'quote-settings', 'quotes', 'file-notes','groups'
         ]);
@@ -196,14 +196,20 @@ class RolesTableSeeder extends Seeder
 
     private function tenant($type = '') {
 
-        $userPermissions = $this->ids($this->permissions::search('read', 'all', 'users'));
+        $userPermissions = $this->ids([
+            $this->permissions::search('read', 'all', 'users'),
+            $this->permissions::search(['read', 'update'], 'all', 'user-preferences'),
+        ]);
 
         return array_merge($this->higherPermissions($type, 'all'), $userPermissions);
     }
 
     private function organisation($type = '') {
 
-        $userPermissions = $this->ids($this->permissions::search('read', 'organisation', 'users'));
+        $userPermissions = $this->ids([
+            $this->permissions::search('read', 'organisation', 'users'),
+            $this->permissions::search(['read', 'update'], 'organisation', 'user-preferences'),
+        ]);
 
         return array_merge($this->higherPermissions($type, 'organisation'), $userPermissions);
     }
@@ -221,6 +227,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read', 'update'], 'own', 'quote-settings'),
             $this->permissions::search(['create', 'read'], 'own', 'file-notes'),
+            $this->permissions::search(['read', 'update'], 'own', 'user-preferences'),
         ]);
 
         return $permissions;

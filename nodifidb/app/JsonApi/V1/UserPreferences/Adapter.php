@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\UserPreference;
+namespace App\JsonApi\V1\UserPreferences;
 
 use App\JsonApi\V1\BaseAdapter;
 
@@ -11,11 +11,11 @@ class Adapter extends BaseAdapter
     // relationships
     protected function user()
     {
-        return $this->hasOne();
+        return $this->belongsTo();
     }
 
     protected function activeGroup()
     {
-        return $this->hasOne();
+        return $this->belongsTo();
     }
 }

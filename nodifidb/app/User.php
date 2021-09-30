@@ -77,6 +77,7 @@ class User extends Authenticatable
             'organisation'        => null,
             'userSetting'         => 'user-setting',
             'quoteSettings'       => 'quote-settings',
+            'preference'          => null,
         ];
     }
 
