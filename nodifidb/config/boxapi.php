@@ -76,7 +76,7 @@ return [
     |
     */
 
-    'folder_limit'        => env('BOX_FOLDER_ITEM_LIST', "2000"),
+    'folder_limit'        => env('BOX_FOLDER_ITEM_LIMIT', "2000"),
 
     /*
     |--------------------------------------------------------------------------
