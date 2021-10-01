@@ -70,15 +70,15 @@ class UserPreferenceStrictRulesValidator extends Validator
         }
 
         $userSetting = $user->userSetting;
-        $userGroups  = $user->groups->merge($user->organisation->groups)->unique();
+        $userGroups  = $user->groups->merge($user->organisation->groups ?? collect([]))->unique();
 
         $this->passed = $userSetting->b2b === 1 && !is_null($userGroups->find($groupId));
 
-        if ( is_null($userGroups->find($groupId)) ) {
-            $this->errorMessage = 'Forbidden Access. User cannot be related to the active group.';
-        }
-        else if ($userSetting->b2b === 0) {
+        if ($userSetting->b2b === 0) {
             $this->errorMessage = 'Forbidden Access. B2C User cannot be related to any groups.';
+        }
+        else if ( is_null($userGroups->find($groupId)) ) {
+            $this->errorMessage = 'Forbidden Access. User cannot be related to the active group.';
         }
     }
 }

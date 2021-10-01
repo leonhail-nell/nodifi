@@ -63,7 +63,7 @@ return array(
         ]
     ],
     [
-        "id" => "5",
+        "id" => "6",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",
@@ -75,7 +75,7 @@ return array(
         ]
     ],
     [
-        "id" => "6",
+        "id" => "7",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",
@@ -87,7 +87,7 @@ return array(
         ]
     ],
     [
-        "id" => "7",
+        "id" => "8",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",

@@ -14,6 +14,7 @@ class Updated
     public function __construct($application, $data = null)
     {
         $this->application = $application;
+        $this->eventName   = $application::EVENTS['updated'];
         $this->data        = $data;
     }
 }

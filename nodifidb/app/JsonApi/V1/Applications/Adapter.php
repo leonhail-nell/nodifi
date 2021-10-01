@@ -21,7 +21,7 @@ class Adapter extends BaseAdapter
     }
 
     protected function updated(Application $application) {
-        event(new Updated($application, $application->updatedEvent()));
+        event(new Updated($application));
     }
 
     // Relationships --------------------------------------------------------------

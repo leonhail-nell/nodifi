@@ -63,6 +63,7 @@ class Application extends Model
 
     const EVENTS = [
         'created'   => 'applications.created',
+        'updated'   => 'applications.updated',
         'invite'    => 'run.invite',
         'clone'     => 'run.clone',
         'submitted' => 'applications.submitted',
