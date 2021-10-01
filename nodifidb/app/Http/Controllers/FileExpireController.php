@@ -101,7 +101,8 @@ class FileExpireController extends Controller
                                 if(file_exists($dst)){
                                     if(file_exists(($dst . "/.htaccess")))
                                         unlink($dst . "/.htaccess");
-                                    rmdir($dst);
+                                    if(self::is_dir_empty($dst))
+                                        rmdir( $dst );
                                 } 
                             }
                         }
