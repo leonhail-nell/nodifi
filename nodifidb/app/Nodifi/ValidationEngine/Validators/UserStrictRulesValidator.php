@@ -45,105 +45,109 @@ class UserStrictRulesValidator extends StrictRulesValidator
         }
     }
 
-    public function orgIsRequiredIfB2B(RequestResource $resource) {
+    // ! No longer applies as of FLEX1-6441
+    // public function orgIsRequiredIfB2B(RequestResource $resource) {
 
-        $userSetting = $resource->relationships('user-setting');
+    //     $userSetting = $resource->relationships('user-setting');
 
-        if ( empty($userSetting) ) return;
+    //     if ( empty($userSetting) ) return;
 
-        list($type, $id) = collect($userSetting)->first();
+    //     list($type, $id) = collect($userSetting)->first();
 
-        $userSetting = Resources::getClass($type)::find($id);
-        $isB2B = $userSetting->b2b === 1;
+    //     $userSetting = Resources::getClass($type)::find($id);
+    //     $isB2B = $userSetting->b2b === 1;
 
-        $isRelatingToOrg = !empty($resource->relationships('organisation'));
+    //     $isRelatingToOrg = !empty($resource->relationships('organisation'));
 
-        // --------------------------------------------------------------------
+    //     // --------------------------------------------------------------------
 
-        $this->errorMessage = "A B2B user must have an organistion.";
+    //     $this->errorMessage = "A B2B user must have an organistion.";
 
-        if ($resource->requestMethod() == 'create' && $isB2B) {
-            $this->passed = $isRelatingToOrg;
-        }
-        else if ($resource->requestMethod() == 'update' && $isB2B) {
+    //     if ($resource->requestMethod() == 'create' && $isB2B) {
+    //         $this->passed = $isRelatingToOrg;
+    //     }
+    //     else if ($resource->requestMethod() == 'update' && $isB2B) {
 
-            $user = $resource->record();
-            $this->passed = $user->organisation()->exists() || $isRelatingToOrg;
-        }
-    }
+    //         $user = $resource->record();
+    //         $this->passed = $user->organisation()->exists() || $isRelatingToOrg;
+    //     }
+    // }
 
-    public function validateGroupAndOrgRelationship(RequestResource $resource) {
+    // ! No longer applies as of FLEX1-6441
+    // public function validateGroupAndOrgRelationship(RequestResource $resource) {
 
-        $userSetting = $this->getUserSetting($resource);
+    //     $userSetting = $this->getUserSetting($resource);
 
-        if ( $userSetting && $userSetting->b2b === 1) return;
+    //     if ( $userSetting && $userSetting->b2b === 1) return;
 
-        $this->errorMessage = "A B2C user should not belong to an organisation or to any groups.";
+    //     $this->errorMessage = "A B2C user should not belong to an organisation or to any groups.";
 
-        if ( in_array($resource->requestMethod(), ['create', 'update']) ) {
-            $this->passed = empty($resource->relationships('groups')) && empty($resource->relationships('organisation'));
-        }
-    }
+    //     if ( in_array($resource->requestMethod(), ['create', 'update']) ) {
+    //         $this->passed = empty($resource->relationships('groups')) && empty($resource->relationships('organisation'));
+    //     }
+    // }
 
-    public function validateGroupsToOrgGroups(RequestResource $resource) {
+    // ! No longer applies as of FLEX1-6441
+    // public function validateGroupsToOrgGroups(RequestResource $resource) {
 
-        if (!in_array($resource->requestMethod(), ['create', 'update'])) return;
+    //     if (!in_array($resource->requestMethod(), ['create', 'update'])) return;
 
-        switch ($resource->requestMethod()) {
+    //     switch ($resource->requestMethod()) {
 
-            case 'create':
-                $org = $this->getRelated($resource, 'organisation');
-                $groups = $this->getRelated($resource, 'groups', $singleRecord = false) ?? [];
-                break;
+    //         case 'create':
+    //             $org = $this->getRelated($resource, 'organisation');
+    //             $groups = $this->getRelated($resource, 'groups', $singleRecord = false) ?? [];
+    //             break;
 
-            case 'update':
-                $user  = $resource->record();
-                $org = $this->getRelated($resource, 'organisation') ?? $user->organisation;
+    //         case 'update':
+    //             $user  = $resource->record();
+    //             $org = $this->getRelated($resource, 'organisation') ?? $user->organisation;
 
-                $groups = $user->groups->pluck('id')->toArray(); // get current user groups
-                $groups = array_merge($groups, $this->getRelated($resource, 'groups', $singleRecord = false) ?? []); // get groups being added in through the request
-                break;
-        }
+    //             $groups = $user->groups->pluck('id')->toArray(); // get current user groups
+    //             $groups = array_merge($groups, $this->getRelated($resource, 'groups', $singleRecord = false) ?? []); // get groups being added in through the request
+    //             break;
+    //     }
 
-        $this->errorMessage = "Related group(s) should be under the user's organisation.";
+    //     $this->errorMessage = "Related group(s) should be under the user's organisation.";
 
-        foreach($groups as $group) {
+    //     foreach($groups as $group) {
 
-            $this->passed = $org->groups()->where('id', $group)->exists();
+    //         $this->passed = $org->groups()->where('id', $group)->exists();
 
-            if ( !$this->passed ) break;
-        }
-    }
+    //         if ( !$this->passed ) break;
+    //     }
+    // }
 
-    public function cannotUpdateWithActiveGroup(RequestResource $resource) {
+    // ! No longer applies as of FLEX1-6441
+    // public function cannotUpdateWithActiveGroup(RequestResource $resource) {
 
-        $method = $resource->requestMethod();
+    //     $method = $resource->requestMethod();
 
-        if ( !in_array($method, ['create', 'update']) ) return;
+    //     if ( !in_array($method, ['create', 'update']) ) return;
 
-        $data = $resource->relationships('preference');
+    //     $data = $resource->relationships('preference');
 
-        if ( !empty($data) ) {
+    //     if ( !empty($data) ) {
 
-            list($type, $id) = collect($data)->first();
+    //         list($type, $id) = collect($data)->first();
 
-            $preference = Resources::getClass($type)::find($id);
-        }
-        else if ($method == 'update') {
-            $preference = $resource->record()->preference;
-        }
+    //         $preference = Resources::getClass($type)::find($id);
+    //     }
+    //     else if ($method == 'update') {
+    //         $preference = $resource->record()->preference;
+    //     }
 
-        if ( is_null($preference ?? null) ) return;
+    //     if ( is_null($preference ?? null) ) return;
 
-        $roles        = $resource->relationships('roles');
-        $groups       = $resource->relationships('groups');
-        $organisation = $resource->relationships('organisation');
+    //     $roles        = $resource->relationships('roles');
+    //     $groups       = $resource->relationships('groups');
+    //     $organisation = $resource->relationships('organisation');
 
-        if ( empty($roles) && empty($groups) && empty($organisation) ) return;
+    //     if ( empty($roles) && empty($groups) && empty($organisation) ) return;
 
-        $this->errorMessage = "Cannot update User's Role(s), Group(s), or Organisation while user has an active group.";
-        $this->passed = is_null($preference->activeGroup);
-    }
+    //     $this->errorMessage = "Cannot update User's Role(s), Group(s), or Organisation while user has an active group.";
+    //     $this->passed = is_null($preference->activeGroup);
+    // }
 
     // helpers ----------------------------------------
 
@@ -165,20 +169,21 @@ class UserStrictRulesValidator extends StrictRulesValidator
         return $related;
     }
 
-    private function getUserSetting($resource) {
+    // ! Unused
+    // private function getUserSetting($resource) {
 
-        switch ($resource->requestMethod()) {
+    //     switch ($resource->requestMethod()) {
 
-            case 'create':
-                $userSetting = $this->getRelated($resource, 'user-setting');
-                break;
+    //         case 'create':
+    //             $userSetting = $this->getRelated($resource, 'user-setting');
+    //             break;
 
-            case 'update':
-                $user  = $resource->record();
-                $userSetting = $this->getRelated($resource, 'user-setting') ?? $user->userSetting;
-                break;
-        }
+    //         case 'update':
+    //             $user  = $resource->record();
+    //             $userSetting = $this->getRelated($resource, 'user-setting') ?? $user->userSetting;
+    //             break;
+    //     }
 
-        return $userSetting;
-    }
+    //     return $userSetting;
+    // }
 }

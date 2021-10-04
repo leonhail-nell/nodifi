@@ -29,62 +29,64 @@ class UserSettingStrictRulesValidator extends Validator
         }
     }
 
-    private function getOwnerAndB2b($attributes, $resource) {
+    // ! Commented code below no longer applies as of FLEX1-6441
 
-        $getOwnerFromRequest = function($resource) {
+    // private function getOwnerAndB2b($attributes, $resource) {
 
-            $owner = $resource->relationships('owner');
+    //     $getOwnerFromRequest = function($resource) {
 
-            if (empty($owner)) return null;
+    //         $owner = $resource->relationships('owner');
 
-            list($type, $id) = collect($owner)->first();
+    //         if (empty($owner)) return null;
 
-            return Resources::getClass($type)::find($id);
-        };
+    //         list($type, $id) = collect($owner)->first();
 
-        switch ($resource->requestMethod()) {
+    //         return Resources::getClass($type)::find($id);
+    //     };
 
-            case 'create':
-                $b2b   = $attributes['b2b'] ?? null;
-                $owner = $getOwnerFromRequest($resource);
-                break;
+    //     switch ($resource->requestMethod()) {
 
-            case 'update':
-                $userSetting = $resource->record();
-                $b2b         = $attributes['b2b'] ?? $userSetting->b2b;
-                $owner       = $getOwnerFromRequest($resource) ?? $userSetting->owner;
-                break;
-        }
+    //         case 'create':
+    //             $b2b   = $attributes['b2b'] ?? null;
+    //             $owner = $getOwnerFromRequest($resource);
+    //             break;
 
-        return [ $owner, $b2b ];
-    }
+    //         case 'update':
+    //             $userSetting = $resource->record();
+    //             $b2b         = $attributes['b2b'] ?? $userSetting->b2b;
+    //             $owner       = $getOwnerFromRequest($resource) ?? $userSetting->owner;
+    //             break;
+    //     }
 
-    protected function b2bUserMustHaveOrg($attributes, $resource) {
+    //     return [ $owner, $b2b ];
+    // }
 
-        list($owner, $b2b) = $this->getOwnerAndB2b($attributes, $resource);
+    // protected function b2bUserMustHaveOrg($attributes, $resource) {
 
-        if ( $owner && is_a($owner, \App\User::class) && $b2b === 1 ) {
+    //     list($owner, $b2b) = $this->getOwnerAndB2b($attributes, $resource);
 
-            $this->errorMessage = "A B2B user must belong to an organisation.";
+    //     if ( $owner && is_a($owner, \App\User::class) && $b2b === 1 ) {
 
-            $this->passed = $owner->organisation()->exists();
-        }
-    }
+    //         $this->errorMessage = "A B2B user must belong to an organisation.";
 
-    protected function b2cUserShouldNotHaveOrgAndGroups($attributes, $resource) {
+    //         $this->passed = $owner->organisation()->exists();
+    //     }
+    // }
 
-        list($owner, $b2b) = $this->getOwnerAndB2b($attributes, $resource);
+    // protected function b2cUserShouldNotHaveOrgAndGroups($attributes, $resource) {
 
-        if ( $owner && is_a($owner, \App\User::class) && $b2b === 0 ) {
+    //     list($owner, $b2b) = $this->getOwnerAndB2b($attributes, $resource);
 
-            if ($owner->organisation()->exists()) {
-                $this->errorMessage = "A B2C user should not belong to an organisation.";
-            }
-            else if ($owner->groups()->exists()) {
-                $this->errorMessage = "A B2C user should not belong to any groups.";
-            }
+    //     if ( $owner && is_a($owner, \App\User::class) && $b2b === 0 ) {
 
-            $this->passed = $owner->organisation()->doesntExist() && $owner->groups()->doesntExist();
-        }
-    }
+    //         if ($owner->organisation()->exists()) {
+    //             $this->errorMessage = "A B2C user should not belong to an organisation.";
+    //         }
+    //         else if ($owner->groups()->exists()) {
+    //             $this->errorMessage = "A B2C user should not belong to any groups.";
+    //         }
+
+    //         $this->passed = $owner->organisation()->doesntExist() && $owner->groups()->doesntExist();
+    //     }
+    // }
 }

@@ -7,7 +7,7 @@ return array(
 
         'id' => '1',
         'resource' => $resource,
-        'active' => 1,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
         'strict' => 1,
         'level' => 'record',
         'validator' => 'UserSettingStrictRules',
@@ -18,7 +18,7 @@ return array(
     [
         'id' => '2',
         'resource' => $resource,
-        'active' => 1,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
         'strict' => 1,
         'level' => 'record',
         'validator' => 'UserSettingStrictRules',

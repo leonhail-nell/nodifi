@@ -27,7 +27,7 @@ class StrictRulesValidator extends Validator
             $this->message = $this->makeMessage($this->passed, $this->errorMessage);
         }
         else {
-            abort(404, "Error in $resource->type Validation. Validation [$validation] does not exist.");
+            abort(404, "Error in {$resource->type()} Validation. Validation [$validation] does not exist.");
         }
     }
 }
