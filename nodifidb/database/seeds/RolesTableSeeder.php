@@ -215,7 +215,13 @@ class RolesTableSeeder extends Seeder
     }
 
     private function group($type = '') {
-        return $this->higherPermissions($type, 'group');
+
+        $userPermissions = $this->ids([
+            $this->permissions::search('read', 'group', 'users'),
+            $this->permissions::search(['read', 'update'], 'group', 'user-preferences'),
+        ]);
+
+        return array_merge($this->higherPermissions($type, 'group'), $userPermissions);
     }
 
     private function registered()
