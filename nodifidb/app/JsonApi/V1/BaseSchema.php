@@ -65,6 +65,8 @@ abstract class BaseSchema extends SchemaProvider
                 $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $config['show_related'];
                 $data[self::SHOW_SELF]    = $data[self::SHOW_SELF]    ?? $config['show_self'];
 
+                if ($data[self::DATA] ?? false) continue;
+
                 $filter = new RelationshipAuthFilter($this->resourceType, $resource, $alias, $data['relationship'] ?? null);
                 $records = $filter->run();
 

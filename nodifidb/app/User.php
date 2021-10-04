@@ -197,25 +197,25 @@ class User extends Authenticatable
 
     public static function allAccessible($user): Collection
     {
+        if (is_null($user)) return collect([]);
+
+        if ($user->canRead('all', self::TYPE)) return collect(self::all());
+
         $records = collect([]);
 
-        if (is_null($user)) return $records;
+        $groups = $user->groups->pluck('id')->toArray();
 
-        if ($user->canRead('all', self::TYPE)) {
-            $records = $records->merge(self::all());
+        if ($groups && $user->canRead('group', self::TYPE)) {
+
+            $query = self::whereHas('groups', function($query) use ($groups) {
+                $query->whereIn('id', $groups);
+            });
+
+            $records = $records->merge($query->get());
         }
-        else {
 
-            if ($user->canRead('organisation', self::TYPE)) {
-
-                $org = $user->organisation;
-
-                $records = $records->merge($org->users()->get());
-            }
-
-            if ($user->canRead('own', self::TYPE)) {
-                $records = $records->merge([$user]);
-            }
+        if ($user->canRead('own', self::TYPE)) {
+            $records = $records->merge([$user]);
         }
 
         return $records;

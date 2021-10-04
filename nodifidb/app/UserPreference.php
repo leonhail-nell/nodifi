@@ -2,8 +2,10 @@
 
 namespace App;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class UserPreference extends Model
 {
@@ -63,5 +65,17 @@ class UserPreference extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public static function allAccessible($user): Collection
+    {
+        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
+        $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
+
+        $records = collect(self::whereHas('user', function($query) use ($accessibleUsers) {
+            $query->whereIn('id', $accessibleUsers);
+        })->get());
+
+        return $records;
     }
 }

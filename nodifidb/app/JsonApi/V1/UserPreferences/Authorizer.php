@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\UserPreferences;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAuthorizer;
 
 class Authorizer extends BaseAuthorizer
@@ -12,34 +13,12 @@ class Authorizer extends BaseAuthorizer
      * note:
      * * overwrote the parent's function to be able to check record level
      */
-    protected function hasRecordPermission($userPreference, $action, $resource)
+    protected function hasRecordPermission($record, $action, $resource)
     {
-        $user = $userPreference->user;
+        if (parent::hasRecordPermission($record, $action, $resource)) return $this->accessible();
 
-        if (is_null($user) || $this->checkPermissions($action, $resource, 'all')) {
-            return $this->accessible();
-        }
+        $accessibleRecords = Resources::getClass('user-preferences')::allAccessible($this->authUser);
 
-        if ($this->checkPermissions($action, $resource, 'organisation'))
-        {
-            $authOrg = $this->authUser->organisation;
-
-            $isUserUnderOrg = !is_null($authOrg->users->find($user));
-
-            if ( $isUserUnderOrg ) {
-                return $this->accessible();
-            }
-        }
-
-        if ($this->checkPermissions($action, $resource, 'own'))
-        {
-            $user = $user->id;
-
-            if ($this->authUser->id == $user) {
-                return $this->accessible();
-            }
-        }
-
-        return false;
+        return $accessibleRecords->where('id', $record->id)->isNotEmpty() ? $this->accessible() : false;
     }
 }

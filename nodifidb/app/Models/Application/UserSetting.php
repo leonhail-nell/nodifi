@@ -92,26 +92,12 @@ class UserSetting extends Model
 
     public static function allAccessible($user): Collection
     {
-        $records = collect([]);
+        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
+        $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
 
-        if ( is_null($user) ) return $records;
-
-        if ($user->canRead('organisation', self::TYPE)) {
-            $users = $user->organisation->users->pluck('id')->toArray();
-        }
-
-        else if ($user->canRead('group', self::TYPE)) {
-
-            $groups = $user->groups()->pluck('id')->toArray();
-            $users = Resources::getClass('users')::ofGroups($groups)->pluck('id')->toArray();
-        }
-
-        else if ($user->canRead('own', self::TYPE)) {
-            $users = [$user->id];
-        }
-
-        $records = $records->merge(self::where('settingable_type', 'users')->where(function($query) use ($users) {
-            $query->whereIn('settingable_id', $users);
+        $userSettings = self::where('settingable_type', 'users');
+        $records = collect($userSettings->where(function($query) use ($accessibleUsers) {
+            $query->whereIn('settingable_id', $accessibleUsers);
         })->get());
 
         return $records;
