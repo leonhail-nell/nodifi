@@ -18,7 +18,7 @@ class Schema extends BaseSchema
             'quote-settings'       => 'exclude',
             'created-applications' => 'exclude',
             'applications'         => 'exclude',
-            'preference'           => array(),
+            //'preference'           => array(),
         ]);
     }
 }
