@@ -75,7 +75,7 @@ return [
 				'page'           => 'resource-groups',
 				'plural'         => "groups",
 				'singular'       => "group",
-				'build-examples' => ['get-all', 'get-one'],
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-glasses-guides',
@@ -117,6 +117,12 @@ return [
 				'page'           => 'resource-occupancies',
 				'plural'         => "occupancies",
 				'singular'       => "occupancy",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-organisations',
+				'plural'         => "organisations",
+				'singular'       => "organisation",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
@@ -300,6 +306,10 @@ return [
 					[
 						'label' => "Occupancies",
 						'url'   => "resource-occupancies"
+					],
+					[
+						'label' => "Organisations",
+						'url'   => "resource-organisations"
 					],
 					[
 						'label' => "Parts",

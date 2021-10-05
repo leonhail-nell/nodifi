@@ -44,8 +44,8 @@ class BoxController extends Controller
 
         $box_path = "nodifi-cloud/".$domain."/".$org."/applications/PARTNER FOLDER - ".$guid;
         $box_folders = explode("/",$box_path);
-        $parent_folder_items = $boxAPI->getFolderItems($parentFolderId);
-        list($b2b_folder_id, $b2c_folder_id) = BoxHelpers::createFolderHierarchy($boxAPI,$box_folders,$parent_folder_items,$parentFolderId);
+        // $parent_folder_items = $boxAPI->getFolderItems($parentFolderId);
+        list($b2b_folder_id, $b2c_folder_id) = BoxHelpers::createFolderHierarchy($boxAPI,$box_folders,$parentFolderId);
 
         $b2b_box_token = $boxAPI->get_token();
         $b2b_iframe_url = config('app.url')."/box/".$b2b_folder_id."/".$b2b_box_token;

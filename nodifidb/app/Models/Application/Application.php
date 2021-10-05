@@ -41,16 +41,16 @@ class Application extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'guid'=>'string',
-        'group_id' => 'integer',
-        'owner_user_id'=>'integer',
-        'clone'                => 'integer',
-        'source_application_id'=> 'integer',
-        'meta_data'            => 'string',
-        'created_at'           => 'datetime',
-        'updated_at'           => 'datetime',
-        'archived_at'          => 'datetime'
+        'id'                    => 'integer',
+        'guid'                  => 'string',
+        'group_id'              => 'integer',
+        'owner_user_id'         => 'integer',
+        'clone'                 => 'integer',
+        'source_application_id' => 'integer',
+        'meta_data'             => 'string',
+        'created_at'            => 'datetime',
+        'updated_at'            => 'datetime',
+        'archived_at'           => 'datetime'
     ];
 
     // default `type`

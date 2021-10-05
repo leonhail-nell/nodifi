@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
+use App\Events\Application\Submitted as AppSubmitted;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
 use Illuminate\Support\Facades\Log;
@@ -10,7 +11,6 @@ use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\LeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
-use App\Events\Application\Submitted as AppSubmitted;
 use Config;
 use Illuminate\Support\Facades\Auth;
 
@@ -76,7 +76,7 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $job->handle();
             }
 
-            event(new AppSubmitted($flowStatus->application));
+            event(new AppSubmitted($application));
 
         } else {
 
