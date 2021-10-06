@@ -24,10 +24,14 @@ class ReferenceList
             
                 $attributes    = $reference['attributes'];
                 $relationships = $reference['relationships'];
-                $kind          = $relationships['kind']['data']['id'];
-                $address_id    = ($relationships['address']['data']['id']) ?? null;
-                
-                return $this->getReferenceMapping($attributes,$kind, $address_id);
+
+                if (isset($relationships['kind']['data']['id'])) {
+
+                    $kind          = $relationships['kind']['data']['id'];
+                    $address_id    = ($relationships['address']['data']['id']) ?? null;
+
+                    return $this->getReferenceMapping($attributes, $kind, $address_id);
+                }
             
             }, $references);
         }

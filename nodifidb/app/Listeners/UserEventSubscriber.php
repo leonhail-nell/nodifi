@@ -52,6 +52,7 @@ class UserEventSubscriber
         $user->userSetting()->create($setting);
     }
 
+/*
     public function addDefaultPreference($event)
     {
         $user = $event->user;
@@ -60,6 +61,7 @@ class UserEventSubscriber
 
         $user->preference()->create([]);
     }
+*/
 
     public function attachCreator($event)
     {
@@ -81,7 +83,7 @@ class UserEventSubscriber
         $events->listen( Registered::class, self::class . '@addDefaultRole');
         $events->listen( Registered::class, self::class . '@addDefaultSetting');
         $events->listen( Registered::class, self::class . '@attachCreator' );
-        $events->listen( Registered::class, self::class . '@addDefaultPreference' );
+        //$events->listen( Registered::class, self::class . '@addDefaultPreference' );
 
         $events->listen( Invited::class, self::class . '@addDefaultRole' );
         $events->listen( Invited::class, self::class . '@addDefaultSetting' );

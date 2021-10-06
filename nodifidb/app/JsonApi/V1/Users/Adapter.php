@@ -123,8 +123,10 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
+/*
     protected function preference()
     {
         return $this->hasOne();
     }
+*/
 }

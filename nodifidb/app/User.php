@@ -75,7 +75,7 @@ class User extends Authenticatable
             'roles'               => null,
             'userSetting'         => 'user-setting',
             'quoteSettings'       => 'quote-settings',
-            'preference'          => null,
+            //'preference'          => null,
         ];
     }
 
@@ -134,10 +134,12 @@ class User extends Authenticatable
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
+/*
     public function preference()
     {
         return $this->hasOne('\App\UserPreference');
     }
+*/
 
     public static function foreignKeyName()
     {
