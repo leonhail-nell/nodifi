@@ -765,13 +765,7 @@ class Application extends Model
 
         $groups = [];
 
-        /* if ($user->canRead('organisation', self::TYPE)) {
-
-            $organisation = $user->organisation;
-            $groups = $organisation->groups->pluck('id')->toArray();
-        }
-
-        else */ if ($user->canRead('group', self::TYPE)) {
+        if ($user->canRead('group', self::TYPE)) {
             $groups = $user->groups->pluck('id')->toArray();
         }
 

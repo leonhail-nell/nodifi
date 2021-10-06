@@ -4,7 +4,6 @@ namespace Database\Seeds\Tenant\Money3\Seeders;
 
 use Database\Seeds\Tenant\UserSeeder;
 use App\Http\Helpers\TenantUserHelpers;
-use App\Models\Application\Organisation;
 
 class UsersTableSeeder extends UserSeeder
 {

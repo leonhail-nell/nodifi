@@ -537,7 +537,7 @@ return [
 		'resource' => [
 			'action' => [
 				['attributes'], // or table fields/columns
-				['except_levels'], // guarded except for users with these permission levels (e.g. all, organisation, etc.)
+				['except_levels'], // guarded except for users with these permission levels (e.g. all, group, etc.)
 			],
 		],
 		*/

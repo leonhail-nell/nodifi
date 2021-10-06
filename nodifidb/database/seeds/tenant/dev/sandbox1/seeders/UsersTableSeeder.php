@@ -2,7 +2,6 @@
 
 namespace Database\Seeds\Tenant\Dev\Sandbox1\Seeders;
 
-use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\UserSeeder;
 
 
