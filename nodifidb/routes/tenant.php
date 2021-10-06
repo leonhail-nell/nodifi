@@ -33,7 +33,7 @@ Route::middleware('universal')->group(function ()
 	Route::post('logout', 'Auth\LoginController@logout');
 
 	Route::get('login/okta', 'Auth\Okta\LoginOktaController@redirectToProvider')->name('login-okta');
-	Route::get('login/okta/callback', 'Auth\Okta\LoginOktaController@handleProviderCallback');
+	Route::get('nodifi/login/okta/callback', 'Auth\Okta\LoginOktaController@handleProviderCallback');
 });
 
 Route::middleware('auth')->group(function ()

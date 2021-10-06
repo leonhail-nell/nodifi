@@ -259,6 +259,18 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
+				[
+					'organisation_id'	=> Organisation::slug('loanmarket'),
+					'active'			=> '1',
+					'username' 			=> 'demo.broker2',
+					'email'    			=> 'demo.broker2@loanmarket.com.au',
+					'password' 			=> 'nodifytestloanmarket',
+					'roles'				=> ['5-1'], // registered
+					'user_settings'		=> [
+						'bid' => 1,
+						'b2b' => 1,
+					]
+				],
 	        );
 	    }
     }
