@@ -22,8 +22,8 @@ class LeadDataList
         $levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
         $application = ApplicationData::$application;
-        $app = Application::find($application['id']);
-        $this->sub = $app->sub;
+        $this->app = Application::find($application['id']);
+        $this->sub = $this->app->sub;
 
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
@@ -236,7 +236,9 @@ class LeadDataList
         $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
         $loan_type = $this->getLeadLoanType($attributes);
         $pos_path = ($loan_type == 'Unsecured Personal Loan' || $loan_type == 'Business Funding' || $loan_type == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
-        $nod_submission_type = (!empty($this->sub->sf_lead)) ? "Lead" : "Full Application";
+        
+        $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
+        $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
 
         return  [
 
