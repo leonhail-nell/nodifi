@@ -39,7 +39,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'id'                 => 'integer',
-        'organisation_id'    => 'integer',
+        // 'organisation_id'    => 'integer',
         'created_by_user_id' => 'integer',
         'active'             => 'integer',
         'username'           => 'string',
@@ -74,7 +74,7 @@ class User extends Authenticatable
             'applications'        => null,
             'groups'              => null,
             'roles'               => null,
-            'organisation'        => null,
+            // 'organisation'        => null,
             'userSetting'         => 'user-setting',
             'quoteSettings'       => 'quote-settings',
             'preference'          => null,
@@ -121,10 +121,10 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
     }
 
-    public function organisation()
-    {
-        return $this->belongsTo('\App\Models\Application\Organisation');
-    }
+    // public function organisation()
+    // {
+    //     return $this->belongsTo('\App\Models\Application\Organisation');
+    // }
 
     public function userSetting()
     {

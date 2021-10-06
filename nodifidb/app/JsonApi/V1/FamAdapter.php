@@ -31,27 +31,33 @@ class FamAdapter extends BaseAdapter
 
     protected function created($record) {
 
-        $application = $record->application;
+        $application = $this->getApplication($record);
 
         event(new FamUpdated($application));
     }
 
     protected function updated($record) {
 
-        $application = $record->application;
+        $application = $this->getApplication($record);
 
         event(new FamUpdated($application));
     }
 
+    protected function getApplication($record) {
+
+        $relationship = $this->hasAppThrough;
+
+        return is_null($relationship) ? $record->application : $record->$relationship->application;
+    }
+
     protected function checkApplicationRelationship($record, $action)
     {
-        $relationship = $this->hasAppThrough;
-        $application = is_null($relationship) ? $record->application : $record->$relationship->application;
+        $application = $this->getApplication($record);
 
         if ( $application && !$application->accessible($action) )
         {
-            $id = $relationship ? $record->id : $application->id;
-            $type = Str::plural($relationship ?? 'application');
+            $id = $this->hasAppThrough ? $record->id : $application->id;
+            $type = Str::plural($this->hasAppThrough ?? 'application');
 
             abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: $type, id: $id).");
         }

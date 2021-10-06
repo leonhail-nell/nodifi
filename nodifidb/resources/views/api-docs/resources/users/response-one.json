@@ -43,12 +43,6 @@
                     }
                 ]
             },
-            "organisation": {
-                "data": {
-                    "type": "organisations",
-                    "id": "1"
-                }
-            },
             "quote-settings": {
                 "meta": {
                     "data-excluded": 1

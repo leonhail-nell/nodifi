@@ -24,11 +24,6 @@ class Authorizer extends BaseAuthorizer
             return $this->accessible();
         }
 
-        if ($this->checkPermissions($action, $resource, 'organisation'))
-        {
-            // todo: check if under organisation
-        }
-
         if ($this->checkPermissions($action, $resource, 'group'))
         {
             // todo: check if under group

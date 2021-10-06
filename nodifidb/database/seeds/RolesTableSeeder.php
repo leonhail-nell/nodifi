@@ -61,7 +61,7 @@ class RolesTableSeeder extends Seeder
          *
          * * 1	admin
          * * 2	all (tenant)
-         * * 3	org (organisation)
+         * * 3	org (organisation) -- REMOVED
          * * 4	group
          * * 5	registered (own/user)
          * * 6	base (all api consumers inc. guests)
@@ -94,25 +94,6 @@ class RolesTableSeeder extends Seeder
                 'name' => 'tenant-user-manager',
                 'active' => 0,
                 'permissions' => $this->tenant('users')
-            ],
-
-            // * ORGANISATION ROLES -----------------------------------------------------------------
-
-            [
-                'id' => '3-1',
-                'name' => 'org-app-manager',
-                'permissions' => $this->organisation('app-manager')
-            ],
-            [
-                'id' => '3-2',
-                'name' => 'org-app-viewer',
-                'permissions' => $this->organisation('app-viewer')
-            ],
-            [
-                'id' => '3-3',
-                'name' => 'org-user-manager',
-                'active' => 0,
-                'permissions' => $this->organisation('users')
             ],
 
             // * GROUP ROLES -----------------------------------------------------------------
@@ -195,33 +176,11 @@ class RolesTableSeeder extends Seeder
     }
 
     private function tenant($type = '') {
-
-        $userPermissions = $this->ids([
-            $this->permissions::search('read', 'all', 'users'),
-            $this->permissions::search(['read', 'update'], 'all', 'user-preferences'),
-        ]);
-
-        return array_merge($this->higherPermissions($type, 'all'), $userPermissions);
-    }
-
-    private function organisation($type = '') {
-
-        $userPermissions = $this->ids([
-            $this->permissions::search('read', 'organisation', 'users'),
-            $this->permissions::search(['read', 'update'], 'organisation', 'user-preferences'),
-        ]);
-
-        return array_merge($this->higherPermissions($type, 'organisation'), $userPermissions);
+        return $this->higherPermissions($type, 'all');
     }
 
     private function group($type = '') {
-
-        $userPermissions = $this->ids([
-            $this->permissions::search('read', 'group', 'users'),
-            $this->permissions::search(['read', 'update'], 'group', 'user-preferences'),
-        ]);
-
-        return array_merge($this->higherPermissions($type, 'group'), $userPermissions);
+        return $this->higherPermissions($type, 'group');
     }
 
     private function registered()
@@ -268,6 +227,8 @@ class RolesTableSeeder extends Seeder
         $defaultPermissions = $this->ids([
             $this->permissions::search('read', $level, ['validations', 'calculations']),
             $this->permissions::search('read', $level, Resources::FAM_SYSTEM),
+            $this->permissions::search('read', $level, 'users'),
+            $this->permissions::search(['read', 'update'], $level, 'user-preferences'),
         ]);
 
         switch ($type)

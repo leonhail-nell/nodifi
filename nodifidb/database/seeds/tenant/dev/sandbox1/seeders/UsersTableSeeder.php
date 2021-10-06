@@ -9,19 +9,18 @@ use Database\Seeds\Tenant\UserSeeder;
 class UsersTableSeeder extends UserSeeder
 {
     protected function data(): array
-    {	
-	    
+    {
+
 	    if (config('app.env') === "production") {
-	        
+
 		    echo "\nNote: Sandbox1 UsersTableSeeder only runs on dev env (is for testing only)\n\n";
-	    	
+
 	    	return [];
-	    	
+
         } else {
-	    
+
 	        return array(
 				[
-					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'jitterbit.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -33,7 +32,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'autocx.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -45,7 +43,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'gforces.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -57,7 +54,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'finweb.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -69,7 +65,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'motorscout.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -81,7 +76,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'acacia.user1',
 					'role_id'  			=> '5-1', // 'registered' role

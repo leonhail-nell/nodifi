@@ -9,19 +9,18 @@ use Database\Seeds\Tenant\UserSeeder;
 class UsersTableSeeder extends UserSeeder
 {
     protected function data(): array
-    {	
-	    
+    {
+
 	    if (config('app.env') === "production") {
-	        
+
 		    echo "\nNote: Loanmarket1 UsersTableSeeder only runs on dev env (is for testing only)\n\n";
-	    	
+
 	    	return [];
-	    	
+
         } else {
-	    
+
 	        return array(
 				[
-					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'loanmarket1.user1',
 					'email'    			=> 'nodifi.loanmarket1.user1@loanmarket1.com.au',
@@ -33,7 +32,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'loanmarket1.user2',
 					'email'    			=> 'nodifi.loanmarket1.user2@loanmarket1.com.au',
@@ -46,9 +44,8 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				// internal admin users (for our developers)
-				
+
 				[
-					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'dev.user1',
 					'email'    			=> 'dev.positivegroup@gmail.com',
@@ -59,9 +56,8 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				[
-					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'dev.user2',
 					'email'    			=> 'dev2.positivegroup@gmail.com',

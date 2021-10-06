@@ -60,6 +60,8 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
 
         $group = $application->relationships('group');
 
+        if ( empty($group) ) return;
+
         if ($application->requestMethod() == 'update') {
 
             $app = $application->record();
@@ -75,19 +77,16 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
         if ( $isGuest = is_null($this->authUser) ||
              $this->authUser->hasPermission(['create', 'update'], 'applications', 'all')) return;
 
-        if ( empty($group) ) return;
-
         list($type, $id) = collect($group)->first();
 
-        if ($this->authUser->hasPermission(['create', 'update'], 'applications', 'organisation')) {
-
-            $organisation = $this->authUser->organisation;
-            $groups       = $organisation->groups;
-        }
-        else if ($this->authUser->hasPermission(['create', 'update'], 'applications', ['group', 'own'])) {
-
+        if ($this->authUser->hasPermission(['create', 'update'], 'applications', ['group', 'own'])) {
             $groups = $this->authUser->groups;
         }
+
+        $userSetting = $this->authUser->userSetting;
+
+        // if auth user is b2c or there aren't any groups
+        if (($userSetting && $userSetting->b2b === 0) || $groups->isEmpty()) return;
 
         $this->errorMessage = "Forbidden Access. Cannot relate group ($id) to application.";
         $this->passed = $groups->where('id', $id)->isNotEmpty();

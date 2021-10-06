@@ -678,8 +678,6 @@ class Application extends Model
 
     public function accessible($action)
     {
-        $accessible = false;
-
         $resource = 'applications';
 
         // an application is accesible to a user if the application is:
@@ -692,16 +690,7 @@ class Application extends Model
         if ($authUser)
         {
             if ($authUser->hasPermission($action, $resource, 'all')) {
-                $accessible = true;
-            }
-
-            if ($authUser->hasPermission($action, $resource, 'organisation')) {
-
-                $appGroup = $this->group()->first();
-
-                if ( $appGroup->organisation && ($appGroup->organisation->id === $authUser->organisation->id) ) {
-                    $accessible = true;
-                }
+                return true;
             }
 
             if ($authUser->hasPermission($action, $resource, 'group')) {
@@ -709,7 +698,7 @@ class Application extends Model
                 $appGroup = $this->group()->first();
 
                 if ( $authUser->groups()->where('id', $appGroup->id)->exists() ) {
-                    $accessible = true;
+                    return true;
                 }
             }
 
@@ -721,22 +710,21 @@ class Application extends Model
                 );
 
                 if (in_array($authUser->id, $ownerAndUsers)) {
-                    $accessible = true;
+                    return true;
                 }
             }
 
             if ($this->isGuest() && $authUser->hasPermission($action, $resource, 'guest')) {
-                $accessible = true;
+                return true;
             }
         }
         else {
             if ($this->isGuest() && Resources::hasBasePermissions($action, $resource, 'guest')) {
-                $accessible = true;
+                return true;
             }
         }
 
-
-        return $accessible;
+        return false;
     }
 
     public function scopeGuestApps($query)
@@ -777,13 +765,13 @@ class Application extends Model
 
         $groups = [];
 
-        if ($user->canRead('organisation', self::TYPE)) {
+        /* if ($user->canRead('organisation', self::TYPE)) {
 
             $organisation = $user->organisation;
             $groups = $organisation->groups->pluck('id')->toArray();
         }
 
-        else if ($user->canRead('group', self::TYPE)) {
+        else */ if ($user->canRead('group', self::TYPE)) {
             $groups = $user->groups->pluck('id')->toArray();
         }
 
