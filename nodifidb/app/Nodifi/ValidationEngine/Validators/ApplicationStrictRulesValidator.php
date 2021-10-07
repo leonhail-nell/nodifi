@@ -56,33 +56,18 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
         }
     }
 
-    public function validateGroup(RequestResource $application) {
+    public function relatableGroup(RequestResource $application) {
 
         $group = $application->relationships('group');
 
         if ( empty($group) ) return;
-
-        if ($application->requestMethod() == 'update') {
-
-            $app = $application->record();
-
-            if ( $app->group ) {
-                $this->errorMessage = "Cannot change group of application.";
-                $this->passed = empty($group);
-            }
-
-            if (!$this->passed) return;
-        }
 
         if ( $isGuest = is_null($this->authUser) ||
              $this->authUser->hasPermission(['create', 'update'], 'applications', 'all')) return;
 
         list($type, $id) = collect($group)->first();
 
-        if ($this->authUser->hasPermission(['create', 'update'], 'applications', ['group', 'own'])) {
-            $groups = $this->authUser->groups;
-        }
-
+        $groups      = $this->authUser->groups;
         $userSetting = $this->authUser->userSetting;
 
         // if auth user is b2c or there aren't any groups
@@ -90,5 +75,32 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
 
         $this->errorMessage = "Forbidden Access. Cannot relate group ($id) to application.";
         $this->passed = $groups->where('id', $id)->isNotEmpty();
+    }
+
+    public function groupCannotChange(RequestResource $application) {
+
+        $group = $application->relationships('group');
+
+        if (empty($group) || $application->requestMethod() !== 'update') return;
+
+        $app = $application->record();
+
+        if ( $app->group ) {
+            $this->errorMessage = "Cannot change group of application.";
+            $this->passed = empty($group);
+        }
+    }
+
+    public function canGroupOwnApps(RequestResource $application) {
+
+        $group = $application->relationships('group');
+
+        if ( empty($group) ) return;
+
+        list($type, $id) = collect($group)->first();
+        $group = Resources::getClass('groups')::find($id);
+
+        $this->errorMessage = "Cannot relate. Group ($id) cannot have applications.";
+        $this->passed = $group->canOwnApps();
     }
 }

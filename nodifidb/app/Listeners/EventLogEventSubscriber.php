@@ -28,37 +28,24 @@ class EventLogEventSubscriber
      */
     public function subscribe($events)
     {
-        $events->listen(
-            FlowStatusCreated::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
-        $events->listen(
-            FlowStatusCompleted::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
-        $events->listen(
-            LeadCreated::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
-        $events->listen(
-            ApplicationCreated::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
-        $events->listen(
-            BidGeneratedPdf::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
-        $events->listen(
-            ApplicationInvitation::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
-        $events->listen(
-            ApplicationCloned::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
-        $events->listen(
-            ApplicationSubmitted::class,
-            'App\Listeners\EventLogEventSubscriber@log'
-        );
+        $logFunction = 'App\Listeners\EventLogEventSubscriber@log';
+
+        $events->listen( LeadCreated::class          , $logFunction );
+        $events->listen( BidGeneratedPdf::class      , $logFunction );
+
+        // FlowStatus
+        $events->listen( FlowStatusCreated::class    , $logFunction );
+        $events->listen( FlowStatusCompleted::class  , $logFunction );
+
+        // Application
+        $events->listen( ApplicationCreated::class   , $logFunction );
+        $events->listen( ApplicationInvitation::class, $logFunction );
+        $events->listen( ApplicationCloned::class    , $logFunction );
+        $events->listen( ApplicationSubmitted::class , $logFunction );
+
+        // Groups
+        $events->listen( \App\Events\Group\Created::class, $logFunction );
+        $events->listen( \App\Events\Group\Updated::class, $logFunction );
+        $events->listen( \App\Events\Group\Deleted::class, $logFunction );
     }
 }

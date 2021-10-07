@@ -612,7 +612,7 @@ return [
         'Own Outright',
         'Renter - Agent',
         'Renter - Private'
-    ],    
+    ],
     'application_types' => [
         'Consumer - Individual',
         'Consumer - Individual - Non Borrowing Spouse',
@@ -692,10 +692,10 @@ return [
         'Solar Equipment'
     ],
 */
-    
-    // these are the same values as the commented out sub_asset_types, but they have been organised under their respective asset types. 
-    // This was altered to support the quote service page which needs to define the conditional logic around assets and sub-assets 
-    
+
+    // these are the same values as the commented out sub_asset_types, but they have been organised under their respective asset types.
+    // This was altered to support the quote service page which needs to define the conditional logic around assets and sub-assets
+
     'heavy_vehicle_sub_asset_types' => [
         'Bus',
         'Crane',
@@ -731,5 +731,9 @@ return [
         'Motorbike (Road Registered)',
         'Motorhome',
 	],
-
+    'group_types' => [
+        'Organisation',
+        'Business Group',
+        'Site',
+    ],
 ];

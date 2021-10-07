@@ -105,6 +105,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('themes');
                 $relation->hasOne('organisation');
                 $relation->hasOne('active-theme', 'theme');
+                $relation->hasOne('parent', 'groups');
+                $relation->hasMany('children', 'groups');
             });
 
             $api->resource('organisations')->relationships(function ($relation) {

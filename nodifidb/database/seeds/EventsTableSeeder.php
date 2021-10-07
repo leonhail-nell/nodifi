@@ -78,6 +78,18 @@ class EventsTableSeeder extends Seeder
                 'id'   => 10,
                 'name' => $this->resource('applications')::EVENTS['updated'],
             ],
+            [
+                'id'   => 11,
+                'name' => $this->resource('groups')::EVENTS['created'],
+            ],
+            [
+                'id'   => 12,
+                'name' => $this->resource('groups')::EVENTS['updated'],
+            ],
+            [
+                'id'   => 13,
+                'name' => $this->resource('groups')::EVENTS['deleted'],
+            ],
         );
     }
 
