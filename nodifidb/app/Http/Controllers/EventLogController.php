@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\EventLog;
 use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
@@ -22,7 +23,14 @@ class EventLogController extends Controller
         $this->eventName = $eventName;
 
         switch ($eventName) {
+	        
+            case Group::EVENTS['created']:
+            case Group::EVENTS['updated']:
+            case Group::EVENTS['deleted']:
 
+                $this->store([ 'group' => $event->record ]);
+                break;
+                
             case Application::EVENTS['created']:
             case Application::EVENTS['invite']:
             case Application::EVENTS['clone']:
@@ -80,11 +88,19 @@ class EventLogController extends Controller
         $application = $data['application'] ?? null;
         $flow        = $data['flow'] ?? null;
         $user        = $data['user'] ?? null;
+        $group       = $data['group'] ?? null;
+        
 
         $events = Event::where('name', $this->eventName)->first();
 
         $eventLogs = new EventLog;
 
+        //group
+        if (!empty($group)) {
+
+            $eventLogs->groups()->associate($group);
+        }
+        
         //application
         if (!empty($application)) {
 

@@ -122,4 +122,9 @@ class Group extends Model
     public function canOwnApps() {
         return $this->can_own_applications === 1;
     }
+    
+    public function eventLogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
+    }
 }
