@@ -55,23 +55,21 @@ class BaseAuthorizer extends AbstractAuthorizer
             $this->checkAttributesPermissions($request, $action, $resource);
         }
 
-        if ($hasPermission) {
-            return $this->accessible();
-        }
-        else {
-            $this->forbidden();
-        }
+        return $hasPermission ? $this->accessible() : $this->forbidden();
     }
 
     /**
      * note:
      * * DEFAULT: Specific records can only be accessed by admins, forbidden access to guests
      * * this function MUST be overwritten if a record should be given access to a user
-     * * MUST return a BOOLEAN
+     *
+     * * By default, if a user doesn't have 'action' permission on resource, show forbidden.
      */
     protected function hasRecordPermission($record, $action, $resource)
     {
-        return $this->checkPermissions($action, $resource, 'all');
+        $hasResourcePermission = $this->checkPermissions($action, $resource);
+
+        return $hasResourcePermission ? $this->checkPermissions($action, $resource, 'all') : $this->forbidden();
     }
 
     protected function checkAttributesPermissions($request, $action, $resource)

@@ -67,14 +67,8 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
 
         list($type, $id) = collect($group)->first();
 
-        $groups      = $this->authUser->groups;
-        $userSetting = $this->authUser->userSetting;
-
-        // if auth user is b2c or there aren't any groups
-        if (($userSetting && $userSetting->b2b === 0) || $groups->isEmpty()) return;
-
         $this->errorMessage = "Forbidden Access. Cannot relate group ($id) to application.";
-        $this->passed = $groups->where('id', $id)->isNotEmpty();
+        $this->passed = $this->authUser->groups->where('id', $id)->isNotEmpty();
     }
 
     public function groupCannotChange(RequestResource $application) {
