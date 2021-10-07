@@ -105,6 +105,10 @@ class EventLogController extends Controller
         if (!empty($application)) {
 
             $eventLogs->applications()->associate($application);
+            
+            //applications always have a group, add it to the log.
+            $group = $application->group()->first();
+            $eventLogs->groups()->associate($group);
         }
 
         //user
