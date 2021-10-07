@@ -7,17 +7,53 @@
             "slug": "my-group"
         },
         "relationships": {
+            "active-theme": {
+                "data": {
+                    "type": "themes",
+                    "id": "1"
+                }
+            },
             "organisation": {
                 "data": {
                     "type": "organisations",
                     "id": "1"
                 }
             },
-            "theme": {
-                "data": {
-                    "type": "themes",
-                    "id": "1"
-                }
+            "users": {
+                "data": [
+                    {
+                        "type": "users",
+                        "id": "1"
+                    },
+                    {
+                        "type": "users",
+                        "id": "2"
+                    }
+                ]
+            },
+            "applications": {
+                "data": [
+                    {
+                        "type": "applications",
+                        "id": "1"
+                    },
+                    {
+                        "type": "applications",
+                        "id": "2"
+                    }
+                ]
+            },
+            "themes": {
+                "data": [
+                    {
+                        "type": "themes",
+                        "id": "1"
+                    },
+                    {
+                        "type": "themes",
+                        "id": "2"
+                    }
+                ]
             }
         }
     }
