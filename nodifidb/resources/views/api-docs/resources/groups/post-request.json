@@ -3,7 +3,9 @@
         "type": "groups",
         "attributes": {
             "name": "My Group",
-            "slug": "my-group"
+            "slug": "my-group",
+            "group-type": "Organisation",
+            "can-own-applications": 1
         },
         "relationships": {
             "organisation": {
@@ -17,6 +19,24 @@
                     "type": "themes",
                     "id": "1"
                 }
+            },
+            "parent": {
+                "data": {
+                    "type": "groups",
+                    "id": "1"
+                }
+            },
+            "children": {
+                "data": [
+                    {
+                        "type": "groups",
+                        "id": "2"
+                    },
+                    {
+                        "type": "groups",
+                        "id": "3"
+                    }
+                ]
             }
         }
     }

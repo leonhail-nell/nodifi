@@ -50,7 +50,29 @@ return array(
         'level'     => 'record',
         'validator' => 'ApplicationStrictRules',
         'data' => [
-            'validation' => 'validateGroup',
+            'validation' => 'relatableGroup',
+        ],
+    ],
+    [
+        'id'        => '5',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'ApplicationStrictRules',
+        'data' => [
+            'validation' => 'groupCannotChange',
+        ],
+    ],
+    [
+        'id'        => '6',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'ApplicationStrictRules',
+        'data' => [
+            'validation' => 'canGroupOwnApps',
         ],
     ],
 );
