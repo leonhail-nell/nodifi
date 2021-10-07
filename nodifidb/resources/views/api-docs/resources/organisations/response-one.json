@@ -26,18 +26,6 @@
                     "self": "http://nodifi.dat.test/api/v1/organisations/1/relationships/groups",
                     "related": "http://nodifi.dat.test/api/v1/organisations/1/groups"
                 }
-            },
-            "users": {
-                "meta": {
-                    "data-excluded": 1
-                },
-                "links": {
-                    "self": "http://nodifi.dat.test/api/v1/organisations/1/relationships/users",
-                    "related": "http://nodifi.dat.test/api/v1/organisations/1/users"
-                }
-            },
-            "user-setting": {
-                "data": null
             }
         }
     }

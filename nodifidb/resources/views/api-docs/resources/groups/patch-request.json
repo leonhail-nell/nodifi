@@ -9,33 +9,69 @@
             "can-own-applications": 1
         },
         "relationships": {
+            "active-theme": {
+                "data": {
+                    "type": "themes",
+                    "id": "1"
+                }
+            },
             "organisation": {
                 "data": {
                     "type": "organisations",
                     "id": "1"
                 }
             },
-            "theme": {
-                "data": {
-                    "type": "themes",
-                    "id": "1"
-                }
+            "users": {
+                "data": [
+                    {
+                        "type": "users",
+                        "id": "1"
+                    },
+                    {
+                        "type": "users",
+                        "id": "2"
+                    }
+                ]
+            },
+            "applications": {
+                "data": [
+                    {
+                        "type": "applications",
+                        "id": "1"
+                    },
+                    {
+                        "type": "applications",
+                        "id": "2"
+                    }
+                ]
+            },
+            "themes": {
+                "data": [
+                    {
+                        "type": "themes",
+                        "id": "1"
+                    },
+                    {
+                        "type": "themes",
+                        "id": "2"
+                    }
+                ]
             },
             "parent": {
                 "data": {
                     "type": "groups",
-                    "id": "1"
+                    "id": "2"
                 }
             },
             "children": {
                 "data": [
                     {
                         "type": "groups",
-                        "id": "2"
+                        "id": "3"
                     },
                     {
                         "type": "groups",
-                        "id": "3"
+                        "id": "4"
                     }
                 ]
             }
