@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth\Okta;
 
 use App\User;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Support\Facades\Auth;
@@ -23,14 +24,22 @@ class LoginOktaController extends Controller
         return Socialite::driver('okta')->redirect();
     }
 
+ 
+
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+
+
     /**
      * Obtain the user information from Okta.
      *
      * @return \Illuminate\Http\Response
      */
-    public function handleProviderCallback(\Illuminate\Http\Request $request)
+    public function handleProviderCallback(Request $request)
     {
-       
         $user = Socialite::driver('okta')->user();
 
         Log::debug('Okta User ' , array($user));
@@ -41,7 +50,6 @@ class LoginOktaController extends Controller
 
         Log::debug('Okta Local User ' , array($localUser));
 
-        // create a local user with the email and token from Okta
         if (!$localUser) {
 
             Log::debug('Redirect the user to no access ' , array($localUser));
@@ -51,21 +59,13 @@ class LoginOktaController extends Controller
 
         try {
 
-            // * Pass the value to $request
-            $request->request->add([
-                'username' => $localUser->username,
-                'password' =>  $localUser->password,
-            ]);
+            Auth::login($localUser);
 
-            $this->validateLogin($request);
-
-            Log::debug('Local User attempt to Login : ' , array($request->all()));
-
-            $this->attemptLogin($request);
+            Log::debug('Local User attempt to Login : ' , array($localUser));
 
         } catch (\Throwable $e) {
 
-            Log::error('Error. Unable to login. ' . $e->getMessage() , array($request->all()));
+            Log::error('Error. Unable to login. ' . $e->getMessage() , array($localUser));
 
             return redirect('/login-okta');
 
