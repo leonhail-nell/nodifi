@@ -240,7 +240,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'choice.user1',
 					'email'    			=> 'choice.user1@nodifi.com.au',
-					'password' 			=> 'U1SS66i?$ZbK',
+					'password' 			=> '5hijxkHRDo*j',
 					'roles'				=> ['5-1', '2-1'], // tenant-app-manager
 					'user_settings'		=> [
 						'bid' => 1,
@@ -252,7 +252,7 @@ class UsersTableSeeder extends UserSeeder
 					'active'			=> '1',
 					'username' 			=> 'choice.user2',
 					'email'    			=> 'choice.user2@nodifi.com.au',
-					'password' 			=> 'I6IsUay}%koW',
+					'password' 			=> 'tq7yO2~*P[%8',
 					'roles'				=> ['5-1'], // registered
 					'user_settings'		=> [
 						'bid' => 1,
