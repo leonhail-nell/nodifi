@@ -179,8 +179,17 @@ class User extends Authenticatable
             $query->whereIn('id', $ids);
         };
 
-        $hasPermission = $this->roles()->where('active', 1)->whereHas('permissions', $filter)->exists();
-        $hasBasePermission = Resources::hasBasePermissions($actions, $resources, $levels);
+        $permissionKey = implode('.', is_array($actions) ? $actions : [$actions]).'-'.
+                         implode('.', is_array($resources) ? $resources : [$resources]).'-'.
+                         implode('.', is_array($levels) ? $levels : [$levels]);
+
+        $hasPermission = cache()->store('array')->remember("auth-permissions-$permissionKey", 60*60*24, function () use ($filter) {
+            return $this->roles()->where('active', 1)->whereHas('permissions', $filter)->exists();
+        });
+
+        $hasBasePermission = cache()->store('array')->remember("base-permissions-$permissionKey", 60*60*24, function() use ($actions, $resources, $levels) {
+            return Resources::getClass('roles')::basePermissions($actions, $resources, $levels)->exists();
+        });
 
         return $hasPermission || $hasBasePermission;
     }
