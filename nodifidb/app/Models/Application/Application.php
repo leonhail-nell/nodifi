@@ -65,6 +65,8 @@ class Application extends Model
         'created'   => 'applications.created',
         'invite'    => 'run.invite',
         'clone'     => 'run.clone',
+        'template'  => 'run.template',
+        'convert'  => 'run.convert',
         'submitted' => 'applications.submitted',
     ];
 

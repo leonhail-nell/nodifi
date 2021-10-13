@@ -5,6 +5,7 @@ namespace App\Nodifi\Services;
 use App\Nodifi\CalculationEngine;
 use App\Http\Helpers\Business\TemplateHelpers;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Events\Application\Converted;
 use App\Nodifi\Service;
 
 class AppConvertService extends Service
@@ -137,6 +138,8 @@ class AppConvertService extends Service
         }
 
         $this->calculate($app);
+        
+        event(new Converted($app));
     }
 
     /*
