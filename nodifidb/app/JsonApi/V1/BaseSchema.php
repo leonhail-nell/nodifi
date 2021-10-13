@@ -67,11 +67,17 @@ abstract class BaseSchema extends SchemaProvider
 
                 if ($data[self::DATA] ?? false) continue;
 
-                $filter = new RelationshipAuthFilter($this->resourceType, $resource, $alias, $data['relationship'] ?? null);
-                $records = $filter->run();
+                $relationship = $this->getRelationship($resource, $alias, $data['relationship'] ?? null);
 
-                $data[self::DATA] = function () use ($records) {
-                    return $records;
+                // $data[self::DATA] = function () use ($resource, $relationship) {
+                //     return $resource->$relationship;
+                // };
+
+                $filter = new RelationshipAuthFilter($resource, $relationship);
+                $filter->run();
+
+                $data[self::DATA] = function () use ($filter) {
+                    return $filter->getRecords();
                 };
 
                 if ($filter->isFiltered()) {
@@ -90,5 +96,16 @@ abstract class BaseSchema extends SchemaProvider
     public function getResourceLinks($resource)
     {
         return config('json-api-v1.schema.resource.links') ? parent::getResourceLinks($resource) : null;
+    }
+
+    private function getRelationship($resource, $alias, $relationship) {
+
+        $relationship = $relationship ?? str_replace('-', '', lcfirst(ucwords($alias, '-')));
+
+        if ( !method_exists(get_class($resource), $relationship) ) {
+            abort(500, "Relationship does not exist [$relationship]. Check resource schema.");
+        }
+
+        return $relationship;
     }
 }
