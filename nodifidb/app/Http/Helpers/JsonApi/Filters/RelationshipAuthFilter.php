@@ -2,70 +2,81 @@
 
 namespace App\Http\Helpers\JsonApi\Filters;
 
-use App\Http\Helpers\JsonApi\Filters\AuthFilter;
+use Illuminate\Support\Facades\Auth;
 
-class RelationshipAuthFilter extends AuthFilter {
+class RelationshipAuthFilter {
 
-    private $defaultData;
-    private $records = null;
-    private $relationshipAlias;
+    private $records;
+    private $filteredRecords;
+    private $unfilteredRecords;
+    private $resource;
+    private $relationship;
+    private $queryType;
 
-    public function __construct($resourceType, $query, $alias, $relationship = null) {
+    public function __construct($resource, $relationship)
+    {
+        $this->query = $resource->$relationship;
+        $this->queryType = $this->getQueryType();
 
-        $this->relationshipAlias = $alias;
-        $relationship = $this->getRelationship($query, $alias, $relationship);
-        $this->defaultData = $query->$relationship;
-
-        $relatedResourceType = $this->getRelatedResourceType($query->$relationship());
-
-        parent::__construct($relatedResourceType, $query->$relationship());
+        $this->filteredRecords = collect([]);
+        $this->unfilteredRecords = collect([]);
+        $this->resource = $resource;
+        $this->relationship = $relationship;
     }
 
     public function run() {
 
-        $this->records = $this->defaultData;
+        $authUser = Auth::user();
+        $relationshipClass = $this->getRelationshipClass();
+        $relationshipType = $this->getRelationshipType($relationshipClass);
 
-        if ( collect($this->defaultData)->isNotEmpty() ) {
+        if ( !$this->hasRecords() ||
+             !method_exists($relationshipClass, 'allAccessible') ||
+             $authUser->hasPermission('read', $relationshipType, 'all') ) {
 
-            $records = parent::run();
-
-            $this->records = $this->defaultData instanceof \Illuminate\Database\Eloquent\Collection ? $records->get() : $records->first();
+            $this->records = $this->query;
+            return;
         }
 
-        return $this->records;
+        $accessibleRecords = $relationshipClass::allAccessible($authUser);
+
+        $this->unfilteredRecords = $this->queryType == 'hasOne' ? collect([$this->query]) : $this->query;
+        $this->filteredRecords = $this->unfilteredRecords->whereIn('id', $accessibleRecords->pluck('id')->toArray());
+
+        $this->records = $this->queryType == 'hasOne' ? $this->filteredRecords->first() : $this->filteredRecords;
     }
 
     public function isFiltered() {
-
-        if ( collect($this->defaultData)->isEmpty() ) return false;
-
-        // debug
-        // if ($this->relationshipAlias == 'creator') dd($this->records, $this->defaultData);
-
-        return $this->sanitizedCollect($this->records)->count() < $this->sanitizedCollect($this->defaultData)->count();
+        return $this->filteredRecords->count() !== $this->unfilteredRecords->count();
     }
 
-    private function sanitizedCollect($data) {
-        return collect(array_filter([$data]));
+    public function getRecords() {
+        return $this->records;
     }
 
-    private function getRelationship($resource, $alias, $relationship) {
+    protected function hasRecords() {
 
-        $relationship = $relationship ?? str_replace('-', '', lcfirst(ucwords($alias, '-')));
-
-        if ( !method_exists(get_class($resource), $relationship) ) {
-            abort(500, "Relationship does not exist [$relationship]. Check resource schema.");
+        if ($this->queryType == 'hasMany') {
+            return $this->query->isNotEmpty();
         }
 
-        return $relationship;
+        if ($this->queryType == 'hasOne') {
+            return !is_null($this->query);
+        }
     }
 
-    private function getRelatedResourceType($relatedResource) {
+    protected function getQueryType() {
+        return $this->query instanceof \Illuminate\Database\Eloquent\Collection ? 'hasMany' : 'hasOne';
+    }
 
-        $relatedClass = get_class($relatedResource->getRelated());
+    protected function getRelationshipClass() {
+        return get_class($this->resource->{$this->relationship}()->getRelated());
+    }
 
-        $_getModelConfigByClass = function($model) use ($relatedClass) {
-            return $model['class'] == $relatedClass;
+    private function getRelationshipType($relationshipClass) {
+
+        $_getModelConfigByClass = function($model) use ($relationshipClass) {
+            return $model['class'] == $relationshipClass;
         };
 
         $resource = array_keys(array_filter(config('models.tenants'), $_getModelConfigByClass));

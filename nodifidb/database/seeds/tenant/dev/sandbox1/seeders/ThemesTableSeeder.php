@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant\Dev\Sandbox1\Seeders;
 
+use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\ThemeSeeder;
 
 class ThemesTableSeeder extends ThemeSeeder
@@ -20,7 +21,7 @@ class ThemesTableSeeder extends ThemeSeeder
                 'id'              => 1,
                 'name'            => 'Nodifi Default',
                 'slug'            => 'nodifi-default',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('sandbox1')
             ],
         );
     }

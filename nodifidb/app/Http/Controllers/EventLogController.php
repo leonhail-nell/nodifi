@@ -26,6 +26,7 @@ class EventLogController extends Controller
             case Application::EVENTS['created']:
             case Application::EVENTS['invite']:
             case Application::EVENTS['clone']:
+            case Application::EVENTS['submitted']:
             case Bid::generatedPdfEvent():
 
                 $this->store([ 'application' => $event->application ]);
@@ -91,15 +92,7 @@ class EventLogController extends Controller
         }
 
         //user
-
-        if (!empty($user)) {
-
-            $eventLogs->user_id = $user->id;
-
-        }else{
-
-            $eventLogs->user_id = (!empty(Auth::user())) ? Auth::user()->id : null;
-        }
+        $eventLogs->user_id = $user ? $user->id : (Auth::user()->id ?? null);
 
         //events
         $eventLogs->event()->associate($events);

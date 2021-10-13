@@ -77,13 +77,10 @@ class QuoteController extends NodifiApiController
                         
                     } else {
                         
-                        // get related people (Director) with occupancy
-                        $childPartPeople = $application->parts()->where('child_partable_type','people')
-                                            ->whereIn('kind_id', ['3-4', '3-7'])
-                                            ->whereNotNull('child_partable_id')
-                                            ->first();                    
+                        // get related people (Director, Partner or Trustee) with occupancy
+                        $childPartPeople = ProxyHelpers::getBusinessPartablePeople($application);                   
                                             
-                        // Log::info('DEBUG Residential Status: '.json_encode($b->toArray(), JSON_PRETTY_PRINT)); // for debug
+                        // Log::info('DEBUG Residential Status: '.json_encode($childPartPeople->toArray(), JSON_PRETTY_PRINT)); // for debug
                         if(!empty($childPartPeople)){
                             
                             $business_people = $application->people()
@@ -94,10 +91,12 @@ class QuoteController extends NodifiApiController
                                 $resource = $business_people->{$relationship}()->get();
                             } else {
                                 $resource = null;
-                            }
-                            
+                            }  
+                                          
                         } else {
+                            
                             $resource = null;
+                            
                         }
                         
                     }
@@ -110,13 +109,10 @@ class QuoteController extends NodifiApiController
                         
                     } else {
                         
-                        // get related people (Director)
-                        $childPartPeople = $application->parts()->where('child_partable_type','people')
-                                            ->whereIn('kind_id', ['3-4', '3-7'])
-                                            ->whereNotNull('child_partable_id')
-                                            ->first();
+                        // get related people (Director, Partner or Trustee) with occupancy
+                        $childPartPeople = ProxyHelpers::getBusinessPartablePeople($application);
                                             
-                        // Log::info('DEBUG Residential Status: '.json_encode($b->toArray(), JSON_PRETTY_PRINT)); // for debug               
+                        // Log::info('DEBUG Residential Status: '.json_encode($childPartPeople->toArray(), JSON_PRETTY_PRINT)); // for debug               
                              
                         if(!empty($childPartPeople)){
                             
@@ -125,7 +121,9 @@ class QuoteController extends NodifiApiController
                                             ->first();
                                             
                         } else {
+                            
                             $resource = null;
+                            
                         }
                         
                     }
