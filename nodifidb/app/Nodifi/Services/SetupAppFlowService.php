@@ -7,7 +7,7 @@ use App\Models\Flex\Flow;
 
 class SetupAppFlowService extends Service
 {
-    protected $name = 'setup-flow';
+    protected $name = 'init-flow';
     protected $allowedActions = [ 'update' ];
 
     protected function runService()
@@ -15,7 +15,7 @@ class SetupAppFlowService extends Service
         $this->setClassVars();
 
         if (is_null($this->param)) {
-            abort(400, "Setup app flow Service must contain a flow.");
+            abort(400, "Setup app flow service must contain a flow.");
         }
 
         $this->setupFlow();

@@ -413,6 +413,10 @@ return [
 						'label' => "Clone Application",
 						'url'   => "service-clone",
 					],
+					[
+						'label' => "Init Flow",
+						'url'   => "service-init-flow",
+					],
 				]
 			],
 
