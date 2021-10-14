@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth\Okta;
 
+use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -40,6 +41,7 @@ class LoginOktaController extends Controller
      */
     public function handleProviderCallback(Request $request)
     {
+
         $user = Socialite::driver('okta')->user();
 
         Log::debug('Okta User ' , array($user));
@@ -59,6 +61,11 @@ class LoginOktaController extends Controller
 
         try {
 
+            $resetToken = new ResetPasswordController;
+            $token = $resetToken->generatePasswordResetToken($localUser->email);
+
+            Log::debug('Loan Market User Token ', array($token));
+
             Auth::login($localUser);
 
             Log::debug('Local User attempt to Login : ' , array($localUser));
@@ -71,7 +78,9 @@ class LoginOktaController extends Controller
 
         }
 
-        return redirect()->intended('/');
+        return redirect( getNodifiCloudUrl(). '/login/okta/redirect?access_token='. $token);
+
+        // return redirect()->intended('/');
     }
 
 }
