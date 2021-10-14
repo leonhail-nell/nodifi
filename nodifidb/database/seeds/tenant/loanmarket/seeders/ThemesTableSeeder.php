@@ -29,6 +29,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug'            => 'nodifi-default',
                 'organisation_id' => Organisation::slug('loanmarket')
             ],
+            [
+                'id'              => 3,
+                'name'            => 'Loan Market B',
+                'slug'            => 'loan-market-b',
+                'organisation_id' => Organisation::slug('loanmarket')
+            ],
         );
     }
 }
