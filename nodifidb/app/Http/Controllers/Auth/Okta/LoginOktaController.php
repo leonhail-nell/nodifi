@@ -59,10 +59,12 @@ class LoginOktaController extends Controller
             ->where('active', 1)
             ->first();
 
+        Log::debug('Loan Market Local User ', array($localUser));
+
         $this->username = $localUser->username;
+        $this->password = Str::random(10);
 
-
-        Log::debug('Okta Local User ' , array($localUser));
+        Log::debug('Generate Random Password: ' . $this->password);
 
         if (!$localUser) {
 
@@ -73,26 +75,26 @@ class LoginOktaController extends Controller
 
         try {
 
-            $resetController = new ResetPasswordController;
-
-            $this->password = Str::random(10);
-
-            Log::info('Generate Random Password: ' . $this->password);
-
             $request->request->add([
-                'email' => $localUser->email,
-                'password' =>  $this->password
+                'data' => [
+                    'attributes' => [
+                        'email' => $localUser->email,
+                        'password' =>  $this->password,
+                        'password-confirmation' =>  $this->password
+                    ]
+                ]
             ]);
 
-            Log::info('Request to Reset Password ' , array($request->all()));
+            Log::debug('Request to Reset Password ' , array($request->all()));
 
+            $resetController = new ResetPasswordController;
             $resetResponse = $resetController->resetPassword($request);
 
-            Log::info('resetResponse ', array($resetResponse));
+            Log::debug('resetResponse ', array($resetResponse));
 
             $accessToken = $this->getAuthToken();
 
-            Log::info('Access Token '. $accessToken);
+            Log::debug('Access Token '. $accessToken);
             
             // Auth::login($localUser);
 
@@ -106,7 +108,7 @@ class LoginOktaController extends Controller
 
         }
 
-        return redirect( getNodifiCloudUrl(). '/login/okta/redirect?access_token='. $accessToken);
+        return redirect(getNodifiCloudUrl(). '/login/okta/redirect?access_token='. $accessToken);
 
         // return redirect()->intended('/');
     }
@@ -116,7 +118,7 @@ class LoginOktaController extends Controller
         $client = new Client();
         $url    = getNodifiCloudUrl() . '/oauth/token';
 
-        Log::info('getAuthToken ', array('username' => $this->username, 'password' => $this->password));
+        Log::debug('getAuthToken ', array('username' => $this->username, 'password' => $this->password));
 
         $request = $client->request('POST', $url, [
             'headers'     => $this->headers,
