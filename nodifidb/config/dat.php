@@ -48,6 +48,45 @@ return [
             'dat_password'      =>  env('ND_LOANMARKET_API_PASSWORD'),
             'dat_client_id'     =>  env('ND_LOANMARKET_API_CLIENT_ID'),
             'dat_client_secret' =>  env('ND_LOANMARKET_API_CLIENT_SECRET'),
+    ],
+
+    /*
+    * Authenticate Choice tenant
+    */
+
+    'choice' => [
+
+            'dat_api_url'       =>  env('ND_CHOICE_API_URL'),
+            'dat_username'      =>  env('ND_CHOICE_API_USERNAME'),
+            'dat_password'      =>  env('ND_CHOICE_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_CHOICE_API_CLIENT_ID'),
+            'dat_client_secret' =>  env('ND_CHOICE_API_CLIENT_SECRET'),
+    ],
+
+    /*
+    * Authenticate Fast tenant
+    */
+
+    'fast' => [
+
+            'dat_api_url'       =>  env('ND_FAST_API_URL'),
+            'dat_username'      =>  env('ND_FAST_API_USERNAME'),
+            'dat_password'      =>  env('ND_FAST_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_FAST_API_CLIENT_ID'),
+            'dat_client_secret' =>  env('ND_FAST_API_CLIENT_SECRET'),
+    ],
+
+    /*
+    * Authenticate Plan tenant
+    */
+
+    'plan' => [
+
+            'dat_api_url'       =>  env('ND_PLAN_API_URL'),
+            'dat_username'      =>  env('ND_PLAN_API_USERNAME'),
+            'dat_password'      =>  env('ND_PLAN_API_PASSWORD'),
+            'dat_client_id'     =>  env('ND_PLAN_API_CLIENT_ID'),
+            'dat_client_secret' =>  env('ND_PLAN_API_CLIENT_SECRET'),
     ]
 
 ];
