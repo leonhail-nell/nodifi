@@ -4,16 +4,17 @@
 2. [Setup your SSH on Bitbucket](https://bitbucket.org/account/settings/ssh-keys/)
 3. Clone the repository
     `git clone git@bitbucket.org:pgadevs/dat.git`
-4. Install dependencies.
+4. Change Laragon's Document Root to your local repo, the path should be `...\dat`
+5. Install dependencies.
     `composer install`
-5. Create your .env
+6. Create your .env
     `cp .env.example .env`
-6. Generate app key
+7. Generate app key
     `php artisan key:generate`
-7. Create a database named `dat_central`
-8. Setup central database.
+8. Create a database named `dat_central`
+9. Setup central database.
     `php artisan migrate --database=central`
-9. Add an .htaccess file in your public folder
+10. Add an .htaccess file in your public folder
 ```html
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
@@ -32,9 +33,9 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 ```
-10. Access the tenant-admin page. `http://nodifidb.test/tenant-admin`
-11. Create a tenant and migrate and seed.
-12. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
+11. Access the tenant-admin page. `http://nodifidb.test/tenant-admin`
+12. Create a tenant and migrate and seed.
+13. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
     `php artisan tenants:seed --class=LocalTenantSetupSeeder --tenants=your-tenant-uuid`
 
 ---
