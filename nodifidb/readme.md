@@ -43,7 +43,8 @@ You can now try to generate an API token. Here are the data you need to start.
 
 * `request url`: your-tenant.nodifidb.test/oauth/token
 
-Body
+Body:
+
 * `client_id`: check in the `oauth_client` table
 * `client_secret`: check in the `oauth_client` table
 * `username`: admin
