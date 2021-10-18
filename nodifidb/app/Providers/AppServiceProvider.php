@@ -42,11 +42,12 @@ class AppServiceProvider extends ServiceProvider
     {
         if (RouteHelpers::isCLI())
         {
-            Log::debug('Job starts running from CLI');
-
+            Log::debug('Boot from CLI');
+            if(app()->runningInConsole()){
+                Log::debug("Artisan command run: '".$_SERVER['argv'][1]."'");
+            }
         }else{
-
-            Log::debug('Job starts running from browser');
+            Log::debug('Boot from browser');
         }
 
         // Set models config - to avoid a dependency loop, config vars used in the AppServiceProvider must be set in the AppServiceProvider (otherwise the app can break when running "php artisan config:.." commands after an update to the config has been made. Setting the config here means the AppServiceProvider will always use the updated config (and not use artisans cached version on boot)
