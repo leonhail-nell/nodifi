@@ -6,13 +6,14 @@
     `git clone git@bitbucket.org:pgadevs/dat.git`
 4. Install dependencies.
     `composer install`
-5. Setup your .env
+5. Create your .env
     `cp .env.example .env`
+6. Generate app key
     `php artisan key:generate`
-6. Create a database named `dat_central`
-7. Setup central database.
+7. Create a database named `dat_central`
+8. Setup central database.
     `php artisan migrate --database=central`
-8. Add an .htaccess file in your public folder
+9. Add an .htaccess file in your public folder
 ```html
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
@@ -31,9 +32,9 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 ```
-9. Access the tenant-admin page. `http://nodifidb.test/tenant-admin`
-10. Create a tenant and migrate and seed.
-11. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
+10. Access the tenant-admin page. `http://nodifidb.test/tenant-admin`
+11. Create a tenant and migrate and seed.
+12. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
     `php artisan tenants:seed --class=LocalTenantSetupSeeder --tenants=your-tenant-uuid`
 
 ---
@@ -42,7 +43,7 @@ You can now try to generate an API token. Here are the data you need to start.
 
 * `request url`: your-tenant.nodifidb.test/oauth/token
 
-**BODY**
+Body
 * `client_id`: check in the `oauth_client` table
 * `client_secret`: check in the `oauth_client` table
 * `username`: admin
