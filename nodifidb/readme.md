@@ -35,7 +35,8 @@
 ```
 11. Access the tenant-admin page. `http://nodifidb.test/tenant-admin`
 12. Create a tenant and migrate and seed.
-13. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
+13. Add subdomain/tenant to your host file. (e.g. your-tenant.nodifidb.test)
+14. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
     `php artisan tenants:seed --class=LocalTenantSetupSeeder --tenants=your-tenant-uuid`
 
 ---
