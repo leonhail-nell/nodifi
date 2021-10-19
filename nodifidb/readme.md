@@ -11,7 +11,7 @@
     `cp .env.example .env`
 7. Generate app key
     `php artisan key:generate`
-8. Create a database named `dat_central`
+8. Create databases named `dat_central` and `dummy`
 9. Setup central database.
     `php artisan migrate --database=central`
 10. Add an .htaccess file in your public folder
@@ -38,7 +38,8 @@
 13. Add subdomain/tenant to your host file. (e.g. your-tenant.nodifidb.test)
 14. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
     `php artisan tenants:seed --class=LocalTenantSetupSeeder --tenants=your-tenant-uuid`
-
+15. Generate Passport Keys
+    `php artisan passport:keys`
 ---
 
 You can now try to generate an API token. Here are the data you need to start.
