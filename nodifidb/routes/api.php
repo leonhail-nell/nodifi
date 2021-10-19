@@ -381,6 +381,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $api->resource('file-notes')->relationships(function ($relation) {
                     $relation->hasOne('application');
                 });
+
+                $api->resource('sub-plenti-people')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('person');
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------
