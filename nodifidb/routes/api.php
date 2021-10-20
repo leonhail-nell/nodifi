@@ -386,6 +386,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('application');
                     $relation->hasOne('person');
                 });
+                
+                $api->resource('aux-plenti-loans')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('loan');
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------
