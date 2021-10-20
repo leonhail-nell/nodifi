@@ -169,10 +169,10 @@ class Resources
         $related = self::getRelated($resource);
 
         $aliases = [];
-        foreach($related as $resource => $alias) {
-            $path = is_null($alias) ? $resource : $alias;
+        foreach($related as $relationship => $alias) {
+            $path = is_null($alias) ? $relationship : $alias;
 
-            $aliases[$path] = $resource;
+            $aliases[$path] = $relationship;
         }
 
         return $aliases;
@@ -195,30 +195,6 @@ class Resources
         $records = $resourceClass::whereIn('id', $randomIds)->get()->all();
 
         return $count == 1 ? array_pop($records) : $records;
-    }
-
-    static function filterToLevel($resource, $query)
-    {
-        $authUser = Auth::user();
-        $hasBasePermissions = function ($action, $level = null) use ($resource) {
-            return self::hasBasePermissions($action, $resource, $level);
-        };
-
-        /**
-         * note:
-         * * if user can read all records of a resource, do not filter out
-         */
-        if ($authUser && $authUser->canRead('all', $resource)) {
-            return $query;
-        }
-
-        $class = self::getClass($resource);
-
-        if (method_exists($class, 'filterToLevel')) {
-            $query = $class::filterToLevel($authUser, $query, $hasBasePermissions);
-        }
-
-        return $query ?? null;
     }
 
     static function hasBasePermissions($action, $resource, $level = null) {

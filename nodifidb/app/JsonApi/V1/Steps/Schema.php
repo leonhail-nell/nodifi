@@ -10,27 +10,11 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'blocks' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->blocks;
-                },
-            ],
-            'flow' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->flow;
-                },
-            ],
-            'layout' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->layout;
-                },
-            ],
-            'statuses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->statuses;
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'blocks'   => array(),
+            'flow'     => array(),
+            'layout'   => array(),
+            'statuses' => 'exclude',
         ]);
     }
 }

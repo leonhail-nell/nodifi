@@ -2,9 +2,7 @@
 
 namespace App\JsonApi\V1\Applications;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseSchema;
-use Illuminate\Support\Facades\Auth;
 
 class Schema extends BaseSchema
 {
@@ -12,143 +10,42 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        return $this->formatRelationships([
-            'addresses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->addresses;
-                },
-            ],
-            'assets' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->assets;
-                },
-            ],
-            'bid' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->bid;
-                },
-            ],
-            'bid-lenders' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->bidLenders;
-                },
-            ],
-            'box' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->box;
-                },
-            ],
-            'businesses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->businesses;
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'addresses'   => array(),
+            'assets'      => array(),
+            'bid'         => array(),
+            'bid-lenders' => array(),
+            'box'         => array(),
+            'businesses'  => array(),
             'calculation' => [
                 self::DATA => function () use ($resource) {
                     return $resource->calculation()->first();
                 },
             ],
-            'expenses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->expenses;
-                },
-            ],
-            'group' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->group;
-                },
-            ],
-            'incomes' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->incomes;
-                },
-            ],
-            'leads' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->leads;
-                },
-            ],
-            'liabilities' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->liabilities;
-                },
-            ],
-            'loan' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->loan;
-                },
-            ],
-            'occupancies' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->occupancies;
-                },
-            ],
-            'people' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->people;
-                },
-            ],
-            'purchases' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->purchases;
-                },
-            ],
-            'references' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->references;
-                },
-            ],
-            'sub' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->sub;
-                },
-            ],
-            'creator' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->creator;
-                },
-            ],
-            'users' => [
-                self::DATA => function () use ($resource) {
-                    $users = Resources::filterToLevel('users', $resource->users());
-                    return $users ? $users->get() : [];
-                },
-            ],
-            'flow-statuses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->flowStatuses;
-                },
-            ],
-            'step-statuses' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->stepStatuses;
-                },
-            ],
-            'parts' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->parts;
-                },
-            ],
-            'validations' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->validations()->get();
-                },
-            ],
+            'expenses'    => array(),
+            'group'       => array(),
+            'incomes'     => array(),
+            'leads'       => array(),
+            'liabilities' => array(),
+            'loan'        => array(),
+            'occupancies' => array(),
+            'people'      => array(),
+            'purchases'   => array(),
+            'references'  => array(),
+            'sub'         => array(),
+            'owner'       => array(),
+            'users'       => 'exclude',
+            'flow-statuses' => array(),
+            'step-statuses' => array(),
+            'parts'         => array(),
+            'validations' => 'exclude',
             'quote' => [
                 self::DATA => function () use ($resource) {
                     return $resource->quote()->first();
                 },
             ],
-            'mapping-results' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->mappingResults()->get();
-                },
-            ],
-            'file-notes' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->fileNotes;
-                },
-            ],
+            'mapping-results' => 'exclude',
+            'file-notes'      => array(),
         ]);
     }
 }

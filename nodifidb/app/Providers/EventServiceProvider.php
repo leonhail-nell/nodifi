@@ -35,13 +35,15 @@ class EventServiceProvider extends ServiceProvider
      * The subscriber classes to register.
      *
      * @var array
+     *
+     * * note: These are ordered by priority, top to bottom.
      */
     protected $subscribe = [
+        'App\Listeners\UserEventSubscriber',
         'App\Listeners\SalesforceEventSubscriber',
         'App\Listeners\SalesforceEventSubscriberNonQueue',
         'App\Listeners\EmailEventSubscriber',
         'App\Listeners\EventLogEventSubscriber',
-        'App\Listeners\UserEventSubscriber',
         'App\Listeners\ApplicationEventSubscriber',
     ];
 

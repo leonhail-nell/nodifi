@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 class Application extends Model
 {
     protected $fillable = [
-        'group_id',
         'meta_data',
         'archived_at',
     ];
@@ -45,7 +44,9 @@ class Application extends Model
         'id'=>'integer',
         'guid'=>'string',
         'group_id' => 'integer',
-        'created_by_user_id'=>'integer',
+        'owner_user_id'=>'integer',
+        'clone' => 'integer',
+        'source_application_id'=> 'integer',
         'meta_data' => 'string',
         'created_at'=>'datetime',
         'updated_at'=>'datetime',
@@ -60,6 +61,15 @@ class Application extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
 
+    const EVENTS = [
+        'created'   => 'applications.created',
+        'invite'    => 'run.invite',
+        'clone'     => 'run.clone',
+        'template'  => 'run.template',
+        'convert'  => 'run.convert',
+        'submitted' => 'applications.submitted',
+    ];
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -69,7 +79,7 @@ class Application extends Model
     public function getRelated()
     {
         return [
-            'creator'        => null,
+            'owner'        => null,
             'users'          => null,
             'loan'           => null,
             'box'            => null,
@@ -120,9 +130,9 @@ class Application extends Model
      */
 
 
-    public function creator()
+    public function owner()
     {
-        return $this->belongsTo('\App\User', 'created_by_user_id', 'id');
+        return $this->belongsTo('\App\User', 'owner_user_id', 'id');
     }
 
     public function users()
@@ -645,11 +655,6 @@ class Application extends Model
         return $total_loan_amount;
     }
 
-    public static function inviteEvent()
-    {
-        return 'run.invite';
-    }
-
     public function getlastFlowStep()
     {
         $flowStatus = $this->flowStatuses()->first();
@@ -663,9 +668,9 @@ class Application extends Model
 
     }
 
-    // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-2161
+    // * Definition found here: https://positivegroup.atlassian.net/browse/FLEX1-5871
     public function isGuest() {
-        return $this->creator()->doesntExist() && $this->users()->doesntExist();
+        return $this->owner()->doesntExist();
     }
 
     public function accessible($action)
@@ -687,22 +692,32 @@ class Application extends Model
                 $accessible = true;
             }
 
-            // if ($authUser->hasPermission($action, $resource, 'organisation')) {
-            //     $accessible = true;
-            // }
+            if ($authUser->hasPermission($action, $resource, 'organisation')) {
 
-            // if ($authUser->hasPermission($action, $resource, 'group')) {
-            //     $accessible = true;
-            // }
+                $appGroup = $this->group()->first();
+
+                if ( $appGroup->organisation && ($appGroup->organisation->id === $authUser->organisation->id) ) {
+                    $accessible = true;
+                }
+            }
+
+            if ($authUser->hasPermission($action, $resource, 'group')) {
+
+                $appGroup = $this->group()->first();
+
+                if ( $authUser->groups()->where('id', $appGroup->id)->exists() ) {
+                    $accessible = true;
+                }
+            }
 
             if ($authUser->hasPermission($action, $resource, 'own'))
             {
-                $creatorAndUsers = array_merge(
-                    $this->creator()->pluck('id')->toArray(),
+                $ownerAndUsers = array_merge(
+                    $this->owner()->pluck('id')->toArray(),
                     $this->users()->pluck('id')->toArray()
                 );
 
-                if (in_array($authUser->id, $creatorAndUsers)) {
+                if (in_array($authUser->id, $ownerAndUsers)) {
                     $accessible = true;
                 }
             }
@@ -743,49 +758,53 @@ class Application extends Model
         return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    public static function allAccessible($user): Collection
     {
-        $appIds = [-1]; // default no apps
-        $guestApps = [];
+        $records = collect([]);
 
-        // /**
-        //  * note:
-        //  * * Get all guest app regardless of app group (since guest users don't have groups)
-        //  */
-        $guids = getMiddlewareData('GuestAppValidation');
+        if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
+            Resources::hasBasePermissions('read', 'applications', 'guest')) {
 
-        if ($guids && $hasBasePermission('read', 'guest')) {
-            $guestApps = self::whereDoesntHave('users')->whereIn('guid', $guids)->pluck('id')->toArray();
+            $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());
         }
 
-        if ($authUser)
+        if ( is_null($user) ) return $records;
+
+        if ($user->canRead('all', self::TYPE)) return $records->merge(self::all());
+
+        $groups = [];
+
+        if ($user->canRead('organisation', self::TYPE)) {
+
+            $organisation = $user->organisation;
+            $groups = $organisation->groups->pluck('id')->toArray();
+        }
+
+        else if ($user->canRead('group', self::TYPE)) {
+            $groups = $user->groups->pluck('id')->toArray();
+        }
+
+        if ($groups) {
+
+            $_filterByGroups = function($query) use ($groups) {
+                $query->whereIn('id', $groups);
+            };
+
+            $records = $records->merge(self::whereHas('group', $_filterByGroups)->get());
+        }
+
+        if ($user->canRead('own', self::TYPE))
         {
-            // $authUserOrgs = $authUser->organisations()->pluck('id')->toArray();
-            $authUserGroups = $authUser->groups()->pluck('id')->toArray();
+            $records = $records->merge(self::whereHas('owner', function($query) use ($user) {
+                $query->where('id', $user->id);
+            })->get());
 
-            if ($authUser->canRead('organisation', self::TYPE)) {
-                // todo $query filter all applications under organisation (regardless if guest or not)
-            }
-
-            else if ($authUser->canRead('group', self::TYPE)) {
-                // todo $query filter all applications under group (regardless if guest or not)
-            }
-
-            else if ($authUser->canRead('own', self::TYPE))
-            {
-                $creatorApps = self::whereHas('creator', function($query) use ($authUser) {
-                    $query->where('id', $authUser->id);
-                })->pluck('id')->toArray();
-
-                $userApps = self::whereHas('users', function($query) use ($authUser) {
-                    $query->where('id', $authUser->id);
-                })->pluck('id')->toArray();
-
-                $appIds = array_merge($creatorApps, $userApps);
-            }
+            $records = $records->merge(self::whereHas('users', function($query) use ($user) {
+                $query->where('id', $user->id);
+            })->get());
         }
 
-        return $query->whereIn('id', array_unique(array_merge($appIds, $guestApps)));
+        return $records;
     }
 
     public function getCreatedAttribute()
@@ -796,11 +815,6 @@ class Application extends Model
     public function getUpdatedAttribute()
     {
         return $this->attributes['updated_at'];
-    }
-
-    public static function createdEvent()
-    {
-        return 'applications.created';
     }
 
     public function getChannel()
@@ -840,6 +854,33 @@ class Application extends Model
     {
         $flowStatus = $this->flowstatuses;
         return $flowStatus->sortByDesc('created_at')->first();
+    }
+
+    public function getPrimaryPerson()
+    {
+        if ($this->primaryApplicantType() != "businesses") {
+
+           $resource = $this->primaryApplicant();
+
+        } else {
+
+            // if Commercial, get related people record (Director)
+            $childPartPeople = $this->parts()->where('child_partable_type', 'people')
+                ->whereIn('kind_id', ['3-4', '3-7'])
+                ->whereNotNull('child_partable_id')
+                ->first();
+
+            if (!empty($childPartPeople)) {
+
+                $resource = $this->application->people()
+                    ->where('id', $childPartPeople->child_partable_id)
+                    ->first();
+           } else {
+                $resource = null;
+            }
+        }
+
+        return $resource;
     }
 
 }

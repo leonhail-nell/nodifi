@@ -14,6 +14,8 @@ use Mail;
 use Queue;
 
 use App\Http\Controllers\EmailController;
+use App\Http\Helpers\RouteHelpers;
+use Illuminate\Support\Facades\Log;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -38,6 +40,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        if (RouteHelpers::isCLI())
+        {
+            Log::debug('Boot from CLI');
+            if(app()->runningInConsole()){
+                Log::debug("Artisan command run: '".$_SERVER['argv'][1]."'");
+            }
+        }else{
+            Log::debug('Boot from browser');
+        }
+
         // Set models config - to avoid a dependency loop, config vars used in the AppServiceProvider must be set in the AppServiceProvider (otherwise the app can break when running "php artisan config:.." commands after an update to the config has been made. Setting the config here means the AppServiceProvider will always use the updated config (and not use artisans cached version on boot)
         $this->setModelsConfig();
 
@@ -59,16 +71,19 @@ class AppServiceProvider extends ServiceProvider
             $job_id = $event->job->getJobId();
             $tenant = explode(".", tenant()->domains[0])[0];
             $env = ucfirst(config('app.env'));
-            $to = [
-                config('mail.to.sales_support')[0]['address'],
-                config('mail.to.salesforce_support')[0]['address']
-            ];
             
-            $cc = config('mail.bcc.web_support.address');
+            if($env == 'Production'){
+                $to = config('mail.to.web_dev_support.address');
+            } else {
+                $to = config('mail.bcc.web_support.address');
+            }
+            
+            
+            // $cc = config('mail.bcc.web_support.address');
             
             $emailData = [
                 'to' => $to,
-                'cc' => $cc,
+                // 'cc' => $cc,
                 'subject' => $env." - Queue Failing",
                 'body' =>  [
                     'job_id' => $job_id,

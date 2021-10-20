@@ -46,12 +46,16 @@ class ProxyHelpers
                         $inputs['customer_discount_rate'] = 0.00;
                     }
                     
-                    if( !is_numeric($inputs['abn_registered_term']) ){
-                        $inputs['abn_registered_term'] = floatval(self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
+                    if( isset($inputs['abn_registered_term']) ){
+                        if( !is_numeric($inputs['abn_registered_term']) && $inputs['abn_registered_term'] != null ){
+                            $inputs['abn_registered_term'] = floatval(self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
+                        }
                     }
                     
-                    if( !is_numeric($inputs['gst_registered_term']) ){
-                        $inputs['gst_registered_term'] = floatval(self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
+                    if( isset($inputs['gst_registered_term']) ){
+                        if( !is_numeric($inputs['gst_registered_term']) && $inputs['gst_registered_term'] != null ){
+                            $inputs['gst_registered_term'] = floatval(self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
+                        }
                     }
                     
                     $inputs['use_defaults'] = "No";
@@ -165,7 +169,7 @@ class ProxyHelpers
     
     public static function isNotExclude($column)
     {
-        $exclude = ['id','user_id','active','created_at','updated_at','owner','name'];
+        $exclude = ['id','user_id','active','created_at','updated_at','owner','name','quote'];
         
         return (!in_array($column,$exclude));
     }
@@ -196,7 +200,7 @@ class ProxyHelpers
                             $employment_type = self::getEmploymentTypeMapping($application_type);
                         }
                         
-                        $value = DataHelpers::sanitizePicklistValues($employment_type);
+                        $value = $employment_type;
                         
                     } else {
                         $value = self::{$callFunction}($resource)->$field;
@@ -502,7 +506,7 @@ class ProxyHelpers
             return $occupancies->estimated_term_in_months;
         }
 
-        if(is_array($occupancies)){
+        if(!empty($occupancies)){
 
             foreach ($occupancies as $key => $value) {
 
@@ -607,6 +611,27 @@ class ProxyHelpers
         }
 
         return $rate;
+    }
+    
+    public static function getBusinessPartablePeople($application)
+    {
+        $directorPartnerPeople = $application->parts()->where('child_partable_type','people')
+                                            ->whereIn('kind_id', ['3-4', '3-7'])
+                                            ->whereNotNull('child_partable_id')
+                                            ->first();
+        
+        if(empty($directorPartnerPeople)){
+            
+            $trusteePeople = $application->parts()->where('child_partable_type','people')
+                                            ->whereIn('kind_id', ['3-13'])
+                                            ->whereNotNull('child_partable_id')
+                                            ->first();
+            
+            return $trusteePeople;
+        
+        }                               
+                                            
+        return $directorPartnerPeople;
     }
 
 }

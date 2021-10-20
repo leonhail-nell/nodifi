@@ -39,12 +39,12 @@ class RolesTableSeeder extends Seeder
 
         foreach($this->roles() as $data)
         {
-            $role = $roles::create([
-                'id' => $data['id'],
-                'name' => $data['name']
-            ]);
+            $permissions = $data['permissions'] ?? [];
+            unset ($data['permissions']);
 
-            $role->permissions()->sync($data['permissions']);
+            $role = $roles::create($data);
+
+            if ($permissions) $role->permissions()->sync($permissions);
         }
 
         $assignableRoles = require base_path() . "/" . (CommonHelpers::isWindows() ? self::ASSIGNABLE_ROLES_WIN : self::ASSIGNABLE_ROLES_LIN);
@@ -94,6 +94,7 @@ class RolesTableSeeder extends Seeder
             [
                 'id' => '2-3',
                 'name' => 'tenant-user-manager',
+                'active' => 0,
                 'permissions' => $this->tenant('users')
             ],
 
@@ -116,6 +117,7 @@ class RolesTableSeeder extends Seeder
             [
                 'id' => '3-3',
                 'name' => 'org-user-manager',
+                'active' => 0,
                 'permissions' => $this->organisation('users')
             ],
 
@@ -138,6 +140,7 @@ class RolesTableSeeder extends Seeder
             [
                 'id' => '4-3',
                 'name' => 'group-user-manager',
+                'active' => 0,
                 'permissions' => $this->group('users')
             ],
 
@@ -195,7 +198,7 @@ class RolesTableSeeder extends Seeder
         $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, [
             'organisations', 'users',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
-            'quote-settings', 'quotes', 'file-notes'
+            'quote-settings', 'quotes', 'file-notes','groups'
         ]);
 
         $permissions = $this->ids([
@@ -207,11 +210,17 @@ class RolesTableSeeder extends Seeder
     }
 
     private function tenant($type = '') {
-        return $this->higherPermissions($type, 'all');
+
+        $userPermissions = $this->ids($this->permissions::search('read', 'all', 'users'));
+
+        return array_merge($this->higherPermissions($type, 'all'), $userPermissions);
     }
 
     private function organisation($type = '') {
-        return $this->higherPermissions($type, 'organisation');
+
+        $userPermissions = $this->ids($this->permissions::search('read', 'organisation', 'users'));
+
+        return array_merge($this->higherPermissions($type, 'organisation'), $userPermissions);
     }
 
     private function group($type = '') {
@@ -260,7 +269,7 @@ class RolesTableSeeder extends Seeder
     private function higherPermissions($type, $level)
     {
         $defaultPermissions = $this->ids([
-            $this->permissions::search('read', $level, ['users', 'validations', 'calculations']),
+            $this->permissions::search('read', $level, ['validations', 'calculations']),
             $this->permissions::search('read', $level, Resources::FAM_SYSTEM),
         ]);
 

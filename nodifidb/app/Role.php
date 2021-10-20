@@ -10,6 +10,7 @@ class Role extends Model
 
     protected $fillable = [
         'name',
+        'active',
     ];
 
     //protected $table = 'approles';
@@ -34,8 +35,18 @@ class Role extends Model
      * @var array
      */
     protected $casts = [
-        'id'   => 'string',
-        'name' => 'string',
+        'id'     => 'string',
+        'name'   => 'string',
+        'active' => 'integer'
+    ];
+
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array
+     */
+    protected $attributes = [
+        'active' => 1,
     ];
 
     // default `type`
@@ -96,7 +107,7 @@ class Role extends Model
             $query->whereIn('id', $ids);
         };
 
-        return $query->where('name', 'base')->whereHas('permissions', $filter);
+        return $query->where('active', 1)->where('name', 'base')->whereHas('permissions', $filter);
     }
 
     public function scopeUnassignable($query, $assignee, $assigners)

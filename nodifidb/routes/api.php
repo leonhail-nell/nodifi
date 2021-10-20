@@ -70,7 +70,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
         });
     });
 
-	Route::middleware(['auth.token', 'guest.app.validation', 'resource.links', 'nodifi.services', 'wildcard.include'])->group(function()
+	Route::middleware(['auth.token', 'store.keys', 'guest.app.validation', 'resource.links', 'nodifi.services', 'wildcard.include'])->group(function()
     {
         JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router)
         {
@@ -83,6 +83,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('organisation');
                 $relation->hasOne('user-setting');
                 $relation->hasMany('quote-settings');
+                $relation->hasOne('organisation');
             });
 
             $api->resource('roles')->relationships(function ($relation) {
@@ -96,14 +97,16 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('users');
                 $relation->hasMany('creator', 'users');
                 $relation->hasMany('themes');
+                $relation->hasOne('organisation');
                 $relation->hasOne('active-theme', 'theme');
-            })->readOnly();
+            });
 
             $api->resource('organisations')->relationships(function ($relation) {
                 $relation->hasMany('themes');
                 $relation->hasMany('users');
+                $relation->hasMany('groups');
                 $relation->hasOne('user-setting');
-            })->readOnly();
+            });
 
             $api->resource('themes')->relationships(function ($relation) {
                 $relation->hasOne('organisation');
@@ -193,7 +196,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('purchases');
                     $relation->hasMany('addresses');
                     $relation->hasMany('occupancies');
-                    $relation->hasMany('people');
+                    $relation->hasMany('people')->readOnly();
                     $relation->hasMany('businesses');
                     $relation->hasMany('references');
                     $relation->hasMany('validations');
@@ -203,7 +206,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('incomes');
                     $relation->hasMany('liabilities');
                     $relation->hasMany('expenses');
-                    $relation->hasOne('creator');
+                    $relation->hasOne('owner');
                     $relation->hasMany('users');
                     $relation->hasOne('group');
                     $relation->hasOne('sub');
@@ -229,7 +232,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 });
 
                 $api->resource('people')->relationships(function ($relation) {
-                    $relation->hasOne('application');
+                    $relation->hasOne('application')->readOnly();
                     $relation->hasMany('incomes');
                     $relation->hasMany('assets');
                     $relation->hasMany('liabilities');

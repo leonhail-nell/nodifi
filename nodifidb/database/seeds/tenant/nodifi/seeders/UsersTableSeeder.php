@@ -4,7 +4,7 @@ namespace Database\Seeds\Tenant\Nodifi\Seeders;
 
 use Database\Seeds\Tenant\UserSeeder;
 use App\Http\Helpers\TenantUserHelpers;
-
+use App\Models\Application\Organisation;
 
 class UsersTableSeeder extends UserSeeder
 {
@@ -18,29 +18,29 @@ class UsersTableSeeder extends UserSeeder
 			 * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
 			 * * Roles that are here replace the existing roles the user already has if the seeder is re-run
 			 */
-			 
-			
+
+
 
 	        return array(
-		        
-		        // ON PRODUCTION !!! - we will only ever seed the 1 admin user. 
-		        
+
+		        // ON PRODUCTION !!! - we will only ever seed the 1 admin user.
+
 		        // We will then use that user to add other uses via the API (either via Postman or integration)
-		        
+
 		        // This will create the admin (dave) user with a random password that we'll never know.
-		        
+
 		        // Once seeded, we can use tha password reset API endpoints to set the password outside of the codebase.
-		        
+
 		        // Note: Reseeding will not reset the password (this is intended behaviour).
 
 				// dave
-			
+
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'dave',
 					'email'    			=> 'dave.longbottom@positivegroup.com.au',
-					'password' 			=> TenantUserHelpers::randomPassword(), 
+					'password' 			=> TenantUserHelpers::randomPassword(),
 					'roles'				=> ['5-1', '1-1'], // admin
 					'user_settings'		=> [
 						'bid' => 0,
@@ -48,7 +48,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 	        );
-				
+
 
         } else {
 
@@ -61,9 +61,9 @@ class UsersTableSeeder extends UserSeeder
 	        return array(
 
 				// nodifi data admin user (for making calls to this API from the codebase)
-				
+
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifidata.user1',
 					'email'    			=> 'nodifidata.user1@nodifi.com.au',
@@ -74,11 +74,11 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				// jitterbit admin user
-				
+
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'jitterbit.user1',
 					'email'    			=> 'jitterbit.user1@nodifi.com.au',
@@ -91,9 +91,9 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				// salesforce admin user
-				
+
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'salesforce.user1',
 					'email'    			=> 'salesforce.user1@nodifi.com.au',
@@ -106,9 +106,9 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				// pink panda registered user
-				
+
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'pinkpanda.user1',
 					'email'    			=> 'pinkpanda.user1@nodifi.com.au',
@@ -121,9 +121,22 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				// internal admin users (for our developers)
+
+				[
+					'organisation_id'	=> Organisation::slug('nodifi'),
+					'active'			=> '1',
+					'username' 			=> 'developer',
+					'email'    			=> 'developer@nodifi.com.au',
+					'password' 			=> 'S]J|L7p@oPZG',
+					'roles'				=> ['5-1', '1-1'], // admin
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
 				
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'dev.user1',
 					'email'    			=> 'dev.positivegroup@gmail.com',
@@ -134,9 +147,9 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'dev.user2',
 					'email'    			=> 'dev2.positivegroup@gmail.com',
@@ -147,11 +160,11 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				// test users to test user roles and permissions
-				
+
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username'          => 'admin',
 					'email'             => 'admin@user.com',
@@ -163,7 +176,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_app_manager',
 					'email'    			=> 'app_manager@tenant.com',
@@ -175,7 +188,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_app_viewer',
 					'email'    			=> 'app_viewer@tenant.com',
@@ -187,7 +200,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_user_manager',
 					'email'    			=> 'user_manager@tenant.com',
@@ -199,7 +212,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'org_user_manager',
 					'email'    			=> 'user_manager@org.com',
@@ -211,7 +224,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'   => '1',
+					'organisation_id'   => Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'group_user_manager',
 					'email'    			=> 'user_manager@group.com',
@@ -222,11 +235,11 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 		        // test users 1 - 10
 
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user1',
 					'email'    			=> 'nodifi.user1@nodifi.com.au',
@@ -238,7 +251,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user2',
 					'email'    			=> 'nodifi.user2@nodifi.com.au',
@@ -250,7 +263,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user3',
 					'email'    			=> 'nodifi.user3@nodifi.com.au',
@@ -262,7 +275,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user4',
 					'email'    			=> 'nodifi.user4@nodifi.com.au',
@@ -274,7 +287,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user5',
 					'email'    			=> 'nodifi.user5@nodifi.com.au',
@@ -286,7 +299,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user6',
 					'email'    			=> 'nodifi.user6@nodifi.com.au',
@@ -298,7 +311,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user7',
 					'email'    			=> 'nodifi.user7@nodifi.com.au',
@@ -310,7 +323,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user8',
 					'email'    			=> 'nodifi.user8@nodifi.com.au',
@@ -322,7 +335,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user9',
 					'email'    			=> 'nodifi.user9@nodifi.com.au',
@@ -334,7 +347,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user10',
 					'email'    			=> 'nodifi.user10@nodifi.com.au',
@@ -349,7 +362,7 @@ class UsersTableSeeder extends UserSeeder
 				// test users 11 - 20
 
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user11',
 					'email'    			=> 'nodifi.user11@nodifi.com.au',
@@ -361,7 +374,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user12',
 					'email'    			=> 'nodifi.user12@nodifi.com.au',
@@ -373,7 +386,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user13',
 					'email'    			=> 'nodifi.user13@nodifi.com.au',
@@ -385,7 +398,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user14',
 					'email'    			=> 'nodifi.user14@nodifi.com.au',
@@ -397,7 +410,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user15',
 					'email'    			=> 'nodifi.user15@nodifi.com.au',
@@ -409,7 +422,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user16',
 					'email'    			=> 'nodifi.user16@nodifi.com.au',
@@ -421,7 +434,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user17',
 					'email'    			=> 'nodifi.user17@nodifi.com.au',
@@ -433,7 +446,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user18',
 					'email'    			=> 'nodifi.user18@nodifi.com.au',
@@ -445,7 +458,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user19',
 					'email'    			=> 'nodifi.user19@nodifi.com.au',
@@ -457,7 +470,7 @@ class UsersTableSeeder extends UserSeeder
 					],
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user20',
 					'email'    			=> 'nodifi.user20@nodifi.com.au',
@@ -472,7 +485,7 @@ class UsersTableSeeder extends UserSeeder
 				// test users 21 - 30
 
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user21',
 					'email'    			=> 'nodifi.user21@nodifi.com.au',
@@ -484,7 +497,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user22',
 					'email'    			=> 'nodifi.user22@nodifi.com.au',
@@ -496,7 +509,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user23',
 					'email'    			=> 'nodifi.user23@nodifi.com.au',
@@ -508,7 +521,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user24',
 					'email'    			=> 'nodifi.user24@nodifi.com.au',
@@ -520,7 +533,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user25',
 					'email'    			=> 'nodifi.user25@nodifi.com.au',
@@ -532,7 +545,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user26',
 					'email'    			=> 'nodifi.user26@nodifi.com.au',
@@ -544,7 +557,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user27',
 					'email'    			=> 'nodifi.user27@nodifi.com.au',
@@ -556,7 +569,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user28',
 					'email'    			=> 'nodifi.user28@nodifi.com.au',
@@ -568,7 +581,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user29',
 					'email'    			=> 'nodifi.user29@nodifi.com.au',
@@ -580,7 +593,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user30',
 					'email'    			=> 'nodifi.user30@nodifi.com.au',
@@ -595,7 +608,6 @@ class UsersTableSeeder extends UserSeeder
 				// test users 31 - 35
 
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user31',
 					'email'    			=> 'nodifi.user31@nodifi.com.au',
@@ -607,7 +619,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user32',
 					'email'    			=> 'nodifi.user32@nodifi.com.au',
@@ -619,7 +630,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user33',
 					'email'    			=> 'nodifi.user33@nodifi.com.au',
@@ -631,7 +641,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user34',
 					'email'    			=> 'nodifi.user34@nodifi.com.au',
@@ -643,7 +652,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user35',
 					'email'    			=> 'nodifi.user35@nodifi.com.au',
@@ -658,7 +666,7 @@ class UsersTableSeeder extends UserSeeder
 				// users 36 - 38
 
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user36',
 					'email'    			=> 'nodifi.user36@nodifi.com.au',
@@ -670,7 +678,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user37',
 					'email'    			=> 'nodifi.user37@nodifi.com.au',
@@ -682,7 +690,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user38',
 					'email'    			=> 'nodifi.user38@nodifi.com.au',
@@ -693,16 +701,182 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
-				
+
 				// motorscout
-				
+
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('nodifi'),
 					'active'			=> '1',
 					'username' 			=> 'motorscout.user1',
 					'email'    			=> 'motorscout.user1@nodifi.com.au',
 					'password' 			=> '1]2T;2qk2Q,Y',
 					'roles'				=> ['5-1'],
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// Org roles (manager & viewer)
+
+				[
+					'organisation_id'	=> Organisation::slug('nodifi'),
+					'active'			=> '1',
+					'username' 			=> 'org_app_manager',
+					'email'    			=> 'app_manager@org.com',
+					'password' 			=> 'QczKg@WRWf55',
+					'roles'    			=> ['3-1', '5-1'], // org app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'	=> Organisation::slug('nodifi'),
+					'active'			=> '1',
+					'username' 			=> 'org_app_viewer',
+					'email'    			=> 'app_viewer@org.com',
+					'password' 			=> 'dYSxA&3judK4',
+					'roles'    			=> ['3-2', '5-1'], // org app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => Organisation::slug('nodifi-test-org-1'),
+					'active'			=> '1',
+					'username' 			=> 'org2_app_manager',
+					'email'    			=> 'app_manager@org2.com',
+					'password' 			=> 'vYS4T#5KB^WS',
+					'roles'    			=> ['3-1', '5-1'], // org app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   =>  Organisation::slug('nodifi-test-org-1'),
+					'active'			=> '1',
+					'username' 			=> 'org2_app_viewer',
+					'email'    			=> 'app_viewer@org2.com',
+					'password' 			=> '89v%g*8QjYU*',
+					'roles'    			=> ['3-2', '5-1'], // org app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   =>  Organisation::slug('nodifi-test-org-2'),
+					'active'			=> '1',
+					'username' 			=> 'org3_app_manager',
+					'email'    			=> 'app_manager@org3.com',
+					'password' 			=> 'y&CBA3wxZXtg',
+					'roles'    			=> ['3-1', '5-1'], // org app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => Organisation::slug('nodifi-test-org-2'),
+					'active'			=> '1',
+					'username' 			=> 'org3_app_viewer',
+					'email'    			=> 'app_viewer@org3.com',
+					'password' 			=> 'Lk*vaFB22TRD',
+					'roles'    			=> ['3-2', '5-1'], // org app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				// Group roles (manager & viewer)
+
+				[
+					'organisation_id'   => Organisation::slug('nodifi'),
+					'groups'			=> ['1'],
+					'active'			=> '1',
+					'username' 			=> 'group1_app_manager',
+					'email'    			=> 'app_manager@group1.com',
+					'password' 			=> '7x#R9%S#jpiL',
+					'roles'    			=> ['4-1', '5-1'], // group app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => Organisation::slug('nodifi'),
+					'groups'			=> ['1'],
+					'active'			=> '1',
+					'username' 			=> 'group1_app_viewer',
+					'email'    			=> 'app_viewer@group1.com',
+					'password' 			=> 'UpEHJ3%Ym8*9',
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => Organisation::slug('nodifi-test-org-1'),
+					'groups'			=> ['2'],
+					'active'			=> '1',
+					'username' 			=> 'group2_app_manager',
+					'email'    			=> 'app_manager@group2.com',
+					'password' 			=> 'AmA$CvRp52c5',
+					'roles'    			=> ['4-1', '5-1'], // group app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => Organisation::slug('nodifi-test-org-1'),
+					'groups'			=> ['2'],
+					'active'			=> '1',
+					'username' 			=> 'group2_app_viewer',
+					'email'    			=> 'app_viewer@group2.com',
+					'password' 			=> 'Q&Som9oiCmPR',
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => Organisation::slug('nodifi-test-org-2'),
+					'groups'			=> ['3'],
+					'active'			=> '1',
+					'username' 			=> 'group3_app_manager',
+					'email'    			=> 'app_manager@group3.com',
+					'password' 			=> 'ZLPSoxSv4*k#',
+					'roles'    			=> ['4-1', '5-1'], // group app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'organisation_id'   => Organisation::slug('nodifi-test-org-2'),
+					'groups'			=> ['3'],
+					'active'			=> '1',
+					'username' 			=> 'group3_app_viewer',
+					'email'    			=> 'app_viewer@group3.com',
+					'password' 			=> 'VS3SSWosBe@w',
+					'roles'    			=> ['4-2', '5-1'], // group app viewer
 					'user_settings'		=> [
 						'bid' => 0,
 						'b2b' => 1,

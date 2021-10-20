@@ -49,15 +49,16 @@ class EmailEventSubscriber implements ShouldQueue
      */
     public function sendUsersApplicantInviteToEditEmail($event)
     {
-        $user = $event->user;
+        $user   = $event->user;
         $tenant = ucwords(getCurrentTenant());
-		$to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
+		$to     = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
+        $body   = $this->getInviteApplicantEmailBody($event);
 
         $emailData = [
             'to'       => $to,
             'bcc'      => config('mail.bcc.web_support.address'),
             'subject'  => "Welcome to $tenant",
-            'body'     =>  $this->getInviteApplicantEmailBody($event),
+            'body'     =>  $body,
             'template' => 'emails/templates/users/applicant/invite-to-edit',
         ];
 
@@ -68,6 +69,7 @@ class EmailEventSubscriber implements ShouldQueue
         	"sent to: $to",
         	"user: {$event->user->username}",
         	"email: {$event->user->email}",
+            "url: {$body['urlRedirect']}",
         ]);
     }
 
@@ -79,30 +81,43 @@ class EmailEventSubscriber implements ShouldQueue
 
         $applicant = $event->authUser; // the user who completed the flow / application
 
-        $noTagInvite    = $flow->tags()->where('name', 'invite')->doesntExist();
-        $isTickAndFlick = $application->leads()->where('form', "Tick n Flick")->exists();
+        $tagInvite = $flow->tags()->where('name', 'invite')->exists();
+        $isTickNFlick = $application->leads()->where('form', "Tick n Flick")->exists();
 
-        if ( $noTagInvite || $isTickAndFlick ) return;
+		$send = false;
 
-        $appPeople = $application->people();
+        if ($tagInvite) {
 
-        $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
+	        if (!$isTickNFlick) {
 
-        $recipients = $application->users();
-        $recipients = $applicant ? $recipients->whereNotIn('id', [$applicant->id]) : $recipients;
-        $recipients = $recipients->pluck('email')->toArray();
+		        $send = true;
+	        }
 
-        foreach($recipients as $recipient) {
+	    }
 
-            $emailData = [
-                'to' => $recipient,
-                'subject' => "Application Form Completed",
-                'body' => $this->getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson),
-                'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
-            ];
+		if ($send) {
 
-            $email = new EmailController((object) $emailData);
-            $email->sendMail();
+	        $appPeople = $application->people();
+
+	        $applicantPerson = $applicant ? $appPeople->where('email', $applicant->email)->first() : null;
+
+	        $recipients = $application->users();
+	        $recipients = $applicant ? $recipients->whereNotIn('id', [$applicant->id]) : $recipients;
+	        $recipients = $recipients->pluck('email')->toArray();
+
+	        foreach($recipients as $recipient) {
+
+	            $emailData = [
+	                'to' => $recipient,
+	                'subject' => "Application Form Completed",
+	                'body' => $this->getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson),
+	                'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
+	            ];
+
+	            $email = new EmailController((object) $emailData);
+	            $email->sendMail();
+	        }
+
         }
     }
 

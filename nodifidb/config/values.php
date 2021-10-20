@@ -370,6 +370,8 @@ return [
         'Travel',
         'Illness',
         'Prison',
+        'Unpaid Maternity Leave',
+        'Other Reason'
     ],
     'income_verification_methods' => [
         'Full Documentation',
@@ -593,9 +595,14 @@ return [
         'Other',
         'Solar Energy',
         'Tax Debt',
-        'Travel Vehicle',
+        'Travel',
         'Repairs',
         'Wedding',
+    ],
+    'residential_categories' => [
+        'Renting',
+        'Owner Occupied',
+        'Other'
     ],
     'residential_situations' => [
         'Boarder',
@@ -605,12 +612,7 @@ return [
         'Own Outright',
         'Renter - Agent',
         'Renter - Private'
-    ],
-    'residential_categories' => [
-        'Renting',
-        'Owner Occupied',
-        'Other'
-    ],
+    ],    
     'application_types' => [
         'Consumer - Individual',
         'Consumer - Individual - Non Borrowing Spouse',
@@ -660,6 +662,7 @@ return [
         'Yellow Goods',
         'Other Equipment'
     ],
+/*
     'sub_asset_types' => [
         'Boat (Moared)',
         'Boat (Trailered)',
@@ -687,5 +690,46 @@ return [
         'Other (Not Listed)',
         'POS Systems',
         'Solar Equipment'
-    ]
+    ],
+*/
+    
+    // these are the same values as the commented out sub_asset_types, but they have been organised under their respective asset types. 
+    // This was altered to support the quote service page which needs to define the conditional logic around assets and sub-assets 
+    
+    'heavy_vehicle_sub_asset_types' => [
+        'Bus',
+        'Crane',
+        'Prime Mover',
+        'Rigid Truck (> 4.5t)',
+        'Trailer (Truck)'
+	],
+    'agricultural_machinery_sub_asset_types' => [
+        'Agricultural Machinery',
+	],
+    'yellow_goods_sub_asset_types' => [
+        'Yellow Goods',
+	],
+    'other_equipment_sub_asset_types' => [
+        'Computer Hardware',
+        'Industrial Plant (Lathes etc)',
+        'Material Handling (Fork Lifts etc)',
+        'Medical Equipment',
+        'Office Equipment (Copiers etc)',
+        'Other (Not Listed)',
+        'POS Systems',
+        'Solar Equipment'
+	],
+    'leisure_goods_sub_asset_types' => [
+	    'Boat (Moared)',
+        'Boat (Trailered)',
+        'Camper Trailer',
+        'Caravan',
+        'Horse Float',
+        'Jetski',
+        'Light Trailer',
+        'Marine Engine',
+        'Motorbike (Road Registered)',
+        'Motorhome',
+	],
+
 ];

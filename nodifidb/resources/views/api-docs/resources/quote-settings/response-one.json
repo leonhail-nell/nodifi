@@ -3,6 +3,7 @@
         "type": "quote-settings",
         "id": "1",
         "attributes": {
+            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d",
             "active": 1,
             "name": "consumer",
             "loan-product": "Consumer Asset",
@@ -20,6 +21,7 @@
             "retail-value": 29000,
             "applicant-type": "people",
             "residential-status": "Renter Agent",
+            "property-owner": "No",
             "employment-type": "Full Time",
             "credit-history": "Paid Infringements",
             "requested-broker-fee": "2500.0",

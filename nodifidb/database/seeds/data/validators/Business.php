@@ -781,6 +781,30 @@ return array(
         "validator" => "Laravel",
         "data" => [
             "rule" => "sometimes",
-        ]
-    ]
+        ],
+    ],
+    [
+        "id" => "58",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-7", // date_registered_abn
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
+    [
+        "id" => "59",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "5-8", // date_registered_gst
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "date_format:Y-m-d",
+        ],
+    ],
 );

@@ -15,8 +15,11 @@
             "condition": "New",
             "year-of-manufacture": 1990,
             "make": "Ford",
-            "model": "Falcon",
-            "variant": "Variant",
+            "make-code": "FOR",
+            "model": "Focus",
+            "model-code": "A",
+            "variant": "Sport",
+            "variant-code": "SPO",
             "vin": "ut",
             "hin": "nam",
             "serial-number": "5449121404574",
@@ -45,6 +48,15 @@
                 "data": {
                     "type": "kinds",
                     "id": "13-18"
+                }
+            },
+            "validations": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/purchases/1/relationships/validations",
+                    "related": "http://tenant.domain/api/v1/purchases/1/validations"
                 }
             }
         }

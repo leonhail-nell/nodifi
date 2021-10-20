@@ -22,8 +22,8 @@ class LeadDataList
         $levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
         $application = ApplicationData::$application;
-        $app = Application::find($application['id']);
-        $this->sub = $app->sub;
+        $this->app = Application::find($application['id']);
+        $this->sub = $this->app->sub;
 
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
@@ -97,8 +97,8 @@ class LeadDataList
 
         if (!empty($application)) {
 
-            if (!empty($application->creator()->first())) {
-                $intoducer_username = $application->creator()->first()->username;
+            if (!empty($application->owner()->first())) {
+                $intoducer_username = $application->owner()->first()->username;
                 // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
 
                 if ($intoducer_username != null) {
@@ -235,6 +235,10 @@ class LeadDataList
         $required_loan_amunt = isset($this->purchase_list[0]['Required_Loan_Amount__c']) ? $this->purchase_list[0]['Required_Loan_Amount__c'] : null;
         $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
         $loan_type = $this->getLeadLoanType($attributes);
+        $pos_path = ($loan_type == 'Unsecured Personal Loan' || $loan_type == 'Business Funding' || $loan_type == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
+        
+        $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
+        $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
 
         return  [
 
@@ -249,13 +253,13 @@ class LeadDataList
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
             "Channel__c"                        =>      $this->channel,
             "Partition__c"                      =>      $this->partition,
-            "NODIFI_Submission_Type__c"         =>      $this->partition == "Nodifi" ? "Full Application": null,
+            "NODIFI_Submission_Type__c"         =>      $this->partition == "Nodifi" ? $nod_submission_type : null,
             "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             "Closed_Reason__c"                  =>      null,
             "From_Positive_Path__c"             =>      false,
             "Latest_Comment__c"                 =>      null,
             "Lead_Creation_Method__c"           =>      "Frontend Load",
-            "Positive_Path_Latest_Screen__c"    =>      "LPA - Roles",
+            "Positive_Path_Latest_Screen__c"    =>      $pos_path,
             "Selected_Path__c"                  =>      "Lead Preliminary Assessment",
             "Stage__c"                          =>      "Open",
             "Status"                            =>      "New",

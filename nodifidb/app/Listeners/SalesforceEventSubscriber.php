@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
+use App\Events\Application\Submitted as AppSubmitted;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
 use Illuminate\Support\Facades\Log;
@@ -10,7 +11,6 @@ use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\LeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
-use App\Nodifi\Services\MappingService;
 use Config;
 
 class SalesforceEventSubscriber implements ShouldQueue
@@ -27,26 +27,49 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         $tagInvite = $flow->tags()->where('name', 'invite')->exists();
         $isScenario = $application->leads()->where('form', "Scenario")->exists();
+        $isTickNFlick = $application->leads()->where('form', "Tick n Flick")->exists();
 
-        // * If the app originated from a tick n flick, then the b2c app will push to sf. 
+        // * If the app originated from a tick n flick, then the b2c app will push to sf.
         // * If the app originated from a scenario, then the b2c app will not push to sf.
+        // * If the app originated from a full app, then the b2c app will not push to sf.
 
-        if ($tagInvite && $isScenario){
+		$push = false;
 
-            Log::info('LISTEN sendFlowCompletedToSalesforce. Do Not Push to Salesforce. ', ['application : ' . $application->id, 'isScenario : ' . $isScenario]);
+        if ($tagInvite) {
 
-        }else{
+	        if ($isTickNFlick) {
+
+		        $push = true;
+	        }
+
+        } else {
+
+		    $push = true;
+
+        }
+
+        if ($push) {
 
             Log::info('LISTEN sendFlowCompletedToSalesforce ', ['application : ' . $application->id, 'flow : ' . $flow->slug]);
 
             if (Config::get('app.processing_platform') == 'salesforce') {
-                dispatch(new FlowCompleted($application, $flow));
+
+                $job = new FlowCompleted($application, $flow);
+                $job->handle();
+
             } else {
-                dispatch(new JitterbitFlowCompleted($application->id));
+
+                $job = new JitterbitFlowCompleted($application->id);
+                $job->handle();
             }
 
-        } 
-        
+            event(new AppSubmitted($application));
+
+        } else {
+
+            Log::info('LISTEN sendFlowCompletedToSalesforce. Do Not Push to Salesforce. ', ['application : ' . $application->id, 'isScenario : ' . $isScenario, 'isTickNFlick : ' . $isTickNFlick]);
+        }
+
     }
 
     public function sendLeadCreatedToSalesforce($event)
@@ -54,11 +77,15 @@ class SalesforceEventSubscriber implements ShouldQueue
         switch ($event->lead->form) {
             case 'Tick n Flick':
             case 'Quick Quote':
-                dispatch(new LeadCompleted($event->lead));
+            case 'Pre-Approval':
+            case 'Credit Check':
+                $job = new LeadCompleted($event->lead);
+                $job->handle();
                 break;
 
             case 'Scenario':
-                dispatch(new ScenarioCompleted($event->lead));
+                $job = new ScenarioCompleted($event->lead);
+                $job->handle();
                 break;
 
             default:

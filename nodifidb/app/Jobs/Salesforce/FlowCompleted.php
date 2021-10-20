@@ -70,7 +70,7 @@ class FlowCompleted implements ShouldQueue
         $mappinggService->runProcess();
 
         $mappingResults = $this->application->mappingResults()->get();
-        $application_id = (strpos($this->flow->slug, 'flow-') !== false) ? $this->application->id : null;
+        // $application_id = (strpos($this->flow->slug, 'flow-') !== false) ? $this->application->id : null;
 
         foreach ($mappingResults as $result) {
             if($result->mapping_id == "1-1"){
@@ -104,7 +104,7 @@ class FlowCompleted implements ShouldQueue
 
                 // * Insert Lead -------------------------------------------------------------------------------------------------------------------
 
-                $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
+                $sf_object_id = $salesforce->insertSalesforceObj('Lead', $leadDataJSON += $leadData, $this->application->id);
                 Log::info('Created Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_object_id);
 
                 // $sf_object_id = "00Q2O000001TeSrUAK";
@@ -119,7 +119,7 @@ class FlowCompleted implements ShouldQueue
 
                 }
 
-                if(strpos($this->flow->slug, 'flow-5') !== false){
+                if(strpos($this->flow->slug, 'flow-') !== false){
 
                     $fileNoteData = [
                         "Lead__c"          => $sf_object_id,
@@ -128,7 +128,7 @@ class FlowCompleted implements ShouldQueue
                         "PathNotes__c"     => true,
                     ];
 
-                    $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application_id);
+                    $sf_file_note_id  = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application->id);
                     Log::info('Created File Note in Salesforce. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_file_note_id);
                 }
                 
@@ -161,11 +161,11 @@ class FlowCompleted implements ShouldQueue
                         $leadData['Id'] = $lead;
                     }
                     
-                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $application_id);
+                    $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, $this->application->id);
                     Log::info('Updated Lead Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $lead_id);
                     
                     // * Update FileNote -------------------------------------------------------------------------------------------------------------------
-                    if(strpos($this->flow->slug, 'flow-5') !== false){
+                    if(strpos($this->flow->slug, 'flow-') !== false){
                         
                         $sfFileNote = $salesforce->fetchFileNoteBody($leadData['Id']);
                         
@@ -180,7 +180,7 @@ class FlowCompleted implements ShouldQueue
                             "PathNotes__c"     => true,
                         ];
     
-                        $sf_file_note_id  = $salesforce->updateSalesforceObj('File_Note__c', $fileNoteData, $application_id);
+                        $sf_file_note_id  = $salesforce->updateSalesforceObj('File_Note__c', $fileNoteData, $this->application->id);
 
                         // $sf_file_note_id = [
                         //     'message' => 'Error. Data value too large'
@@ -235,7 +235,7 @@ class FlowCompleted implements ShouldQueue
             $leads = !empty($this->leads->first()) ? $this->leads->first() : null;
             $feSubmission = new FrontendSubmission($this->application, $leads, $this->flow);
             $feSubmissionData = $feSubmission->mapData();
-            $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $application_id);
+            $sf_fe_submission_id  = $salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application->id);
             Log::info('Created FE Submission Record. Application ID: ' . $this->application->id . ', SF Object ID: ' . $sf_fe_submission_id);
 
         } catch (\Throwable $ex) {

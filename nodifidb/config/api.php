@@ -8,13 +8,12 @@ return [
 	'version' => $version,
 
 	'messages' => [
-		'relationship-data-excluded' => 'Relationship data has been excluded. Use the links provided below. Read more here: {docs_path}/resources#relationship-data__excluded',
 		'restrict-quote-read' => 'The quotes resource can not be accessed directly. It can be retrieved as included data via its related source resource (applications or quote-settings). Read more here: ',
 	],
 
 	'docs' => [
 
-		'path' => "api/docs/$version",
+		'path' => "api/docs/$version", // URL::to(config('api.docs.path')) to get full url
 
 		'resources' => [
 
@@ -76,7 +75,7 @@ return [
 				'page'           => 'resource-groups',
 				'plural'         => "groups",
 				'singular'       => "group",
-				'build-examples' => ['get-all', 'get-one'],
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-glasses-guides',
@@ -118,6 +117,12 @@ return [
 				'page'           => 'resource-occupancies',
 				'plural'         => "occupancies",
 				'singular'       => "occupancy",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-organisations',
+				'plural'         => "organisations",
+				'singular'       => "organisation",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
@@ -210,6 +215,14 @@ return [
 						'label' => "Services",
 						'url'   => "services",
 					],
+					[
+						'label' => "Meta",
+						'url'   => "meta",
+					],
+					[
+						'label' => "Keywords",
+						'url'   => "keywords"
+					],
 				]
 			],
 
@@ -295,6 +308,10 @@ return [
 						'url'   => "resource-occupancies"
 					],
 					[
+						'label' => "Organisations",
+						'url'   => "resource-organisations"
+					],
+					[
 						'label' => "Parts",
 						'url'   => "resource-parts"
 					],
@@ -367,7 +384,7 @@ return [
 						'url'   => "service-abn-lookup"
 					],
 					[
-						'label' => "Calculate",
+						'label' => "Calculate Application",
 						'url'   => "service-calculate",
 					],
 					[
@@ -387,7 +404,7 @@ return [
 						'url'   => "service-template",
 					],
 					[
-						'label' => "Convert",
+						'label' => "Convert Application",
 						'url'   => "service-convert",
 					],
 					[
@@ -401,6 +418,10 @@ return [
 					[
 						'label' => "Bid PDF Generation",
 						'url'   => "service-bid",
+					],
+					[
+						'label' => "Clone Application",
+						'url'   => "service-clone",
 					],
 				]
 			],
