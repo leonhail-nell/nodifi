@@ -44,7 +44,7 @@
 
 You can now try to generate an API token. Here are the data you need to start.
 
-* `request url`: your-tenant.nodifidb.test/oauth/token
+* `request url`: (POST) `your-tenant.nodifidb.test/oauth/token`
 
 Body:
 
@@ -54,5 +54,5 @@ Body:
 * `password`: secret
 * `grant_type`: password
 
-See how to access resource API in the tenant api documentation (e.g. your-tenant.nodifidb.test/api/docs/v1/introduction).
+See how to access resource API in the tenant api documentation (e.g. `your-tenant.nodifidb.test/api/docs/v1/introduction`).
 You can try the token generation and all api requests in Postman.
