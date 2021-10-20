@@ -1,4 +1,4 @@
-# Get the API up and running.
+# Get the API up and running. (WINDOWS SETUP)
 
 1. [Download, install, and run Laragon](https://laragon.org/download/)
 2. [Setup your SSH on Bitbucket](https://bitbucket.org/account/settings/ssh-keys/)
@@ -53,3 +53,6 @@ Body:
 * `username`: admin
 * `password`: secret
 * `grant_type`: password
+
+See how to access resource API in the tenant api documentation (e.g. your-tenant.nodifidb.test/api/docs/v1/introduction).
+You can try the token generation and all api requests in Postman.
