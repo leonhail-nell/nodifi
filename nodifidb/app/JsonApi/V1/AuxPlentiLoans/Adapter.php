@@ -6,7 +6,7 @@ use App\JsonApi\V1\FamAdapter;
 
 class Adapter extends FamAdapter
 {
-    protected $resourceType = 'aux-plenti-people';
+    protected $resourceType = 'aux-plenti-loans';
 
     // Relationships
     protected function application()

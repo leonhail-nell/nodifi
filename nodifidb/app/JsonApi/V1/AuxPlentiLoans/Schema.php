@@ -6,7 +6,7 @@ use App\JsonApi\V1\BaseSchema;
 
 class Schema extends BaseSchema
 {
-    protected $resourceType = 'aux-plenti-people';
+    protected $resourceType = 'aux-plenti-loans';
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {

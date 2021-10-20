@@ -1,6 +1,6 @@
 <?php
 
-$resource = 'sub-plenti-people';
+$resource = 'aux-plenti-loans';
 
 return array(
     [
