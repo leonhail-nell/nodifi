@@ -118,41 +118,41 @@ class LeadCompleted implements ShouldQueue
             } else {
 
                 $opportunityID = $salesforce->fetchConvertedOpportunityId($leadSalesforce);
-                
+
                 if(empty($opportunityID)){
-                    
+
                     unset($leadDataJSON['Stage__c']);
                     unset($leadDataJSON['Status']);
-                    
+
                     // * Update Lead -------------------------------------------------------------------------------------------------------------------
-                    
+
                     if(empty($leadSalesforce)){
-                        
+
                         if(!empty($sub->sf_lead)){
                             $leadData['Id'] = $sub->sf_lead;
                         } else {
                             Log::error('Cannot update the lead. No Lead ID found. Lead Id: ' . $lead->id);
                         }
-                        
+
                     } else {
                         $sub->application_number = $salesforce->fetchLeadEnquiryNumber($leadSalesforce);
                         $sub->sf_lead = $leadSalesforce;
                         $sub->save();
 
                         Log::info('Updated Sub Record. Subs ID: ' . $sub->id . ', SF Object ID: ' . $leadSalesforce);
-                        
+
                         $leadData['Id'] = $leadSalesforce;
                     }
-                    
+
                     $lead_id = $salesforce->updateSalesforceObj('Lead', $leadDataJSON += $leadData, self::$application->id);
                     Log::info('Updated Lead Record. Application ID: ' . self::$application->id . ', SF Object ID: ' . $lead_id);
-                    
+
                 } else {
-                    
+
                     Log::error('Cannot update the lead. Lead already converted to an Opportunity. '.$opportunityID);
-                    
+
                 }
-                
+
             }
         } catch (\Throwable $ex) {
 
@@ -169,7 +169,7 @@ class LeadCompleted implements ShouldQueue
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c'  =>      $lead->finance_for_business_purposes,
-            "Loan_Type__c"                      =>      $lead->loan_type,
+            "Loan_Type__c"                      =>      self::getLeadLoanType($lead),
             "Bypass_Dupecheck__c"               =>      true,
             'Email'                             =>      $lead->person_1_email,
             'FirstName'                         =>      $lead->person_1_first_name,
@@ -196,8 +196,8 @@ class LeadCompleted implements ShouldQueue
 
         if (!empty(self::$application)) {
 
-            if (!empty(self::$application->creator()->first())) {
-                $intoducer_username = self::$application->creator()->first()->username;
+            if (!empty(self::$application->owner()->first())) {
+                $intoducer_username = self::$application->owner()->first()->username;
                 // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
 
                 if ($intoducer_username != null) {
@@ -269,6 +269,24 @@ class LeadCompleted implements ShouldQueue
         ];
 
         return json_encode($finalJSONList);
+    }
+
+    public static function getLeadLoanType($lead)
+    {
+        if ($lead->loan_type == "Unsecured") {
+
+            if ($lead->finance_for_business_purposes == "Yes") {
+
+                $loan_type = "Business Funding";
+            } else {
+
+                $loan_type = "Unsecured Personal Loan";
+            }
+        } else {
+            $loan_type = $lead->loan_type;
+        }
+
+        return $loan_type;
     }
 }
 ?>

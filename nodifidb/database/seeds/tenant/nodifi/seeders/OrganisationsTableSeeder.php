@@ -17,8 +17,16 @@ class OrganisationsTableSeeder extends OrganisationSeeder
     {
         return array(
             [
-                'id'              => 1,
                 'name'            => 'Nodifi',
+                'slug'            => 'nodifi',
+            ],
+            [
+                'name'            => 'Nodifi-Test-Org-1',
+                'slug'            => 'nodifi-test-org-1',
+            ],
+            [
+                'name'            => 'Nodifi-Test-Org-2',
+                'slug'            => 'nodifi-test-org-2',
             ],
         );
     }

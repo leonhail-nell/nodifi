@@ -41,6 +41,10 @@ class Adapter extends BaseAdapter
         $this->checkRoles($relationships['roles'] ?? null);
     }
 
+    protected function created($user, $resource) {
+        event(new \App\Events\User\Registered($user));
+    }
+
     protected function updating($user, ResourceObject $resource)
     {
         if (isset($resource['password'])) {
@@ -73,7 +77,7 @@ class Adapter extends BaseAdapter
 
         $roles = Resources::getClass('roles');
 
-        $assigners = $authUser ? $authUser->roles()->pluck('id')->toArray() : [];
+        $assigners = $authUser ? $authUser->roles()->where('active', 1)->pluck('id')->toArray() : [];
         $assigners[] = '6-1'; //  add base assignables
 
         foreach($assignees as $data)

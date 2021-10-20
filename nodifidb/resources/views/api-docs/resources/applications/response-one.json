@@ -3,7 +3,10 @@
         "type": "applications",
         "id": "1",
         "attributes": {
-            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d"
+            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d",
+            "clone": 0,
+            "meta-data": null,
+            "archived-at": null
         },
         "relationships": {
             "addresses": {
@@ -180,23 +183,20 @@
                     }
                 ]
             },
-            "creator": {
+            "owner": {
                 "data": {
                     "type": "users",
                     "id": "1"
                 }
             },
             "users": {
-                "data": [
-                    {
-                        "type": "users",
-                        "id": "1"
-                    },
-                    {
-                        "type": "users",
-                        "id": "2"
-                    }
-                ]
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/applications/1/relationships/users",
+                    "related": "http://tenant.domain/api/v1/applications/1/users"
+                }
             },
             "parts": {
                 "data": [

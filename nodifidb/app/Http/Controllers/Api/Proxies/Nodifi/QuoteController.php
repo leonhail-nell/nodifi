@@ -10,6 +10,8 @@ use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
+use App\Events\Services\TriggeredService;
+
 class QuoteController extends NodifiApiController
 {
     public function __construct(Request $request = null)
@@ -21,7 +23,13 @@ class QuoteController extends NodifiApiController
     public function run(Request $request)
     {
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
-        return $this->nodAPICall();
+        $response = $this->nodAPICall();
+        
+        if(!empty($response)){
+            event(new TriggeredService('run.quote'));
+            return $response;
+        }
+        
     }
 
     public function runFullApp($application)
@@ -43,12 +51,16 @@ class QuoteController extends NodifiApiController
         * ProxyHelper line 237 & 251
         */
         
-        $flow_statuses = $application->flowStatuses->first();
-        $flow = $flow_statuses->flow;
         $is_unbounce = false;
-        if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
-
-            $is_unbounce = true;
+        
+        $flow_statuses = $application->flowStatuses->first();
+        
+        if ($flow_statuses) {
+	        $flow = $flow_statuses->flow;
+	        if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
+	
+	            $is_unbounce = true;
+	        }
         }
 
         foreach ($map_columns as $key => $data) {
@@ -73,13 +85,10 @@ class QuoteController extends NodifiApiController
                         
                     } else {
                         
-                        // get related people (Director) with occupancy
-                        $childPartPeople = $application->parts()->where('child_partable_type','people')
-                                            ->whereIn('kind_id', ['3-4', '3-7'])
-                                            ->whereNotNull('child_partable_id')
-                                            ->first();                    
+                        // get related people (Director, Partner or Trustee) with occupancy
+                        $childPartPeople = ProxyHelpers::getBusinessPartablePeople($application);                   
                                             
-                        // Log::info('DEBUG Residential Status: '.json_encode($b->toArray(), JSON_PRETTY_PRINT)); // for debug
+                        // Log::info('DEBUG Residential Status: '.json_encode($childPartPeople->toArray(), JSON_PRETTY_PRINT)); // for debug
                         if(!empty($childPartPeople)){
                             
                             $business_people = $application->people()
@@ -90,10 +99,12 @@ class QuoteController extends NodifiApiController
                                 $resource = $business_people->{$relationship}()->get();
                             } else {
                                 $resource = null;
-                            }
-                            
+                            }  
+                                          
                         } else {
+                            
                             $resource = null;
+                            
                         }
                         
                     }
@@ -106,13 +117,10 @@ class QuoteController extends NodifiApiController
                         
                     } else {
                         
-                        // get related people (Director)
-                        $childPartPeople = $application->parts()->where('child_partable_type','people')
-                                            ->whereIn('kind_id', ['3-4', '3-7'])
-                                            ->whereNotNull('child_partable_id')
-                                            ->first();
+                        // get related people (Director, Partner or Trustee) with occupancy
+                        $childPartPeople = ProxyHelpers::getBusinessPartablePeople($application);
                                             
-                        // Log::info('DEBUG Residential Status: '.json_encode($b->toArray(), JSON_PRETTY_PRINT)); // for debug               
+                        // Log::info('DEBUG Residential Status: '.json_encode($childPartPeople->toArray(), JSON_PRETTY_PRINT)); // for debug               
                              
                         if(!empty($childPartPeople)){
                             
@@ -121,7 +129,9 @@ class QuoteController extends NodifiApiController
                                             ->first();
                                             
                         } else {
+                            
                             $resource = null;
+                            
                         }
                         
                     }
@@ -166,6 +176,8 @@ class QuoteController extends NodifiApiController
             ],
             [ 'results' => $results ]
         );
+        
+        event(new TriggeredService('run.quote'));
     }
     
     public function runQuoteSetting($quoteSetting)
@@ -180,6 +192,17 @@ class QuoteController extends NodifiApiController
         $map_columns = $quoteSetting->toArray();
 
         foreach ($map_columns as $key => $data) {
+
+            // * Fix the value of loan product
+            if($key == 'loan_product'){
+                $data = str_replace('Secured','Asset',$data);
+            }
+
+            // * No Motor Vehicle for sub asset type
+            if ($key == 'sub_asset_type') {
+                if($data == 'Motor Vehicle')
+                    $data = "";
+            }
             
             if(ProxyHelpers::isNotExclude($key))
                 $result["data"]["attributes"][$key] = $data;

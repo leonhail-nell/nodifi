@@ -2,7 +2,9 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class UserSetting extends Model
 {
@@ -10,7 +12,8 @@ class UserSetting extends Model
         'settingable_id',
         'settingable_type',
         'bid',
-        'b2b'
+        'b2b',
+        'locked_rate'
     ];
 
     /**
@@ -23,9 +26,20 @@ class UserSetting extends Model
         'settingable_id'                   => 'integer',
         'settingable_type'                 => 'string',
         'bid'                              => 'integer',
-        'b2b'                              => 'integer'
+        'b2b'                              => 'integer',
+        'locked_rate'                      => 'integer'
     ];
-    
+
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array
+     */
+    protected $attributes = [
+        'bid' => 0,
+        'b2b' => 0,
+    ];
+
     static $excludeFromSchemaAttributes = [
         'settingable_type'
     ];
@@ -64,33 +78,30 @@ class UserSetting extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermissions)
+    public static function allAccessible($user): Collection
     {
-        /**
-         * note:
-         * * Get all guest app regardless of app group (since guest users don't have groups)
-         */
-        if (is_null($authUser) && $hasBasePermissions('read', 'guest')) {
-            $ids = self::where('settingable_type', 'users')->whereNull('settingable_id')->pluck('id')->toArray();
-        }
-        else if ($authUser)
-        {
-            if ($authUser->canRead('organisation', self::TYPE)) {
-                // $authUserOrg = $authUser->organisation()->pluck('id')->toArray();
-                // todo $query filter all records under organisation (regardless if guest or not)
-            }
+        $records = collect([]);
 
-            else if ($authUser->canRead('group', self::TYPE)) {
-                // $authUserGroups = $authUser->groups()->pluck('id')->toArray();
-                // todo $query filter all records under group (regardless if guest or not)
-            }
+        if ( is_null($user) ) return $records;
 
-            else if ($authUser->canRead('own', self::TYPE))
-            {
-                $ids = self::where('settingable_type', 'users')->where('settingable_id', $authUser->id)->pluck('id')->toArray();
-            }
+        if ($user->canRead('organisation', self::TYPE)) {
+            $users = $user->organisation->users->pluck('id')->toArray();
         }
 
-        return $query->whereIn('id', array_unique($ids));
+        else if ($user->canRead('group', self::TYPE)) {
+
+            $groups = $user->groups()->pluck('id')->toArray();
+            $users = Resources::getClass('users')::ofGroups($groups)->pluck('id')->toArray();
+        }
+
+        else if ($user->canRead('own', self::TYPE)) {
+            $users = [$user->id];
+        }
+
+        $records = $records->merge(self::where('settingable_type', 'users')->where(function($query) use ($users) {
+            $query->whereIn('settingable_id', $users);
+        })->get());
+
+        return $records;
     }
 }

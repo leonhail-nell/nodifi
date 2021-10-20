@@ -618,39 +618,41 @@ class LeadRelatedDataHelpers
 
         }else if ($asset_type == 'Heavy Vehicles') {
        
-            $lead_purpose = 'Heavy Vehicle';
+            $lead_purpose = 'Heavy Vehicle Loan';
 
         }else if ($asset_type == 'Other Equipment') {
         
-            $lead_purpose = 'Equipment';
+            $lead_purpose = 'Equipment Loan';
 
         }else if ($asset_type == 'Leisure Goods') {
 
             switch ($asset_sub_type) {
                 case 'Motorbike (Road Registered)':
                 case 'Motorhome':
-                    $lead_purpose = 'Bike';
+                    $lead_purpose = 'Bike Loan';
                     break;
                 case 'Caravan':
-                    $lead_purpose = 'Caravan';
+                case 'Camper Trailer':
+                    $lead_purpose = 'Caravan Loan';
                     break;
                 case 'Boat (Trailered)':
-                case 'Boat - Moared':
-                    
-                    $lead_purpose = 'Boat';
-
+                case 'Boat (Moared)':
+                case 'Jetski':
+                case 'Marine Engine':
+                    $lead_purpose = 'Boat Loan';
                     break;
                 default:
+                    $lead_purpose = 'Other Loan';
                     break;
             }
             
-        }else if($loan_type == 'Unsecured Personal Loan') {
+       /* }else if($loan_type == 'Unsecured Personal Loan') {
 
-            $lead_purpose = 'Personal';
+            $lead_purpose = 'Personal';*/
 
         }else{
 
-            $lead_purpose = 'Other';
+            $lead_purpose = 'Other Loan';
 
         }
 

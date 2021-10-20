@@ -29,7 +29,7 @@ class InviteApplicantService extends Service
             return;
         }
 
-        $user = $this->getUser($email, $firstName, $lastName, $application->creator->organisation);
+        $user = $this->getUser($email, $firstName, $lastName, $application->owner->organisation);
 
         if ( is_null($application->users()->find($user)) ) {
             $application->users()->save($user);
@@ -86,8 +86,6 @@ class InviteApplicantService extends Service
                 'email' => $email,
                 'active' => 1,
             ]);
-
-            $user->organisation()->associate($organistion)->save();
         }
 
         return $user;

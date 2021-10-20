@@ -2,17 +2,13 @@
 
 namespace App\JsonApi\V1\FlowStatuses;
 
+use App\Events\Application\Submitted as AppSubmitted;
 use App\Events\FlowStatus\Created;
 use App\Events\FlowStatus\Completed;
-use App\Http\Helpers\JsonApi\Resources;
-use App\JsonApi\V1\BaseAdapter;
+use App\JsonApi\V1\FamAdapter;
 use App\Models\Flex\FlowStatus;
-use App\Models\Application\Event;
-use App\Models\Application\Eventlog;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
-
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'flow-statuses';
     protected $creatingWithApplication;

@@ -11,10 +11,10 @@ class Created
      *
      * @return void
      */
-    public function __construct($application, $eventName, $data = null)
+    public function __construct($application, $data = null)
     {
         $this->application = $application;
-        $this->eventName   = $eventName;
+        $this->eventName   = $application::EVENTS['created'];
         $this->data        = $data;
     }
 }

@@ -11,109 +11,19 @@ class Schema extends BaseSchema
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
-        $messages = $this->getMessages();
-
-        return $this->formatRelationships([
-            'loans' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'people' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'businesses' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'purchases' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'assets' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'liabilities' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'incomes' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'expenses' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'references' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'parts' => [
-                self::META => function () use ($resource, $messages) {
-                    return [
-	                    "message" => $messages['relationship-data-excluded'],
-                    ];
-                },
-                self::SHOW_RELATED => true,
-                self::SHOW_SELF => true,
-            ],
-            'children' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->children;
-                },
-            ],
-            'parent' => [
-                self::DATA => function () use ($resource) {
-                    return $resource->parent;
-                },
-            ],
+        return $this->formatRelationships($resource, [
+            'loans'       => 'exclude',
+            'people'      => 'exclude',
+            'businesses'  => 'exclude',
+            'purchases'   => 'exclude',
+            'assets'      => 'exclude',
+            'liabilities' => 'exclude',
+            'incomes'     => 'exclude',
+            'expenses'    => 'exclude',
+            'references'  => 'exclude',
+            'parts'       => 'exclude',
+            'children'    => array(),
+            'parent'      => array(),
         ]);
     }
 }

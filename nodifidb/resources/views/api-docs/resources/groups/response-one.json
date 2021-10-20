@@ -4,37 +4,45 @@
         "id": "1",
         "attributes": {
             "name": "My Group",
-            "slug": "my-group"
+            "slug": "my-group",
+            "created-at": "2021-09-28 01:21:21",
+            "updated-at": "2021-09-28 01:21:21"
         },
         "relationships": {
+            "active-theme": {
+                "data": null
+            },
+            "organisation": {
+                "data": {
+                    "type": "organisations",
+                    "id": "1"
+                }
+            },
             "users": {
-                "data": [
-                    {
-                        "type": "users",
-                        "id": "1"
-                    },
-                    {
-                        "type": "users",
-                        "id": "2"
-                    }
-                ]
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/users",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/users"
+                }
             },
             "applications": {
-                "data": [
-                    {
-                        "type": "applications",
-                        "id": "1"
-                    },
-                    {
-                        "type": "applications",
-                        "id": "2"
-                    }
-                ]
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/applications",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/applications"
+                }
             },
-            "creator": {
-                "data": {
-                    "type": "users",
-                    "id": "1"
+            "themes": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/themes",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/themes"
                 }
             }
         }

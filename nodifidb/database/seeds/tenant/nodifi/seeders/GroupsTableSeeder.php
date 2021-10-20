@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant\Nodifi\Seeders;
 
+use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\GroupSeeder;
 
 class GroupsTableSeeder extends GroupSeeder
@@ -14,19 +15,22 @@ class GroupsTableSeeder extends GroupSeeder
                 'name'                    => 'Nodifi',
                 'slug'                    => 'nodifi',
                 'themes'                  => [1, 2, 3],
+                'organisation_id'         => Organisation::slug('nodifi'),
             ],
             [
                 'active_theme_id'         => 2,
                 'name'                    => 'Nodifi Test Group A',
                 'slug'                    => 'nodifi-test-group-a',
                 'themes'                  => [1, 2],
+                'organisation_id'         => Organisation::slug('nodifi-test-org-1'),
             ],
             [
                 'active_theme_id'         => 3,
                 'name'                    => 'Nodifi Test Group B',
                 'slug'                    => 'nodifi-test-group-b',
                 'themes'                  => [1, 3],
-            ]
+                'organisation_id'         => Organisation::slug('nodifi-test-org-2'),
+            ],
         );
     }
 }

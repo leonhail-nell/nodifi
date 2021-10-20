@@ -2,48 +2,55 @@
 
 namespace App\Http\Helpers;
 
+use Illuminate\Support\Facades\Log;
+
 class BoxHelpers
 {
 
-    public static function createFolderHierarchy($boxAPI,$folders,$folder_items,$folder_id)
+    public static function createFolderHierarchy($boxAPI,$folders,$folder_id)
     {   
         foreach ($folders as $folder_name) {
-            
-            if(empty($folder_items['entries'])){
-                $new_folder = $boxAPI->createFolder($folder_name,$folder_id);
-                $folder = json_decode($new_folder);
-                $folder_id = $folder->id;
-            } else {
-                $result = self::searchFolder($folder_name,$folder_items['entries'],$folder_id);
-                if(is_array($result)){
-                    $new_folder = $boxAPI->createFolder($folder_name,$result[1]);
-                    $folder = json_decode($new_folder);
-                    $folder_id = $folder->id;
-                } else {
-                    $folder_id = $result;
-                }
-            }
-            
-            $folder_items = $boxAPI->getFolderItems($folder_id);
+
+            $folder_id = self::folderHierarchyProcess($boxAPI,$folder_name,$folder_id);
+
         }
         
-        $b2c_new_folder = $boxAPI->createFolder("CLIENT FILES",$folder_id);
-        $b2c_folder = json_decode($b2c_new_folder);
-        $b2c_folder_id = $b2c_folder->id;
+        $b2c_folder_id = self::folderHierarchyProcess($boxAPI,"CLIENT FILES",$folder_id);
         
         return array($folder_id, $b2c_folder_id);
         
     }
     
-    public static function searchFolder($name, $folders,$folder_id)
-    {
-        foreach ($folders as $key => $data) {
-            if ($data['name'] === $name) {
-                return $data['id'];
+    public static function folderHierarchyProcess($boxAPI,$folder_name,$folder_id){
+
+        $folderId = null;    
+        $response = $boxAPI->createFolder($folder_name, $folder_id);
+        $responseArr = json_decode($response);
+        
+        if ($responseArr->type == 'error' && $responseArr->code == 'item_name_in_use') {
+            
+            // * get the folder Id
+
+            $folderId = $responseArr->context_info->conflicts[0]->id;
+
+        }else{
+
+            if (isset($responseArr->id)) {
+
+                $folderId = $responseArr->id;
+
+            }else{
+
+                Log::error('Unable to create a folder in Box ' , array($responseArr));
+
             }
+
         }
-        return array("not found",$folder_id);
-     }
+
+        Log::debug('Folder Id: '. $folderId. 'Foler Name: '. $folder_name);
+
+        return $folderId;
+    }
 
 }
 

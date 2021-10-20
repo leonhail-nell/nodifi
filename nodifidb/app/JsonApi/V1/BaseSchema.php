@@ -2,9 +2,9 @@
 
 namespace App\JsonApi\V1;
 
+use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use Neomerx\JsonApi\Schema\SchemaProvider;
 use App\Http\Helpers\JsonApi\SchemaHelpers as Helper;
-use Illuminate\Support\Facades\URL;
 
 abstract class BaseSchema extends SchemaProvider
 {
@@ -38,15 +38,56 @@ abstract class BaseSchema extends SchemaProvider
         return [];
     }
 
-    protected function formatRelationships($relationships)
+    protected function formatRelationships($resource, $relationships)
     {
-        foreach($relationships as &$data)
+        foreach($relationships as $alias => &$data)
         {
-            $relationshipsConfig = config('json-api-v1.schema.relationships');
+            if ($data == 'exclude') {
 
-            // * Add links
-            $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $relationshipsConfig['show_related'];
-            $data[self::SHOW_SELF] = $data[self::SHOW_SELF] ?? $relationshipsConfig['show_self'];
+                $data = [];
+
+                $data[self::META] = function () {
+                    return [
+	                    "data-excluded" => 1,
+                    ];
+                };
+                $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? true;
+                $data[self::SHOW_SELF]    = $data[self::SHOW_SELF]    ?? true;
+            }
+            else if ($data == 'hide') {
+                unset($relationships[$alias]);
+            }
+            else {
+
+                $config = config('json-api-v1.schema.relationships');
+
+                // * Add links
+                $data[self::SHOW_RELATED] = $data[self::SHOW_RELATED] ?? $config['show_related'];
+                $data[self::SHOW_SELF]    = $data[self::SHOW_SELF]    ?? $config['show_self'];
+
+                if ($data[self::DATA] ?? false) continue;
+
+                $relationship = $this->getRelationship($resource, $alias, $data['relationship'] ?? null);
+
+                // $data[self::DATA] = function () use ($resource, $relationship) {
+                //     return $resource->$relationship;
+                // };
+
+                $filter = new RelationshipAuthFilter($resource, $relationship);
+                $filter->run();
+
+                $data[self::DATA] = function () use ($filter) {
+                    return $filter->getRecords();
+                };
+
+                if ($filter->isFiltered()) {
+                    $data[self::META] = function () {
+                        return [
+                            "data-filtered-by-auth" => 1,
+                        ];
+                    };
+                }
+            }
         }
 
         return $relationships;
@@ -57,26 +98,14 @@ abstract class BaseSchema extends SchemaProvider
         return config('json-api-v1.schema.resource.links') ? parent::getResourceLinks($resource) : null;
     }
 
-    protected function getMessages()
-    {
-        $messages = config('api.messages');
+    private function getRelationship($resource, $alias, $relationship) {
 
-        foreach($messages as $name => $message) {
+        $relationship = $relationship ?? str_replace('-', '', lcfirst(ucwords($alias, '-')));
 
-            // additional messages formats
-            switch ($name)
-            {
-                case 'relationship-data-excluded':
-                    $docsPath = URL::to(config('api.docs.path'));
-                    $message = str_replace('{docs_path}', $docsPath, $message);
-                break;
-
-                default: break;
-            }
-
-            $messages[$name] = $message;
+        if ( !method_exists(get_class($resource), $relationship) ) {
+            abort(500, "Relationship does not exist [$relationship]. Check resource schema.");
         }
 
-        return $messages;
+        return $relationship;
     }
 }

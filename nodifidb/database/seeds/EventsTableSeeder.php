@@ -56,7 +56,7 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 5,
-                'name' => $this->resource('applications')::createdEvent(), // note: single source of truth.
+                'name' => $this->resource('applications')::EVENTS['created'], // note: single source of truth.
             ],
             [
                 'id'   => 6,
@@ -64,8 +64,48 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id'   => 7,
-                'name' => $this->resource('applications')::inviteEvent(),
+                'name' => $this->resource('applications')::EVENTS['invite'],
             ],
+            [
+                'id'   => 8,
+                'name' => $this->resource('applications')::EVENTS['clone'],
+            ],
+            [
+                'id'   => 9,
+                'name' => $this->resource('applications')::EVENTS['submitted'],
+            ],
+            [
+                'id'   => 10,
+                'name' => $this->resource('applications')::EVENTS['template'],
+            ],
+            [
+                'id'   => 11,
+                'name' => $this->resource('applications')::EVENTS['convert'],
+            ],
+            [
+                'id'   => 12,
+                'name' => $this->resource('leads')::EVENTS['expand'],
+            ],
+            [
+                'id'   => 13,
+                'name' => $this->resource('calculations')::createdEvent(),
+            ],
+            [
+                'id'   => 14,
+                'name' => 'run.email',
+            ],
+            [
+                'id'   => 15,
+                'name' => 'run.abnLookup',
+            ],
+            [
+                'id'   => 16,
+                'name' => 'run.glassesGuide',
+            ],
+            [
+                'id'   => 17,
+                'name' => 'run.quote',
+            ]
         );
     }
 

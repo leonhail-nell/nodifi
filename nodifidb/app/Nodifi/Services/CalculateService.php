@@ -2,8 +2,11 @@
 
 namespace App\Nodifi\Services;
 
+use App\Events\Calculation\Calculate;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
+use Exception;
 
 class CalculateService extends Service
 {
@@ -11,15 +14,78 @@ class CalculateService extends Service
 
     protected function runService()
     {
-        $allowedResources = CalculationEngine::getCalculableResources();
+        // * removed. only allows applications resource
+        // $allowedResources = CalculationEngine::getCalculableResources();
+
+        if ($hasErrors = $this->validateData()) return;
+
+        $data = $this->data()['data'];
+
+        $application = Resources::getClass('applications')::find($data['application-id']);
+
+        // if (!in_array($application, $allowedResources)) return;
+
+        try {
+
+            CalculationEngine::calculateValuesInApplication($application);
+
+            $this->responseData = [
+                'message'        => 'Application calculation finished.',
+                'data' => [
+                    'application-id' => $application->id,
+                    'calculation-id' => $application->calculation()->first()->id,
+                ]
+            ];
+            
+            event(new Calculate($application->calculation()->first(), $application));
+
+        } catch (Exception $e) {
+
+            $this->responseStatus = 500;
+            $this->responseData = [
+                'message'        => 'CalculationEngine error.',
+                'data' => [
+                    'error' => $e->getMessage(),
+                    'trace' => $e->getTrace(),
+                ]
+            ];
+        }
+    }
+
+    private function validateData() {
 
         $data = $this->data();
 
-        $resource = $data['resource'];
-        $record   = $data['record'];
+        if ( is_null($data['data'] ?? null) ) {
 
-        if (!in_array($resource, $allowedResources)) return;
+            $this->responseStatus = 400;
+            $this->responseData = [
+                'message' => 'Request body must contain data attribute.'
+            ];
+        }
+        else if ( is_null($data['data']['application-id'] ?? null) ) {
 
-        CalculationEngine::calculateValuesInApplication($record);
+            $this->responseStatus = 400;
+            $this->responseData = [
+                'message' => 'Request body must contain data.application-id attribute.'
+            ];
+        }
+        else {
+
+            $id = $data['data']['application-id'];
+            $application = Resources::getClass('applications')::find($id);
+
+            if ( is_null($application) ) {
+                $this->responseStatus = 400;
+                $this->responseData = [
+                    'message' => "Application does not exist.",
+                    'data' => [
+                        'id' => $id
+                    ]
+                ];
+            }
+        }
+
+        return $this->responseStatus != 200;
     }
 }

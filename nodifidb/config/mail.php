@@ -71,6 +71,21 @@ return [
             'name' => env('MAIL_FROM_LM_NAME', 'Loan Market'),  
         ],
 
+        'choice' => [
+            'address' => env('MAIL_FROM_CHOICE_ADDRESS', 'choice@nodifi.com'),
+            'name' => env('MAIL_FROM_CHOICE_NAME', 'Choice'),  
+        ],
+
+        'fast' => [
+            'address' => env('MAIL_FROM_FAST_ADDRESS', 'fast@nodifi.com'),
+            'name' => env('MAIL_FROM_FAST_NAME', 'Fast'),  
+        ],
+
+        'plan' => [
+            'address' => env('MAIL_FROM_PLAN_ADDRESS', 'plan@nodifi.com'),
+            'name' => env('MAIL_FROM_PLAN_NAME', 'Plan'),  
+        ],
+
         'loanmarket1' => [
             'address' => env('MAIL_FROM_LM1_ADDRESS', 'loanmarket@nodifi.com'),
             'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),  
@@ -164,6 +179,18 @@ return [
             ],
 */
         ],
+
+        'web_dev_support' => [
+            'address' => [
+                'dave.Longbottom@positivegroup.com.au',
+                'vianca.aquino@positivegroup.com.au', 
+                'mary.tapar@positivelendingsolutions.com.au',
+                'ralph.sison@positivegroup.com.au',
+                'juan.garcia@positivegroup.com.au',
+                'chris.sims@positivegroup.com.au'
+            ],
+            'name' => 'Devs',
+        ]
     ],
     
     'bcc' => [
