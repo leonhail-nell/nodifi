@@ -2,7 +2,7 @@
 
 return array(
 
-    'resource' => 'sub-plenti-people',
+    'resource' => 'aux-plenti-people',
 
     ['id' => '1', 'active' => 1, 'name' => 'residency'],
 

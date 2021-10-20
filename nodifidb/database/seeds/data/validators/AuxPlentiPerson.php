@@ -1,6 +1,6 @@
 <?php
 
-$resource = 'sub-plenti-people';
+$resource = 'aux-plenti-people';
 
 return array(
     [
@@ -17,18 +17,6 @@ return array(
     ],
     [
         "id" => "2",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "50-1", // 
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string"
-        ]
-    ],
-    [
-        "id" => "3",
         'resource' => $resource,
         'active' => 1,
         'strict' => '1',
@@ -43,7 +31,7 @@ return array(
         ]
     ],
     [
-        "id" => "4",
+        "id" => "3",
         'resource' => $resource,
         'active' => 1,
         'strict' => '1',

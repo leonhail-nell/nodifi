@@ -91,7 +91,7 @@ return [
         'mappings'         => \App\Models\Application\Mapping::class,
         'mapping-results'  => \App\Models\Application\MappingResult::class,
         'file-notes'       => \App\Models\Application\FileNote::class,
-        'sub-plenti-people' => \App\Models\Application\SubPlentiPerson::class,
+        'aux-plenti-people' => \App\Models\Application\AuxPlentiPerson::class,
         'aux-plenti-loans' => \App\Models\Application\AuxPlentiLoan::class,
 
         // flex

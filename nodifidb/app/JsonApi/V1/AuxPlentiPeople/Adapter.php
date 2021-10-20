@@ -1,12 +1,12 @@
 <?php
 
-namespace App\JsonApi\V1\SubPlentiPeople;
+namespace App\JsonApi\V1\AuxPlentiPeople;
 
 use App\JsonApi\V1\FamAdapter;
 
 class Adapter extends FamAdapter
 {
-    protected $resourceType = 'sub-plenti-people';
+    protected $resourceType = 'aux-plenti-people';
 
     // Relationships
     protected function application()

@@ -1,12 +1,12 @@
 <?php
 
-namespace App\JsonApi\V1\SubPlentiPeople;
+namespace App\JsonApi\V1\AuxPlentiPeople;
 
 use App\JsonApi\V1\FamAuthorizer;
 
 class Authorizer extends FamAuthorizer
 {
-    protected $resourceType = 'sub-plenti-people';
+    protected $resourceType = 'aux-plenti-people';
 
     // note: overwrite functions here if necessary
 }
