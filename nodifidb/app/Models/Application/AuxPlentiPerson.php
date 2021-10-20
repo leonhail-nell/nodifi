@@ -4,7 +4,7 @@ namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
 
-class SubPlentiPerson extends Model
+class AuxPlentiPerson extends Model
 {
     protected $fillable = [
         'residency',
@@ -23,9 +23,9 @@ class SubPlentiPerson extends Model
     ];
 
     // default `type`
-    public $type = 'sub_plenti_people';
+    public $type = 'aux_plenti_people';
     // base `route`
-    public $baseRoute = 'sub_plenti_people';
+    public $baseRoute = 'aux_plenti_people';
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'person_id';
 

@@ -53,7 +53,7 @@ $resources = [
         'mappings'           => ['Mapping'         ,  null, '46'],
         'mapping-results'    => ['MappingResult'   ,  null, '48'],
         'file-notes'         => ['FileNote'        ,  null, '49'],
-        'sub-plenti-people'  => ['SubPlentiPerson' ,  null, '50'],
+        'aux-plenti-people'  => ['AuxPlentiPerson' ,  null, '50'],
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],
