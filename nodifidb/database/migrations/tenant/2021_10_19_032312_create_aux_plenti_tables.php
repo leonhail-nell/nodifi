@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateSubPlentiTables extends Migration
+class CreateAuxPlentiTables extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,8 @@ class CreateSubPlentiTables extends Migration
      */
     public function up()
     {
-        Schema::create('sub_plenti_people', function (Blueprint $table) {
+        
+        Schema::create('aux_plenti_people', function (Blueprint $table) {
 
             $table->increments('id');
             $table->unsignedInteger('application_id')->nullable();
@@ -25,7 +26,7 @@ class CreateSubPlentiTables extends Migration
             $table->foreign('person_id')->references('id')->on('people')->onDelete('cascade');
         });
         
-        Schema::create('sub_plenti_incomes', function (Blueprint $table) {
+        Schema::create('aux_plenti_incomes', function (Blueprint $table) {
 
             $table->increments('id');
             $table->unsignedInteger('application_id')->nullable();
@@ -38,7 +39,7 @@ class CreateSubPlentiTables extends Migration
             $table->foreign('income_id')->references('id')->on('incomes')->onDelete('cascade');
         });
         
-        Schema::create('sub_plenti_loans', function (Blueprint $table) {
+        Schema::create('aux_plenti_loans', function (Blueprint $table) {
 
             $table->increments('id');
             $table->unsignedInteger('application_id')->nullable();
@@ -62,8 +63,8 @@ class CreateSubPlentiTables extends Migration
      */
     public function down()
     {
-        Schema::drop('sub_plenti_people');
-        Schema::drop('sub_plenti_incomes');
-        Schema::drop('sub_plenti_loans');
+        Schema::drop('aux_plenti_people');
+        Schema::drop('aux_plenti_incomes');
+        Schema::drop('aux_plenti_loans');
     }
 }
