@@ -32,7 +32,7 @@ class AuxPlentiIncome extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'aux_plenti_income_id';
 
-    /*
+     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
      'relationshipName' => 'relationship-name'
@@ -41,26 +41,21 @@ class AuxPlentiIncome extends Model
     public function getRelated()
     {
         return [
-            'application'      => null,
-            'income'           => null,
+            'source'      => null
          
         ];
     }
-   
+
     // Relationships
 
     /**
      * Return application this person belongs to
      */
-    public function application()
+    public function source()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->morphTo('incomeable');
     }
-
-    public function income()
-    {
-        return $this->belongsTo('\App\Models\Application\Income');
-    }
+    
 
     // ---------------------------------------------
 

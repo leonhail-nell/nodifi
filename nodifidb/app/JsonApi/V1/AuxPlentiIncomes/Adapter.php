@@ -9,16 +9,10 @@ class Adapter extends FamAdapter
     protected $resourceType = 'aux-plenti-incomes';
 
     // Relationships
-    protected function application()
+    protected function source()
     {
         return $this->belongsTo();
     }
-
-    protected function income()
-    {
-        return $this->belongsTo();
-    }
-
 
     protected function validations()
     {

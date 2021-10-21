@@ -130,6 +130,8 @@ class Income extends Model
             'assets'      => null,
             'kind'        => null,
             'validations' => null,
+            'auxIncomes'   => 'aux-incomes',
+
         ];
     }
 
@@ -181,6 +183,11 @@ class Income extends Model
     public function assets()
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
+    }
+
+    public function auxIncomes()
+    {
+        return $this->morphMany(AuxPlentiIncome::class, 'incomeable');
     }
 
     /**

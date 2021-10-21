@@ -74,38 +74,5 @@ return array(
         "data" => [
             "rule" => "in:" . implode(',', config('values.lenders.plenti.occupation'))
         ]
-    ],
-    [
-        "id" => "7",
-        'resource' => $resource,
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'record',
-        'validator' => 'RelatedRequired',
-        'data' => [
-            "related" => [
-                "relationship" => "application",
-                "min" => 1,
-                "max" => 1
-            ]
-        ]
-    ],
-    [
-        "id" => "8",
-        'resource' => $resource,
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'record',
-        'validator' => 'RelatedRequired',
-        'data' => [
-            "related" => [
-                "relationship" => "income",
-                "min" => 1,
-                "max" => 1
-            ]
-        ]
-    ],
-
-    
-  
+    ]
 );

@@ -195,4 +195,9 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+    protected function auxIncomes()
+    {
+        return $this->hasMany();
+    }
 }
