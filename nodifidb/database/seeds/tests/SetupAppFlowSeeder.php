@@ -8,7 +8,6 @@ use Illuminate\Database\Seeder;
 // php artisan tenant:seed --class=SetupAppFlowSeeder --tenants=your-tenant-id
 class SetupAppFlowSeeder extends Seeder
 {
-    const FLOW_SLUG = 'b2b-consumer-personal-bid-2';
     const STEP_STATUS_VALUES = ['pristine', 'dirty', 'valid'];
     /**
      * Run the database seeds.
@@ -17,7 +16,13 @@ class SetupAppFlowSeeder extends Seeder
      */
     public function run()
     {
-        $flow = $this->resource('flows')::where('slug', self::FLOW_SLUG)->first();
+        $this->createAppFlow('b2b-consumer-personal-bid-2');
+        $this->createAppFlow('b2b-consumer-asset-bid-2');
+    }
+
+    private function createAppFlow($slug) {
+
+        $flow = $this->resource('flows')::where('slug', $slug)->first();
 
         Console::log("Creating Application with Flow: $flow->slug", true);
 
