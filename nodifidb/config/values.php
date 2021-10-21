@@ -731,5 +731,14 @@ return [
         'Motorbike (Road Registered)',
         'Motorhome',
 	],
+    'lenders' => [
+        'plenti' => [
+            'residency' => [
+                'auNzCitizen',
+                'auPermanentResident',
+                'onVisa'
+            ]
+        ]
+    ]
 
 ];
