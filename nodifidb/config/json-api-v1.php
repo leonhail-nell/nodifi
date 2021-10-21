@@ -91,9 +91,8 @@ return [
         'mappings'         => \App\Models\Application\Mapping::class,
         'mapping-results'  => \App\Models\Application\MappingResult::class,
         'file-notes'       => \App\Models\Application\FileNote::class,
-        'sub-plenti-people' => \App\Models\Application\SubPlentiPerson::class,
+        'aux-plenti-people' => \App\Models\Application\AuxPlentiPerson::class,
         'aux-plenti-incomes' => \App\Models\Application\AuxPlentiIncome::class,
-
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

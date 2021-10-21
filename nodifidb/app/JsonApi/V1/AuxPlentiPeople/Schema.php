@@ -1,12 +1,12 @@
 <?php
 
-namespace App\JsonApi\V1\SubPlentiPeople;
+namespace App\JsonApi\V1\AuxPlentiPeople;
 
 use App\JsonApi\V1\BaseSchema;
 
 class Schema extends BaseSchema
 {
-    protected $resourceType = 'sub-plenti-people';
+    protected $resourceType = 'aux-plenti-people';
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
