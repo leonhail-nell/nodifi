@@ -1,6 +1,6 @@
 <?php
 
-namespace App\JsonApi\V1\SubPlentiPeople;
+namespace App\JsonApi\V1\AuxPlentiIncomes;
 
 use App\JsonApi\V1\FamAdapter;
 
