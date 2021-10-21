@@ -61,17 +61,19 @@ class LoginOktaController extends Controller
 
         Log::debug('Loan Market Local User ', array($localUser));
 
+        if (!$localUser) {
+
+            Log::debug('User ' . $user->email . ' has no access in LMAF login page ');
+
+            // * Work around to throw an error in frontend. We will provide fake token
+
+            return redirect(getNodifiCloudUrl() . '/login/okta/redirect?access_token=' . Str::random(20));
+        }
+
         $this->username = $localUser->username;
         $this->password = Str::random(10);
 
         Log::debug('Generate Random Password: ' . $this->password);
-
-        if (!$localUser) {
-
-            Log::debug('Redirect the user to no access ' , array($localUser));
-
-            // return redirect('/error-noaccess');
-        }
 
         try {
 
