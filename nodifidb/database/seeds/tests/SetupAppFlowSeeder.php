@@ -8,6 +8,8 @@ use Illuminate\Database\Seeder;
 // php artisan tenant:seed --class=SetupAppFlowSeeder --tenants=your-tenant-id
 class SetupAppFlowSeeder extends Seeder
 {
+    const FLOW_SLUG = 'b2b-consumer-personal-bid-2';
+    const STEP_STATUS_VALUES = ['pristine', 'dirty', 'valid'];
     /**
      * Run the database seeds.
      *
@@ -15,7 +17,7 @@ class SetupAppFlowSeeder extends Seeder
      */
     public function run()
     {
-        $flow = $this->resource('flows')::where('slug', 'flow-8-1')->first();
+        $flow = $this->resource('flows')::where('slug', self::FLOW_SLUG)->first();
 
         Console::log("Creating Application with Flow: $flow->slug", true);
 
@@ -42,6 +44,7 @@ class SetupAppFlowSeeder extends Seeder
         foreach($flowSteps as $step) {
 
             $stepStatus = $flowStatus->stepStatuses()->create([
+                'value' => self::STEP_STATUS_VALUES[array_rand(self::STEP_STATUS_VALUES, 1)],
                 'step_id' => $step['id']
             ]);
 
@@ -52,6 +55,20 @@ class SetupAppFlowSeeder extends Seeder
     }
 
     private function createFamRecords($app) {
+
+        // * loan
+        $app->loan()->create([
+            'finance_for_business_purposes' => 'No',
+            'loan_type' => 'Unsecured',
+        ]);
+
+        // * sub
+        $app->sub()->create([]);
+
+        // * owner and users
+        $user = $this->resource('users')::find(1);
+        $app->owner()->associate($user)->save();
+        $app->users()->save($user);
 
         // * purchases
         $app->purchases()->create(
