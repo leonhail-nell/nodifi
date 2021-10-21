@@ -21,9 +21,30 @@ class FLEX5775_5497Seeder extends Seeder
         $applications = Resources::getClass('applications');
         $this->drafts = $applications::drafts();
 
-        $this->generateNewFlowStepStatuses('b2b-consumer-personal-bid-2', 'b2b-consumer-personal-bid-3');
-        $this->generateNewFlowStepStatuses('b2b-consumer-asset-bid-2', 'b2b-consumer-asset-bid-3');
+        $flowMapping = [
 
+            'b2b-consumer-personal-bid-2'         => 'b2b-consumer-personal-bid-3',
+            'b2b-consumer-asset-bid-2'            => 'b2b-consumer-asset-bid-3',
+
+            'b2b-commercial-funding-2'            => 'b2b-commercial-funding-3',
+            'b2b-commercial-individual-asset-2'   => 'b2b-commercial-individual-asset-3',
+            'b2b-commercial-individual-funding-2' => 'b2b-commercial-individual-funding-3',
+            'b2b-consumer-asset-2'                => 'b2b-consumer-asset-3',
+            'b2b-consumer-asset-bid-2'            => 'b2b-consumer-asset-bid-3',
+            'b2b-consumer-personal-2'             => 'b2b-consumer-personal-3',
+            'b2b-consumer-personal-bid-2'         => 'b2b-consumer-personal-bid-3',
+
+            'b2c-commercial-asset-3'              => 'b2c-commercial-asset-4',
+            'b2c-commercial-funding-3'            => 'b2c-commercial-funding-4',
+            'b2c-commercial-individual-asset-3'   => 'b2c-commercial-individual-asset-4',
+            'b2c-commercial-individual-funding-3' => 'b2c-commercial-individual-funding-4',
+            'b2c-consumer-asset-3'                => 'b2c-consumer-asset-4',
+            'b2c-consumer-personal-3'             => 'b2c-consumer-personal-4',
+        ];
+
+        foreach($flowMapping as $oldFlow => $newFlow) {
+            $this->generateNewFlowStepStatuses($oldFlow, $newFlow);
+        }
     }
 
     private function generateNewFlowStepStatuses($oldFlow, $newFlow) {

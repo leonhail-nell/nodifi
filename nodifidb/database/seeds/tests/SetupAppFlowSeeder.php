@@ -16,8 +16,29 @@ class SetupAppFlowSeeder extends Seeder
      */
     public function run()
     {
-        $this->createAppFlow('b2b-consumer-personal-bid-2');
-        $this->createAppFlow('b2b-consumer-asset-bid-2');
+        $flows = [
+            'b2b-consumer-personal-bid-2',
+            'b2b-consumer-asset-bid-2',
+
+            'b2b-commercial-funding-2',
+            'b2b-commercial-individual-asset-2',
+            'b2b-commercial-individual-funding-2',
+            'b2b-consumer-asset-2',
+            'b2b-consumer-asset-bid-2',
+            'b2b-consumer-personal-2',
+            'b2b-consumer-personal-bid-2',
+
+            'b2c-commercial-asset-3',
+            'b2c-commercial-funding-3',
+            'b2c-commercial-individual-asset-3',
+            'b2c-commercial-individual-funding-3',
+            'b2c-consumer-asset-3',
+            'b2c-consumer-personal-3',
+        ];
+
+        foreach($flows as $slug) {
+            $this->createAppFlow($slug);
+        }
     }
 
     private function createAppFlow($slug) {
@@ -53,10 +74,12 @@ class SetupAppFlowSeeder extends Seeder
                 'step_id' => $step['id']
             ]);
 
-            Console::log("Created Step Status: $stepStatus->id", true);
+            // Console::log("Created Step Status: $stepStatus->id", true);
         }
 
         $this->createFamRecords($application);
+
+        Console::log("-----------------------------------------------------------", true);
     }
 
     private function createFamRecords($app) {
