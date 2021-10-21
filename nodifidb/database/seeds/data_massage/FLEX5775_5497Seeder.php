@@ -50,14 +50,18 @@ class FLEX5775_5497Seeder extends Seeder
     private function generateNewFlowStepStatuses($oldFlow, $newFlow) {
 
         $oldFlow = $this->flows::where('slug', $oldFlow)->first();
-        $draftsToBeUpdated = $this->drafts->whereHas('flowStatuses', function($query) use ($oldFlow) {
+        $applications = $this->drafts->whereHas('flowStatuses', function($query) use ($oldFlow) {
             $query->where('flow_id', $oldFlow->id)->where('completed', 0);
         })->get();
+
+        if ($applications->isEmpty()) return;
 
         $newFlow = $this->flows::where('slug', $newFlow)->first();
         $newFlowSteps = $newFlow->steps()->get();
 
-        foreach($draftsToBeUpdated as $app) {
+        foreach($applications as $app) {
+
+            $oldFlowStatus = $app->flowStatuses()->where('flow_id', $oldFlow->id)->first();
 
             $flowStatus = $app->flowStatuses()->create([
                 'completed' => 0
@@ -65,13 +69,14 @@ class FLEX5775_5497Seeder extends Seeder
 
             $flowStatus->flow()->associate($newFlow)->save();
 
-            $this->generateStepStatuses($app, $flowStatus, $newFlowSteps, $oldFlow);
+            $this->generateStepStatuses($app, $flowStatus, $newFlowSteps, $oldFlowStatus);
         }
+
+        $oldFlowStatus->completed = 1;
+        $oldFlowStatus->save();
     }
 
-    private function generateStepStatuses($app, $flowStatus, $newSteps, $oldFlow) {
-
-        $oldFlowStatus = $app->flowStatuses()->where('flow_id', $oldFlow->id)->first();
+    private function generateStepStatuses($app, $flowStatus, $newSteps, $oldFlowStatus) {
 
         $count = 0;
         foreach($newSteps as $step) {
@@ -91,8 +96,5 @@ class FLEX5775_5497Seeder extends Seeder
             $stepStatus->save();
             $count++;
         }
-
-        $oldFlowStatus->completed = 1;
-        $oldFlowStatus->save();
     }
 }
