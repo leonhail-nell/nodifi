@@ -6,6 +6,8 @@ use Illuminate\Database\Seeder;
 /**
  * https://positivegroup.atlassian.net/browse/FLEX1-5497
  * https://positivegroup.atlassian.net/browse/FLEX1-5775
+ *
+ * php artisan tenant:seed --class=FLEX5775_5497Seeder --tenants=your-tenant-id
  */
 class FLEX5775_5497Seeder extends Seeder
 {
