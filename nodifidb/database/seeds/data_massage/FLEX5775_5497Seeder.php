@@ -43,11 +43,11 @@ class FLEX5775_5497Seeder extends Seeder
         ];
 
         foreach($flowMapping as $oldFlow => $newFlow) {
-            $this->generateNewFlowStepStatuses($oldFlow, $newFlow);
+            $this->makeNewFlowStatuses($oldFlow, $newFlow);
         }
     }
 
-    private function generateNewFlowStepStatuses($oldFlow, $newFlow) {
+    private function makeNewFlowStatuses($oldFlow, $newFlow) {
 
         $oldFlow = $this->flows::where('slug', $oldFlow)->first();
         $applications = $this->drafts->whereHas('flowStatuses', function($query) use ($oldFlow) {
@@ -69,14 +69,14 @@ class FLEX5775_5497Seeder extends Seeder
 
             $flowStatus->flow()->associate($newFlow)->save();
 
-            $this->generateStepStatuses($app, $flowStatus, $newFlowSteps, $oldFlowStatus);
+            $this->makeStepStatuses($app, $flowStatus, $newFlowSteps, $oldFlowStatus);
         }
 
         $oldFlowStatus->completed = 1;
         $oldFlowStatus->save();
     }
 
-    private function generateStepStatuses($app, $flowStatus, $newSteps, $oldFlowStatus) {
+    private function makeStepStatuses($app, $flowStatus, $newSteps, $oldFlowStatus) {
 
         $count = 0;
         foreach($newSteps as $step) {
