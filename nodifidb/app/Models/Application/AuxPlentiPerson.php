@@ -27,7 +27,7 @@ class AuxPlentiPerson extends Model
     // base `route`
     public $baseRoute = 'aux_plenti_people';
     // foreign key name
-    protected const FOREIGN_KEY_NAME = 'person_id';
+    protected const FOREIGN_KEY_NAME = 'aux_plenti_person_id';
 
     /*
      * ****************************************
@@ -38,8 +38,7 @@ class AuxPlentiPerson extends Model
     public function getRelated()
     {
         return [
-            'application'      => null,
-            'person'           => null,
+            'source'      => null
          
         ];
     }
@@ -49,14 +48,9 @@ class AuxPlentiPerson extends Model
     /**
      * Return application this person belongs to
      */
-    public function application()
+    public function source()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
-    }
-
-    public function person()
-    {
-        return $this->belongsTo('\App\Models\Application\Person');
+        return $this->morphTo('personable');
     }
 
     // ---------------------------------------------

@@ -17,40 +17,31 @@ class CreateAuxPlentiTables extends Migration
         Schema::create('aux_plenti_people', function (Blueprint $table) {
 
             $table->increments('id');
-            $table->unsignedInteger('application_id')->nullable();
-            $table->unsignedInteger('person_id')->nullable();
+            $table->morphs('personable');
             $table->string('residency')->nullable();
             $table->timestamps();
 
-            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
-            $table->foreign('person_id')->references('id')->on('people')->onDelete('cascade');
         });
         
         Schema::create('aux_plenti_incomes', function (Blueprint $table) {
 
             $table->increments('id');
-            $table->unsignedInteger('application_id')->nullable();
-            $table->unsignedInteger('income_id')->nullable();
+            $table->morphs('incomeable');
             $table->string('industry')->nullable();
             $table->string('occupation')->nullable();
             $table->timestamps();
 
-            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
-            $table->foreign('income_id')->references('id')->on('incomes')->onDelete('cascade');
         });
         
         Schema::create('aux_plenti_loans', function (Blueprint $table) {
 
             $table->increments('id');
-            $table->unsignedInteger('application_id')->nullable();
-            $table->unsignedInteger('loan_id')->nullable();
+            $table->morphs('loanable');
             $table->text('customer_reason')->nullable();
             $table->text('customer_reason_explanation')->nullable();
             $table->text('customer_paid_method_when_loan_due')->nullable();
             $table->timestamps();
 
-            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
-            $table->foreign('loan_id')->references('id')->on('loans')->onDelete('cascade');
         });
         
        
