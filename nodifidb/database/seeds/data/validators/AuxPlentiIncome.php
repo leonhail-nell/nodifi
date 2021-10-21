@@ -29,14 +29,14 @@ return array(
     ],
     [
         "id" => "3",
-        "resource" => "$resource",
-        "active" => 1,
+        "resource" => $resource,
+        'active' => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "51-2", // 
+        "field_id" => "51-1", 
         "validator" => "Laravel",
         "data" => [
-            "rule" => "required"
+            "rule" => "in:" . implode(',', config('values.lenders.plenti.industry'))
         ]
     ],
     [
@@ -48,11 +48,35 @@ return array(
         "field_id" => "51-2", // 
         "validator" => "Laravel",
         "data" => [
-            "rule" => "string"
+            "rule" => "required"
         ]
     ],
     [
         "id" => "5",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "51-2", // 
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ]
+    ],
+    [
+        "id" => "6",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "51-2",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.lenders.plenti.occupation'))
+        ]
+    ],
+    [
+        "id" => "7",
         'resource' => $resource,
         'active' => 1,
         'strict' => '1',
@@ -67,7 +91,7 @@ return array(
         ]
     ],
     [
-        "id" => "6",
+        "id" => "8",
         'resource' => $resource,
         'active' => 1,
         'strict' => '1',
@@ -81,5 +105,7 @@ return array(
             ]
         ]
     ],
+
+    
   
 );
