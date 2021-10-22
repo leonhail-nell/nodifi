@@ -41,36 +41,6 @@ return array(
     ],
     [
         "id" => "4",
-        'resource' => $resource,
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'record',
-        'validator' => 'RelatedRequired',
-        'data' => [
-            "related" => [
-                "relationship" => "application",
-                "min" => 1,
-                "max" => 1
-            ]
-        ]
-    ],
-    [
-        "id" => "5",
-        'resource' => $resource,
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'record',
-        'validator' => 'RelatedRequired',
-        'data' => [
-            "related" => [
-                "relationship" => "loan",
-                "min" => 1,
-                "max" => 1
-            ]
-        ]
-    ],
-    [
-        "id" => "6",
         "resource" => $resource,
         'active' => 1,
         "strict" => "1",
@@ -82,7 +52,7 @@ return array(
         ]
     ],
     [
-        "id" => "7",
+        "id" => "5",
         "resource" => $resource,
         'active' => 1,
         "strict" => "1",

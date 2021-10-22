@@ -42,25 +42,15 @@ class AuxPlentiLoan extends Model
     public function getRelated()
     {
         return [
-            'application'      => null,
-            'loan'             => null,
-         
+            'source'      => null,
         ];
     }
 
     // Relationships
 
-    /**
-     * Return application this person belongs to
-     */
-    public function application()
+    public function source()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
-    }
-
-    public function loan()
-    {
-        return $this->belongsTo('\App\Models\Application\Loan');
+        return $this->morphTo('loanable');
     }
 
     // ---------------------------------------------
