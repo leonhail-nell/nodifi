@@ -15,7 +15,8 @@ class EventLog extends Model
         'application_id',
         'flow_id',
         'event_id',
-        'ip'
+        'ip',
+        'group_id'
     ];
 
     // foreign key name
@@ -29,7 +30,7 @@ class EventLog extends Model
         'flow_id'        => 'integer',
         'event_id'       => 'integer',
         'ip'             => 'string',
-
+        'group_id'       => 'integer'
     ];
 
     public function getRelated()
@@ -40,6 +41,8 @@ class EventLog extends Model
             'applications'    => null,
             'flowStatuses'    => null,
             'event'           => null,
+            'flow'            => null,
+            'group'           => null
         ];
     }
 
@@ -82,9 +85,13 @@ class EventLog extends Model
         return $this->belongsTo('\App\Models\Application\Event');
     }
 
+    public function group()
+    {
+        return $this->belongsTo('\App\Models\Application\Group','group_id');
+    }
+
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
     }
-
 }
