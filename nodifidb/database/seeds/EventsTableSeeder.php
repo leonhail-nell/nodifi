@@ -105,6 +105,10 @@ class EventsTableSeeder extends Seeder
             [
                 'id'   => 17,
                 'name' => 'run.quote',
+            ],
+            [
+                'id'   => 18,
+                'name' => 'run.send-sms',
             ]
         );
     }

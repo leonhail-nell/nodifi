@@ -23,6 +23,7 @@ class NodifiServicesController extends Controller
         'AppCloneService',
         'MakeFileService',
         'CalculateService',
+        'SMSService',
     ];
 
     public function run(Request $request, $serviceName)
