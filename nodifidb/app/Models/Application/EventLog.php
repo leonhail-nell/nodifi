@@ -18,6 +18,9 @@ class EventLog extends Model
         'ip'
     ];
 
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'event_log_id';
+
     protected $casts = [
         'id'             => 'integer',
         'client_id'      => 'integer',
@@ -79,6 +82,9 @@ class EventLog extends Model
         return $this->belongsTo('\App\Models\Application\Event');
     }
 
-
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
 
 }

@@ -290,6 +290,7 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search(self::CRUD, $level, ['applications', 'flow-statuses', 'step-statuses']),
                     $this->permissions::search(self::CRUD, $level, 'quote-settings'),
                     $this->permissions::search(['create', 'read'], $level, 'file-notes'),
+                    $this->permissions::search('read', $level, ['events', 'event-logs'])
                 ]);
             break;
 

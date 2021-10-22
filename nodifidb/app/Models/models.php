@@ -53,6 +53,7 @@ $resources = [
         'mappings'           => ['Mapping'         ,  null, '46'],
         'mapping-results'    => ['MappingResult'   ,  null, '48'],
         'file-notes'         => ['FileNote'        ,  null, '49'],
+        'event-logs'         => ['EventLog'        ,  null, null],
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],
