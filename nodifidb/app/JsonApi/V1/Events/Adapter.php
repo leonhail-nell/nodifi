@@ -2,9 +2,9 @@
 
 namespace App\JsonApi\V1\Events;
 
-use App\JsonApi\V1\FamAdapter;
+use App\JsonApi\V1\BaseAdapter;
 
-class Adapter extends FamAdapter
+class Adapter extends BaseAdapter
 {
     protected $resourceType = 'events';
 
