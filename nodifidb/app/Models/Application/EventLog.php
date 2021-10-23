@@ -29,7 +29,9 @@ class EventLog extends Model
         'flow_id'        => 'integer',
         'event_id'       => 'integer',
         'ip'             => 'string',
-        'group_id'       => 'integer'
+        'group_id'       => 'integer',
+        'created_at'     => 'datetime',
+        'updated_at'     => 'datetime',
     ];
 
     public function getRelated()
