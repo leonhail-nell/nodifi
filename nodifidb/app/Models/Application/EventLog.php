@@ -2,7 +2,6 @@
 
 namespace App\Models\Application;
 
-use App\Events\EventLog\Created;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Passport\Passport;
 

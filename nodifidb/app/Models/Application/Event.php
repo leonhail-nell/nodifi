@@ -8,16 +8,26 @@ class Event extends Model
 {
     public $incrementing = false;
 
-    public $timestamps = false;
-
     protected $fillable = [
         'id'    => 'integer',
         'name'  => 'string',
     ];
 
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'                                => 'integer',
+        'name'                              => 'string',
+        'created_at'                        => 'datetime',
+        'updated_at'                        => 'datetime',
+    ];
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'event_id';
-    
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
