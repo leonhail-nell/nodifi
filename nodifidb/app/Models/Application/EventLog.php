@@ -59,12 +59,12 @@ class EventLog extends Model
         return $this->belongsTo(Passport::clientModel());
     }
 
-    public function users()
+    public function user()
     {
         return $this->belongsTo('\App\User', 'user_id');
     }
 
-    public function applications()
+    public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application','application_id');
     }
@@ -74,7 +74,7 @@ class EventLog extends Model
         return $this->belongsTo('App\Models\Flex\FlowStatus');
     }
 
-    public function flows()
+    public function flow()
     {
         return $this->belongsTo('App\Models\Flex\Flow', 'flow_id');
     }
