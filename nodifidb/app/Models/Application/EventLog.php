@@ -35,13 +35,12 @@ class EventLog extends Model
     public function getRelated()
     {
         return [
-            'client'          => null,
-            'users'           => null,
-            'applications'    => null,
-            'flowStatuses'    => 'flow-statuses',
-            'event'           => null,
-            'flow'            => null,
-            'group'           => null
+            'client'      => null,
+            'user'        => null,
+            'application' => null,
+            'event'       => null,
+            'flow'        => null,
+            'group'       => null
         ];
     }
 
@@ -67,11 +66,6 @@ class EventLog extends Model
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application','application_id');
-    }
-
-    public function flowStatuses()
-    {
-        return $this->belongsTo('App\Models\Flex\FlowStatus');
     }
 
     public function flow()
