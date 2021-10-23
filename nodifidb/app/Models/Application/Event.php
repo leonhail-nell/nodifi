@@ -19,10 +19,10 @@ class Event extends Model
      * @var array
      */
     protected $casts = [
-        'id'                                => 'integer',
-        'name'                              => 'string',
-        'created_at'                        => 'datetime',
-        'updated_at'                        => 'datetime',
+        'id'   => 'integer',
+        'name' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     // foreign key name
@@ -37,7 +37,7 @@ class Event extends Model
     public function getRelated()
     {
         return [
-            'event_log'    => null,
+            'eventLogs' => 'event-logs',
         ];
     }
 

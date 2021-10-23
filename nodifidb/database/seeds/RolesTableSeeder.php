@@ -202,6 +202,7 @@ class RolesTableSeeder extends Seeder
         ]);
 
         $permissions = $this->ids([
+            $this->permissions::search('read', 'all', ['events', 'event-logs']),
             $this->permissions::search(self::CRUD, 'all', $crudResources),
             $this->permissions::search('read', 'all', 'calculations'),
         ]);

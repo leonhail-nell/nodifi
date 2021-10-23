@@ -38,7 +38,7 @@ class EventLog extends Model
             'client'          => null,
             'users'           => null,
             'applications'    => null,
-            'flowStatuses'    => null,
+            'flowStatuses'    => 'flow-statuses',
             'event'           => null,
             'flow'            => null,
             'group'           => null
