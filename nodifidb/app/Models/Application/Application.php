@@ -106,6 +106,7 @@ class Application extends Model
             'quote'          => null,
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
+            'eventLogs'      => 'event-logs'
         ];
     }
 
