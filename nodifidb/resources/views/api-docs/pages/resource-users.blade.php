@@ -52,13 +52,6 @@
 				         <td><a class="btn btn-tertiary" href="#example-me">Go to Example</a></td>
 				      </tr>
 
-					  <tr>
-				         <td><span class="resource-method">Get</span></td>
-				         <td><span class="resource-endpoint"><code>users/{id}/event-logs</code></span></td>
-				         <td><span class="resource-description">Get all event-logs for a particular user record specified by {id}</span></td>
-				         <td><a class="btn btn-tertiary" href="#example-particular">Go to Example</a></td>
-				      </tr>
-
 					</tbody>
 			    </table>
 			 </div>
@@ -86,70 +79,3 @@
 				</pre>
 				</p>
 			</div>
-
-			{{-- users/{id}/event-logs --}}
-
-			<div class="example" id="example-particular">
-				<h6><span class="example-method">{{ $data['examples']['get-all']['method'] }}</span> <code>users/{id}/event-logs</code></span></h6>
-				<p>
-
-				Request body: N/A
-				</p>
-				<p>Response status: <code>{{ $data['examples']['get-all']['status'] }}</code></p>
-				<p>Response body:
-				<pre>
-					<code>
-{
-	...
-	"data": [
-		{
-			"type": "event-logs",
-			"id": "1",
-			"attributes": {
-				"ip": "127.0.0.1"
-			},
-			"relationships": {
-				"event": {
-					"data": {
-						"type": "events",
-						"id": "1"
-					}
-				},
-				"user": {
-					"data": {
-						"type": "users",
-						"id": "1"
-					}
-				},
-				"group": {
-					"data": {
-						"type": "groups",
-						"id": "1"
-					}
-				},
-				"application": {
-					"data": {
-						"type": "applications",
-						"id": "1"
-					}
-				},
-				"flow": {
-					"data": {
-						"type": "flows",
-						"id": "1"
-					}
-				}
-			}
-		}
-	]
-}
-					</code>
-				</pre>
-				</p>
-			</div>
-
-		</div>
-
-	</div>
-
-</div>
