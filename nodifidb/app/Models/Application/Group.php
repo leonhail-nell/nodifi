@@ -53,6 +53,7 @@ class Group extends Model
             'themes'       => null,
             'activeTheme'  => 'active-theme',
             'organisation' => null,
+            'eventLogs'    => 'event-logs'
         ];
     }
 
@@ -89,6 +90,11 @@ class Group extends Model
     public function organisation()
     {
         return $this->belongsTo('\App\Models\Application\Organisation');
+    }
+
+    public function eventLogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
     }
 
     public static function foreignKeyName()

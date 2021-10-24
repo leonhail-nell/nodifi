@@ -49,7 +49,7 @@ class EventLogController extends Controller
 
             case Lead::EVENTS['created']:
             case Lead::EVENTS['expand']:
-                
+
                 $lead        = $event->lead;
                 $application = $lead->application;
 
@@ -93,7 +93,7 @@ class EventLogController extends Controller
         //application
         if (!empty($application)) {
 
-            $eventLogs->applications()->associate($application);
+            $eventLogs->application()->associate($application);
         }
 
         //user
