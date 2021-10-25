@@ -5,6 +5,7 @@
             "bid": 0,
             "b2b": 1,
             "locked-rate": 0,
+            "locked-discount": 0,
             "can-submit-app-own": 0,
             "can-submit-app-others": 0,
             "can-select-app-owner-own": 0,
