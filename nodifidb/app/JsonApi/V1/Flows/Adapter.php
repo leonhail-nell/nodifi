@@ -27,4 +27,9 @@ class Adapter extends BaseAdapter
     protected function fields() {
         return $this->hasMany();
     }
+
+    protected function eventLogs()
+    {
+        return $this->hasMany();
+    }
 }

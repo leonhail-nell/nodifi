@@ -100,6 +100,15 @@ class BaseData {
         ['name' => 'PurchaseEditor4'],
         ['name' => 'ApplicantEditor3'],
         ['name' => 'ApplicantEditor4'],
+        ['name' => 'DynamicField1'],
+        ['name' => 'NvicInput1'],
+        ['name' => 'NvicFinder1'],
+        ['name' => 'PurchaseEditor2'],
+        ['name' => 'InfoBox1'],
+        ['name' => 'ResidentialHistoryEditor4'],
+        ['name' => 'EmploymentHistoryEditor3'],
+        ['name' => 'QuoteResult3'],
+        ['name' => 'PurchaseEditor3']
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -123,6 +132,7 @@ class BaseData {
     const STATE_TYPES = [
         ['name' => 'enabled'],
         ['name' => 'visible'],
+        ['name' => 'included']
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
@@ -133,6 +143,8 @@ class BaseData {
 
     const METHOD_TYPES = [
         [ 'side' => 'client', 'name' => 'allPreviousStepsAreValid' ],
+        [ 'side' => 'server', 'name' => 'evaluateConditions' ],
+        [ 'side' => 'server', 'name' => 'allPreviousStepsAreValid' ],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

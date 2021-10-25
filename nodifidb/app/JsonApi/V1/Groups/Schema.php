@@ -18,6 +18,7 @@ class Schema extends BaseSchema
             'themes'       => 'exclude',
             'parent'      => array(),
             'children'    => array(),
+            'event-logs'   => 'exclude'
         ]);
     }
 }

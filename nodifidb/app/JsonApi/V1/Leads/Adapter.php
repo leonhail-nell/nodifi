@@ -23,7 +23,7 @@ class Adapter extends FamAdapter
 
         parent::created($leads);
 
-        event(new Created($leads, $leads->createdEvent()));
+        event(new Created($leads));
     }
 
     protected function updated($leads) {

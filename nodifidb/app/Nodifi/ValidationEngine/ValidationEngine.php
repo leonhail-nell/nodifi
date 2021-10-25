@@ -246,7 +246,7 @@ abstract class ValidationEngine
         Log::debug('Attempting to create class: ' . $class);
 
         if (class_exists($class)) {
-            Log::debug('Creating class: ' . $class);
+            // Log::debug('Creating class: ' . $class);
             return new $class();
         } else {
             Log::debug('Class not found: ' . $class);

@@ -6,10 +6,15 @@ use App\Events\Application\Cloned as ApplicationCloned;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Application\Invited as ApplicationInvitation;
 use App\Events\Application\Submitted as ApplicationSubmitted;
+use App\Events\Application\Template as ApplicationTemplate;
+use App\Events\Application\Converted as ApplicationConvert;
 use App\Events\Bid\GeneratedPdf as BidGeneratedPdf;
+use App\Events\Calculation\Calculate as ApplicationCalculated;
 use App\Events\FlowStatus\Created as FlowStatusCreated;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
+use App\Events\Lead\Expand as LeadExpanded;
+use App\Events\Services\TriggeredService as TriggeredService;
 use App\Http\Controllers\EventLogController;
 
 class EventLogEventSubscriber
@@ -30,18 +35,23 @@ class EventLogEventSubscriber
     {
         $logFunction = 'App\Listeners\EventLogEventSubscriber@log';
 
-        $events->listen( LeadCreated::class          , $logFunction );
-        $events->listen( BidGeneratedPdf::class      , $logFunction );
+        $events->listen( LeadCreated::class           , $logFunction );
+        $events->listen( BidGeneratedPdf::class       , $logFunction );
+        $events->listen( LeadExpanded::class          , $logFunction );
+        $events->listen( TriggeredService::class      , $logFunction );
 
         // FlowStatus
         $events->listen( FlowStatusCreated::class    , $logFunction );
         $events->listen( FlowStatusCompleted::class  , $logFunction );
 
         // Application
-        $events->listen( ApplicationCreated::class   , $logFunction );
-        $events->listen( ApplicationInvitation::class, $logFunction );
-        $events->listen( ApplicationCloned::class    , $logFunction );
-        $events->listen( ApplicationSubmitted::class , $logFunction );
+        $events->listen( ApplicationCreated::class    , $logFunction );
+        $events->listen( ApplicationInvitation::class , $logFunction );
+        $events->listen( ApplicationCloned::class     , $logFunction );
+        $events->listen( ApplicationSubmitted::class  , $logFunction );
+        $events->listen( ApplicationTemplate::class   , $logFunction );
+        $events->listen( ApplicationConvert::class    , $logFunction );
+        $events->listen( ApplicationCalculated::class , $logFunction );
 
         // Groups
         $events->listen( \App\Events\Group\Created::class, $logFunction );

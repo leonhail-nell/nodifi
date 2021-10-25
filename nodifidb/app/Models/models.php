@@ -42,7 +42,7 @@ $resources = [
         'validations'        => ['Validation'      ,  null, '24'],
         'validation-rules'   => ['ValidationRule'  ,  'validation_rules', '25'],
         'visas'              => ['Visa'            ,  null, '26'],
-        'events'             => ['Event'           ,  null, null],
+        'events'             => ['Event'           ,  null, '50'],
         'subs'               => ['Sub'             ,  null, '37'],
         'bids'               => ['Bid'             ,  null, '38'],
         'bid-lenders'        => ['BidLender'       ,  'bid_lenders', '39'],
@@ -54,6 +54,7 @@ $resources = [
         'mappings'           => ['Mapping'         ,  null, '46'],
         'mapping-results'    => ['MappingResult'   ,  null, '48'],
         'file-notes'         => ['FileNote'        ,  null, '49'],
+        'event-logs'         => ['EventLog'        ,  null, '51'],
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],

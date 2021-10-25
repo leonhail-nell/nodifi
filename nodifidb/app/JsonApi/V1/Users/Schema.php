@@ -18,6 +18,7 @@ class Schema extends BaseSchema
             'created-applications' => 'exclude',
             'applications'         => 'exclude',
             //'preference'           => array(),
+            'event-logs'           => 'exclude'
         ]);
     }
 }

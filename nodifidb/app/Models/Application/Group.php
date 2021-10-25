@@ -7,12 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Group extends Model
 {
     protected $fillable = [
-        'slug',
         'name',
         'group_type',
         'can_own_applications',
     ];
-
     /**
      * Primary key type.
      *
@@ -68,6 +66,7 @@ class Group extends Model
             'organisation' => null,
             'parent'       => null,
             'children'     => null,
+            'eventLogs'    => 'event-logs'
         ];
     }
 
@@ -114,6 +113,11 @@ class Group extends Model
         return $this->hasMany(self::class, 'parent_id');
     }
 
+    public function eventLogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
     public static function foreignKeyName()
     {
         return Group::FOREIGN_KEY_NAME;
@@ -121,10 +125,5 @@ class Group extends Model
 
     public function canOwnApps() {
         return $this->can_own_applications === 1;
-    }
-    
-    public function eventLogs()
-    {
-        return $this->hasMany('\App\Models\Application\EventLog');
     }
 }

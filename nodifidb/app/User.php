@@ -76,6 +76,7 @@ class User extends Authenticatable
             'userSetting'         => 'user-setting',
             'quoteSettings'       => 'quote-settings',
             //'preference'          => null,
+            'eventLogs'           => 'event-logs'
         ];
     }
 

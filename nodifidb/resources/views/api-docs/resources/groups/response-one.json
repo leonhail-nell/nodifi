@@ -64,6 +64,15 @@
                         "id": "4"
                     }
                 ]
+            },
+            "event-logs": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/event-logs",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/event-logs"
+                }
             }
         }
     }

@@ -66,6 +66,18 @@ return [
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
+				'page'           => 'resource-events',
+				'plural'         => "events",
+				'singular'       => "event",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-event-logs',
+				'plural'         => "event-logs",
+				'singular'       => "event-log",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
 				'page'           => 'resource-expenses',
 				'plural'         => "expenses",
 				'singular'       => "expense",
@@ -270,6 +282,14 @@ return [
 					[
 						'label' => "Calculations",
 						'url'   => "resource-calculations"
+					],
+					[
+						'label' => "Events",
+						'url'   => "resource-events"
+					],
+					[
+						'label' => "Event Logs",
+						'url'   => "resource-event-logs"
 					],
 					[
 						'label' => "Expenses",

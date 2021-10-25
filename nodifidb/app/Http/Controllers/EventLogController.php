@@ -9,6 +9,7 @@ use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
 use App\Models\Application\Lead;
 use App\Models\Application\Bid;
+use App\Models\Application\Calculation;
 use App\User;
 
 use Illuminate\Support\Facades\Auth;
@@ -23,18 +24,21 @@ class EventLogController extends Controller
         $this->eventName = $eventName;
 
         switch ($eventName) {
-	        
+
             case Group::EVENTS['created']:
             case Group::EVENTS['updated']:
             case Group::EVENTS['deleted']:
 
                 $this->store([ 'group' => $event->record ]);
                 break;
-                
+
             case Application::EVENTS['created']:
             case Application::EVENTS['invite']:
             case Application::EVENTS['clone']:
             case Application::EVENTS['submitted']:
+            case Application::EVENTS['template']:
+            case Application::EVENTS['convert']:
+            case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
 
                 $this->store([ 'application' => $event->application ]);
@@ -51,7 +55,8 @@ class EventLogController extends Controller
 
                 break;
 
-            case Lead::createdEvent():
+            case Lead::EVENTS['created']:
+            case Lead::EVENTS['expand']:
 
                 $lead        = $event->lead;
                 $application = $lead->application;
@@ -89,7 +94,7 @@ class EventLogController extends Controller
         $flow        = $data['flow'] ?? null;
         $user        = $data['user'] ?? null;
         $group       = $data['group'] ?? null;
-        
+
 
         $events = Event::where('name', $this->eventName)->first();
 
@@ -100,15 +105,14 @@ class EventLogController extends Controller
 
             $eventLogs->groups()->associate($group);
         }
-        
+
         //application
         if (!empty($application)) {
 
-            $eventLogs->applications()->associate($application);
-            
             //applications always have a group, add it to the log.
             $group = $application->group()->first();
-            $eventLogs->groups()->associate($group);
+            $eventLogs->group()->associate($group);
+            $eventLogs->application()->associate($application);
         }
 
         //user
