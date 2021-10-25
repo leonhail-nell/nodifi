@@ -23,10 +23,9 @@ class SetupAppFlowSeeder extends Seeder
             'b2b-commercial-funding-2',
             'b2b-commercial-individual-asset-2',
             'b2b-commercial-individual-funding-2',
+            'b2b-commercial-asset-2',
             'b2b-consumer-asset-2',
-            'b2b-consumer-asset-bid-2',
             'b2b-consumer-personal-2',
-            'b2b-consumer-personal-bid-2',
 
             'b2c-commercial-asset-3',
             'b2c-commercial-funding-3',
