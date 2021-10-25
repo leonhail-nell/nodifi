@@ -13,7 +13,8 @@ class UserSetting extends Model
         'settingable_type',
         'bid',
         'b2b',
-        'locked_rate'
+        'locked_rate',
+        'locked_discount'
     ];
 
     /**
@@ -27,7 +28,8 @@ class UserSetting extends Model
         'settingable_type'                 => 'string',
         'bid'                              => 'integer',
         'b2b'                              => 'integer',
-        'locked_rate'                      => 'integer'
+        'locked_rate'                      => 'integer',
+        'locked_discount'                  => 'float',
     ];
 
     /**
