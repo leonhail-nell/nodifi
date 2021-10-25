@@ -226,7 +226,7 @@ class FlowSeeder extends Seeder
 
 												$setting = new Setting([
 																		'name' 		=> $setting['name'],
-																		'value' 	=> $setting['value'],
+																		'value' 	=> is_array($setting['value']) ? json_encode($setting['value']) : $setting['value'],
 																		'context'	=> $setting['context'],
 																		]);
 
