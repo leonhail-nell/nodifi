@@ -13,13 +13,13 @@ class FLEX5775_5497Seeder extends Seeder
 {
     private $flows;
     private $drafts;
+    private $applications;
 
     public function run()
     {
         $this->flows = Resources::getClass('flows');
 
-        $applications = Resources::getClass('applications');
-        $this->drafts = $applications::drafts();
+        $this->applications = Resources::getClass('applications');
 
         $flowMapping = [
 
@@ -29,10 +29,9 @@ class FLEX5775_5497Seeder extends Seeder
             'b2b-commercial-funding-2'            => 'b2b-commercial-funding-3',
             'b2b-commercial-individual-asset-2'   => 'b2b-commercial-individual-asset-3',
             'b2b-commercial-individual-funding-2' => 'b2b-commercial-individual-funding-3',
+            'b2b-commercial-asset-2'              => 'b2b-commercial-asset-3',
             'b2b-consumer-asset-2'                => 'b2b-consumer-asset-3',
-            'b2b-consumer-asset-bid-2'            => 'b2b-consumer-asset-bid-3',
             'b2b-consumer-personal-2'             => 'b2b-consumer-personal-3',
-            'b2b-consumer-personal-bid-2'         => 'b2b-consumer-personal-bid-3',
 
             'b2c-commercial-asset-3'              => 'b2c-commercial-asset-4',
             'b2c-commercial-funding-3'            => 'b2c-commercial-funding-4',
@@ -50,7 +49,7 @@ class FLEX5775_5497Seeder extends Seeder
     private function makeNewFlowStatuses($oldFlow, $newFlow) {
 
         $oldFlow = $this->flows::where('slug', $oldFlow)->first();
-        $applications = $this->drafts->whereHas('flowStatuses', function($query) use ($oldFlow) {
+        $applications = $this->applications::drafts()->whereHas('flowStatuses', function($query) use ($oldFlow) {
             $query->where('flow_id', $oldFlow->id)->where('completed', 0);
         })->get();
 
