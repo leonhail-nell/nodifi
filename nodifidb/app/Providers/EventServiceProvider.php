@@ -46,6 +46,7 @@ class EventServiceProvider extends ServiceProvider
         'App\Listeners\EventLogEventSubscriber',
         'App\Listeners\ApplicationEventSubscriber',
         'App\Listeners\StepEventSubscriber',
+        'App\Listeners\GroupEventSubscriber',
     ];
 
 
