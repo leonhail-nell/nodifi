@@ -2,6 +2,7 @@
 
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
+use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 
 /**
  * https://positivegroup.atlassian.net/browse/FLEX1-5497
@@ -80,6 +81,8 @@ class FLEX5775_5497Seeder extends Seeder
 
             $oldFlowStatus->completed = 1;
             $oldFlowStatus->save();
+
+            (new EvaluateService($flowStatus, false))->process();
         }
         
         $this->command->info(
