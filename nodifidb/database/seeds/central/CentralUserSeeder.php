@@ -30,11 +30,6 @@ class CentralUserSeeder extends Seeder
                 'username' => 'dave',
                 'password' => 'WTCan2f*ckw!',
             ],
-            [
-                'email'    => 'juan.garcia@positivegroup.com.au',
-                'username' => 'jpaoloag',
-                'password' => 'PpoRq(?A0PqM',
-            ],
         ];
     }
 
@@ -46,9 +41,9 @@ class CentralUserSeeder extends Seeder
     public function run()
     {
         $users = $this->users();
-		
+
 		$this->integrityCheckUsers($users);
-		
+
         if (DB::connection()->getDatabaseName() !== config('database.connections.central.database')) {
 
             throw new \Exception('Cannnot Run. Central Database Seeder ONLY.');
@@ -64,15 +59,15 @@ class CentralUserSeeder extends Seeder
                 DB::table('users')->insert($user);
             }
         }
-        
+
     }
-	
+
 	private function integrityCheckUsers($users) {
-		
+
 		foreach ($users as $user) {
-			
+
 			// check all fields exists
-			
+
 			if (!$user['email']) {
 	        	throw new \Exception("Error: no email for user. See CentralUserSeeder.");
 	        }
@@ -82,27 +77,27 @@ class CentralUserSeeder extends Seeder
 	        if (!$user['password']) {
 	        	throw new \Exception("Error: no password for user. See CentralUserSeeder.");
 	        }
-        
+
 		    // check password strength
-		       
+
 	    	if (strlen($user['password']) < 12) {
 		        throw new \Exception("Error: Password for '".$user['username']."' must be at least 12 characters.");
 		    }
-		
+
 		    if (!preg_match("#[0-9]+#", $user['password'])) {
 		        throw new \Exception("Error: Password for '".$user['username']."' must include at least one number.");
 		    }
-		
+
 		    if (!preg_match("#[a-zA-Z]+#", $user['password'])) {
 		        throw new \Exception("Error: Password for '".$user['username']."' must include at least one letter.");
-		    }  
-	        
+		    }
+
 	        if (!preg_match('/[^a-zA-Z\d]/', $user['password'])) {
 		        throw new \Exception("Error: Password for '".$user['username']."' must include at least one special character.");
 	        }
 	    }
 	}
-	
+
     private function encryptPassword(&$user)
     {
         $username = $user['username'];

@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 
+use App\Events\Services\TriggeredService;
+
 class AbnController extends NodifiApiController
 {
     public function __construct(Request $request = null)
@@ -17,7 +19,13 @@ class AbnController extends NodifiApiController
     public function run(Request $request)
     {
         
-        return $this->nodAPICall($this->apiRouteNOD);
+        $response = $this->nodAPICall($this->apiRouteNOD);
+        
+        if(!empty($response)){
+            
+            event(new TriggeredService('run.abnLookup'));
+            return $response;
+        }
         
     }
 }

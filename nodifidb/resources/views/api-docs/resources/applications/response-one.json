@@ -75,6 +75,15 @@
                     "id": "1"
                 }
             },
+            "event-logs": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/applications/1/relationships/event-logs",
+                    "related": "http://tenant.domain/api/v1/applications/1/event-logs"
+                }
+            },
             "expenses": {
                 "data": [
                     {

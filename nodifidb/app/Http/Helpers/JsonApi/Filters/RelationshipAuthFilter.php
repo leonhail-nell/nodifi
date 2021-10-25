@@ -2,6 +2,7 @@
 
 namespace App\Http\Helpers\JsonApi\Filters;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Facades\Auth;
 
 class RelationshipAuthFilter {
@@ -32,7 +33,7 @@ class RelationshipAuthFilter {
 
         if ( !$this->hasRecords() ||
              !method_exists($relationshipClass, 'allAccessible') ||
-             $authUser->hasPermission('read', $relationshipType, 'all') ) {
+             $this->hasPermission($authUser, $relationshipType) ) {
 
             $this->records = $this->query;
             return;
@@ -83,5 +84,13 @@ class RelationshipAuthFilter {
         $resource = array_pop($resource);
 
         return $resource;
+    }
+
+    private function hasPermission($user, $resource) {
+
+        $hasAllPermissions = $user && $user->hasPermission('read', $resource, 'all');
+        $hasBasePermissions = Resources::hasBasePermissions('read', $resource);
+
+        return $hasAllPermissions || $hasBasePermissions;
     }
 }
