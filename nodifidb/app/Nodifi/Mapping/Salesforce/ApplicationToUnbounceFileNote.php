@@ -7,15 +7,20 @@ use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 
 use App\Http\Helpers\DataHelpers;
+use App\Models\Application\Application;
 
 use Str;
 
 class ApplicationToUnbounceFileNote extends ApplicationData
 {   
 
+    private $flow;
+    
     public function __construct($app_id)
     {
         parent::__construct($app_id);
+        $app = Application::find($app_id);
+        $this->flow = $app->flowStatuses()->first()->flow()->first()->slug;
     }
 
     protected function mapData()
@@ -79,7 +84,6 @@ class ApplicationToUnbounceFileNote extends ApplicationData
         $string = $this->tranformToString($arrayFormat, $this->getMapString());
 
         // echo $string;
-        // dd($arrayFormat);
 
         return $string;
         
@@ -145,11 +149,35 @@ class ApplicationToUnbounceFileNote extends ApplicationData
         return $str;
 
     }
+    
+    /**
+     * e.g flow-8-2 (OL Short Flow) 
+     */
+    private function checkShortFlowFields($fileNoteFormat)
+    {
+        
+        $fileNoteFormat = array_map(function ($arr) {
+            
+            if($this->flow == "flow-8-2"){
+                unset($arr['estimated-term-in-months']);
+                unset($arr['estimated-gap-before-in-weeks']);
+                unset($arr['comprehensive-credit-score']);
+                unset($arr['number-of-dependants']);
+            }
+            
+            return $arr;
+            
+        }, $fileNoteFormat);
+        
+        if(empty($fileNoteFormat['PERSONAL DETAILS']))
+            unset($fileNoteFormat['PERSONAL DETAILS']);
+        
+        return $fileNoteFormat;
+    }
 
     private function getMapString()
     {
-
-        return [
+        $fileNoteFormat = [
             "INCOMES" => [
                 "income-situation"              => "Income Situation",
                 "employment-job-status"         => "Income Status",
@@ -184,8 +212,9 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                 "number-of-dependants" => "Number of Dependants"
             ]
         ];
-
-
+        
+        
+        return $this->checkShortFlowFields($fileNoteFormat);
 
     }
 
