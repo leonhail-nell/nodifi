@@ -2067,4 +2067,28 @@ return array(
             "rule" => "date_format:Y-m-d",
         ],
     ],
+    [
+        "id" => "144",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-39",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
+        ],
+    ],
+    [
+        "id" => "145",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-39",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ],
+    ],
 );
