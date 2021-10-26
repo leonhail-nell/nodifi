@@ -103,7 +103,7 @@ class EventLogController extends Controller
         //group
         if (!empty($group)) {
 
-            $eventLogs->groups()->associate($group);
+            $eventLogs->group()->associate($group);
         }
 
         //application
