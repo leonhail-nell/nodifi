@@ -5,6 +5,9 @@ namespace App\Nodifi\Services;
 use App\Http\Helpers\Business\TemplateHelpers;
 use App\Nodifi\Service;
 
+
+use App\Events\Lead\Expand;
+
 class LeadExpandService extends Service
 {
     protected $name = 'expand';
@@ -183,6 +186,9 @@ class LeadExpandService extends Service
 
         $lead->expanded = 1;
         $lead->save();
+        
+        event(new Expand($lead));
+        
     }
 
     /**

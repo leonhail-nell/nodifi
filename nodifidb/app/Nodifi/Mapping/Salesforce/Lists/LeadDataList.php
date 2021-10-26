@@ -22,8 +22,8 @@ class LeadDataList
         $levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
         $application = ApplicationData::$application;
-        $app = Application::find($application['id']);
-        $this->sub = $app->sub;
+        $this->app = Application::find($application['id']);
+        $this->sub = $this->app->sub;
 
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
@@ -236,6 +236,9 @@ class LeadDataList
         $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
         $loan_type = $this->getLeadLoanType($attributes);
         $pos_path = ($loan_type == 'Unsecured Personal Loan' || $loan_type == 'Business Funding' || $loan_type == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
+        
+        $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
+        $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
 
         return  [
 
@@ -250,7 +253,7 @@ class LeadDataList
             "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
             "Channel__c"                        =>      $this->channel,
             "Partition__c"                      =>      $this->partition,
-            "NODIFI_Submission_Type__c"         =>      $this->partition == "Nodifi" ? "Full Application": null,
+            "NODIFI_Submission_Type__c"         =>      $this->partition == "Nodifi" ? $nod_submission_type : null,
             "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
             "Closed_Reason__c"                  =>      null,
             "From_Positive_Path__c"             =>      false,

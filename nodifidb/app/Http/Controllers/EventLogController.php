@@ -8,6 +8,7 @@ use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
 use App\Models\Application\Lead;
 use App\Models\Application\Bid;
+use App\Models\Application\Calculation;
 use App\User;
 
 use Illuminate\Support\Facades\Auth;
@@ -27,6 +28,9 @@ class EventLogController extends Controller
             case Application::EVENTS['invite']:
             case Application::EVENTS['clone']:
             case Application::EVENTS['submitted']:
+            case Application::EVENTS['template']:
+            case Application::EVENTS['convert']:
+            case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
 
                 $this->store([ 'application' => $event->application ]);
@@ -43,7 +47,8 @@ class EventLogController extends Controller
 
                 break;
 
-            case Lead::createdEvent():
+            case Lead::EVENTS['created']:
+            case Lead::EVENTS['expand']:
 
                 $lead        = $event->lead;
                 $application = $lead->application;
@@ -88,7 +93,7 @@ class EventLogController extends Controller
         //application
         if (!empty($application)) {
 
-            $eventLogs->applications()->associate($application);
+            $eventLogs->application()->associate($application);
         }
 
         //user
