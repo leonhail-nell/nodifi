@@ -174,6 +174,12 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-themes',
+				'plural'         => 'themes',
+				'singular'       => 'theme',
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
 				'page'           => 'resource-users',
 				'plural'         => "users",
 				'singular'       => "user",
@@ -350,6 +356,10 @@ return [
 					[
 						'label' => "Subs",
 						'url'   => "resource-subs"
+					],
+					[
+						'label' => "Themes",
+						'url'   => "resource-themes"
 					],
 					[
 						'label' => "Users",

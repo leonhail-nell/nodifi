@@ -47,7 +47,7 @@ return array(
     [
         "id" => "4",
         "resource" => "$resource",
-        "active" => 1,
+        "active" => 0,
         "strict" => "1",
         "level" => "field",
         "field_id" => "21-2",
@@ -59,7 +59,7 @@ return array(
     [
         "id" => "5",
         "resource" => "$resource",
-        "active" => 1,
+        "active" => 0,
         "strict" => "1",
         "level" => "field",
         "field_id" => "21-2", // slug
