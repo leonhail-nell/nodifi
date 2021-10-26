@@ -1,0 +1,23 @@
+{
+    "data": {
+        "type": "groups",
+        "attributes": {
+            "name": "My Group",
+            "slug": "my-group"
+        },
+        "relationships": {
+            "organisation": {
+                "data": {
+                    "type": "organisations",
+                    "id": "1"
+                }
+            },
+            "theme": {
+                "data": {
+                    "type": "themes",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

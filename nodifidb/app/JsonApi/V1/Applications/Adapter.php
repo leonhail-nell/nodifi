@@ -16,7 +16,7 @@ class Adapter extends BaseAdapter
 
     protected function creating($application, ResourceObject $resource)
     {
-        $this->attachCreator($application);
+        $this->attachOwner($application);
     }
 
     protected function created(Application $application)
@@ -35,12 +35,12 @@ class Adapter extends BaseAdapter
         // $appTemplateService->run();
     }
 
-    private function attachCreator($application)
+    private function attachOwner($application)
     {
         $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user(); // phpunit tests omi
 
         if ($user) {
-        	$application->creator()->associate($user);
+        	$application->owner()->associate($user);
         }
     }
 
@@ -55,7 +55,7 @@ class Adapter extends BaseAdapter
 
     // Relationships --------------------------------------------------------------
 
-    protected function creator()
+    protected function owner()
     {
         //return $this->belongsTo('user');
         return $this->belongsTo();
@@ -187,6 +187,11 @@ class Adapter extends BaseAdapter
     }
 
     protected function fileNotes()
+    {
+        return $this->hasMany();
+    }
+
+    protected function eventLogs()
     {
         return $this->hasMany();
     }

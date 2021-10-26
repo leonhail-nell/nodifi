@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\FlowStatuses;
 
+use App\Events\Application\Submitted as AppSubmitted;
 use App\Events\FlowStatus\Created;
 use App\Events\FlowStatus\Completed;
 use App\JsonApi\V1\FamAdapter;

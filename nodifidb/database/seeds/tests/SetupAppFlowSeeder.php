@@ -8,6 +8,7 @@ use Illuminate\Database\Seeder;
 // php artisan tenant:seed --class=SetupAppFlowSeeder --tenants=your-tenant-id
 class SetupAppFlowSeeder extends Seeder
 {
+    const STEP_STATUS_VALUES = ['pristine', 'dirty', 'valid'];
     /**
      * Run the database seeds.
      *
@@ -15,7 +16,33 @@ class SetupAppFlowSeeder extends Seeder
      */
     public function run()
     {
-        $flow = $this->resource('flows')::where('slug', 'flow-8-1')->first();
+        $flows = [
+            'b2b-consumer-personal-bid-2',
+            'b2b-consumer-asset-bid-2',
+
+            'b2b-commercial-funding-2',
+            'b2b-commercial-individual-asset-2',
+            'b2b-commercial-individual-funding-2',
+            'b2b-commercial-asset-2',
+            'b2b-consumer-asset-2',
+            'b2b-consumer-personal-2',
+
+            'b2c-commercial-asset-3',
+            'b2c-commercial-funding-3',
+            'b2c-commercial-individual-asset-3',
+            'b2c-commercial-individual-funding-3',
+            'b2c-consumer-asset-3',
+            'b2c-consumer-personal-3',
+        ];
+
+        foreach($flows as $slug) {
+            $this->createAppFlow($slug);
+        }
+    }
+
+    private function createAppFlow($slug) {
+
+        $flow = $this->resource('flows')::where('slug', $slug)->first();
 
         Console::log("Creating Application with Flow: $flow->slug", true);
 
@@ -42,16 +69,33 @@ class SetupAppFlowSeeder extends Seeder
         foreach($flowSteps as $step) {
 
             $stepStatus = $flowStatus->stepStatuses()->create([
+                'value' => self::STEP_STATUS_VALUES[array_rand(self::STEP_STATUS_VALUES, 1)],
                 'step_id' => $step['id']
             ]);
 
-            Console::log("Created Step Status: $stepStatus->id", true);
+            // Console::log("Created Step Status: $stepStatus->id", true);
         }
 
         $this->createFamRecords($application);
+
+        Console::log("-----------------------------------------------------------", true);
     }
 
     private function createFamRecords($app) {
+
+        // * loan
+        $app->loan()->create([
+            'finance_for_business_purposes' => 'No',
+            'loan_type' => 'Unsecured',
+        ]);
+
+        // * sub
+        $app->sub()->create([]);
+
+        // * owner and users
+        $user = $this->resource('users')::find(1);
+        $app->owner()->associate($user)->save();
+        $app->users()->save($user);
 
         // * purchases
         $app->purchases()->create(

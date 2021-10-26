@@ -28,7 +28,7 @@ class FrontendSubmission
         $created_at =  (!empty($this->application->getCreatedAttribute())) ? date('Y-m-d\TH:i:sP', strtotime($this->application->getCreatedAttribute())) : null;
         $updated_at =  (!empty($this->application->getUpdatedAttribute())) ? date('Y-m-d\TH:i:sP', strtotime($this->application->getUpdatedAttribute())) : null;
 
-        $creator = $this->application->creator;
+        $owner = $this->application->owner;
 
         return  [
             "Channel__c"                =>      $this->channel,
@@ -53,7 +53,7 @@ class FrontendSubmission
             "RecordTypeId"              =>      "0126F000000vOIVQA2",
             "Lead_Form_Name__c"         =>      $this->leads->form ?? null,
             "Lead_Form_Version__c"      =>      $this->leads->form_version ?? null,
-            "NV2_User_ID__c"            =>      $creator->id ?? null,//(!empty(Auth::user())) ? Auth::user()->id : null,
+            "NV2_User_ID__c"            =>      $owner->id ?? null,//(!empty(Auth::user())) ? Auth::user()->id : null,
             "NV2_Application_ID__c"     =>      $this->application->id,
             "NV2_Flow_ID__c"            =>      $this->flow->id ?? null,
             "NV2_Flow_Name__c"          =>      $this->flow->slug ?? null,

@@ -13,7 +13,7 @@ abstract class Filter {
         $this->resourceFields        = Resources::getTableColumns($resourceType);
         $this->resourceRelationships = Resources::getRelatedAliases($resourceType);
 
-        $this->query = $query ?? $this->resourceClass::all();
+        $this->query = $query;
     }
 
     abstract function run();

@@ -127,4 +127,9 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+    protected function eventLogs()
+    {
+        return $this->hasMany();
+    }
 }

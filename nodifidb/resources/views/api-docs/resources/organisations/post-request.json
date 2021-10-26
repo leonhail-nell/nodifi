@@ -1,0 +1,9 @@
+{
+    "data": {
+        "type": "organisation",
+        "attributes": {
+            "name": "My Organisation",
+            "slug": "my-organisation"
+        }
+    }
+}

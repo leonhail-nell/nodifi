@@ -33,7 +33,7 @@ class Schema extends BaseSchema
             'purchases'   => array(),
             'references'  => array(),
             'sub'         => array(),
-            'creator'     => array(),
+            'owner'       => array(),
             'users'       => 'exclude',
             'flow-statuses' => array(),
             'step-statuses' => array(),
@@ -46,6 +46,7 @@ class Schema extends BaseSchema
             ],
             'mapping-results' => 'exclude',
             'file-notes'      => array(),
+            'event-logs'      => 'exclude'
         ]);
     }
 }

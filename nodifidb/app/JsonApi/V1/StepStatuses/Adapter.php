@@ -18,7 +18,7 @@ class Adapter extends FamAdapter
         return $this->belongsTo();
     }
 
-    protected function updated($stepStatus, $resource) {
+    protected function updated($stepStatus) {
         event(new Updated($stepStatus));
     }
 

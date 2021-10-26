@@ -25,5 +25,29 @@ return array(
         'data' => [
             'validation' => 'b2cUserShouldNotHaveOrgAndOrgs',
         ],
+    ],
+    [
+        "id" => "3",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-3", 
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "numeric"
+        ]
+    ],
+    [
+        "id" => "4",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-3", 
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable"
+        ]
     ]
 );

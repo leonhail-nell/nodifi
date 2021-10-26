@@ -46,7 +46,8 @@ class Flow extends FlexModel
         return [
             'steps'        => null,
             'statuses'     => null,
-            'stepStatuses' => 'step-statuses'
+            'stepStatuses' => 'step-statuses',
+            'eventLogs'    => 'event-logs'
         ];
     }
 
