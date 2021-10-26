@@ -36,6 +36,7 @@ class AppCloneService extends Service
         'Sub', 'MappingResult', 'FileNote',
         'Validation', 'Flow', 'Step',
         'FlowStatus', 'StepStatus',
+        'EventLog',
     ];
 
     protected $clonedResources = [];
