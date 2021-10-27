@@ -19,10 +19,6 @@ class LoginOktaController extends AuthenticateController
 
     use AuthenticatesUsers;
 
-    protected $headers = [
-        'Accept' => 'application/json',
-    ];
-
     protected $username, $password;
 
     public function __construct(){}
