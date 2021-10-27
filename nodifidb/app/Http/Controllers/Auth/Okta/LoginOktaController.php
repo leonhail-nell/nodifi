@@ -72,7 +72,7 @@ class LoginOktaController extends AuthenticateController
         $this->username = $localUser->username;
         $this->password = Str::random(10);
 
-        Log::debug('Generate Random Password: ' . $this->password);
+        // Log::debug('Generate Random Password: ' . $this->password); // DO NOT LEAVE PASSWORDS IN THE LOG
 
         try {
 
@@ -86,7 +86,7 @@ class LoginOktaController extends AuthenticateController
                 ]
             ]);
 
-            Log::debug('Request to Reset Password ' , array($request->all()));
+            // Log::debug('Request to Reset Password ' , array($request->all())); // DO NOT LEAVE PASSWORDS IN THE LOG
 
             $resetController = new ResetPasswordController;
             $resetResponse = $resetController->resetPassword($request);
