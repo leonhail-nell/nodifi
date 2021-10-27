@@ -8,7 +8,6 @@ class FLEX1_6477Seeder extends Seeder
 {
     protected $users;
     protected $userRecords = [];
-    protected $tenantAppManager;
     protected $groupAppManager;
 
     /**
@@ -22,7 +21,7 @@ class FLEX1_6477Seeder extends Seeder
     {
         $this->users = Resources::getClass('users');
 
-        $this->tenantAppManager = $this->makeTenantAppManagerUser();
+        $this->makeTenantAppManagerUser();
         $this->groupAppManager = $this->makeGroupAppManagerUser("sf_group_app_manager");
 
         $this->makeGroupAndAssignUsers(1);
@@ -52,7 +51,6 @@ class FLEX1_6477Seeder extends Seeder
             $user->groups()->syncWithoutDetaching($group->id);
         }
 
-        $this->tenantAppManager->groups()->syncWithoutDetaching($group->id);
         $this->groupAppManager->groups()->syncWithoutDetaching($group->id);
     }
 
