@@ -57,9 +57,11 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
                             $label = 'PERSONAL DETAILS';
                             
-                            $arrayFormat[strtoupper($label)]['comprehensive-credit-score'] = $inc['comprehensive-credit-score'];
-                            $arrayFormat[strtoupper($label)]['number-of-dependants'] = $inc['number-of-dependants'];
-                           
+                            if(isset($arrayFormat[strtoupper($label)])){
+                                $arrayFormat[strtoupper($label)]['comprehensive-credit-score'] = $inc['comprehensive-credit-score'];
+                                $arrayFormat[strtoupper($label)]['number-of-dependants'] = $inc['number-of-dependants'];
+                            }
+                            
                         }else{
                             
                             $arrayFormat[strtoupper($label)][] = $inc;
