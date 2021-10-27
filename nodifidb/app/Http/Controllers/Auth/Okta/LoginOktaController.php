@@ -12,8 +12,9 @@ use Illuminate\Support\Facades\Auth;
 use Socialite;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use App\Http\Controllers\Api\Auth\AuthenticateController;
 
-class LoginOktaController extends Controller
+class LoginOktaController extends AuthenticateController
 {
 
     use AuthenticatesUsers;
@@ -23,6 +24,8 @@ class LoginOktaController extends Controller
     ];
 
     protected $username, $password;
+
+    public function __construct(){}
 
     /**
      * Redirect the user to the Okta authentication page.
@@ -94,9 +97,9 @@ class LoginOktaController extends Controller
 
             Log::debug('resetResponse ', array($resetResponse));
 
-            $accessToken = $this->getAuthToken();
+            parent::__construct($this->username, $this->password);
 
-            Log::debug('Access Token '. $accessToken);
+            Log::debug('Access Token '. $this->access_token);
             
             // Auth::login($localUser);
 
@@ -106,33 +109,13 @@ class LoginOktaController extends Controller
 
             Log::error('Error. Unable to login. ' . $e->getMessage() , array($localUser));
 
-            return redirect('/login-okta');
+            return redirect(getNodifiCloudUrl() . '/login/okta/redirect?access_token=' . Str::random(20));
 
         }
 
-        return redirect(getNodifiCloudUrl(). '/login/okta/redirect?access_token='. $accessToken);
+        return redirect(getNodifiCloudUrl(). '/login/okta/redirect?access_token='. $this->access_token);
 
         // return redirect()->intended('/');
-    }
-
-    private function getAuthToken()
-    {
-        $client = new Client();
-        $url    = getNodifiCloudUrl() . '/oauth/token';
-
-        Log::debug('getAuthToken ', array('username' => $this->username, 'password' => $this->password));
-
-        $request = $client->request('POST', $url, [
-            'headers'     => $this->headers,
-            'form_params' => [
-                'username'  => $this->username,
-                'password'  => $this->password
-            ]
-        ]);
-
-        $response = json_decode($request->getBody()->getContents());
-
-        return $response->access_token;
     }
 
 }
