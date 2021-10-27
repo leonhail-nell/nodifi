@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\Groups;
 
+use App\Events\Group\Created;
 use App\JsonApi\V1\BaseAdapter;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
@@ -21,6 +22,10 @@ class Adapter extends BaseAdapter
 
     //     $group->save();
     // }
+
+    protected function created($group) {
+        event(new Created($group, null));
+    }
 
     protected function users()
     {
@@ -50,5 +55,10 @@ class Adapter extends BaseAdapter
     protected function organisation()
     {
         return $this->belongsTo();
+    }
+
+    protected function eventLogs()
+    {
+        return $this->hasMany();
     }
 }

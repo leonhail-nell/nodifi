@@ -102,6 +102,11 @@ class Lead extends Model
     //public $baseRoute = 'leads';
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lead_id';
+    
+    const EVENTS = [
+        'created'   => 'leads.created',
+        'expand'    => 'run.expand'
+    ];
 
     public static function foreignKeyName()
     {

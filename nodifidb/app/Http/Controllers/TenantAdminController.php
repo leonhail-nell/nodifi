@@ -259,7 +259,7 @@ class TenantAdminController extends Controller
         $domain = $this->getTenantDomain($id);
 
 		$tenantDatabaseSeederClass = "{$domain}DatabaseSeeder";
-
+		
 		if (class_exists($tenantDatabaseSeederClass)) {
 
             Artisan::call('tenants:seed', [
@@ -269,7 +269,7 @@ class TenantAdminController extends Controller
             ]);
 
             $tenant = tenancy()->find($id);
-            $tenant->data['name'] = property_exists($tenantDatabaseSeederClass, 'TENANT_NAME') ? $tenantDatabaseSeederClass::TENANT_NAME : 'Nodifi';
+            $tenant->data['name'] = defined("{$tenantDatabaseSeederClass}::TENANT_NAME") ? $tenantDatabaseSeederClass::TENANT_NAME : 'Nodifi';
             $tenant->save();
         }
     }

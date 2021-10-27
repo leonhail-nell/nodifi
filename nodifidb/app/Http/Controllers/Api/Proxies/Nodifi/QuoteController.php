@@ -10,6 +10,8 @@ use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
+use App\Events\Services\TriggeredService;
+
 class QuoteController extends NodifiApiController
 {
     public function __construct(Request $request = null)
@@ -21,7 +23,13 @@ class QuoteController extends NodifiApiController
     public function run(Request $request)
     {
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
-        return $this->nodAPICall();
+        $response = $this->nodAPICall();
+        
+        if(!empty($response)){
+            event(new TriggeredService('run.quote'));
+            return $response;
+        }
+        
     }
 
     public function runFullApp($application)
@@ -168,6 +176,8 @@ class QuoteController extends NodifiApiController
             ],
             [ 'results' => $results ]
         );
+        
+        event(new TriggeredService('run.quote'));
     }
     
     public function runQuoteSetting($quoteSetting)
