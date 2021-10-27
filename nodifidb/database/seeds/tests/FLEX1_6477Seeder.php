@@ -2,7 +2,7 @@
 
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
-
+use Illuminate\Support\Facades\Hash;
 
 class FLEX1_6477Seeder extends Seeder
 {
@@ -61,9 +61,8 @@ class FLEX1_6477Seeder extends Seeder
         $user = $this->users::updateOrCreate([
             'active' => 1,
             'username' => $username,
-            'email' => "$username@email.com",
-            'password' => '1929Introducer',
-        ]);
+            'email' => "$username@email.com"
+        ], ['password' => Hash::make('1929Introducer')]);
 
         $user->roles()->sync(['5-1']);
 
@@ -85,9 +84,8 @@ class FLEX1_6477Seeder extends Seeder
         $user = $this->users::updateOrCreate([
             'active' => 1,
             'username' => $username,
-            'email' => "$username@email.com",
-            'password' => '1929Support',
-        ]);
+            'email' => "$username@email.com"
+        ], ['password' => Hash::make('1929Support')]);
 
         $user->roles()->sync(['5-1', '4-1']);
 
@@ -109,9 +107,8 @@ class FLEX1_6477Seeder extends Seeder
         $user = $this->users::updateOrCreate([
             'active' => 1,
             'username' => $username,
-            'email' => "$username@email.com",
-            'password' => '1929IntroducerSupport',
-        ]);
+            'email' => "$username@email.com"
+        ], ['password' => Hash::make('1929IntroducerSupport')]);
 
         $user->roles()->sync(['5-1', '4-1']);
 
@@ -133,9 +130,8 @@ class FLEX1_6477Seeder extends Seeder
         $user = $this->users::updateOrCreate([
             'active' => 1,
             'username' => $username,
-            'email' => "$username@email.com",
-            'password' => '1929GroupAppManager',
-        ]);
+            'email' => "$username@email.com"
+        ], ['password' => Hash::make('1929GroupAppManager')]);
 
         $user->roles()->sync(['5-1', '4-1']);
 
@@ -156,9 +152,8 @@ class FLEX1_6477Seeder extends Seeder
         $user = $this->users::updateOrCreate([
             'active' => 1,
             'username' => 'sf_tenant_app_manager',
-            'email' => 'tenant_app_manager@email.com',
-            'password' => '1929TenantAppManager',
-        ]);
+            'email' => 'tenant_app_manager@email.com'
+        ], ['password' => Hash::make('1929TenantAppManager')]);
 
         $user->roles()->sync(['5-1', '2-1']);
 
