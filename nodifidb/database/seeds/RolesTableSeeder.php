@@ -47,11 +47,11 @@ class RolesTableSeeder extends Seeder
             if ($permissions) $role->permissions()->sync($permissions);
         }
 
-        $assignableRoles = require base_path() . "/" . (CommonHelpers::isWindows() ? self::ASSIGNABLE_ROLES_WIN : self::ASSIGNABLE_ROLES_LIN);
+        // $assignableRoles = require base_path() . "/" . (CommonHelpers::isWindows() ? self::ASSIGNABLE_ROLES_WIN : self::ASSIGNABLE_ROLES_LIN);
 
-        foreach($assignableRoles as $assigner => $assignees) {
-            $roles::find($assigner)->assignees()->sync($assignees);
-        }
+        // foreach($assignableRoles as $assigner => $assignees) {
+        //     $roles::find($assigner)->assignees()->sync($assignees);
+        // }
     }
 
     private function roles()
@@ -114,8 +114,18 @@ class RolesTableSeeder extends Seeder
                 'active' => 0,
                 'permissions' => $this->group('users')
             ],
-
-            // * REGISTERED ROLES -----------------------------------------------------------------
+            [
+                'id' => '4-4',
+                'name' => 'group-app-support',
+                'active' => 1,
+                'permissions' => $this->ids([
+                    $this->permissions::search('read', 'group', ['users', 'user-settings']),
+                    $this->permissions::search('read', 'group', Resources::FAM_SYSTEM),
+                    $this->permissions::search(['create', 'read', 'update'], 'group', ['applications', 'quote-settings', 'flow-statuses', 'step-statuses']),
+                    $this->permissions::search(['create', 'read',], 'group', ['file-notes']),
+                    $this->permissions::search(self::CRUD, 'group', Resources::FAM),
+                ]),
+            ],
 
             [
                 'id' => '5-1',
