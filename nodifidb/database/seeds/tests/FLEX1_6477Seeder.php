@@ -121,7 +121,7 @@ class FLEX1_6477Seeder extends Seeder
             'email' => "$username@email.com"
         ], ['password' => Hash::make('s3crEt')]);
 
-        $user->roles()->sync(['5-1', '4-1']);
+        $user->roles()->sync(['5-1', '4-4']);
 
         $this->addUserSetting($user, [
             'b2b'                                     => 1,
@@ -144,7 +144,7 @@ class FLEX1_6477Seeder extends Seeder
             'email' => "$username@email.com"
         ], ['password' => Hash::make('s3crEt')]);
 
-        $user->roles()->sync(['5-1', '4-1']);
+        $user->roles()->sync(['5-1', '4-4']);
 
         $this->addUserSetting($user, [
             'b2b'                                     => 1,
