@@ -6,9 +6,10 @@ use Illuminate\Support\Facades\Hash;
 
 class FLEX1_6477Seeder extends Seeder
 {
-    protected $users;
-    protected $userRecords = [];
-    protected $groupAppManager;
+    private $groups = [];
+
+    private $usersClass;
+    private $users = [];
 
     /**
      * !! This seeder is ONLY TEST data for said flex feature
@@ -19,48 +20,83 @@ class FLEX1_6477Seeder extends Seeder
      */
     public function run()
     {
-        $this->users = Resources::getClass('users');
+        $this->createGroups();
 
-        $this->makeTenantAppManagerUser();
-        $this->groupAppManager = $this->makeGroupAppManagerUser("sf_group_app_manager");
+        $this->usersClass = Resources::getClass('users');
+        $this->createUsers();
 
-        $this->makeGroupAndAssignUsers(1);
-        $this->makeGroupAndAssignUsers(2);
+        $this->addGroupsToUsers();
     }
 
-    protected function makeGroupAndAssignUsers(Int $groupSet) {
+    private function createGroups() {
 
-        $users = [];
+        $groups = Resources::getClass('groups');
 
-        $users[] = $this->makeIntroducerUser("sf_introducer_$groupSet");
-        $users[] = $this->makeSupportUser("sf_support_$groupSet");
-        $users[] = $this->makeIntroducerSupportUser("sf_introducer_support_$groupSet");
-        $users[] = $this->makeGroupAppManagerUser("sf_group_app_manager_$groupSet");
+        $this->groups['g1'] = $groups::updateOrCreate([
+            'name' => 'SF - Group 1',
+            'group_type' => 'Business Group',
+        ],[
+            'can_own_applications' => 1
+        ]);
 
-        $group = Resources::getClass('groups')::updateOrCreate(
-            [
-                'name' => "SF GROUP $groupSet",
-                'slug' => "sf-group-$groupSet",
+        $this->groups['g2'] = $groups::updateOrCreate([
+            'name' => 'SF - Group 2',
+            'group_type' => 'Organisation',
+        ],[
+            'can_own_applications' => 1
+        ]);
+
+        for($idx = 3; $idx <= 6; $idx++)
+        {
+            $this->groups["g$idx"] = $groups::updateOrCreate([
+                'name' => "SF - Group $idx",
+                'group_type' => 'Site',
             ],[
-                'group_type' => 'Organisation',
                 'can_own_applications' => 1
-            ]
-        );
-
-        foreach($users as $user) {
-            $user->groups()->syncWithoutDetaching($group->id);
+            ]);
         }
-
-        $this->groupAppManager->groups()->syncWithoutDetaching($group->id);
     }
 
-    protected function makeIntroducerUser($username) {
+    private function createUsers() {
+        $this->makeTenantAppManagerUser();
+        $this->makeGroupAppManagerUser();
+        $this->makeIntroducerUser();
+        $this->makeSupportUser();
+        $this->makeIntroducerSupportUser();
+    }
 
-        $user = $this->users::updateOrCreate([
+    private function addGroupsToUsers() {
+
+        $this->users['u1']->groups()->syncWithoutDetaching([
+            $this->groups['g3']->id,
+            $this->groups['g4']->id,
+            $this->groups['g5']->id,
+        ]);
+
+        $this->users['u2']->groups()->syncWithoutDetaching([
+            $this->groups['g4']->id,
+            $this->groups['g5']->id,
+            $this->groups['g6']->id,
+        ]);
+
+        $this->users['u4']->groups()->syncWithoutDetaching([
+            $this->groups['g2']->id,
+            $this->groups['g4']->id,
+        ]);
+
+        $this->users['u5']->groups()->syncWithoutDetaching([
+            $this->groups['g1']->id,
+            $this->groups['g5']->id,
+        ]);
+    }
+
+    protected function makeIntroducerUser($username = 'sf_introducer') {
+
+        $user = $this->usersClass::updateOrCreate([
             'active' => 1,
             'username' => $username,
             'email' => "$username@email.com"
-        ], ['password' => Hash::make('1929Introducer')]);
+        ], ['password' => Hash::make('s3crEt')]);
 
         $user->roles()->sync(['5-1']);
 
@@ -74,16 +110,16 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 0,
         ]);
 
-        return $user;
+        $this->users['u2'] = $user;
     }
 
-    protected function makeSupportUser($username) {
+    protected function makeSupportUser($username = 'sf_support') {
 
-        $user = $this->users::updateOrCreate([
+        $user = $this->usersClass::updateOrCreate([
             'active' => 1,
             'username' => $username,
             'email' => "$username@email.com"
-        ], ['password' => Hash::make('1929Support')]);
+        ], ['password' => Hash::make('s3crEt')]);
 
         $user->roles()->sync(['5-1', '4-1']);
 
@@ -97,16 +133,16 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 1,
         ]);
 
-        return $user;
+        $this->users['u4'] = $user;
     }
 
-    protected function makeIntroducerSupportUser($username) {
+    protected function makeIntroducerSupportUser($username = 'sf_introducer_support') {
 
-        $user = $this->users::updateOrCreate([
+        $user = $this->usersClass::updateOrCreate([
             'active' => 1,
             'username' => $username,
             'email' => "$username@email.com"
-        ], ['password' => Hash::make('1929IntroducerSupport')]);
+        ], ['password' => Hash::make('s3crEt')]);
 
         $user->roles()->sync(['5-1', '4-1']);
 
@@ -120,16 +156,16 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 1,
         ]);
 
-        return $user;
+        $this->users['u5'] = $user;
     }
 
-    protected function makeGroupAppManagerUser($username) {
+    protected function makeGroupAppManagerUser($username = 'sf_gam') {
 
-        $user = $this->users::updateOrCreate([
+        $user = $this->usersClass::updateOrCreate([
             'active' => 1,
             'username' => $username,
             'email' => "$username@email.com"
-        ], ['password' => Hash::make('1929GroupAppManager')]);
+        ], ['password' => Hash::make('s3crEt')]);
 
         $user->roles()->sync(['5-1', '4-1']);
 
@@ -143,15 +179,15 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 0,
         ]);
 
-        return $user;
+        $this->users['u1'] = $user;
     }
 
     protected function makeTenantAppManagerUser() {
-        $user = $this->users::updateOrCreate([
+        $user = $this->usersClass::updateOrCreate([
             'active' => 1,
             'username' => 'sf_tenant_app_manager',
             'email' => 'tenant_app_manager@email.com'
-        ], ['password' => Hash::make('1929TenantAppManager')]);
+        ], ['password' => Hash::make('s3crEt')]);
 
         $user->roles()->sync(['5-1', '2-1']);
 
@@ -165,7 +201,7 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 0,
         ]);
 
-        return $user;
+        $this->users['u3'] = $user;
     }
 
     protected function addUserSetting($user, $data) {
