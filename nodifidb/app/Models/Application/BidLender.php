@@ -32,7 +32,8 @@ class BidLender extends Model
         'base_rate',
         'customer_rate',
         'brokerage_commission',
-        'total_commission'
+        'total_commission',
+        'monthly_payment'
     ];
 
     /**
@@ -69,6 +70,7 @@ class BidLender extends Model
         'customer_rate'             => 'decimal:2',
         'brokerage_commission'      => 'decimal:2',
         'total_commission'          => 'decimal:2',
+        'monthly_payment'           => 'decimal:2',
         'created_at'                => 'datetime',
         'updated_at'                => 'datetime'
     ];

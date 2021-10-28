@@ -27,7 +27,8 @@
             "base-rate" : 9.50,
             "customer-rate": 9.50,
             "brokerage-commission": 7890.00,
-            "total-commission" : 3479.00
+            "total-commission" : 3479.00,
+            "monthly-payment" : 6579.00
         },
         "relationships": {
             "bid": {
