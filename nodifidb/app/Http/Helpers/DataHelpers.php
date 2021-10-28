@@ -225,5 +225,20 @@ class DataHelpers
         return $date;
 
     }
+    
+    public static function sanitizeNames($data, $fields = ['FirstName','LastName'])
+    {
+        if(is_array($data)){
+            foreach ($data as $field => $value) {
+                if(in_array($field,$fields)){
+                    $data[$field] = str_replace("'", "`", $value);
+                }
+            }
+        } else {
+            return str_replace("'", "`", $data);
+        }
+        
+        return $data;
+    }
 
 }

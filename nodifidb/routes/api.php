@@ -84,6 +84,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('user-setting');
                 $relation->hasMany('quote-settings');
                 $relation->hasOne('organisation');
+                $relation->hasMany('event-logs');
             });
 
             $api->resource('roles')->relationships(function ($relation) {
@@ -99,14 +100,15 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('themes');
                 $relation->hasOne('organisation');
                 $relation->hasOne('active-theme', 'theme');
-            })->readOnly();
+                $relation->hasMany('event-logs');
+            });
 
             $api->resource('organisations')->relationships(function ($relation) {
                 $relation->hasMany('themes');
                 $relation->hasMany('users');
                 $relation->hasMany('groups');
                 $relation->hasOne('user-setting');
-            })->readOnly();
+            });
 
             $api->resource('themes')->relationships(function ($relation) {
                 $relation->hasOne('organisation');
@@ -217,6 +219,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('quote');
                     $relation->hasMany('mapping-results');
                     $relation->hasMany('file-notes');
+                    $relation->hasMany('event-logs');
                 });
 
 
@@ -381,6 +384,18 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $api->resource('file-notes')->relationships(function ($relation) {
                     $relation->hasOne('application');
                 });
+
+                $api->resource('events')->relationships(function ($relation) {
+                    $relation->hasMany('event-logs');
+                });
+
+                $api->resource('event-logs')->relationships(function ($relation) {
+                    $relation->hasOne('event');
+                    $relation->hasOne('user');
+                    $relation->hasOne('group');
+                    $relation->hasOne('application');
+                    $relation->hasOne('flow');
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------
@@ -403,9 +418,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('step-statuses');
                 $relation->hasMany('validation-rules');
                 $relation->hasMany('fields');
+                $relation->hasMany('event-logs');
             })->readOnly();
 
-            $api->resource('flow-statuses')->relationships(function ($relation) {
+            $api->resource('flow-statuses')->controller('FlowStatusController')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasOne('flow');
                 $relation->hasMany('step-statuses');

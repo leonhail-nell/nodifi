@@ -66,6 +66,18 @@ return [
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
+				'page'           => 'resource-events',
+				'plural'         => "events",
+				'singular'       => "event",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-event-logs',
+				'plural'         => "event-logs",
+				'singular'       => "event-log",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
 				'page'           => 'resource-expenses',
 				'plural'         => "expenses",
 				'singular'       => "expense",
@@ -75,7 +87,7 @@ return [
 				'page'           => 'resource-groups',
 				'plural'         => "groups",
 				'singular'       => "group",
-				'build-examples' => ['get-all', 'get-one'],
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-glasses-guides',
@@ -120,6 +132,12 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-organisations',
+				'plural'         => "organisations",
+				'singular'       => "organisation",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-parts',
 				'plural'         => "parts",
 				'singular'       => "part",
@@ -154,6 +172,12 @@ return [
 				'plural'         => "subs",
 				'singular'       => "sub",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-themes',
+				'plural'         => 'themes',
+				'singular'       => 'theme',
+				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-users',
@@ -266,6 +290,14 @@ return [
 						'url'   => "resource-calculations"
 					],
 					[
+						'label' => "Events",
+						'url'   => "resource-events"
+					],
+					[
+						'label' => "Event Logs",
+						'url'   => "resource-event-logs"
+					],
+					[
 						'label' => "Expenses",
 						'url'   => "resource-expenses"
 					],
@@ -302,6 +334,10 @@ return [
 						'url'   => "resource-occupancies"
 					],
 					[
+						'label' => "Organisations",
+						'url'   => "resource-organisations"
+					],
+					[
 						'label' => "Parts",
 						'url'   => "resource-parts"
 					],
@@ -320,6 +356,10 @@ return [
 					[
 						'label' => "Subs",
 						'url'   => "resource-subs"
+					],
+					[
+						'label' => "Themes",
+						'url'   => "resource-themes"
 					],
 					[
 						'label' => "Users",
@@ -412,6 +452,10 @@ return [
 					[
 						'label' => "Clone Application",
 						'url'   => "service-clone",
+					],
+					[
+						'label' => "Init Flow",
+						'url'   => "service-init-flow",
 					],
 				]
 			],

@@ -204,6 +204,7 @@ abstract class ValidationEngine
         // Get the validation rules for the resources.
         $rules = ValidationRule::where('resource', $resource->type())
                                 ->where('strict', '1')
+                                ->where('active', 1)
                                 ->where('validator', '!=', 'Laravel')
                                 ->get();
 
@@ -245,7 +246,7 @@ abstract class ValidationEngine
         Log::debug('Attempting to create class: ' . $class);
 
         if (class_exists($class)) {
-            Log::debug('Creating class: ' . $class);
+            // Log::debug('Creating class: ' . $class);
             return new $class();
         } else {
             Log::debug('Class not found: ' . $class);

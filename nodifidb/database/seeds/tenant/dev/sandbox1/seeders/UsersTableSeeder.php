@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant\Dev\Sandbox1\Seeders;
 
+use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\UserSeeder;
 
 
@@ -20,7 +21,7 @@ class UsersTableSeeder extends UserSeeder
 	    
 	        return array(
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'jitterbit.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -32,7 +33,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'autocx.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -44,7 +45,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'gforces.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -56,7 +57,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'finweb.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -68,7 +69,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'motorscout.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -80,7 +81,7 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> '1',
+					'organisation_id'	=> Organisation::slug('sandbox1'),
 					'active'			=> '1',
 					'username' 			=> 'acacia.user1',
 					'role_id'  			=> '5-1', // 'registered' role
@@ -95,9 +96,3 @@ class UsersTableSeeder extends UserSeeder
 	    }
     }
 }
-
-
-
-
-
-

@@ -1,0 +1,10 @@
+{
+    "data": {
+        "id" : "1",
+        "type": "organisations",
+        "attributes": {
+            "name": "My Organisation",
+            "slug": "my-organisation"
+        }
+    }
+}

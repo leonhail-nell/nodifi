@@ -4,16 +4,27 @@
         "id": "1",
         "attributes": {
             "name": "My Group",
-            "slug": "my-group"
+            "slug": "my-group",
+            "created-at": "2021-09-28 01:21:21",
+            "updated-at": "2021-09-28 01:21:21"
         },
         "relationships": {
+            "active-theme": {
+                "data": null
+            },
+            "organisation": {
+                "data": {
+                    "type": "organisations",
+                    "id": "1"
+                }
+            },
             "users": {
                 "meta": {
                     "data-excluded": 1
                 },
                 "links": {
-                    "self": "http://tenant.domain/api/v1/groups/1/relationships/users",
-                    "related": "http://tenant.domain/api/v1/groups/1/users"
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/users",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/users"
                 }
             },
             "applications": {
@@ -21,8 +32,8 @@
                     "data-excluded": 1
                 },
                 "links": {
-                    "self": "http://tenant.domain/api/v1/groups/1/relationships/applications",
-                    "related": "http://tenant.domain/api/v1/groups/1/applications"
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/applications",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/applications"
                 }
             },
             "themes": {
@@ -30,14 +41,17 @@
                     "data-excluded": 1
                 },
                 "links": {
-                    "self": "http://tenant.domain/api/v1/groups/1/relationships/themes",
-                    "related": "http://tenant.domain/api/v1/groups/1/themes"
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/themes",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/themes"
                 }
             },
-            "creator": {
-                "data": {
-                    "type": "users",
-                    "id": "1"
+            "event-logs": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/event-logs",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/event-logs"
                 }
             }
         }

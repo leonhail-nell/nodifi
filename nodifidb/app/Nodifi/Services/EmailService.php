@@ -5,6 +5,8 @@ namespace App\Nodifi\Services;
 use App\Jobs\Email as EmailJob;
 use App\Nodifi\Service;
 
+use App\Events\Services\TriggeredService;
+
 use App\Traits\EmailData;
 use Illuminate\Support\Facades\Log;
 
@@ -37,6 +39,8 @@ class EmailService extends Service
             'email'     => $user->email,
             'emailData' => $data,
         ]);
+        
+        event(new TriggeredService('run.email'));
 
         dispatch(new EmailJob($data));
     }

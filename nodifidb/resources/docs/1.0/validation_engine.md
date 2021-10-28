@@ -1,4 +1,4 @@
-# App\Nodifi\ValidationEngine
+# Validation Engine
 
 ## Synopsis
 This validation engine is used to run checks on the data in the database. When the validation engine is run on an `applications` resource, it will run every validation for every resource for that application. It will then store the results as the `validations` resource.

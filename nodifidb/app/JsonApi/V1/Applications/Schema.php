@@ -46,6 +46,7 @@ class Schema extends BaseSchema
             ],
             'mapping-results' => 'exclude',
             'file-notes'      => array(),
+            'event-logs'      => 'exclude'
         ]);
     }
 }

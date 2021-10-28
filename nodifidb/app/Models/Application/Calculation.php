@@ -51,4 +51,9 @@ class Calculation extends Model
     {
         return Calculation::FOREIGN_KEY_NAME;
     }
+    
+    public static function createdEvent()
+    {
+        return 'run.calculate';
+    }
 }
