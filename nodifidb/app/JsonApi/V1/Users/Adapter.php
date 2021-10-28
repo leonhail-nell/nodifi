@@ -36,9 +36,9 @@ class Adapter extends BaseAdapter
             $user->password = Hash::make($resource['password']);
         }
 
-        $relationships = $resource->getRelations()->toArray();
+        // $relationships = $resource->getRelations()->toArray();
 
-        $this->checkRoles($relationships['roles'] ?? null);
+        // $this->checkRoles($relationships['roles'] ?? null);
     }
 
     protected function created($user, $resource) {
@@ -51,9 +51,9 @@ class Adapter extends BaseAdapter
             $user->password = Hash::make($resource['password']);
         }
 
-        $relationships = $resource->getRelations()->toArray();
+        // $relationships = $resource->getRelations()->toArray();
 
-        $this->checkRoles($relationships['roles'] ?? null);
+        // $this->checkRoles($relationships['roles'] ?? null);
     }
 
     protected function updated(User $user, $resource)
