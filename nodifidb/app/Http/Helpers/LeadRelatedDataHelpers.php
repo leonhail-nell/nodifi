@@ -807,7 +807,55 @@ class LeadRelatedDataHelpers
         return [$asset_type, $sub_asset_type];
     }
 
-    public static function getIntroducer($username, $isSupport = false, $sf_object = 'Leads')
+    public static function setIntroducerAndSupport($application, $sfObject = 'Lead')
+    {
+        $array = [];
+        if(is_null($application)) return;
+        $eventLogs = $application->eventLogs;
+        $owner = $application->owner()->first()->username;
+
+        // $owner = 'NODI.056120';
+
+        $salesforce = new SalesforceDataController();
+        $introducer = $salesforce->fetchBrokerContactById($owner);
+
+        $key = ($sfObject == 'Case') ? 'Introducer1__c'  : 'Introducer__c';
+        $array[$key] = $introducer[0]->Id ?? null;
+        $array['Referral_Partner__c'] = $introducer[0]->Partner__c ?? null;
+        $array['Partner_Group__c'] = $introducer[0]->Partner__r->Partner_Parent__c ?? null;
+
+        if (!is_null($eventLogs)) {
+
+            foreach ($eventLogs as $key => $event) {
+
+                if ($event->event->name == 'applications.submitted') {
+
+                    $submitter = $event->user->username;
+
+                    // $submitter = 'NODI.056479';
+
+                    if (!is_null($submitter) && ($submitter != $owner)) {
+
+                        $introducerSupport = $salesforce->fetchBrokerContactById($submitter);
+
+                        if (!is_null($introducerSupport)) {
+
+                            $key1 = ($sfObject == 'Case') ? 'Introducer1_Support__c'  : 'Introducer_Support__c';
+
+                            $array[$key1] = $introducerSupport[0]->Id ?? null;
+                        }
+                    }
+                }
+            }
+        }
+        
+        return $array;
+
+    }
+
+    //* getIntroducerOLD is deprecated method, please don't use this
+
+    public static function getIntroducerOLD($username, $isSupport = false, $sf_object = 'Leads')
     {
 
         // $username = "NODI.055576";
