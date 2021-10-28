@@ -27,7 +27,12 @@ class BidLender extends Model
         'establishment_fee',
         'risk_fee',
         'ppsr_fee',
-        'monthly_account_fee'
+        'monthly_account_fee',
+        'payment_terms',
+        'base_rate',
+        'customer_rate',
+        'brokerage_commission',
+        'total_commission'
     ];
 
     /**
@@ -59,6 +64,11 @@ class BidLender extends Model
         'risk_fee'                  => 'decimal:2',
         'ppsr_fee'                  => 'decimal:2',
         'monthly_account_fee'       => 'decimal:2',
+        'payment_terms'             => 'string',
+        'base_rate'                 => 'decimal:2',
+        'customer_rate'             => 'decimal:2',
+        'brokerage_commission'      => 'decimal:2',
+        'total_commission'          => 'decimal:2',
         'created_at'                => 'datetime',
         'updated_at'                => 'datetime'
     ];
