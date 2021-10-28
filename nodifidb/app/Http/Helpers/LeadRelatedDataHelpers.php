@@ -682,6 +682,12 @@ class LeadRelatedDataHelpers
 
         }
 
+        //* If the primary person is empty, get the first person in the record
+        if (empty($primary_person)) {
+            //* get the first person from $people array
+            return $people[0];
+        }
+
         return $primary_person;
     }
     
