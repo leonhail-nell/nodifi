@@ -2073,10 +2073,10 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "12-39",
+        "field_id" => "12-39", // situation_casual_under_20_hours
         "validator" => "Laravel",
         "data" => [
-            "rule" => "string"
+            "rule" => "nullable",
         ],
     ],
     [
@@ -2085,10 +2085,22 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "12-39",
+        "field_id" => "12-39", // situation_casual_under_20_hours
         "validator" => "Laravel",
         "data" => [
-            "rule" => "nullable"
+            "rule" => "sometimes",
         ],
     ],
+    [
+        "id" => "146",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-39", // situation_casual_under_20_hours
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ]
 );

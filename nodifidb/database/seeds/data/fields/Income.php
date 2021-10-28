@@ -195,6 +195,6 @@ return array(
     [
         'id'          => '39',
         'active'      => 1,
-        'name'        => 'employment_contact_phone',
-    ],
+        'name'        => 'situation_casual_under_20_hours',
+    ]
 );
