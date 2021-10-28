@@ -30,3 +30,4 @@ class ChangeLockedrateDatatypeInt extends Migration
         });
     }
 }
+
