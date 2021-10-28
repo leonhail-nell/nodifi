@@ -635,7 +635,8 @@ return [
         'Pre-Approval',
         'Credit Check',
         'Tick n Flick',
-        'Scenario'
+        'Scenario',
+        'Price My Car'
     ],
     'loan_products' => [
         'Consumer Asset',

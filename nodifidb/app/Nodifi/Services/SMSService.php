@@ -10,18 +10,17 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 
 use App\Models\Application\Lead;
+use App\Nodifi\SMS\SendSMS;
 
 class SMSService extends Service
 {
     protected $name  = 'send-sms';
 
-    protected $apiRoute = 'sms/send';
-
     private $applicantName, $applicantPhone;
 
-    const SEND_ID = 'Nodifi';
+    const SENDER = 'Nodifi';
 
-    protected function runService()
+    public function runService()
     {
         $data = $this->data()['data'] ?? null;
 
@@ -39,10 +38,11 @@ class SMSService extends Service
                                 Please click this link to get your quote: xxxxxxxx. 
                                 OnlineLoans Team",
             'mobile_number' =>  $this->applicantPhone,
-            'sender_id'     =>  self::SEND_ID
+            'sender_id'     =>  self::SENDER
         ];
 
-        $response = $this->sendApiRequest();
+        $smsClass = new SendSMS($this->params);
+        $response = $smsClass->send();
 
         $this->responseData   = $response['data'];
         $this->responseStatus = $response['status'];
@@ -95,63 +95,5 @@ class SMSService extends Service
                 'message' => 'The member data.application-id or data.lead-id is required.'
             ];
         }
-    }
-
-
-    private function sendApiRequest()
-    {
-        $response = $this->post();
-
-        // $response = (object) [
-        //     "status" => "submitted",
-        //     "message" => "queued",
-        //     "id" => "a41e1426-92bc-4bbb-823b-dcd3366f3078"
-        // ];
-
-        if ($response->status == 'submitted') {
-
-            return [
-                'status' => 200,
-                'data' => [
-                    'message' => "Text message has been successfully sent.",
-                    'record-id' => $this->recordId,
-                    'sms-queue-id' => $response->id,
-                ],
-            ];
-
-        } else {
-
-            return [
-                'status' => 400,
-                'data' => [
-                    'message'   => 'Error. Unable to send message.',
-                    'record-id' => $this->recordId
-                ],
-            ];
-        }
-
-    }
-
-    private function post()
-    {
-        $client = new Client();
-        $url    = config('sms.url') . $this->apiRoute;
-
-        Log::debug("API Params " , array($this->params) );
-
-        $response = $client->post($url, [
-            'headers' => [
-                'cache-control' => 'no-cache',
-                'content-type' => 'application/json',
-                'apikey' =>  config('sms.api_key')
-            ],
-            'json' => $this->params,
-        ]);
-
-        $response = json_decode($response->getBody()->getContents());
-
-        Log::debug('SMS send message API response ' , array($response) );
-
-        return $response;
     }
 }
