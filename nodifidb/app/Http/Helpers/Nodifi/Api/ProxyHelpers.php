@@ -58,6 +58,8 @@ class ProxyHelpers
                         }
                     }
                     
+                    $inputs['vehicle_year'] = ($inputs['vehicle_year']) ?? 0;
+                    
                     $inputs['use_defaults'] = "No";
                     
                     return $inputs;
