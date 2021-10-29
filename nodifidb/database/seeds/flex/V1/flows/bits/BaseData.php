@@ -559,6 +559,12 @@ class BaseData
 			'slug' => 'flow-8-2',
 			'description' => "B2C flow 8 for OL short flows",
 			'config' => 'b2c/flow-8-2.json',
+		],
+		// BID v4 Flows
+		[
+			'slug' => 'b2b-consumer-asset-bid-4',
+			'description' => "B2B full application for consumer asset bid loans.",
+			'config' => 'b2b/b2b-consumer-asset-bid-4.json',
 		]
 	];
 
