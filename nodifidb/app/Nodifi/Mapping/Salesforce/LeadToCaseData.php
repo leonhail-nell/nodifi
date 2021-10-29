@@ -46,21 +46,16 @@ class LeadToCaseData extends ApplicationData
 
         ];
 
-        //get introducer
+        // * Set Introducer / Introducer Support -------------------------
+        
         $application = Application::find(self::$application['id']);
 
         if (!empty($application)) {
 
-            if (!empty($application->owner()->first())) {
-                $intoducer_username = $application->owner()->first()->username;
+            $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Case');
 
-                if ($intoducer_username != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_username, false, 'Case');
-
-                    if (is_array($introducer)) {
-                        $finalJSONList += $introducer;
-                    }
-                }
+            if (!empty($introducer)) {
+                $finalJSONList = array_merge($finalJSONList, $introducer);
             }
         }
 

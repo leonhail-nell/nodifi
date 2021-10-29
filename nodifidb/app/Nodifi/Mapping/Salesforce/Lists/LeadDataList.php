@@ -91,34 +91,20 @@ class LeadDataList
             $lead_data = $lead_data += $business;
         }
 
-        //get introducer
+        
         $id = $resources['calculations']['relationships']['application']['data']['id'];
         $application = Application::find($id);
 
+        // * Set Introducer / Introducer Support -------------------------
+
         if (!empty($application)) {
 
-            if (!empty($application->owner()->first())) {
-                $intoducer_username = $application->owner()->first()->username;
-                // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
+            $introducer = Helpers::setIntroducerAndSupport($application, 'Lead');
 
-                if ($intoducer_username != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_username);
-
-                    if (is_array($introducer)) {
-                        $lead_data += $introducer;
-                    }
-                }
+            if (!empty($introducer)) {
+                $lead_data = array_merge($lead_data, $introducer);
             }
         }
-
-
-        // //get broker support
-        // $intoducer_support_email = "adam.turk@loanmarket.com.au"; // sample email only
-        // $introducer_support = Helpers::getIntroducer($intoducer_support_email, true);
-
-        // if (is_array($introducer_support)) {
-        //     $lead_data += $introducer_support;
-        // }
 
         return $lead_data;
 
