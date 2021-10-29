@@ -199,6 +199,14 @@ class User extends Authenticatable
         return $this->hasPermission('read', $resource, $level);
     }
 
+    /**
+     * ! ATTENTION:
+     * * This is used by the following resources allAccessible method. Please be aware when updating this function.
+     * * 1. QuoteSetting
+     * * 2. UserSetting
+     *
+     * * Please search for any other uses of this function.
+     */
     public static function allAccessible($user): Collection
     {
         $records = collect([]);
