@@ -22,7 +22,7 @@ class FLEX1_6477Seeder extends Seeder
     public function run()
     {
         $this->batchPrefix = substr(md5(microtime()),rand(0,26),3); // produces random 3 character alpha/numeric string
-
+        
         $this->createGroups();
         $this->relateParentChildrenGroups();
 
@@ -30,6 +30,8 @@ class FLEX1_6477Seeder extends Seeder
         $this->createUsers();
 
         $this->addGroupsToUsers();
+
+        $this->command->info("Success. Batch prefix: ".$this->batchPrefix);
     }
 
     private function createGroups() {
