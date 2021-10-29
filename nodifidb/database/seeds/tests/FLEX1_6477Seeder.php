@@ -21,6 +21,7 @@ class FLEX1_6477Seeder extends Seeder
     public function run()
     {
         $this->createGroups();
+        $this->relateParentChildrenGroups();
 
         $this->usersClass = Resources::getClass('users');
         $this->createUsers();
@@ -36,17 +37,24 @@ class FLEX1_6477Seeder extends Seeder
             'name' => 'SF - Group 1',
             'group_type' => 'Business Group',
         ],[
-            'can_own_applications' => 1
+            'can_own_applications' => 0
         ]);
 
         $this->groups['g2'] = $groups::updateOrCreate([
             'name' => 'SF - Group 2',
             'group_type' => 'Organisation',
         ],[
-            'can_own_applications' => 1
+            'can_own_applications' => 0
         ]);
 
-        for($idx = 3; $idx <= 6; $idx++)
+        $this->groups['g3'] = $groups::updateOrCreate([
+            'name' => 'SF - Group 3',
+            'group_type' => 'Business Group',
+        ],[
+            'can_own_applications' => 0
+        ]);
+
+        for($idx = 4; $idx <= 7; $idx++)
         {
             $this->groups["g$idx"] = $groups::updateOrCreate([
                 'name' => "SF - Group $idx",
@@ -58,22 +66,34 @@ class FLEX1_6477Seeder extends Seeder
     }
 
     private function createUsers() {
-        $this->makeTenantAppManagerUser();
-        $this->makeGroupAppManagerUser();
-        $this->makeIntroducerUser();
-        $this->makeSupportUser();
-        $this->makeIntroducerSupportUser();
+
+        $this->users['u1'] = $this->makeTenantAppManagerUser();
+
+        $this->users['u2'] = $this->makeGroupAppManagerUser('sf_gam1');
+        $this->users['u3'] = $this->makeGroupAppManagerUser('sf_gam2');
+
+        $this->users['u4'] = $this->makeIntroducerUser('sf_introducer1');
+        $this->users['u7'] = $this->makeIntroducerUser('sf_introducer2');
+
+        $this->users['u6'] = $this->makeSupportUser();
+
+        $this->users['u5'] = $this->makeIntroducerSupportUser();
     }
 
     private function addGroupsToUsers() {
 
-        $this->users['u1']->groups()->syncWithoutDetaching([
+        $this->users['u2']->groups()->syncWithoutDetaching([
+            $this->groups['g1']->id,
+            $this->groups['g2']->id,
             $this->groups['g3']->id,
             $this->groups['g4']->id,
             $this->groups['g5']->id,
+            $this->groups['g6']->id,
+            $this->groups['g7']->id,
         ]);
 
-        $this->users['u2']->groups()->syncWithoutDetaching([
+        $this->users['u3']->groups()->syncWithoutDetaching([
+            $this->groups['g3']->id,
             $this->groups['g4']->id,
             $this->groups['g5']->id,
             $this->groups['g6']->id,
@@ -81,13 +101,40 @@ class FLEX1_6477Seeder extends Seeder
 
         $this->users['u4']->groups()->syncWithoutDetaching([
             $this->groups['g2']->id,
-            $this->groups['g4']->id,
+            $this->groups['g5']->id,
+            $this->groups['g6']->id,
+            $this->groups['g7']->id,
         ]);
 
         $this->users['u5']->groups()->syncWithoutDetaching([
-            $this->groups['g1']->id,
+            $this->groups['g2']->id,
+            $this->groups['g6']->id,
+        ]);
+
+        $this->users['u6']->groups()->syncWithoutDetaching([
+            $this->groups['g2']->id,
             $this->groups['g5']->id,
         ]);
+
+        $this->users['u7']->groups()->syncWithoutDetaching([
+            $this->groups['g2']->id,
+            $this->groups['g4']->id,
+            $this->groups['g5']->id,
+        ]);
+    }
+
+    private function relateParentChildrenGroups() {
+
+        $_associateParent = function($parent, $child) {
+            $this->groups[$child]->parent()->associate($this->groups[$parent])->save();
+        };
+
+        $_associateParent('g1', 'g2');
+        $_associateParent('g2', 'g3');
+        $_associateParent('g3', 'g4');
+        $_associateParent('g3', 'g5');
+        $_associateParent('g3', 'g6');
+        $_associateParent('g2', 'g7');
     }
 
     protected function makeIntroducerUser($username = 'sf_introducer') {
@@ -110,7 +157,7 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 0,
         ]);
 
-        $this->users['u2'] = $user;
+        return $user;
     }
 
     protected function makeSupportUser($username = 'sf_support') {
@@ -133,7 +180,7 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 1,
         ]);
 
-        $this->users['u4'] = $user;
+        return $user;
     }
 
     protected function makeIntroducerSupportUser($username = 'sf_introducer_support') {
@@ -156,7 +203,7 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 1,
         ]);
 
-        $this->users['u5'] = $user;
+        return $user;
     }
 
     protected function makeGroupAppManagerUser($username = 'sf_gam') {
@@ -179,14 +226,14 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 0,
         ]);
 
-        $this->users['u1'] = $user;
+        return $user;
     }
 
     protected function makeTenantAppManagerUser() {
         $user = $this->usersClass::updateOrCreate([
             'active' => 1,
-            'username' => 'sf_tenant_app_manager',
-            'email' => 'tenant_app_manager@email.com'
+            'username' => 'sf_tam',
+            'email' => 'tam@email.com'
         ], ['password' => Hash::make('s3crEt')]);
 
         $user->roles()->sync(['5-1', '2-1']);
@@ -201,7 +248,7 @@ class FLEX1_6477Seeder extends Seeder
             'attach_to_users_on_applications_updated' => 0,
         ]);
 
-        $this->users['u3'] = $user;
+        return $user;
     }
 
     protected function addUserSetting($user, $data) {
@@ -213,3 +260,39 @@ class FLEX1_6477Seeder extends Seeder
         );
     }
 }
+
+/*
+-- TEST QUERY
+select
+    u.username as 'username',
+    's3crEt' as 'password',
+    group_concat(DISTINCT r.name SEPARATOR ' | ') as 'roles',
+    group_concat(DISTINCT g.name SEPARATOR ' | ') as 'groups',
+    us.can_submit_app_own,
+    us.can_submit_app_others,
+    us.can_select_app_owner_own,
+    us.can_select_app_owner_others,
+    us.attach_to_users_on_applications_created,
+    us.attach_to_users_on_applications_updated
+from users u
+inner join role_user ru
+    on u.id = ru.user_id
+inner join roles r
+    on ru.role_id = r.id
+inner join group_user gu
+    on u.id = gu.user_id
+inner join groups g
+    on gu.group_id = g.id
+inner join user_settings us
+    on u.id = us.settingable_id
+    and us.settingable_type = 'users'
+where u.username like 'sf_%'
+group by
+    u.username,
+    us.can_submit_app_own,
+    us.can_submit_app_others,
+    us.can_select_app_owner_own,
+    us.can_select_app_owner_others,
+    us.attach_to_users_on_applications_created,
+    us.attach_to_users_on_applications_updated
+*/
