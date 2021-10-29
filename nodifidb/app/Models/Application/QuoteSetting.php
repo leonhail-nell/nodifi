@@ -188,19 +188,7 @@ class QuoteSetting extends Model
 
         if ( is_null($user) ) return $records;
 
-        if ($user->canRead('organisation', self::TYPE)) {
-            $users = $user->organisation->users->pluck('id')->toArray();
-        }
-
-        else if ($user->canRead('group', self::TYPE)) {
-
-            $groups = $user->groups()->pluck('id')->toArray();
-            $users = Resources::getClass('users')::ofGroups($groups)->pluck('id')->toArray();
-        }
-
-        else if ($user->canRead('own', self::TYPE)) {
-            $users = [$user->id];
-        }
+        $users = Resources::getClass('users')::allAccessible($user)->pluck('id')->toArray();
 
         $records = $records->merge(self::whereHas('owner', function($query) use ($users) {
             $query->whereIn('id', $users);
