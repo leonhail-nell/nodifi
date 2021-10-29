@@ -6,6 +6,8 @@ use App\Events\FlowStatus\Created;
 use App\Events\FlowStatus\Completed;
 use App\JsonApi\V1\FamAdapter;
 
+use Illuminate\Http\Request;
+
 class Adapter extends FamAdapter
 {
     protected $resourceType = 'flow-statuses';
@@ -46,7 +48,19 @@ class Adapter extends FamAdapter
             $flowStatus->highest_step = $flowStatus->current_step;
             $flowStatus->save();
         }
-
+        
+        if(request()->has('source')){
+            $source = request()->query('source');
+            $flow = $flowStatus->flow;
+            
+            if(in_array($source, $flow::SOURCE_NAMES)){
+                $flow->source_name = $source;
+            } else {
+                abort(400, "Source '$source' name not found. It m not yet set in the Flow model");
+            }
+        }
+        
+        
         if ($flowStatus->completed == 1) {
             parent::updated($flowStatus); // trigger FamUpdated
             event(new Completed($flowStatus, $flowStatus->completedEvent()));

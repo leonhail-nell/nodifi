@@ -29,13 +29,24 @@ class Flow extends FlexModel
     ];
 
     protected const FOREIGN_KEY_NAME = 'flow_id';
+    
+    /**
+     * The name of the button pressed distinguishable to the user.
+     *
+     * @var string
+     */
+    public $source_name;
+    
+    const SOURCE_NAMES = [
+        'request-a-call',
+        'apply-now'
+    ];
 
     public static function foreignKeyName()
     {
         return Flow::FOREIGN_KEY_NAME;
     }
-
-
+    
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function

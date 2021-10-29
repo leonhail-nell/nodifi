@@ -74,8 +74,20 @@ return array(
             "rule" => "nullable"
         ],
     ],
-    [
+    [   
         "id" => "7",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-3",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required_if:locked-rate,1"
+        ],
+    ],
+    [
+        "id" => "8",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",
@@ -87,7 +99,7 @@ return array(
         ],
     ],
     [
-        "id" => "8",
+        "id" => "9",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",
@@ -99,7 +111,7 @@ return array(
         ],
     ],
     [
-        "id" => "9",
+        "id" => "10",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",
@@ -111,7 +123,7 @@ return array(
         ],
     ],
     [
-        "id" => "10",
+        "id" => "11",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",
@@ -123,7 +135,7 @@ return array(
         ],
     ],
     [
-        "id" => "11",
+        "id" => "12",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",
@@ -135,7 +147,7 @@ return array(
         ],
     ],
     [
-        "id" => "12",
+        "id" => "13",
         "resource" => $resource,
         "active" => 1,
         "strict" => "1",

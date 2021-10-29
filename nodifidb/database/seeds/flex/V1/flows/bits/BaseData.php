@@ -554,6 +554,12 @@ class BaseData
 			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
 			'config' => 'b2c/b2c-commercial-individual-funding-4.json',
 		],
+		// OL Short Flows
+		[
+			'slug' => 'flow-8-2',
+			'description' => "B2C flow 8 for OL short flows",
+			'config' => 'b2c/flow-8-2.json',
+		]
 	];
 
 	public static function flows()
