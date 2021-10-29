@@ -66,6 +66,18 @@ return [
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
+				'page'           => 'resource-events',
+				'plural'         => "events",
+				'singular'       => "event",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-event-logs',
+				'plural'         => "event-logs",
+				'singular'       => "event-log",
+				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
 				'page'           => 'resource-expenses',
 				'plural'         => "expenses",
 				'singular'       => "expense",
@@ -160,6 +172,12 @@ return [
 				'plural'         => "subs",
 				'singular'       => "sub",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-themes',
+				'plural'         => 'themes',
+				'singular'       => 'theme',
+				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-users',
@@ -272,6 +290,14 @@ return [
 						'url'   => "resource-calculations"
 					],
 					[
+						'label' => "Events",
+						'url'   => "resource-events"
+					],
+					[
+						'label' => "Event Logs",
+						'url'   => "resource-event-logs"
+					],
+					[
 						'label' => "Expenses",
 						'url'   => "resource-expenses"
 					],
@@ -330,6 +356,10 @@ return [
 					[
 						'label' => "Subs",
 						'url'   => "resource-subs"
+					],
+					[
+						'label' => "Themes",
+						'url'   => "resource-themes"
 					],
 					[
 						'label' => "Users",
@@ -423,6 +453,10 @@ return [
 						'label' => "Clone Application",
 						'url'   => "service-clone",
 					],
+					[
+						'label' => "Init Flow",
+						'url'   => "service-init-flow",
+					],
 				]
 			],
 
@@ -475,6 +509,7 @@ return [
 				'no_income_reason'           => 'no_income_reasons',
 				'reporting_period'           => 'reporting_periods',
 				'same_industry'              => 'boolean',
+				'situation_casual_under_20_hours' => 'boolean'
 			],
 
 			'Leads' => [

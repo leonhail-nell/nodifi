@@ -59,7 +59,7 @@ class SalesforceDataController extends Controller
 
     public static function fetchLead($data)
     {
-        $data = self::sanitizeNames($data);
+        $data = DataHelpers::sanitizeNames($data);
 
         if(isset($data['Introducer__c'])){
             $condition = [
@@ -164,19 +164,6 @@ class SalesforceDataController extends Controller
         return null;
     }
 
-    private static function sanitizeNames($data)
-    {
-		if (Str::contains($data['FirstName'], "'")) {
-            $data['FirstName'] = str_replace("'", "\\'", $data['FirstName']);
-		}
-
-		if (Str::contains($data['LastName'], "'")) {
-            $data['LastName'] = str_replace("'", "\\'", $data['LastName']);
-		}
-
-        return $data;
-    }
-
     public static function fetchVisaSubClass($visa)
     {
 
@@ -269,6 +256,10 @@ class SalesforceDataController extends Controller
             ${$key} = $value;
         }
 
+        $suburb = DataHelpers::sanitizeNames($suburb);
+        $suburb = strtoupper($suburb);
+        $street_name = DataHelpers::sanitizeNames($street_name);
+        
         $query_input_data = [
             'Street_Number__c' => $street_number,
             'Street_Name__c' => $street_name,
@@ -292,10 +283,14 @@ class SalesforceDataController extends Controller
         foreach ($address as $key => $value) {
             ${$key} = $value;
         }
+        
+        $suburb = DataHelpers::sanitizeNames($suburb);
+        $suburb = strtoupper($suburb);
+        $street_name = DataHelpers::sanitizeNames($street_name);
 
         $conditions = [
             ($street_number!=null) ? "Street_Number__c = '$street_number'" : null,
-            ($street_name!=null) ? "Street_Name__c = '".str_replace("'","\'",$street_name)."'" : null,
+            ($street_name!=null) ? "Street_Name__c = '$street_name'" : null,
             ($street_type!=null) ? "Street_Type__c='$street_type'" : null,
             ($suburb!=null) ? "Suburb__c='$suburb'" : null,
             ($state!=null) ? "State__c='$state'" : null,

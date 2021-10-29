@@ -54,6 +54,34 @@ return [
 
 3. Create files `Schema`, `Adapter`, `Validator`, `Authorizer`. Just copy over one of the resources and update.
 
+   ### Schema
+
+   Each resource schema extends a `BaseSchema`.
+      - `formatRelationships()` - excludes, hides, or filters (by auth) a resource's relationship records
+
+   ### Adapter
+
+   Each resource adapter extends a `BaseAdapter`.
+      - `filter()` - filters an index request. Also runs query param filters.
+      - `hasMany()` - overwritten package function for update meta strategy.
+      - `guessRelation()` - overwritten package function for update meta strategy.
+
+   FAM resource adapters extends `FamAdapter`.
+      - `authFilter()` - overwritten from `BaseAdapter` for FAM resource
+
+   ### Validator
+
+   Each resource validator extends a `BaseValidator`.
+
+   ### Authorizer
+
+   Each resource authorizer extends a `BaseAuthorizer`.
+      - contains the authorization logic if a user has permissions to create/read/update/delete a resource in a request.
+      - uses the roles - permissions data. See **[here](/{{route}}/{{version}}/roles_permissions)**.
+
+   FAM resource authorizers extends `FamAuthorizer`.
+      - `hasRecordPermission()` - overwritten from `FamAuthorizer` for FAM resource
+
 > {info}
 > For more information on these, see the following:
 > - [Schemas](https://laravel-json-api.readthedocs.io/en/latest/basics/schemas/)
