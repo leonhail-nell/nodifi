@@ -33,12 +33,18 @@ class FLEX1_6477Seeder extends Seeder
 
         $groups = Resources::getClass('groups');
 
+        $_addSlug = function($group) {
+            $group->slug = $group->id + 100000;
+            $group->save();
+        };
+
         $this->groups['g1'] = $groups::updateOrCreate([
             'name' => 'SF - Group 1',
             'group_type' => 'Business Group',
         ],[
             'can_own_applications' => 0
         ]);
+        $_addSlug($this->groups['g1']);
 
         $this->groups['g2'] = $groups::updateOrCreate([
             'name' => 'SF - Group 2',
@@ -46,6 +52,7 @@ class FLEX1_6477Seeder extends Seeder
         ],[
             'can_own_applications' => 0
         ]);
+        $_addSlug($this->groups['g2']);
 
         $this->groups['g3'] = $groups::updateOrCreate([
             'name' => 'SF - Group 3',
@@ -53,6 +60,7 @@ class FLEX1_6477Seeder extends Seeder
         ],[
             'can_own_applications' => 0
         ]);
+        $_addSlug($this->groups['g3']);
 
         for($idx = 4; $idx <= 7; $idx++)
         {
@@ -62,6 +70,7 @@ class FLEX1_6477Seeder extends Seeder
             ],[
                 'can_own_applications' => 1
             ]);
+            $_addSlug($this->groups["g$idx"]);
         }
     }
 
