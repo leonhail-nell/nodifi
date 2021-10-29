@@ -74,4 +74,16 @@ return array(
             "rule" => "nullable"
         ],
     ],
+    [
+        "id" => "7",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "42-3",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required_if:locked-rate,1"
+        ],
+    ],
 );

@@ -776,6 +776,12 @@ class Application extends Model
         return $query->doesntHave('users')/* ->when($authUser, $filterUsers) */;
     }
 
+    /**
+     * ! ATTENTION:
+     * * This is used by other classes. Please be aware when updating this function.
+     *
+     * * Please search for any other uses of this function.
+     */
     public static function allAccessible($user): Collection
     {
         $records = collect([]);
