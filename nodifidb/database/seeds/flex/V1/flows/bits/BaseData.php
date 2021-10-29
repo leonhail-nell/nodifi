@@ -565,6 +565,17 @@ class BaseData
 			'slug' => 'b2b-consumer-asset-bid-4',
 			'description' => "B2B full application for consumer asset bid loans.",
 			'config' => 'b2b/b2b-consumer-asset-bid-4.json',
+		],
+		// Personal v4 Flows
+		[
+			'slug' => 'b2b-consumer-personal-bid-4',
+			'description' => "B2B full application for consumer personal bid loans.",
+			'config' => 'b2b/b2b-consumer-personal-bid-4.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-4',
+			'description' => "B2B full application for consumer personal loans.",
+			'config' => 'b2b/b2b-consumer-personal-4.json',
 		]
 	];
 
