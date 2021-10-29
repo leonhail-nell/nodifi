@@ -42,7 +42,6 @@ class UserSeeder extends Seeder
 
 			$this->addSetting($user, $data['user_settings'] ?? null);
 			$this->addRoles($user, $data['roles'] ?? []);
-			$this->addOrg($user, $data['organisation_id'] ?? null);
 			$this->addGroups($user, $data['groups'] ?? null, $data);
 
 			// Log::debug('user: '.print_r($user->toArray(), true));
@@ -66,50 +65,12 @@ class UserSeeder extends Seeder
 		$user->roles()->sync($roles);
 	}
 
-	private function addOrg($user, $org) {
-
-		if ( $org && $this->isB2C($user) ) {
-			dd([ "message" => "Cannot add org to B2C user", "email" => $user->email ]);
-		}
-
-		$org = Resources::getClass('organisations')::find($org);
-		$user->organisation()->associate($org)->save();
-	}
-
 	private function addGroups($user, $groups, $data) {
-
-		if ( $groups && $this->isB2C($user) ) {
-			dd([ "message" => "Cannot add group(s) to B2C user", "email" => $user->email ]);
-		}
 
 		if ( is_null($groups) ) {
 			$user->groups()->sync([]); return;
 		}
 
-		// * validate if group belongs to Org
-
-		$org = Resources::getClass('organisations')::find($data['organisation_id'] ?? null);
-
-		if ( is_null($org) ) return;
-
-		foreach($groups as $group) {
-
-			if ( is_null($org->groups->find($group)) ) {
-				dd([
-					"message" => "You cannot relate group to user who belongs to another organisation.",
-					"data" => [
-						"group"        => $group,
-						"user"         => $data['username'],
-						"organisation" => $data['organisation_id'],
-					]
-				]);
-			}
-		}
-
 		$user->groups()->sync($groups);
-	}
-
-	private function isB2C($user) {
-		return $user->userSetting->b2b === 0;
 	}
 }
