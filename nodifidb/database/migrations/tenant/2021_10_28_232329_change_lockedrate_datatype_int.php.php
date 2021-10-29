@@ -14,7 +14,7 @@ class ChangeLockedrateDatatypeInt extends Migration
     public function up()
     {
         Schema::table('user_settings', function(Blueprint $table) {
-            $table->unsignedSmallInteger('locked_rate')->change();
+            $table->boolean('locked_rate')->change();
         });
     }
 
