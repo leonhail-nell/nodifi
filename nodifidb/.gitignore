@@ -18,3 +18,5 @@ error_log
 /public/tenant
 phpunit.xml
 /.vscode
+/db/*
+!/db/readme.md
