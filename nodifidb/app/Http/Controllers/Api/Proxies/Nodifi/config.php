@@ -80,11 +80,6 @@ $quotes = [
         "field" => "payout_amount",
         "function" => null
     ],
-    "amount_required" => [
-        "resource" => "purchases",
-        "field" => "required_loan_amount",
-        "function" => "getSumOfPurchases"
-    ],
     "vehicle_condition" => [
         "resource" => "purchases",
         "field" => "condition",
@@ -200,7 +195,15 @@ $quotes = [
         "resource" => "people",
         "field" => "previous_bankrupt",
         "function" => null
-    ]
+    ],
+    
+    // calculation
+    
+    "amount_required" => [
+        "resource" => "calculation",
+        "field" => "loan_amount",
+        "function" => null
+    ],
 
 ];
 
