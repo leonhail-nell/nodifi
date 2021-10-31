@@ -232,7 +232,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('loanmarket'),
 					'active'			=> '1',
 					'username' 			=> 'demo.broker2',
 					'email'    			=> 'demo.broker2@loanmarket.com.au',
