@@ -315,19 +315,19 @@ return [
                 "rules"     => "required",
             ],
             "asset_type" => [
-                "rules"     => "required",
+                "rules"     => "required_unless:loan_product,Consumer Unsecured",
             ],
             "sub_asset_type" => [
-                "rules"     => "required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery"
+                "rules"     => "sometimes|required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery"
             ],
             "vendor_type" => [
-                "rules"     => "required",
+                "rules"     => "required_unless:loan_product,Consumer Unsecured",
             ],
             "vehicle_condition" => [
-                "rules"     => "required",
+                "rules"     => "required_unless:loan_product,Consumer Unsecured",
             ],
             "vehicle_year" => [
-                "rules"     => "required",
+                "rules"     => "required_unless:loan_product,Consumer Unsecured",
             ],
             "residential_status" => [
                 "rules"     => "required",
