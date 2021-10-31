@@ -100,6 +100,7 @@ class EventLogController extends Controller
         $group       = $data['group'] ?? null;
 
         $ip          = $data['ip'] ?? null;
+        $group       = $data['group'] ?? null;
 
         $events = Event::where('name', $this->eventName)->first();
 
@@ -109,15 +110,22 @@ class EventLogController extends Controller
         if (!empty($group)) {
 
             $eventLogs->group()->associate($group);
+
+        } else {
+
+            if (!empty($application)) {
+
+                //applications always have a group, add it to the log.
+                $group = $application->group()->first();
+                $eventLogs->group()->associate($group);
+            }
         }
 
-        //application && group
+        //application
         if (!empty($application)) {
 
-            //applications always have a group, add it to the log.
-            $group = $application->group()->first();
-            $eventLogs->group()->associate($group);
             $eventLogs->application()->associate($application);
+
         }
         
         //user
