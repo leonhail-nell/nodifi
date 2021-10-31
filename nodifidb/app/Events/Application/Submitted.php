@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Auth;
 
 class Submitted
 {
-    public $application, $authUser, $data;
+    public $application, $user, $client, $eventName;
 
     /**
      * Create a new event instance.

@@ -7,19 +7,18 @@ use Illuminate\Support\Facades\Auth;
 class Completed
 {
 
-    public $flowStatus;
-    public $authUser;
+    public $flowStatus, $authUser, $eventName, $ip;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($flowStatus, $eventName, $ip)
+    public function __construct($flowStatus, $data)
     {
         $this->flowStatus = $flowStatus;
         $this->authUser = Auth::user();
-        $this->eventName = $eventName;
-        $this->ip = $ip;
+        $this->eventName = $data['eventName'];
+        $this->ip = $data['ip'];
     }
 }

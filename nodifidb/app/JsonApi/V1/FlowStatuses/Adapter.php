@@ -36,8 +36,11 @@ class Adapter extends FamAdapter
         }
 
         if ($flowStatus->completed == 1) {
-            $ip = request()->server('REMOTE_ADDR');
-            event(new Completed($flowStatus, $flowStatus->completedEvent(), $ip));
+            $data = [
+                'eventName' => $flowStatus->completedEvent(),
+                'ip'        => request()->server('REMOTE_ADDR')
+            ];
+            event(new Completed($flowStatus, $data));
         }else{
             event(new Created($flowStatus, $flowStatus->createdEvent()));
         }
@@ -64,8 +67,11 @@ class Adapter extends FamAdapter
         
         
         if ($flowStatus->completed == 1) {
-            $ip = request()->server('REMOTE_ADDR');
-            event(new Completed($flowStatus, $flowStatus->completedEvent(), $ip));
+            $data = [
+                'eventName' => $flowStatus->completedEvent(),
+                'ip'        => request()->server('REMOTE_ADDR')
+            ];
+            event(new Completed($flowStatus, $data));
         }
         //JOY: commenting this as old logic in getting the last step of the flow to trigger the event
         /*$application = $flowstatus->application;
