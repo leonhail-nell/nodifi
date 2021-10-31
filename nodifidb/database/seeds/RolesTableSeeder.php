@@ -126,18 +126,6 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search(self::CRUD, 'group', Resources::FAM),
                 ]),
             ],
-            [
-                'id' => '4-4',
-                'name' => 'group-app-support',
-                'active' => 1,
-                'permissions' => $this->ids([
-                    $this->permissions::search('read', 'group', ['users', 'user-settings']),
-                    $this->permissions::search('read', 'group', Resources::FAM_SYSTEM),
-                    $this->permissions::search(['create', 'read', 'update'], 'group', ['applications', 'quote-settings', 'flow-statuses', 'step-statuses']),
-                    $this->permissions::search(['create', 'read',], 'group', ['file-notes']),
-                    $this->permissions::search(self::CRUD, 'group', Resources::FAM),
-                ]),
-            ],
 
             // Can read own user. All registered users have this role.
             [
