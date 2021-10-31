@@ -27,13 +27,17 @@ class EventLogController extends Controller
             case Application::EVENTS['created']:
             case Application::EVENTS['invite']:
             case Application::EVENTS['clone']:
-            case Application::EVENTS['submitted']:
             case Application::EVENTS['template']:
             case Application::EVENTS['convert']:
             case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
 
                 $this->store([ 'application' => $event->application ]);
+                break;
+                
+            case Application::EVENTS['submitted']:
+                
+                $this->store([ 'application' => $event->application, 'user' => $event->user, 'client' => $event->client ]);
                 break;
 
             case FlowStatus::createdEvent():
@@ -90,10 +94,10 @@ class EventLogController extends Controller
 
         $eventLogs = new EventLog;
 
-        //application
+        //application && group
         if (!empty($application)) {
-
             $eventLogs->application()->associate($application);
+            $eventLogs->group_id = $application->group ? $application->group->id : null;
         }
 
         //user

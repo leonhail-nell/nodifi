@@ -24,7 +24,9 @@ class SalesforceEventSubscriber implements ShouldQueue
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
         $application = $flowStatus->application;
-
+        
+        $authUser = $event->authUser;
+        
         $tagInvite = $flow->tags()->where('name', 'invite')->exists();
         $isScenario = $application->leads()->where('form', "Scenario")->exists();
         $isTickNFlick = $application->leads()->where('form', "Tick n Flick")->exists();
@@ -63,7 +65,7 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $job->handle();
             }
 
-            event(new AppSubmitted($application));
+            event(new AppSubmitted($application, $authUser));
 
         } else {
 
