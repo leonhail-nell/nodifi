@@ -13,12 +13,13 @@ class Submitted
      *
      * @return void
      */
-    public function __construct($application, $authUser, $ip)
+    public function __construct($application, $authUser, $data)
     {
         $this->user         = $authUser;
         $this->client       = $authUser->token()->client->id;
         $this->application  = $application;
         $this->eventName    = $application::EVENTS['submitted'];
-        $this->ip           = $ip;
+        $this->ip           = $data['ip'];
+        $this->flow         = $data['flow'];
     }
 }

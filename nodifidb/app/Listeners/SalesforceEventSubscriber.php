@@ -24,7 +24,10 @@ class SalesforceEventSubscriber implements ShouldQueue
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
         $application = $flowStatus->application;
-        $ip = $event->ip;
+        $data = [
+            'ip' => $event->ip,
+            'flow' => $flow
+        ];
         
         $authUser = $event->authUser;
         
@@ -66,7 +69,7 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $job->handle();
             }
 
-            event(new AppSubmitted($application, $authUser, $ip));
+            event(new AppSubmitted($application, $authUser, $data));
 
         } else {
 

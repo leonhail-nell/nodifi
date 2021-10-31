@@ -37,7 +37,7 @@ class EventLogController extends Controller
                 
             case Application::EVENTS['submitted']:
                 
-                $this->store([ 'application' => $event->application, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
+                $this->store([ 'application' => $event->application, 'flow' => $event->flow, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
                 break;
 
             case FlowStatus::createdEvent():
