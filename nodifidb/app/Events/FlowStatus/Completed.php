@@ -15,10 +15,11 @@ class Completed
      *
      * @return void
      */
-    public function __construct($flowStatus, $eventName)
+    public function __construct($flowStatus, $eventName, $ip)
     {
         $this->flowStatus = $flowStatus;
         $this->authUser = Auth::user();
         $this->eventName = $eventName;
+        $this->ip = $ip;
     }
 }

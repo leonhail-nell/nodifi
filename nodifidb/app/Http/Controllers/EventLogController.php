@@ -37,7 +37,7 @@ class EventLogController extends Controller
                 
             case Application::EVENTS['submitted']:
                 
-                $this->store([ 'application' => $event->application, 'user' => $event->user, 'client' => $event->client ]);
+                $this->store([ 'application' => $event->application, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
                 break;
 
             case FlowStatus::createdEvent():
@@ -89,6 +89,7 @@ class EventLogController extends Controller
         $application = $data['application'] ?? null;
         $flow        = $data['flow'] ?? null;
         $user        = $data['user'] ?? null;
+        $ip          = $data['ip'] ?? null;
 
         $events = Event::where('name', $this->eventName)->first();
 
@@ -107,7 +108,7 @@ class EventLogController extends Controller
         $eventLogs->event()->associate($events);
 
         //ip address
-        $eventLogs->ip = \Request::server('REMOTE_ADDR');
+        $eventLogs->ip = (!empty($ip)) ? $ip : \Request::server('REMOTE_ADDR');
 
         //flow_id
         if (!empty($flow)) {
