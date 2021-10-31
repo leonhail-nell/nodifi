@@ -560,13 +560,12 @@ class BaseData
 			'description' => "B2C flow 8 for OL short flows",
 			'config' => 'b2c/flow-8-2.json',
 		],
-		// BID v4 Flows
+		// version 4 Flows
 		[
 			'slug' => 'b2b-consumer-asset-bid-4',
 			'description' => "B2B full application for consumer asset bid loans.",
 			'config' => 'b2b/b2b-consumer-asset-bid-4.json',
 		],
-		// Personal v4 Flows
 		[
 			'slug' => 'b2b-consumer-personal-bid-4',
 			'description' => "B2B full application for consumer personal bid loans.",
@@ -576,6 +575,16 @@ class BaseData
 			'slug' => 'b2b-consumer-personal-4',
 			'description' => "B2B full application for consumer personal loans.",
 			'config' => 'b2b/b2b-consumer-personal-4.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-4',
+			'description' => "B2B full application for consumer asset loans.",
+			'config' => 'b2b/b2b-consumer-asset-4.json',
+		],
+		[
+			'slug' => 'b2b-commercial-asset-4',
+			'description' => "B2B full application for commercial asset loans.",
+			'config' => 'b2b/b2b-commercial-asset-4.json',
 		]
 	];
 
