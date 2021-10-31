@@ -27,13 +27,17 @@ class EventLogController extends Controller
             case Application::EVENTS['created']:
             case Application::EVENTS['invite']:
             case Application::EVENTS['clone']:
-            case Application::EVENTS['submitted']:
             case Application::EVENTS['template']:
             case Application::EVENTS['convert']:
             case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
 
                 $this->store([ 'application' => $event->application ]);
+                break;
+                
+            case Application::EVENTS['submitted']:
+                
+                $this->store([ 'application' => $event->application, 'flow' => $event->flow, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
                 break;
 
             case FlowStatus::createdEvent():
@@ -85,15 +89,16 @@ class EventLogController extends Controller
         $application = $data['application'] ?? null;
         $flow        = $data['flow'] ?? null;
         $user        = $data['user'] ?? null;
+        $ip          = $data['ip'] ?? null;
 
         $events = Event::where('name', $this->eventName)->first();
 
         $eventLogs = new EventLog;
 
-        //application
+        //application && group
         if (!empty($application)) {
-
             $eventLogs->application()->associate($application);
+            $eventLogs->group_id = $application->group ? $application->group->id : null;
         }
 
         //user
@@ -103,7 +108,7 @@ class EventLogController extends Controller
         $eventLogs->event()->associate($events);
 
         //ip address
-        $eventLogs->ip = \Request::server('REMOTE_ADDR');
+        $eventLogs->ip = (!empty($ip)) ? $ip : \Request::server('REMOTE_ADDR');
 
         //flow_id
         if (!empty($flow)) {
