@@ -80,6 +80,11 @@ $quotes = [
         "field" => "payout_amount",
         "function" => null
     ],
+    "amount_required" => [
+        "resource" => "purchases",
+        "field" => "required_loan_amount",
+        "function" => "getSumOfPurchases"
+    ],
     "vehicle_condition" => [
         "resource" => "purchases",
         "field" => "condition",
@@ -195,15 +200,7 @@ $quotes = [
         "resource" => "people",
         "field" => "previous_bankrupt",
         "function" => null
-    ],
-    
-    // calculation
-    
-    "amount_required" => [
-        "resource" => "calculation",
-        "field" => "loan_amount",
-        "function" => null
-    ],
+    ]
 
 ];
 
@@ -318,19 +315,19 @@ return [
                 "rules"     => "required",
             ],
             "asset_type" => [
-                "rules"     => "required_unless:loan_product,Consumer Unsecured",
+                "rules"     => "required",
             ],
             "sub_asset_type" => [
-                "rules"     => "sometimes|required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery"
+                "rules"     => "required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery"
             ],
             "vendor_type" => [
-                "rules"     => "required_unless:loan_product,Consumer Unsecured",
+                "rules"     => "required",
             ],
             "vehicle_condition" => [
-                "rules"     => "required_unless:loan_product,Consumer Unsecured",
+                "rules"     => "required",
             ],
             "vehicle_year" => [
-                "rules"     => "required_unless:loan_product,Consumer Unsecured",
+                "rules"     => "required",
             ],
             "residential_status" => [
                 "rules"     => "required",
