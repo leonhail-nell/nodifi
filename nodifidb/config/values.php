@@ -639,6 +639,7 @@ return [
     ],
     'loan_products' => [
         'Consumer Asset',
+        'Consumer Unsecured',
         'Commercial Asset'
     ],
     'preferred_loan_terms' => [
