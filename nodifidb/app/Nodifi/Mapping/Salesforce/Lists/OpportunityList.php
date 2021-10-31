@@ -36,7 +36,6 @@ class OpportunityList
     {
         $resources = ApplicationData::$resources;
         $loans = $resources['loans'];
-        $calculations = $resources['calculations'];
         $occupancies = ($resources['occupancies']) ?? null;
         $addresses = ($resources['addresses']) ?? null;
         $application = ApplicationData::$application;
@@ -65,7 +64,7 @@ class OpportunityList
                 ],
                 "Has_Investment_Prop__c"            =>      $has_investment_prop,
                 "Has_Owner_Occupied__c"             =>      $has_owner_occupied,
-                "Required_Loan_Amount__c"           =>      $calculations['loan-amount'],
+                "Required_Loan_Amount__c"           =>      $attributes['lead-loan-amount'],
                 "Hub_Lender_Selected__c"            =>      $attributes['quoted-lender-selected'],
                 "Client_Ideal_Repayment__c"         =>      $attributes['budgeted-payment-amount'],
                 "Requested_Payment_Frequency__c"    =>      $attributes['requested-payment-frequency'],
