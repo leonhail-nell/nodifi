@@ -67,6 +67,8 @@ class SalesforceEventSubscriber implements ShouldQueue
 
             if (Config::get('app.processing_platform') == 'salesforce') {
 
+                event(new AppSubmitted($application));
+
                 $job = new FlowCompleted($application, $flow);
                 $job->handle();
 
@@ -76,7 +78,6 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $job->handle();
             }
 
-            event(new AppSubmitted($application));
 
         } else {
 
