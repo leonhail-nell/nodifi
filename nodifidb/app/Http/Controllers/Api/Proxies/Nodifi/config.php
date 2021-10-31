@@ -18,6 +18,11 @@ $quotes = [
         "field" => "quoted_term_months",
         "function" => null
     ],
+    "amount_required" => [
+        "resource" => "loan",
+        "field" => "lead_loan_amount",
+        "function" => null
+    ],
     "balloon_requested" => [
         "resource" => "loan",
         "field" => "quoted_balloon",
@@ -79,11 +84,6 @@ $quotes = [
         "resource" => "purchases",
         "field" => "payout_amount",
         "function" => null
-    ],
-    "amount_required" => [
-        "resource" => "purchases",
-        "field" => "required_loan_amount",
-        "function" => "getSumOfPurchases"
     ],
     "vehicle_condition" => [
         "resource" => "purchases",
