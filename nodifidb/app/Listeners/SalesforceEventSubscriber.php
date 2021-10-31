@@ -26,7 +26,7 @@ class SalesforceEventSubscriber implements ShouldQueue
         $flow = $flowStatus->flow;
         $application = $flowStatus->application;
 
-        $authUser = Auth::user();
+        $authUser = $event->authUser;
         $userSetting = $authUser->userSetting ?? null;
         $_abortCannotSubmit = function() { abort(403, "Forbidden. Cannot Submit Application."); };
 
@@ -37,6 +37,11 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         if ( !$canSubmitOwnApp && !$canSubmitOthersApp ) $_abortCannotSubmit();
 
+        $data = [
+            'ip' => $event->ip,
+            'flow' => $flow
+        ];
+        
         $tagInvite = $flow->tags()->where('name', 'invite')->exists();
         $isScenario = $application->leads()->where('form', "Scenario")->exists();
         $isTickNFlick = $application->leads()->where('form', "Tick n Flick")->exists();
@@ -67,7 +72,7 @@ class SalesforceEventSubscriber implements ShouldQueue
 
             if (Config::get('app.processing_platform') == 'salesforce') {
 
-                event(new AppSubmitted($application));
+                event(new AppSubmitted($application, $authUser, $data));
 
                 $job = new FlowCompleted($application, $flow);
                 $job->handle();
@@ -78,7 +83,7 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $job->handle();
             }
 
-
+           
         } else {
 
             Log::info('LISTEN sendFlowCompletedToSalesforce. Do Not Push to Salesforce. ', ['application : ' . $application->id, 'isScenario : ' . $isScenario, 'isTickNFlick : ' . $isTickNFlick]);

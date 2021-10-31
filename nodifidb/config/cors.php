@@ -1,5 +1,27 @@
 <?php
 
+// prod origins - always allow
+
+$allowedOrigins = [
+    '*.nodifi.cloud',
+    '*.nodifi.com.au',
+    '*.positivelendingsolutions.com.au',
+    '*.onlineloans.com.au',
+];
+
+// add dev/local origins when on dev envs (note: sometimes local clients connect to dev envs)
+
+if (env('APP_ENV') != "production") {
+    $allowedOrigins = array_merge($allowedOrigins, [
+        '*.localhost:3000',
+        '*.dev-nodifi.cloud',
+        '*.1nodifi.cloud',
+        '*.2nodifi.cloud',
+        '*.3nodifi.cloud',
+        '*.dev-nodifi.com.au',
+    ]);
+}
+
 return [
 
     /*
@@ -31,7 +53,7 @@ return [
     /*
      * Matches the request origin. `[*]` allows all origins. Wildcards can be used, eg `*.mydomain.com`
      */
-    'allowed_origins' => ['*'],
+    'allowed_origins' => $allowedOrigins,
 
     /*
      * Patterns that can be used with `preg_match` to match the origin.

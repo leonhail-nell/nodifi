@@ -58,6 +58,8 @@ class ProxyHelpers
                         }
                     }
                     
+                    $inputs['vehicle_year'] = ($inputs['vehicle_year']) ?? 0;
+                    
                     $inputs['use_defaults'] = "No";
                     
                     return $inputs;
@@ -474,10 +476,12 @@ class ProxyHelpers
 
     public static function getLoanProduct($loans)
     {
-        if (in_array($loans->kind->name,['Individual'])) {
+        if ($loans->kind->name == 'Individual' && $loans->personal_loan_reason != null) {
+           return 'Consumer Unsecured';
+        }elseif ($loans->kind->name == 'Individual'){
            return 'Consumer Asset';
-        }else{
-           return 'Commercial Asset';
+        } else {
+            return 'Commercial Asset';
         }
     }
 
