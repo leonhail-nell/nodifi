@@ -96,12 +96,6 @@ class SalesforceEventSubscriber implements ShouldQueue
 
     public function sendLeadCreatedToSalesforce($event)
     {
-        Log::info('Listen sendLeadCreatedToSalesforce');
-
-        // * call the event leads.submitted
-        event(new LeadSubmitted($event->lead, $event->authUser, $event->ip));
-
-        Log::info('Listen LeadSubmitted ', array($event->lead, $event->authUser->id, $event->ip));
 
         switch ($event->lead->form) {
             case 'Tick n Flick':

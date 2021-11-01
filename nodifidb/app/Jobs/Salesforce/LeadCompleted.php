@@ -194,7 +194,7 @@ class LeadCompleted implements ShouldQueue
 
         // * Set Introducer / Introducer Support -------------------------
 
-        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Lead');
+        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Lead', 'leads.created');
 
         if (!empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);

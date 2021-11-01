@@ -57,7 +57,7 @@ class LeadToLeadData extends ApplicationData
         //get introducer
         $application = Application::find(self::$application['id']);
 
-        $introducer = LeadRelatedDataHelpers::setIntroducerAndSupport($application, 'Lead');
+        $introducer = LeadRelatedDataHelpers::setIntroducerAndSupport($application, 'Lead', 'leads.created');
 
         if (!empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);

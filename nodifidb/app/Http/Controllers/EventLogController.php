@@ -59,17 +59,16 @@ class EventLogController extends Controller
 
                 break;
 
-            case Lead::EVENTS['created']:
             case Lead::EVENTS['expand']:
 
                 $lead        = $event->lead;
                 $application = $lead->application;
 
-                $this->store([ 'application' => $application ]);
+                $this->store(['application' => $application]);
 
                 break;
 
-            case Lead::EVENTS['submitted']:
+            case Lead::EVENTS['created']:
 
                 $lead        = $event->lead;
                 $application = $lead->application;

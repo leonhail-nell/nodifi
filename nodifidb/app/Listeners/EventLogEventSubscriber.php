@@ -36,7 +36,6 @@ class EventLogEventSubscriber
         $logFunction = 'App\Listeners\EventLogEventSubscriber@log';
 
         $events->listen( LeadCreated::class           , $logFunction );
-        $events->listen( LeadSubmitted::class         , $logFunction );
         $events->listen( BidGeneratedPdf::class       , $logFunction );
         $events->listen( LeadExpanded::class          , $logFunction );
         $events->listen( TriggeredService::class      , $logFunction );

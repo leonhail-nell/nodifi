@@ -106,7 +106,6 @@ class Lead extends Model
     const EVENTS = [
         'created'   => 'leads.created',
         'expand'    => 'run.expand',
-        'submitted' => 'leads.submitted'
     ];
 
     public static function foreignKeyName()
