@@ -30,7 +30,7 @@ class NodifiDBHelperCommand
             'dbPrefix'    => env('TENANT_DATABASE_PREFIX'),
             'driver'      => env('DB_CONNECTION'),
             'limit'       => env('DATABASE_EXPORT_LIMIT_SIZE') ?? 200,
-            'path'        => env('DATABASE_EXPORT_PATH') ??  storage_path().'/tenant/{domain}/database/exports',
+            'path'        => env('DATABASE_EXPORT_PATH') ??  join(DIRECTORY_SEPARATOR, [storage_path(), 'tenant', '{domain}', 'database', 'exports'] ),
             'password'    => env('DB_PASSWORD') ,
             'username'    => env('DB_USERNAME'),
             'host'        => env('DB_HOST') 
