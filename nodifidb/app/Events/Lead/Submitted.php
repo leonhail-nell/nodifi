@@ -24,7 +24,7 @@ class Submitted
         Log::info('EVENT App\Events\Lead\Submitted');
 
         Log::info('$this->lead ', array($lead));
-        Log::info('$this->authUser ', array($this->authUser));
+        Log::info('$this->authUser ', array($this->user));
         Log::info('$this->eventName ', array($this->eventName));
         Log::info('$this->ip ', array($this->ip));
 
