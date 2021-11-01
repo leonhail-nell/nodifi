@@ -73,7 +73,7 @@ class EventLogController extends Controller
                 $lead        = $event->lead;
                 $application = $lead->application;
                 
-                $this->store(['application' => $application, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
+                $this->store(['application' => $application, 'user' => $event->user, 'ip' => $event->ip]);
 
                 break;
             case User::loggedInEvent():

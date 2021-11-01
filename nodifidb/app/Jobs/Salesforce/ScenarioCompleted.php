@@ -175,7 +175,7 @@ class ScenarioCompleted implements ShouldQueue
             "Financials_Available__c"          => $lead->financials_available,
             "Partition__c"                     => self::$partition,
             "Channel__c"                       => self::$channel,
-            "RecordTypeID"                     => config('app.env') == "production" ? "0128w0000004HV2AAM" : "0122O000000sSPO"
+            "RecordTypeID"                     => "0128w0000004HV2AAM"
 
         ];
 
