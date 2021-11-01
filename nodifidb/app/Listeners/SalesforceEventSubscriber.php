@@ -30,10 +30,13 @@ class SalesforceEventSubscriber implements ShouldQueue
         $userSetting = $authUser->userSetting ?? null;
         $_abortCannotSubmit = function() { abort(403, "Forbidden. Cannot Submit Application."); };
 
-        if ( is_null($userSetting) || !$application->accessible('update') ) $_abortCannotSubmit();
+        if ( is_null($userSetting) || !$application->accessible('update', $authUser) ) $_abortCannotSubmit();
 
-        $canSubmitOwnApp    = $application->isMine() && $userSetting->can_submit_app_own === 1;
-        $canSubmitOthersApp = !$application->isMine() && $userSetting->can_submit_app_others === 1;
+        $canSubmitOwnApp    = $application->isMine($authUser) && $userSetting->can_submit_app_own === 1;
+        $canSubmitOthersApp = !$application->isMine($authUser) && $userSetting->can_submit_app_others === 1;
+
+        Log::debug('$canSubmitOwnApp ' . $canSubmitOwnApp);
+        Log::debug('$canSubmitOthersApp ' . $canSubmitOthersApp);
 
         if ( !$canSubmitOwnApp && !$canSubmitOthersApp ) $_abortCannotSubmit();
 

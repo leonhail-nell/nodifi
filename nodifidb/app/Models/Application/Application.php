@@ -675,11 +675,12 @@ class Application extends Model
         return $this->owner()->doesntExist();
     }
 
-    public function isMine() {
-        return !$this->isGuest() && $this->owner->id == Auth::user()->id;
+    public function isMine($user = null) {
+        $authUser = !is_null($user) ? $user->id : Auth::user()->id;
+        return !$this->isGuest() && $this->owner->id == $authUser;
     }
 
-    public function accessible($action)
+    public function accessible($action, $user = null)
     {
         $resource = 'applications';
 
@@ -688,7 +689,7 @@ class Application extends Model
          * 1) a guest app or
          * 2) the auth user has permission to access them
          */
-        $authUser = Auth::user();
+        $authUser = !is_null($user) ? $user : Auth::user();
 
         if ($authUser)
         {
