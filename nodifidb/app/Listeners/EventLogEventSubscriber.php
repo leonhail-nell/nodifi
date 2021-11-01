@@ -13,7 +13,6 @@ use App\Events\Calculation\Calculate as ApplicationCalculated;
 use App\Events\FlowStatus\Created as FlowStatusCreated;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
-use App\Events\Lead\Submitted as LeadSubmitted;
 use App\Events\Lead\Expand as LeadExpanded;
 use App\Events\Services\TriggeredService as TriggeredService;
 use App\Http\Controllers\EventLogController;
@@ -37,7 +36,6 @@ class EventLogEventSubscriber
         $logFunction = 'App\Listeners\EventLogEventSubscriber@log';
 
         $events->listen( LeadCreated::class           , $logFunction );
-        $events->listen( LeadSubmitted::class         , $logFunction );
         $events->listen( BidGeneratedPdf::class       , $logFunction );
         $events->listen( LeadExpanded::class          , $logFunction );
         $events->listen( TriggeredService::class      , $logFunction );
