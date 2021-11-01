@@ -585,6 +585,11 @@ class BaseData
 			'slug' => 'b2b-commercial-asset-4',
 			'description' => "B2B full application for commercial asset loans.",
 			'config' => 'b2b/b2b-commercial-asset-4.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset-4',
+			'description' => "B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2b/b2b-commercial-individual-asset-4.json',
 		]
 	];
 
