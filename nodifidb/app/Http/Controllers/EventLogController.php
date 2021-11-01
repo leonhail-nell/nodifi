@@ -69,6 +69,14 @@ class EventLogController extends Controller
 
                 break;
 
+            case Lead::EVENTS['submitted']:
+
+                $lead        = $event->lead;
+                $application = $lead->application;
+                
+                $this->store(['application' => $application, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
+
+                break;
             case User::loggedInEvent():
 
                 $this->store([ 'user' => $event, 'client' => $data['client'] ]);

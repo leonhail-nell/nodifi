@@ -122,6 +122,10 @@ class EventsTableSeeder extends Seeder
                 'id'   => 21,
                 'name' => $this->resource('groups')::EVENTS['deleted'],
             ],
+            [
+                'id'   => 22,
+                'name' => $this->resource('leads')::EVENTS['submitted'],
+            ],
         );
     }
 
