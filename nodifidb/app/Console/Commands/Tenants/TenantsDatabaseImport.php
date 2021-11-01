@@ -123,6 +123,5 @@ class TenantsDatabaseImport extends Command
         
         $nodifiHelper->executeImport($connection);
         $this->info(sprintf('Success: source %s imported to database %s', $source, $dbName));        
-
     }
 }
