@@ -12,6 +12,7 @@ use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use Illuminate\Support\Facades\Log;
 use Exception;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Models\Application\Lead;
 
 class LeadCompleted implements ShouldQueue
 {
@@ -194,7 +195,7 @@ class LeadCompleted implements ShouldQueue
 
         // * Set Introducer / Introducer Support -------------------------
 
-        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Lead', 'leads.created');
+        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Lead', Lead::EVENTS['created']);
 
         if (!empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);

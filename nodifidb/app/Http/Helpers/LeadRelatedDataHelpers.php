@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\SalesforceDataController;
 
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Models\Application\Application;
 
 class LeadRelatedDataHelpers
 {
@@ -807,7 +808,7 @@ class LeadRelatedDataHelpers
         return [$asset_type, $sub_asset_type];
     }
 
-    public static function setIntroducerAndSupport($application, $sfObject = 'Lead', $eventName = 'applications.submitted')
+    public static function setIntroducerAndSupport($application, $sfObject = 'Lead', $eventName = Application::EVENTS['submitted'])
     {
         $array = [];
         if(is_null($application)) return;

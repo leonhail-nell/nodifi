@@ -12,6 +12,7 @@ use Exception;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Controllers\SalesforceDataController;
+use App\Models\Application\Lead;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 
 use App\Nodifi\Services\SalesforceLeadToCaseService;
@@ -180,7 +181,7 @@ class ScenarioCompleted implements ShouldQueue
 
         // * Set Introducer / Introducer Support -------------------------
 
-        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Case', 'leads.created');
+        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Case', Lead::EVENTS['created']);
 
         if (!empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);
