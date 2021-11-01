@@ -4,6 +4,7 @@ use App\Nodifi\Mapping\Salesforce\ApplicationData;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Helpers\LeadRelatedDataHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\Lead;
 
 class LeadToLeadData extends ApplicationData
 {
@@ -57,7 +58,7 @@ class LeadToLeadData extends ApplicationData
         //get introducer
         $application = Application::find(self::$application['id']);
 
-        $introducer = LeadRelatedDataHelpers::setIntroducerAndSupport($application, 'Lead', 'leads.created');
+        $introducer = LeadRelatedDataHelpers::setIntroducerAndSupport($application, 'Lead', Lead::EVENTS['created']);
 
         if (!empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);
