@@ -6,6 +6,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Events\Application\Submitted as AppSubmitted;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
+use App\Events\Lead\Submitted as LeadSubmitted;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\Salesforce\FlowCompleted;
@@ -95,11 +96,18 @@ class SalesforceEventSubscriber implements ShouldQueue
 
     public function sendLeadCreatedToSalesforce($event)
     {
+        Log::info('Listen sendLeadCreatedToSalesforce');
+
+        // * call the event leads.submitted
+        event(new LeadSubmitted($event->lead, $event->authUser, $event->ip));
+
+        Log::info('Listen LeadSubmitted ', array($event->lead, $event->authUser->id, $event->ip));
+
         switch ($event->lead->form) {
             case 'Tick n Flick':
             case 'Quick Quote':
-            case 'Pre-Approval':
-            case 'Credit Check':
+            // case 'Pre-Approval':
+            // case 'Credit Check':
                 $job = new LeadCompleted($event->lead);
                 $job->handle();
                 break;
