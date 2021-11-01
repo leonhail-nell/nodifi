@@ -807,7 +807,7 @@ class LeadRelatedDataHelpers
         return [$asset_type, $sub_asset_type];
     }
 
-    public static function setIntroducerAndSupport($application, $sfObject = 'Lead')
+    public static function setIntroducerAndSupport($application, $sfObject = 'Lead', $eventName = 'applications.submitted')
     {
         $array = [];
         if(is_null($application)) return;
@@ -828,11 +828,9 @@ class LeadRelatedDataHelpers
 
             foreach ($eventLogs as $key => $event) {
 
-                if ($event->event->name == 'applications.submitted') {
+                if ($event->event->name == $eventName) {
 
                     $submitter = $event->user->username;
-
-                    // $submitter = 'NODI.056479';
 
                     if (!is_null($submitter) && ($submitter != $owner)) {
 

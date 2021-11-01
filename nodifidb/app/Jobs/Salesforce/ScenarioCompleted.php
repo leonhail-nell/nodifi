@@ -180,7 +180,7 @@ class ScenarioCompleted implements ShouldQueue
 
         // * Set Introducer / Introducer Support -------------------------
 
-        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Case');
+        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Case', 'leads.created');
 
         if (!empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);
