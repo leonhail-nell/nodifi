@@ -56,7 +56,7 @@ class TenantsDatabaseImport extends Command
         // get the correct path for domain
         $domain       = $nodifiHelper->getTenantDomain($tenantGuid);
         $path         = str_replace('{domain}', $domain, $path);
-        $fullPath     = $path . '/' . $source . '.gz';
+        $fullPath     = $path . '/' . $source . '.zip';
 
          // check env
          if (strtolower($environment) ==  'production')
@@ -81,11 +81,12 @@ class TenantsDatabaseImport extends Command
             foreach($files as $file) {
                 // lets just get those files related to backup. start from 18 to ignore datetime prefix
                 if(substr($file, 18, strlen($dbPrefix)) == $dbPrefix)
-                    array_push($backups, ['backups' => $file]);
+                    array_push($backups, ['backups' => str_replace('.zip', '', $file) ]);
             }
 
             // display the result
-            $this->table( ['List'], $backups );
+            $label = count($backups) > 0 ? 'Source list' : 'No possible source';
+            $this->table( [$label], $backups );
             return;
         }
 
@@ -100,7 +101,7 @@ class TenantsDatabaseImport extends Command
                 $files = scandir($path);
                 rsort($files);
                 $source = $files[0] ?? $source;
-                $fullPath  = $path . '/' . $source ;
+                $fullPath  = $path . DIRECTORY_SEPARATOR . $source  ;
             }
         }
 
@@ -118,10 +119,13 @@ class TenantsDatabaseImport extends Command
             'username' =>  $config['username'],
             'host'     =>  $config['host'] ,
             'database' =>  $dbName,
-            'path'     =>  $fullPath
+            'fullpath' =>  $fullPath,
+            'path'     =>  $path
         ];
         
-        $nodifiHelper->executeImport($connection);
-        $this->info(sprintf('Success: source %s imported to database %s', $source, $dbName));        
+        if(!$nodifiHelper->executeUnzipImport($connection))
+            return $this->error($nodifiHelper->getError());
+        $removeExtention = str_replace('.zip', '', $source);
+        $this->info(sprintf('Success: source %s imported to database %s', $removeExtention, $dbName));        
     }
 }

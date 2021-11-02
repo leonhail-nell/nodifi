@@ -16,7 +16,7 @@ class TenantsDatabaseExport extends Command
      *
      * @var string
      */
-    protected $signature = 'tenants:database-export {--tenants= : The tenant database guid} {--compress=true : Compress the output file using gzip}';
+    protected $signature = 'tenants:database-export {--tenants= : The tenant database guid}';
 
     /**
      * The console command description.
@@ -50,7 +50,6 @@ class TenantsDatabaseExport extends Command
         $path         = $config['path'] ;
 
         $tenantGuid   = $this->option('tenants');
-        $extension    = $this->option('compress') == 'true' ? '.gz' : '';
         $dbName       =  $dbPrefix . $tenantGuid ;
 
         // make sure it has value           
@@ -89,11 +88,13 @@ class TenantsDatabaseExport extends Command
             'username' =>  $config['username'],
             'host'     =>  $config['host'] ,
             'database' =>  $dbName,
-            'path'     =>  $path . '/' . $filename .  $extension,
-            'compress' =>  $extension
+            'path'     =>  $path ,
+            'filename' =>  $filename
         ];
         
-        $nodifiHelper->executeDump($connection);
+        if(!$nodifiHelper->executeDumpAndZip($connection))
+            return $this->error($nodifiHelper->getError());
+
         $this->comment(sprintf('Success: database %s exported to %s', $dbName, $path . '/' . $filename));
     }
 }

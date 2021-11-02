@@ -3,7 +3,7 @@ namespace App\Libraries;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Artisan;
-
+use ZipArchive;
 
 /**
  * This class is a handler for all nodifi 
@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Artisan;
 class NodifiDBHelperCommand 
 {
     private $driver = '';
+    private $errorMessage = '';
 
     public function __construct(string $driver = null)
     {
@@ -82,60 +83,119 @@ class NodifiDBHelperCommand
         }
     }
 
-
     /**
-     * Execute dump script
+     * this will jsut dump sql
      */
     public function executeDump($args = []) {
         if (strtolower($this->driver) == 'mysql') {
-            $compressCommand = '';
-
-            if(!empty($args['compress']))
-                $compressCommand = '| gzip ';
-
-            exec('export MYSQL_PWD=' . $args['password'] . '; mysqldump --user=' . $args['username'] .' --host=' . $args['host'] . ' ' . $args['database'] . ' ' . $compressCommand . '> ' . $args['path'] );
+            $dumpFile =  $args['path'] . DIRECTORY_SEPARATOR . $args['filename'] ;
+            exec('export MYSQL_PWD=' . $args['password'] . '; mysqldump --user=' . $args['username'] .' --host=' . $args['host'] . ' ' . $args['database'] . ' > ' . $dumpFile );
             return true;
         }
+
         return false;
     }
 
+    /**
+     * Check if zip php ext is installed
+     */
+    private function hasZipLibary() {
+         try {
+            $zip = new ZipArchive;
+            return true;
+        } catch(\Throwable $e) {
+            return false;
+        }
+    }
+
+
+    /**
+     * Execute dump script and zip
+     */
+    public function executeDumpAndZip($args = []) {
+        // lets check if zip archive is install and php ext-zip is enabled
+        if (!$this->hasZipLibary()) {
+            $this->errorMessage = 'php ext-zip is not installed please run composer update';
+            return false;
+        }
+
+        // execute dump
+        if (!$this->executeDump($args)) {
+            $this->errorMessage = 'Error on executing mysql dump';
+            return false;
+        }
+
+        // lets zip the dump file
+        $zip = new ZipArchive;
+        $dumpFile =  $args['path'] . DIRECTORY_SEPARATOR . $args['filename'] ;
+        $zipFile = $dumpFile . '.zip';
+        if ($zip->open($zipFile, ZipArchive::CREATE) === TRUE) {
+            $zip->addFile($dumpFile, $args['filename']);  
+            $zip->close();
+            // lers remove dump file
+            @unlink($dumpFile);
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Unzipped file and import to dataabase
+     */
+    public function executeUnzipImport($args = []) {
+        // lets check if zip archive is install and php ext-zip is enabled
+        if (!$this->hasZipLibary()) {
+            $this->errorMessage = 'php ext-zip is not installed please run composer update';
+            return false;
+        }
+
+        // lets start unzipping
+        $zip = new ZipArchive;
+
+        if ($zip->open($args['fullpath']) !== TRUE) {
+            $this->errorMessage = 'Unable to open zip file';
+            return false;
+        }
+
+        $zip->extractTo($args['path']);
+        $zip->close();
+
+        $extractedFile = str_replace('.zip', '', $args['fullpath']);
+
+        // lets execut dump
+        if(!$this->executeImport($args)) {
+            $this->errorMessage = 'Error on exporting dump file';
+            @unlink($extractedFile);
+            return false;
+        }
+
+        @unlink($extractedFile);
+        return true;
+    }
 
      /**
      * Execute import script
      */
     public function executeImport($args = []) {
         if (strtolower($this->driver) == 'mysql') {
-            $path =  $args['path'];
 
-            // lets check if its zip
-            $extension = pathinfo($args['path'], PATHINFO_EXTENSION);
-            
-            // we unzip the file
-            if ($extension == 'gz') {
-                exec('gzip -dk ' . $args['path']);
-                $path = str_replace('.gz', '', $args['path']);
-            }
-
-            // just to make sure though sql dump has drop tables already
+            // just to make sure to empty tables though sql dump has drop tables already
             DB::statement('SET foreign_key_checks=0');
             $dbTables = DB::select('SELECT TABLE_NAME as "table_name" FROM information_schema.tables WHERE table_schema = "' . $args['database'] . '"');
             foreach($dbTables as $table) {
                 DB::statement('TRUNCATE TABLE `'. $args['database'] .'`.'. $table->table_name);
             }
             
-            exec('MYSQL_PWD=' . $args['password'] . ' mysql --user=' . $args['username'] .' --host=' . $args['host'] . ' ' . $args['database'] . ' < ' .$path );
+            $extractedFile = str_replace('.zip', '', $args['fullpath']);
+            exec('MYSQL_PWD=' . $args['password'] . ' mysql --user=' . $args['username'] .' --host=' . $args['host'] . ' ' . $args['database'] . ' < ' .$extractedFile);
             
             // put back checks
             DB::statement('SET foreign_key_checks=1');
 
-            // if from zip let remove the unzip
-            if ($extension == 'gz') {
-                @unlink($path);
-            }
             return true;
         }
-        
-        
+                
         return false;
     }
 
@@ -145,7 +205,14 @@ class NodifiDBHelperCommand
      */
     public function getTenantDomain($tenantGuid) {
         $dt        = DB::connection('central')->select('select domain from domains where tenant_id = "' . $tenantGuid . '"');
-        return explode('.', $dt[0]->domain)[0];
+        return empty($dt) ? null : explode('.', $dt[0]->domain)[0];
+    }
+
+    /**
+     * just return  the error
+     */
+    public function getError() {
+        return  $this->errorMessage;
     }
 
 }
