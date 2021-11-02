@@ -5,11 +5,11 @@ namespace App\Nodifi\ValidationEngine\Validators;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 /**
- * This validator checks if aux resource has a particular related record
+ * This validator checks what kind of resource is allowed in a polymorphic relationship.
  *
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
  */
-class RelatedAuxResourcesRequiredValidator extends Validator
+class PolymorphicAllowedTypesValidator extends Validator
 {
     protected $data;
     protected $resource;

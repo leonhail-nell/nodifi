@@ -48,7 +48,7 @@ return array(
         'active' => 1,
         'strict' => '1',
         'level' => 'record',
-        'validator' => 'RelatedAuxResourcesRequired',
+        'validator' => 'PolymorphicAllowedTypes',
         'data' => [
             "related" => [
                 "relationship" => "source",
