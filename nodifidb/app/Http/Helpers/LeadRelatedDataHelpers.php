@@ -16,8 +16,8 @@ class LeadRelatedDataHelpers
 	CONST CONFIG_PATH_LINUX 	= 'resources/files/lookup';
 
     const TENANT_GROUP_MAPPING = [
-                    'nodifi' => 'NODIFI - NODI',
-                    'loanmarket' => 'LOAN MARKET - LMAF'
+                    'Nodifi' => 'NODIFI - NODI',
+                    'Loan Market' => 'LOAN MARKET - LMAF'
                 ];
     
     public static function getKindName($resource, $kindId)
@@ -831,7 +831,7 @@ class LeadRelatedDataHelpers
             if ($group->id == 1) {
 
                 $salesfcGroup = $introducer[0]->Partner__c ?? null;
-                
+
             } else {
 
                 $groupRecord = $salesforce->fetchPartnerByGroupId($group->id, self::TENANT_GROUP_MAPPING[getCurrentTenant()]);
