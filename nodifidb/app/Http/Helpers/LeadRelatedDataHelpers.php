@@ -815,15 +815,29 @@ class LeadRelatedDataHelpers
         $eventLogs = $application->eventLogs;
         $owner = $application->owner()->first()->username;
 
-        // $owner = 'NODI.056120';
+        //* get application group
+        $group = $application->group;
 
         $salesforce = new SalesforceDataController();
         $introducer = $salesforce->fetchBrokerContactById($owner);
+
+        if (!is_null($group)) {
+
+            if ($group->id == 1) {
+
+                $salesfcGroup = $introducer[0]->Partner__r->Partner_Parent__c ?? null;
+            } else {
+
+                $salesfcGroup = $salesforce->fetchPartnerByGroupId($group->id) ?? null;
+            }
+        }
+        // $owner = 'NODI.056120';
 
         $key = ($sfObject == 'Case') ? 'Introducer1__c'  : 'Introducer__c';
         $array[$key] = $introducer[0]->Id ?? null;
         $array['Referral_Partner__c'] = $introducer[0]->Partner__c ?? null;
         $array['Partner_Group__c'] = $introducer[0]->Partner__r->Partner_Parent__c ?? null;
+        $array['Nod_Group__c'] = $salesfcGroup ?? null;
 
         if (!is_null($eventLogs)) {
 
