@@ -80,12 +80,19 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('applications');
                 $relation->hasMany('groups');
                 $relation->hasMany('roles');
-                $relation->hasOne('organisation');
                 $relation->hasOne('user-setting');
                 $relation->hasMany('quote-settings');
+                // $relation->hasOne('preference', 'user-preferences');
+            });
+
+/*
+            $api->resource('user-preferences')->relationships(function ($relation) {
+                $relation->hasOne('user');
+                $relation->hasOne('active-group');
                 $relation->hasOne('organisation');
                 $relation->hasMany('event-logs');
             });
+*/
 
             $api->resource('roles')->relationships(function ($relation) {
                 $relation->hasMany('users');
@@ -100,14 +107,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('themes');
                 $relation->hasOne('organisation');
                 $relation->hasOne('active-theme', 'theme');
+                $relation->hasOne('parent', 'groups');
+                $relation->hasMany('children', 'groups');
                 $relation->hasMany('event-logs');
             });
 
             $api->resource('organisations')->relationships(function ($relation) {
                 $relation->hasMany('themes');
-                $relation->hasMany('users');
                 $relation->hasMany('groups');
-                $relation->hasOne('user-setting');
             });
 
             $api->resource('themes')->relationships(function ($relation) {

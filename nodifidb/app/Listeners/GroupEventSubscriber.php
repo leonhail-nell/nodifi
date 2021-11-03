@@ -5,10 +5,9 @@ namespace App\Listeners;
 use App\Events\Group\Created;
 
 class GroupEventSubscriber
-{   
-
+{
     public function addAutoSlug($event) {
-        $group = $event->group;
+        $group = $event->record;
         $group->slug = $group->id + 100000;
         $group->save();
     }

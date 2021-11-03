@@ -13,8 +13,6 @@ class Schema extends BaseSchema
         return $this->formatRelationships($resource, [
             'themes' => 'exclude',
             'groups' => 'exclude',
-            'users'  => 'exclude',
-            'user-setting' => array(),
         ]);
     }
 }

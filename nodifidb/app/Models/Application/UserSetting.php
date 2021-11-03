@@ -14,7 +14,13 @@ class UserSetting extends Model
         'bid',
         'b2b',
         'locked_rate',
-        'locked_discount'
+        'locked_discount',
+        'can_submit_app_own',
+        'can_submit_app_others',
+        'can_select_app_owner_own',
+        'can_select_app_owner_others',
+        'attach_to_users_on_applications_created',
+        'attach_to_users_on_applications_updated',
     ];
 
     /**
@@ -23,13 +29,19 @@ class UserSetting extends Model
      * @var array
      */
     protected $casts = [
-        'id'                               => 'integer',
-        'settingable_id'                   => 'integer',
-        'settingable_type'                 => 'string',
-        'bid'                              => 'integer',
-        'b2b'                              => 'integer',
-        'locked_rate'                      => 'float',
-        'locked_discount'                  => 'float',
+        'id'                                      => 'integer',
+        'settingable_id'                          => 'integer',
+        'settingable_type'                        => 'string',
+        'bid'                                     => 'integer',
+        'b2b'                                     => 'integer',
+        'locked_rate'                             => 'float',
+        'locked_discount'                         => 'float',
+        'can_submit_app_own'                      => 'integer',
+        'can_submit_app_others'                   => 'integer',
+        'can_select_app_owner_own'                => 'integer',
+        'can_select_app_owner_others'             => 'integer',
+        'attach_to_users_on_applications_created' => 'integer',
+        'attach_to_users_on_applications_updated' => 'integer',
     ];
 
     /**
@@ -82,26 +94,12 @@ class UserSetting extends Model
 
     public static function allAccessible($user): Collection
     {
-        $records = collect([]);
+        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
+        $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
 
-        if ( is_null($user) ) return $records;
-
-        if ($user->canRead('organisation', self::TYPE)) {
-            $users = $user->organisation->users->pluck('id')->toArray();
-        }
-
-        else if ($user->canRead('group', self::TYPE)) {
-
-            $groups = $user->groups()->pluck('id')->toArray();
-            $users = Resources::getClass('users')::ofGroups($groups)->pluck('id')->toArray();
-        }
-
-        else if ($user->canRead('own', self::TYPE)) {
-            $users = [$user->id];
-        }
-
-        $records = $records->merge(self::where('settingable_type', 'users')->where(function($query) use ($users) {
-            $query->whereIn('settingable_id', $users);
+        $userSettings = self::where('settingable_type', 'users');
+        $records = collect($userSettings->where(function($query) use ($accessibleUsers) {
+            $query->whereIn('settingable_id', $accessibleUsers);
         })->get());
 
         return $records;

@@ -6,12 +6,14 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Events\Application\Submitted as AppSubmitted;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\Lead\Created as LeadCreated;
+use App\Events\Lead\Submitted as LeadSubmitted;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\Jitterbit\JitterbitFlowCompleted;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\LeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
 use Config;
+use Illuminate\Support\Facades\Auth;
 
 class SalesforceEventSubscriber implements ShouldQueue
 {
@@ -24,12 +26,25 @@ class SalesforceEventSubscriber implements ShouldQueue
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
         $application = $flowStatus->application;
+
+        $authUser = $event->authUser;
+        $userSetting = $authUser->userSetting ?? null;
+        $_abortCannotSubmit = function() { abort(403, "Forbidden. Cannot Submit Application."); };
+
+        if ( is_null($userSetting) || !$application->accessible('update', $authUser) ) $_abortCannotSubmit();
+
+        $canSubmitOwnApp    = $application->isMine($authUser) && $userSetting->can_submit_app_own === 1;
+        $canSubmitOthersApp = !$application->isMine($authUser) && $userSetting->can_submit_app_others === 1;
+
+        Log::debug('$canSubmitOwnApp ' . $canSubmitOwnApp);
+        Log::debug('$canSubmitOthersApp ' . $canSubmitOthersApp);
+
+        if ( !$canSubmitOwnApp && !$canSubmitOthersApp ) $_abortCannotSubmit();
+
         $data = [
             'ip' => $event->ip,
             'flow' => $flow
         ];
-        
-        $authUser = $event->authUser;
         
         $tagInvite = $flow->tags()->where('name', 'invite')->exists();
         $isScenario = $application->leads()->where('form', "Scenario")->exists();
@@ -39,6 +54,7 @@ class SalesforceEventSubscriber implements ShouldQueue
         // * If the app originated from a scenario, then the b2c app will not push to sf.
         // * If the app originated from a full app, then the b2c app will not push to sf.
 
+        // - isn't the code below just -> $push = $tagInvite ? $isTickNFlick : true;
 		$push = false;
 
         if ($tagInvite) {
@@ -60,6 +76,8 @@ class SalesforceEventSubscriber implements ShouldQueue
 
             if (Config::get('app.processing_platform') == 'salesforce') {
 
+                event(new AppSubmitted($application, $authUser, $data));
+
                 $job = new FlowCompleted($application, $flow);
                 $job->handle();
 
@@ -69,22 +87,21 @@ class SalesforceEventSubscriber implements ShouldQueue
                 $job->handle();
             }
 
-            event(new AppSubmitted($application, $authUser, $data));
-
+           
         } else {
 
             Log::info('LISTEN sendFlowCompletedToSalesforce. Do Not Push to Salesforce. ', ['application : ' . $application->id, 'isScenario : ' . $isScenario, 'isTickNFlick : ' . $isTickNFlick]);
         }
-
     }
 
     public function sendLeadCreatedToSalesforce($event)
     {
+
         switch ($event->lead->form) {
             case 'Tick n Flick':
             case 'Quick Quote':
-            case 'Pre-Approval':
-            case 'Credit Check':
+            // case 'Pre-Approval':
+            // case 'Credit Check':
                 $job = new LeadCompleted($event->lead);
                 $job->handle();
                 break;

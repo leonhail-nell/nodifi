@@ -113,11 +113,6 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function organisation()
-    {
-        return $this->belongsTo();
-    }
-
     protected function userSetting()
     {
         return $this->hasOne();
@@ -127,6 +122,13 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+/*
+    protected function preference()
+    {
+        return $this->hasOne();
+    }
+*/
 
     protected function eventLogs()
     {

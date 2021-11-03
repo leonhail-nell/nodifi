@@ -2,7 +2,9 @@
 namespace App\Nodifi\Mapping\Salesforce;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Http\Helpers\LeadRelatedDataHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\Lead;
 
 class LeadToLeadData extends ApplicationData
 {
@@ -56,20 +58,10 @@ class LeadToLeadData extends ApplicationData
         //get introducer
         $application = Application::find(self::$application['id']);
 
-        if (!empty($application)) {
+        $introducer = LeadRelatedDataHelpers::setIntroducerAndSupport($application, 'Lead', Lead::EVENTS['created']);
 
-            if (!empty($application->owner()->first())) {
-                $intoducer_username = $application->owner()->first()->username;
-                // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
-
-                if ($intoducer_username != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_username);
-
-                    if (is_array($introducer)) {
-                        $finalJSONList += $introducer;
-                    }
-                }
-            }
+        if (!empty($introducer)) {
+            $finalJSONList = array_merge($finalJSONList, $introducer);
         }
 
         return json_encode($finalJSONList);

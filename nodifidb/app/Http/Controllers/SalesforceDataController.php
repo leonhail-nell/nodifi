@@ -391,6 +391,20 @@ class SalesforceDataController extends Controller
 
     }
 
+    public static function fetchPartnerByGroupId($groupId)
+    {
+        $query_input_data = array(
+            'object' => 'Partner__c',
+            'fields_list' => ['id' => 'Id', 'name' => 'Name'],
+            'conditions' => [
+                "NOD_Group_ID__c='$groupId'",
+            ],
+        );
+
+        return self::tryFetchData($query_input_data);
+    }
+
+
     public static function getPartnerFieldList()
     {
         return [

@@ -61,36 +61,34 @@ class RolesTableSeeder extends Seeder
          *
          * * 1	admin
          * * 2	all (tenant)
-         * * 3	org (organisation)
+         * * 3	org (organisation) -- REMOVED
          * * 4	group
          * * 5	registered (own/user)
          * * 6	base (all api consumers inc. guests)
          */
 
         return [
-            // For Nodifi developers only. Highest level access. Can CRUD all apps. Can CRUD all users.
+
+            // ! For Nodifi developers only. Highest level access. Can CRUD all apps. Can CRUD all users.
+
             [
                 'id' => '1-1',
                 'name' => 'admin',
                 'permissions' => $this->admin()
             ],
 
+            // * TENANT ROLES -----------------------------------------------------------------
 
-            // Can create/read all users. Can CRUD all apps.
             [
                 'id' => '2-1',
                 'name' => 'tenant-app-manager',
                 'permissions' => $this->tenant('app-manager')
             ],
-
-            // Can create/read all users. Can read all apps. Can CRU own apps
             [
                 'id' => '2-2',
                 'name' => 'tenant-app-viewer',
                 'permissions' => $this->tenant('app-viewer')
             ],
-
-            // Can CRU all users.
             [
                 'id' => '2-3',
                 'name' => 'tenant-user-manager',
@@ -98,52 +96,24 @@ class RolesTableSeeder extends Seeder
                 'permissions' => $this->tenant('users')
             ],
 
+            // * GROUP ROLES -----------------------------------------------------------------
 
-            // Can read all users. Can CRUD all apps. within his org.
-            [
-                'id' => '3-1',
-                'name' => 'org-app-manager',
-                'permissions' => $this->organisation('app-manager')
-            ],
-
-            // Can read all users. Can read all apps. within his org.
-            [
-                'id' => '3-2',
-                'name' => 'org-app-viewer',
-                'permissions' => $this->organisation('app-viewer')
-            ],
-
-            // Can CRU all users within org.
-            [
-                'id' => '3-3',
-                'name' => 'org-user-manager',
-                'active' => 0,
-                'permissions' => $this->organisation('users')
-            ],
-
-
-            // Can read all users. Can CRUD all apps. within his group
             [
                 'id' => '4-1',
                 'name' => 'group-app-manager',
                 'permissions' => $this->group('app-manager')
             ],
-
-            // Can read all users. Can read all apps. within his group
             [
                 'id' => '4-2',
                 'name' => 'group-app-viewer',
                 'permissions' => $this->group('app-viewer')
             ],
-
-            // Can CRU all users within group.
             [
                 'id' => '4-3',
                 'name' => 'group-user-manager',
                 'active' => 0,
                 'permissions' => $this->group('users')
             ],
-
             [
                 'id' => '4-4',
                 'name' => 'group-app-support',
@@ -163,21 +133,16 @@ class RolesTableSeeder extends Seeder
                 'name' => 'registered',
                 'permissions' => $this->registered()
             ],
-
-            // Can access B2B portal and features.
             [
                 'id' => '5-2',
                 'name' => 'broker',
                 'permissions' => $this->broker()
             ],
-
-            // Can access B2B portal and features.
             [
                 'id' => '5-3',
                 'name' => 'dealer',
                 'permissions' => $this->dealer()
             ],
-
 
             // Not actually a role, does not get related to users, it's just a container for default permissions that are applied to all API consumers (registered and unregistered).
 		    [
@@ -208,7 +173,7 @@ class RolesTableSeeder extends Seeder
     private function admin()
     {
         $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, [
-            'organisations', 'users',
+            'organisations', 'users', 'user-preferences',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
             'quote-settings', 'quotes', 'file-notes','groups'
         ]);
@@ -223,17 +188,7 @@ class RolesTableSeeder extends Seeder
     }
 
     private function tenant($type = '') {
-
-        $userPermissions = $this->ids($this->permissions::search('read', 'all', 'users'));
-
-        return array_merge($this->higherPermissions($type, 'all'), $userPermissions);
-    }
-
-    private function organisation($type = '') {
-
-        $userPermissions = $this->ids($this->permissions::search('read', 'organisation', 'users'));
-
-        return array_merge($this->higherPermissions($type, 'organisation'), $userPermissions);
+        return $this->higherPermissions($type, 'all');
     }
 
     private function group($type = '') {
@@ -249,6 +204,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read', 'update'], 'own', 'quote-settings'),
             $this->permissions::search(['create', 'read'], 'own', 'file-notes'),
+            $this->permissions::search(['read', 'update'], 'own', 'user-preferences'),
         ]);
 
         return $permissions;
@@ -269,7 +225,6 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search('read', 'all', Resources::FAM_REFERENCE),
             $this->permissions::search('read', 'all', Resources::FLEX),
             $this->permissions::search('read', 'guest', ['validations', 'calculations']),
-            $this->permissions::search('create', 'guest', 'users'),
             $this->permissions::search(['create', 'read', 'update'], 'guest', ['applications', 'flow-statuses', 'step-statuses']),
             $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
             $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
@@ -284,6 +239,8 @@ class RolesTableSeeder extends Seeder
         $defaultPermissions = $this->ids([
             $this->permissions::search('read', $level, ['validations', 'calculations']),
             $this->permissions::search('read', $level, Resources::FAM_SYSTEM),
+            $this->permissions::search('read', $level, 'users'),
+            $this->permissions::search(['read', 'update'], $level, 'user-preferences'),
         ]);
 
         switch ($type)

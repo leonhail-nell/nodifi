@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\EventLog;
 use App\Models\Application\Event;
 use App\Models\Flex\FlowStatus;
@@ -23,6 +24,13 @@ class EventLogController extends Controller
         $this->eventName = $eventName;
 
         switch ($eventName) {
+
+            case Group::EVENTS['created']:
+            case Group::EVENTS['updated']:
+            case Group::EVENTS['deleted']:
+
+                $this->store([ 'group' => $event->record ]);
+                break;
 
             case Application::EVENTS['created']:
             case Application::EVENTS['invite']:
@@ -51,16 +59,23 @@ class EventLogController extends Controller
 
                 break;
 
-            case Lead::EVENTS['created']:
             case Lead::EVENTS['expand']:
 
                 $lead        = $event->lead;
                 $application = $lead->application;
 
-                $this->store([ 'application' => $application ]);
+                $this->store(['application' => $application]);
 
                 break;
 
+            case Lead::EVENTS['created']:
+
+                $lead        = $event->lead;
+                $application = $lead->application;
+                
+                $this->store(['application' => $application, 'user' => $event->user, 'ip' => $event->ip]);
+
+                break;
             case User::loggedInEvent():
 
                 $this->store([ 'user' => $event, 'client' => $data['client'] ]);
@@ -89,6 +104,8 @@ class EventLogController extends Controller
         $application = $data['application'] ?? null;
         $flow        = $data['flow'] ?? null;
         $user        = $data['user'] ?? null;
+        $group       = $data['group'] ?? null;
+
         $ip          = $data['ip'] ?? null;
         $group       = $data['group'] ?? null;
 
@@ -117,7 +134,7 @@ class EventLogController extends Controller
             $eventLogs->application()->associate($application);
 
         }
-
+        
         //user
         $eventLogs->user_id = $user ? $user->id : (Auth::user()->id ?? null);
 

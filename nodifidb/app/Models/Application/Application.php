@@ -41,16 +41,16 @@ class Application extends Model
      * @var array
      */
     protected $casts = [
-        'id'=>'integer',
-        'guid'=>'string',
-        'group_id' => 'integer',
-        'owner_user_id'=>'integer',
-        'clone' => 'integer',
-        'source_application_id'=> 'integer',
-        'meta_data' => 'string',
-        'created_at'=>'datetime',
-        'updated_at'=>'datetime',
-        'archived_at' => 'datetime'
+        'id'                    => 'integer',
+        'guid'                  => 'string',
+        'group_id'              => 'integer',
+        'owner_user_id'         => 'integer',
+        'clone'                 => 'integer',
+        'source_application_id' => 'integer',
+        'meta_data'             => 'string',
+        'created_at'            => 'datetime',
+        'updated_at'            => 'datetime',
+        'archived_at'           => 'datetime'
     ];
 
     // default `type`
@@ -63,6 +63,7 @@ class Application extends Model
 
     const EVENTS = [
         'created'   => 'applications.created',
+        'updated'   => 'applications.updated',
         'invite'    => 'run.invite',
         'clone'     => 'run.clone',
         'template'  => 'run.template',
@@ -674,10 +675,13 @@ class Application extends Model
         return $this->owner()->doesntExist();
     }
 
-    public function accessible($action)
-    {
-        $accessible = false;
+    public function isMine($user = null) {
+        $authUser = !is_null($user) ? $user->id : Auth::user()->id;
+        return !$this->isGuest() && $this->owner->id == $authUser;
+    }
 
+    public function accessible($action, $user = null)
+    {
         $resource = 'applications';
 
         // an application is accesible to a user if the application is:
@@ -685,21 +689,12 @@ class Application extends Model
          * 1) a guest app or
          * 2) the auth user has permission to access them
          */
-        $authUser = Auth::user();
+        $authUser = !is_null($user) ? $user : Auth::user();
 
         if ($authUser)
         {
             if ($authUser->hasPermission($action, $resource, 'all')) {
-                $accessible = true;
-            }
-
-            if ($authUser->hasPermission($action, $resource, 'organisation')) {
-
-                $appGroup = $this->group()->first();
-
-                if ( $appGroup->organisation && ($appGroup->organisation->id === $authUser->organisation->id) ) {
-                    $accessible = true;
-                }
+                return true;
             }
 
             if ($authUser->hasPermission($action, $resource, 'group')) {
@@ -707,7 +702,7 @@ class Application extends Model
                 $appGroup = $this->group()->first();
 
                 if ( $authUser->groups()->where('id', $appGroup->id)->exists() ) {
-                    $accessible = true;
+                    return true;
                 }
             }
 
@@ -719,22 +714,21 @@ class Application extends Model
                 );
 
                 if (in_array($authUser->id, $ownerAndUsers)) {
-                    $accessible = true;
+                    return true;
                 }
             }
 
             if ($this->isGuest() && $authUser->hasPermission($action, $resource, 'guest')) {
-                $accessible = true;
+                return true;
             }
         }
         else {
             if ($this->isGuest() && Resources::hasBasePermissions($action, $resource, 'guest')) {
-                $accessible = true;
+                return true;
             }
         }
 
-
-        return $accessible;
+        return false;
     }
 
     /*
@@ -798,13 +792,7 @@ class Application extends Model
 
         $groups = [];
 
-        if ($user->canRead('organisation', self::TYPE)) {
-
-            $organisation = $user->organisation;
-            $groups = $organisation->groups->pluck('id')->toArray();
-        }
-
-        else if ($user->canRead('group', self::TYPE)) {
+        if ($user->canRead('group', self::TYPE)) {
             $groups = $user->groups->pluck('id')->toArray();
         }
 

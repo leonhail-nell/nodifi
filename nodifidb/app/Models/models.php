@@ -14,6 +14,7 @@ $resources = [
         'roles'       => ['Role', null, '15'],
         'users'       => ['User', null, '16'],
         'permissions' => ['Permission', null, '17'],
+        // 'user-preferences' => ['UserPreference', null, null],
     ],
     'App\Models\Application' => [
         'addresses'          => ['Address'         ,  null, '8'],
