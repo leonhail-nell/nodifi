@@ -54,8 +54,9 @@ class EventLogEventSubscriber
         $events->listen( ApplicationCalculated::class , $logFunction );
 
         // Groups
-        $events->listen( \App\Events\Group\Created::class, $logFunction );
-        $events->listen( \App\Events\Group\Updated::class, $logFunction );
-        $events->listen( \App\Events\Group\Deleted::class, $logFunction );
+        // temporarilly disabled. We need to fix the foreign key / COD so groups can be deleted
+        // $events->listen( \App\Events\Group\Created::class, $logFunction );
+        // $events->listen( \App\Events\Group\Updated::class, $logFunction );
+        // $events->listen( \App\Events\Group\Deleted::class, $logFunction );
     }
 }
