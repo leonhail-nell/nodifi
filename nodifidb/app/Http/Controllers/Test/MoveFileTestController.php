@@ -12,7 +12,7 @@ class MoveFileTestController extends Controller
 {
     public function index(Request $request)
     {
-        // FileExpireController::moveExpireFiles();
+        FileExpireController::moveExpireFiles();
         $tenants = tenancy()->all();
         $folders = ['bids','quote-pdf', 'application-pdf'
         ];
