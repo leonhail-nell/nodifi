@@ -825,7 +825,7 @@ class LeadRelatedDataHelpers
 
             if ($group->id == 1) {
 
-                $salesfcGroup = $introducer[0]->Partner__r->Partner_Parent__c ?? null;
+                $salesfcGroup = $introducer[0]->Partner__c ?? null;
             } else {
 
                 $groupRecord = $salesforce->fetchPartnerByGroupId($group->id);
