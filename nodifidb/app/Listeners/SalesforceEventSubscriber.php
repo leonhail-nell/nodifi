@@ -29,7 +29,12 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         $authUser = $event->authUser;
         $userSetting = $authUser->userSetting ?? null;
-        $_abortCannotSubmit = function() { abort(403, "Forbidden. Cannot Submit Application."); };
+        $_abortCannotSubmit = function() { 
+            // abort(403, "Forbidden. Cannot Submit Application."); 
+            Log::debug('Unable to submit application.');
+            return true;
+
+        };
 
         if ( is_null($userSetting) || !$application->accessible('update', $authUser) ) $_abortCannotSubmit();
 
