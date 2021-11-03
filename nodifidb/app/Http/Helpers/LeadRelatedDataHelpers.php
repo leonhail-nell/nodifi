@@ -828,7 +828,8 @@ class LeadRelatedDataHelpers
                 $salesfcGroup = $introducer[0]->Partner__r->Partner_Parent__c ?? null;
             } else {
 
-                $salesfcGroup = $salesforce->fetchPartnerByGroupId($group->id) ?? null;
+                $groupRecord = $salesforce->fetchPartnerByGroupId($group->id);
+                $salesfcGroup = $groupRecord[0]->Id ?? null;
             }
         }
         // $owner = 'NODI.056120';
