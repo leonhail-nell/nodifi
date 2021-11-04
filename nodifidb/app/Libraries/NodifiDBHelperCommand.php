@@ -52,15 +52,12 @@ class NodifiDBHelperCommand
 		$process->setTimeout($this->config['script_timeout']); 
 		$process->run();
 
-        if ($process->isSuccessful())
-		{
+        if ($process->isSuccessful()){
 			return true;
 		}
-		else
-		{
-            $this->errorMessage =  $process->getErrorOutput();
-            return false;
-		}
+
+        $this->errorMessage =  $process->getErrorOutput();
+        return false;
     }
 
     /**
@@ -136,6 +133,7 @@ class NodifiDBHelperCommand
             $zip = new ZipArchive;
             return true;
         } catch(\Throwable $e) {
+            $this->errorMessage = 'php ext-zip is not installed. Please check package dependencies';
             return false;
         }
     }
@@ -146,10 +144,9 @@ class NodifiDBHelperCommand
      */
     public function executeDumpAndZip($args = []) {
         // lets check if zip archive is install and php ext-zip is enabled
-        if (!$this->hasZipLibary()) {
-            $this->errorMessage = 'php ext-zip is not installed please run composer update';
+        if (!$this->hasZipLibary()) 
             return false;
-        }
+        
 
         // execute dump
         if (!$this->executeDump($args)) {
@@ -176,10 +173,8 @@ class NodifiDBHelperCommand
      */
     public function executeUnzipImport($args = []) {
         // lets check if zip archive is install and php ext-zip is enabled
-        if (!$this->hasZipLibary()) {
-            $this->errorMessage = 'php ext-zip is not installed. Please check package dependencies';
+        if (!$this->hasZipLibary())
             return false;
-        }
 
         // lets start unzipping
         $zip = new ZipArchive;
