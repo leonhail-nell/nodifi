@@ -61,6 +61,10 @@ class TenantsDatabaseExport extends Command
         $domain       = $nodifiHelper->getTenantDomain($tenantGuid);
         $path         = str_replace('{domain}', $domain, $path);
 
+        // check if domain is found
+        if (empty($domain)) 
+        return $this->error(sprintf('Tenat domain not found for database %s', $dbName));
+
         // lets check if the path exist
         if (!file_exists($path)) 
             return $this->error(sprintf('Directory %s does not exist', $path));

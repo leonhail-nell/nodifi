@@ -3,6 +3,7 @@ namespace App\Libraries;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Artisan;
+use Symfony\Component\Process\Process;
 use ZipArchive;
 
 /**
@@ -14,11 +15,13 @@ class NodifiDBHelperCommand
 {
     private $driver = '';
     private $errorMessage = '';
+    private $config = [];
 
     public function __construct(string $driver = null)
     {
         $this->driver = $driver ?? env('DB_CONNECTION');
     }
+
 
     /**
      * this will get the config for databse import/export
@@ -26,16 +29,38 @@ class NodifiDBHelperCommand
     public function getConfig() {
         // lets make sure to clear cache to always get env values
         Artisan::call('config:clear'); 
-        return [
-            'environment' => env('APP_ENV'),
-            'dbPrefix'    => env('TENANT_DATABASE_PREFIX'),
-            'driver'      => env('DB_CONNECTION'),
-            'limit'       => env('DATABASE_EXPORT_LIMIT_SIZE') ?? 200,
-            'path'        => env('DATABASE_EXPORT_PATH') ??  join(DIRECTORY_SEPARATOR, [storage_path(), 'tenant', '{domain}', 'database', 'exports'] ),
-            'password'    => env('DB_PASSWORD') ,
-            'username'    => env('DB_USERNAME'),
-            'host'        => env('DB_HOST') 
+        $this->config = [
+            'environment'    => env('APP_ENV'),
+            'dbPrefix'       => env('TENANT_DATABASE_PREFIX'),
+            'driver'         => env('DB_CONNECTION'),
+            'limit'          => env('DATABASE_EXPORT_LIMIT_SIZE') ?? 200,
+            'path'           => env('DATABASE_EXPORT_PATH') ??  join(DIRECTORY_SEPARATOR, [storage_path(), 'tenant', '{domain}', 'database', 'exports'] ),
+            'password'       => env('DB_PASSWORD') ,
+            'username'       => env('DB_USERNAME'),
+            'host'           => env('DB_HOST'),
+            'script_timeout' => 999999999
         ];
+
+        return $this->config ;
+    }
+
+        /**
+     * run the command
+     */
+    public function run($commanScript) {
+        $process = new Process($commanScript);
+		$process->setTimeout($this->config['script_timeout']); 
+		$process->run();
+
+        if ($process->isSuccessful())
+		{
+			return true;
+		}
+		else
+		{
+            $this->errorMessage = 'error on executing library command';
+            return false;
+		}
     }
 
     /**
@@ -89,8 +114,15 @@ class NodifiDBHelperCommand
     public function executeDump($args = []) {
         if (strtolower($this->driver) == 'mysql') {
             $dumpFile =  $args['path'] . DIRECTORY_SEPARATOR . $args['filename'] ;
-            exec('export MYSQL_PWD=' . $args['password'] . '; mysqldump --user=' . $args['username'] .' --host=' . $args['host'] . ' ' . $args['database'] . ' > ' . $dumpFile );
-            return true;
+            $command = sprintf('mysqldump --user=%s --password=%s --host=%s %s > %s',
+                escapeshellarg($args['username']),
+                escapeshellarg($args['password']),
+                escapeshellarg($args['host']),
+                escapeshellarg($args['database']),
+                escapeshellarg($dumpFile)
+            );
+            
+            return $this->run($command);
         }
 
         return false;
@@ -146,7 +178,7 @@ class NodifiDBHelperCommand
     public function executeUnzipImport($args = []) {
         // lets check if zip archive is install and php ext-zip is enabled
         if (!$this->hasZipLibary()) {
-            $this->errorMessage = 'php ext-zip is not installed please run composer update';
+            $this->errorMessage = 'php ext-zip is not installed. Please check package dependencies';
             return false;
         }
 
@@ -188,8 +220,16 @@ class NodifiDBHelperCommand
             }
             
             $extractedFile = str_replace('.zip', '', $args['fullpath']);
-            exec('MYSQL_PWD=' . $args['password'] . ' mysql --user=' . $args['username'] .' --host=' . $args['host'] . ' ' . $args['database'] . ' < ' .$extractedFile);
+            $command = sprintf('mysql --user=%s --password=%s --host=%s %s < %s',
+                escapeshellarg($args['username']),
+                escapeshellarg($args['password']),
+                escapeshellarg($args['host']),
+                escapeshellarg($args['database']),
+                escapeshellarg($extractedFile)
+            );
             
+            return $this->run($command);
+      
             // put back checks
             DB::statement('SET foreign_key_checks=1');
 
