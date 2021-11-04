@@ -274,9 +274,10 @@ class ProxyHelpers
                 break;
                 
                 case "lead_loan_amount":
-                    
-                    if($is_unbounce){
-                        $value = $resource->application->purchases()->first()->purchase_price;
+                   
+                    if(empty($value)){
+                        $purchases = $resource->application->purchases()->get();
+                        $value = self::getSumOfPurchases($purchases);
                     } else {
                         $value = $value;
                     }
