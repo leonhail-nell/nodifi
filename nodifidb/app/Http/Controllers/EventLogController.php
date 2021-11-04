@@ -107,7 +107,6 @@ class EventLogController extends Controller
         $group       = $data['group'] ?? null;
 
         $ip          = $data['ip'] ?? null;
-        $group       = $data['group'] ?? null;
 
         $events = Event::where('name', $this->eventName)->first();
 
