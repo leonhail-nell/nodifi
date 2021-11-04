@@ -816,7 +816,10 @@ class LeadRelatedDataHelpers
     public static function setIntroducerAndSupport($application, $sfObject = 'Lead', $eventName = Application::EVENTS['submitted'])
     {
         $array = [];
+
         if(is_null($application)) return;
+        if($application->isGuest()) return [];
+
         $eventLogs = $application->eventLogs;
         $owner = $application->owner()->first()->username;
 

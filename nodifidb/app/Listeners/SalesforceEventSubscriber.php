@@ -26,30 +26,30 @@ class SalesforceEventSubscriber implements ShouldQueue
         $flowStatus = $event->flowStatus;
         $flow = $flowStatus->flow;
         $application = $flowStatus->application;
+        $authUser = $event->authUser ?? null;
 
-        $authUser = $event->authUser;
-        $userSetting = $authUser->userSetting ?? null;
-        $_abortCannotSubmit = function() { 
-            // abort(403, "Forbidden. Cannot Submit Application."); 
-            Log::debug('Unable to submit application.');
-            return true;
+        // * If marketing flow, allow the guest user submitted the app
 
-        };
+        if ( !strpos($flow->slug, 'flow-') !== false) {
 
-        if ( is_null($userSetting) || !$application->accessible('update', $authUser) ) $_abortCannotSubmit();
+            $userSetting = $authUser->userSetting ?? null;
+            $_abortCannotSubmit = function () {
 
-        $canSubmitOwnApp    = $application->isMine($authUser) && $userSetting->can_submit_app_own === 1;
-        $canSubmitOthersApp = !$application->isMine($authUser) && $userSetting->can_submit_app_others === 1;
+                Log::debug('Unable to submit application.');
+                return true;
+            };
 
-        Log::debug('$canSubmitOwnApp ' . $canSubmitOwnApp);
-        Log::debug('$canSubmitOthersApp ' . $canSubmitOthersApp);
+            if (is_null($userSetting) || !$application->accessible('update', $authUser)) $_abortCannotSubmit();
 
-        if ( !$canSubmitOwnApp && !$canSubmitOthersApp ) $_abortCannotSubmit();
+            $canSubmitOwnApp    = $application->isMine($authUser) && $userSetting->can_submit_app_own === 1;
+            $canSubmitOthersApp = !$application->isMine($authUser) && $userSetting->can_submit_app_others === 1;
 
-        $data = [
-            'ip' => $event->ip,
-            'flow' => $flow
-        ];
+            Log::debug('$canSubmitOwnApp ' . $canSubmitOwnApp);
+            Log::debug('$canSubmitOthersApp ' . $canSubmitOthersApp);
+
+            if (!$canSubmitOwnApp && !$canSubmitOthersApp) $_abortCannotSubmit();
+
+        }
         
         $tagInvite = $flow->tags()->where('name', 'invite')->exists();
         $isScenario = $application->leads()->where('form', "Scenario")->exists();
@@ -81,7 +81,10 @@ class SalesforceEventSubscriber implements ShouldQueue
 
             if (Config::get('app.processing_platform') == 'salesforce') {
 
-                event(new AppSubmitted($application, $authUser, $data));
+                event(new AppSubmitted($application, $authUser, [
+                    'ip' => $event->ip,
+                    'flow' => $flow
+                ]));
 
                 $job = new FlowCompleted($application, $flow);
                 $job->handle();
