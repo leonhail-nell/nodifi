@@ -42,12 +42,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
     Route::prefix('api/v1')->group(function()
     {
-        // Auth : Login
-        Route::post('auths', 'Api\v1\UsersController@login')->name('login');
-
-        // Auth : Logout
-        Route::delete('auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
-
         // Auth : Forgot Password
         Route::prefix('password')->middleware(['auth.token','auth:api'])->group(function(){
             Route::post('forgot-password', 'Api\Auth\ForgotPasswordController@forgotPassword');
