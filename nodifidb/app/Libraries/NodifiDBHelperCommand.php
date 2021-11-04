@@ -153,7 +153,6 @@ class NodifiDBHelperCommand
 
         // execute dump
         if (!$this->executeDump($args)) {
-            $this->errorMessage = 'Error on executing mysql dump';
             return false;
         }
 
