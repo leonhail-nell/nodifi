@@ -229,7 +229,6 @@ class NodifiDBHelperCommand
             );
             
             return $this->run($command);
-      
             // put back checks
             DB::statement('SET foreign_key_checks=1');
 
