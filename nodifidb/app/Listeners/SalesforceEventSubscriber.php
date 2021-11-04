@@ -30,7 +30,11 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         // * If marketing flow, allow the guest user submitted the app
 
-        if ( !strpos($flow->slug, 'flow-') !== false) {
+        if ( strpos($flow->slug, 'flow-') !== false && $application->isGuest() ) {
+
+            Log::debug("This is a Marketing Flow with Guest User. ");
+
+        }else{
 
             $userSetting = $authUser->userSetting ?? null;
             $_abortCannotSubmit = function () {
