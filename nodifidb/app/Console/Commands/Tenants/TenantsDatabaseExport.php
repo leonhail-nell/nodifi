@@ -63,7 +63,7 @@ class TenantsDatabaseExport extends Command
 
         // check if domain is found
         if (empty($domain)) 
-        return $this->error(sprintf('Tenat domain not found for database %s', $dbName));
+        return $this->error(sprintf('Tenant domain not found for database %s', $dbName));
 
         // lets check if the path exist
         if (!file_exists($path)) 

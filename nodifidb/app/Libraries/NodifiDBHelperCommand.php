@@ -58,7 +58,7 @@ class NodifiDBHelperCommand
 		}
 		else
 		{
-            $this->errorMessage = 'error on executing library command';
+            $this->errorMessage =  $process->getErrorOutput();
             return false;
 		}
     }

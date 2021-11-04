@@ -65,6 +65,10 @@ class TenantsDatabaseImport extends Command
         // make sure it has value           
         if (empty($tenantGuid))
             return $this->error('Please specify tenant database');
+        
+            // check if domain is found
+        if (empty($domain)) 
+            return $this->error(sprintf('Tenant domain not found for database %s', $dbName));
 
          // lets chec if database exisit
         if(!$nodifiHelper->isDatabaseExist($dbName)) 
