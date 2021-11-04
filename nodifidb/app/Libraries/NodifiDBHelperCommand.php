@@ -33,12 +33,12 @@ class NodifiDBHelperCommand
             'environment'    => env('APP_ENV'),
             'dbPrefix'       => env('TENANT_DATABASE_PREFIX'),
             'driver'         => env('DB_CONNECTION'),
-            'limit'          => env('DATABASE_EXPORT_LIMIT_SIZE') ?? 200,
-            'path'           => env('DATABASE_EXPORT_PATH') ??  join(DIRECTORY_SEPARATOR, [storage_path(), 'tenant', '{domain}', 'database', 'exports'] ),
+            'limit'          => !empty(env('DATABASE_EXPORT_LIMIT_SIZE')) ? env('DATABASE_EXPORT_LIMIT_SIZE') : 200,
+            'path'           => !empty(env('DATABASE_EXPORT_PATH')) ? env('DATABASE_EXPORT_PATH') :  join(DIRECTORY_SEPARATOR, [storage_path(), 'tenant', '{domain}', 'database', 'exports'] ),
             'password'       => env('DB_PASSWORD') ,
             'username'       => env('DB_USERNAME'),
             'host'           => env('DB_HOST'),
-            'script_timeout' => env('DATABASE_EXECUTION_LIMIT') ?? 999999999
+            'script_timeout' => !empty(env('DATABASE_EXECUTION_LIMIT')) ? env('DATABASE_EXECUTION_LIMIT') : 999999999
         ];
 
         return $this->config ;
