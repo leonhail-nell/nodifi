@@ -676,7 +676,12 @@ class Application extends Model
     }
 
     public function isMine($user = null) {
-        $authUser = !is_null($user) ? $user->id : Auth::user()->id;
+
+        $authUser = null;
+
+        if(!$this->isGuest()){
+            $authUser = !is_null($user) ? $user->id : Auth::user()->id;
+        } 
         return !$this->isGuest() && $this->owner->id == $authUser;
     }
 
