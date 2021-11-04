@@ -38,7 +38,7 @@ class NodifiDBHelperCommand
             'password'       => env('DB_PASSWORD') ,
             'username'       => env('DB_USERNAME'),
             'host'           => env('DB_HOST'),
-            'script_timeout' => 999999999
+            'script_timeout' => env('DATABASE_EXECUTION_LIMIT') ?? 999999999
         ];
 
         return $this->config ;
