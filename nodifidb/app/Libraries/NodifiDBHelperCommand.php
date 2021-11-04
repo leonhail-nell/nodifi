@@ -196,7 +196,6 @@ class NodifiDBHelperCommand
 
         // lets execut dump
         if(!$this->executeImport($args)) {
-            $this->errorMessage = 'Error on exporting dump file';
             @unlink($extractedFile);
             return false;
         }
