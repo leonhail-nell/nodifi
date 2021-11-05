@@ -91,6 +91,13 @@
 								},
 								{
 									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
@@ -115,13 +122,6 @@
 											"context": "component"
 										}
 									]
-								},
-								{
-									"component": {
-										"name": "AppOwnerInfo1"
-									},
-									"subscriptions": [],
-									"settings": []
 								}
 							]
 						}
@@ -214,6 +214,13 @@
 								},
 								{
 									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
@@ -238,13 +245,6 @@
 											"context": "component"
 										}
 									]
-								},
-								{
-									"component": {
-										"name": "AppOwnerInfo1"
-									},
-									"subscriptions": [],
-									"settings": []
 								}
 							]
 						}
@@ -337,6 +337,13 @@
 								},
 								{
 									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
@@ -361,13 +368,6 @@
 											"context": "component"
 										}
 									]
-								},
-								{
-									"component": {
-										"name": "AppOwnerInfo1"
-									},
-									"subscriptions": [],
-									"settings": []
 								}
 							]
 						}
@@ -460,6 +460,13 @@
 								},
 								{
 									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
@@ -484,13 +491,6 @@
 											"context": "component"
 										}
 									]
-								},
-								{
-									"component": {
-										"name": "AppOwnerInfo1"
-									},
-									"subscriptions": [],
-									"settings": []
 								}
 							]
 						}
@@ -583,6 +583,13 @@
 								},
 								{
 									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
@@ -607,13 +614,6 @@
 											"context": "component"
 										}
 									]
-								},
-								{
-									"component": {
-										"name": "AppOwnerInfo1"
-									},
-									"subscriptions": [],
-									"settings": []
 								}
 							]
 						}
@@ -717,6 +717,13 @@
 								},
 								{
 									"component": {
+										"name": "AppOwnerInfo1"
+									},
+									"subscriptions": [],
+									"settings": []
+								},
+								{
+									"component": {
 										"name": "StepSelector1"
 									},
 									"subscriptions": [
@@ -741,13 +748,6 @@
 											"context": "component"
 										}
 									]
-								},
-								{
-									"component": {
-										"name": "AppOwnerInfo1"
-									},
-									"subscriptions": [],
-									"settings": []
 								}
 							]
 						}
