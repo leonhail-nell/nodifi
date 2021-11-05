@@ -10,13 +10,20 @@ use Carbon\Carbon;
 class FileExpireController extends Controller
 {
     
-   public static function moveExpireFiles($folders)
+   // * Add the folders here
+   private const FOLDERS = [
+       'bids',
+       'quote-pdf',
+       'application-pdf'
+   ];
+    
+   public static function moveExpireFiles()
    {
         $tenants = tenancy()->all();
 
-        Log::debug("Start moving expired files." , array('Folders' => $folders));
+        Log::debug("Start moving expired files." , array('Folders' => self::FOLDERS));
         
-        foreach ($folders as $folder) {
+        foreach (self::FOLDERS as $folder) {
             
             foreach ($tenants as $tenant) {
 
@@ -28,7 +35,7 @@ class FileExpireController extends Controller
 
                     $expireFilePath = base_path("public/tenant/".$tenant->id."/expired-files");
                     
-                    self::recurseCopy($folderPath,$expireFilePath,$folder);
+                    self::moveFiles($folderPath,$expireFilePath,$folder);
                     
                     Log::debug('Files successfully moved to '.$expireFilePath.' folder. Date: ' . Carbon::now()->format('d-m-Y'));
                 }
@@ -38,73 +45,40 @@ class FileExpireController extends Controller
         
    }
    
-   
-   public static function recurseCopy($src,$dst, $childFolder='') 
+   public static function moveFiles($src,$dst, $folder='') 
    {
         $dir = opendir($src);
         
         if(!file_exists($dst)) 
             mkdir($dst);
             
-        if ($childFolder!='') {
-            if(!file_exists($dst.'/'.$childFolder))
-                mkdir($dst.'/'.$childFolder);
+        if ($folder!='') {
+            if(!file_exists($dst.'/'.$folder))
+                mkdir($dst.'/'.$folder);
                 
             while(false !== ( $file = readdir($dir)) ) { 
                 if (( $file != '.' ) && ( $file != '..' )) { 
                     if ( is_dir($src . '/' . $file) ) { 
-                        self::recurseCopy($src . '/' . $file , $dst.'/'.$childFolder . '/' . $file); 
-                    } 
-                    else { 
-                        if(preg_match("/^.*\.(pdf)$/i", $file)){
-                            $fpath = $src.'/'.$file;
-                            $filelastmodified = filemtime($fpath);
-                            
-                            if(Carbon::parse($filelastmodified)->addSeconds((config('files.default.minutes_until_expiry')*60))->isPast()){
-                                
-                                copy($src . '/' . $file, $dst.'/'.$childFolder . '/' . $file);
-                                file_put_contents($dst.'/.htaccess',"Options -Indexes\nRewriteRule ^ *.pdf [L]");
-                                unlink($src . '/' . $file);
-                                if(self::is_dir_empty($src))
-                                    rmdir( $src );
-                            } else {
-                                if(file_exists($dst)){
-                                    if(file_exists(($dst . "/.htaccess")))
-                                        unlink($dst . "/.htaccess");
-                                    rmdir($dst);
-                                } 
-                            }
-                        }
-                        
-                    }  
+                        self::moveFiles($src . '/' . $file , $dst.'/'.$folder . '/' . $file); 
+                    }
                 } 
             }
         }else{
             while(false !== ( $file = readdir($dir)) ) { 
                 if (( $file != '.' ) && ( $file != '..' )) { 
                     if ( is_dir($src . '/' . $file) ) { 
-                        self::recurseCopy($src . '/' . $file , $dst . '/' . $file); 
-                    } 
-                    else { 
+                        self::moveFiles($src . '/' . $file , $dst . '/' . $file); 
+                    } else { 
                         if(preg_match("/^.*\.(pdf)$/i", $file)){
                             $fpath = $src.'/'.$file;
                             $filelastmodified = filemtime($fpath);
                             
                             if(Carbon::parse($filelastmodified)->addSeconds((config('files.default.minutes_until_expiry')*60))->isPast()){
-                                
-                                copy($src . '/' . $file, $dst.'/'.$childFolder . '/' . $file);
-                                file_put_contents($dst.'/.htaccess',"Options -Indexes\nRewriteRule ^ *.pdf [L]");
-                                unlink($src . '/' . $file);
+                                rename($src . '/' . $file, $dst.'/'. $file);
+                                file_put_contents($dst.'/.htaccess',"Options -Indexes\nRewriteRule ^ *.pdf [L]");  
                                 if(self::is_dir_empty($src))
                                     rmdir( $src );
-                            } else {
-                                if(file_exists($dst)){
-                                    if(file_exists(($dst . "/.htaccess")))
-                                        unlink($dst . "/.htaccess");
-                                    if(self::is_dir_empty($dst))
-                                        rmdir( $dst );
-                                } 
-                            }
+                            } 
                         }
                             
                     }  
@@ -114,7 +88,7 @@ class FileExpireController extends Controller
         
         closedir($dir); 
     }
-    
+   
     public static function is_dir_empty($dir) 
     {
         $handle = opendir($dir);
