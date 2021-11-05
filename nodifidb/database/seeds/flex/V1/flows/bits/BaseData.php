@@ -590,6 +590,48 @@ class BaseData
 			'slug' => 'b2b-commercial-individual-asset-4',
 			'description' => "B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
 			'config' => 'b2b/b2b-commercial-individual-asset-4.json',
+		],
+
+		// FLEX1-6747 (App Owner info)
+		[
+			'slug' => 'b2b-consumer-personal-5',
+			'description' => "B2B full application for consumer personal loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-consumer-personal-5.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-5',
+			'description' => "B2B full application for consumer asset loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-consumer-asset-5.json',
+		],
+		[
+			'slug' => 'b2b-commercial-asset-5',
+			'description' => "B2B full application for commercial asset loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-commercial-asset-5.json',
+		],
+		[
+			'slug' => 'b2b-commercial-funding-5',
+			'description' => "B2B full application for commercial funding loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-commercial-funding-5.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset-5',
+			'description' => "B2B full application for commercial individual asset loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-commercial-individual-asset-5.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-funding-5',
+			'description' => "B2B full application for commercial individual funding loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-commercial-individual-funding-5.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-bid-5',
+			'description' => "B2B full application for consumer asset bid loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-consumer-asset-bid-5.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid-5',
+			'description' => "B2B full application for consumer personal bid loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-consumer-personal-bid-5.json',
 		]
 	];
 
