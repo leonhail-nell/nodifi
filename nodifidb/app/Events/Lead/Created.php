@@ -18,7 +18,7 @@ class Created
     public function __construct($lead)
     {
         $this->lead = $lead;
-        $this->user = Auth::user();
+        $this->user = (!$lead->application->isGuest()) ? Auth::user() : null;
         $this->eventName = $lead::EVENTS['created'];
         $this->ip = request()->server('REMOTE_ADDR');
     }

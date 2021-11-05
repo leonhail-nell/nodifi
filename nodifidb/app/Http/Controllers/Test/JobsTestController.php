@@ -10,20 +10,16 @@ use App\Models\Application\Application;
 use App\Models\Flex\Flow; 
 
 use App\Jobs\QueueJobTest;
-use App\Jobs\MoveExpireFiles;
 use App\Jobs\Salesforce\FlowCompleted;
+
+use App\Http\Controllers\FileExpireController;
 
 class JobsTestController extends Controller
 {
     public function index(Request $request)
     {
         $resource = ucfirst($request->route('resource'));
-        
-        if($resource == "Move-expired-files"){
-            dispatch(new MoveExpireFiles());
-        } else {
-            dispatch(new QueueJobTest($resource));
-        }
+        dispatch(new QueueJobTest($resource));
     }
     
     public function salesforceFlowCompleted(Request $request)
