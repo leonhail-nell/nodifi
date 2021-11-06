@@ -4,6 +4,7 @@
 
 $allowedOrigins = [
     '*.nodifi.cloud',
+    '*.nodificloud.com',
     '*.nodifi.com.au',
     '*.positivelendingsolutions.com.au',
     '*.onlineloans.com.au',
@@ -18,6 +19,7 @@ if (env('APP_ENV') != "production") {
         '*.1nodifi.cloud',
         '*.2nodifi.cloud',
         '*.3nodifi.cloud',
+        '*.1nodificloud.com',
         '*.dev-nodifi.com.au',
     ]);
 }
