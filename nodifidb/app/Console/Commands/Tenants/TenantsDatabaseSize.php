@@ -41,7 +41,7 @@ class TenantsDatabaseSize extends Command
     {
         $nodifiHelper = new NodifiDBHelperCommand();
         $config = $nodifiHelper->getConfig();
-        $dbPrefix = $config['dbPrefix'];
+        $dbPrefix = $config['db_prefix'];
         $tenantGuid = $this->option('tenants');
 
         $dbName =  $dbPrefix . $tenantGuid;

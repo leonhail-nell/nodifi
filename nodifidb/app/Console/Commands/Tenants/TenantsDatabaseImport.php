@@ -43,7 +43,7 @@ class TenantsDatabaseImport extends Command
     {
         $nodifiHelper = new NodifiDBHelperCommand();
         $config       = $nodifiHelper->getConfig();
-        $dbPrefix     = $config['dbPrefix'];
+        $dbPrefix     = $config['db_prefix'];
         $path         = $config['path'] ;
         $environment  = $config['environment'] ;
 

@@ -45,7 +45,7 @@ class TenantsDatabaseExport extends Command
     {
         $nodifiHelper = new NodifiDBHelperCommand();
         $config       = $nodifiHelper->getConfig();
-        $dbPrefix     = $config['dbPrefix'];
+        $dbPrefix     = $config['db_prefix'];
         $limit        = $config['limit']; 
         $path         = $config['path'] ;
 

@@ -31,7 +31,7 @@ class NodifiDBHelperCommand
         Artisan::call('config:clear'); 
         $this->config = [
             'environment'    => config('nodifi-export-import.environment'),
-            'dbPrefix'       => config('nodifi-export-import.dbPrefix'),
+            'db_prefix'       => config('nodifi-export-import.db_prefix'),
             'driver'         => config('nodifi-export-import.driver'),
             'limit'          => config('nodifi-export-import.limit'),
             'path'           => config('nodifi-export-import.path'),

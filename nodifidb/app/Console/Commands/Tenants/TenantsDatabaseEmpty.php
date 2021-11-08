@@ -44,7 +44,7 @@ class TenantsDatabaseEmpty extends Command
     {
         $nodifiHelper = new NodifiDBHelperCommand();
         $config       = $nodifiHelper->getConfig();
-        $dbPrefix     = $config['dbPrefix'];
+        $dbPrefix     = $config['db_prefix'];
         $environment  = $config['environment'] ;
 
         $tenantGuid   = $this->option('tenants');
