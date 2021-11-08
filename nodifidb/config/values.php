@@ -738,8 +738,8 @@ return [
         'Site',
     ],
     'tmd_client_recommendation_reasons' => [
-        'The product is in the best interests of the client',
-        'The client specifically requested this product',
+        'Client Best Interest',
+        'Client Requested',
         'Other'
     ]
 ];
