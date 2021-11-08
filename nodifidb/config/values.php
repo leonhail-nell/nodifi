@@ -737,4 +737,9 @@ return [
         'Business Group',
         'Site',
     ],
+    'tmd_client_recommendation_reasons' => [
+        'Client Best Interest',
+        'Client Requested',
+        'Other'
+    ]
 ];
