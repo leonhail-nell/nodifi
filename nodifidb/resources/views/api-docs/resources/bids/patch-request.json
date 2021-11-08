@@ -21,7 +21,7 @@
             "referral-fee-estimate": 0.00,
             "client-found-asset": 0,
             "asset-preference-type": "Mitsubishi Trito",
-            "tmd-client-fit": "Yes",
+            "tmd-client-fit": "No",
             "tmd-client-recommendation-reason": "Other",
             "tmd-client-recommendation-reason-other": "Safe and Reliable"
         },
