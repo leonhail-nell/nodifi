@@ -41,7 +41,6 @@ class NodifiDBHelperCommand
             'script_timeout' => config('nodifi-export-import.script_timeout')
         ];
         
-        dd($this->config);
         return $this->config ;
     }
 
