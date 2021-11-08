@@ -3,7 +3,7 @@
 return [
     /*
     |--------------------------------------------------------------------------
-    | CONFIG USE MAIN FOR NODIFI EXPORT AND IMPORT COMMAND
+    | CONFIG USE MAINLY FOR NODIFI EXPORT AND IMPORT COMMAND
     |--------------------------------------------------------------------------
     |
     */
