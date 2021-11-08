@@ -4,6 +4,7 @@
 
 $allowedOrigins = [
     '*.nodifi.cloud',
+    '*.nodificloud.com',
     '*.nodifi.com.au',
     '*.positivelendingsolutions.com.au',
     '*.onlineloans.com.au',
@@ -15,9 +16,11 @@ if (env('APP_ENV') != "production") {
     $allowedOrigins = array_merge($allowedOrigins, [
         '*.localhost:3000',
         '*.dev-nodifi.cloud',
+        '*.dev-nodificloud.com',
         '*.1nodifi.cloud',
         '*.2nodifi.cloud',
         '*.3nodifi.cloud',
+        '*.1nodificloud.com',
         '*.dev-nodifi.com.au',
     ]);
 }
