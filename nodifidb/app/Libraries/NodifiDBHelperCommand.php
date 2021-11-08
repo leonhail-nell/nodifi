@@ -30,17 +30,18 @@ class NodifiDBHelperCommand
         // lets make sure to clear cache to always get env values
         Artisan::call('config:clear'); 
         $this->config = [
-            'environment'    => env('APP_ENV'),
-            'dbPrefix'       => env('TENANT_DATABASE_PREFIX'),
-            'driver'         => env('DB_CONNECTION'),
-            'limit'          => !empty(env('DATABASE_EXPORT_LIMIT_SIZE')) ? env('DATABASE_EXPORT_LIMIT_SIZE') : 200,
-            'path'           => !empty(env('DATABASE_EXPORT_PATH')) ? env('DATABASE_EXPORT_PATH') :  join(DIRECTORY_SEPARATOR, [storage_path(), 'tenant', '{domain}', 'database', 'exports'] ),
-            'password'       => env('DB_PASSWORD') ,
-            'username'       => env('DB_USERNAME'),
-            'host'           => env('DB_HOST'),
-            'script_timeout' => !empty(env('DATABASE_EXECUTION_LIMIT')) ? env('DATABASE_EXECUTION_LIMIT') : 999999999
+            'environment'    => config('nodifi-export-import.environment'),
+            'dbPrefix'       => config('nodifi-export-import.dbPrefix'),
+            'driver'         => config('nodifi-export-import.driver'),
+            'limit'          => config('nodifi-export-import.limit'),
+            'path'           => config('nodifi-export-import.path'),
+            'password'       => config('nodifi-export-import.password') ,
+            'username'       => config('nodifi-export-import.username'),
+            'host'           => config('nodifi-export-import.host'),
+            'script_timeout' => config('nodifi-export-import.script_timeout')
         ];
-
+        
+        dd($this->config);
         return $this->config ;
     }
 
