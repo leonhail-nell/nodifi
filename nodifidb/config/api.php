@@ -484,6 +484,11 @@ return [
 				'financial_institution' => 'financial_institutions',
 			],
 
+			'Bids' => [
+				'tmd_client_fit' => 'boolean',
+				'tmd_client_recommendation_reason' => 'tmd_client_recommendation_reasons'
+			],
+
 			'Calculations' => [
 				'application_type' => 'application_types',
 			],
