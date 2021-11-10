@@ -193,6 +193,29 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
+
+				// 'price my car' user (must NOT be tenant/admin. Is on same tenant as online loans leads)
+				//
+				// price my car will not require a user!
+				// Their apps need to be guest apps, so they can forward the applicant to them without requiring a login
+
+				// [
+				// 	'active'			=> '1',
+				// 	'username' 			=> 'pricemycar.user1',
+				// 	'email'    			=> 'pricemycar.user1@nodifi.com.au',
+				// 	'password' 			=> 'Sa0p|iE;w\VTu^#n/~Kk',
+				// 	'roles'				=> ['5-1'], // admin
+				// 	'user_settings'		=> [
+				// 		'bid' => 0,
+				// 		'b2b' => 1,
+				// 		'can_submit_app_own' 							=> 1,
+				// 		'can_submit_app_others' 						=> 0,
+				// 		'can_select_app_owner_own' 						=> 1,
+				// 		'can_select_app_owner_others' 					=> 0,
+				// 		'attach_to_users_on_applications_created' 		=> 0,
+				// 		'attach_to_users_on_applications_updated' 		=> 0,
+				// 	]
+				// ],
 	        );
 	    }
     }
