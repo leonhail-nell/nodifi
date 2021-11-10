@@ -7,10 +7,10 @@ use App\Nodifi\Service;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use GuzzleHttp\Client;
-use App\Events\Services\TriggeredService;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 class SocietyOneService extends Service {
 
@@ -41,21 +41,35 @@ class SocietyOneService extends Service {
 			abort(404, "SocietyOne route service not supported.");
         }
         
+        $quoteResult = json_decode($this->application->quote()->first()->results,true);
+        
         $payload = $this->preparePayload();
+        $validate = $this->getValidation($payload);
         
-        $results = $this->callAPI($payload);
+        if (!$validate->fails()) {
+            $results = $this->callAPI($payload);
+            $response = $this->formatResponse($results);
+            
+            if(!empty($response)){
+                $quoteResult['lenders'] = array_merge($quoteResult['lenders'],$response);
+            } else {
+                if(isset($quoteResult['lenders'][$this->name])){
+                    unset($quoteResult['lenders'][$this->name]);
+                }
+            }
+        } else {
+            if(isset($quoteResult['lenders'][$this->name])){
+                unset($quoteResult['lenders'][$this->name]);
+            }
+        }
         
-        dd($results);
-        
-        // $this->application->quote()->updateOrCreate(
-        //     [
-        //         'quoteable_type' => 'applications',
-        //         'quoteable_id' => $this->application->id,
-        //     ],
-        //     [ 'results' => $results ]
-        // );
-        
-        event(new TriggeredService('run.society-one'));
+        $this->application->quote()->updateOrCreate(
+            [
+                'quoteable_type' => 'applications',
+                'quoteable_id' => $this->application->id,
+            ],
+            [ 'results' => json_encode($quoteResult) ]
+        );
         
     }
     
@@ -68,14 +82,11 @@ class SocietyOneService extends Service {
         $income = ProxyHelpers::getCurrentIncome($person->incomes()->get());
         $term_in_months_employment = ProxyHelpers::getTimeInEmploymentMonths($person->incomes()->get());
         
-        
-        $this->getEnumMapping();
-        
         return [
             'loan' => [
                 'amount' => $loan->lead_loan_amount,
-                'purpose' => 'Business purpose',
-                'term' => 2,
+                'purpose' => $this->getEnumMapping($loan->personal_loan_reason, 'personal_loan_reason'),
+                'term' => $this->getEnumMapping($loan->quoted_term_months, 'quoted_term_months'),
                 'repaymentFrequency' => 'Monthly',
                 'brokerServiceFee' => $loan->requested_broker_fee
             ],
@@ -86,7 +97,7 @@ class SocietyOneService extends Service {
             ],
             
             'residential' => [
-                'residenceType' => 'Renting',//$occupancy->residential_situation,
+                'residenceType' => $this->getEnumMapping($occupancy->residential_situation, 'residential_situation'),
                 'timeAtAddressMonths' => round($term_in_months_residential),
                 'timeAtAddressYears' => round(($term_in_months_residential/12)),
             ],
@@ -97,6 +108,61 @@ class SocietyOneService extends Service {
                 'currentEmploymentTimeMonths' => round($term_in_months_employment)
             ]
         ];
+    }
+    
+    private function formatResponse($response){
+        
+        $response = json_decode($response,true);
+        
+        $rateEstimates = $this->getUnsecuredFromResponse($response['rateEstimates']);
+        
+        if(empty($rateEstimates)){
+            return null;
+        }
+        
+        $term_in_months = ($response['rateRequest']['term']*12);
+        $monthly_payment = $rateEstimates['repaymentAmount'];
+        $amount_finance = $rateEstimates['totalLoanAmount'];
+        
+        $comparison_rate = round(ProxyHelpers::RATE($term_in_months, $monthly_payment, $amount_finance, 0)*12 *100, 2);
+        
+        
+        return [
+            $this->name => [
+                'name' => 'SocietyOne',
+                'logo-class' => 'lender-logo-wisr',
+                "supporting-docs" => [
+                    "Please check with lender."
+                ],
+                "quoteable" => 'Yes',
+                "actual-payment" => [
+                    "base-rate" => 0,
+                    "customer-rate" => $rateEstimates['interestRate'],
+                    "term-in-months" => ($response['rateRequest']['term']*12),
+                    "monthly-payment" => $rateEstimates['repaymentAmount'],
+                    "commission-inc-gst" => 0,
+                    "bank-fees" => $rateEstimates['establishmentFee'],
+                    "broker-fee" => $response['rateRequest']['brokerServiceFee'],
+                    "naf" => $rateEstimates['totalLoanAmount'],
+                    "balloon" => 0,
+                    "account-fee" => 0,
+                    "comparison-rate" => $comparison_rate
+                ]
+            ]
+        ];
+        
+    }
+    
+    private function getUnsecuredFromResponse($rateEstimates){
+        
+        foreach($rateEstimates as $rateEstimate){
+            if($rateEstimate['loanType'] == "Unsecured"){
+                return $rateEstimate;
+            }    
+        }
+        
+        return null;
+        
     }
     
     private function callAPI($payload){
@@ -125,11 +191,33 @@ class SocietyOneService extends Service {
         return $response;
     }
     
-    private function getEnumMapping(){
+    private function getValidation($payload){
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\validation.php' : self::CONFIG_PATH_LINUX . '/validation.php';
+        $rules = include(base_path($path));
+        
+        $validatable_payload = [];
+        array_walk_recursive($payload, function($val, $key) use (&$validatable_payload) {
+            $validatable_payload[$key] = $val;
+        });
+        
+        return Validator::make($validatable_payload, $rules);
+    }
+    
+    private function getEnumMapping($value, $field){
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\enum.php' : self::CONFIG_PATH_LINUX . '/enum.php';
         $enum_map_list = include(base_path($path));
         
-        dd($enum_map_list);
+        $enums = $enum_map_list[$field];
+        
+        foreach ($enums as $key => $enum) {
+            if(is_array($enum)){
+                if(in_array($value,$enum)){
+                    return $key;
+                }
+            } else if($value == $enum) {
+                return $key;
+            } 
+        }
         
     }
     
