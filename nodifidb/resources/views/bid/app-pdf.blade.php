@@ -411,7 +411,7 @@
                             </tr>
                             <tr>
                                 <td class="text-gray"> Estimated Interest Rate </td>
-                                <td>{{ $pdfData['selected_product']['Estimated Interest Rate'] }}%</td>
+                                <td>{{ $pdfData['alternative']['Estimated Interest Rate'] }}%</td>
                             </tr>
                             <tr>
                                 <td class="text-gray">Required Amount </td>
@@ -431,7 +431,7 @@
                         <table class="tbl-basic-2">
                             <tr>
                                 <td class="text-blue"> Estimated Repayment </td>
-                                <td>{{ $pdfData['selected_product']['Estimated Repayment'] }} per month</td>
+                                <td>{{ $pdfData['alternative']['Estimated Repayment'] }} per month</td>
                             </tr>
                             <!-- <tr>
                                 <td class="text-blue">Total Cost Range</td>
