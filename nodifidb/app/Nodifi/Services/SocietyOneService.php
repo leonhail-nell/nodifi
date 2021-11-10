@@ -5,6 +5,7 @@ namespace App\Nodifi\Services;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Service;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Http\Helpers\Tests\CommonHelpers;
 use GuzzleHttp\Client;
 use App\Events\Services\TriggeredService;
 
@@ -16,6 +17,9 @@ class SocietyOneService extends Service {
     protected $name = 'society-one';
     private $application;
     protected $allowedActions = ['update'];
+    
+    const CONFIG_PATH_WINDOWS   = 'resources\files\lookup\SocietyOne';
+    const CONFIG_PATH_LINUX     = 'resources/files/lookup/SocietyOne';
 
     protected function runService() {
         
@@ -65,12 +69,14 @@ class SocietyOneService extends Service {
         $term_in_months_employment = ProxyHelpers::getTimeInEmploymentMonths($person->incomes()->get());
         
         
+        $this->getEnumMapping();
+        
         return [
             'loan' => [
                 'amount' => $loan->lead_loan_amount,
                 'purpose' => 'Business purpose',
                 'term' => 2,
-                'repaymentFrequency' => $loan->requested_payment_frequency,
+                'repaymentFrequency' => 'Monthly',
                 'brokerServiceFee' => $loan->requested_broker_fee
             ],
             
@@ -117,6 +123,14 @@ class SocietyOneService extends Service {
         $response = $response->getBody()->getContents();
         
         return $response;
+    }
+    
+    private function getEnumMapping(){
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\enum.php' : self::CONFIG_PATH_LINUX . '/enum.php';
+        $enum_map_list = include(base_path($path));
+        
+        dd($enum_map_list);
+        
     }
     
     
