@@ -25,8 +25,8 @@ class SocietyOneService extends Service {
         
         $response = $this->getRateEstimate();
 
-        $this->responseData   = $response['data'];
-        $this->responseStatus = $response['status'];
+        // $this->responseData   = $response['data'];
+        // $this->responseStatus = $response['status'];
         
     }
     
@@ -193,12 +193,17 @@ class SocietyOneService extends Service {
     
     private function getValidation($payload){
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\validation.php' : self::CONFIG_PATH_LINUX . '/validation.php';
-        $rules = include(base_path($path));
+        $fields = include(base_path($path));
+        $rules = [];
         
         $validatable_payload = [];
         array_walk_recursive($payload, function($val, $key) use (&$validatable_payload) {
             $validatable_payload[$key] = $val;
         });
+        
+        foreach ($fields as $fieldName => $field) {
+            $rules[$fieldName] = $field['rules'];
+        }
         
         return Validator::make($validatable_payload, $rules);
     }
