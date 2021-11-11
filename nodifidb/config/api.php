@@ -540,7 +540,8 @@ return [
 
 			'Occupancies' => [
 				'residential_situation'        => 'residential_situations',
-				'residential_category'		   => 'residential_categories'
+				'residential_category'		   => 'residential_categories',
+				'occupancy_situation'		   => 'occupancy_situations'
 			],
 
 			'People' => [

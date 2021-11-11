@@ -613,6 +613,10 @@ return [
         'Renter - Agent',
         'Renter - Private'
     ],
+    'occupancy_situations' => [ 
+        'Current',
+        'Previous'
+    ],
     'application_types' => [
         'Consumer - Individual',
         'Consumer - Individual - Non Borrowing Spouse',
