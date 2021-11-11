@@ -26,18 +26,7 @@ class SalesforceAccountProvisionService extends Service {
 
     protected function runService() {
 
-        $domain = tenant()->domains;
-        $this->tenant = explode('.', array_pop($domain))[0];
-
-        if (!in_array($this->tenant, self::allowableTenants)) {
-            abort(403, "Forbidden Access");
-        }
-
-        $user = Auth::user();
-
-        if (!$user) abort(403, "Forbidden Access");
-
-        if (!$user->canRead('all', 'users')) abort(403, "Forbidden Access");
+        if (!$this->isAuthorised()) abort(403, "Forbidden Access");
 
         $data = $this->data();
         $payload = ProxyHelpers::standardPayload($data['data']);
@@ -53,6 +42,22 @@ class SalesforceAccountProvisionService extends Service {
 
         $this->responseData = $responseData;
         $this->responseStatus = $response['status'];
+    }
+
+    private function isAuthorised() {
+
+        $user = Auth::user();
+
+        $domain = tenant()->domains;
+        $this->tenant = explode('.', array_pop($domain))[0];
+
+        if (!in_array($this->tenant, self::allowableTenants)) return false;
+
+        if (!$user) return false;
+
+        if (!$user->canRead('all', 'users')) return false;
+
+        return true;
     }
 
     private function setClassVars() {
