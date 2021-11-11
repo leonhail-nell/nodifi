@@ -8,6 +8,8 @@ use App\Models\Application\Kind;
 use App\Models\Application\Application;
 use App\Http\Helpers\DataHelpers;
 
+use Str;
+
 class ProxyHelpers
 {
 
@@ -76,6 +78,7 @@ class ProxyHelpers
                     ];
 
                     return $inputs;
+                break;
 
                 case "abn-lookups":
 
@@ -111,9 +114,18 @@ class ProxyHelpers
                         ];
                     }
 
+                    return $inputs;
+                break;
+                
+                case "salesforce-account-provision":
 
+                    $payload = $payloadData['attributes']['input'];
+                    
+                    $inputs = DataHelpers::sanitizeKeys($payload, 'camel');
 
                     return $inputs;
+                break;
+                
                 default:
                     return null;
                 break;
