@@ -14,6 +14,16 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * 
+ * Salesforce Account Provision Service
+ * 
+ * This service is setup specifically (and is strictly authoirsed) for loanmarket, plan, choice, fast tenants
+ * 
+ * It will allow anyone with read-all-users permissions to provision partners (groups) and users in Salesforce via this auth protected Nodifi endpoint
+ * 
+ */
+
 class SalesforceAccountProvisionService extends Service {
 
     use EmailData;
