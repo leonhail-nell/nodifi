@@ -42,7 +42,7 @@ class SocietyOneService extends Service {
         $this->quote_response = [
             'society-one-rate-estimate' => [
                 'name' => 'SocietyOne',
-                'logo-class' => 'lender-logo-wisr',
+                'logo-class' => 'lender-logo-society',
                 "supporting-docs" => [
                     "Please check with lender."
                 ],
