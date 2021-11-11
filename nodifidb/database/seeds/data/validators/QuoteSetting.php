@@ -1263,4 +1263,4 @@ return array(
             'rule' => 'in:1,0',
         ]
     ]
-); 
+);
