@@ -63,6 +63,7 @@ class QuoteSetting extends Model
         'credit_score_range',
         'payment_terms',
         'customer_discount_rate',
+        'template',
     ];
 
     /**
@@ -136,6 +137,7 @@ class QuoteSetting extends Model
         'credit_score_range'                  => 'string',
         'payment_terms'                       => 'string',
         'customer_discount_rate'              => 'string',
+        'template'                            => 'integer',
         'created_at'                          => 'datetime',
         'updated_at'                          => 'datetime',
     ];
