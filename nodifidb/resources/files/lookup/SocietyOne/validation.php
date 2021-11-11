@@ -1,7 +1,7 @@
 <?php 
 return[
     "amount" => [
-        "rules"     => "required|gt:5000|lt:70000",
+        "rules"     => "required|gte:5000|lte:50000",
     ],
     "purpose" => [
         "rules"     => "required",

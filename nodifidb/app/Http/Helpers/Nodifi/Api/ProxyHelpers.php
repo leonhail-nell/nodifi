@@ -648,5 +648,22 @@ class ProxyHelpers
                                             
         return $directorPartnerPeople;
     }
+    
+    public static function setLenderSettings($request_payload){
+        
+        $loan_product = $request_payload['data']['attributes']['loan_product'];
+        
+        $is_include = ($loan_product == "Consumer Unsecured") ? "Yes" : "No";
+        
+        $request_payload['data']['settings'] = [
+          'lenders' => [
+              'society-one-rate-estimate'=>[
+                  'include' => $is_include
+              ]
+          ] 
+        ];
+        
+        return $request_payload;
+    }
 
 }

@@ -10,6 +10,8 @@ use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
+use App\Nodifi\Services\SocietyOneService;
+
 use App\Events\Services\TriggeredService;
 
 class QuoteController extends NodifiApiController
@@ -34,7 +36,7 @@ class QuoteController extends NodifiApiController
 
     public function runFullApp($application)
     {
-        $result = [
+        $request_payload = [
             "data" => [
                 "type" => "app-quotes",
                 "attributes" => []
@@ -143,11 +145,13 @@ class QuoteController extends NodifiApiController
             }
             
             if(!empty($resource))
-                $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce);
+                $request_payload["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce);
 
         }
+        
+        $request_payload = ProxyHelpers::setLenderSettings($request_payload);
 
-        $this->setPostParams($result);
+        $this->setPostParams($request_payload);
 
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
         
@@ -159,14 +163,31 @@ class QuoteController extends NodifiApiController
         } 
 
         $nodResponse = $this->nodAPICall();
-        $results = json_encode($nodResponse['data']['attributes']['output']);
+        
+        if($request_payload['data']['settings']['lenders']['society-one-rate-estimate']['include'] == "Yes"){
+            $results = $nodResponse['data']['attributes']['output'];
+        
+            $soc_one_service = new SocietyOneService([
+                'record'   => $application,
+            ]);
+            
+            $socResponse = $soc_one_service->runRateEstimate();
+            
+            if($socResponse){
+                $results['lenders'] = array_merge($results['lenders'],$socResponse);
+            }
+            
+        } else {
+            $results = $nodResponse['data']['attributes']['output'];
+        }
+        
 
         $application->quote()->updateOrCreate(
             [
                 'quoteable_type' => 'applications',
                 'quoteable_id' => $application->id,
             ],
-            [ 'results' => $results ]
+            [ 'results' => json_encode($results) ]
         );
         
         event(new TriggeredService('run.quote'));

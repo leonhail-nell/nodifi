@@ -25,51 +25,59 @@ class SocietyOneService extends Service {
         
         $response = $this->getRateEstimate();
 
-        // $this->responseData   = $response['data'];
-        // $this->responseStatus = $response['status'];
+        $this->responseData   = $response['data'];
+        $this->responseStatus = $response['status'];
         
+    }
+    
+    public function runRateEstimate(){
+        return $this->getRateEstimate();
     }
     
     protected function getRateEstimate(){
         
         $data = $this->data();
+        $this->application = $data['record'];
         
-        if ($this->isQueryService()) {
-            $this->application = $data['record'];
-        }
-        else {
-			abort(404, "SocietyOne route service not supported.");
-        }
-        
-        $quoteResult = json_decode($this->application->quote()->first()->results,true);
+        $this->quote_response = [
+            'society-one-rate-estimate' => [
+                'name' => 'SocietyOne',
+                'logo-class' => 'lender-logo-wisr',
+                "supporting-docs" => [
+                    "Please check with lender."
+                ],
+                "quoteable" => 'Yes',
+                "actual-payment" => [],
+                "variables" => [
+                    "ppsr" => 0,
+                    "monthly-account-fee" => 0,
+                    "setup-risk-fee" => 0
+                ]
+            ]
+        ];
         
         $payload = $this->preparePayload();
         $validate = $this->getValidation($payload);
         
         if (!$validate->fails()) {
             $results = $this->callAPI($payload);
-            $response = $this->formatResponse($results);
             
-            if(!empty($response)){
-                $quoteResult['lenders'] = array_merge($quoteResult['lenders'],$response);
+            if(!isset($results['code'])){
+                $this->formatResponse($results);
+            
+                if(empty($this->quote_response['society-one-rate-estimate']['actual-payment'])){
+                    return false;
+                } 
             } else {
-                if(isset($quoteResult['lenders'][$this->name])){
-                    unset($quoteResult['lenders'][$this->name]);
-                }
+                $this->quote_response['society-one-rate-estimate']['quoteable'] = "No";
+                $this->quote_response['society-one-rate-estimate']['status'] = $results;
             }
+            
         } else {
-            if(isset($quoteResult['lenders'][$this->name])){
-                unset($quoteResult['lenders'][$this->name]);
-            }
+            return false;
         }
         
-        $this->application->quote()->updateOrCreate(
-            [
-                'quoteable_type' => 'applications',
-                'quoteable_id' => $this->application->id,
-            ],
-            [ 'results' => json_encode($quoteResult) ]
-        );
+        return $this->quote_response;
         
     }
     
@@ -126,29 +134,18 @@ class SocietyOneService extends Service {
         
         $comparison_rate = round(ProxyHelpers::RATE($term_in_months, $monthly_payment, $amount_finance, 0)*12 *100, 2);
         
-        
-        return [
-            $this->name => [
-                'name' => 'SocietyOne',
-                'logo-class' => 'lender-logo-wisr',
-                "supporting-docs" => [
-                    "Please check with lender."
-                ],
-                "quoteable" => 'Yes',
-                "actual-payment" => [
-                    "base-rate" => 0,
-                    "customer-rate" => $rateEstimates['interestRate'],
-                    "term-in-months" => ($response['rateRequest']['term']*12),
-                    "monthly-payment" => $rateEstimates['repaymentAmount'],
-                    "commission-inc-gst" => 0,
-                    "bank-fees" => $rateEstimates['establishmentFee'],
-                    "broker-fee" => $response['rateRequest']['brokerServiceFee'],
-                    "naf" => $rateEstimates['totalLoanAmount'],
-                    "balloon" => 0,
-                    "account-fee" => 0,
-                    "comparison-rate" => $comparison_rate
-                ]
-            ]
+        $this->quote_response['society-one-rate-estimate']['actual-payment'] = [
+            "base-rate" => 0,
+            "customer-rate" => $rateEstimates['interestRate'],
+            "term-in-months" => ($response['rateRequest']['term']*12),
+            "monthly-payment" => $rateEstimates['repaymentAmount'],
+            "commission-inc-gst" => 0,
+            "bank-fees" => $rateEstimates['establishmentFee'],
+            "broker-fee" => $response['rateRequest']['brokerServiceFee'],
+            "naf" => $rateEstimates['totalLoanAmount'],
+            "balloon" => 0,
+            "account-fee" => 0,
+            "comparison-rate" => $comparison_rate
         ];
         
     }
@@ -185,8 +182,18 @@ class SocietyOneService extends Service {
             'body' => json_encode($payload),
         ];
         
-        $response = $client->request('POST', $url, $request);
-        $response = $response->getBody()->getContents();
+        try
+		{
+	        $response = $client->request('POST', $url, $request);
+            $response = $response->getBody()->getContents();
+		}
+		catch(\Exception $exception)
+		{
+            return [
+                'code' => 500,
+                'message' => 'SocietyOne unable to run. It might be an internal error.'
+            ];
+		}
         
         return $response;
     }
