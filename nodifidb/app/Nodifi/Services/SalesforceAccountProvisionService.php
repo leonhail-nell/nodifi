@@ -7,6 +7,7 @@ use App\Http\Controllers\EmailController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Traits\EmailData;
 use App\User;
+use App\Http\Helpers\DataHelpers;
 
 use GuzzleHttp\Client;
 
@@ -25,9 +26,9 @@ class SalesforceAccountProvisionService extends Service {
 
         $user = Auth::user();
 
-        if (!$user->canRead('all', 'users')) {
-            abort(403, "Forbidden Access");
-        }
+        if (!$user) abort(403, "Forbidden Access");
+
+        if (!$user->canRead('all', 'users')) abort(403, "Forbidden Access");
 
         $data = $this->data();
         $payload = ProxyHelpers::standardPayload($data['data']);
@@ -38,7 +39,10 @@ class SalesforceAccountProvisionService extends Service {
 
         $response = $this->callSfAPI($payload);
 
-        $this->responseData = $response['data'];
+        $responseData = [];
+        $responseData["data"] = DataHelpers::arrayKeysToCase((array)$response['data']['data'], 'kebab');
+
+        $this->responseData = $responseData;
         $this->responseStatus = $response['status'];
     }
 
