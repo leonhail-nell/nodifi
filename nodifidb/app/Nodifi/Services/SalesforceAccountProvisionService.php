@@ -22,7 +22,16 @@ class SalesforceAccountProvisionService extends Service {
 
     protected $headers = [];
 
+    const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket'];
+
     protected function runService() {
+
+        $domain = tenant()->domains;
+        $this->tenant = explode('.', array_pop($domain))[0];
+
+        if (!in_array($this->tenant, self::allowableTenants)) {
+            abort(403, "Forbidden Access");
+        }
 
         $user = Auth::user();
 
@@ -51,12 +60,10 @@ class SalesforceAccountProvisionService extends Service {
 
         $this->api_url = $this->config['api_url'];
         $this->path    = $this->config['path'];
-
-        $domain = tenant()->domains;
-        $this->tenant = explode('.', array_pop($domain))[0];
     }
 
     private function callSfAPI($payload) {
+
         $response = $this->getSfAuthTokenAndUrl();
 
         $instance_url = $response->instance_url;
@@ -111,10 +118,6 @@ class SalesforceAccountProvisionService extends Service {
             $data->userId = $this->getUserId($payload['user']['email']);
         }
 
-        if ($response->getStatusCode() === 201) {
-            $this->sendEmailToNewUser($payload['user']['email']);
-        }
-
         return [
             'data' => [
                 'status'  => $response->getStatusCode().' '.$response->getReasonPhrase(),
@@ -129,10 +132,10 @@ class SalesforceAccountProvisionService extends Service {
         return User::where('email', $email)->first() ? User::where('email', $email)->first()->id : null;
     }
 
-    private function sendEmailToNewUser($userEmail) {
-        $email = new EmailController((object) $this->getEmailData('welcomeUsers', $userEmail));
-        $email->sendMail();
+    // private function sendEmailToNewUser($userEmail) {
+    //     $email = new EmailController((object) $this->getEmailData('welcomeUsers', $userEmail));
+    //     $email->sendMail();
 
-        Log::info('LISTEN sendUsersWelcomeEmail', [ 'sent to: '.$userEmail ]);
-    }
+    //     Log::info('LISTEN sendUsersWelcomeEmail', [ 'sent to: '.$userEmail ]);
+    // }
 }
