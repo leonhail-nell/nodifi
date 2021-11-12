@@ -13,12 +13,12 @@ return [
         'consumer_owner' => 
         [
             'active'                             => 1,
-            'name'                               => 'Consumer New MV Property Owner',
+            'name'                               => 'Consumer - New M/V - Property Owner',
             'loan_product'                       => 'Consumer Asset',
             'asset_type'                         => 'Motor Vehicle',
             'vendor_type'                        => 'Dealer',
-            'vehicle_condition'                  => 'New',
-            'vehicle_year'                       => 2021,
+            'vehicle_condition'                  => 'Used',
+            'vehicle_year'                       => 2015,
             'vehicle_purchase_price'             => 50000,
             'deposit'                            => 0,
             'trade_value'                        => 0,
