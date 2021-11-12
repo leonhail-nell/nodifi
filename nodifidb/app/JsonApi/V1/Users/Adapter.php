@@ -10,6 +10,7 @@ use App\Nodifi\Services\MeService;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Events\User\Registered;
 
 class Adapter extends BaseAdapter
 {
@@ -42,7 +43,7 @@ class Adapter extends BaseAdapter
     }
 
     protected function created($user, $resource) {
-        event(new \App\Events\User\Registered($user));
+        event(new Registered($user));
     }
 
     protected function updating($user, ResourceObject $resource)

@@ -164,7 +164,7 @@ class User extends Authenticatable
         return 'users.loggedIn';
     }
 
-    public function registeredEvent()
+    public static function registeredEvent()
     {
         return 'users.registered';
     }

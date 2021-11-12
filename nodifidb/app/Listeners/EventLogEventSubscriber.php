@@ -17,6 +17,8 @@ use App\Events\Lead\Created as LeadCreated;
 use App\Events\Lead\Expand as LeadExpanded;
 use App\Events\Services\TriggeredService as TriggeredService;
 use App\Http\Controllers\EventLogController;
+use App\Events\User\Registered;
+
 class EventLogEventSubscriber
 {
 
@@ -52,6 +54,10 @@ class EventLogEventSubscriber
         $events->listen( ApplicationTemplate::class   , $logFunction );
         $events->listen( ApplicationConvert::class    , $logFunction );
         $events->listen( ApplicationCalculated::class , $logFunction );
+
+        // User
+        $events->listen( Registered::class , $logFunction );
+
 
         // Groups
         // temporarilly disabled. We need to fix the foreign key / COD so groups can be deleted
