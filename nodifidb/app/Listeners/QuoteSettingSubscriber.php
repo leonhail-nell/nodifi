@@ -2,13 +2,10 @@
 
 namespace App\Listeners;
 
-
 use App\Events\User\Registered;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Facades\Artisan;
 use App\Models\Application\QuoteSetting;
-use App\Http\Helpers\Console;
-
 
 class QuoteSettingSubscriber
 {
