@@ -17,7 +17,7 @@ return [
             'loan_product'                       => 'Consumer Asset',
             'asset_type'                         => 'Motor Vehicle',
             'vendor_type'                        => 'Dealer',
-            'vehicle_condition'                  => 'Used',
+            'vehicle_condition'                  => 'New',
             'vehicle_year'                       => 2015,
             'vehicle_purchase_price'             => 50000,
             'deposit'                            => 0,
