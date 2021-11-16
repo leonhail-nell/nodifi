@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 
 class SocietyOneService extends Service {
 
-    protected $name = 'society-one';
+    protected $name = 'society-one-rate-estimate';
     private $application;
     protected $allowedActions = ['update'];
     
@@ -30,7 +30,7 @@ class SocietyOneService extends Service {
         
     }
     
-    public function runRateEstimate(){
+    public function runQuote(){
         return $this->getRateEstimate();
     }
     
@@ -39,20 +39,18 @@ class SocietyOneService extends Service {
         $data = $this->data();
         $this->application = $data['record'];
         
-        $this->quote_response = [
-            'society-one-rate-estimate' => [
-                'name' => 'SocietyOne',
-                'logo-class' => 'lender-logo-society',
-                "supporting-docs" => [
-                    "Please check with lender."
-                ],
-                "quoteable" => 'Yes',
-                "actual-payment" => [],
-                "variables" => [
-                    "ppsr" => 0,
-                    "monthly-account-fee" => 0,
-                    "setup-risk-fee" => 0
-                ]
+        $this->quote_response[$this->name] = [
+            'name' => 'SocietyOne',
+            'logo-class' => 'lender-logo-society',
+            "supporting-docs" => [
+                "Please check with lender."
+            ],
+            "quoteable" => 'Yes',
+            "actual-payment" => [],
+            "variables" => [
+                "ppsr" => 0,
+                "monthly-account-fee" => 0,
+                "setup-risk-fee" => 0
             ]
         ];
         
@@ -65,12 +63,12 @@ class SocietyOneService extends Service {
             if(!isset($results['code'])){
                 $this->formatResponse($results);
             
-                if(empty($this->quote_response['society-one-rate-estimate']['actual-payment'])){
+                if(empty($this->quote_response[$this->name]['actual-payment'])){
                     return false;
                 } 
             } else {
-                $this->quote_response['society-one-rate-estimate']['quoteable'] = "No";
-                $this->quote_response['society-one-rate-estimate']['status'] = $results;
+                $this->quote_response[$this->name]['quoteable'] = "No";
+                $this->quote_response[$this->name]['status'] = $results;
             }
             
         } else {
@@ -134,7 +132,7 @@ class SocietyOneService extends Service {
         
         $comparison_rate = round(ProxyHelpers::RATE($term_in_months, $monthly_payment, $amount_finance, 0)*12 *100, 2);
         
-        $this->quote_response['society-one-rate-estimate']['actual-payment'] = [
+        $this->quote_response[$this->name]['actual-payment'] = [
             "base-rate" => 0,
             "customer-rate" => $rateEstimates['interestRate'],
             "term-in-months" => ($response['rateRequest']['term']*12),
@@ -166,10 +164,10 @@ class SocietyOneService extends Service {
         
         $client = new Client();
         
-        $url    = config($this->name.'.rate-estimate.url');
-        $aggregator_id = config($this->name.'.aggregator-id');
-        $broker_id = config($this->name.'.broker-id');
-        $api_key = config($this->name.'.api-key');
+        $url    = config('society-one.rate-estimate.url');
+        $aggregator_id = config('society-one.aggregator-id');
+        $broker_id = config('society-one.broker-id');
+        $api_key = config('society-one.api-key');
         
         $request = [
             'headers' => [

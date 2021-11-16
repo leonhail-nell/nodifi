@@ -148,8 +148,6 @@ class QuoteController extends NodifiApiController
                 $request_payload["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce);
 
         }
-        
-        $request_payload = ProxyHelpers::setLenderSettings($request_payload);
 
         $this->setPostParams($request_payload);
 
@@ -164,17 +162,17 @@ class QuoteController extends NodifiApiController
 
         $nodResponse = $this->nodAPICall();
         
-        if($request_payload['data']['settings']['lenders']['society-one-rate-estimate']['include'] == "Yes"){
-            $results = $nodResponse['data']['attributes']['output'];
+        $request_payload = request()->input();
         
-            $soc_one_service = new SocietyOneService([
-                'record'   => $application,
-            ]);
+        if(isset($request_payload['data']['settings'])){
+            $results = $nodResponse['data']['attributes']['output'];
+            $non_proxy_lenders = $request_payload['data']['settings']['lenders'];
+        
+            $quote_serv = new QuoteServicesController();
+            $quote_serv_res = $quote_serv->run($non_proxy_lenders ,$application);
             
-            $socResponse = $soc_one_service->runRateEstimate();
-            
-            if($socResponse){
-                $results['lenders'] = array_merge($results['lenders'],$socResponse);
+            if($quote_serv_res){
+                $results['lenders'] = array_merge($results['lenders'],$quote_serv_res);
             }
             
         } else {
