@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 
 class SocietyOneService extends Service {
 
-    protected $name = 'society-one-rate-estimate';
+    protected $name = 'society-one';
     private $application;
     protected $allowedActions = ['update'];
     
@@ -39,7 +39,7 @@ class SocietyOneService extends Service {
         $data = $this->data();
         $this->application = $data['record'];
         
-        $this->quote_response[$this->name] = [
+        $this->quote_response = [
             'name' => 'SocietyOne',
             'logo-class' => 'lender-logo-society',
             "supporting-docs" => [
@@ -63,12 +63,12 @@ class SocietyOneService extends Service {
             if(!isset($results['code'])){
                 $this->formatResponse($results);
             
-                if(empty($this->quote_response[$this->name]['actual-payment'])){
+                if(empty($this->quote_response['actual-payment'])){
                     return false;
                 } 
             } else {
-                $this->quote_response[$this->name]['quoteable'] = "No";
-                $this->quote_response[$this->name]['status'] = $results;
+                $this->quote_response['quoteable'] = "No";
+                $this->quote_response['status'] = $results;
             }
             
         } else {
@@ -132,7 +132,7 @@ class SocietyOneService extends Service {
         
         $comparison_rate = round(ProxyHelpers::RATE($term_in_months, $monthly_payment, $amount_finance, 0)*12 *100, 2);
         
-        $this->quote_response[$this->name]['actual-payment'] = [
+        $this->quote_response['actual-payment'] = [
             "base-rate" => 0,
             "customer-rate" => $rateEstimates['interestRate'],
             "term-in-months" => ($response['rateRequest']['term']*12),
@@ -164,10 +164,10 @@ class SocietyOneService extends Service {
         
         $client = new Client();
         
-        $url    = config('society-one.rate-estimate.url');
-        $aggregator_id = config('society-one.aggregator-id');
-        $broker_id = config('society-one.broker-id');
-        $api_key = config('society-one.api-key');
+        $url    = config($this->name.'.rate-estimate.url');
+        $aggregator_id = config($this->name.'.aggregator-id');
+        $broker_id = config($this->name.'.broker-id');
+        $api_key = config($this->name.'.api-key');
         
         $request = [
             'headers' => [

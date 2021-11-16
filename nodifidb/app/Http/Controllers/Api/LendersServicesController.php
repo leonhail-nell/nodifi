@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Proxies\Nodifi;
+namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Nodifi\Service;
@@ -9,18 +9,18 @@ use Illuminate\Http\Request;
 
 use Str;
 
-class QuoteServicesController extends Controller
+class LendersServicesController extends Controller
 {
-    private const QUOTE_SERVICES_PATH = 'App\Nodifi\Services\\';
+    private const LENDER_SERVICES_PATH = 'App\Nodifi\Services\\';
 
     public function run($lenders, $application)
     {
-        
+        $results = [];
         foreach ($lenders as $name => $lender) {
             
             if($lender['include'] == "Yes"){
                 $quoteServiceName = ucfirst(Str::camel($name))."Service";
-                $quoteServiceClass = self::QUOTE_SERVICES_PATH . $quoteServiceName;
+                $quoteServiceClass = self::LENDER_SERVICES_PATH . $quoteServiceName;
                 
                 if ( !class_exists($quoteServiceClass) ) throw new Exception("$quoteServiceName does not exist. Please check the lender name in the settings.");
                 
@@ -28,11 +28,13 @@ class QuoteServicesController extends Controller
                             'record'   => $application,
                         ]);
                         
-                return $quoteService->runQuote();
+                $results[$name] = $quoteService->runQuote();
             
             }
             
         }
+        
+        return $results;
         
     }
 }

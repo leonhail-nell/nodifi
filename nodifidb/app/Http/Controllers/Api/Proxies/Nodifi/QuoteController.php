@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 use App\Nodifi\Services\SocietyOneService;
+use  App\Http\Controllers\Api\LendersServicesController;
 
 use App\Events\Services\TriggeredService;
 
@@ -168,11 +169,11 @@ class QuoteController extends NodifiApiController
             $results = $nodResponse['data']['attributes']['output'];
             $non_proxy_lenders = $request_payload['data']['settings']['lenders'];
         
-            $quote_serv = new QuoteServicesController();
-            $quote_serv_res = $quote_serv->run($non_proxy_lenders ,$application);
+            $lender_serv = new LendersServicesController();
+            $lender_serv_res = $lender_serv->run($non_proxy_lenders ,$application);
             
-            if($quote_serv_res){
-                $results['lenders'] = array_merge($results['lenders'],$quote_serv_res);
+            if($lender_serv_res){
+                $results['lenders'] = array_merge($results['lenders'],$lender_serv_res);
             }
             
         } else {
