@@ -27,8 +27,8 @@ class LendersServicesController extends Controller
                 $quoteService = new $quoteServiceClass([
                             'record'   => $application,
                         ]);
-                        
-                $results[$name] = $quoteService->runQuote();
+                if($quoteService)     
+                    $results[$name] = $quoteService->runQuote();
             
             }
             
