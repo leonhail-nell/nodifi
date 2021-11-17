@@ -63,7 +63,8 @@ class Sub extends Model
         'nvic',
         'purchase_price',
         'deposit',
-        'trade_in_value'
+        'trade_in_value',
+        'is_tnf'
     ];
 
     /**
@@ -129,6 +130,7 @@ class Sub extends Model
         'nvic'                             => 'string',
         'purchase_price'                   => 'double',
         'deposit'                          => 'double',
+        'is_tnf'                           => 'integer',
         'trade_in_value'                   => 'double',
         'created_at'                       => 'datetime',
         'updated_at'                       => 'datetime'
