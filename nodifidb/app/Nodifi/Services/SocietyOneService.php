@@ -109,7 +109,7 @@ class SocietyOneService extends Service {
             ],
             
             'employment' => [
-                'occupation' => "Manager",
+                'occupation' => "Managerss",
                 'currentEmploymentTimeYears' => round(($term_in_months_employment/12)),
                 'currentEmploymentTimeMonths' => round($term_in_months_employment)
             ]
@@ -187,7 +187,7 @@ class SocietyOneService extends Service {
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("SocietyOne unable to run: ".$exception->getMessage());
+            Log::debug("Application ID: ".$this->application->id." | SocietyOne unable to run: ".$exception->getMessage());
             return [
                 'code' => 500,
                 'message' => 'SocietyOne unable to run. It might be an internal error.'
