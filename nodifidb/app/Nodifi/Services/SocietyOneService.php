@@ -109,7 +109,7 @@ class SocietyOneService extends Service {
             ],
             
             'employment' => [
-                'occupation' => "Managerss",
+                'occupation' => "Manager",
                 'currentEmploymentTimeYears' => round(($term_in_months_employment/12)),
                 'currentEmploymentTimeMonths' => round($term_in_months_employment)
             ]
