@@ -17,6 +17,8 @@ use App\Events\Services\TriggeredService;
 
 class QuoteController extends NodifiApiController
 {
+    public $nodResponse, $apiDataRequest;
+
     public function __construct(Request $request = null)
     {
         $this->apiRouteNOD = 'quotes/run';
@@ -37,7 +39,7 @@ class QuoteController extends NodifiApiController
 
     public function runFullApp($application)
     {
-        $request_payload = [
+        $NOD_request_payload = [
             "data" => [
                 "type" => "app-quotes",
                 "attributes" => []
@@ -146,11 +148,11 @@ class QuoteController extends NodifiApiController
             }
             
             if(!empty($resource))
-                $request_payload["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce);
+                $NOD_request_payload["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce);
 
         }
 
-        $this->setPostParams($request_payload);
+        $this->setPostParams($NOD_request_payload);
 
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
         
@@ -161,26 +163,14 @@ class QuoteController extends NodifiApiController
             abort(400, $validate->errors()->first());
         } 
 
-        $nodResponse = $this->nodAPICall();
+        $this->nodResponse = $this->nodAPICall();
         
-        $request_payload = request()->input();
-        
-        if(isset($request_payload['data']['settings'])){
-            $results = $nodResponse['data']['attributes']['output'];
-            $non_proxy_lenders = $request_payload['data']['settings']['lenders'];
-        
-            $lender_serv = new LendersServicesController();
-            $lender_serv_res = $lender_serv->run($non_proxy_lenders ,$application);
-            
-            if($lender_serv_res){
-                $results['lenders'] = array_merge($results['lenders'],$lender_serv_res);
-            }
-            
-        } else {
-            $results = $nodResponse['data']['attributes']['output'];
-        }
-        
+        $this->apiDataRequest = request()->input();
 
+        //* Check if Settings is in the request
+        $results = $this->handleSettings($application);
+
+        
         $application->quote()->updateOrCreate(
             [
                 'quoteable_type' => 'applications',
@@ -220,14 +210,14 @@ class QuoteController extends NodifiApiController
                 $result["data"]["attributes"][$key] = $data;
 
         }
-        
+
         $this->setPostParams($result);
 
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
 
-        $nodResponse = $this->nodAPICall();
+        $this->nodResponse = $this->nodAPICall();
         
-        $results = json_encode($nodResponse['data']['attributes']['output']);
+        $results = json_encode($this->nodResponse['data']['attributes']['output']);
 
         $quoteSetting->quote()->updateOrCreate(
             [
@@ -238,5 +228,26 @@ class QuoteController extends NodifiApiController
         );
     }
 
+    private function handleSettings($application)
+    {
+
+        if (isset($this->apiDataRequest['data']['settings'])) {
+
+            $results = $this->nodResponse['data']['attributes']['output'];
+            $non_proxy_lenders = $this->apiDataRequest['data']['settings']['lenders'];
+
+            $lender_serv = new LendersServicesController();
+            $lender_serv_res = $lender_serv->run($non_proxy_lenders, $application);
+
+            if ($lender_serv_res) {
+                $results['lenders'] = array_merge($results['lenders'], $lender_serv_res);
+            }
+        } else {
+            $results = $this->nodResponse['data']['attributes']['output'];
+        }
+
+        return $results;
+
+    }
 
 }
