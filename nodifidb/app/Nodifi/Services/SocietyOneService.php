@@ -18,8 +18,8 @@ class SocietyOneService extends Service {
     private $application;
     protected $allowedActions = ['update'];
     
-    const CONFIG_PATH_WINDOWS   = 'resources\files\lookup\SocietyOne';
-    const CONFIG_PATH_LINUX     = 'resources/files/lookup/SocietyOne';
+    const CONFIG_PATH_WINDOWS   = 'resources\files\lookup\lenders\SocietyOne';
+    const CONFIG_PATH_LINUX     = 'resources/files/lookup/lenders/SocietyOne';
 
     protected function runService() {
         
