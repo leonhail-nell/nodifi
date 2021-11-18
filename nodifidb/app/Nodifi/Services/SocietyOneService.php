@@ -187,6 +187,7 @@ class SocietyOneService extends Service {
 		}
 		catch(\Exception $exception)
 		{
+            Log::debug("SocietyOne unable to run: ".$exception->getMessage());
             return [
                 'code' => 500,
                 'message' => 'SocietyOne unable to run. It might be an internal error.'
