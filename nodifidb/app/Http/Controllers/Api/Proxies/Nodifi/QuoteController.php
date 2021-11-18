@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 use App\Nodifi\Services\SocietyOneService;
-use  App\Http\Controllers\Api\LendersServicesController;
+use  App\Http\Controllers\Api\LenderServicesController;
 
 use App\Events\Services\TriggeredService;
 
@@ -236,7 +236,7 @@ class QuoteController extends NodifiApiController
             $results = $this->nodResponse['data']['attributes']['output'];
             $non_proxy_lenders = $this->apiDataRequest['data']['settings']['lenders'];
 
-            $lender_serv = new LendersServicesController();
+            $lender_serv = new LenderServicesController();
             $lender_serv_res = $lender_serv->run($non_proxy_lenders, $application);
 
             if ($lender_serv_res) {

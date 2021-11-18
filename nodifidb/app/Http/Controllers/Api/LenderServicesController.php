@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 use Str;
 
-class LendersServicesController extends Controller
+class LenderServicesController extends Controller
 {
     private const LENDER_SERVICES_PATH = 'App\Nodifi\Services\\';
 
