@@ -230,24 +230,74 @@ class QuoteController extends NodifiApiController
 
     private function handleSettings($application)
     {
-
+        $result = $this->nodResponse['data']['attributes']['output'];
+        
         if (isset($this->apiDataRequest['data']['settings'])) {
 
-            $results = $this->nodResponse['data']['attributes']['output'];
-            $non_proxy_lenders = $this->apiDataRequest['data']['settings']['lenders'];
+            $nv1Lenders = $this->nodResponse['data']['attributes']['output']['lenders'];
+            $result['lenders'] = [];
+            $includedLenders = $this->getIncludedLenders();
+            
+            foreach ($includedLenders as $key => $lender) {
+                if(isset($nv1Lenders[$lender])){
+                    $result['lenders'][$lender] = array_merge($result['lenders'], $nv1Lenders[$lender]);
+                    unset($includedLenders[$key]);
+                } else {
+                    $nonProxyLenders = new LenderServicesController();
+                    $nonProxyLenders = $nonProxyLenders->run($lender, $application);
 
-            $lender_serv = new LenderServicesController();
-            $lender_serv_res = $lender_serv->run($non_proxy_lenders, $application);
-
-            if ($lender_serv_res) {
-                $results['lenders'] = array_merge($results['lenders'], $lender_serv_res);
+                    if ($nonProxyLenders) {
+                        $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
+                        unset($includedLenders[$key]);
+                    }
+                }
             }
+            
+            if(!empty($includedLenders)){
+                $result['lenders'] = array_merge($result['lenders'], $this->getNotQuotableResponse($includedLenders));
+            }
+            
         } else {
-            $results = $this->nodResponse['data']['attributes']['output'];
+            $result = $this->nodResponse['data']['attributes']['output'];
         }
-
-        return $results;
-
+        
+        return $result;
+        
+    }
+    
+    private function getIncludedLenders()
+    {
+        $includedLenders = [];
+        $payloadLenders = $this->apiDataRequest['data']['settings']['lenders'];
+        
+        foreach ($payloadLenders as $name => $lender) {
+            if($lender['include'] == 'Yes'){
+                array_push($includedLenders,$name);
+            }
+        }
+        
+        return $includedLenders;
+    }
+    
+    private function getNotQuotableResponse($includedLenders)
+    {
+        $notQuotableLenders = [];
+        
+        foreach ($includedLenders as $name) {
+            $lenderName = ucwords(str_replace("-"," ",$name));
+            $lenderLogo = str_replace("-","",$name);
+            
+            $notQuotableLenders[$name] = [
+                "name" => $lenderName,
+                "logo-class" => "lender-logo-".$lenderLogo,
+                "supporting-docs" => [
+                    "Please check with lender."
+                ],
+                "quotable" => "No"        
+            ];
+        }
+        
+        return $notQuotableLenders;
     }
 
 }
