@@ -961,7 +961,6 @@ class LeadRelatedDataHelpers
 
     public static function setSubmissionType($application)
     {   
-        $sub = $application->sub;
         $isTickNFlick = $application->leads()->where('form', "Tick n Flick")->exists();
         $submissionType = ($isTickNFlick) ? "Lead" : "Full Application";
 
