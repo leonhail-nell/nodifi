@@ -14,6 +14,7 @@ class Application extends Model
     protected $fillable = [
         'meta_data',
         'archived_at',
+        'tnf',
     ];
 
     /**
@@ -48,6 +49,7 @@ class Application extends Model
         'clone'                 => 'integer',
         'source_application_id' => 'integer',
         'meta_data'             => 'string',
+        'tnf'                   => 'integer',
         'created_at'            => 'datetime',
         'updated_at'            => 'datetime',
         'archived_at'           => 'datetime'
