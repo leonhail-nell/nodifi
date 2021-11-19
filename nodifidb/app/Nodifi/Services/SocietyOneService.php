@@ -26,9 +26,6 @@ class SocietyOneService extends Service {
     protected function runService() {
         
         $response = $this->getRate();
-
-        $this->responseData   = $response['data'];
-        $this->responseStatus = $response['status'];
         
     }
     

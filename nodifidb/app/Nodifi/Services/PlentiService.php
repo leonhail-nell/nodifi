@@ -25,9 +25,6 @@ class PlentiService extends Service {
     protected function runService() {
         
         $response = $this->getRate();
-
-        $this->responseData   = $response['data'];
-        $this->responseStatus = $response['status'];
         
     }
     
@@ -56,27 +53,27 @@ class PlentiService extends Service {
         ];
         
         $payload = $this->preparePayload();
-        // $validate = $this->getValidation($payload);
+        $validate = $this->getValidation($payload);
         
-        // if (!$validate->fails()) {
+        if (!$validate->fails()) {
             $results = $this->callAPI($payload);
             
-            dd($results);
+            if(!isset($results['code'])){
+                $this->formatResponse($results);
             
-            // if(!isset($results['code'])){
-            //     $this->formatResponse($results);
+                if(empty($this->quoteResponse['actual-payment'])){
+                    Log::debug("Application ID: ".$this->application->id." | Plenti is not quotable.");
+                    return false;
+                } 
+            } else {
+                $this->quoteResponse['quoteable'] = "No";
+                $this->quoteResponse['status'] = $results;
+            }
             
-            //     if(empty($this->quoteResponse['actual-payment'])){
-            //         return false;
-            //     } 
-            // } else {
-            //     $this->quoteResponse['quoteable'] = "No";
-            //     $this->quoteResponse['status'] = $results;
-            // }
-            
-        // } else {
-        //     return false;
-        // }
+        } else {
+            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$validate->errors()->first());
+            return false;
+        }
         
         return $this->quoteResponse;
         
@@ -86,31 +83,30 @@ class PlentiService extends Service {
         
         $loan = $this->application->loan;
         $person = $this->application->primaryApplicant();
-        // $occupancy = ProxyHelpers::getCurrentOccupancy($person->occupancies()->get());
-        // $termInMonthsResidential = ProxyHelpers::getTermCurrentResidential($person->occupancies()->get());
-        // $income = ProxyHelpers::getCurrentIncome($person->incomes()->get());
-        // $termInMonthsEmployment = ProxyHelpers::getTimeInEmploymentMonths($person->incomes()->get());
+        $occupancy = ProxyHelpers::getCurrentOccupancy($person->occupancies()->get());
+        $income = ProxyHelpers::getCurrentIncome($person->incomes()->get());
+        $termInMonthsEmployment = ProxyHelpers::getTimeInEmploymentMonths($person->incomes()->get());
         
         return [
             'experience' => 'Standard',
             'applicant' => [
-                'creditScore' => 700
+                'creditScore' => $person->comprehensive_credit_score
             ],
             'loan' => [
-                'amount' => 40000,
-                'purpose' => 'HomeImprovement',
+                'amount' => $loan->lead_loan_amount,
+                'purpose' =>  $this->getEnumMapping($loan->personal_loan_reason, 'personal_loan_reason'),
                 'securedLoan' => false
             ],
             'employment' => [
-                'employmentType' => 'FullTime',
-                'years' => 10,
-                'months' => 2,
+                'employmentType' =>  $this->getEnumMapping($income->employment_job_status, 'employment_job_status'),
+                'years' => round(($termInMonthsEmployment/12)),
+                'months' => round($termInMonthsEmployment),
                 'isCurrent' => true
             ],
             'housing'=> [
-                'ownershipStatus'=> 'OwnAHomeWithMortgage'
+                'ownershipStatus'=> $this->getEnumMapping($occupancy->residential_situation, 'residential_situation'),
             ],
-            'extraFields'=> [],
+            'extraFields'=> (object)[],
             'platform'=> 'Retail'
         ];
     }
@@ -119,31 +115,37 @@ class PlentiService extends Service {
         
         $response = json_decode($response,true);
         
-        $rateEstimates = [];
-        
-        if(empty($rateEstimates)){
+        if(empty($response)){
             return null;
         }
         
-        // $termInMonths = ($response['rateRequest']['term']*12);
-        // $monthlyPayment = $rateEstimates['repaymentAmount'];
-        // $amountFinance = $rateEstimates['totalLoanAmount'];
+        $applicationLoanTerm = $this->application->loan->quoted_term_months;
+        $productQuotes = $response['productQuotes'];
         
-        // $comparison_rate = round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, 0)*12 *100, 2);
+        foreach ($productQuotes as $productQuote) {
+            if($productQuote['term'] == $applicationLoanTerm){
+                
+                $termInMonths = $productQuote['term'];
+                $monthlyPayment = $productQuote['repayment'];
+                $amountFinance = $productQuote['loanAmount'];
+                
+                $comparison_rate = round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, 0)*12 *100, 2);
         
-        // $this->quoteResponse['actual-payment'] = [
-        //     "base-rate" => 0,
-        //     "customer-rate" => $rateEstimates['interestRate'],
-        //     "term-in-months" => ($response['rateRequest']['term']*12),
-        //     "monthly-payment" => $rateEstimates['repaymentAmount'],
-        //     "commission-inc-gst" => 0,
-        //     "bank-fees" => $rateEstimates['establishmentFee'],
-        //     "broker-fee" => $response['rateRequest']['brokerServiceFee'],
-        //     "naf" => $rateEstimates['totalLoanAmount'],
-        //     "balloon" => 0,
-        //     "account-fee" => 0,
-        //     "comparison-rate" => $comparison_rate
-        // ];
+                $this->quoteResponse['actual-payment'] = [
+                    "base-rate" => $productQuote['financierRate'],
+                    "customer-rate" => $productQuote['annualRate'],
+                    "term-in-months" => $termInMonths,
+                    "monthly-payment" => $monthlyPayment,
+                    "commission-inc-gst" => 0,
+                    "bank-fees" => 0,
+                    "broker-fee" => 0,
+                    "naf" => $amountFinance,
+                    "balloon" => 0,
+                    "account-fee" => 0,
+                    "comparison-rate" => $comparison_rate
+                ];
+            }
+        }
         
     }
     
@@ -162,19 +164,19 @@ class PlentiService extends Service {
             'body' => json_encode($payload),
         ];
         
-        // try
-		// {
+        try
+		{
 	        $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
-		// }
-		// catch(\Exception $exception)
-		// {
-        //     Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$exception->getMessage());
-        //     return [
-        //         'code' => 500,
-        //         'message' => 'Plenti unable to run. It might be an internal error.'
-        //     ];
-		// }
+		}
+		catch(\Exception $exception)
+		{
+            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$exception->getMessage());
+            return [
+                'code' => 500,
+                'message' => 'Plenti unable to run. It might be an internal error.'
+            ];
+		}
         
         return $response;
     }
