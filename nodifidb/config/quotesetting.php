@@ -13,7 +13,7 @@ return [
         'consumer_owner' => 
         [
             'active'                             => 1,
-            'name'                               => 'Consumer - New M/V - Property Owner',
+            'name'                               => 'Consumer New MV Property Owner',
             'loan_product'                       => 'Consumer Asset',
             'asset_type'                         => 'Motor Vehicle',
             'vendor_type'                        => 'Dealer',
@@ -39,7 +39,7 @@ return [
         'consumer_renter' => 
         [
             'active'                             => 1,
-            'name'                               => 'Consumer - 5y/o Used M/V - Renter',
+            'name'                               => 'Consumer 5yo Used MV Renter',
             'loan_product'                       => 'Consumer Asset',
             'asset_type'                         => 'Motor Vehicle',
             'vendor_type'                        => 'Dealer',
@@ -65,7 +65,7 @@ return [
         'commercial_rigid' => 
         [
             'active'                             => 1,
-            'name'                               => 'Commercial - New Rigid Truck',
+            'name'                               => 'Commercial New Rigid Truck',
             'loan_product'                       => 'Commercial Asset',
             'asset_type'                         => 'Heavy Vehicles',
             'sub_asset_type'                     => 'Rigid Truck (> 4.5t)',
@@ -95,7 +95,7 @@ return [
         'commercial_new_car' => 
         [
             'active'                             => 1,
-            'name'                               => 'Commercial - New Car',
+            'name'                               => 'Commercial New Car',
             'loan_product'                       => 'Commercial Asset',
             'asset_type'                         => 'Motor Vehicle',
             'vendor_type'                        => 'Dealer',
