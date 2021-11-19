@@ -13,7 +13,7 @@ return [
         'consumer_owner' => 
         [
             'active'                             => 1,
-            'name'                               => 'Consumer - New M/V - Property Owner',
+            'name'                               => 'Consumer New MV Property Owner',
             'loan_product'                       => 'Consumer Asset',
             'asset_type'                         => 'Motor Vehicle',
             'vendor_type'                        => 'Dealer',
