@@ -389,6 +389,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $api->resource('aux-plenti-people')->relationships(function ($relation) {
                     $relation->hasOne('application');
                     $relation->hasOne('person');
+                });
+
                 $api->resource('events')->relationships(function ($relation) {
                     $relation->hasMany('event-logs');
                 });
