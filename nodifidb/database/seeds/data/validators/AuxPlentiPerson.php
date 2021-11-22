@@ -9,7 +9,7 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "50-1", // residency
+        "field_id" => "52-1", // residency
         "validator" => "Laravel",
         "data" => [
             "rule" => "required"
@@ -21,7 +21,7 @@ return array(
         'active' => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "50-1", // residency
+        "field_id" => "52-1", // residency
         "validator" => "Laravel",
         "data" => [
             "rule" => "in:" . implode(',', config('values.lenders.plenti.residency'))
