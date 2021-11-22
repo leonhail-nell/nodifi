@@ -22,13 +22,12 @@ class EmailEventSubscriber implements ShouldQueue
     {
 
         $user = $event->user;
-        $organisation = isset($user->organisation) ? $user->organisation->name : "Nodifi";
 
 		$to = config('mail.to.override.on') ? config('mail.to.override.address') : $user->email;
 
         $emailData = [
             'to' => $to,
-            'subject' => $organisation . " Application Form Completed",
+            'subject' => "Nodifi Application Form Completed",
             'body' => $this->getsubmittedAppEmailBody($event, "Salesforce Support"),
             'template' => 'emails/templates/internal/sales-support/completed-flow'
         ];

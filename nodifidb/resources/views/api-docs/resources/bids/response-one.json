@@ -3,7 +3,7 @@
         "type": "bids",
         "id": "4",
         "attributes": {
-            "guid": "roweiorwierio2949239042",
+            "guid": "9ec54467-5c95-437f-9ba0-39b447813a45",
             "recommendation-cost": "The overall upfront cost of $750 for an application and $9 monthly account keeping fee falls in line with most other consumer loan lenders. However, they do not charge the applicant.",
             "recommendation-priorities": "The customer stated that they would like to have a competitive interest rate & not be charged any fees for making additional repayments or paying their consumer car loan out early than the loan term.",
             "recommendation-needs-objectives": "Plenti will allow Ben to refinance his current lease from St George which not all lenders will do.",
@@ -21,6 +21,9 @@
             "referral-fee-estimate": "0.00",
             "client-found-asset": 0,
             "asset-preference-type": "Mitsubishi Trito",
+            "tmd-client-fit": "No",
+            "tmd-client-recommendation-reason": "Other",
+            "tmd-client-recommendation-reason-other": "Safe and Reliable",
             "created-at": "2021-02-17 07:48:39",
             "updated-at": "2021-02-17 07:48:39"
         },

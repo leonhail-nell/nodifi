@@ -34,7 +34,8 @@ class Person extends Model
         'passport_expiry',
         'gender',
         'credit_status',
-        'visa'
+        'visa',
+        'comprehensive_credit_score'
     ];
 
     /**

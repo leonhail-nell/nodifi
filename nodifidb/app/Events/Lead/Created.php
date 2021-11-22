@@ -2,19 +2,24 @@
 
 namespace App\Events\Lead;
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+
 class Created
 {
 
-    public $lead, $eventName;
+    public $lead, $data;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($lead, $eventName)
+    public function __construct($lead)
     {
         $this->lead = $lead;
-        $this->eventName = $eventName;
+        $this->user = (!$lead->application->isGuest()) ? Auth::user() : null;
+        $this->eventName = $lead::EVENTS['created'];
+        $this->ip = request()->server('REMOTE_ADDR');
     }
 }

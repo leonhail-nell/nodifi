@@ -32,12 +32,6 @@ class UserSettingsTestSeeder extends Seeder
                 'bid'                => 0,
                 'b2b'                => 0
             ],
-            [
-                'settingable_id'     => 1,
-                'settingable_type'   => 'organisations',
-                'bid'                => 0,
-                'b2b'                => 1
-            ]
         ]);
     }
 }

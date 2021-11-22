@@ -51,6 +51,7 @@ class Schema extends BaseSchema
                     return $resource->auxPeople()->get();
                 },
             ],
+            'event-logs'      => 'exclude'
         ]);
     }
 }

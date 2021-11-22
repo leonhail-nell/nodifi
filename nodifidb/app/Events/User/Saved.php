@@ -17,6 +17,6 @@ class Saved
     {
         $this->user = $user;
 
-        Log::info('EVENT user updated', ['user' => $user]);
+        Log::debug('EVENT user updated', ['user' => $user]);
     }
 }

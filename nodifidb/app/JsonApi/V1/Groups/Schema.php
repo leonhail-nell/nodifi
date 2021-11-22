@@ -16,6 +16,9 @@ class Schema extends BaseSchema
             'users'        => 'exclude',
             'applications' => 'exclude',
             'themes'       => 'exclude',
+            'parent'      => array(),
+            'children'    => array(),
+            'event-logs'   => 'exclude'
         ]);
     }
 }

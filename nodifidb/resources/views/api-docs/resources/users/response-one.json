@@ -43,12 +43,6 @@
                     }
                 ]
             },
-            "organisation": {
-                "data": {
-                    "type": "organisations",
-                    "id": "1"
-                }
-            },
             "quote-settings": {
                 "meta": {
                     "data-excluded": 1
@@ -57,7 +51,16 @@
                     "self": "http://tenant.domain/api/v1/users/1/relationships/quote-settings",
                     "related": "http://tenant.domain/api/v1/users/1/quote-settings"
                 }
-            }
+            },
+            "event-logs": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/applications/1/relationships/event-logs",
+                    "related": "http://tenant.domain/api/v1/applications/1/event-logs"
+                }
+            },
         }
     }
 }

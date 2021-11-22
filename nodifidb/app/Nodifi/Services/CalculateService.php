@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Services;
 
+use App\Events\Calculation\Calculate;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
@@ -35,6 +36,8 @@ class CalculateService extends Service
                     'calculation-id' => $application->calculation()->first()->id,
                 ]
             ];
+            
+            event(new Calculate($application->calculation()->first(), $application));
 
         } catch (Exception $e) {
 

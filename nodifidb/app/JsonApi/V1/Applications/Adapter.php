@@ -3,54 +3,25 @@
 namespace App\JsonApi\V1\Applications;
 
 use App\Events\Application\Created;
+use App\Events\Application\Updated;
 use App\JsonApi\V1\BaseAdapter;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\Services\AppTemplateService;
-use Illuminate\Support\Facades\Auth;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'applications';
 
-    protected function creating($application, ResourceObject $resource)
-    {
-        $this->attachOwner($application);
-    }
-
     protected function created(Application $application)
     {
-        $this->attachUser($application);
         $appTemplateService = new AppTemplateService($application);
         $appTemplateService->run();
 
         event(new Created($application, []));
     }
 
-    // We will not use template generation for update for now
-    protected function updated(Application $application)
-    {
-        // $appTemplateService = new AppTemplateService($application);
-        // $appTemplateService->run();
-    }
-
-    private function attachOwner($application)
-    {
-        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user(); // phpunit tests omi
-
-        if ($user) {
-        	$application->owner()->associate($user);
-        }
-    }
-
-    private function attachUser($application)
-    {
-        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
-
-        if ($user) {
-        	$application->users()->save($user);
-        }
+    protected function updated(Application $application) {
+        event(new Updated($application));
     }
 
     // Relationships --------------------------------------------------------------
@@ -192,6 +163,11 @@ class Adapter extends BaseAdapter
     }
     
     protected function auxPeople()
+    {
+        return $this->hasMany();
+    }
+
+    protected function eventLogs()
     {
         return $this->hasMany();
     }
