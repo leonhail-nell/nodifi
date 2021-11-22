@@ -16,6 +16,7 @@ class Schema extends BaseSchema
             'step-statuses'    => 'exclude',
             'validation-rules' => array(),
             'fields'           => array(),
+            'event-logs'       => 'exclude'
         ]);
     }
 }

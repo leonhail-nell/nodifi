@@ -4,7 +4,6 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\Tests\CommonHelpers;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -16,7 +15,8 @@ class Resources
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
-        'leads', 'aux-plenti-people', 'aux-plenti-incomes'
+        'leads', 'aux-plenti-people', 'aux-plenti-loans',
+        'aux-plenti-incomes'
     ];
 
     const FAM_SYSTEM = [

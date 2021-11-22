@@ -281,8 +281,8 @@
                                 <td>{{ $pdfData['selected_product']['Loan Term'] }}</td>
                             </tr>
                             <tr>
-                                <td class="text-gray"> Rate Range </td>
-                                <td>{{ $pdfData['selected_product']['Rate Range From'] }}% - {{ $pdfData['selected_product']['Rate Range To'] }}%</td>
+                                <td class="text-gray"> Estimated Interest Rate </td>
+                                <td>{{ $pdfData['selected_product']['Estimated Interest Rate'] }}%</td>
                             </tr>
                             <tr>
                                 <td class="text-gray">Required Amount </td>
@@ -301,8 +301,8 @@
                     <div class="inner">
                         <table class="tbl-basic-2">
                             <tr>
-                                <td class="text-blue"> Payment Range </td>
-                                <td>{{ $pdfData['selected_product']['Payment Range From'] }} - {{ $pdfData['selected_product']['Payment Range To'] }} per month</td>
+                                <td class="text-blue"> Estimated Repayment </td>
+                                <td>{{ $pdfData['selected_product']['Estimated Repayment'] }} per month</td>
                             </tr>
                             <!-- <tr>
                                 <td class="text-blue">Total Cost Range</td>
@@ -410,8 +410,8 @@
                                 <td>{{ $pdfData['alternative']['Loan Term'] }}</td>
                             </tr>
                             <tr>
-                                <td class="text-gray"> Rate Range </td>
-                                <td>{{ $pdfData['alternative']['Rate Range From'] }}% - {{ $pdfData['alternative']['Rate Range To'] }}%</td>
+                                <td class="text-gray"> Estimated Interest Rate </td>
+                                <td>{{ $pdfData['alternative']['Estimated Interest Rate'] }}%</td>
                             </tr>
                             <tr>
                                 <td class="text-gray">Required Amount </td>
@@ -430,8 +430,8 @@
                     <div class="inner">
                         <table class="tbl-basic-2">
                             <tr>
-                                <td class="text-blue"> Payment Range </td>
-                                <td>{{ $pdfData['alternative']['Payment Range From'] }} - {{ $pdfData['alternative']['Payment Range To'] }}</td>
+                                <td class="text-blue"> Estimated Repayment </td>
+                                <td>{{ $pdfData['alternative']['Estimated Repayment'] }} per month</td>
                             </tr>
                             <!-- <tr>
                                 <td class="text-blue">Total Cost Range</td>
@@ -780,10 +780,10 @@
                         <table class="tbl-basic">
                             <tr>
                                 <td>
-                                    <strong class="title-2">Brokerage Commission Range Estimate</strong>
+                                    <strong class="title-2">Brokerage Commission Estimate</strong>
                                 </td>
                                 <td>
-                                    {{ $pdfData['full_transparency_p2']['Brokerage Commission From'] }} - {{ $pdfData['full_transparency_p2']['Brokerage Commission To'] }}
+                                    {{ $pdfData['full_transparency_p2']['Brokerage Commission Estimate'] }}
                                 </td>
                             </tr>
                             <tr>

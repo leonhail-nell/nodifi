@@ -5,6 +5,8 @@
         "attributes": {
             "name": "My Group",
             "slug": "my-group",
+            "group-type": "Organisation",
+            "can-own-applications": 1,
             "created-at": "2021-09-28 01:21:21",
             "updated-at": "2021-09-28 01:21:21"
         },
@@ -43,6 +45,33 @@
                 "links": {
                     "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/themes",
                     "related": "http://nodifi.dat.test/api/v1/groups/1/themes"
+                }
+            },
+            "parent": {
+                "data": {
+                    "type": "groups",
+                    "id": "2"
+                }
+            },
+            "children": {
+                "data": [
+                    {
+                        "type": "groups",
+                        "id": "3"
+                    },
+                    {
+                        "type": "groups",
+                        "id": "4"
+                    }
+                ]
+            },
+            "event-logs": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/groups/1/relationships/event-logs",
+                    "related": "http://nodifi.dat.test/api/v1/groups/1/event-logs"
                 }
             }
         }

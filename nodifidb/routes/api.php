@@ -42,12 +42,6 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
     Route::prefix('api/v1')->group(function()
     {
-        // Auth : Login
-        Route::post('auths', 'Api\v1\UsersController@login')->name('login');
-
-        // Auth : Logout
-        Route::delete('auths', 'Api\v1\UsersController@logout')->middleware('auth:api')->name('logout');
-
         // Auth : Forgot Password
         Route::prefix('password')->middleware(['auth.token','auth:api'])->group(function(){
             Route::post('forgot-password', 'Api\Auth\ForgotPasswordController@forgotPassword');
@@ -80,11 +74,19 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('applications');
                 $relation->hasMany('groups');
                 $relation->hasMany('roles');
-                $relation->hasOne('organisation');
                 $relation->hasOne('user-setting');
                 $relation->hasMany('quote-settings');
-                $relation->hasOne('organisation');
+                // $relation->hasOne('preference', 'user-preferences');
             });
+
+/*
+            $api->resource('user-preferences')->relationships(function ($relation) {
+                $relation->hasOne('user');
+                $relation->hasOne('active-group');
+                $relation->hasOne('organisation');
+                $relation->hasMany('event-logs');
+            });
+*/
 
             $api->resource('roles')->relationships(function ($relation) {
                 $relation->hasMany('users');
@@ -99,13 +101,14 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('themes');
                 $relation->hasOne('organisation');
                 $relation->hasOne('active-theme', 'theme');
+                $relation->hasOne('parent', 'groups');
+                $relation->hasMany('children', 'groups');
+                $relation->hasMany('event-logs');
             });
 
             $api->resource('organisations')->relationships(function ($relation) {
                 $relation->hasMany('themes');
-                $relation->hasMany('users');
                 $relation->hasMany('groups');
-                $relation->hasOne('user-setting');
             });
 
             $api->resource('themes')->relationships(function ($relation) {
@@ -217,6 +220,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('quote');
                     $relation->hasMany('mapping-results');
                     $relation->hasMany('file-notes');
+                    $relation->hasMany('event-logs');
                 });
 
 
@@ -391,6 +395,23 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('application');
                     $relation->hasOne('income');
                 });
+                
+                $api->resource('aux-plenti-loans')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('loan'); 
+                });
+
+                $api->resource('events')->relationships(function ($relation) {
+                    $relation->hasMany('event-logs');
+                });
+
+                $api->resource('event-logs')->relationships(function ($relation) {
+                    $relation->hasOne('event');
+                    $relation->hasOne('user');
+                    $relation->hasOne('group');
+                    $relation->hasOne('application');
+                    $relation->hasOne('flow');
+                });
             });
 
         // FLEX -----------------------------------------------------------------------------------------
@@ -413,9 +434,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('step-statuses');
                 $relation->hasMany('validation-rules');
                 $relation->hasMany('fields');
+                $relation->hasMany('event-logs');
             })->readOnly();
 
-            $api->resource('flow-statuses')->relationships(function ($relation) {
+            $api->resource('flow-statuses')->controller('FlowStatusController')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasOne('flow');
                 $relation->hasMany('step-statuses');

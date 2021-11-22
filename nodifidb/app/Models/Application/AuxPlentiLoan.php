@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Models\Application;
+
+use Illuminate\Database\Eloquent\Model;
+
+class AuxPlentiLoan extends Model
+{
+    protected $fillable = [
+        'customer_reason',
+        'customer_reason_explanation',
+        'customer_paid_method_when_loan_due',
+    ];
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id'                                    => 'integer',
+        'customer_reason'                       => 'string',
+        'customer_reason_explanation'           => 'string',
+        'customer_paid_method_when_loan_due'    => 'string',
+        'created_at'                            => 'datetime',
+        'updated_at'                            => 'datetime',
+    ];
+
+    // default `type`
+    public $type = 'aux_plenti_loans';
+    // base `route`
+    public $baseRoute = 'aux_plenti_loans';
+    // foreign key name
+    protected const FOREIGN_KEY_NAME = 'loan_id';
+
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
+    public function getRelated()
+    {
+        return [
+            'source'      => null,
+        ];
+    }
+
+    // Relationships
+
+    public function source()
+    {
+        return $this->morphTo('loanable');
+    }
+
+    // ---------------------------------------------
+
+    public function getCasts()
+    {
+        return $this->casts;
+    }
+
+    public static function foreignKeyName()
+    {
+        return SELF::FOREIGN_KEY_NAME;
+    }
+
+
+    /**
+     * Return validations attached
+     */
+
+    public function validations()
+    {
+        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+}

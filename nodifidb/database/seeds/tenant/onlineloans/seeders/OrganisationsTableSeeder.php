@@ -20,6 +20,10 @@ class OrganisationsTableSeeder extends OrganisationSeeder
                 'name'            => 'Online Loans',
                 'slug'            => 'onlineloans',
             ],
+            [
+                'name'            => 'Price My Car',
+                'slug'            => 'pricemycar',
+            ],
         );
     }
 }

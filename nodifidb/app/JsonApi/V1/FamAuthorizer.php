@@ -31,15 +31,6 @@ class FamAuthorizer extends BaseAuthorizer
             return $this->accessible();
         }
 
-        if ($this->checkPermissions($action, $resource, 'organisation'))
-        {
-            $appGroup = $application->group;
-
-            if ( $appGroup->organisation && ($appGroup->organisation->id === $this->authUser->organisation->id) ) {
-                return $this->accessible();
-            }
-        }
-
         if ($this->checkPermissions($action, $resource, 'group'))
         {
             $appGroup = $application->group;
