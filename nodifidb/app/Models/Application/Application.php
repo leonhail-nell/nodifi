@@ -109,6 +109,7 @@ class Application extends Model
             'quote'          => null,
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
+            'auxPeople'      => 'aux-people',
             'eventLogs'      => 'event-logs'
         ];
     }
@@ -328,6 +329,11 @@ class Application extends Model
     public function fileNotes()
     {
         return $this->hasMany('\App\Models\Application\FileNote');
+    }
+    
+    public function auxPeople()
+    {
+        return $this->morphMany(AuxPlentiPerson::class, 'personable');
     }
 
     /**
