@@ -110,6 +110,7 @@ class Application extends Model
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
             'auxPeople'      => 'aux-people',
+            'auxLoan'        => 'aux-loan',
             'eventLogs'      => 'event-logs'
         ];
     }
@@ -334,6 +335,11 @@ class Application extends Model
     public function auxPeople()
     {
         return $this->morphMany(AuxPlentiPerson::class, 'personable');
+    }
+    
+    public function auxLoan()
+    {
+        return $this->morphMany(AuxPlentiLoan::class, 'loanable');
     }
 
     /**

@@ -743,7 +743,17 @@ return [
                 'auNzCitizen',
                 'auPermanentResident',
                 'onVisa'
-            ]
+            ],
+            'customer_reason' => [
+                "LowerMonthlyPayment",
+                "PlannedUpgradeOfVehicle",
+                "Other"
+            ],
+            'customer_paid_method_when_loan_due' => [
+                "TradeIn",
+                "Cash",
+                "Refinance"
+            ],
         ]
     ],
 
