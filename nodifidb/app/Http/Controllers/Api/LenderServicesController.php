@@ -12,23 +12,32 @@ use Str;
 class LenderServicesController extends Controller
 {
     private const LENDER_SERVICES_PATH = 'App\Nodifi\Services\\';
+    
+    private const LENDER_SERVICES = [
+        "society-one-pl-rate-estimate" => "SocietyOne"
+    ];
 
     public function run($lender, $application)
     {
         $results = [];
-        $quoteServiceName = ucfirst(Str::camel($lender))."Service";
-        $quoteServiceClass = self::LENDER_SERVICES_PATH . $quoteServiceName;
         
-        if ( !class_exists($quoteServiceClass) ) return false;
+        if ( !isset(self::LENDER_SERVICES[$lender]) ) return false;
         
-        $quoteService = new $quoteServiceClass([
-                    'record'   => $application,
-                ]);
+        $lenderService = self::LENDER_SERVICES[$lender];
         
-        $quoteServiceRes = $quoteService->runQuote();
+        $lenderServiceName = $lenderService."Service";
+        $lenderServiceClass = self::LENDER_SERVICES_PATH . $lenderServiceName;
         
-        if($quoteServiceRes)
-            $results[$lender] = $quoteServiceRes;
+        if ( !class_exists($lenderServiceClass) ) return false;
+        
+        $lenderService = new $lenderServiceClass([
+            'record'   => $application,
+        ]);
+        
+        $lenderServiceRes = $lenderService->runQuote();
+        
+        if($lenderServiceRes)
+            $results[$lender] = $lenderServiceRes;
         
         return $results;
         
