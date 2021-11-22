@@ -393,7 +393,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 
                 $api->resource('aux-plenti-loans')->relationships(function ($relation) {
                     $relation->hasOne('application');
-                    $relation->hasOne('loan');
+                    $relation->hasOne('loan'); 
+                });
 
                 $api->resource('events')->relationships(function ($relation) {
                     $relation->hasMany('event-logs');
