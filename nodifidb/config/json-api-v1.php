@@ -91,6 +91,10 @@ return [
         'mappings'         => \App\Models\Application\Mapping::class,
         'mapping-results'  => \App\Models\Application\MappingResult::class,
         'file-notes'       => \App\Models\Application\FileNote::class,
+        'aux-plenti-people' => \App\Models\Application\AuxPlentiPerson::class,
+        // 'user-preferences' => \App\UserPreference::class,
+        'events'           => \App\Models\Application\Event::class,
+        'event-logs'       => \App\Models\Application\EventLog::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

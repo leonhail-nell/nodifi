@@ -75,6 +75,7 @@ class ValidationRule extends Model
         return self::where([
             'resource' => $resourceType,
             'strict' => 1,
+            'active' => 1,
         ]);
     }
 }

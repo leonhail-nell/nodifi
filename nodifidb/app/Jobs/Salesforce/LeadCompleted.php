@@ -12,6 +12,7 @@ use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use Illuminate\Support\Facades\Log;
 use Exception;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Models\Application\Lead;
 
 class LeadCompleted implements ShouldQueue
 {
@@ -192,22 +193,12 @@ class LeadCompleted implements ShouldQueue
 
         ];
 
-        // * Get Introducer -------------------------
+        // * Set Introducer / Introducer Support -------------------------
 
-        if (!empty(self::$application)) {
+        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Lead', Lead::EVENTS['created']);
 
-            if (!empty(self::$application->owner()->first())) {
-                $intoducer_username = self::$application->owner()->first()->username;
-                // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
-
-                if ($intoducer_username != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_username);
-
-                    if (is_array($introducer)) {
-                        $finalJSONList += $introducer;
-                    }
-                }
-            }
+        if (!empty($introducer)) {
+            $finalJSONList = array_merge($finalJSONList, $introducer);
         }
 
         return json_encode($finalJSONList);

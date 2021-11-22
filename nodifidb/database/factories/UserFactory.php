@@ -23,7 +23,6 @@ $factory->afterCreating(User::class, function ($resource) {
 
     $resource->role()->associate(Helper::makeResource('roles'));
     $resource->groups()->save(Helper::makeResource('groups'));
-    $resource->organisation()->associate(Helper::makeResource('organisations'));
 
     $resource->save();
 });

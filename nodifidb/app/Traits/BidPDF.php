@@ -549,19 +549,17 @@ trait BidPDF
                             ->where('lender_type',$lender_type)
                             ->first();
 
-        $return_data['Lender Name']            = $bidLender->lender_name;
-        $return_data['Lender Class']           = $bidLender->lender_logo_class;
-        $return_data['Loan Term']              = $bidLender->loan_term ." Months";
-        $return_data['Balloon Amount']         = "$ ".number_format( $bidLender->balloon_amount ,2);
-        $return_data['Rate Range From']        = number_format( $bidLender->rate_range_from ,2);
-        $return_data['Rate Range To']          = number_format( $bidLender->rate_range_to ,2);
-        $return_data['Payment Range From']     = "$ ".number_format( $bidLender->payment_range_from ,2);
-        $return_data['Payment Range To']       = "$ ".number_format( $bidLender->payment_range_to ,2);
-        $return_data['Required Loan Amount']   = "$ ".number_format( $bidLender->required_loan_amount ,2);
-        $return_data['Loan Fees Amount']       = "$ ".number_format( $bidLender->loan_fees_amount ,2);
-        $return_data['Total Loan Amount']      = "$ ".number_format( $bidLender->total_loan_amount ,2);
-        $return_data['Total Cost Range From']  = "$ ".number_format( $bidLender->total_cost_range_from ,2);
-        $return_data['Total Cost Range To']    = "$ ".number_format( $bidLender->total_cost_range_to ,2);
+        $return_data['Lender Name']             = $bidLender->lender_name;
+        $return_data['Lender Class']            = $bidLender->lender_logo_class;
+        $return_data['Loan Term']               = $bidLender->loan_term ." Months";
+        $return_data['Balloon Amount']          = "$ ".number_format( $bidLender->balloon_amount ,2);
+        $return_data['Estimated Interest Rate'] = number_format( $bidLender->customer_rate ,2);
+        $return_data['Estimated Repayment']     = "$ ".number_format( $bidLender->monthly_payment ,2);
+        $return_data['Required Loan Amount']    = "$ ".number_format( $bidLender->required_loan_amount ,2);
+        $return_data['Loan Fees Amount']        = "$ ".number_format( $bidLender->loan_fees_amount ,2);
+        $return_data['Total Loan Amount']       = "$ ".number_format( $bidLender->total_loan_amount ,2);
+        $return_data['Total Cost Range From']   = "$ ".number_format( $bidLender->total_cost_range_from ,2);
+        $return_data['Total Cost Range To']     = "$ ".number_format( $bidLender->total_cost_range_to ,2);
 
         if($lender_type == "Alternative")
             $return_data['Alternative Summary'] = $bid->alternative_summary;
@@ -639,8 +637,7 @@ trait BidPDF
         $credit_available_after = number_format($bidLender->required_loan_amount,2);
         $monthly_afk = $bidLender->monthly_account_fee;
         $origination_fee = $bidLender->origination_fee;
-        $broker_from_comm_inc_gst = $bidLender->brokerage_commission_from;
-        $broker_to_comm_inc_gst = $bidLender->brokerage_commission_to;
+        $brokerage_commission = $bidLender->brokerage_commission;
 
         $return_data['Setup and Risk Fees']              = "$ ".number_format($setup_risk_fees,2);
         $return_data['PPSR Fee']                         = "$ ".number_format($ppsr_fee,2);
@@ -648,8 +645,7 @@ trait BidPDF
         $return_data['Credit available after all fees']  = "$ ".$credit_available_after;
         $return_data['Monthly AKF']                      = "$ ".number_format($monthly_afk,2);
         $return_data['Origination Fee']                  = "$ ".number_format($origination_fee,2);
-        $return_data['Brokerage Commission From']        = "$ ".number_format($broker_from_comm_inc_gst,2);
-        $return_data['Brokerage Commission To']          = "$ ".number_format($broker_to_comm_inc_gst,2);
+        $return_data['Brokerage Commission Estimate']    = "$ ".number_format($brokerage_commission,2);
         $return_data['Partner Name']                     = $bid->referral_partner_name;
         $return_data['Referral Fee Estimate']            = "$ ".number_format($bid->referral_fee_estimate,2);
 

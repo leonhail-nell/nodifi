@@ -3,6 +3,7 @@
 namespace App\Http\Helpers;
 
 use Carbon\Carbon;
+use Str;
 
 class DataHelpers
 {
@@ -11,28 +12,35 @@ class DataHelpers
         return mb_strimwidth($string, 0, $maxLength, "...");
     }
 
-    public static function sanitizeKeys(array $array)
+    public static function sanitizeKeys(array $array, string $case='kebab')
     {
         $keys = array();
 
         foreach ($array as $key => $value) {
 
-            if(is_string($key)){
+            switch($case){
+                case "camel":
+                    $key = Str::camel($key);
+                break;
+                default: //Kebab Case
+                    if(is_string($key)){
 
-                $key = (strpos($key, ' ') !== false || strpos($key, '_') !== false) ? strtolower($key) : $key;
-
-                $newKey = str_replace('_', ' ', $key);
-                $newKey = str_replace(' ', '', ucwords($newKey));
-                $newKey = self::fromCamelCase($newKey);
-
-                $key = $newKey;
-
+                        $key = (strpos($key, ' ') !== false || strpos($key, '_') !== false) ? strtolower($key) : $key;
+        
+                        $newKey = str_replace('_', ' ', $key);
+                        $newKey = str_replace(' ', '', ucwords($newKey));
+                        $newKey = self::fromCamelCase($newKey);
+        
+                        $key = $newKey;
+        
+                    }
+                break;  
             }
-
+            
             $keys[$key] = $value;
 
             if (is_array($value)) {
-                $keys[$key] = self::sanitizeKeys($value);
+                $keys[$key] = self::sanitizeKeys($value, $case);
             }
         }
 

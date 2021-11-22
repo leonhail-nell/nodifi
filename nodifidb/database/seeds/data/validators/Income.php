@@ -2067,4 +2067,40 @@ return array(
             "rule" => "date_format:Y-m-d",
         ],
     ],
+    [
+        "id" => "144",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-39", // situation_casual_under_20_hours
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "nullable",
+        ],
+    ],
+    [
+        "id" => "145",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-39", // situation_casual_under_20_hours
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "sometimes",
+        ],
+    ],
+    [
+        "id" => "146",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "12-39", // situation_casual_under_20_hours
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.boolean'))
+        ]
+    ]
 );

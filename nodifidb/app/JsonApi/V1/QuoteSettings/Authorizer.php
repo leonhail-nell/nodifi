@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1\QuoteSettings;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAuthorizer;
 
 class Authorizer extends BaseAuthorizer
@@ -18,29 +19,10 @@ class Authorizer extends BaseAuthorizer
      */
     protected function hasRecordPermission($record, $action, $resource): bool
     {
-        $owner = $record->owner->id;
+        if (parent::hasRecordPermission($record, $action, $resource)) return $this->accessible();
 
-        if ($this->checkPermissions($action, $resource, 'all')) {
-            return $this->accessible();
-        }
+        $accessibleRecords = Resources::getClass('quote-settings')::allAccessible($this->authUser);
 
-        if ($this->checkPermissions($action, $resource, 'organisation'))
-        {
-            // todo: check if under organisation
-        }
-
-        if ($this->checkPermissions($action, $resource, 'group'))
-        {
-            // todo: check if under group
-        }
-
-        if ($this->checkPermissions($action, $resource, 'own'))
-        {
-            if ($owner == $this->authUser->id) {
-                return true;
-            }
-        }
-
-        return false;
+        return $accessibleRecords->where('id', $record->id)->isNotEmpty() ? $this->accessible() : false;
     }
 }

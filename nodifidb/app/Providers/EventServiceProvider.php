@@ -16,6 +16,10 @@ class EventServiceProvider extends ServiceProvider
         'Laravel\Passport\Events\AccessTokenCreated' => [
             'App\Listeners\UserLoggedIn',
         ],
+        \SocialiteProviders\Manager\SocialiteWasCalled::class => [
+            // add your listeners (aka providers) here
+            \SocialiteProviders\Okta\OktaExtendSocialite::class . '@handle',
+        ],
     ];
 
     /**
@@ -46,6 +50,8 @@ class EventServiceProvider extends ServiceProvider
         'App\Listeners\EventLogEventSubscriber',
         'App\Listeners\ApplicationEventSubscriber',
         'App\Listeners\tenant\group\PriceMyCarEventSubscriber',
+        'App\Listeners\StepEventSubscriber',
+        'App\Listeners\GroupEventSubscriber',
     ];
 
 

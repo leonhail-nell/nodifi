@@ -13,11 +13,12 @@ class Schema extends BaseSchema
         return $this->formatRelationships($resource, [
             'user-setting'         => array(),
             'roles'                => array(),
-            'organisation'         => array(),
             'groups'               => array(),
             'quote-settings'       => 'exclude',
             'created-applications' => 'exclude',
             'applications'         => 'exclude',
+            //'preference'           => array(),
+            'event-logs'           => 'exclude'
         ]);
     }
 }

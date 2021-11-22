@@ -46,6 +46,12 @@ class Schema extends BaseSchema
             ],
             'mapping-results' => 'exclude',
             'file-notes'      => array(),
+            'aux-people'      => [
+                self::DATA => function () use ($resource) {
+                    return $resource->auxPeople()->get();
+                },
+            ],
+            'event-logs'      => 'exclude'
         ]);
     }
 }

@@ -29,7 +29,7 @@ class InviteApplicantService extends Service
             return;
         }
 
-        $user = $this->getUser($email, $firstName, $lastName, $application->owner->organisation);
+        $user = $this->getUser($email, $firstName, $lastName);
 
         if ( is_null($application->users()->find($user)) ) {
             $application->users()->save($user);
@@ -72,7 +72,7 @@ class InviteApplicantService extends Service
         }
     }
 
-    private function getUser($email, $firstName, $lastName, $organistion) {
+    private function getUser($email, $firstName, $lastName) {
 
         $user = Resources::getClass('users')::where('email', $email)->where('active', 1);
 

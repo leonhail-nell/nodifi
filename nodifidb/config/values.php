@@ -612,7 +612,11 @@ return [
         'Own Outright',
         'Renter - Agent',
         'Renter - Private'
-    ],    
+    ],
+    'occupancy_situations' => [ 
+        'Current',
+        'Previous'
+    ],
     'application_types' => [
         'Consumer - Individual',
         'Consumer - Individual - Non Borrowing Spouse',
@@ -640,6 +644,7 @@ return [
     ],
     'loan_products' => [
         'Consumer Asset',
+        'Consumer Unsecured',
         'Commercial Asset'
     ],
     'preferred_loan_terms' => [
@@ -693,10 +698,10 @@ return [
         'Solar Equipment'
     ],
 */
-    
-    // these are the same values as the commented out sub_asset_types, but they have been organised under their respective asset types. 
-    // This was altered to support the quote service page which needs to define the conditional logic around assets and sub-assets 
-    
+
+    // these are the same values as the commented out sub_asset_types, but they have been organised under their respective asset types.
+    // This was altered to support the quote service page which needs to define the conditional logic around assets and sub-assets
+
     'heavy_vehicle_sub_asset_types' => [
         'Bus',
         'Crane',
@@ -732,5 +737,24 @@ return [
         'Motorbike (Road Registered)',
         'Motorhome',
 	],
+    'lenders' => [
+        'plenti' => [
+            'residency' => [
+                'auNzCitizen',
+                'auPermanentResident',
+                'onVisa'
+            ]
+        ]
+    ],
 
+    'group_types' => [
+        'Organisation',
+        'Business Group',
+        'Site',
+    ],
+    'tmd_client_recommendation_reasons' => [
+        'Client Best Interest',
+        'Client Requested',
+        'Other'
+    ]
 ];

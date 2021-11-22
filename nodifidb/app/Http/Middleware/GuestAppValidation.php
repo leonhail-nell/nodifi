@@ -141,15 +141,6 @@ class GuestAppValidation
 
             if ($user->hasPermission($action, $resourceType, 'all')) return true;
 
-            if ($user->hasPermission($action, $resourceType, 'organisation')) {
-
-                $appGroup = $app->group()->first();
-
-                if ( $appGroup->organisation && ($appGroup->organisation->id === $user->organisation->id) ) {
-                    return true;
-                }
-            }
-
             if ($user->hasPermission($action, $resourceType, 'group')) {
 
                 $appGroup = $app->group()->first();

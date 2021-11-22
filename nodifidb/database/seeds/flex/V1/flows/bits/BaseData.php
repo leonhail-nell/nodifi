@@ -476,6 +476,163 @@ class BaseData
 			'config' => 'b2c/flow-7-2-1.json',
 		],
 
+		// FLEX1-5006
+		[
+			'slug' => 'flow-8-1',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/flow-8-1.json',
+		],
+
+		// FLEX1-5857 (allPreviousStepsAreValid convert to BE)
+		[
+			'slug' => 'b2b-consumer-asset-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-consumer-asset-3.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-consumer-personal-3.json',
+		],
+		[
+			'slug' => 'b2b-commercial-asset-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-commercial-asset-3.json',
+		],
+		[
+			'slug' => 'b2b-commercial-funding-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-commercial-funding-3.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-commercial-individual-asset-3.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-funding-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-commercial-individual-funding-3.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-consumer-personal-bid-3.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-bid-3',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2b/b2b-consumer-asset-bid-3.json',
+		],
+		[
+			'slug' => 'b2c-consumer-asset-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-consumer-asset-4.json',
+		],
+		[
+			'slug' => 'b2c-consumer-personal-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-consumer-personal-4.json',
+		],
+		[
+			'slug' => 'b2c-commercial-asset-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-commercial-asset-4.json',
+		],
+		[
+			'slug' => 'b2c-commercial-funding-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-commercial-funding-4.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-asset-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-commercial-individual-asset-4.json',
+		],
+		[
+			'slug' => 'b2c-commercial-individual-funding-4',
+			'description' => "B2C flow 8. Online Loans - Mini App. Dynamic Fields.",
+			'config' => 'b2c/b2c-commercial-individual-funding-4.json',
+		],
+		// OL Short Flows
+		[
+			'slug' => 'flow-8-2',
+			'description' => "B2C flow 8 for OL short flows",
+			'config' => 'b2c/flow-8-2.json',
+		],
+		// version 4 Flows
+		[
+			'slug' => 'b2b-consumer-asset-bid-4',
+			'description' => "B2B full application for consumer asset bid loans.",
+			'config' => 'b2b/b2b-consumer-asset-bid-4.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid-4',
+			'description' => "B2B full application for consumer personal bid loans.",
+			'config' => 'b2b/b2b-consumer-personal-bid-4.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-4',
+			'description' => "B2B full application for consumer personal loans.",
+			'config' => 'b2b/b2b-consumer-personal-4.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-4',
+			'description' => "B2B full application for consumer asset loans.",
+			'config' => 'b2b/b2b-consumer-asset-4.json',
+		],
+		[
+			'slug' => 'b2b-commercial-asset-4',
+			'description' => "B2B full application for commercial asset loans.",
+			'config' => 'b2b/b2b-commercial-asset-4.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset-4',
+			'description' => "B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage).",
+			'config' => 'b2b/b2b-commercial-individual-asset-4.json',
+		],
+
+		// FLEX1-6747 (App Owner info)
+		[
+			'slug' => 'b2b-consumer-personal-5',
+			'description' => "B2B full application for consumer personal loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-consumer-personal-5.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-5',
+			'description' => "B2B full application for consumer asset loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-consumer-asset-5.json',
+		],
+		[
+			'slug' => 'b2b-commercial-asset-5',
+			'description' => "B2B full application for commercial asset loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-commercial-asset-5.json',
+		],
+		[
+			'slug' => 'b2b-commercial-funding-5',
+			'description' => "B2B full application for commercial funding loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-commercial-funding-5.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-asset-5',
+			'description' => "B2B full application for commercial individual asset loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-commercial-individual-asset-5.json',
+		],
+		[
+			'slug' => 'b2b-commercial-individual-funding-5',
+			'description' => "B2B full application for commercial individual funding loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-commercial-individual-funding-5.json',
+		],
+		[
+			'slug' => 'b2b-consumer-asset-bid-5',
+			'description' => "B2B full application for consumer asset bid loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-consumer-asset-bid-5.json',
+		],
+		[
+			'slug' => 'b2b-consumer-personal-bid-5',
+			'description' => "B2B full application for consumer personal bid loans with app owner info in sidebar.",
+			'config' => 'b2b/b2b-consumer-personal-bid-5.json',
+		]
 	];
 
 	public static function flows()

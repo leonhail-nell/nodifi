@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Group extends Model
 {
     protected $fillable = [
-        'slug',
-        'name'
+        'name',
+        'group_type',
+        'can_own_applications',
     ];
-
     /**
      * Primary key type.
      *
@@ -24,13 +24,16 @@ class Group extends Model
      * @var array
      */
     protected $casts = [
-        'id'              => 'integer',
-        'name'            => 'string',
-        'slug'            => 'string',
-        'organisation_id' => 'integer',
-        'active_theme_id' => 'integer',
-        'created_at'      => 'datetime',
-        'updated_at'      => 'datetime',
+        'id'                   => 'integer',
+        'name'                 => 'string',
+        'slug'                 => 'string',
+        'group_type'           => 'string',
+        'can_own_applications' => 'integer',
+        'parent_id'            => 'integer',
+        'organisation_id'      => 'integer',
+        'active_theme_id'      => 'integer',
+        'created_at'           => 'datetime',
+        'updated_at'           => 'datetime',
     ];
 
     // default `type`
@@ -39,6 +42,12 @@ class Group extends Model
     public $baseRoute = 'groups';
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'group_id';
+
+    const EVENTS = [
+        'created' => 'groups.created',
+        'updated' => 'groups.updated',
+        'deleted' => 'groups.deleted',
+    ];
 
     /*
      * ****************************************
@@ -55,6 +64,9 @@ class Group extends Model
             'themes'       => null,
             'activeTheme'  => 'active-theme',
             'organisation' => null,
+            'parent'       => null,
+            'children'     => null,
+            'eventLogs'    => 'event-logs'
         ];
     }
 
@@ -93,8 +105,25 @@ class Group extends Model
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
+    public function parent() {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    public function children() {
+        return $this->hasMany(self::class, 'parent_id');
+    }
+
+    public function eventLogs()
+    {
+        return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
     public static function foreignKeyName()
     {
         return Group::FOREIGN_KEY_NAME;
+    }
+
+    public function canOwnApps() {
+        return $this->can_own_applications === 1;
     }
 }

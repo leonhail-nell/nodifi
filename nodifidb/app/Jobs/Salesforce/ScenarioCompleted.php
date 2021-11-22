@@ -12,6 +12,7 @@ use Exception;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Http\Controllers\SalesforceDataController;
+use App\Models\Application\Lead;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 
 use App\Nodifi\Services\SalesforceLeadToCaseService;
@@ -174,26 +175,16 @@ class ScenarioCompleted implements ShouldQueue
             "Financials_Available__c"          => $lead->financials_available,
             "Partition__c"                     => self::$partition,
             "Channel__c"                       => self::$channel,
-            "RecordTypeID"                     => config('app.env') == "production" ? "0128w0000004HV2AAM" : "0122O000000sSPO"
+            "RecordTypeID"                     => "0128w0000004HV2AAM"
 
         ];
 
-        // * Get Introducer -------------------------
+        // * Set Introducer / Introducer Support -------------------------
 
-        if (!empty(self::$application)) {
+        $introducer = Helpers::setIntroducerAndSupport(self::$application, 'Case', Lead::EVENTS['created']);
 
-            if (!empty(self::$application->owner()->first())) {
-                $intoducer_username = self::$application->owner()->first()->username;
-                // $intoducer_email = "tran.zha@loanmarket.com.au"; //"john@motorhut.com.au"; // sample emails only
-
-                if ($intoducer_username != null) {
-                    $introducer = Helpers::getIntroducer($intoducer_username, false, 'Case');
-
-                    if (is_array($introducer)) {
-                        $finalJSONList += $introducer;
-                    }
-                }
-            }
+        if (!empty($introducer)) {
+            $finalJSONList = array_merge($finalJSONList, $introducer);
         }
 
         return json_encode($finalJSONList);
