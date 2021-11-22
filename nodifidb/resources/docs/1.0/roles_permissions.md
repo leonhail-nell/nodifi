@@ -2,7 +2,7 @@
 
 ## Roles
 
-Roles are resources that are related to Users. They serve as containers for resource permissions.
+Roles are resources that are related to Users. They serve as containers for resource permissions. See permission matrix [here](https://docs.google.com/spreadsheets/d/1bvYxKCIzi2za0kqL0eKljMeZF1nrpEEb7CXi4RoCxj4/edit?usp=sharing).
 
 ### Adding Roles
 

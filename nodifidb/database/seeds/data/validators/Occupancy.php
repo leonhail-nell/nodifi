@@ -233,4 +233,16 @@ return array(
             "rule" => "date_format:Y-m-d",
         ],
     ],
+    [
+        "id" => "19",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "7-4", // occupancy_situation
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.occupancy_situations'))
+        ]
+    ],
 );

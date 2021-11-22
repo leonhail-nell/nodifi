@@ -37,6 +37,9 @@
             "calculation": {
                 "data": null
             },
+            "event-logs": {
+                "data": null
+            },
             "expenses": {
                 "data": []
             },

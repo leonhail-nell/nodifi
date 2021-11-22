@@ -6,7 +6,7 @@ return array(
     [
         'id' => '1',
         'resource' => $resource,
-        "active" => 1,
+        "active" => 0,
         'strict' => '1',
         'level' => 'record',
         'value' => null,
@@ -47,7 +47,7 @@ return array(
     [
         "id" => "4",
         "resource" => "$resource",
-        "active" => 1,
+        "active" => 0,
         "strict" => "1",
         "level" => "field",
         "field_id" => "21-2",
@@ -59,7 +59,7 @@ return array(
     [
         "id" => "5",
         "resource" => "$resource",
-        "active" => 1,
+        "active" => 0,
         "strict" => "1",
         "level" => "field",
         "field_id" => "21-2", // slug
@@ -78,6 +78,42 @@ return array(
         'validator' => 'CommonStrictRules',
         "data" => [
             'validation' => 'uniqueSlug',
+        ],
+    ],
+    [
+        "id" => "7",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "21-3", // group_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "required",
+        ],
+    ],
+    [
+        "id" => "8",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "21-3", // group_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string"
         ]
-    ]
+    ],
+    [
+        "id" => "9",
+        "resource" => $resource,
+        'active' => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "21-3", // group_type
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "in:" . implode(',', config('values.group_types'))
+        ],
+    ],
 );

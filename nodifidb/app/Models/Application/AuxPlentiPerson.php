@@ -16,10 +16,16 @@ class AuxPlentiPerson extends Model
      * @var array
      */
     protected $casts = [
-        'id'                                    => 'integer',
-        'residency'                             => 'string',
-        'created_at'                            => 'datetime',
-        'updated_at'                            => 'datetime',
+        'id'              => 'integer',
+        'personable_id'   => 'integer',
+        'personable_type' => 'string',
+        'residency'       => 'string',
+        'created_at'      => 'datetime',
+        'updated_at'      => 'datetime',
+    ];
+    
+    static $excludeFromSchemaAttributes = [
+        'personable_type'
     ];
 
     // default `type`

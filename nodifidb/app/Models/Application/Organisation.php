@@ -34,26 +34,14 @@ class Organisation extends Model
     public function getRelated()
     {
         return [
-            'themes'      => null,
-            'users'       => null,
-            'userSetting' => 'user-setting',
-            'groups'      => 'groups',
+            'themes' => null,
+            'groups' => 'groups',
         ];
     }
 
     public function themes()
     {
         return $this->hasMany('\App\Models\Application\Theme');
-    }
-
-    public function users()
-    {
-        return $this->hasMany('\App\User');
-    }
-
-    public function userSetting()
-    {
-        return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
     }
 
     public function groups()

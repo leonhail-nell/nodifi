@@ -7,12 +7,18 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\SalesforceDataController;
 
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Models\Application\Application;
 
 class LeadRelatedDataHelpers
 {
     
     CONST CONFIG_PATH_WINDOWS = 'resources\files\lookup';
 	CONST CONFIG_PATH_LINUX 	= 'resources/files/lookup';
+
+    const TENANT_GROUP_MAPPING = [
+                    'Nodifi' => 'NODIFI_NODI',
+                    'Loan Market' => 'LOAN_MARKET_LMAF'
+                ];
     
     public static function getKindName($resource, $kindId)
     {
@@ -682,6 +688,12 @@ class LeadRelatedDataHelpers
 
         }
 
+        //* If the primary person is empty, get the first person in the record
+        if (empty($primary_person)) {
+            //* get the first person from $people array
+            return $people[0];
+        }
+
         return $primary_person;
     }
     
@@ -801,7 +813,75 @@ class LeadRelatedDataHelpers
         return [$asset_type, $sub_asset_type];
     }
 
-    public static function getIntroducer($username, $isSupport = false, $sf_object = 'Leads')
+    public static function setIntroducerAndSupport($application, $sfObject = 'Lead', $eventName = Application::EVENTS['submitted'])
+    {
+        $array = [];
+
+        if(is_null($application)) return;
+        if($application->isGuest()) return [];
+
+        $eventLogs = $application->eventLogs;
+        $owner = $application->owner()->first()->username;
+
+        //* get application group
+        $group = $application->group;
+
+        $salesforce = new SalesforceDataController();
+        $introducer = $salesforce->fetchBrokerContactById($owner);
+
+        if (!is_null($group) && $sfObject != 'Case') {
+
+            if ($group->id == 1) {
+
+                $salesfcGroup = $introducer[0]->Partner__c ?? null;
+
+            } else {
+
+                $groupRecord = $salesforce->fetchPartnerByGroupId($group->id, self::TENANT_GROUP_MAPPING[getCurrentTenant()]);
+                $salesfcGroup = $groupRecord[0]->Id ?? null;
+            }
+        }
+        // $owner = 'NODI.056120';
+
+        $key = ($sfObject == 'Case') ? 'Introducer1__c'  : 'Introducer__c';
+        $array[$key] = $introducer[0]->Id ?? null;
+        $array['Referral_Partner__c'] = $introducer[0]->Partner__c ?? null;
+        $array['Partner_Group__c'] = $introducer[0]->Partner__r->Partner_Parent__c ?? null;
+        if($sfObject != 'Case'){
+            $array['Nod_Group__c'] = $salesfcGroup ?? null;
+        }
+       
+
+        if (!is_null($eventLogs)) {
+
+            foreach ($eventLogs as $key => $event) {
+
+                if ($event->event->name == $eventName) {
+
+                    $submitter = $event->user->username;
+
+                    if (!is_null($submitter) && ($submitter != $owner)) {
+
+                        $introducerSupport = $salesforce->fetchBrokerContactById($submitter);
+
+                        if (!is_null($introducerSupport)) {
+
+                            $key1 = ($sfObject == 'Case') ? 'Introducer1_Support__c'  : 'Introducer_Support__c';
+
+                            $array[$key1] = $introducerSupport[0]->Id ?? null;
+                        }
+                    }
+                }
+            }
+        }
+        
+        return $array;
+
+    }
+
+    //* getIntroducerOLD is deprecated method, please don't use this
+
+    public static function getIntroducerOLD($username, $isSupport = false, $sf_object = 'Leads')
     {
 
         // $username = "NODI.055576";
@@ -877,5 +957,17 @@ class LeadRelatedDataHelpers
 
         return null;
 
+    }
+
+    public static function setSubmissionType($application)
+    {   
+        $isTickNFlick = $application->leads()->where('form', "Tick n Flick")->exists();
+        $submissionType = ($isTickNFlick) ? "Lead" : "Full Application";
+
+        if ($application->tnf === 1 && $submissionType == 'Full Application') {
+            return "Lead";
+        }else{
+            return $submissionType;
+        }
     }
 }

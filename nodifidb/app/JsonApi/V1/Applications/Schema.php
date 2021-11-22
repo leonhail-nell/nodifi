@@ -56,6 +56,7 @@ class Schema extends BaseSchema
                     return $resource->auxLoan()->get();
                 },
             ],
+            'event-logs'      => 'exclude'
         ]);
     }
 }

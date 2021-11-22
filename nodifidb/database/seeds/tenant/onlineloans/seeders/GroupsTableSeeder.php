@@ -16,6 +16,15 @@ class GroupsTableSeeder extends GroupSeeder
                 'slug'               => 'leads',
                 'themes'             => [1,2,3,4,5],
                 'organisation_id'    => Organisation::slug('onlineloans'),
+                'can_own_applications'  => 1,
+            ],
+            [
+                'active_theme_id'       => 5,
+                'name'                  => 'Price My Car',
+                'slug'                  => 'pricemycar',
+                'themes'                => [1,2,3,4,5],
+                'organisation_id'       => Organisation::slug('pricemycar'),
+                'can_own_applications'  => 1,
             ],
         );
     }

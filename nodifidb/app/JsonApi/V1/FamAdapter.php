@@ -2,6 +2,7 @@
 
 namespace App\JsonApi\V1;
 
+use App\Events\Application\Updated as FamUpdated;
 use App\Http\Helpers\JsonApi\Filters\FamAuthFilter;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Str;
@@ -9,6 +10,7 @@ use Illuminate\Support\Str;
 class FamAdapter extends BaseAdapter
 {
     protected $hasAppThrough = null;
+    protected $hasAuxResource = null;
 
     protected function authFilter($query) {
 
@@ -28,15 +30,45 @@ class FamAdapter extends BaseAdapter
         $this->checkApplicationRelationship($record, 'update');
     }
 
+    protected function created($record) {
+
+        $application = $this->getApplication($record);
+
+        event(new FamUpdated($application));
+    }
+
+    protected function updated($record) {
+
+        $application = $this->getApplication($record);
+
+        event(new FamUpdated($application));
+    }
+
+    protected function getApplication($record) {
+
+        if($this->hasAuxResource){
+            
+            $sourceRelationship = $this->hasAuxResource;
+            $resource = $record->$sourceRelationship->type;
+            
+            return is_null($resource) ? $record->$sourceRelationship : $record->$sourceRelationship->application;
+            
+        } else {
+            $relationship = $this->hasAppThrough;
+
+            return is_null($relationship) ? $record->application : $record->$relationship->application;
+        }
+        
+    }
+
     protected function checkApplicationRelationship($record, $action)
     {
-        $relationship = $this->hasAppThrough;
-        $application = is_null($relationship) ? $record->application : $record->$relationship->application;
+        $application = $this->getApplication($record);
 
         if ( $application && !$application->accessible($action) )
         {
-            $id = $relationship ? $record->id : $application->id;
-            $type = Str::plural($relationship ?? 'application');
+            $id = $this->hasAppThrough ? $record->id : $application->id;
+            $type = Str::plural($this->hasAppThrough ?? 'application');
 
             abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: $type, id: $id).");
         }

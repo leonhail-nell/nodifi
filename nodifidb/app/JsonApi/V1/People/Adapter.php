@@ -10,8 +10,10 @@ class Adapter extends FamAdapter
 {
     protected $resourceType = 'people';
 
-    protected function updated($person, $resource)
+    protected function updated($person)
     {
+        parent::updated($person);
+
         Service::runMany([
             'equifax@getCreditScore' => new EquifaxService($person),
         ]);

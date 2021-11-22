@@ -4,7 +4,6 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\Console;
 use App\Http\Helpers\Tests\CommonHelpers;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
