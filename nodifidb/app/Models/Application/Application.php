@@ -335,17 +335,17 @@ class Application extends Model
     
     public function auxPeople()
     {
-        return $this->morphMany(AuxPlentiPerson::class, 'personable');
+        return $this->hasMany('\App\Models\Application\AuxPlentiPerson');
     }
     
     public function auxLoan()
     {
-        return $this->morphMany(AuxPlentiLoan::class, 'loanable');
+        return $this->hasMany('\App\Models\Application\AuxPlentiLoan');
     }
 
     public function auxIncomes()
     {
-        return $this->morphMany(AuxPlentiIncome::class, 'incomeable');
+        return $this->hasMany('\App\Models\Application\AuxPlentiIncome');
     }
 
     /**

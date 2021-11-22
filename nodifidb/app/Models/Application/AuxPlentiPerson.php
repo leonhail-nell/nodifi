@@ -44,8 +44,8 @@ class AuxPlentiPerson extends Model
     public function getRelated()
     {
         return [
-            'source'      => null
-         
+            'application'   => null,
+            'person'        => null
         ];
     }
 
@@ -54,9 +54,14 @@ class AuxPlentiPerson extends Model
     /**
      * Return application this person belongs to
      */
-    public function source()
+    public function application()
     {
-        return $this->morphTo('personable');
+        return $this->belongsTo('\App\Models\Application\Application');
+    }
+    
+    public function person()
+    {
+        return $this->belongsTo('\App\Models\Application\Person');
     }
 
     // ---------------------------------------------

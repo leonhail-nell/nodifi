@@ -72,7 +72,7 @@ return array(
         'validator' => 'RelatedRequired',
         'data' => [
             "related" => [
-                "relationship" => "source",
+                "relationship" => "application",
                 "min" => 1,
                 "max" => 1
             ]
@@ -84,11 +84,12 @@ return array(
         'active' => 1,
         'strict' => '1',
         'level' => 'record',
-        'validator' => 'PolymorphicAllowedTypes',
+        'validator' => 'RelatedRequired',
         'data' => [
             "related" => [
-                "relationship" => "source",
-                "resources" => ["applications","loans"]
+                "relationship" => "loan",
+                "min" => 1,
+                "max" => 1
             ]
         ]
     ]

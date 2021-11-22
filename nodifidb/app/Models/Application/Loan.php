@@ -179,7 +179,7 @@ class Loan extends Model
     }
     
     public function auxLoan() {
-        return $this->morphOne(AuxPlentiLoan::class, 'loanable');
+        return $this->hasOne('App\Models\Application\AuxPlentiLoan');
     }
 
     public static function foreignKeyName()

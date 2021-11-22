@@ -191,7 +191,7 @@ class Income extends Model
 
     public function auxIncomes()
     {
-        return $this->morphMany(AuxPlentiIncome::class, 'incomeable');
+        return $this->hasMany('\App\Models\Application\AuxPlentiIncome');
     }
 
     /**

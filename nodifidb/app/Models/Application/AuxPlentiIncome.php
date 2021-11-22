@@ -41,19 +41,22 @@ class AuxPlentiIncome extends Model
     public function getRelated()
     {
         return [
-            'source'      => null
+            'application'       => null,
+            'income'            => null
          
         ];
     }
 
     // Relationships
 
-    /**
-     * Return application this person belongs to
-     */
-    public function source()
+    public function application()
     {
-        return $this->morphTo('incomeable');
+        return $this->belongsTo('\App\Models\Application\Application');
+    }
+    
+    public function income()
+    {
+        return $this->belongsTo('\App\Models\Application\Income');
     }
     
 
