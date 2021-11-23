@@ -12,8 +12,6 @@ use Illuminate\Support\Facades\Log;
 
 class PriceMyCarEventSubscriber implements ShouldQueue
 {
-    const NAME = "Price My Car";
-
     const SENDER = 'PriceMyCar';
 
     const FE_ROUTE = '/leads/expand/';
@@ -22,9 +20,7 @@ class PriceMyCarEventSubscriber implements ShouldQueue
     {
         $lead = $event->lead;
 
-        $isPMC = $lead->where('form', "'" .self::NAME . "'")->exists();
-
-        if (!$isPMC) return;
+        if ($lead->form != 'Price My Car') return;
 
         $application = $lead->application;
 
