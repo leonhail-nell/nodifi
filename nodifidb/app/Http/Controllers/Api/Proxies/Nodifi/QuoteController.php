@@ -286,8 +286,11 @@ class QuoteController extends NodifiApiController
     {
         $notQuotableLenders = [];
         
+       $prefixes = ["nod-asset-","nod-personal-","api-personal-"];
+        
         foreach ($includedLenders as $name) {
-            $lenderName = ucwords(str_replace("-"," ",$name));
+            $lenderName = str_replace($prefixes,"",$name);
+            $lenderName = ucwords(str_replace("-"," ",$lenderName));
             $lenderLogo = str_replace("-","",$name);
             
             $notQuotableLenders[$name] = [
