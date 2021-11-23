@@ -303,6 +303,34 @@ return [
         "dropdown"      => $dropdown
     ],
     
+    "lenders" => [
+        "nod-asset" => [
+            "nod-asset-anz-edge",
+            "nod-asset-anz-other-wheels",
+            "nod-asset-macquarie",
+            "nod-asset-pepper",
+            "nod-asset-metro",
+            "nod-asset-capital",
+            "nod-asset-first-mac",
+            "nod-asset-nab",
+            "nod-asset-westpac",
+            "nod-asset-plenti",
+            "nod-asset-pepper-consumer",
+            "nod-asset-liberty",
+            "nod-asset-ammf",
+            "nod-asset-afs",
+            "nod-asset-latitude",
+            "nod-asset-wisr-auto",
+            "nod-asset-resimac"
+        ],
+        "nod-personal" => [
+            "nod-personal-wisr"
+        ],
+        "api-personal" => [
+            "api-personal-society-one"
+        ]
+    ],
+    
     "requiredFields" => [
         "quotes"  =>  [
             "loan_product" => [

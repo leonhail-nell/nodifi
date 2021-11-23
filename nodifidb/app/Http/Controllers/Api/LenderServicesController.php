@@ -14,7 +14,7 @@ class LenderServicesController extends Controller
     private const LENDER_SERVICES_PATH = 'App\Nodifi\Services\\';
     
     private const LENDER_SERVICES = [
-        "society-one-pl-rate-estimate" => "SocietyOne"
+        "api-personal-society-one" => "SocietyOne"
     ];
 
     public function run($lender, $application)

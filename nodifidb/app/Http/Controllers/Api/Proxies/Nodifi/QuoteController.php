@@ -231,34 +231,32 @@ class QuoteController extends NodifiApiController
     private function handleSettings($application)
     {
         $result = $this->nodResponse['data']['attributes']['output'];
+        $nv1Lenders = $this->nodResponse['data']['attributes']['output']['lenders'];
+        $result['lenders'] = [];
         
-        if (isset($this->apiDataRequest['data']['settings'])) {
-
-            $nv1Lenders = $this->nodResponse['data']['attributes']['output']['lenders'];
-            $result['lenders'] = [];
-            $includedLenders = $this->getIncludedLenders();
+        $includedLenders = $this->getIncludedLenders();
             
-            foreach ($includedLenders as $key => $lender) {
-                if(isset($nv1Lenders[$lender])){
-                    $result['lenders'][$lender] = array_merge($result['lenders'], $nv1Lenders[$lender]);
-                    unset($includedLenders[$key]);
-                } else {
-                    $nonProxyLenders = new LenderServicesController();
-                    $nonProxyLenders = $nonProxyLenders->run($lender, $application);
+        if( empty($includedLenders) ) return $result;
+        
+        $this->checkExistLenders($includedLenders);
+        
+        foreach ($includedLenders as $key => $lender) {
+            if(isset($nv1Lenders[$lender])){
+                $result['lenders'][$lender] = array_merge($result['lenders'], $nv1Lenders[$lender]);
+                unset($includedLenders[$key]);
+            } else {
+                $nonProxyLenders = new LenderServicesController();
+                $nonProxyLenders = $nonProxyLenders->run($lender, $application);
 
-                    if ($nonProxyLenders) {
-                        $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
-                        unset($includedLenders[$key]);
-                    }
+                if ($nonProxyLenders) {
+                    $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
+                    unset($includedLenders[$key]);
                 }
             }
-            
-            if(!empty($includedLenders)){
-                $result['lenders'] = array_merge($result['lenders'], $this->getNotQuotableResponse($includedLenders));
-            }
-            
-        } else {
-            $result = $this->nodResponse['data']['attributes']['output'];
+        }
+        
+        if(!empty($includedLenders)){
+            $result['lenders'] = array_merge($result['lenders'], $this->getNotQuotableResponse($includedLenders));
         }
         
         return $result;
@@ -268,6 +266,10 @@ class QuoteController extends NodifiApiController
     private function getIncludedLenders()
     {
         $includedLenders = [];
+        
+        if ( !isset($this->apiDataRequest['data']['settings']) ) return $includedLenders;
+        if( !isset($this->apiDataRequest['data']['settings']['lenders']) ) return $includedLenders;
+        
         $payloadLenders = $this->apiDataRequest['data']['settings']['lenders'];
         
         foreach ($payloadLenders as $name => $lender) {
@@ -276,7 +278,8 @@ class QuoteController extends NodifiApiController
             }
         }
         
-        return $includedLenders;
+        return $includedLenders;    
+        
     }
     
     private function getNotQuotableResponse($includedLenders)
@@ -298,6 +301,17 @@ class QuoteController extends NodifiApiController
         }
         
         return $notQuotableLenders;
+    }
+    
+    private function checkExistLenders($includedLenders)
+    {
+        $lenders = config('lenders');
+        $lenderKeys = array_reduce($lenders, 'array_merge', array());
+        
+        foreach ($includedLenders as $lender) {
+            if( !in_array($lender,$lenderKeys) ) abort(404, "$lender key does not exist. Please check your lender keys.");
+        }
+        
     }
 
 }

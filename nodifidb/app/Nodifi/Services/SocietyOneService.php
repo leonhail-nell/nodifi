@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 
 class SocietyOneService extends Service {
 
-    protected $name = 'society-one-pl-rate-estimate';
+    protected $name = 'society-one';
     private $application;
     protected $allowedActions = ['update'];
     
@@ -164,10 +164,10 @@ class SocietyOneService extends Service {
         
         $client = new Client();
         
-        $url    = config('society-one.rate-estimate.url');
-        $aggregator_id = config('society-one.aggregator-id');
-        $broker_id = config('society-one.broker-id');
-        $api_key = config('society-one.api-key');
+        $url    = config($this->name.'.rate-estimate.url');
+        $aggregator_id = config($this->name.'.aggregator-id');
+        $broker_id = config($this->name.'.broker-id');
+        $api_key = config($this->name.'.api-key');
         
         $request = [
             'headers' => [
