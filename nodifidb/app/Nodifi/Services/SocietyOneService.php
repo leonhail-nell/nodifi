@@ -44,7 +44,7 @@ class SocietyOneService extends Service {
             "supporting-docs" => [
                 "Please check with lender."
             ],
-            "quoteable" => 'Yes',
+            "quotable" => 'Yes',
             "actual-payment" => [],
             "variables" => [
                 "ppsr" => 0,
@@ -66,7 +66,7 @@ class SocietyOneService extends Service {
                     return false;
                 } 
             } else {
-                $this->quote_response['quoteable'] = "No";
+                $this->quote_response['quotable'] = "No";
                 $this->quote_response['status'] = $results;
             }
             
