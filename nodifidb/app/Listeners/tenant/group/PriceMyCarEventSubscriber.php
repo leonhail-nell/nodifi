@@ -12,21 +12,25 @@ use Illuminate\Support\Facades\Log;
 
 class PriceMyCarEventSubscriber implements ShouldQueue
 {
-    const name = "Price My Car";
+    const NAME = "Price My Car";
 
-    const SENDER = 'Nodifi';
+    const SENDER = 'PriceMyCar';
+
+    const FE_ROUTE = '/leads/expand/';
 
     public function sendSMS($event)
     {
-        
         $lead = $event->lead;
+
+        $isPMC = $lead->where('form', "'" .self::NAME . "'")->exists();
+
+        if (!$isPMC) return;
+
         $application = $lead->application;
 
-        if ($application->group->name != self::name) return;
+        // if ($application->group->name != self::name) return;
 
         Log::debug('LISTEN PriceMyCarEventSubscriber. Start sending SMS');
-
-        // $lead = $application->leads->where('form', self::name)->first();
 
         Log::debug('LISTEN PriceMyCarEventSubscriber. Lead: ', array($lead));
 
@@ -47,15 +51,14 @@ class PriceMyCarEventSubscriber implements ShouldQueue
             $mobile = $primaryPerson->mobile_phone;
         }
         
-        Log::info('LISTEN PriceMyCarEventSubscriber. Params: ', array($name, $mobile));
+        $link = getNodifiCloudUrl() . self::FE_ROUTE . $application->guid;
+        
+        Log::info('LISTEN PriceMyCarEventSubscriber. Params: ', array($link, $name, $mobile));
 
         if (!empty($name) && empty(!$mobile)) {
         
             $params = [
-                'sms_text'      =>  "Hi {$name},
-                                Thank you for your enquiry for finance through Price My Car. 
-                                Please click this link to get your quote: xxxxxxxx. 
-                                OnlineLoans Team",
+                'sms_text'      =>  "Hi {$name},\nTo receive your Competitive finance quote, please click the link below.\n{$link}\n“No Cost, no obligation, and no impact to your credit score quote”.\nOnline Loans - Price my Car",
                 'mobile_number' =>  $mobile,
                 'sender_id'     =>  self::SENDER
             ];
