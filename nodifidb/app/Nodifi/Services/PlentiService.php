@@ -43,7 +43,7 @@ class PlentiService extends Service {
             "supporting-docs" => [
                 "Please check with lender."
             ],
-            "quoteable" => 'Yes',
+            "quotable" => 'Yes',
             "actual-payment" => [],
             "variables" => [
                 "ppsr" => 0,
@@ -66,7 +66,7 @@ class PlentiService extends Service {
                     return false;
                 } 
             } else {
-                $this->quoteResponse['quoteable'] = "No";
+                $this->quoteResponse['quotable'] = "No";
                 $this->quoteResponse['status'] = $results;
             }
             
