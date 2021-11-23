@@ -47,7 +47,7 @@ class PriceMyCarEventSubscriber implements ShouldQueue
             $mobile = $primaryPerson->mobile_phone;
         }
         
-        $link = getNodifiCloudUrl() . self::FE_ROUTE . $application->guid;
+        $link = getNodifiCloudUrl() . self::FE_ROUTE . $application->guid . '?lead_id=' . $lead->id . '&flow=flow-8-2';
         
         Log::info('LISTEN PriceMyCarEventSubscriber. Params: ', array($link, $name, $mobile));
 
