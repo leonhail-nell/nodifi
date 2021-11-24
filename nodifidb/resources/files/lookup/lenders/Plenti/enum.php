@@ -20,9 +20,10 @@ return [
     'employment_job_status' => [
         'FullTime' => 'Full-Time',
         'PartTime' => 'Part-Time',
-        'Contract' => 'Contract',
+        'Contract' => ['Contract','Other Income'],
         'SelfEmployed' => ['Self-Employed Other','Self-Employed Company'],
         'SoleTrader' => 'Self-Employed Sole Trader',
+        'CurrentlyUnemployed' => 'Not Gainfully Employed',
         'Casual' => 'Casual'
     ],
     
