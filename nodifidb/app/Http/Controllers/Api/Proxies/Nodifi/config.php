@@ -327,7 +327,8 @@ return [
             "nod-personal-wisr"
         ],
         "api-personal" => [
-            "api-personal-society-one"
+            "api-personal-society-one",
+            "api-personal-plenti"
         ]
     ],
     
