@@ -86,6 +86,7 @@ class SocietyOneService extends Service {
         $term_in_months_residential = ProxyHelpers::getTermCurrentResidential($person->occupancies()->get());
         $income = ProxyHelpers::getCurrentIncome($person->incomes()->get());
         $term_in_months_employment = ProxyHelpers::getTimeInEmploymentMonths($person->incomes()->get());
+        $marital_status = ($person->marital_status === "DeFacto") ? "Defacto" : $person->marital_status;
         
         return [
             'loan' => [
@@ -98,7 +99,7 @@ class SocietyOneService extends Service {
             
             'applicant' => [
                 'creditScore' => $person->comprehensive_credit_score,
-                'relationshipStatus' => $person->marital_status
+                'relationshipStatus' => $marital_status
             ],
             
             'residential' => [
@@ -186,7 +187,7 @@ class SocietyOneService extends Service {
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("Application ID: ".$this->application->id." | SocietyOne unable to run: ".$exception->getMessage());
+            Log::debug("Application ID: ".$this->application->id." | SocietyOne unable to run: ".$exception->getMessage() ." | Payload : ". json_encode($payload));
             return [
                 'code' => 500,
                 'message' => 'SocietyOne unable to run. It might be an internal error.'

@@ -171,7 +171,7 @@ class PlentiService extends Service {
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$exception->getMessage());
+            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$exception->getMessage() ." | Payload : ". json_encode($payload));
             return [
                 'code' => 500,
                 'message' => 'Plenti unable to run. It might be an internal error.'
