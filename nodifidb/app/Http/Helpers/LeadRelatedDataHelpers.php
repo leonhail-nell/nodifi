@@ -16,8 +16,8 @@ class LeadRelatedDataHelpers
 	CONST CONFIG_PATH_LINUX 	= 'resources/files/lookup';
 
     const TENANT_GROUP_MAPPING = [
-                    'Nodifi' => 'NODIFI_NODI',
-                    'Loan Market' => 'LOAN_MARKET_LMAF'
+                    'Nodifi' => 'NODIFI - NODI',
+                    'Loan Market' => 'LOAN MARKET - LMAF'
                 ];
     
     public static function getKindName($resource, $kindId)
