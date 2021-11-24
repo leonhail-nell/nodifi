@@ -11,10 +11,12 @@ use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Str;
 
 class SocietyOneService extends Service {
 
     protected $name = 'society-one';
+    private $logo = 'lender-logo-society';
     private $application;
     protected $allowedActions = ['update'];
     
@@ -23,25 +25,22 @@ class SocietyOneService extends Service {
 
     protected function runService() {
         
-        $response = $this->getRateEstimate();
-
-        $this->responseData   = $response['data'];
-        $this->responseStatus = $response['status'];
+        $response = $this->getRate();
         
     }
     
     public function runQuote(){
-        return $this->getRateEstimate();
+        return $this->getRate();
     }
     
-    protected function getRateEstimate(){
+    protected function getRate(){
         
         $data = $this->data();
         $this->application = $data['record'];
         
         $this->quote_response = [
-            'name' => 'SocietyOne PL',
-            'logo-class' => 'lender-logo-society',
+            'name' => ucfirst(Str::camel($this->name)),
+            'logo-class' => $this->logo,
             "supporting-docs" => [
                 "Please check with lender."
             ],
@@ -164,10 +163,10 @@ class SocietyOneService extends Service {
         
         $client = new Client();
         
-        $url    = config($this->name.'.rate-estimate.url');
-        $aggregator_id = config($this->name.'.aggregator-id');
-        $broker_id = config($this->name.'.broker-id');
-        $api_key = config($this->name.'.api-key');
+        $url    = config('lender-services.'.$this->name.'.rate-estimate.url');
+        $aggregator_id = config('lender-services.'.$this->name.'.aggregator-id');
+        $broker_id = config('lender-services.'.$this->name.'.broker-id');
+        $api_key = config('lender-services.'.$this->name.'.api-key');
         
         $request = [
             'headers' => [
