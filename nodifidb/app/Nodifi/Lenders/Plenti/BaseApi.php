@@ -88,8 +88,8 @@ abstract class BaseApi
         
         $client = new Client();
         
-        $url    = config('lender-services.'.$this->name.'.get-rate.url');
-        $partnerId = config('lender-services.'.$this->name.'.partner-id');
+        $url    = config('services.'.$this->name.'.get-rate.url');
+        $partnerId = config('services.'.$this->name.'.partner-id');
         
         $request = [
             'headers' => [

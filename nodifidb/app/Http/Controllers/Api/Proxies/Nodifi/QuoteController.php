@@ -10,7 +10,6 @@ use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
-use App\Nodifi\Services\SocietyOneService;
 use  App\Http\Controllers\Api\LenderServicesController;
 
 use App\Events\Services\TriggeredService;

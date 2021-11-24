@@ -96,10 +96,10 @@ abstract class BaseApi
         
         $client = new Client();
         
-        $url    = config('lender-services.'.$this->name.'.rate-estimate.url');
-        $aggregator_id = config('lender-services.'.$this->name.'.aggregator-id');
-        $broker_id = config('lender-services.'.$this->name.'.broker-id');
-        $api_key = config('lender-services.'.$this->name.'.api-key');
+        $url    = config('services.'.$this->name.'.rate-estimate.url');
+        $aggregator_id = config('services.'.$this->name.'.aggregator-id');
+        $broker_id = config('services.'.$this->name.'.broker-id');
+        $api_key = config('services.'.$this->name.'.api-key');
         
         $request = [
             'headers' => [
