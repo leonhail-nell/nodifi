@@ -639,7 +639,8 @@ return [
         'Pre-Approval',
         'Credit Check',
         'Tick n Flick',
-        'Scenario'
+        'Scenario',
+        'Price My Car'
     ],
     'loan_products' => [
         'Consumer Asset',
@@ -736,6 +737,16 @@ return [
         'Motorbike (Road Registered)',
         'Motorhome',
 	],
+    'lenders' => [
+        'plenti' => [
+            'residency' => [
+                'auNzCitizen',
+                'auPermanentResident',
+                'onVisa'
+            ]
+        ]
+    ],
+
     'group_types' => [
         'Organisation',
         'Business Group',

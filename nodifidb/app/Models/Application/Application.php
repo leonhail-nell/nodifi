@@ -14,6 +14,7 @@ class Application extends Model
     protected $fillable = [
         'meta_data',
         'archived_at',
+        'tnf',
     ];
 
     /**
@@ -48,6 +49,7 @@ class Application extends Model
         'clone'                 => 'integer',
         'source_application_id' => 'integer',
         'meta_data'             => 'string',
+        'tnf'                   => 'integer',
         'created_at'            => 'datetime',
         'updated_at'            => 'datetime',
         'archived_at'           => 'datetime'
@@ -107,6 +109,7 @@ class Application extends Model
             'quote'          => null,
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
+            'auxPeople'      => 'aux-people',
             'eventLogs'      => 'event-logs'
         ];
     }
@@ -326,6 +329,11 @@ class Application extends Model
     public function fileNotes()
     {
         return $this->hasMany('\App\Models\Application\FileNote');
+    }
+    
+    public function auxPeople()
+    {
+        return $this->morphMany(AuxPlentiPerson::class, 'personable');
     }
 
     /**
