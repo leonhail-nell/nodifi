@@ -18,7 +18,7 @@ return [
             'asset_type'                         => 'Motor Vehicle',
             'vendor_type'                        => 'Dealer',
             'vehicle_condition'                  => 'New',
-            'vehicle_year'                       => 2015,
+            'vehicle_year'                       => 2021,
             'vehicle_purchase_price'             => 50000,
             'deposit'                            => 0,
             'trade_value'                        => 0,
