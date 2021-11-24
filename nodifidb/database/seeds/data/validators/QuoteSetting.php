@@ -1248,19 +1248,7 @@ return array(
         'field_id'  => '44-53', // template
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'numeric',
-        ]
-    ],
-    [
-        'id'        => '105',
-        'resource'  => $resource,
-        'active'    => 1,
-        'strict'    => '1',
-        'level'     => 'field',
-        'field_id'  => '44-53', // template
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'in:1,0',
+            'rule' => 'nullable',
         ]
     ]
 );
