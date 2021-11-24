@@ -114,6 +114,7 @@ class Person extends Model
             // 'parentLoans'      => 'parent-loans',
             'kind'             => null,
             'parentParts'  => 'parent-parts',
+            'auxPeople'        => 'aux-people',
         ];
     }
 
@@ -212,6 +213,11 @@ class Person extends Model
     public function parentParts()
     {
         return $this->morphMany('App\Models\Application\Part', 'child_partable');
+    }
+    
+    public function auxPeople()
+    {
+        return $this->morphMany(AuxPlentiPerson::class, 'personable');
     }
 
     public static function foreignKeyName()
