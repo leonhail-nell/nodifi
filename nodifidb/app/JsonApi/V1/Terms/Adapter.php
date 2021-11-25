@@ -9,10 +9,11 @@ class Adapter extends BaseAdapter
     protected $resourceType = 'terms';
 
 
-    protected function termGroups() {
-        return $this->belongsTo();
+    protected function termGroups()
+    {
+        return $this->hasMany();
     }
-    
+
 
 
 }

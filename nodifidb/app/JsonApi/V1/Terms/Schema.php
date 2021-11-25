@@ -12,11 +12,7 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'term-groups'      => [
-                self::DATA => function () use ($resource) {
-                    return $resource->termGroups()->get();
-                },
-            ],
+            'term-groups'      => array(),
         ]);
     }
     

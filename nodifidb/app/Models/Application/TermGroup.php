@@ -20,20 +20,18 @@ class TermGroup extends Model
         'slug'         => 'string',
     ];
 
-    protected const FOREIGN_KEY_NAME = 'termgroup_id';
+    protected const FOREIGN_KEY_NAME = 'term_group_id';
     
     public function getRelated()
     {
         return [
-            //...
             'terms' => null,
-            //...
         ];
     }
 
     public function terms()
 {
-    return $this->hasMany('\App\Models\Application\Term');
+    return $this->belongsToMany('\App\Models\Application\Term', 'term_term_group');
 }
 
     public function getCasts()

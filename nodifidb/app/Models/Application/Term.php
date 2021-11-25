@@ -17,7 +17,6 @@ class Term extends Model
      */
     protected $casts = [
         'id'              => 'integer',
-        'term_group_id'   => 'integer',
         'content'         => 'string',
     ];
 
@@ -31,7 +30,7 @@ class Term extends Model
 
     public function termGroups()
     {
-        return $this->belongsTo('\App\Models\Application\TermGroup');
+        return $this->belongsToMany('\App\Models\Application\TermGroup', 'term_term_group');
     }
 
     public static function getRelated()
