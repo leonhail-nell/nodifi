@@ -2,8 +2,6 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
-
 use App\Http\Helpers\Tests\CommonHelpers; 
 
 use Illuminate\Support\Facades\Validator;
@@ -13,7 +11,6 @@ use GuzzleHttp\Client;
 
 abstract class BaseApi
 {
-    use NowFinanceTraits;
     protected $name = 'now-finance';
     protected $logo = 'lender-logo-nowfinance';
     private $application;

@@ -49,8 +49,6 @@ class Personal extends BaseApi
         $monthlyPayment = $response['data']['repayment_amount'];
         $amountFinance = $response['data']['total_amount_inc_fees'];
         
-        $comparisonRate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
-        
         $this->quoteResponse['quotable'] = "Yes";
         
         $this->quoteResponse['actual-payment'] = [
@@ -64,7 +62,7 @@ class Personal extends BaseApi
             "naf" => $amountFinance,
             "balloon" => 0,
             "account-fee" => 0,
-            "comparison-rate" => $comparisonRate
+            "comparison-rate" => $response['data']['comparison_rate']
         ];
         
         $this->quoteResponse['variables']['monthly-account-fee'] = $response['data']['debit_fee'];
