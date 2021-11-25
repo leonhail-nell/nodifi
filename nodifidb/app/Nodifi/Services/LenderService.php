@@ -31,7 +31,7 @@ class LenderService extends Service {
         
         $lenderServiceFolder =  self::LENDERS_PATH . $lenderName;
         
-        if( !is_dir(base_path($lenderServiceFolder)) ) return false;
+        // if( !is_dir(base_path($lenderServiceFolder)) ) return false;
         
         if ( !isset(self::LENDER_SERVICES[$loanType]) ) return false;
         
