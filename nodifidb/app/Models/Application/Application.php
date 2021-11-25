@@ -330,10 +330,15 @@ class Application extends Model
     {
         return $this->hasMany('\App\Models\Application\FileNote');
     }
-    
+
     public function auxPeople()
     {
         return $this->morphMany(AuxPlentiPerson::class, 'personable');
+    }
+
+    public function commitments()
+    {
+        return $this->hasMany('\App\Models\Application\Commitments');
     }
 
     /**
@@ -689,7 +694,7 @@ class Application extends Model
 
         if(!$this->isGuest()){
             $authUser = !is_null($user) ? $user->id : Auth::user()->id;
-        } 
+        }
         return !$this->isGuest() && $this->owner->id == $authUser;
     }
 

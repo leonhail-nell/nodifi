@@ -75,6 +75,8 @@ class User extends Authenticatable
             'roles'               => null,
             'userSetting'         => 'user-setting',
             'quoteSettings'       => 'quote-settings',
+            'committedCommitments' => 'committed-commitments',
+            'committerCommitments' => 'committer-commitments',
             //'preference'          => null,
             'eventLogs'           => 'event-logs'
         ];
@@ -133,6 +135,16 @@ class User extends Authenticatable
     public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
+    public function committedCommitments()
+    {
+        return $this->morphMany(Commitment::class, 'commitmentable');
+    }
+
+    public function committerCommitments()
+    {
+        return $this->hasMany('\App\Models\Application\Commitment', 'user_id', 'id');
     }
 
 /*

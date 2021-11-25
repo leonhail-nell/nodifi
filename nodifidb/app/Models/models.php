@@ -56,6 +56,7 @@ $resources = [
         'events'             => ['Event'           ,  null, '50'],
         'event-logs'         => ['EventLog'        ,  null, '51'],
         'aux-plenti-people'  => ['AuxPlentiPerson' ,  null, '52'],
+        'commitments'        => ['Commitment'      ,  null, '55']
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],

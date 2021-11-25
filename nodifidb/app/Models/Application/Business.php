@@ -84,6 +84,7 @@ class Business extends Model
             'parentParts'       => 'parent-parts',
             'childParts'        => 'child-parts',
             'validations'       => null,
+            'commitments'       => null
         ];
     }
 
@@ -158,6 +159,11 @@ class Business extends Model
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+    }
+
+    public function commitments()
+    {
+        return $this->morphMany(Commitment::class, 'commitmentable');
     }
 
     /**
