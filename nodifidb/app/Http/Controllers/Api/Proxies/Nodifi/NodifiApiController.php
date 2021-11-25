@@ -23,10 +23,13 @@ class NodifiApiController extends Controller
     protected $apiRouteNOD;
 
     protected $nodifi_api_url;
+    
+    protected $lenders;
 
     public function __construct(Request $request = null)
     {
         $this->nodifi_api_url = config('dat.nodifi_api_url');
+        $this->lenders = config('lenders');
         $this->token          = $this->getAuthToken();
         $this->setConfig();
 

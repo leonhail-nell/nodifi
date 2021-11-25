@@ -4,17 +4,14 @@ namespace App\Nodifi\Services;
 
 use App\Nodifi\Service;
 
+use File;
+
 class LenderService extends Service {
 
     protected $name = 'lender';
     protected $allowedActions = ['update'];
     
     private const LENDERS_PATH = 'App\Nodifi\Lenders\\';
-    
-    private const LENDERS = [
-        "api-personal-society-one" => "SocietyOne",
-        "api-personal-plenti" => "Plenti"
-    ];
     
     private const LENDER_SERVICES = [
         'personal' => 'Personal'
@@ -30,11 +27,11 @@ class LenderService extends Service {
         $data = $this->data();
         $application = $data['record'];
         $loanType = $data['loan-type'];
-        $lenderKey = $data['lender-key'];
+        $lenderName = str_replace(" ","",$data['lender-name']);
         
-        if ( !isset(self::LENDERS[$lenderKey]) ) return false;
+        $lenderServiceFolder =  self::LENDERS_PATH . $lenderName;
         
-        $lenderServiceFolder =  self::LENDERS_PATH . self::LENDERS[$lenderKey];
+        if( !is_dir(base_path($lenderServiceFolder)) ) return false;
         
         if ( !isset(self::LENDER_SERVICES[$loanType]) ) return false;
         

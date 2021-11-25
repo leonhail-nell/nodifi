@@ -285,16 +285,14 @@ class QuoteController extends NodifiApiController
     {
         $notQuotableLenders = [];
         
-       $prefixes = ["nod-asset-","nod-personal-","api-personal-"];
+        $lenders = array_reduce($this->lenders, 'array_merge', array());
         
         foreach ($includedLenders as $name) {
-            $lenderName = str_replace($prefixes,"",$name);
-            $lenderName = ucwords(str_replace("-"," ",$lenderName));
-            $lenderLogo = str_replace("-","",$name);
+            list($lenderLogo,$lenderName) = $lenders[$name];
             
             $notQuotableLenders[$name] = [
                 "name" => $lenderName,
-                "logo-class" => "lender-logo-".$lenderLogo,
+                "logo-class" => $lenderLogo,
                 "supporting-docs" => [
                     "Please check with lender."
                 ],
@@ -307,8 +305,9 @@ class QuoteController extends NodifiApiController
     
     private function checkExistLenders($includedLenders)
     {
-        $lenders = config('lenders');
-        $lenderKeys = array_reduce($lenders, 'array_merge', array());
+        // NOTE: $this->lenders is set to NodifiApiController
+        $lenders = array_reduce($this->lenders, 'array_merge', array());
+        $lenderKeys = array_keys($lenders);
         
         foreach ($includedLenders as $lender) {
             if( !in_array($lender,$lenderKeys) ) abort(404, "$lender key does not exist. Please check your lender keys.");

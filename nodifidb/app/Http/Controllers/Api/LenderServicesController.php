@@ -6,15 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Nodifi\Service;
 use Illuminate\Http\Request;
 
+use Str;
+use Illuminate\Support\Facades\Log;
+
 class LenderServicesController extends Controller
 {
     private const LENDER_SERVICES_PATH = 'App\Nodifi\Services\\';
     
-    // private const LENDER_SERVICES = [
-    //     "api-personal-society-one" => "SocietyOne",
-    //     "api-personal-plenti" => "Plenti"
-    // ];
-
     public function run($lenderKey, $application)
     {
         $results = [];
@@ -25,10 +23,13 @@ class LenderServicesController extends Controller
         
         $loanType = (strpos($lenderKey, 'personal') !== false) ? 'personal' : 'asset';
         
+        $lenders = array_reduce(config('lenders'), 'array_merge', array());
+        list($lenderLogo,$lenderName) = $lenders[$lenderKey]; 
+        
         $lenderService = new $lenderServiceClass([
-            'record'   => $application,
+            'record'      => $application,
             'loan-type'   => $loanType,
-            'lender-key'   => $lenderKey
+            'lender-name' => $lenderName
         ]);
         
         $lenderServiceRes = $lenderService->runQuote();
