@@ -14,11 +14,11 @@ class Commitment extends Model
      * @var array
      */
     protected $casts = [
-        'id'             => 'integer',
-        'user_id'        => 'integer',
-        'application_id' => 'integer',
-        'created_at'     => 'datetime',
-        'updated_at'     => 'datetime',
+        'id'                       => 'integer',
+        'committer_user_id'        => 'integer',
+        'application_id'           => 'integer',
+        'created_at'               => 'datetime',
+        'updated_at'               => 'datetime',
     ];
 
     static $excludeFromSchemaAttributes = [
@@ -41,33 +41,51 @@ class Commitment extends Model
     public function getRelated()
     {
         return [
-            'application' => null,
-            'terms'       => null,
-            'committeds'  => null,
-            'committer'   => null
+            'application'     => null,
+            'terms'           => null,
+            'people'          => null,
+            'businesses'      => null,
+            'users'           => null,
+      //      'committeds'    => null,
+            'committer'       => null
         ];
     }
 
     // Relationships
 
+    public function users()
+    {
+        return $this->morphedByMany('\App\User', 'commitmentable');
+    }
+
+    public function businesses()
+    {
+        return $this->morphedByMany('\App\Models\Application\Business', 'commitmentable');
+    }
+
+    public function people()
+    {
+        return $this->morphedByMany('\App\Models\Application\Person', 'commitmentable');
+    }
+
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-
     public function terms()
     {
         return $this->belongsToMany('\App\Models\Application\Term', 'commitment_term');
     }
 
-    public function committeds()
-    {
-        return $this->morphTo('commitmentable');
-    }
+    // public function committeds()
+    // {
+    //     return $this->morphToMany(SELF::class, 'commitmentable');
+    // }
+
 
     public function committer()
     {
-        return $this->belongsTo('\App\User', 'user_id', 'id');
+        return $this->belongsTo('\App\User', 'committer_user_id', 'id');
     }
 
     // ---------------------------------------------

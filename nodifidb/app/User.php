@@ -144,7 +144,7 @@ class User extends Authenticatable
 
     public function committerCommitments()
     {
-        return $this->hasMany('\App\Models\Application\Commitment', 'user_id', 'id');
+        return $this->hasMany('\App\Models\Application\Commitment', 'committer_user_id', 'id');
     }
 
 /*

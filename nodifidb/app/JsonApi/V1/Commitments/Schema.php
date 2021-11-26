@@ -13,8 +13,12 @@ class Schema extends BaseSchema
         return $this->formatRelationships($resource, [
             'application' => array(),
             'terms'       => array(),
-            'committeds'  => array(),
-            'committer'   => array()
+            'committer'   => array(),
+           /* 'committeds'      => [
+                self::DATA => function () use ($resource) {
+                    return $resource->committeds()->get();
+                },
+            ], */
         ]);
     }
 }

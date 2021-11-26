@@ -3,12 +3,19 @@
 namespace App\JsonApi\V1\Commitments;
 
 use App\JsonApi\V1\BaseAdapter;
+use App\Events\Commitment\Created;
+use App\Models\Application\Commitment;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'commitments';
 
     // RELATIONSHIPS
+
+    protected function created(Commitment $commitment)
+    {
+        event(new Created($commitment, []));
+    }
 
     protected function application()
     {
@@ -20,10 +27,31 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function committeds()
+    protected function users()
     {
-        return $this->belongsTo();
+        return $this->morphMany(
+            $this->hasMany('users')
+        );
     }
+
+    protected function businesses()
+    {
+        return $this->morphMany(
+            $this->hasMany('businesses')
+        );
+    }
+
+    protected function people()
+    {
+        return $this->morphMany(
+            $this->hasMany('people')
+        );
+    }
+    
+    // protected function committeds()
+    // {
+    //     return $this->belongsTo();
+    // }
 
     protected function committer()
     {

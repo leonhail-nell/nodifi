@@ -27,12 +27,12 @@ class Flex17096 extends Migration
 
         Schema::create('commitments', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedInteger('user_id')->nullable();
+            $table->unsignedInteger('committer_user_id')->nullable();
             $table->unsignedInteger('application_id')->nullable();
             $table->timestamps();
 
             // foreign keys
-            $table->foreign('user_id')->references('id')->on('users');
+            $table->foreign('committer_user_id')->references('id')->on('users');
             $table->foreign('application_id')->references('id')->on('applications');
         });
 
@@ -93,7 +93,7 @@ class Flex17096 extends Migration
         });
 
         Schema::table('commitments', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
+            $table->dropForeign(['committer_user_id']);
             $table->dropForeign(['application_id']);
         });
     }

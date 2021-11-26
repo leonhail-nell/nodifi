@@ -203,6 +203,12 @@ return [
 				'singular'       => "file-note",
 				'build-examples' => ['post', 'get-all', 'get-one']
 			],
+			[
+				'page'           => 'resource-terms',
+				'plural'         => "terms",
+				'singular'       => "term",
+				'build-examples' => ['post', 'get-all', 'get-one']
+			],
 		],
 
 		'menu' => [
@@ -356,6 +362,10 @@ return [
 					[
 						'label' => "Subs",
 						'url'   => "resource-subs"
+					],
+					[
+						'label' => "Terms",
+						'url'   => "resource-terms"
 					],
 					[
 						'label' => "Themes",
