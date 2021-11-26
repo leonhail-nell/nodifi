@@ -258,8 +258,6 @@ class QuoteController extends NodifiApiController
             $result['lenders'] = array_merge($result['lenders'], $this->getNotQuotableResponse($includedLenders));
         }
         
-        dd(json_encode($result));
-        
         return $result;
         
     }
