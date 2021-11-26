@@ -10,7 +10,6 @@ use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
-use App\Nodifi\Services\SocietyOneService;
 use  App\Http\Controllers\Api\LenderServicesController;
 
 use App\Events\Services\TriggeredService;
@@ -230,24 +229,90 @@ class QuoteController extends NodifiApiController
 
     private function handleSettings($application)
     {
+        $result = $this->nodResponse['data']['attributes']['output'];
+        $nv1Lenders = $this->nodResponse['data']['attributes']['output']['lenders'];
+        $result['lenders'] = [];
+        
+        $includedLenders = $this->getIncludedLenders();
+            
+        if( empty($includedLenders) ) return $result;
+        
+        $this->checkExistLenders($includedLenders);
+        
+        foreach ($includedLenders as $key => $lender) {
+            if(isset($nv1Lenders[$lender])){
+                $result['lenders'][$lender] = array_merge($result['lenders'], $nv1Lenders[$lender]);
+                unset($includedLenders[$key]);
+            } else {
+                $nonProxyLenders = new LenderServicesController();
+                $nonProxyLenders = $nonProxyLenders->run($lender, $application);
 
-        if (isset($this->apiDataRequest['data']['settings'])) {
-
-            $results = $this->nodResponse['data']['attributes']['output'];
-            $non_proxy_lenders = $this->apiDataRequest['data']['settings']['lenders'];
-
-            $lender_serv = new LenderServicesController();
-            $lender_serv_res = $lender_serv->run($non_proxy_lenders, $application);
-
-            if ($lender_serv_res) {
-                $results['lenders'] = array_merge($results['lenders'], $lender_serv_res);
+                if ($nonProxyLenders) {
+                    $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
+                    unset($includedLenders[$key]);
+                }
             }
-        } else {
-            $results = $this->nodResponse['data']['attributes']['output'];
         }
-
-        return $results;
-
+        
+        if(!empty($includedLenders)){
+            $result['lenders'] = array_merge($result['lenders'], $this->getNotQuotableResponse($includedLenders));
+        }
+        
+        return $result;
+        
+    }
+    
+    private function getIncludedLenders()
+    {
+        $includedLenders = [];
+        
+        if ( !isset($this->apiDataRequest['data']['settings']) ) return $includedLenders;
+        if( !isset($this->apiDataRequest['data']['settings']['lenders']) ) return $includedLenders;
+        
+        $payloadLenders = $this->apiDataRequest['data']['settings']['lenders'];
+        
+        foreach ($payloadLenders as $name => $lender) {
+            if($lender['include'] == 'Yes'){
+                array_push($includedLenders,$name);
+            }
+        }
+        
+        return $includedLenders;    
+        
+    }
+    
+    private function getNotQuotableResponse($includedLenders)
+    {
+        $notQuotableLenders = [];
+        
+        $lenders = array_reduce($this->lenders, 'array_merge', array());
+        
+        foreach ($includedLenders as $name) {
+            list($lenderLogo,$lenderName) = $lenders[$name];
+            
+            $notQuotableLenders[$name] = [
+                "name" => $lenderName,
+                "logo-class" => $lenderLogo,
+                "supporting-docs" => [
+                    "Please check with lender."
+                ],
+                "quotable" => "No"        
+            ];
+        }
+        
+        return $notQuotableLenders;
+    }
+    
+    private function checkExistLenders($includedLenders)
+    {
+        // NOTE: $this->lenders is set to NodifiApiController
+        $lenders = array_reduce($this->lenders, 'array_merge', array());
+        $lenderKeys = array_keys($lenders);
+        
+        foreach ($includedLenders as $lender) {
+            if( !in_array($lender,$lenderKeys) ) abort(404, "$lender key does not exist. Please check your lender keys.");
+        }
+        
     }
 
 }
