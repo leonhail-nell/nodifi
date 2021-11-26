@@ -31,7 +31,7 @@ class Schema extends BaseSchema
                         foreach ($committeds as $commitment) {
                             
                             $relationship = $commitment->pivot->commitmentable_type;
-                            $relData = $val->{$relationship}()->first();
+                            $relData = $commitment->{$relationship}()->first();
                             
                             array_push($collectionModel,$relData);
                             
