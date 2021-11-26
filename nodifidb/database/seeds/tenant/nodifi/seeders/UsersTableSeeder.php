@@ -736,6 +736,32 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
+
+				// cybercx
+
+				[
+					'active'			=> '1',
+					'username' 			=> 'cybercx.user1',
+					'email'    			=> 'cybercx.user1@nodifi.com.au',
+					'password' 			=> 'ZDFs^aP^90.*bFk6',
+					'roles'				=> ['5-1', '2-1'], // tenant app manager
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
+
+				[
+					'active'			=> '1',
+					'username' 			=> 'cybercx.user2',
+					'email'    			=> 'cybercx.user2@nodifi.com.au',
+					'password' 			=> 'Ukp.P8Qv^)!~QnCn',
+					'roles'				=> ['5-1'], // user
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
 	        );
 	    }
     }
