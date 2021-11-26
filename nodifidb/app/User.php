@@ -139,7 +139,7 @@ class User extends Authenticatable
 
     public function committedCommitments()
     {
-        return $this->morphMany(Commitment::class, 'commitmentable');
+        return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
     }
 
     public function committerCommitments()

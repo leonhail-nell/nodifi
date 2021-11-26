@@ -47,11 +47,15 @@ class Adapter extends BaseAdapter
             $this->hasMany('people')
         );
     }
-    
-    // protected function committeds()
-    // {
-    //     return $this->belongsTo();
-    // }
+
+    protected function committeds()
+    {
+        return $this->morphMany(
+            $this->hasMany('users'),
+            $this->hasMany('businesses'),
+            $this->hasMany('people')
+        );
+    }
 
     protected function committer()
     {

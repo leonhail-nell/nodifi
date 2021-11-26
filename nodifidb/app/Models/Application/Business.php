@@ -163,7 +163,7 @@ class Business extends Model
 
     public function commitments()
     {
-        return $this->morphMany(Commitment::class, 'commitmentable');
+        return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
     }
 
     /**

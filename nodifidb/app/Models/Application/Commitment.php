@@ -46,7 +46,7 @@ class Commitment extends Model
             'people'          => null,
             'businesses'      => null,
             'users'           => null,
-      //      'committeds'    => null,
+            'committeds'    => null,
             'committer'       => null
         ];
     }
@@ -77,10 +77,10 @@ class Commitment extends Model
         return $this->belongsToMany('\App\Models\Application\Term', 'commitment_term');
     }
 
-    // public function committeds()
-    // {
-    //     return $this->morphToMany(SELF::class, 'commitmentable');
-    // }
+     public function committeds()
+     {
+         return $this->belongsToMany(SELF::class, 'commitmentables');
+     }
 
 
     public function committer()
