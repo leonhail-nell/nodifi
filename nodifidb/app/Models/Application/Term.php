@@ -36,7 +36,7 @@ class Term extends Model
     public static function getRelated()
     {
         return [
-            'termGroups' => null
+            'termGroups' => 'term-groups'
         ];
     }
 
