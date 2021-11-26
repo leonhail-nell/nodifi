@@ -3,7 +3,7 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Collection;
 
 class Commitment extends Model
 {
@@ -47,7 +47,7 @@ class Commitment extends Model
             'people'          => null,
             'businesses'      => null,
             'users'           => null,
-            'committeds'    => null,
+            'committeds'      => null,
             'committer'       => null
         ];
     }
@@ -80,7 +80,23 @@ class Commitment extends Model
 
      public function committeds()
      {
-         return $this->belongsToMany(SELF::class, 'commitmentables')->withPivot(['commitmentable_type']);
+        $committeds = $this->belongsToMany(SELF::class, 'commitmentables')->withPivot(['commitmentable_type'])->get();
+        
+        $collectionModel = array();
+        
+        foreach ($committeds as $commitment) {
+            
+            $relationship = $commitment->pivot->commitmentable_type;
+            $relData = $commitment->{$relationship}()->first();
+            
+            array_push($collectionModel,$relData);
+            
+        }   
+        
+        $collection = new Collection($collectionModel);
+        
+        return $collection;
+        
      }
 
 
