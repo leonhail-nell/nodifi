@@ -188,13 +188,20 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('mapping');
             });
 
+            $api->resource('terms')->relationships(function ($relation) {
+                $relation->hasMany('term-groups');
+            });
+
+            $api->resource('term-groups')->relationships(function ($relation) {
+                $relation->hasMany('terms');
+            });
+
             $api->resource('commitments')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasMany('terms');
                 $relation->hasMany('committeds');
                 $relation->hasOne('committer');
             });
-
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
