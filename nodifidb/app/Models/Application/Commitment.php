@@ -28,6 +28,10 @@ class Commitment extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'commitment_id';
 
+    const EVENTS = [
+        'created'   => 'commitments.created'
+    ];
+
     /*
      * ****************************************
      ! ADD RELATIONSHIPS IN getRelated Function

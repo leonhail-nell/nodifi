@@ -52,6 +52,7 @@ class EventServiceProvider extends ServiceProvider
         'App\Listeners\StepEventSubscriber',
         'App\Listeners\GroupEventSubscriber',
         'App\Listeners\QuoteSettingSubscriber',
+        'App\Listeners\CommitmentEventSubscriber',
     ];
 
 
