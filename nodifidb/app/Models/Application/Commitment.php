@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 class Commitment extends Model
 {
@@ -79,7 +80,7 @@ class Commitment extends Model
 
      public function committeds()
      {
-         return $this->belongsToMany(SELF::class, 'commitmentables');
+         return $this->belongsToMany(SELF::class, 'commitmentables')->withPivot(['commitmentable_type']);
      }
 
 
