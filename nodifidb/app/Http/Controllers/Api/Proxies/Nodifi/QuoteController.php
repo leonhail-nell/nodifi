@@ -241,7 +241,7 @@ class QuoteController extends NodifiApiController
         
         foreach ($includedLenders as $key => $lender) {
             if(isset($nv1Lenders[$lender])){
-                $result['lenders'][$lender] = array_merge($result['lenders'], $nv1Lenders[$lender]);
+                $result['lenders'][$lender] = $nv1Lenders[$lender];
                 unset($includedLenders[$key]);
             } else {
                 $nonProxyLenders = new LenderServicesController();
@@ -257,6 +257,8 @@ class QuoteController extends NodifiApiController
         if(!empty($includedLenders)){
             $result['lenders'] = array_merge($result['lenders'], $this->getNotQuotableResponse($includedLenders));
         }
+        
+        dd(json_encode($result));
         
         return $result;
         
