@@ -27,33 +27,24 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function users()
+    protected function committedPeople()
     {
         return $this->morphMany(
-            $this->hasMany('users')
+            $this->hasMany('committedPeople')
         );
     }
 
-    protected function businesses()
+    protected function committedBusinesses()
     {
         return $this->morphMany(
-            $this->hasMany('businesses')
+            $this->hasMany('committedBusinesses')
         );
     }
 
-    protected function people()
+    protected function committedUsers()
     {
         return $this->morphMany(
-            $this->hasMany('people')
-        );
-    }
-
-    protected function committeds()
-    {
-        return $this->morphMany(
-            $this->hasMany('users'),
-            $this->hasMany('businesses'),
-            $this->hasMany('people')
+            $this->hasMany('committedUsers')
         );
     }
 

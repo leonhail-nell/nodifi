@@ -199,7 +199,9 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             $api->resource('commitments')->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasMany('terms');
-                $relation->hasMany('committeds');
+                $relation->hasMany('committed-people');
+                $relation->hasMany('committed-businesses');
+                $relation->hasMany('committed-users');
                 $relation->hasOne('committer');
             });
             // Primary Objects

@@ -42,32 +42,16 @@ class Commitment extends Model
     public function getRelated()
     {
         return [
-            'application'     => null,
-            'terms'           => null,
-            'people'          => null,
-            'businesses'      => null,
-            'users'           => null,
-            'committeds'      => null,
-            'committer'       => null
+            'application'         => null,
+            'terms'               => null,
+            'committedPeople'     => 'committed-people',
+            'committedBusinesses' => 'committed-businesses',
+            'committedUsers'      => 'committed-users',
+            'committer'           => null
         ];
     }
 
     // Relationships
-
-    public function users()
-    {
-        return $this->morphedByMany('\App\User', 'commitmentable');
-    }
-
-    public function businesses()
-    {
-        return $this->morphedByMany('\App\Models\Application\Business', 'commitmentable');
-    }
-
-    public function people()
-    {
-        return $this->morphedByMany('\App\Models\Application\Person', 'commitmentable');
-    }
 
     public function application()
     {
@@ -78,27 +62,20 @@ class Commitment extends Model
         return $this->belongsToMany('\App\Models\Application\Term', 'commitment_term');
     }
 
-     public function committeds()
-     {
-        $committeds = $this->belongsToMany(SELF::class, 'commitmentables')->withPivot(['commitmentable_type'])->get();
-        
-        $collectionModel = array();
-        
-        foreach ($committeds as $commitment) {
-            
-            $relationship = $commitment->pivot->commitmentable_type;
-            $relData = $commitment->{$relationship}()->first();
-            
-            array_push($collectionModel,$relData);
-            
-        }   
-        
-        $collection = new Collection($collectionModel);
-        
-        return $collection;
-        
-     }
+    public function committedPeople()
+    {
+        return $this->morphedByMany('\App\Models\Application\Person', 'commitmentable');
+    }
 
+    public function committedBusinesses()
+    {
+        return $this->morphedByMany('\App\Models\Application\Business', 'commitmentable');
+    }
+
+    public function committedUsers()
+    {
+        return $this->morphedByMany('\App\User', 'commitmentable');
+    }
 
     public function committer()
     {
