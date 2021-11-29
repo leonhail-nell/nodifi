@@ -337,13 +337,15 @@ trait Plenti
             $type = $enum['employment_type'][$income->employment_job_status];
         }
 
+        $auxIncome = $income->auxIncomes->first();
+
         if ($kind == 'PAYG Employment' && $type != null) {
 
             return [
                 'type' => $type,
                 'employer' => $income->employer_name ?? null,
-                'industry' => config('app.env') == 'local' ? 'Education' : null, // * will ask in lender form
-                'occupation' =>  config('app.env') == 'local' ? 'Administrator' : null,
+                'industry' => $auxIncome->industry ?? null,
+                'occupation' =>  $auxIncome->occupation ?? null,
                 'years' => $numberOfYears,
                 'months' => $numberOfMonths,
                 'isCurrent' => true,

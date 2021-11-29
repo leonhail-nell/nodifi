@@ -94,6 +94,10 @@ class Asset extends BaseApi
         $isLocal = config('app.env') == 'local' ? true : false;
         $broker =  $application->creator;
 
+        // * AUX Fields -------------------------------------
+        $auxPerson = $person->auxPeople->first();
+        $auxLoan = $loan->auxLoan->first();
+
         return [
 
             'Type' => 2,
@@ -108,7 +112,7 @@ class Asset extends BaseApi
                         'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth))
                     ],
                     'maritalStatus' => $this->enums['marital_status'][$person->marital_status],
-                    'residency' => $this->getResidency($person),
+                    'residency' => $auxPerson->residency ?? null,
                 ],
                 'contact' => [
                     'mobileNumber' => $person->mobile_phone,
@@ -214,9 +218,9 @@ class Asset extends BaseApi
                     'enableBalloonPayment' => !empty($loan->quoted_balloon) ? true : false,
                     'balloonPaymentAmount' => $loan->quoted_balloon ?? 0,
                     'balloonPaymentPercentage' => $loan->quoted_balloon > 0 ? ($loan->quoted_balloon / $purchase->required_loan_amount) * 100 : 0,
-                    'customerReason' => 'Other', // * collect from lender submission page
-                    'customerReasonExplanation' => 'This is PLS test', // * collect from lender submission page
-                    'customerPaidMethodWhenLoanDue' => 'Cash', // * collect from lender submission page
+                    'customerReason' => $auxLoan->customer_reason ?? null,
+                    'customerReasonExplanation' => $auxLoan->customer_reason_explanation ?? null,
+                    'customerPaidMethodWhenLoanDue' => $auxLoan->customer_paid_method_when_loan_due ?? null,
                 ]
             ]
         ];
