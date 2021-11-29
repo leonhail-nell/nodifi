@@ -231,7 +231,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
             $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read'], 'guest', array_merge(Resources::FAM_FIXED, ['file-notes'])),
-            $this->permissions::search(['read'], 'guest', ['terms', 'term-groups']),
+            $this->permissions::search(['read'], 'all', ['terms', 'term-groups']),
         ]);
 
         return $permissions;
