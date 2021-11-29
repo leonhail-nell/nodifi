@@ -7,7 +7,7 @@
             array_push($lenders, $lender);
         }
     }
-    
+
 
 ?>
 
@@ -35,7 +35,7 @@
                 <div>Indicative Finance Quote</div>
                 <div class="sub-title">Quote ID: {{$pdfData['Quote ID']}}</div>
             </div>
-            
+
         </div>
 
         <div class="content">
@@ -143,7 +143,7 @@
         <div class="footer">
             <div class="title">DISCLAIMER</div>
             <p>
-                This document has been produced for indicative quoting purposes only. It does not constitute an approval or letter of offer in any form. All of the information in this document should be used only as a guide. All figures are estimates only and should not be relied upon other than for the purpose of providing a reasonable estimate. This figures are subject to change without notice.
+                This document has been produced for indicative quoting purposes only. It does not constitute an approval or letter of offer in any form. All of the information in this document should be used only as a guide. All figures are estimates only and should not be relied upon other than for the purpose of providing a reasonable estimate. These figures are subject to change without notice.
             </p>
         </div>
 

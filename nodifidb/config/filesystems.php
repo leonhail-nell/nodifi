@@ -64,6 +64,11 @@ return [
             'url' => env('AWS_URL'),
         ],
 
+        'quotesettings' => [
+            'driver' => 'local',
+            'root' => storage_path('tenant/_tmp'),
+        ],
+
     ],
 
 ];

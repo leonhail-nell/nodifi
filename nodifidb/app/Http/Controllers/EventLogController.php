@@ -15,6 +15,8 @@ use App\User;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Passport\Passport;
 
+use App\Http\Helpers\Console;
+
 class EventLogController extends Controller
 {
     private $eventName;
@@ -23,6 +25,7 @@ class EventLogController extends Controller
     {
         $this->eventName = $eventName;
 
+        Console::info($eventName);
         switch ($eventName) {
 
             case Group::EVENTS['created']:
@@ -79,6 +82,11 @@ class EventLogController extends Controller
             case User::loggedInEvent():
 
                 $this->store([ 'user' => $event, 'client' => $data['client'] ]);
+
+                break;
+            
+            case User::registeredEvent():
+                $this->store([ 'user' => $event->user]);
 
                 break;
 

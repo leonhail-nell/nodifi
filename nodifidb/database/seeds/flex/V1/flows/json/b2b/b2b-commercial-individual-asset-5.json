@@ -681,7 +681,7 @@
 								},
 								{
 									"component": {
-										"name": "QuoteTool1"
+										"name": "QuoteTool2"
 									},
 									"subscriptions": [
 										"Stepable"
