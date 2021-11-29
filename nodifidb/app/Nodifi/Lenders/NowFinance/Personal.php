@@ -58,7 +58,7 @@ class Personal extends BaseApi
             "monthly-payment" => $monthlyPayment,
             "commission-inc-gst" => 0,
             "bank-fees" => 0,
-            "broker-fee" => 0,
+            "broker-fee" => $response['data']['origination_fee'],
             "naf" => $amountFinance,
             "balloon" => 0,
             "account-fee" => 0,

@@ -57,7 +57,8 @@ abstract class BaseApi
             'score' => $person->comprehensive_credit_score,
             'loan_amount' => $loan->lead_loan_amount,
             'term_in_months' => $loan->quoted_term_months,
-            'billing_frequency' => 'weekly'
+            'billing_frequency' => 'weekly',
+            'origination_fee' => $loan->requested_broker_fee
         ];
     }
     
