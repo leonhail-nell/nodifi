@@ -2,10 +2,9 @@
 
 namespace App\JsonApi\V1\Commitments;
 
-use App\JsonApi\V1\BaseAuthorizer;
-use Illuminate\Support\Facades\URL;
+use App\JsonApi\V1\FamAuthorizer;
 
-class Authorizer extends BaseAuthorizer
+class Authorizer extends FamAuthorizer
 {
     protected $resourceType = 'commitments';
 

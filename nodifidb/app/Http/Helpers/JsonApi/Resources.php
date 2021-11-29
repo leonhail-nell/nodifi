@@ -26,6 +26,11 @@ class Resources
         'fields', 'kinds', 'themes',
         'validation-rules', 'visas'
     ];
+
+    const FAM_FIXED = [
+        'commitments'
+    ];
+
     const FLEX = [
         'blocks', 'components', 'flows',
         'layouts', 'settings', 'spaces', 'steps', 'subscriptions',
