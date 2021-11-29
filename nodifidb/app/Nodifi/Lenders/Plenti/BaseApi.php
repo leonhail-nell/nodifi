@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
+use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Nodifi\Lenders\Traits\Plenti as PlentiTraits;
 
 use App\Http\Helpers\Tests\CommonHelpers; 
@@ -17,6 +18,8 @@ abstract class BaseApi
     protected $name = 'plenti';
     protected $logo = 'lender-logo-plenti';
     private $application;
+
+    protected $contentType = 'application/json';
     
     protected $quoteResponse = [
         'name' => 'Plenti',
@@ -38,10 +41,20 @@ abstract class BaseApi
     
     public function __construct($application)
     {
+        
         $this->application = $application;
+
+        //* Load all the enums
+        $this->enums = ProxyHelpers::getEnumValues($this->name);
+
+        //* Plenti URL
+        $this->url = config('services.' . $this->name . '.url');
+
+
     }
     
     protected function data() {
+
         return $this->application;
     }
     
@@ -84,21 +97,12 @@ abstract class BaseApi
         ];
     }
     
-    protected function callAPI($payload){
+    protected function postAPI($request, $endpoint){
         
         $client = new Client();
-        
-        $url    = config('services.'.$this->name.'.get-rate.url');
-        $partnerId = config('services.'.$this->name.'.partner-id');
-        
-        $request = [
-            'headers' => [
-                'Content-Type' => 'application/json',
-                'partnerId' => $partnerId
-            ],
-            'body' => json_encode($payload),
-        ];
-        
+
+        $url    = $this->url . '/' . $endpoint;
+  
         try
 		{
 	        $response = $client->request('POST', $url, $request);
@@ -106,7 +110,7 @@ abstract class BaseApi
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$exception->getMessage() ." | Payload : ". json_encode($payload));
+            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$exception->getMessage() ." | Payload : ". $request['body']);
             return [
                 'code' => 500,
                 'message' => 'Plenti unable to run. It might be an internal error.'

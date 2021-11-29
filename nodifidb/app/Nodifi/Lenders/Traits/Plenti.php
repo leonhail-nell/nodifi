@@ -2,7 +2,10 @@
 
 namespace App\Nodifi\Lenders\Traits;
 
+use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait Plenti
 {
@@ -30,5 +33,479 @@ trait Plenti
     public function getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, $balloon)
     {
         return round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, $balloon)*12 *100, 2);
+    }
+
+    public function getCurrentAddressOccupancy($occupancies)
+    {
+        foreach ($occupancies as $key => $occupancy) {
+
+            if ($occupancy->occupancy_situation == 'Current') {
+
+                $address['Current Address'] = $occupancy->address;
+                $address['Current Occupancy'] = $occupancy;
+
+            } else {
+
+                /*
+                * Plenti api allows 1 previous address
+                */
+
+                $address['Previous Address'] = $occupancy->address;
+                $address['Previous Occupancy'] = $occupancy;
+            }
+        }
+
+        return $address;
+    }
+
+    public function mapMortgageBalance($liabilities)
+    {
+        foreach ($liabilities as $key => $liability) {
+
+            $related_kind = Helpers::getKindName('Liability', $liability->kind->id);
+
+            if ($related_kind == 'Mortgage - Owner Occupied') {
+
+                return $liability->amount_financed;
+            }
+        }
+
+        return null;
+    }
+
+    public function mapMonthlyMortgage($expenses)
+    {
+
+        // dd($expenses);
+        foreach ($expenses as $key => $expense) {
+
+            // echo $expense->kind; echo "<br>";
+
+            $related_kind = Helpers::getKindName('Expense', $expense->kind->id);
+
+            if ($related_kind == 'Mortgage - Owner Occupied') {
+
+                return $expense->payment_amount;
+            }
+        }
+
+        return null;
+    }
+
+    public function mapPropertyValue($assets)
+    {
+        foreach ($assets as $key => $asset) {
+
+            $kind = Helpers::getKindName('Asset', $asset->kind->id);
+
+            if ($kind == 'Owner Occupied') {
+
+                return $asset->asset_value;
+            }
+        }
+
+        return null;
+    }
+
+    public function mapOwnershipStatusQuote($quote)
+    {
+        $isInvestmentProperty = $quote->property_owner;
+        $residentialSituation = $quote->residential_status;
+        $notMortgageArr = ['Employer Provided', 'Renter - Agent', 'Renter - Private'];
+
+        if ($residentialSituation == 'Mortgage - Owner Occupied') {
+            return 'OwnAHomeWithMortgage';
+        } elseif ($residentialSituation == 'Own Outright') {
+            return 'OwnAHomeWithoutMortgage';
+        }
+
+        //* 'Employer Provided', 'Renter - Agent', 'Renter - Private'
+        if (in_array($residentialSituation, $notMortgageArr)) {
+
+            if ($isInvestmentProperty == 'yes') {
+                $residential = 'TenantWithMortgage';
+            } else {
+                $residential = 'TenantWithoutMortgage';
+            }
+        }
+
+        //* Living With Parents
+        if ($residentialSituation == 'Living With Parents') {
+
+            if ($isInvestmentProperty == 'yes') {
+                $residential = 'TenantWithMortgage';
+            } else {
+                $residential = 'LivingWithParents';
+            }
+        }
+
+        //* Boarding
+        if ($residentialSituation == 'Boarding') {
+
+            if ($isInvestmentProperty == 'yes') {
+                $residential = 'TenantWithMortgage';
+            } else {
+                $residential = 'Boarder';
+            }
+        }
+
+        return $residential;
+    }
+
+    public function mapOwnershipStatusFullapp($assets, $currentOccupancy)
+    {
+
+        $residentialSituation = $currentOccupancy->residential_situation;
+
+        if ($residentialSituation == 'Mortgage - Owner Occupied') {
+            return 'OwnAHomeWithMortgage';
+        } elseif ($residentialSituation == 'Own Outright') {
+            return 'OwnAHomeWithoutMortgage';
+        }
+
+        $notMortgageArr = ['Employer Provided', 'Renter - Agent', 'Renter - Private'];
+
+        if ($assets) {
+
+            foreach ($assets as $key => $asset) {
+
+                $Akind = Helpers::getKindName('Asset', $asset->kind->id);
+
+                // * If asset Investment Property && residential != Mortgage - Owner Occupied
+                // * && Investment Property Asset has related Mortgage Liability then TenantWithMortgage else TenantWithoutMortgage
+
+                if ($Akind == 'Investment Property') {
+
+                    $liabilities = $asset->liabilities;
+
+                    if ($liabilities) {
+
+                        foreach ($liabilities as $key => $liability) {
+
+                            $Lkind = Helpers::getKindName('Liability', $liability->kind->id);
+
+                            //* 'Employer Provided', 'Renter - Agent', 'Renter - Private'
+                            if (in_array($residentialSituation, $notMortgageArr)) {
+
+                                if (strpos($Lkind, 'Mortgage') !== false) {
+                                    $residential = 'TenantWithMortgage';
+                                } else {
+                                    $residential = 'TenantWithoutMortgage';
+                                }
+                            }
+
+                            //* Living With Parents
+                            if ($residentialSituation == 'Living With Parents') {
+
+                                if (strpos($Lkind, 'Mortgage') !== false) {
+                                    $residential = 'TenantWithMortgage';
+                                } else {
+                                    $residential = 'LivingWithParents';
+                                }
+                            }
+
+                            //* Boarding
+                            if ($residentialSituation == 'Boarding') {
+
+                                if (strpos($Lkind, 'Mortgage') !== false) {
+                                    $residential = 'TenantWithMortgage';
+                                } else {
+                                    $residential = 'Boarder';
+                                }
+                            }
+                        }
+                    } else {
+
+                        $residential = 'TenantWithoutMortgage';
+                    }
+                }
+            }
+        }
+
+        return $residential;
+    }
+
+    public function sumLivingExpenses($expenses)
+    {
+
+        $exclude = ['living_food_and_clothing', 'living_utilities_and_rates', 'living_tv_and_communications', 'living_transport'];
+        $livingKey = null;
+
+        foreach ($expenses as $key => $expense) {
+            $attributes = array_keys($expense->toArray());
+
+            // echo $key;
+
+            // echo "<br>";
+
+            $kind = Helpers::getKindName('Expense', $expense->kind->id);
+
+            if ($kind == 'Living Expenses') {
+
+                $livingKey = $key;
+            }
+
+            foreach ($attributes as $keys => $value) {
+
+
+                if (strpos($value, 'living_') !== false) {
+
+
+                    if (!in_array($value, $exclude) && $expense->$value != null) {
+
+                        $otherExpenses[] = $expense->$value;
+                    }
+
+                    if ($expense->$value != null) {
+
+                        $totalExpenses[] = $expense->$value;
+                    }
+                }
+            }
+        }
+
+        $expenseObj = $expenses[$livingKey] ?? null;
+
+        if (is_array($totalExpenses) && is_array($otherExpenses)) {
+            return [array_sum($totalExpenses), array_sum($otherExpenses), $expenseObj];
+        }
+
+        return null;
+    }
+
+    public function getNonBorrowerSpouse($people)
+    {
+        foreach ($people as $person) {
+
+            if ($person->isNonBorrorwer())
+                return $person;
+        }
+
+        return null;
+    }
+
+    public function getSecondaryIncomes($secondaryIncomes, $enum)
+    {
+        $secIncome = [];
+
+        foreach ($secondaryIncomes as $income) {
+
+            $kind = Helpers::getKindName('Income', $income->kind->id);
+
+            if ($kind == 'Rental Income') {
+
+                $secIncome[] = [
+                    'type' => $enum['income_type'][$kind] ?? null,
+                    'amount' => (int) $income->net_monthly_amount ?? 0,
+                    'frequency' => 'Monthly'
+                ];
+            }
+        }
+
+        return $secIncome;
+    }
+
+    public function getYearsResidency($start_date, $end_date)
+    {
+        $acceptedYears = [0, 1, 2, 3, 4, 5, 10];
+
+        $start = \Carbon\Carbon::parse(strtotime($start_date));
+        $end = \Carbon\Carbon::parse(strtotime($end_date));
+
+        $numberOfYears = $end->diff($start)->format('%y');
+
+        if (in_array($numberOfYears, $acceptedYears)) {
+            return $numberOfYears;
+        } else {
+            abort(404, "Years of Residency should be 0,1,2,3,4,5,10");
+        }
+    }
+
+    public function mapEmployment($income, $enum)
+    {
+        $type = null;
+        $kind = Helpers::getKindName('Income', $income->kind->id);
+
+        $end = \Carbon\Carbon::parse(strtotime(date('Y-m-d 00:00:00')));
+        $start = \Carbon\Carbon::parse(strtotime($income->start_date));
+
+        $numberOfYears = $end->diff($start)->format('%y');
+        $numberOfMonths = $end->diff($start)->format('%m');
+
+        if ($income->employment_job_status) {
+
+            $type = $enum['employment_type'][$income->employment_job_status];
+        }
+
+        if ($kind == 'PAYG Employment' && $type != null) {
+
+            return [
+                'type' => $type,
+                'employer' => $income->employer_name ?? null,
+                'industry' => config('app.env') == 'local' ? 'Education' : null, // * will ask in lender form
+                'occupation' =>  config('app.env') == 'local' ? 'Administrator' : null,
+                'years' => $numberOfYears,
+                'months' => $numberOfMonths,
+                'isCurrent' => true,
+            ];
+        } else {
+
+            abort(404, "Applicant should have an employer");
+        }
+
+        return null;
+    }
+
+    public function mapDebts($liabilities, $enum)
+    {
+        $debts = [];
+
+        if ($liabilities) {
+
+            foreach ($liabilities as $key => $liability) {
+
+                $kind = Helpers::getKindName('Liability', $liability->kind->id);
+                $type = $enum['debt_type']["$kind"] ?? null;
+
+                // echo $kind;
+                // echo "<br>";
+
+                // * If type doesn't exit do not map ? -------------------------------------
+
+                if ($type) {
+
+                    $expenses = $liability->expenses->toArray();
+
+                    $sumClaimedMonthlyRepayment = 0;
+                    foreach ($expenses as $k => $expense) {
+                        $sumClaimedMonthlyRepayment += $expense['payment_amount'];
+                    }
+
+                    $debts[] = [
+                        'type' => $type,
+                        'balance' => (int) $liability->amount_owing,
+                        'payoffFullEveryMonth' => false,
+                        'limit' => (int) $liability->credit_limit,
+                        'claimedLoanAmount' => (int) $liability->amount_financed ?? 0,
+                        'claimedMonthlyRepayment' => (int) $sumClaimedMonthlyRepayment
+                    ];
+                }
+            }
+        }
+
+        return $debts;
+    }
+
+    public function getKnockOuts($loan, $person)
+    {
+
+        $excludeMonths = ['12', '24', '48', '72'];
+
+        if (in_array($loan->quoted_term_months, $excludeMonths) || is_null($loan->quoted_term_months)) {
+            return "Term Selected Not Acceptable";
+        }
+
+        if ($person->number_of_dependants > 10) {
+            return "Number of Dependents should be 0-10";
+        }
+
+        if (empty($loan->bank_account_number)) {
+            return "Bank Account Number is required";
+        }
+
+        return [
+            'status' => 200,
+            'data'   => [
+                'message' => 'User meet the criteria of Plenti API',
+            ]
+        ];
+    }
+
+    public function getResidency($people)
+    {
+        $isAUCitizen = false;
+        $residency = null;
+
+        if ($people->primary_country_of_citizenship == "Australia" || $people->primary_country_of_citizenship == "New Zealand") {
+
+            $isAUCitizen = true;
+        }
+
+        if ($isAUCitizen ||  $people->visa_sub_class_id) { // * confirm with Chris if this is AND statement
+
+            $residency = "auPermanentResident";
+        } elseif (!$isAUCitizen && $people->visa_sub_class_id) {
+
+            $residency = "onVisa";
+        } elseif ($isAUCitizen) {
+
+            $residency = "auNzCitizen";
+        } else {
+
+            Log::info("Unable to map Residency.", ['application' => $people->id]);
+        }
+
+        return $residency;
+    }
+
+    public function getBrokerDetails($email)
+    {
+
+        if (config('app.env') == 'local') {
+            $email = "nodifi.user1@nodifi.com.au";
+        }
+
+        $salesforce = new SalesforceDataController;
+        $broker = $salesforce->fetchBrokerContactById($email);
+
+        if ($broker) {
+            return $broker[0]->Contact_Mobile1__c;
+        }
+    }
+
+    public function getSumLoanAmount($purchases, $loan)
+    {
+
+        $totalLoanAmount = 0;
+        if ($purchases) {
+
+            $totalLoanAmount = 0;
+            foreach ($purchases as $key => $purchase) {
+                $totalLoanAmount += $purchase->required_loan_amount;
+            }
+        } else {
+
+            $totalLoanAmount = $loan->lead_loan_amount;
+        }
+
+        return (int) $totalLoanAmount;
+    }
+
+    public function getEmploymentTerm($term)
+    {
+        $employmentTerm = $term / 12;
+        list($whole, $decimal) = explode('.', $employmentTerm);
+        $years = $whole;
+        $months = substr($decimal, 0, 1);
+
+        return [$years, $months];
+    }
+
+    public function sumMonthlyNetIncome($incomes)
+    {
+        $sum = 0;
+
+        if ($incomes != null) {
+
+            foreach ($incomes as $income) {
+
+                if ($income->income_situation == 'Current' || $income->income_situation == 'Secondary') {
+
+                    $sum += $income->net_monthly_amount;
+                }
+            }
+        }
+
+        return $sum;
     }
 }

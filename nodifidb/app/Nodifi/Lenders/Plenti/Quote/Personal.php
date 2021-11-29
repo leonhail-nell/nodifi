@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\Lenders\Plenti;
+namespace App\Nodifi\Lenders\Plenti\Quote;
 
 use App\Nodifi\Lenders\Plenti\BaseApi;
 
@@ -14,9 +14,19 @@ class Personal extends BaseApi
         
         $payload = $this->preparePayload();
         $validate = $this->getValidation($payload);
+
+        $partnerId = config('services.' . $this->name . '.partner-personal-id');
+
+        $request = [
+            'headers' => [
+                'Content-Type' => $this->contentType,
+                'partnerId' => $partnerId
+            ],
+            'body' => json_encode($payload),
+        ];
         
         if (!$validate->fails()) {
-            $results = $this->callAPI($payload);
+            $results = $this->postAPI($request, config('services.' . $this->name . '.get-rate.url'));
             
             if(!isset($results['code'])){
                 $this->formatResponse($results, $application);
