@@ -9,7 +9,7 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "54-1",
+        "field_id" => "57-1",
         "validator" => "Laravel",
         "data" => [
             "rule" => "required",
@@ -21,7 +21,7 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "54-1",
+        "field_id" => "57-1",
         'validator' => 'CommonStrictRules',
         "data" => [
             'validation' => 'uniqueSlug',
@@ -33,7 +33,7 @@ return array(
         "active" => 1,
         "strict" => "1",
         "level" => "field",
-        "field_id" => "54-1",
+        "field_id" => "57-1",
         "validator" => "Laravel",
         "data" => [
             "rule" => "string",
