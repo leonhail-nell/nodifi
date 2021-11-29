@@ -66,6 +66,12 @@ return [
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
+				'page'           => 'resource-commitments',
+				'plural'         => "commitments",
+				'singular'       => "commitment",
+				'build-examples' => ['post', 'get-all', 'get-one'],
+			],
+			[
 				'page'           => 'resource-events',
 				'plural'         => "events",
 				'singular'       => "event",
