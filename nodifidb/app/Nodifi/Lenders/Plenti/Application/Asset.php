@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lenders\Plenti\Application;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Models\Application\Application;
 use App\Nodifi\Lenders\Plenti\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 use GuzzleHttp\Client;
@@ -15,11 +16,6 @@ class Asset extends BaseApi
 
     protected function runLender()
     {
-
-        // $this->application = $this->data();
-
-        // dd($this->application);
-
         $payload = $this->preparePayload();
 
         $request = [
@@ -29,15 +25,29 @@ class Asset extends BaseApi
             'body' => json_encode($payload),
         ];
 
-        // dd(config('services.' . $this->name . '.full-app.url'));
         $partnerId = config('services.' . $this->name . '.partner-asset-id');
         $endpoint = config('services.' . $this->name . '.full-app.url');
         $param = '?version=v2?partnerId=' . $partnerId;
-        $response = $this->postAPI($request, $endpoint . $param);
+        // $response = $this->postAPI($request, $endpoint . $param);
 
-        $this->responseData   = $response['data'];
-        $this->responseStatus = $response['status'];
+        $response =  (object) [
+                    
+                    'Id' => '416541d9-20d2-4a1d-ac39-c049026a810c',
+        
+                    ];
 
+        // if ($response) {
+
+        //     $lenderSubs = new lenderSubs;
+        //     $lenderSubs->application()->associate($this->application);
+        //     $lenderSubs->application;
+        //     $lenderSubs->reference = $response->Id;
+        //     $lenderSubs->save();
+
+        // }
+
+        // $this->responseData   = $response['data'];
+        // $this->responseStatus = $response['status'];
 
     }
 
@@ -45,11 +55,7 @@ class Asset extends BaseApi
     {
 
         // * Personal Data -------------------------------------
-
         $application = $this->application;
-
-        dd($application);
-
         $loan =   $application->loan;
         $people = $application->people;
         $person = $application->getPrimaryPerson();
@@ -216,82 +222,5 @@ class Asset extends BaseApi
         ];
 
 
-    }
-
-    protected function callApi($payload)
-    {
-
-        // * Prepare payload -------------------------------------------------------------------------------------------------------------------
-
-        Log::info(
-            "Flag. Class PlentiApplicationService. Application: {$this->application->id}",
-            ['Payload ' => $payload]
-        );
-
-        // * API Call --------------------------------------------------------------------------------------------------------------------------
-
-        if (!$payload) {
-
-            Log::info("Error. Class Plenti Service. No Payload found for this Application: {$this->application->id}");
-            return null;
-        }
-
-        $client = new Client();
-        $url    = config('services.full-app.url') . config('services.full-app.url') . '?version=v2?partnerId=' . config('services.plenti.partner-asset-id');
-        $request = [
-            'headers' => [
-                'Content-Type' => 'application/json',
-            ],
-            'body' => $payload,
-        ];
-
-        $response = $client->request('POST', $url, $request);
-        $responseBody = $response->getBody()->getContents();
-
-        // dd($response);
-        Log::debug("Plenti->callApi . Application: {$this->application->id}", ['Response' => $responseBody]);
-
-        return json_decode($responseBody, true);
-    }
-
-
-    private function formatResponse($response, $application)
-    {
-
-        $response = json_decode($response, true);
-
-        if (empty($response)) {
-            return null;
-        }
-
-        $applicationLoanTerm = $application->loan->quoted_term_months;
-        $productQuotes = $response['productQuotes'];
-
-        foreach ($productQuotes as $productQuote) {
-            if ($productQuote['term'] == $applicationLoanTerm) {
-
-                $termInMonths = $productQuote['term'];
-                $monthlyPayment = $productQuote['repayment'];
-                $amountFinance = $productQuote['loanAmount'];
-
-                $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
-
-                $this->quoteResponse['quotable'] = "Yes";
-
-                $this->quoteResponse['actual-payment'] = [
-                    "base-rate" => $productQuote['financierRate'],
-                    "customer-rate" => $productQuote['annualRate'],
-                    "term-in-months" => $termInMonths,
-                    "monthly-payment" => $monthlyPayment,
-                    "commission-inc-gst" => 0,
-                    "bank-fees" => 0,
-                    "broker-fee" => 0,
-                    "naf" => $amountFinance,
-                    "balloon" => 0,
-                    "account-fee" => 0,
-                    "comparison-rate" => $comparison_rate
-                ];
-            }
-        }
     }
 }

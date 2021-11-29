@@ -27,6 +27,6 @@ return [
         "api-personal-plenti"        => ['lender-logo-plenti','Plenti']
     ],
     "api-asset" => [
-        "api-asset-plenti"           => ['lender-logo-plenti', 'Plenti']
+        "api-asset-plenti"           => ['lender-logo-plenti', 'Plenti', 'Asset']
     ]
 ];
