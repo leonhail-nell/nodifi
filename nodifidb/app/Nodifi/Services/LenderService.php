@@ -14,7 +14,7 @@ class LenderService extends Service {
     private const LENDERS_PATH = 'App\Nodifi\Lenders\\';
     
     private const LENDER_SERVICES = [
-        'personal' => 'Personal'
+        'personal' => 'Quote\Personal'
     ];
     
     // NOT IN USED

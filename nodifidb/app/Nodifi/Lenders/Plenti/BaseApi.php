@@ -64,38 +64,7 @@ abstract class BaseApi
         return $this->runLender();
     }
     
-    protected function preparePayload(){
-        
-        $loan = $this->application->loan;
-        $person = $this->application->primaryApplicant();
-        $occupancy = $this->getCurrentOccupancy($person->occupancies()->get());
-        $income = $this->getCurrentIncome($person->incomes()->get());
-        $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
-        $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
-        
-        return [
-            'experience' => 'Standard',
-            'applicant' => [
-                'creditScore' => $person->comprehensive_credit_score
-            ],
-            'loan' => [
-                'amount' => $loan->lead_loan_amount,
-                'purpose' =>  $this->getEnumMapping($loan->personal_loan_reason, 'personal_loan_reason'),
-                'securedLoan' => false
-            ],
-            'employment' => [
-                'employmentType' =>  $this->getEnumMapping($income->employment_job_status, 'employment_job_status'),
-                'years' => round($termInYearsEmployment),
-                'months' => round($termInMonthsEmployment),
-                'isCurrent' => true
-            ],
-            'housing'=> [
-                'ownershipStatus'=> $this->getEnumMapping($occupancy->residential_situation, 'residential_situation'),
-            ],
-            'extraFields'=> (object)[],
-            'platform'=> 'Retail'
-        ];
-    }
+    abstract protected function preparePayload();
     
     protected function postAPI($request, $endpoint){
         

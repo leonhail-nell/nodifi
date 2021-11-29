@@ -13,6 +13,7 @@ class Personal extends BaseApi
         $application = $this->data();
         
         $payload = $this->preparePayload();
+        
         $validate = $this->getValidation($payload);
 
         $partnerId = config('services.' . $this->name . '.partner-personal-id');
@@ -29,7 +30,7 @@ class Personal extends BaseApi
             $results = $this->postAPI($request, config('services.' . $this->name . '.get-rate.url'));
             
             if(!isset($results['code'])){
-                $this->formatResponse($results, $application);
+                $this->formatResponse($results);
             
                 if(empty($this->quoteResponse['actual-payment'])){
                     Log::debug("Application ID: ".$application->id." | Plenti is not quotable. | Payload : ". json_encode($payload));
@@ -47,8 +48,43 @@ class Personal extends BaseApi
         return $this->quoteResponse;
     }
     
-    private function formatResponse($response, $application){
+    protected function preparePayload(){
         
+        $application = $this->data();
+        $loan = $application->loan;
+        $person = $application->primaryApplicant();
+        $occupancy = $this->getCurrentOccupancy($person->occupancies()->get());
+        $income = $this->getCurrentIncome($person->incomes()->get());
+        $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
+        $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
+        
+        return [
+            'experience' => 'Standard',
+            'applicant' => [
+                'creditScore' => $person->comprehensive_credit_score
+            ],
+            'loan' => [
+                'amount' => $loan->lead_loan_amount,
+                'purpose' => $this->enums['purpose'][$loan->personal_loan_reason],
+                'securedLoan' => false
+            ],
+            'employment' => [
+                'employmentType' => $this->enums['employment_type'][$income->employment_job_status],
+                'years' => round($termInYearsEmployment),
+                'months' => round($termInMonthsEmployment),
+                'isCurrent' => true
+            ],
+            'housing'=> [
+                'ownershipStatus'=> $this->enums['ownership_status'][$occupancy->residential_situation]
+            ],
+            'extraFields'=> (object)[],
+            'platform'=> 'Retail'
+        ];
+    }
+    
+    private function formatResponse($response){
+        
+        $application = $this->data();
         $response = json_decode($response,true);
         
         if(empty($response)){
