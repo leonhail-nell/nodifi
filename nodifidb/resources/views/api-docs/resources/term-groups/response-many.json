@@ -10,8 +10,8 @@
         }
     },
     "links": {
-        "first": "https://tenant.domain.com.au/api/v1/groups?page%5Bnumber%5D=1&page%5Bsize%5D=15",
-        "last": "https://tenant.domain.com.au/api/v1/groups?page%5Bnumber%5D=1&page%5Bsize%5D=15"
+        "first": "https://tenant.domain.com.au/api/v1/term-groups?page%5Bnumber%5D=1&page%5Bsize%5D=15",
+        "last": "https://tenant.domain.com.au/api/v1/term-groups?page%5Bnumber%5D=1&page%5Bsize%5D=15"
     },
     "data": [
 	    // note: this will be an array of records represented exactly as they are when requesting a singular record
