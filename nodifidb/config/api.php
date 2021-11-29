@@ -215,6 +215,12 @@ return [
 				'singular'       => "term",
 				'build-examples' => ['post', 'get-all', 'get-one']
 			],
+			[
+				'page'           => 'resource-term-groups',
+				'plural'         => "term-groups",
+				'singular'       => "term-group",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
+			],
 		],
 
 		'menu' => [
@@ -372,6 +378,10 @@ return [
 					[
 						'label' => "Terms",
 						'url'   => "resource-terms"
+					],
+					[
+						'label' => "Term Groups",
+						'url'   => "resource-term-groups"
 					],
 					[
 						'label' => "Themes",

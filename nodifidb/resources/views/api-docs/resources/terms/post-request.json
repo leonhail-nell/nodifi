@@ -1,15 +1,17 @@
 {
     "data": {
-        "type": "file-notes",
+        "type": "terms",
         "attributes": {
-            "sf-comment-body": "Your Message Here"
+            "content": "Content of the term here"
         },
         "relationships": {
-            "application": {
-                "data": {
-                    "type": "applications",
-                    "id": "1"
-                }
+            "term-groups": {
+                "data": [
+                    {
+                        "type": "term-groups",
+                        "id": "1"
+                    }
+                ]
             }
         }
     }
