@@ -110,6 +110,7 @@ class Application extends Model
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
             'auxPeople'      => 'aux-people',
+            'commitments'    => null,
             'eventLogs'      => 'event-logs'
         ];
     }
@@ -338,7 +339,7 @@ class Application extends Model
 
     public function commitments()
     {
-        return $this->hasMany('\App\Models\Application\Commitments');
+        return $this->hasMany('\App\Models\Application\Commitment');
     }
 
     /**
