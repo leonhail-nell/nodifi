@@ -13,6 +13,7 @@ class Schema extends BaseSchema
     {
         return $this->formatRelationships($resource, [
             'term-groups'      => array(),
+            'commitments'      => 'exclude'
         ]);
     }
     
