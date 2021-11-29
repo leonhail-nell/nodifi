@@ -56,6 +56,8 @@ $resources = [
         'events'             => ['Event'           ,  null, '50'],
         'event-logs'         => ['EventLog'        ,  null, '51'],
         'aux-plenti-people'  => ['AuxPlentiPerson' ,  null, '52'],
+        'aux-plenti-loans'   => ['AuxPlentiLoan'   ,  null, '53'],
+        'aux-plenti-incomes' => ['AuxPlentiIncome' ,  null, '54'],
     ],
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],
