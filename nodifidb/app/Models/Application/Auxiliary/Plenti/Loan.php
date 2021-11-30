@@ -1,13 +1,22 @@
 <?php
 
-namespace App\Models\Application;
+namespace App\Models\Application\Auxiliary\Plenti;
 
 use Illuminate\Database\Eloquent\Model;
 
-class AuxPlentiPerson extends Model
+class Loan extends Model
 {
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = "{prefix}plenti_loans";
+    
     protected $fillable = [
-        'residency',
+        'customer_reason',
+        'customer_reason_explanation',
+        'customer_paid_method_when_loan_due',
     ];
 
     /**
@@ -16,24 +25,20 @@ class AuxPlentiPerson extends Model
      * @var array
      */
     protected $casts = [
-        'id'              => 'integer',
-        'personable_id'   => 'integer',
-        'personable_type' => 'string',
-        'residency'       => 'string',
-        'created_at'      => 'datetime',
-        'updated_at'      => 'datetime',
-    ];
-    
-    static $excludeFromSchemaAttributes = [
-        'personable_type'
+        'id'                                    => 'integer',
+        'customer_reason'                       => 'string',
+        'customer_reason_explanation'           => 'string',
+        'customer_paid_method_when_loan_due'    => 'string',
+        'created_at'                            => 'datetime',
+        'updated_at'                            => 'datetime',
     ];
 
     // default `type`
-    public $type = 'aux_plenti_people';
+    public $type = '{prefix}plenti_loans';
     // base `route`
-    public $baseRoute = 'aux_plenti_people';
+    public $baseRoute = '{prefix}plenti_loans';
     // foreign key name
-    protected const FOREIGN_KEY_NAME = 'aux_plenti_person_id';
+    protected const FOREIGN_KEY_NAME = 'loan_id';
 
     /*
      * ****************************************
@@ -45,23 +50,20 @@ class AuxPlentiPerson extends Model
     {
         return [
             'application'   => null,
-            'person'        => null
+            'loan'          => null
         ];
     }
 
     // Relationships
 
-    /**
-     * Return application this person belongs to
-     */
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
     
-    public function person()
+    public function loan()
     {
-        return $this->belongsTo('\App\Models\Application\Person');
+        return $this->belongsTo('\App\Models\Application\Loan');
     }
 
     // ---------------------------------------------

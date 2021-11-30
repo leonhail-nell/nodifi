@@ -335,7 +335,7 @@ class Application extends Model
     
     public function auxPeople()
     {
-        return $this->hasMany('\App\Models\Application\AuxPlentiPerson');
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Person');
     }
     
     public function auxLoan()
