@@ -17,17 +17,11 @@ class AuxPlentiPerson extends Model
      */
     protected $casts = [
         'id'              => 'integer',
-        'personable_id'   => 'integer',
-        'personable_type' => 'string',
         'residency'       => 'string',
         'created_at'      => 'datetime',
         'updated_at'      => 'datetime',
     ];
     
-    static $excludeFromSchemaAttributes = [
-        'personable_type'
-    ];
-
     // default `type`
     public $type = 'aux_plenti_people';
     // base `route`
