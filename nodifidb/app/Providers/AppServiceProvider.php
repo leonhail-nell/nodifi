@@ -84,7 +84,7 @@ class AppServiceProvider extends ServiceProvider
             // $cc = config('mail.bcc.web_support.address');
 
             $emailData = [
-                'to' => 'ralph.sison+1@positivegroup.com.au',
+                'to' => $to,
                 // 'cc' => $cc,
                 'subject' => $env." - Queue Failing",
                 'body' =>  [
