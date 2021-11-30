@@ -1,5 +1,5 @@
 <?php
-namespace App\Nodifi\Lenders\NowFinance;
+namespace App\Nodifi\Lenders\NowFinance\Quote;
 
 use App\Nodifi\Lenders\NowFinance\BaseApi;
 
@@ -48,6 +48,7 @@ class Personal extends BaseApi
         $termInMonths = $response['data']['loan_term'];
         $monthlyPayment = $response['data']['repayment_amount'];
         $amountFinance = $response['data']['total_amount_inc_fees'];
+        $originationFee = (isset($response['data']['origination_fee'])) ? $response['data']['origination_fee'] : $response['origination_fee'];
         
         $this->quoteResponse['quotable'] = "Yes";
         
@@ -58,7 +59,7 @@ class Personal extends BaseApi
             "monthly-payment" => $monthlyPayment,
             "commission-inc-gst" => 0,
             "bank-fees" => 0,
-            "broker-fee" => $response['data']['origination_fee'],
+            "broker-fee" => $originationFee,
             "naf" => $amountFinance,
             "balloon" => 0,
             "account-fee" => 0,
