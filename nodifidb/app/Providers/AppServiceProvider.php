@@ -133,7 +133,7 @@ class AppServiceProvider extends ServiceProvider
 
         try {
             return [
-                'domain'                 => getCurrentTenantSubDomain(),
+                'domain'                 => collect(tenant()->domains)->first(),
                 'app_id'                 => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->id : null,
                 'app_guid'               => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->guid : null,
                 'app_owner_id'           => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner_user_id : null,
@@ -146,7 +146,7 @@ class AppServiceProvider extends ServiceProvider
             ];
         } catch (\Exception $e) {
             return [
-                'domain'                 => getCurrentTenantSubDomain(),
+                'domain'                 => collect(tenant()->domains)->first(),
                 'app_id'                 => $data->data[0]->flowStatus->application->id,
                 'app_guid'               => $data->data[0]->flowStatus->application->guid,
                 'app_owner_id'           => $data->data[0]->flowStatus->application->owner_user_id,
