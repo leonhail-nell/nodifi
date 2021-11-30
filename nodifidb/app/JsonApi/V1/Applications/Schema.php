@@ -58,9 +58,10 @@ class Schema extends BaseSchema
             ],
             'aux-loan'      => [
                 self::DATA => function () use ($resource) {
-                    return $resource->auxLoan()->get();
+                    return $resource->auxLoan()->first();
                 },
             ],
+            'lender-subs'     => array(),
             'event-logs'      => 'exclude'
         ]);
     }

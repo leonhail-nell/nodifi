@@ -112,7 +112,8 @@ class Application extends Model
             'auxPeople'      => 'aux-people',
             'auxIncomes'     => 'aux-incomes',
             'auxLoan'        => 'aux-loan',
-            'eventLogs'      => 'event-logs'
+            'eventLogs'      => 'event-logs',
+            'lenderSubs'     => 'lender-subs'
         ];
     }
 
@@ -340,12 +341,17 @@ class Application extends Model
     
     public function auxLoan()
     {
-        return $this->hasMany('\App\Models\Application\AuxPlentiLoan');
+        return $this->hasOne('\App\Models\Application\AuxPlentiLoan');
     }
 
     public function auxIncomes()
     {
         return $this->hasMany('\App\Models\Application\AuxPlentiIncome');
+    }
+
+    public function lenderSubs()
+    {
+        return $this->hasMany('\App\Models\Application\LenderSub');
     }
 
     /**

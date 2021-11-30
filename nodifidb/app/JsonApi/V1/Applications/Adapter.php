@@ -173,10 +173,15 @@ class Adapter extends BaseAdapter
     }
     
     protected function auxLoan(){
-        return $this->hasMany();
+        return $this->hasOne();
     }
 
     protected function eventLogs()
+    {
+        return $this->hasMany();
+    }
+    
+    protected function lenderSubs()
     {
         return $this->hasMany();
     }
