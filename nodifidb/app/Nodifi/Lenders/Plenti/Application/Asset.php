@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\Plenti\Application;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\LenderSub;
 use App\Nodifi\Lenders\Plenti\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 use GuzzleHttp\Client;
@@ -13,6 +14,10 @@ class Asset extends BaseApi
 {
 
     use Plenti;
+
+    const LENDER_NAME = 'api-asset-plenti';
+
+    protected $updateURL = "FinanceQuote/application/";
 
     protected function runLender()
     {
@@ -28,23 +33,58 @@ class Asset extends BaseApi
         $partnerId = config('services.' . $this->name . '.partner-asset-id');
         $endpoint = config('services.' . $this->name . '.full-app.url');
         $param = '?version=v2?partnerId=' . $partnerId;
-        // $response = $this->postAPI($request, $endpoint . $param);
 
-        $response =  (object) [
-                    
-                    'Id' => '416541d9-20d2-4a1d-ac39-c049026a810c',
-        
-                    ];
+        $lenderSubs = $this->application->lenderSubs;
+        $lenderSub = $lenderSubs->where('name', self::LENDER_NAME)->first();
 
-        // if ($response) {
+        if (is_null($lenderSub) ) {
 
-        //     $lenderSubs = new lenderSubs;
-        //     $lenderSubs->application()->associate($this->application);
-        //     $lenderSubs->application;
-        //     $lenderSubs->reference = $response->Id;
-        //     $lenderSubs->save();
+            // $response = $this->postAPI($request, $endpoint . $param);
 
-        // }
+            //* This is for testing purposes
+            $response =  (object) [
+
+                'Id' => '416541d9-20d2-4a1d-ac39-c049026a810c',
+
+            ];
+
+            if (is_object($response)) {
+
+                $lenderSub = new LenderSub;
+                $lenderSub->application()->associate($this->application);
+                $lenderSub->application;
+                $lenderSub->external_reference = $response->Id ?? null;
+                $lenderSub->name = self::LENDER_NAME;
+                $lenderSub->save();
+            }
+
+        }else{
+
+            $appId = [
+                "ApplicationId" => $lenderSub->external_reference 
+            ];
+
+            $payloadwithAppId = array_merge($appId, $payload);
+
+            $request = [
+                'headers' => [
+                    'Content-Type' => $this->contentType,
+                ],
+                'body' => json_encode($payloadwithAppId),
+            ];
+
+            $endpoint = $this->updateURL. '/'. $lenderSub->external_reference  . '/userquote';
+            $response = $this->putAPI($request, $endpoint);
+
+            // dd($response);
+
+            if (is_object($response)) {
+                $lenderSub->external_reference = $response->Id ?? null;
+                $lenderSub->save();
+            }
+            
+        }
+
 
         // $this->responseData   = $response['data'];
         // $this->responseStatus = $response['status'];
@@ -92,7 +132,9 @@ class Asset extends BaseApi
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
 
         $isLocal = config('app.env') == 'local' ? true : false;
-        $broker =  $application->creator;
+        $broker =  $application->owner;
+
+        // dd($application->id, $broker);
 
         // * AUX Fields -------------------------------------
         $auxPerson = $person->auxPeople->first();

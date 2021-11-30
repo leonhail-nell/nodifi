@@ -21,7 +21,7 @@ class LenderSubmitService extends Service {
 
         $lenderSelected = $data['data']['lenders']['name'];
 
-        list($lenderLogo, $lenderName, $assetType) = config('lenders.api-asset.' .$lenderSelected);
+        list($lenderLogo, $lenderName, $assetType) = config('lenders.' .$lenderSelected);
 
         $lenderServiceFolder =  self::LENDERS_PATH . $lenderName;
 

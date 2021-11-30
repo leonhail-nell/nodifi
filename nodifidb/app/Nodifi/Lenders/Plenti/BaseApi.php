@@ -112,11 +112,31 @@ abstract class BaseApi
 		{
             Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$exception->getMessage() ." | Payload : ". $request['body']);
             return [
-                'code' => 500,
-                'message' => 'Plenti unable to run. It might be an internal error.'
+                'code' => 400,
+                'message' => 'Plenti unable to run. '. $exception->getMessage()
             ];
 		}
         
+        return $response;
+    }
+
+    protected function putAPI($request, $endpoint)
+    {
+        $client = new Client();
+
+        $url    = $this->url . '/' . $endpoint;
+
+        try {
+            $response = $client->request('PUT', $url, $request);
+            $response = $response->getBody()->getContents();
+        } catch (\Exception $exception) {
+            Log::debug("Application ID: " . $this->application->id . " | Plenti unable to run: " . $exception->getMessage() . " | Payload : " . $request['body']);
+            return [
+                'code' => 400,
+                'message' => 'Plenti unable to run. '. $exception->getMessage()
+            ];
+        }
+
         return $response;
     }
     
