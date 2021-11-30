@@ -4,8 +4,6 @@ namespace App\Nodifi\Services;
 
 use App\Nodifi\Service;
 
-use File;
-
 class LenderSubmitService extends Service {
 
     protected $name = 'lender-submit';
@@ -17,7 +15,7 @@ class LenderSubmitService extends Service {
 
         $data = request()->input();
 
-        if (!isset($data['data']['lenders'])) abort("400", "No Lender");
+        if (!isset($data['data']['lenders'])) abort("400", "No Lenders Attribute");
 
         $lenderSelected = $data['data']['lenders']['name'];
 
@@ -35,20 +33,6 @@ class LenderSubmitService extends Service {
         $lenderService = new $lenderServiceClass($application);
 
         return $lenderService->run();
-    }
-
-    private function validateRequest()
-    {
-
-        $requiredFields = self::REQUIRED_FIELDS;
-
-        foreach ($requiredFields as $field) {
-
-            if (!isset($this->data[$field])) {
-
-                abort(400, "Lender data insufficient. (Missing required parameter: $field)");
-            }
-        }
     }
     
 }
