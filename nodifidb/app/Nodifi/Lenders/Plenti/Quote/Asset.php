@@ -12,112 +12,31 @@ class Asset extends BaseApi
     {
         $application = $this->data();
         
-        $payload = $this->preparePayload();
-        
-        $partnerId = config('services.' . $this->name . '.partner-personal-id');
+        $partnerId = config('services.' . $this->name . '.partner-asset-id');
 
-        $request = [
-            'headers' => [
-                'Content-Type' => $this->contentType,
-                'partnerId' => $partnerId
-            ],
-            'body' => json_encode($payload),
-        ];
+        $request = $this->setRequest('asset');
         
-        if (!$validate->fails()) {
-            $results = $this->postAPI($request, config('services.' . $this->name . '.get-rate.url'));
+        // $lenderSub = $application->lenderSubs()->get();
+        // dd($lenderSub);
+        
+        $plentiApplicationId = 'e2ba19c7-4c45-40c4-9173-6af75e4d849d';
+        $endpoint = config('services.' . $this->name . '.get-rate.url') . '/' . $plentiApplicationId .'/quote';
+        
+        $results = $this->get($request, $endpoint);
             
-            if(!isset($results['code'])){
-                $this->formatResponse($results);
-            
-                if(empty($this->quoteResponse['actual-payment'])){
-                    Log::debug("Application ID: ".$application->id." | Plenti is not quotable. | Payload : ". json_encode($payload));
-                    return false;
-                } 
-            } else {
-                $this->quoteResponse['status'] = $results;
-            }
-            
+        if(!isset($results['code'])){
+            $this->formatQuoteResponse($results);
+        
+            if(empty($this->quoteResponse['actual-payment'])){
+                Log::debug("Application ID: ".$application->id." | Plenti is not quotable.");
+                return false;
+            } 
         } else {
-            Log::debug("Application ID: ".$application->id." | Plenti unable to run: ".$validate->errors()->first()." | Payload : ". json_encode($payload));
-            return false;
+            $this->quoteResponse['status'] = $results;
         }
+        
+        dd($this->quoteResponse);
         
         return $this->quoteResponse;
-    }
-    
-    protected function preparePayload(){
-        
-        $application = $this->data();
-        $loan = $application->loan;
-        $person = $application->primaryApplicant();
-        $occupancy = $this->getCurrentOccupancy($person->occupancies()->get());
-        $income = $this->getCurrentIncome($person->incomes()->get());
-        $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
-        $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
-        
-        return [
-            'experience' => 'Standard',
-            'applicant' => [
-                'creditScore' => $person->comprehensive_credit_score
-            ],
-            'loan' => [
-                'amount' => $loan->lead_loan_amount,
-                'purpose' => $this->enums['purpose'][$loan->personal_loan_reason],
-                'securedLoan' => false
-            ],
-            'employment' => [
-                'employmentType' => $this->enums['employment_type'][$income->employment_job_status],
-                'years' => round($termInYearsEmployment),
-                'months' => round($termInMonthsEmployment),
-                'isCurrent' => true
-            ],
-            'housing'=> [
-                'ownershipStatus'=> $this->enums['ownership_status'][$occupancy->residential_situation]
-            ],
-            'extraFields'=> (object)[],
-            'platform'=> 'Retail'
-        ];
-    }
-    
-    private function formatResponse($response){
-        
-        $application = $this->data();
-        $response = json_decode($response,true);
-        
-        if(empty($response)){
-            return null;
-        }
-        
-        $applicationLoanTerm = $application->loan->quoted_term_months;
-        $productQuotes = $response['productQuotes'];
-        
-        foreach ($productQuotes as $productQuote) {
-            if($productQuote['term'] == $applicationLoanTerm){
-                
-                $termInMonths = $productQuote['term'];
-                $monthlyPayment = $productQuote['repayment'];
-                $amountFinance = $productQuote['loanAmount'];
-                
-                $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
-                
-                $this->quoteResponse['quotable'] = "Yes";
-        
-                $this->quoteResponse['actual-payment'] = [
-                    "base-rate" => $productQuote['financierRate'],
-                    "customer-rate" => $productQuote['annualRate'],
-                    "term-in-months" => $termInMonths,
-                    "monthly-payment" => $monthlyPayment,
-                    "commission-inc-gst" => 0,
-                    "bank-fees" => 0,
-                    "broker-fee" => 0,
-                    "naf" => $amountFinance,
-                    "balloon" => 0,
-                    "account-fee" => 0,
-                    "comparison-rate" => $comparison_rate
-                ];
-            }
-        }
-        
     }
 }

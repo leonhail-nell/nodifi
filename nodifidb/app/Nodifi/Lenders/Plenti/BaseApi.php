@@ -19,7 +19,7 @@ abstract class BaseApi
     protected $logo = 'lender-logo-plenti';
     public $application;
 
-    protected $contentType = 'application/json';
+    protected $headers = ['Content-Type' => 'application/json'];
     
     protected $quoteResponse = [
         'name' => 'Plenti',
@@ -64,14 +64,66 @@ abstract class BaseApi
         return $this->runLender();
     }
     
-    abstract protected function preparePayload();
+    protected function setRequest($loanType,$payload=null){
+        
+        $partnerId = config('services.' . $this->name . '.partner-'.$loanType.'-id');
+        $this->headers['partnerId'] = $partnerId;
+
+        if(empty($payload)){
+            return  [ 'headers' => $this->headers ];
+        } else {
+            return  [
+                'headers' => $this->headers,
+                'body' => json_encode($payload),
+            ];
+        }
+        
+    }
     
-    protected function postAPI($request, $endpoint){
+    protected function formatQuoteResponse($response){
+        
+        $response = json_decode($response,true);
+        
+        if(empty($response)){
+            return null;
+        }
+        
+        $loanTerm = $this->application->loan->quoted_term_months;
+        $productQuotes = $response['productQuotes'];
+        
+        foreach ($productQuotes as $productQuote) {
+            if($productQuote['term'] == $loanTerm){
+                
+                $termInMonths = $productQuote['term'];
+                $monthlyPayment = $productQuote['repayment'];
+                $amountFinance = $productQuote['loanAmount'];
+                
+                $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
+                
+                $this->quoteResponse['quotable'] = "Yes";
+        
+                $this->quoteResponse['actual-payment'] = [
+                    "base-rate" => $productQuote['financierRate'],
+                    "customer-rate" => $productQuote['annualRate'],
+                    "term-in-months" => $termInMonths,
+                    "monthly-payment" => $monthlyPayment,
+                    "commission-inc-gst" => 0,
+                    "bank-fees" => 0,
+                    "broker-fee" => 0,
+                    "naf" => $amountFinance,
+                    "balloon" => 0,
+                    "account-fee" => 0,
+                    "comparison-rate" => $comparison_rate
+                ];
+            }
+        }
+    }
+    
+    protected function post($request, $endpoint){
         
         $client = new Client();
-
         $url    = $this->url . '/' . $endpoint;
-  
+
         try
 		{
 	        $response = $client->request('POST', $url, $request);
@@ -79,7 +131,29 @@ abstract class BaseApi
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run: ".$exception->getMessage() ." | Payload : ". $request['body']);
+            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run POST method: ".$exception->getMessage() ." | Payload : ". $request['body']);
+            return [
+                'code' => 500,
+                'message' => 'Plenti unable to run. It might be an internal error.'
+            ];
+		}
+        
+        return $response;
+    }
+    
+    protected function get($request, $endpoint){
+        
+        $client = new Client();
+        $url    = $this->url . '/' . $endpoint;
+  
+        try
+		{
+	        $response = $client->request('GET', $url, $request);
+            $response = $response->getBody()->getContents();
+		}
+		catch(\Exception $exception)
+		{
+            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run GET method: ".$exception->getMessage());
             return [
                 'code' => 500,
                 'message' => 'Plenti unable to run. It might be an internal error.'
@@ -106,21 +180,4 @@ abstract class BaseApi
         return Validator::make($validatablePayload, $rules);
     }
     
-    public function getEnumMapping($value, $field){
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\enum.php' : self::CONFIG_PATH_LINUX . '/enum.php';
-        $enumMapList = include(base_path($path));
-        
-        $enums = $enumMapList[$field];
-        
-        foreach ($enums as $key => $enum) {
-            if(is_array($enum)){
-                if(in_array($value,$enum)){
-                    return $key;
-                }
-            } else if($value == $enum) {
-                return $key;
-            } 
-        }
-        
-    }
 }
