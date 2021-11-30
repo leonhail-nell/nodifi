@@ -3,37 +3,15 @@
 // * Plenti Nodifi value => API value
 
 return [
-
-    'personal_loan_reason' => [
-        'DebtConsolidation' => ['Debt Consolidation','Tax Debt'],
-        'Car' => 'Motor or Leisure Vehicle',
-        'HomeImprovement' => 'Home Improvements',
-        'Holiday' => 'Travel Vehicle',
-        'Wedding' => 'Wedding',
-        'Repairs' => 'Repairs',
-        'SolarBattery' => 'Solar Energy',
-        'MedicalDental' => 'Medical Expenses',
-        'ProfessionalServiceFees' => '',
-        'Boat' => '',
-        'Motorbike' => '',
-        'FuneralExpenses' => 'Funeral Expenses',
-        'Other' => ['Education','Furniture and Appliances','Other']
-    ],
-    'employment_job_status' => [
-        'FullTime' => 'Full-Time',
-        'PartTime' => 'Part-Time',
-        'Contract' => ['Contract','Other Income'],
-        'SelfEmployed' => ['Self-Employed Other','Self-Employed Company'],
-        'SoleTrader' => 'Self-Employed Sole Trader',
-        'CurrentlyUnemployed' => 'Not Gainfully Employed',
-        'Casual' => 'Casual'
-    ],
-    'residential_situation' => [
-        'OwnAHomeWithMortgage' => 'Mortgage - Owner Occupied',
-        'OwnAHomeWithoutMortgage' => 'Own Outright',
-        'TenantWithoutMortgage' => ['Employer Provided','Renter - Agent','Renter - Private'],
-        'Boarder' => 'Boarding',
-        'LivingWithParents' => 'Living With Parents'
+    
+    'ownership_status' => [
+        "Mortgage - Owner Occupied" => "OwnAHomeWithMortgage",
+        "Own Outright" => "OwnAHomeWithoutMortgage",
+        "Employer Provided" => "TenantWithoutMortgage",
+        "Renter - Agent" => "TenantWithoutMortgage",
+        "Renter - Private" => "TenantWithoutMortgage",
+        "Living With Parents" => "LivingWithParents",
+        "Boarding" => "Boarder"
     ],
     'marital_status' => [
         'Single' => 'Single',
@@ -77,6 +55,7 @@ return [
         'Self-Employed Sole Trader' => 'SoleTrader',
         'Not Gainfully Employed' => 'CurrentlyUnemployed',
         'Casual' => 'Casual',
+        'Other Income' => 'Contract'
     ],
     'debt_type' => [
         'Cards & Credit' => 'CreditCard',
