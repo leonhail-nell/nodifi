@@ -17,79 +17,93 @@ class Asset extends BaseApi
 
     const LENDER_NAME = 'api-asset-plenti';
 
+    const LOAN_TYPE = 'asset';
+
     protected $updateURL = "FinanceQuote/application/";
+
+    private $request, $endpoint, $param, $payload;
 
     protected function runLender()
     {
-        $payload = $this->preparePayload();
-
-        $request = [
-            'headers' => [
-                'Content-Type' => $this->contentType,
-            ],
-            'body' => json_encode($payload),
-        ];
-
-        $partnerId = config('services.' . $this->name . '.partner-asset-id');
-        $endpoint = config('services.' . $this->name . '.full-app.url');
-        $param = '?version=v2?partnerId=' . $partnerId;
-
         $lenderSubs = $this->application->lenderSubs;
         $lenderSub = $lenderSubs->where('name', self::LENDER_NAME)->first();
 
+        $this->payload = $this->preparePayload();
+
         if (is_null($lenderSub) ) {
 
-            // $response = $this->postAPI($request, $endpoint . $param);
+            $this->setPostRequest();
 
-            //* This is for testing purposes
-            $response =  (object) [
+            $response = $this->post($this->request, $this->endpoint . $this->param);
 
-                'Id' => '416541d9-20d2-4a1d-ac39-c049026a810c',
+            if (is_array($response)) {
 
-            ];
+                abort("400", $response['message']);
 
-            if (is_object($response)) {
-
-                $lenderSub = new LenderSub;
-                $lenderSub->application()->associate($this->application);
-                $lenderSub->application;
-                $lenderSub->external_reference = $response->Id ?? null;
-                $lenderSub->name = self::LENDER_NAME;
-                $lenderSub->save();
             }
+
+            $response = json_decode($response, TRUE);
+
+            $lenderSub = new LenderSub;
+            $lenderSub->application()->associate($this->application);
+            $lenderSub->application;
+            $lenderSub->external_reference = $response['Id'] ?? null;
+            $lenderSub->name = self::LENDER_NAME;
+            $lenderSub->save();
+
 
         }else{
 
-            $appId = [
-                "ApplicationId" => $lenderSub->external_reference 
-            ];
+            $this->referenceId = $lenderSub->external_reference;
 
-            $payloadwithAppId = array_merge($appId, $payload);
+            $this->setPatchRequest();
 
-            $request = [
-                'headers' => [
-                    'Content-Type' => $this->contentType,
-                ],
-                'body' => json_encode($payloadwithAppId),
-            ];
+            $response = $this->put($this->request, $this->endpoint);
 
-            $endpoint = $this->updateURL. '/'. $lenderSub->external_reference  . '/userquote';
-            $response = $this->putAPI($request, $endpoint);
+            if (is_array($response)) {
 
-            // dd($response);
-
-            if (is_object($response)) {
-                $lenderSub->external_reference = $response->Id ?? null;
-                $lenderSub->save();
+                abort("400", $response['message']);
             }
-            
+
+            $response = json_decode($response, TRUE);           
+
+            if (is_array($response)) {
+
+                abort("400", $response['message']);
+            }
+
+            $lenderSub->external_reference = $response['Id'] ?? null;
+            $lenderSub->save();
+
         }
 
+    }
 
-        // $this->responseData   = $response['data'];
-        // $this->responseStatus = $response['status'];
+
+    private function setPostRequest(){
+
+        $this->request = $this->setRequest(self::LOAN_TYPE, $this->payload);
+
+        $partnerId = config('services.' . $this->name . '.partner-asset-id');
+        $this->endpoint = config('services.' . $this->name . '.full-app.url');
+        $this->param = '?version=v2?partnerId=' . $partnerId;
 
     }
+
+    private function setPatchRequest(){
+
+        $appId = [
+            "ApplicationId" => $this->referenceId
+        ];
+
+        $payloadwithAppId = array_merge($appId, $this->payload);
+
+        $this->request = $this->setRequest(self::LOAN_TYPE, $payloadwithAppId);
+
+        $this->endpoint = $this->updateURL . '/' .  $this->referenceId  . '/userquote';
+
+    }
+
 
     protected function preparePayload()
     {
@@ -133,8 +147,6 @@ class Asset extends BaseApi
 
         $isLocal = config('app.env') == 'local' ? true : false;
         $broker =  $application->owner;
-
-        // dd($application->id, $broker);
 
         // * AUX Fields -------------------------------------
         $auxPerson = $person->auxPeople->first();
@@ -232,7 +244,7 @@ class Asset extends BaseApi
                 ],
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'nodifi.user1@nodifi.com.au' : $broker->email,
-                    'brokerMobile' => $this->getBrokerDetails($broker->email),
+                    // 'brokerMobile' => $this->getBrokerDetails($broker->email), //* this is not required
                     'brokerageAmount' => $loan->requested_broker_fee,
                     'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
                 ],
@@ -268,5 +280,21 @@ class Asset extends BaseApi
         ];
 
 
+    }
+
+    private function sampleResponse(){
+
+        return [
+                "Id" => "1b50408d-de02-434c-8303-26945aab3e18",
+                "Errors" => [],
+                "IsCompleted" => false,
+                "Type" => 0,
+                "_links" =>  [
+                    0 =>  [
+                    "Rel" => "",
+                    "Href" => "/application/1b50408d-de02-434c-8303-26945aab3e18"
+                    ]
+                ]
+            ];
     }
 }

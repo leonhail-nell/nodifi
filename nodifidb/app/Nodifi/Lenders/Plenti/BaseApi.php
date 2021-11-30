@@ -133,8 +133,8 @@ abstract class BaseApi
 		{
             Log::debug("Application ID: ".$this->application->id." | Plenti unable to run POST method: ".$exception->getMessage() ." | Payload : ". $request['body']);
             return [
-                'code' => 500,
-                'message' => 'Plenti unable to run. It might be an internal error.'
+                'code' => 400,
+                'message' => 'Plenti unable to run. '. $exception->getMessage()
             ];
 		}
         
@@ -163,7 +163,7 @@ abstract class BaseApi
         return $response;
     }
 
-    protected function putAPI($request, $endpoint)
+    protected function put($request, $endpoint)
     {
         $client = new Client();
 
