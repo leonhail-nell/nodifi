@@ -84,6 +84,14 @@ return [
         ],       
         'partner-personal-id' => env('PLENTI_PERSONAL_PARTNER_ID'),
         'partner-asset-id' => env('PLENTI_ASSET_PARTNER_ID'),
+    ],
+    
+    'now-finance' => [
+        'mode' => env('NOWFINANCE_MODE', 'development'),
+        'get-customer-rate' => [
+            'url' => env('NOWFINANCE_API_ENDPOINT')
+        ],
+        'token-key' => env('NOWFINANCE_TOKEN_KEY'),
     ]
 
 ];
