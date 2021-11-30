@@ -317,8 +317,41 @@ trait Plenti
         if (in_array($numberOfYears, $acceptedYears)) {
             return $numberOfYears;
         } else {
-            abort(404, "Years of Residency should be 0,1,2,3,4,5,10");
+            return $this->calculateNumberofAcceptedYears($numberOfYears);
         }
+    }
+
+    private function calculateNumberofAcceptedYears($y)
+    {
+        if ($y == 0) {
+            
+            return 0;
+
+        }elseif ($y >= 1 && $y < 2) {
+
+            return 1;
+
+        }elseif ($y >= 2 && $y < 3) {
+
+            return 2;
+
+        }elseif ($y >= 3 && $y < 4) {
+
+            return 3;
+
+        }elseif ($y >= 4 && $y < 5) {
+
+            return 4;
+
+        }elseif ($y >= 5 && $y < 9) {
+
+            return 5;
+
+        }else{
+
+            return 10;
+        }
+
     }
 
     public function mapEmployment($income, $enum)
@@ -339,20 +372,17 @@ trait Plenti
 
         $auxIncome = $income->auxIncomes->first();
 
-        if ($kind == 'PAYG Employment' && $type != null) {
+        if ($type != null) {
 
             return [
                 'type' => $type,
-                'employer' => $income->employer_name ?? null,
+                'employer' => $income->employer_name ?? "N/A",
                 'industry' => $auxIncome->industry ?? null,
                 'occupation' =>  $auxIncome->occupation ?? null,
                 'years' => $numberOfYears,
                 'months' => $numberOfMonths,
                 'isCurrent' => true,
             ];
-        } else {
-
-            abort(404, "Applicant should have an employer");
         }
 
         return null;
@@ -396,6 +426,15 @@ trait Plenti
         }
 
         return $debts;
+    }
+
+    public function calculateNumberOfDepedants($d)
+    {
+        if ($d >= 10) {
+            return 10;
+        }
+
+        return $d;
     }
 
     public function getKnockOuts($loan, $person)

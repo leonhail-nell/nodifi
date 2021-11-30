@@ -121,7 +121,7 @@ class Asset extends BaseApi
                 'finances' => [
                     'employment' => $employmentArr['type'] ?? null,
                     'income' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0, // * sum of current and secondary of primary person?
-                    'numberOfDependants' => $income->number_of_dependants ?? 0,
+                    'numberOfDependants' => $this->calculateNumberOfDepedants($income->number_of_dependants) ?? 0,
                 ],
                 'address' => [
                     'residentialAddress' => [
@@ -186,11 +186,11 @@ class Asset extends BaseApi
                     $employmentArr // * Employment can be 1 or more
                 ],
                 'bank' => [
-                    'accountNumber' => $loan->bank_account_number ?? null,
+                    'accountNumber' => $loan->bank_account_number ?? null, //* Need to collect this in lender submission
                 ],
                 'broker' => [
-                    'brokerEmail' => $isLocal ? 'testbroker@test.com' : $broker->email,
-                    'brokerMobile' => $isLocal ? '0413688492' : $this->getBrokerDetails($broker->email),
+                    'brokerEmail' => $isLocal ? 'nodifi.user1@nodifi.com.au' : $broker->email,
+                    'brokerMobile' => $this->getBrokerDetails($broker->email),
                     'brokerageAmount' => $loan->requested_broker_fee,
                     'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
                 ],
