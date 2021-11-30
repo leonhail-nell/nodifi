@@ -17,7 +17,7 @@ abstract class BaseApi
     use PlentiTraits;
     protected $name = 'plenti';
     protected $logo = 'lender-logo-plenti';
-    private $application;
+    public $application;
 
     protected $contentType = 'application/json';
     

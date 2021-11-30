@@ -92,9 +92,12 @@ return [
         'mapping-results'  => \App\Models\Application\MappingResult::class,
         'file-notes'       => \App\Models\Application\FileNote::class,
         'aux-plenti-people' => \App\Models\Application\AuxPlentiPerson::class,
+        'aux-plenti-incomes' => \App\Models\Application\AuxPlentiIncome::class,
+        'aux-plenti-loans' => \App\Models\Application\AuxPlentiLoan::class,
         // 'user-preferences' => \App\UserPreference::class,
         'events'           => \App\Models\Application\Event::class,
         'event-logs'       => \App\Models\Application\EventLog::class,
+        'lender-subs'       => \App\Models\Application\LenderSub::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,
