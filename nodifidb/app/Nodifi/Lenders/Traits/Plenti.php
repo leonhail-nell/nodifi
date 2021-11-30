@@ -230,6 +230,8 @@ trait Plenti
 
         $exclude = ['living_food_and_clothing', 'living_utilities_and_rates', 'living_tv_and_communications', 'living_transport'];
         $livingKey = null;
+        $totalExpenses = null;
+        $otherExpenses = null;
 
         foreach ($expenses as $key => $expense) {
             $attributes = array_keys($expense->toArray());
