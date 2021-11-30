@@ -186,7 +186,7 @@ class Asset extends BaseApi
                     $employmentArr // * Employment can be 1 or more
                 ],
                 'bank' => [
-                    'accountNumber' => $loan->bank_account_number ?? null, //* Need to collect this in lender submission
+                    'accountNumber' => $loan->bank_account_number ?? '00000000',
                 ],
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'nodifi.user1@nodifi.com.au' : $broker->email,
