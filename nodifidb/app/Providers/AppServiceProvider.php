@@ -64,37 +64,40 @@ class AppServiceProvider extends ServiceProvider
 
         // Json-Api
         LaravelJsonApi::defaultApi('v1');
-        
+
         Queue::failing(function (JobFailed $event) {
+
+            $data = $this->getDataForQueueFailing($event);
+
             // send out an alert email
-            
             $job_id = $event->job->getJobId();
             $tenant = explode(".", tenant()->domains[0])[0];
             $env = ucfirst(config('app.env'));
-            
+
             if($env == 'Production'){
                 $to = config('mail.to.web_dev_support.address');
             } else {
                 $to = config('mail.bcc.web_support.address');
             }
-            
-            
+
+
             // $cc = config('mail.bcc.web_support.address');
-            
+
             $emailData = [
-                'to' => $to,
+                'to' => 'ralph.sison+1@positivegroup.com.au',
                 // 'cc' => $cc,
                 'subject' => $env." - Queue Failing",
                 'body' =>  [
                     'job_id' => $job_id,
-                    'tenant' => $tenant
+                    'tenant' => $tenant,
+                    'data'   => $data
                 ],
                 'template' => 'emails.templates.bits.queue-failing'
             ];
-            
+
             $email = new EmailController((object) $emailData);
             $email->sendMail();
-            
+
         });
 
         // Shows an HTML 404 page, rather than the tenancy package's textual
@@ -121,5 +124,24 @@ class AppServiceProvider extends ServiceProvider
         $modelData = require base_path($path);
 
         Config::set($modelData);
+    }
+
+    private function getDataForQueueFailing($event)
+    {
+        $payload = json_decode( $event->job->getRawBody() );
+        $data = unserialize( $payload->data->command );
+
+        return [
+            'domain'                 => getCurrentTenantSubDomain(),
+            'app_id'                 => $data->data[0]->flowStatus->application->id,
+            'app_guid'               => $data->data[0]->flowStatus->application->guid,
+            'app_owner_id'              => $data->data[0]->flowStatus->application->owner_user_id,
+            'app_owner_username'     => $data->data[0]->flowStatus->application->owner->username,
+            'app_owner_email'        => $data->data[0]->flowStatus->application->owner->email,
+            'app_submitter_id'       => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->id : null,
+            'app_submitter_username' => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->username : null,
+            'app_submitter_email'    => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->email : null,
+            'error_message'          => $event->exception->getMessage()
+        ];
     }
 }
