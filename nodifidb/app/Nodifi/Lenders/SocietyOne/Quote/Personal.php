@@ -1,5 +1,5 @@
 <?php
-namespace App\Nodifi\Lenders\SocietyOne;
+namespace App\Nodifi\Lenders\SocietyOne\Quote;
 
 use App\Nodifi\Lenders\SocietyOne\BaseApi;
 
