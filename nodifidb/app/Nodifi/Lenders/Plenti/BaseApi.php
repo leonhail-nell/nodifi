@@ -10,6 +10,7 @@ use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
 use GuzzleHttp\Client;
+use Str;
 
 
 abstract class BaseApi
@@ -45,7 +46,8 @@ abstract class BaseApi
         $this->application = $application;
 
         //* Load all the enums
-        $this->enums = ProxyHelpers::getEnumValues($this->name);
+        $lenderName = ucfirst(Str::camel($this->name));
+        $this->enums = ProxyHelpers::getEnumValues($lenderName);
 
         //* Plenti URL
         $this->url = config('services.' . $this->name . '.url');

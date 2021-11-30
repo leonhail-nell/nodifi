@@ -11,7 +11,7 @@ return [
         "Renter - Agent" => "TenantWithoutMortgage",
         "Renter - Private" => "TenantWithoutMortgage",
         "Living With Parents" => "LivingWithParents",
-        "Boarding" => "Boarder"
+        "Boarder" => "Boarder"
     ],
     'marital_status' => [
         'Single' => 'Single',
