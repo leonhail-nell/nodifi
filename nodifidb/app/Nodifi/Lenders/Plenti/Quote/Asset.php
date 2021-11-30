@@ -35,7 +35,7 @@ class Asset extends BaseApi
             $this->quoteResponse['status'] = $results;
         }
         
-        dd($this->quoteResponse);
+        // dd($this->quoteResponse);
         
         return $this->quoteResponse;
     }
