@@ -131,17 +131,32 @@ class AppServiceProvider extends ServiceProvider
         $payload = json_decode( $event->job->getRawBody() );
         $data = unserialize( $payload->data->command );
 
-        return [
-            'domain'                 => getCurrentTenantSubDomain(),
-            'app_id'                 => $data->data[0]->flowStatus->application->id,
-            'app_guid'               => $data->data[0]->flowStatus->application->guid,
-            'app_owner_id'              => $data->data[0]->flowStatus->application->owner_user_id,
-            'app_owner_username'     => $data->data[0]->flowStatus->application->owner->username,
-            'app_owner_email'        => $data->data[0]->flowStatus->application->owner->email,
-            'app_submitter_id'       => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->id : null,
-            'app_submitter_username' => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->username : null,
-            'app_submitter_email'    => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->email : null,
-            'error_message'          => $event->exception->getMessage()
-        ];
+        try {
+            return [
+                'domain'                 => getCurrentTenantSubDomain(),
+                'app_id'                 => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->id : null,
+                'app_guid'               => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->guid : null,
+                'app_owner_id'           => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner_user_id : null,
+                'app_owner_username'     => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner->username : null,
+                'app_owner_email'        => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner->email : null,
+                'app_submitter_id'       => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->id : null,
+                'app_submitter_username' => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->username : null,
+                'app_submitter_email'    => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->email : null,
+                'error_message'          => $event->exception->getMessage()
+            ];
+        } catch (\Exception $e) {
+            return [
+                'domain'                 => getCurrentTenantSubDomain(),
+                'app_id'                 => $data->data[0]->flowStatus->application->id,
+                'app_guid'               => $data->data[0]->flowStatus->application->guid,
+                'app_owner_id'           => $data->data[0]->flowStatus->application->owner_user_id,
+                'app_owner_username'     => $data->data[0]->flowStatus->application->owner->username,
+                'app_owner_email'        => $data->data[0]->flowStatus->application->owner->email,
+                'app_submitter_id'       => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->id : null,
+                'app_submitter_username' => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->username : null,
+                'app_submitter_email'    => $data->data[0]->authUser->exists() ? $data->data[0]->authUser->email : null,
+                'error_message'          => $event->exception->getMessage()
+            ];
+        }
     }
 }
