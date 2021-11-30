@@ -117,8 +117,9 @@ class Asset extends BaseApi
         // * Spouse Income -------------------------------------
 
         $spouse = $this->getNonBorrowerSpouse($people);
-        $spouseIncomes = $spouse->incomes;
 
+        if (!is_null($spouse)) $spouseIncomes = $spouse->incomes;
+       
         // * Financial Objects -------------------------------------
 
         $occupancies = $person->occupancies;
