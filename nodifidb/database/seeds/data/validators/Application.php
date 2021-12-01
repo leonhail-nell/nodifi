@@ -75,4 +75,18 @@ return array(
             'validation' => 'canGroupOwnApps',
         ],
     ],
+    [
+        'id'        => '7',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'data' => [
+            "related" => [
+                "relationship"  => "auxPeople",
+                "resource" => "people"
+            ]
+        ],
+    ],
 );
