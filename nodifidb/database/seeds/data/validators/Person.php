@@ -1815,4 +1815,18 @@ return [
             "rule" => "date_format:Y-m-d",
         ],
     ],
+    [
+        'id'        => '139',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'data' => [
+            "related" => [
+                "relationship"  => "aux-people",
+                "resource" => "people"
+            ]
+        ],
+    ]
 ];

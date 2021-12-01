@@ -43,7 +43,7 @@ class PolymorphicAllowedAuxiliaryTypesValidator extends Validator
         
         $this->passed = ($count==count($relationships));
         
-        $this->message = $this->makeMessage($this->passed, "{$this->relationship} relationship must only relate to {$this->related_resource} resource.");
+        $this->message = $this->makeMessage($this->passed, "The {$this->relationship} relationship must only relate to aux-*-{$this->related_resource} resources.");
 
     }
     

@@ -2102,5 +2102,19 @@ return array(
         "data" => [
             "rule" => "in:" . implode(',', config('values.boolean'))
         ]
-    ]
+    ],
+    [
+        'id'        => '147',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'data' => [
+            "related" => [
+                "relationship"  => "aux-incomes",
+                "resource" => "incomes"
+            ]
+        ],
+    ],
 );
