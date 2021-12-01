@@ -178,24 +178,7 @@ class Asset extends BaseApi
                     'income' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0, // * sum of current and secondary of primary person?
                     'numberOfDependants' => $this->calculateNumberOfDepedants($income->number_of_dependants) ?? 0,
                 ],
-                'address' => [
-                    'residentialAddress' => [
-                        'streetNumber' => $address['Current Address']->street_number,
-                        'street' => $address['Current Address']->street_name,
-                        'suburb' => $address['Current Address']->suburb,
-                        'postCode' => $address['Current Address']->postcode,
-                        'state' => $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
-                        'yearsAtAddress' => $this->getYearsResidency($address['Current Occupancy']->start_date, date('Y-m-d 00:00:00')),
-                    ],
-                    'previousAddress' => [
-                        'streetNumber' => $address['Previous Address']->street_number,
-                        'street' => $address['Previous Address']->street_name,
-                        'suburb' => $address['Previous Address']->suburb,
-                        'postCode' => $address['Previous Address']->postcode,
-                        'state' => $this->enums['state'][$address['Previous Address']->state] ?? $address['Previous Address']->state,
-                        'yearsAtAddress' => $this->getYearsResidency($address['Previous Occupancy']->start_date, $address['Current Occupancy']->start_date),
-                    ],
-                ],
+                'address' => $this->formatAddress($address),
                 'expenses' => [
                     'netLivingExpenses' => $totalExpenses ?? 0,
                     'netLivingExpensesFrequency' => 'Monthly',
