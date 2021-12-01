@@ -19,7 +19,6 @@ class SalesforceDataController extends Controller
 
     public static function insertSalesforceObj($sf_object,$lead_data, $application_id)
     {
-
         $query_input_data = DataHelpers::removeEmptyItemsFromArray($lead_data);
 
         return self::handleCreateObject("$sf_object", $query_input_data, $application_id, null);
@@ -252,13 +251,22 @@ class SalesforceDataController extends Controller
 
     public static function insertAddress($address)
     {
+        $toSanitize = [
+            'suburb',
+            'street_number',
+            'street_name',
+            'street_type',
+            'suburb',
+            'postcode',
+        ];
+
+        $address = DataHelpers::sanitizeNames($address, $toSanitize);
+
         foreach ($address as $key => $value) {
             ${$key} = $value;
         }
 
-        $suburb = DataHelpers::sanitizeNames($suburb);
         $suburb = strtoupper($suburb);
-        $street_name = DataHelpers::sanitizeNames($street_name);
         
         $query_input_data = [
             'Street_Number__c' => $street_number,
@@ -269,6 +277,7 @@ class SalesforceDataController extends Controller
             'Postcode__c' => $postcode,
             'Country__c' => $country,
         ];
+
 
         $query_input_data = DataHelpers::removeEmptyItemsFromArray($query_input_data);
 
