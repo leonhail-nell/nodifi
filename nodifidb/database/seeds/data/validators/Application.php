@@ -84,8 +84,36 @@ return array(
         'validator' => 'PolymorphicAllowedAuxiliaryTypes',
         'data' => [
             "related" => [
-                "relationship"  => "auxPeople",
+                "relationship"  => "aux-people",
                 "resource" => "people"
+            ]
+        ],
+    ],
+    [
+        'id'        => '8',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'data' => [
+            "related" => [
+                "relationship"  => "aux-loan",
+                "resource" => "loans"
+            ]
+        ],
+    ],
+    [
+        'id'        => '9',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'data' => [
+            "related" => [
+                "relationship"  => "aux-incomes",
+                "resource" => "incomes"
             ]
         ],
     ],

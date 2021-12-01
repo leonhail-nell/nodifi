@@ -29,18 +29,21 @@ class PolymorphicAllowedAuxiliaryTypesValidator extends Validator
         
         $this->setData($validation_rule);
         
+        $records = $record->relationships($this->relationship);
         $relationships = array_column($records,'0');
         $count = 0;
         
         foreach ($relationships as $relationship) {
-            if(in_array($relationship,$this->related_resources)){
+            $exp_rel = explode('-',$relationship);
+            $record_rel = last($exp_rel);
+            if($this->related_resource == $record_rel){
                 $count++;
             }
         }
         
-        $this->passed = ($count!=0);
+        $this->passed = ($count==count($relationships));
         
-        $this->message = $this->makeMessage($this->passed, "{$this->resource} {$this->relationship} relationship must only relate to {$this->related_resource} resource.");
+        $this->message = $this->makeMessage($this->passed, "{$this->relationship} relationship must only relate to {$this->related_resource} resource.");
 
     }
     
