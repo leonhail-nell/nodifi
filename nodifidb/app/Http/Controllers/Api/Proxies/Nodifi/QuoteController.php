@@ -10,7 +10,7 @@ use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
-use  App\Http\Controllers\Api\LenderServicesController;
+use  App\Http\Controllers\Api\LenderApiController;
 
 use App\Events\Services\TriggeredService;
 
@@ -244,7 +244,7 @@ class QuoteController extends NodifiApiController
                 $result['lenders'][$lender] = $nv1Lenders[$lender];
                 unset($includedLenders[$key]);
             } else {
-                $nonProxyLenders = new LenderServicesController();
+                $nonProxyLenders = new LenderApiController();
                 $nonProxyLenders = $nonProxyLenders->run($lender, $application);
 
                 if ($nonProxyLenders) {
@@ -285,10 +285,8 @@ class QuoteController extends NodifiApiController
     {
         $notQuotableLenders = [];
         
-        $lenders = array_reduce($this->lenders, 'array_merge', array());
-        
         foreach ($includedLenders as $name) {
-            list($lenderLogo,$lenderName) = $lenders[$name];
+            list($lenderLogo,$lenderName) = $this->lenders[$name];
             
             $notQuotableLenders[$name] = [
                 "name" => $lenderName,
@@ -306,8 +304,7 @@ class QuoteController extends NodifiApiController
     private function checkExistLenders($includedLenders)
     {
         // NOTE: $this->lenders is set to NodifiApiController
-        $lenders = array_reduce($this->lenders, 'array_merge', array());
-        $lenderKeys = array_keys($lenders);
+        $lenderKeys = array_keys($this->lenders);
         
         foreach ($includedLenders as $lender) {
             if( !in_array($lender,$lenderKeys) ) abort(404, "$lender key does not exist. Please check your lender keys.");

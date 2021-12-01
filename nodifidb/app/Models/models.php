@@ -55,6 +55,7 @@ $resources = [
         'file-notes'         => ['FileNote'        ,  null, '49'],
         'events'             => ['Event'           ,  null, '50'],
         'event-logs'         => ['EventLog'        ,  null, '51'],
+        'lender-subs'        => ['LenderSub' ,  null, '55'],
     ],
     
     'App\Models\Application\Auxiliary\Plenti' => [
