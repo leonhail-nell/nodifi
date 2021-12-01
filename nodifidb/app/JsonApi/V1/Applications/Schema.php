@@ -56,9 +56,9 @@ class Schema extends BaseSchema
                     return $resource->auxIncomes()->get();
                 },
             ],
-            'aux-loan'      => [
+            'aux-loans'      => [
                 self::DATA => function () use ($resource) {
-                    return $resource->auxLoan()->first();
+                    return $resource->auxLoans()->get();
                 },
             ],
             'lender-subs'   =>  [

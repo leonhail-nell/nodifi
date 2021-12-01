@@ -111,7 +111,7 @@ class Application extends Model
             'fileNotes'      => 'file-notes',
             'auxPeople'      => 'aux-people',
             'auxIncomes'     => 'aux-incomes',
-            'auxLoan'        => 'aux-loan',
+            'auxLoans'       => 'aux-loans',
             'eventLogs'      => 'event-logs',
             'lenderSubs'     => 'lender-subs'
         ];
@@ -339,9 +339,9 @@ class Application extends Model
         return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Person');
     }
     
-    public function auxLoan()
+    public function auxLoans()
     {
-        return $this->hasOne('\App\Models\Application\Auxiliary\Plenti\Loan');
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
     }
 
     public function auxIncomes()

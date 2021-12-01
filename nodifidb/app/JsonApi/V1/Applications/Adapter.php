@@ -172,8 +172,8 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
     
-    protected function auxLoan(){
-        return $this->hasOne();
+    protected function auxLoans(){
+        return $this->hasMany();
     }
 
     protected function eventLogs()

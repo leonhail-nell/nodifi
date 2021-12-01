@@ -112,7 +112,7 @@ class Loan extends Model
             'kind'        => null,
             'childParts'  => 'child-parts',
             'validations' => null,
-            'auxLoan'     => 'auxLoan',
+            'auxLoans'    => 'auxLoans',
         ];
     }
 
@@ -178,8 +178,8 @@ class Loan extends Model
         return $this->morphMany('App\Models\Application\Part', 'parent_partable');
     }
     
-    public function auxLoan() {
-        return $this->hasOne('\App\Models\Application\Auxiliary\Plenti\Loan');
+    public function auxLoans() {
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
     }
 
     public static function foreignKeyName()

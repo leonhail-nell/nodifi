@@ -47,8 +47,8 @@ class Adapter extends FamAdapter
         return $this->hasMany();
     }
     
-    protected function auxLoan()
+    protected function auxLoans()
     {
-        return $this->hasOne();
+        return $this->hasMany();
     }
 }
