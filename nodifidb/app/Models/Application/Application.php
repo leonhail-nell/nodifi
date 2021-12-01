@@ -340,12 +340,12 @@ class Application extends Model
     
     public function auxLoan()
     {
-        return $this->hasMany('\App\Models\Application\AuxPlentiLoan');
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
     }
 
     public function auxIncomes()
     {
-        return $this->hasMany('\App\Models\Application\AuxPlentiIncome');
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
     }
 
     /**

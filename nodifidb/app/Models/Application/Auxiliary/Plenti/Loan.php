@@ -2,9 +2,9 @@
 
 namespace App\Models\Application\Auxiliary\Plenti;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Application\Auxiliary\AuxModel;
 
-class Loan extends Model
+class Loan extends AuxModel
 {
     /**
      * The table associated with the model.
