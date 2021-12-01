@@ -341,7 +341,7 @@ class Application extends Model
     
     public function auxLoan()
     {
-        return $this->hasOne('\App\Models\Application\AuxPlentiLoan');
+        return $this->hasOne('\App\Models\Application\Auxiliary\Plenti\Loan');
     }
 
     public function auxIncomes()
