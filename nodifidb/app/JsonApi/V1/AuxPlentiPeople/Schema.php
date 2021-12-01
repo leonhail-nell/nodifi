@@ -3,7 +3,6 @@
 namespace App\JsonApi\V1\AuxPlentiPeople;
 
 use App\JsonApi\V1\BaseSchema;
-use App\Models\Application\AuxPlentiPerson;
 
 class Schema extends BaseSchema
 {

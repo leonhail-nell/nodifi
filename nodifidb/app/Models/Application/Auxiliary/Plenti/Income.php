@@ -1,11 +1,19 @@
 <?php
 
-namespace App\Models\Application;
+namespace App\Models\Application\Auxiliary\Plenti;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Application\Auxiliary\AuxModel;
 
-class AuxPlentiIncome extends Model
+class Income extends AuxModel
 {
+    
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = "{prefix}plenti_incomes";
+    
     protected $fillable = [
         'industry',
         'occupation'
@@ -26,11 +34,11 @@ class AuxPlentiIncome extends Model
    ];
 
     // default `type`
-    public $type = 'aux_plenti_incomes';
+    public $type = '{prefix}plenti_incomes';
     // base `route`
-    public $baseRoute = 'aux_plenti_incomes';
+    public $baseRoute = '{prefix}plenti_incomes';
     // foreign key name
-    protected const FOREIGN_KEY_NAME = 'aux_plenti_income_id';
+    protected const FOREIGN_KEY_NAME = 'income_id';
 
      /*
      * ****************************************

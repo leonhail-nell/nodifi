@@ -191,7 +191,7 @@ class Income extends Model
 
     public function auxIncomes()
     {
-        return $this->hasMany('\App\Models\Application\AuxPlentiIncome');
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
     }
 
     /**
