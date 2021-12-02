@@ -1,6 +1,17 @@
+<div id="resources" class="main-section">
+    
+    <h2><a href="#resources"> Resources </a></h2>
+    
+    <ul>
+        <li><a href="#resource-relationships"> Resource Relationships </a></li>
+        <li><a href="#aux-resources"> Auxiliary Resources </a></li>
+    </ul>
+    
+</div>
+    
+    <br style="margin-bottom: 50px;">
 
-
-<div class="section">
+<div id="resources" class="section">
 
 <!-- 	<h2 class="section-title">Getting Started</h2> -->
 
@@ -455,6 +466,27 @@
 
 	</div>
 
-
-
 </div>
+
+<hr style="margin-bottom: 50px;">
+
+<div id="aux-resources" class="section">
+    
+    <div class="item" id="introduction">
+    
+        <h3 class="item-title">Auxiliary Resources</h3>
+
+        <div class="item-content">
+
+            <p>Auxiliary Resources are the supplementary support to <strong>FAM resources</strong>. CRUD operations are also performed on these resources via Get, Post, Patch and Delete methods. Post and Patch methods require a payload to describe the data you wish to write.</p>
+
+            <h4 class="item-title">More Info on Auxiliary Resources</h3>
+
+            <p>Each resource is documented in detail on its page, found under the <strong>Auxiliary Resources</strong> category in the left sidebar menu.</p>
+
+        </div>
+
+    </div>     
+    
+</div>
+

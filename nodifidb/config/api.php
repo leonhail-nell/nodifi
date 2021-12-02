@@ -375,6 +375,24 @@ return [
 					]
 				]
 			],
+			
+			[
+				'heading' => "Aux Resources",
+				'items'   => [
+					[
+						'label' => "Aux People",
+						'url'   => "aux-resource-people",
+					],
+					[
+						'label' => "Aux Loans",
+						'url'   => "aux-resource-loans",
+					],
+					[
+						'label' => "Aux Incomes",
+						'url'   => "aux-resource-incomes",
+					]
+				]
+			],
 
 			// Modifiers
 
