@@ -110,7 +110,10 @@ class Application extends Model
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
             'auxPeople'      => 'aux-people',
-            'eventLogs'      => 'event-logs'
+            'auxIncomes'     => 'aux-incomes',
+            'auxLoans'       => 'aux-loans',
+            'eventLogs'      => 'event-logs',
+            'lenderSubs'     => 'lender-subs'
         ];
     }
 
@@ -333,7 +336,22 @@ class Application extends Model
     
     public function auxPeople()
     {
-        return $this->morphMany(AuxPlentiPerson::class, 'personable');
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Person');
+    }
+    
+    public function auxLoans()
+    {
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
+    }
+
+    public function auxIncomes()
+    {
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
+    }
+
+    public function lenderSubs()
+    {
+        return $this->hasMany('\App\Models\Application\LenderSub');
     }
 
     /**

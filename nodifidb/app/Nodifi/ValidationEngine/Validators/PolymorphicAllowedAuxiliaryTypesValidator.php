@@ -9,7 +9,7 @@ use App\Nodifi\ValidationEngine\ValidatorInterface;
  *
  * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
  */
-class PolymorphicAllowedTypesValidator extends Validator
+class PolymorphicAllowedAuxiliaryTypesValidator extends Validator
 {
     protected $data;
     protected $resource;
@@ -34,14 +34,16 @@ class PolymorphicAllowedTypesValidator extends Validator
         $count = 0;
         
         foreach ($relationships as $relationship) {
-            if(in_array($relationship,$this->related_resources)){
+            $exp_rel = explode('-',$relationship);
+            $record_rel = last($exp_rel);
+            if($this->related_resource == $record_rel){
                 $count++;
             }
         }
         
-        $this->passed = ($count!=0);
+        $this->passed = ($count==count($relationships));
         
-        $this->message = $this->makeMessage($this->passed, "{$this->resource} must only have these related resources: {$this->getRelatedResourcesNames()}.");
+        $this->message = $this->makeMessage($this->passed, "The {$this->relationship} relationship must only relate to aux-*-{$this->related_resource} resources.");
 
     }
     
@@ -53,17 +55,13 @@ class PolymorphicAllowedTypesValidator extends Validator
         $this->related = $this->data['related'];
 
         $this->relationship = $this->related['relationship'];
-        $this->related_resources = $this->related['resources'];
+        $this->related_resource = $this->related['resource'];
         
     }
 
     public function message(): string
     {
         return $this->message;
-    }
-    
-    private function getRelatedResourcesNames(){
-        return implode(", ",$this->related_resources);
     }
     
 }
