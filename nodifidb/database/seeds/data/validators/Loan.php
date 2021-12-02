@@ -932,4 +932,18 @@ return array(
             "rule" => "required"
         ],
     ],
+    [
+        'id'        => '75',
+        'resource'  => $resource,
+        'active'    => '1',
+        'strict'    => '1',
+        'level'     => 'record',
+        'validator' => 'PolymorphicAllowedAuxiliaryTypes',
+        'data' => [
+            "related" => [
+                "relationship"  => "aux-loan",
+                "resource" => "loans"
+            ]
+        ],
+    ],
 );

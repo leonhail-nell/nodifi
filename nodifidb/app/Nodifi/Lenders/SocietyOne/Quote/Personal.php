@@ -1,7 +1,7 @@
 <?php
-namespace App\Nodifi\Lenders\NowFinance;
+namespace App\Nodifi\Lenders\SocietyOne\Quote;
 
-use App\Nodifi\Lenders\NowFinance\BaseApi;
+use App\Nodifi\Lenders\SocietyOne\BaseApi;
 
 use Illuminate\Support\Facades\Log;
 
@@ -15,14 +15,13 @@ class Personal extends BaseApi
         $validate = $this->getValidation($payload);
         
         if (!$validate->fails()) {
-            
             $results = $this->callAPI($payload);
             
             if(!isset($results['code'])){
                 $this->formatResponse($results, $application);
             
                 if(empty($this->quoteResponse['actual-payment'])){
-                    Log::debug("Application ID: ".$application->id." | NowFinance is not quotable. | Payload : ". json_encode($payload));
+                    Log::debug("Application ID: ".$application->id." | SocietyOne is not quotable. | Payload : ". json_encode($payload));
                     return false;
                 } 
             } else {
@@ -30,7 +29,7 @@ class Personal extends BaseApi
             }
             
         } else {
-            Log::debug("Application ID: ".$application->id." | NowFinance unable to run: ".$validate->errors()->first()." | Payload : ". json_encode($payload));
+            Log::debug("Application ID: ".$application->id." | SocietyOne unable to run: ".$validate->errors()->first()." | Payload : ". json_encode($payload));
             return false;
         }
         
@@ -41,32 +40,33 @@ class Personal extends BaseApi
         
         $response = json_decode($response,true);
         
-        if(empty($response)){
+        $rateEstimates = $this->getUnsecuredFromResponse($response['rateEstimates']);
+        
+        if(empty($rateEstimates)){
             return null;
         }
         
-        $termInMonths = $response['data']['loan_term'];
-        $monthlyPayment = $response['data']['repayment_amount'];
-        $amountFinance = $response['data']['total_amount_inc_fees'];
+        $termInMonths = ($response['rateRequest']['term']*12);
+        $monthlyPayment = $rateEstimates['repaymentAmount'];
+        $amountFinance = $rateEstimates['totalLoanAmount'];
+        
+        $comparisonRate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
         
         $this->quoteResponse['quotable'] = "Yes";
         
         $this->quoteResponse['actual-payment'] = [
             "base-rate" => 0,
-            "customer-rate" => $response['data']['interest_rate'],
-            "term-in-months" => $termInMonths,
-            "monthly-payment" => $monthlyPayment,
+            "customer-rate" => $rateEstimates['interestRate'],
+            "term-in-months" => ($response['rateRequest']['term']*12),
+            "monthly-payment" => $rateEstimates['repaymentAmount'],
             "commission-inc-gst" => 0,
-            "bank-fees" => 0,
-            "broker-fee" => $response['data']['origination_fee'],
-            "naf" => $amountFinance,
+            "bank-fees" => $rateEstimates['establishmentFee'],
+            "broker-fee" => $response['rateRequest']['brokerServiceFee'],
+            "naf" => $rateEstimates['totalLoanAmount'],
             "balloon" => 0,
             "account-fee" => 0,
-            "comparison-rate" => $response['data']['comparison_rate']
+            "comparison-rate" => $comparisonRate
         ];
-        
-        $this->quoteResponse['variables']['monthly-account-fee'] = $response['data']['debit_fee'];
-        $this->quoteResponse['variables']['setup-risk-fee'] = $response['data']['application_fee'];
         
     }
     
