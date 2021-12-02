@@ -150,9 +150,9 @@ class Asset extends BaseApi
         $broker =  $application->owner;
 
         // * AUX Fields -------------------------------------
-        $auxPerson = $person->auxPeople->first();
-        $auxLoan = $loan->auxLoan->first();
-
+        $auxPerson = $person->auxPeople()->first();
+        $auxLoan = $loan->auxLoans()->first();
+        
         return [
 
             'Type' => 2,
