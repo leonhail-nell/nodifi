@@ -125,7 +125,7 @@ abstract class BaseApi
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("Application ID: ".$this->application->id." | SocietyOne unable to run: ".$exception->getMessage() ." | Payload : ". json_encode($payload));
+            Log::error("Application ID: ".$this->application->id." | SocietyOne unable to run: ".$exception->getMessage() ." | Payload : ". json_encode($payload));
             return [
                 'code' => 500,
                 'message' => 'SocietyOne unable to run. It might be an internal error.'
