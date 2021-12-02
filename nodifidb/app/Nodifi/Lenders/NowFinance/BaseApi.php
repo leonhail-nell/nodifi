@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lenders\NowFinance;
 
 use App\Http\Helpers\Tests\CommonHelpers; 
+use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
@@ -11,6 +12,7 @@ use GuzzleHttp\Client;
 
 abstract class BaseApi
 {
+    use NowFinanceTraits;
     protected $name = 'now-finance';
     protected $logo = 'lender-logo-nowfinance';
     private $application;
@@ -53,12 +55,16 @@ abstract class BaseApi
         $loan = $this->application->loan;
         $person = $this->application->primaryApplicant();
         
+        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
+        $originationFee = min($loan->requested_broker_fee,$orginationFeeCriteria);
+        $loanAmount = $loan->lead_loan_amount + $loan->requested_broker_fee;
+        
         return [
             'score' => $person->comprehensive_credit_score,
-            'loan_amount' => $loan->lead_loan_amount,
+            'loan_amount' => $loanAmount,
             'term_in_months' => $loan->quoted_term_months,
             'billing_frequency' => 'weekly',
-            'origination_fee' => $loan->requested_broker_fee
+            'origination_fee' => $originationFee
         ];
     }
     
