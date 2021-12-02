@@ -9,8 +9,13 @@
             "term-groups": {
                 "data": [
                     {
-                        "type": "term-groups",
-                        "id": "1"
+                        "meta": {
+                            "data-excluded": 1
+                        },
+                        "links": {
+                            "self": "https://tenant.domain.com.au/api/v1/terms/2/relationships/term-groups",
+                            "related": "https://tenant.domain.com.au/api/v1/terms/2/term-groups"
+                        }
                     }
                 ]
             },
