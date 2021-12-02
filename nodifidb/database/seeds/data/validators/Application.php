@@ -98,7 +98,7 @@ return array(
         'validator' => 'PolymorphicAllowedAuxiliaryTypes',
         'data' => [
             "related" => [
-                "relationship"  => "aux-loan",
+                "relationship"  => "aux-loans",
                 "resource" => "loans"
             ]
         ],
