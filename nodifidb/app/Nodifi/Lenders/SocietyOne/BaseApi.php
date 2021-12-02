@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\Traits\SocietyOne as SocietyOneTraits;
 
 use App\Http\Helpers\Tests\CommonHelpers; 
@@ -44,7 +44,7 @@ abstract class BaseApi
         
         //* Load all the enums
         $lenderName = ucfirst(Str::camel($this->name));
-        $this->enums = ProxyHelpers::getEnumValues($lenderName);
+        $this->enums = LenderHelpers::getEnumValues($lenderName);
     }
     
     protected function data() {

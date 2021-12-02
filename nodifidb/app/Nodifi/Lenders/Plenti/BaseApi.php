@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Nodifi\Lenders\Traits\Plenti as PlentiTraits;
 
-use App\Http\Helpers\Tests\CommonHelpers; 
+use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\LenderHelpers;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
@@ -47,7 +47,7 @@ abstract class BaseApi
 
         //* Load all the enums
         $lenderName = ucfirst(Str::camel($this->name));
-        $this->enums = ProxyHelpers::getEnumValues($lenderName);
+        $this->enums = LenderHelpers::getEnumValues($lenderName);
 
         //* Plenti URL
         $this->url = config('services.' . $this->name . '.url');
