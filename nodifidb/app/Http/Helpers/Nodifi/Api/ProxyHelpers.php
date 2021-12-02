@@ -7,11 +7,13 @@ use Carbon\Carbon;
 use App\Models\Application\Kind;
 use App\Models\Application\Application;
 use App\Http\Helpers\DataHelpers;
-
+use App\Http\Helpers\Tests\CommonHelpers;
 use Str;
 
 class ProxyHelpers
 {
+    const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders';
+    const CONFIG_PATH_LINUX     = 'resources/files/lookup/lenders';
 
     public static function standardPayload($payloadData, $isRequest=true, $apiRoute=null)
     {
@@ -337,8 +339,9 @@ class ProxyHelpers
 
 
     public static function getKindName($resource,$is_parent)
-    {
+    {   
         $children = Kind::find($resource->kind->id)->children()->pluck('id');
+        
         $parentKind = Kind::find($resource->kind->parent_kind_id);
         $childKind = null;
 
@@ -659,6 +662,14 @@ class ProxyHelpers
         }                               
                                             
         return $directorPartnerPeople;
+    }
+
+    public static function getEnumValues($lender)
+    {
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\\' . $lender . '\enum.php' : self::CONFIG_PATH_LINUX . '/' . $lender . '/enum.php';
+        $enumMapList = include(base_path($path));
+
+        return $enumMapList;
     }
 
 }

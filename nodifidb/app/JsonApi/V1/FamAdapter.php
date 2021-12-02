@@ -10,7 +10,6 @@ use Illuminate\Support\Str;
 class FamAdapter extends BaseAdapter
 {
     protected $hasAppThrough = null;
-    protected $hasAuxResource = null;
 
     protected function authFilter($query) {
 
@@ -45,20 +44,10 @@ class FamAdapter extends BaseAdapter
     }
 
     protected function getApplication($record) {
-
-        if($this->hasAuxResource){
-            
-            $sourceRelationship = $this->hasAuxResource;
-            $resource = $record->$sourceRelationship->type;
-            
-            return is_null($resource) ? $record->$sourceRelationship : $record->$sourceRelationship->application;
-            
-        } else {
-            $relationship = $this->hasAppThrough;
-
-            return is_null($relationship) ? $record->application : $record->$relationship->application;
-        }
         
+        $relationship = $this->hasAppThrough;
+
+        return is_null($relationship) ? $record->application : $record->$relationship->application;
     }
 
     protected function checkApplicationRelationship($record, $action)

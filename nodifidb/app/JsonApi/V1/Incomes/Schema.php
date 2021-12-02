@@ -18,6 +18,11 @@ class Schema extends BaseSchema
             'address'     => array(),
             'assets'      => array(),
             'validations' => 'exclude',
+            'aux-incomes'      => [
+                self::DATA => function () use ($resource) {
+                    return $resource->auxIncomes()->get();
+                },
+            ],
         ]);
     }
 }

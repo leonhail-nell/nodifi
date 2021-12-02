@@ -412,6 +412,16 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('person');
                 });
 
+                $api->resource('aux-plenti-incomes')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('income');
+                });
+                
+                $api->resource('aux-plenti-loans')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('loan'); 
+                });
+
                 $api->resource('events')->relationships(function ($relation) {
                     $relation->hasMany('event-logs');
                 });
@@ -422,6 +432,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('group');
                     $relation->hasOne('application');
                     $relation->hasOne('flow');
+                });
+                
+                $api->resource('lender-subs')->relationships(function ($relation) {
+                    $relation->hasOne('application');
                 });
             });
 

@@ -74,11 +74,16 @@ return [
     ],
 
     'plenti' => [
+        'url' => env('PLENTI_URL'),
         'mode' => env('PLENTI_MODE', 'development'),
         'get-rate' => [
-            'url' => env('PLENTI_API_ENDPOINT')
+            'url' => env('PLENTI_GET_RATE_ENDPOINT')
         ],
-        'partner-id' => env('PLENTI_PARTNER_ID'),
+        'full-app' => [
+            'url' => env('PLENTI_API_FULLAPP_ENDPOINT')
+        ],       
+        'partner-personal-id' => env('PLENTI_PERSONAL_PARTNER_ID'),
+        'partner-asset-id' => env('PLENTI_ASSET_PARTNER_ID'),
     ],
     
     'now-finance' => [

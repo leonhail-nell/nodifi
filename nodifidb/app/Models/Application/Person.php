@@ -218,7 +218,7 @@ class Person extends Model
 
     public function auxPeople()
     {
-        return $this->morphMany(AuxPlentiPerson::class, 'personable');
+        return $this->hasMany('App\Models\Application\Auxiliary\Plenti\Person');
     }
 
     public function commitments()
