@@ -7,7 +7,7 @@
             "email": "augustine80@smitham.biz"
         },
         "relationships": {
-            "created-applications": {
+            "owned-applications": {
                 "meta": {
                     "data-excluded": 1
                 },

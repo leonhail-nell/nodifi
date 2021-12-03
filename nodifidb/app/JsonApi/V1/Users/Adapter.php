@@ -94,7 +94,7 @@ class Adapter extends BaseAdapter
     }
 
     // relationships
-    protected function createdApplications()
+    protected function ownedApplications()
     {
         return $this->hasMany();
     }
