@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Nodifi\Lenders\Traits\Plenti as PlentiTraits;
 
-use App\Http\Helpers\Tests\CommonHelpers; 
+use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\LenderHelpers;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
@@ -47,7 +47,7 @@ abstract class BaseApi
 
         //* Load all the enums
         $lenderName = ucfirst(Str::camel($this->name));
-        $this->enums = ProxyHelpers::getEnumValues($lenderName);
+        $this->enums = LenderHelpers::getEnumValues($lenderName);
 
         //* Plenti URL
         $this->url = config('services.' . $this->name . '.url');
@@ -133,7 +133,7 @@ abstract class BaseApi
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run POST method: ".$exception->getMessage() ." | Payload : ". $request['body']);
+            Log::error("Application ID: ".$this->application->id." | Plenti unable to run POST method: ".$exception->getMessage() ." | Payload : ". $request['body']);
             return [
                 'code' => 400,
                 'message' => 'Plenti unable to run. '. $exception->getMessage()
@@ -155,7 +155,7 @@ abstract class BaseApi
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("Application ID: ".$this->application->id." | Plenti unable to run GET method: ".$exception->getMessage());
+            Log::error("Application ID: ".$this->application->id." | Plenti unable to run GET method: ".$exception->getMessage());
             return [
                 'code' => 400,
                 'message' => 'Plenti unable to run. '. $exception->getMessage()
@@ -175,7 +175,7 @@ abstract class BaseApi
             $response = $client->request('PUT', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
-            Log::debug("Application ID: " . $this->application->id . " | Plenti unable to run: " . $exception->getMessage() . " | Payload : " . $request['body']);
+            Log::error("Application ID: " . $this->application->id . " | Plenti unable to run: " . $exception->getMessage() . " | Payload : " . $request['body']);
             return [
                 'code' => 400,
                 'message' => 'Plenti unable to run. '. $exception->getMessage()
