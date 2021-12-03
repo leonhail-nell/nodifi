@@ -15,7 +15,7 @@ class Schema extends BaseSchema
             'roles'                => array(),
             'groups'               => array(),
             'quote-settings'       => 'exclude',
-            'owned-applications'   => array(),
+            'owned-applications'   => 'exclude',
             'applications'         => 'exclude',
             //'preference'           => array(),
             'event-logs'           => 'exclude'
