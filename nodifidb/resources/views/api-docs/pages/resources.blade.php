@@ -20,6 +20,9 @@
             <li><a href="#relationship-update-strategies__multiple-strategies"> Multiple Strategies </a></li>
         </ul>
         <li><a href="#aux-resources"> Auxiliary Resources </a></li>
+        <ul>
+            <li><a href="#aux-resource-relationships"> Auxiliary Resource Relationships </a></li>
+        </ul>
     </ul>
     
 </div>
@@ -497,7 +500,8 @@
         <li><code>{FAM resource}</code> - it could be any of the FAM resources e.g. loans, people, incomes etc.</li>
     </ul>
     
-    <h4 class="mb-5">Auxiliary Resources, Applications and FAM Resources</h4>
+    <a class="anchor"  id="aux-resource-relationships"></a>
+    <h3 class="item-title">Auxiliary Resource Relationships</h3>
     <strong>An Auxiliary Resource MUST belong to an Application</strong>
     <p>An aux (Auxiliary) resources MUST be related to an application on its creation. So before you create an aux resource, you will need to have an application.</p>
 
