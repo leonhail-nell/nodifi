@@ -124,6 +124,16 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
+    protected function committedCommitments()
+    {
+        return $this->hasMany();
+    }
+
+    protected function committerCommitments()
+    {
+        return $this->hasMany();
+    }
+
 /*
     protected function preference()
     {

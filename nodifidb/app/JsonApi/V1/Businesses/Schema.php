@@ -20,7 +20,8 @@ class Schema extends BaseSchema
             'expenses'     => array(),
             'incomes'      => array(),
             'liabilities'  => array(),
-            'validations' => 'exclude',
+            'validations'  => 'exclude',
+            'commitments'  => 'exclude'
         ]);
     }
 }
