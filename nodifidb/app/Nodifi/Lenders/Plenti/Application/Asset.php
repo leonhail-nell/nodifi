@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lenders\Plenti\Application;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSub;
 use App\Nodifi\Lenders\Plenti\BaseApi;
@@ -18,6 +18,8 @@ class Asset extends BaseApi
     const LENDER_NAME = 'api-asset-plenti';
 
     const LOAN_TYPE = 'asset';
+
+    const LENDER_PREFIX = 'aux_plenti_';
 
     protected $updateURL = "FinanceQuote/application/";
 
@@ -65,12 +67,7 @@ class Asset extends BaseApi
                 abort("400", $response['message']);
             }
 
-            $response = json_decode($response, TRUE);           
-
-            if (is_array($response)) {
-
-                abort("400", $response['message']);
-            }
+            $response = json_decode($response, TRUE);   
 
             $lenderSub->external_reference = $response['Id'] ?? null;
             $lenderSub->save();
@@ -140,18 +137,23 @@ class Asset extends BaseApi
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
 
+        // * AUX Fields -------------------------------------
+        $auxPeople = $person->auxPeople;
+        $auxLoans = $loan->auxLoans;
+        $auxIncomes = $income->auxIncomes;
+
+        $auxPerson = LenderHelpers::aux($auxPeople, self::LENDER_PREFIX . 'people');
+        $auxLoan = LenderHelpers::aux($auxLoans, self::LENDER_PREFIX . 'loans');
+        $auxIncome = LenderHelpers::aux($auxIncomes, self::LENDER_PREFIX . 'incomes');
+
         // * Array Map -------------------------------------
 
         $secIncomesArr = $this->getSecondaryIncomes($secondaryIncomes, $this->enums);
-        $employmentArr = $this->mapEmployment($income, $this->enums); // * Need to ask Chris if this is only when Kind is PAYG?
+        $employmentArr = $this->mapEmployment($income, $this->enums, $auxIncome);
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
 
         $isLocal = config('app.env') == 'local' ? true : false;
         $broker =  $application->owner;
-
-        // * AUX Fields -------------------------------------
-        $auxPerson = $person->auxPeople()->first();
-        $auxLoan = $loan->auxLoans()->first();
         
         return [
 

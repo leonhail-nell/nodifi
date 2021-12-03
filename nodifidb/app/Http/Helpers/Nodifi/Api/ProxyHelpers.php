@@ -12,8 +12,6 @@ use Str;
 
 class ProxyHelpers
 {
-    const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders';
-    const CONFIG_PATH_LINUX     = 'resources/files/lookup/lenders';
 
     public static function standardPayload($payloadData, $isRequest=true, $apiRoute=null)
     {
@@ -662,14 +660,6 @@ class ProxyHelpers
         }                               
                                             
         return $directorPartnerPeople;
-    }
-
-    public static function getEnumValues($lender)
-    {
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\\' . $lender . '\enum.php' : self::CONFIG_PATH_LINUX . '/' . $lender . '/enum.php';
-        $enumMapList = include(base_path($path));
-
-        return $enumMapList;
     }
 
 }
