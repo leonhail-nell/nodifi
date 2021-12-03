@@ -383,7 +383,7 @@ trait Plenti
 
     }
 
-    public function mapEmployment($income, $auxIncome, $enum)
+    public function mapEmployment($income, $enum, $auxIncome)
     {
         $type = null;
         $kind = Helpers::getKindName('Income', $income->kind->id);

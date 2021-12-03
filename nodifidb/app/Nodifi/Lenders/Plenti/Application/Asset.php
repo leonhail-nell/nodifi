@@ -19,7 +19,7 @@ class Asset extends BaseApi
 
     const LOAN_TYPE = 'asset';
 
-    const LENDER_PREFIX = 'aux-plenti-';
+    const LENDER_PREFIX = 'aux_plenti_';
 
     protected $updateURL = "FinanceQuote/application/";
 
