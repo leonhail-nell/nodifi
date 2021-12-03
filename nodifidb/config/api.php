@@ -42,6 +42,24 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-aux-plenti-incomes',
+				'plural'         => "aux-plenti-incomes",
+				'singular'       => "aux-plenti-income",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-aux-plenti-loans',
+				'plural'         => "aux-plenti-loans",
+				'singular'       => "aux-plenti-loan",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-aux-plenti-people',
+				'plural'         => "aux-plenti-people",
+				'singular'       => "aux-plenti-person",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-bids',
 				'plural'         => "bids",
 				'singular'       => "bid",
@@ -274,6 +292,24 @@ return [
 						'url'   => "resource-assets"
 					],
 					[
+						'heading' => "Aux Resources",
+						'items'	  => [
+							[
+								'label' => "Aux Plenti Incomes",
+								'url'   => "resource-aux-plenti-incomes"
+							],
+							[
+								'label' => "Aux Plenti Loans",
+								'url'   => "resource-aux-plenti-loans"
+							],
+							[
+								'label' => "Aux Plenti People",
+								'url'   => "resource-aux-plenti-people"
+							],
+						]
+					],
+					
+					[
 						'label' => "Bids",
 						'url'   => "resource-bids"
 					],
@@ -376,24 +412,6 @@ return [
 				]
 			],
 			
-			[
-				'heading' => "Aux Resources",
-				'items'   => [
-					[
-						'label' => "Aux People",
-						'url'   => "aux-resource-people",
-					],
-					[
-						'label' => "Aux Loans",
-						'url'   => "aux-resource-loans",
-					],
-					[
-						'label' => "Aux Incomes",
-						'url'   => "aux-resource-incomes",
-					]
-				]
-			],
-
 			// Modifiers
 
 			[

@@ -70,22 +70,36 @@ class ApiDocsController extends Controller
 
 	    foreach($menu as &$menuBlock) {
 
-		    foreach($menuBlock['items'] as &$menuItem) {
-
-			    if ($menuItem['url'] == $page) {
-
-				    $menuItem['class'] = 'active';
-
-			    } else {
-
-				    $menuItem['class'] = '';
-			    }
-			}
+		    $menuBlock = $this->getMenuBlock($menuBlock, $page);
 
 		}
 
 	    return $menu;
     }
+	
+	protected function getMenuBlock($menuBlock, $page) {
+		
+		foreach($menuBlock['items'] as &$menuItem) {
+
+			if(isset($menuItem['url']))
+			{
+				if ($menuItem['url'] == $page) {
+
+					$menuItem['class'] = 'active';
+	
+				} else {
+	
+					$menuItem['class'] = '';
+				}
+			} else {
+				$menuItem = $this->getMenuBlock($menuItem, $page);
+			}
+			
+		}
+		
+		return $menuBlock;
+		
+	}
 
     protected function getExamples($page, $keys) {
 
@@ -216,14 +230,34 @@ class ApiDocsController extends Controller
 
 		    foreach($menuBlock['items'] as $menuItem) {
 
-			    if ($page == $menuItem['url']) {
+				if(isset($menuItem['url'])){
+					if ($page == $menuItem['url']) {
 
-					return [
-							'block-index' => $blockIndex,
-							'item-index' => $itemIndex,
-							];
+						return [
+								'block-index' => $blockIndex,
+								'item-index' => $itemIndex,
+								];
+	
+					}
+				} else {
+					
+					$subItemIndex = 0;
+					
+					foreach($menuItem['items'] as $subItem) {
 
-			    }
+						if ($page == $subItem['url']) {
+		
+							return [
+									'block-index' => $blockIndex,
+									'item-index' => $itemIndex,
+									'sub-item-index' => $subItemIndex,
+									];
+		
+						}
+						$subItemIndex++;
+					}
+				}
+			    
 
 				$itemIndex++;
 		    }
@@ -245,11 +279,12 @@ class ApiDocsController extends Controller
 
 	    $blockIndex = $menuItem['block-index'];
 	    $itemIndex = $menuItem['item-index'];
-
+	    $subItemIndex = $menuItem['sub-item-index'] ?? 0;
+		
 	    if ($menuItem['item-index'] == count($menu[$blockIndex]['items'])-1) {
 
 		    // is last item in block
-
+			
 			if ($menuItem['block-index'] == count($menu)-1) {
 
 		    	// is last item in last block
@@ -270,13 +305,30 @@ class ApiDocsController extends Controller
 		    }
 
 	    } else {
-
+			
 		    // get next item in block
-
-			return [
-				'url' => $menu[$blockIndex]['items'][$itemIndex+1]['url'],
-				'btn-class' => ''
-			];
+			
+			if(isset($menu[$blockIndex]['items'][$itemIndex]['items'][$subItemIndex+1])){
+				return [
+					'url' => $menu[$blockIndex]['items'][$itemIndex]['items'][$subItemIndex+1]['url'],
+					'btn-class' => ''
+				];
+			} else {
+				
+				if(isset($menu[$blockIndex]['items'][$itemIndex+1]['items'])) {
+					return [
+						'url' => $menu[$blockIndex]['items'][$itemIndex+1]['items'][0]['url'],
+						'btn-class' => ''
+					];
+				} else {
+					return [
+						'url' => $menu[$blockIndex]['items'][$itemIndex+1]['url'],
+						'btn-class' => ''
+					];
+				}
+				
+			}
+			
 
 	    }
 
@@ -289,6 +341,7 @@ class ApiDocsController extends Controller
 
 	    $blockIndex = $menuItem['block-index'];
 	    $itemIndex = $menuItem['item-index'];
+	    $subItemIndex = $menuItem['sub-item-index'] ?? 0;
 
 	    if ($menuItem['item-index'] == 0) {
 
@@ -316,11 +369,25 @@ class ApiDocsController extends Controller
 	    } else {
 
 		    // get previous item in block
-
-			return [
-				'url' => $menu[$blockIndex]['items'][$itemIndex-1]['url'],
-				'btn-class' => ''
-			];
+			if(isset($menu[$blockIndex]['items'][$itemIndex]['items']) && $subItemIndex != 0){
+				return [
+					'url' => $menu[$blockIndex]['items'][$itemIndex]['items'][$subItemIndex-1]['url'],
+					'btn-class' => ''
+				];
+			} else {
+				
+				if(isset($menu[$blockIndex]['items'][$itemIndex-1]['items'])) {
+					return [
+						'url' => $menu[$blockIndex]['items'][$itemIndex-1]['items'][ count($menu[$blockIndex]['items'][$itemIndex-1]['items'])-1 ]['url'],
+						'btn-class' => ''
+					];
+				} else {
+					return [
+						'url' => $menu[$blockIndex]['items'][$itemIndex-1]['url'],
+						'btn-class' => ''
+					];
+				}
+			}
 
 	    }
 

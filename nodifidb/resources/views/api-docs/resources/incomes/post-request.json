@@ -92,6 +92,14 @@
                     }
                 ]
             },
+            "aux-incomes": {
+                "data": [
+                    {
+                        "type": "aux-plenti-incomes",
+                        "id": "1"
+                    }
+                ]
+            },
             "kind": {
                 "data": {
                     "type": "kinds",
