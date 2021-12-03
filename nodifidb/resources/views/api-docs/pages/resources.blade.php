@@ -3,15 +3,15 @@
     <h2><a href="#resources"> Resources </a></h2>
     
     <ul>
-        <li><a href="#resource-relationships"> Resource Relationships </a></li>
-        <li><a href="#related-resources"> Related Resources </a></li>
+        <li><b><a href="#resource-relationships"> Resource Relationships </a></b></li>
+        <li><b><a href="#related-resources"> Related Resources </a></b></li>
         <ul>
             <li><a href="#related-resources__include"> Include Query </a></li>
             <li><a href="#related-resources__enpoint"> Related Resource Endpoint</a></li>
             <li><a href="#relationship-data__excluded"> Excluded Relationship Data </a></li>
             <li><a href="#relationship-data__filtered"> Filtered Relationship Data </a></li>
         </ul>
-        <li><a href="#relationship-update-strategies"> Relationship Update Strategies </a></li>
+        <li><b><a href="#relationship-update-strategies"> Relationship Update Strategies </a></b></li>
         <ul>
             <li><a href="#relationship-update-strategies__attach"> Attach </a></li>
             <li><a href="#relationship-update-strategies__detach"> Detach</a></li>
@@ -19,7 +19,7 @@
             <li><a href="#relationship-update-strategies__default"> Default </a></li>
             <li><a href="#relationship-update-strategies__multiple-strategies"> Multiple Strategies </a></li>
         </ul>
-        <li><a href="#aux-resources"> Auxiliary Resources </a></li>
+        <li><b><a href="#aux-resources"> Auxiliary Resources </a></b></li>
         <ul>
             <li><a href="#aux-resource-relationships"> Auxiliary Resource Relationships </a></li>
         </ul>
