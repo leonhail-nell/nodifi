@@ -122,7 +122,7 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search('read', 'group', ['users', 'user-settings']),
                     $this->permissions::search('read', 'group', Resources::FAM_SYSTEM),
                     $this->permissions::search(['create', 'read', 'update'], 'group', ['applications', 'quote-settings', 'flow-statuses', 'step-statuses']),
-                    $this->permissions::search(['create', 'read',], 'group', ['file-notes']),
+                    $this->permissions::search(['create', 'read',], 'group', array_merge(Resources::FAM_FIXED, ['file-notes'])),
                     $this->permissions::search(self::CRUD, 'group', Resources::FAM),
                 ]),
             ],
@@ -172,16 +172,18 @@ class RolesTableSeeder extends Seeder
 
     private function admin()
     {
-        $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, [
+        $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, Resources::FAM_FIXED, [
             'organisations', 'users', 'user-preferences',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
-            'quote-settings', 'quotes', 'file-notes','groups'
+            'quote-settings', 'quotes', 'file-notes','groups','term-groups'
         ]);
 
         $permissions = $this->ids([
             $this->permissions::search('read', 'all', ['events', 'event-logs']),
             $this->permissions::search(self::CRUD, 'all', $crudResources),
             $this->permissions::search('read', 'all', 'calculations'),
+            $this->permissions::search(['create', 'read'], 'all', 'terms'),
+
         ]);
 
         return $permissions;
@@ -203,7 +205,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(self::CRUD, 'own', Resources::FAM),
             $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read', 'update'], 'own', 'quote-settings'),
-            $this->permissions::search(['create', 'read'], 'own', 'file-notes'),
+            $this->permissions::search(['create', 'read'], 'own', array_merge(Resources::FAM_FIXED, ['file-notes'])),
             $this->permissions::search(['read', 'update'], 'own', 'user-preferences'),
         ]);
 
@@ -228,7 +230,8 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(['create', 'read', 'update'], 'guest', ['applications', 'flow-statuses', 'step-statuses']),
             $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
             $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
-            $this->permissions::search(['create', 'read'], 'guest', 'file-notes'),
+            $this->permissions::search(['create', 'read'], 'guest', array_merge(Resources::FAM_FIXED, ['file-notes'])),
+            $this->permissions::search(['read'], 'all', ['terms', 'term-groups']),
         ]);
 
         return $permissions;
@@ -250,7 +253,7 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search('read', $level, Resources::FAM),
                     $this->permissions::search('read', $level, ['applications', 'flow-statuses', 'step-statuses']),
                     $this->permissions::search('read', $level, 'quote-settings'),
-                    $this->permissions::search('read', $level, 'file-notes'),
+                    $this->permissions::search('read', $level, array_merge(Resources::FAM_FIXED, ['file-notes'])),
                 ]);
             break;
 
@@ -259,7 +262,7 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search(self::CRUD, $level, Resources::FAM),
                     $this->permissions::search(self::CRUD, $level, ['applications', 'flow-statuses', 'step-statuses']),
                     $this->permissions::search(self::CRUD, $level, 'quote-settings'),
-                    $this->permissions::search(['create', 'read'], $level, 'file-notes'),
+                    $this->permissions::search(['create', 'read'], $level, array_merge(Resources::FAM_FIXED, ['file-notes'])),
                     $this->permissions::search('read', $level, ['events', 'event-logs'])
                 ]);
             break;

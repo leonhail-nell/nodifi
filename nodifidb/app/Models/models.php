@@ -56,6 +56,10 @@ $resources = [
         'events'             => ['Event'           ,  null, '50'],
         'event-logs'         => ['EventLog'        ,  null, '51'],
         'lender-subs'        => ['LenderSub' ,  null, '55'],
+        'terms'              => ['Term'            ,  null, '56'],
+        'term-groups'        => ['TermGroup'       ,  null, '57'],
+        'commitments'        => ['Commitment'      ,  null, '58']
+
     ],
     
     'App\Models\Application\Auxiliary\Plenti' => [
