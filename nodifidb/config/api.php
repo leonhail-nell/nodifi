@@ -183,13 +183,13 @@ return [
 				'page'           => 'resource-terms',
 				'plural'         => "terms",
 				'singular'       => "term",
-				'build-examples' => ['get-all', 'get-one']
+				'build-examples' => ['post', 'get-all', 'get-one']
 			],
 			[
 				'page'           => 'resource-term-groups',
 				'plural'         => "term-groups",
 				'singular'       => "term-group",
-				'build-examples' => ['get-all', 'get-one']
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
 			],
 			[
 				'page'           => 'resource-themes',
