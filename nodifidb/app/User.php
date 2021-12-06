@@ -1,8 +1,6 @@
 <?php
 
-# dave git test 1
-
-namespace App;
+namespace App; 
 
 use App\Events\User\Registered;
 use App\Events\User\Saved;
