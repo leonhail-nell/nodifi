@@ -49,6 +49,14 @@
                     }
                 ]
             },
+            "aux-loans": {
+                "data": [
+                    {
+                        "type": "aux-plenti-loans",
+                        "id": "1"
+                    }
+                ]
+            },
             "kind": {
                 "data": {
                     "type": "kinds",

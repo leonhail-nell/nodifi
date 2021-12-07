@@ -1,0 +1,23 @@
+{
+    "data": {
+        "type": "aux-plenti-people",
+        "id": "1",
+        "attributes": {
+            "residency" : "onVisa"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "person": {
+                "data": {
+                    "type": "people",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}
