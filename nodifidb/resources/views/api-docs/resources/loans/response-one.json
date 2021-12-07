@@ -56,6 +56,14 @@
                     "id": "1"
                 }
             },
+            "aux-loans": {
+                "data": [
+                    {
+                        "type": "aux-plenti-loans",
+                        "id": "1"
+                    }
+                ]
+            },
             "validations": {
                 "meta": {
                     "data-excluded": 1

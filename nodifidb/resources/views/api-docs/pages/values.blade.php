@@ -36,7 +36,7 @@
 							@foreach ($mapping as $field => $picklist)
 								@php
 									$field = DataHelpers::toKebabCase($field);
-									$mappingList = DataHelpers::toTitleCase($picklist);
+									$mappingList = DataHelpers::toTitleCase( str_replace('.', ' ', $picklist));
 								@endphp
 								
 								@if($picklist == "sub_asset_types")
@@ -97,10 +97,12 @@
 			<h3>Enum Value Lists</h3>
 
 			@foreach($data['values']['picklist'] as $name => $items)
+				
 				@if(count($items) == count($items, COUNT_RECURSIVE))
 					<hr class="my-5">
 					<a class="anchor" id="value-list-{{ $name }}" href="#"></a>
-					<h4>{{ DataHelpers::toTitleCase($name) }}</h4>
+					<!-- <h4 id="value-list-{{ $name }}">{{ DataHelpers::toTitleCase($name) }}</h4> -->
+					<h4 id="value-list-{{ $name }}">{{ DataHelpers::toTitleCase( str_replace('.', ' ', $name)) }}</h4>
 					<ul class="values-list">
 					@foreach($items as $item)
 						<li><code>{{ $item }}</code></li>
