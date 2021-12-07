@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\Tests\CommonHelpers;
+use App\Http\Helpers\DataHelpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\URL;
 use App\Models\Application\Kind;
+use Log;
 
 class ApiDocsController extends Controller
 {
@@ -395,13 +397,13 @@ class ApiDocsController extends Controller
 
     public static function getValues() {
 
-	    // notes we should include some sort of mapping as to what fields use these values
-
 	    return [
 			'mapping' 		  => self::$PICKLIST_MAPPING,
-			'picklist' 		  => self::$PICKLIST,
+			'picklist' 		  => DataHelpers::flattenToEndNodeArrays(self::$PICKLIST, '.'),
 			'services-fields' => self::$SERVICES_FIELDS,
 		];
 	}
+
+	
 
 }

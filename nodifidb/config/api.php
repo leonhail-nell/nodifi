@@ -310,24 +310,6 @@ return [
 						'url'   => "resource-assets"
 					],
 					[
-						'heading' => "Aux Resources",
-						'items'	  => [
-							[
-								'label' => "Aux Plenti Incomes",
-								'url'   => "resource-aux-plenti-incomes"
-							],
-							[
-								'label' => "Aux Plenti Loans",
-								'url'   => "resource-aux-plenti-loans"
-							],
-							[
-								'label' => "Aux Plenti People",
-								'url'   => "resource-aux-plenti-people"
-							],
-						]
-					],
-					
-					[
 						'label' => "Bids",
 						'url'   => "resource-bids"
 					],
@@ -441,6 +423,33 @@ return [
 					]
 				]
 			],
+
+			// Aux Resources
+
+			[
+				'heading' => "Aux Resources",
+				'items'   => [
+					[
+						'heading' => "Plenti",
+						'items'	  => [
+							[
+								'label' => "Aux Plenti Incomes",
+								'url'   => "resource-aux-plenti-incomes"
+							],
+							[
+								'label' => "Aux Plenti Loans",
+								'url'   => "resource-aux-plenti-loans"
+							],
+							[
+								'label' => "Aux Plenti People",
+								'url'   => "resource-aux-plenti-people"
+							],
+						]
+					],
+
+				],
+
+			],
 			
 			// Modifiers
 
@@ -548,6 +557,20 @@ return [
 
 			'Assets' => [
 				'financial_institution' => 'financial_institutions',
+			],
+
+			'Aux Plenti Incomes' => [
+				'industry' => 'lenders.plenti.industry',
+				'occupation' => 'lenders.plenti.occupation',
+			],
+
+			'Aux Plenti Loans' => [
+				'customer_reason' => 'lenders.plenti.customer_reason',
+				'customer_paid_method_when_loan_due' => 'lenders.plenti.customer_paid_method_when_loan_due',
+			],
+
+			'Aux Plenti People' => [
+				'residency'   => 'lenders.plenti.residency',
 			],
 
 			'Bids' => [
