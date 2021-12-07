@@ -593,6 +593,10 @@ return [
 			'References' => [
 				'relationship' => 'relationships',
 			],
+			
+			'Quote Settings' => [
+				'loan_product' => 'loan_products',
+			],
 		],
 
 		'services-fields' => [

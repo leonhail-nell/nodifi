@@ -1250,5 +1250,17 @@ return array(
         'data' => [
             'rule' => 'nullable',
         ]
+    ],
+    [
+        'id' => '105',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '44-3', // loan_product
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.loan_products'))
+        ]
     ]
 );
