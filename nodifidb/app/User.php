@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App; 
 
 use App\Events\User\Registered;
 use App\Events\User\Saved;
@@ -75,6 +75,8 @@ class User extends Authenticatable
             'roles'               => null,
             'userSetting'         => 'user-setting',
             'quoteSettings'       => 'quote-settings',
+            'committedCommitments' => 'committed-commitments',
+            'committerCommitments' => 'committer-commitments',
             //'preference'          => null,
             'eventLogs'           => 'event-logs'
         ];
@@ -133,6 +135,16 @@ class User extends Authenticatable
     public function eventLogs()
     {
         return $this->hasMany('\App\Models\Application\EventLog');
+    }
+
+    public function committedCommitments()
+    {
+        return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
+    }
+
+    public function committerCommitments()
+    {
+        return $this->hasMany('\App\Models\Application\Commitment', 'committer_user_id', 'id');
     }
 
 /*

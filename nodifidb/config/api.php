@@ -84,6 +84,12 @@ return [
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
+				'page'           => 'resource-commitments',
+				'plural'         => "commitments",
+				'singular'       => "commitment",
+				'build-examples' => ['post', 'get-all', 'get-one'],
+			],
+			[
 				'page'           => 'resource-events',
 				'plural'         => "events",
 				'singular'       => "event",
@@ -192,6 +198,18 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-terms',
+				'plural'         => "terms",
+				'singular'       => "term",
+				'build-examples' => ['get-all', 'get-one']
+			],
+			[
+				'page'           => 'resource-term-groups',
+				'plural'         => "term-groups",
+				'singular'       => "term-group",
+				'build-examples' => ['get-all', 'get-one']
+			],
+			[
 				'page'           => 'resource-themes',
 				'plural'         => 'themes',
 				'singular'       => 'theme',
@@ -220,7 +238,7 @@ return [
 				'plural'         => "file-notes",
 				'singular'       => "file-note",
 				'build-examples' => ['post', 'get-all', 'get-one']
-			],
+			]
 		],
 
 		'menu' => [
@@ -326,6 +344,10 @@ return [
 						'url'   => "resource-calculations"
 					],
 					[
+						'label' => "Commitments",
+						'url'   => "resource-commitments"
+					],
+					[
 						'label' => "Events",
 						'url'   => "resource-events"
 					],
@@ -392,6 +414,14 @@ return [
 					[
 						'label' => "Subs",
 						'url'   => "resource-subs"
+					],
+					[
+						'label' => "Terms",
+						'url'   => "resource-terms"
+					],
+					[
+						'label' => "Term Groups",
+						'url'   => "resource-term-groups"
 					],
 					[
 						'label' => "Themes",

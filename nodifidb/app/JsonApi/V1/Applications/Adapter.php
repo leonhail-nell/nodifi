@@ -161,7 +161,7 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
-    
+
     protected function auxPeople()
     {
         return $this->hasMany();
@@ -173,6 +173,11 @@ class Adapter extends BaseAdapter
     }
     
     protected function auxLoans(){
+        return $this->hasMany();
+    }
+    
+    protected function commitments()
+    {
         return $this->hasMany();
     }
 

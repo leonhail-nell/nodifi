@@ -51,6 +51,7 @@ class Schema extends BaseSchema
                     return $resource->auxPeople()->get();
                 },
             ],
+            'commitments'     => array(),
             'aux-incomes'      => [
                 self::DATA => function () use ($resource) {
                     return $resource->auxIncomes()->get();
