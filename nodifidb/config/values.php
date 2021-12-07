@@ -737,6 +737,16 @@ return [
         'Motorbike (Road Registered)',
         'Motorhome',
 	],
+    'group_types' => [
+        'Organisation',
+        'Business Group',
+        'Site',
+    ],
+    'tmd_client_recommendation_reasons' => [
+        'Client Best Interest',
+        'Client Requested',
+        'Other'
+    ],
     'lenders' => [
         'plenti' => [
             'residency' => [
@@ -816,14 +826,4 @@ return [
         ]
     ],
 
-    'group_types' => [
-        'Organisation',
-        'Business Group',
-        'Site',
-    ],
-    'tmd_client_recommendation_reasons' => [
-        'Client Best Interest',
-        'Client Requested',
-        'Other'
-    ]
 ];
