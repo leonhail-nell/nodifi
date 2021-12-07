@@ -595,7 +595,17 @@ return [
 			],
 			
 			'Quote Settings' => [
-				'loan_product' => 'loan_products',
+				'loan_product' 						  => 'loan_products',
+				'term_requested'  					  => 'preferred_loan_terms',
+				'payment_terms' 				   	  => 'payment_terms',
+				'residential_status' 				  => 'residential_situations',
+				'employment_type' 					  => 'employment_job_statuses',
+				'credit_history'					  => 'credit_statuses',
+				'business_income_verification_method' => 'income_verification_methods',
+				'asset_type' 						  => 'asset_types',
+				'sub_asset_type' 					  => 'sub_asset_types',
+				'vendor_type' 						  => 'sale_types',
+				'vehicle_condition' 				  => 'conditions'
 			],
 		],
 
