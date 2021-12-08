@@ -223,8 +223,9 @@ class LeadDataList
         $loan_type = $this->getLeadLoanType($attributes);
         $pos_path = ($loan_type == 'Unsecured Personal Loan' || $loan_type == 'Business Funding' || $loan_type == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
         
-        $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
+        // $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
         // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
+        $isPMC = $this->app->leads()->where('form', "Price My Car")->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->app);
 
         return  [
@@ -258,6 +259,7 @@ class LeadDataList
             'Balloon_Requested__c'              =>      $attributes['quoted-balloon'],
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
             'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
+            'LeadSource'                        =>      $isPMC ? 'Price My Car' : null
 
         ];
 
