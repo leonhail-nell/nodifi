@@ -512,7 +512,7 @@
     
     <h4 class="item-title">More Info on Auxiliary Resources</h3>
 
-     <p>Each resource is documented in detail on its page, found under the <strong>Resources</strong> >> <strong>Aux Resources</strong> category in the left sidebar menu.</p>
+     <p>Each resource is documented in detail on its page, found under the <strong>Aux Resources</strong> category in the left sidebar menu.</p>
 
 
 	</div> {{-- end of .item #introduction div --}}
