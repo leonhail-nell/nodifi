@@ -299,11 +299,29 @@ class ApiDocsController extends Controller
 		    } else {
 
 			    // get first item in next block
-
-			    return [
-			    	'url' => $menu[$blockIndex+1]['items'][0]['url'],
-			    	'btn-class' => ''
-			    ];
+				
+				if(isset($menu[$blockIndex+1]['items'][0]['url'])){
+					
+					if(isset($menu[$blockIndex]['items'][$itemIndex]['items'][$subItemIndex+1])){
+						return [
+							'url' => $menu[$blockIndex]['items'][$itemIndex]['items'][$subItemIndex+1]['url'],
+							'btn-class' => ''
+						];
+					} else {
+						return [
+							'url' => $menu[$blockIndex+1]['items'][0]['url'],
+							'btn-class' => ''
+						];
+					}
+					
+				} else {
+					return [
+						'url' => $menu[$blockIndex+1]['items'][0]['items'][0]['url'],
+						'btn-class' => ''
+					];
+				}
+				
+			    
 		    }
 
 	    } else {
@@ -361,11 +379,28 @@ class ApiDocsController extends Controller
 		    } else {
 
 			    // get last item in previous block
-
-			    return [
-			    	'url' => $menu[$blockIndex-1]['items'][ count($menu[$blockIndex-1]['items'])-1 ]['url'],
-			    	'btn-class' => ''
-			    ];
+				
+				if(isset($menu[$blockIndex]['items'][$itemIndex]['items']) && $subItemIndex != 0){
+					return [
+						'url' => $menu[$blockIndex]['items'][$itemIndex]['items'][$subItemIndex-1]['url'],
+						'btn-class' => ''
+					];
+				} else {
+					
+					if(isset($menu[$blockIndex-1]['items'][ count($menu[$blockIndex-1]['items'])-1 ]['url'])){
+						return [
+							'url' => $menu[$blockIndex-1]['items'][ count($menu[$blockIndex-1]['items'])-1 ]['url'],
+							'btn-class' => ''
+						];
+					} else {
+						return [
+							'url' => $menu[$blockIndex-1]['items'][0]['items'][ count($menu[$blockIndex-1]['items'][0]['items'])-1 ]['url'],
+							'btn-class' => ''
+						];
+					}
+					
+				}
+				
 		    }
 
 	    } else {
