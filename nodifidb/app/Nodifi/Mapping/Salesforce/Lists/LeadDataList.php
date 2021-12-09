@@ -215,7 +215,10 @@ class LeadDataList
         // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
         $isPMC = $this->app->leads()->where('form', 'Price My Car')->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->app);
-
+        
+        $commitments = $this->app->commitments()->get();
+        $terms = $this->formatTermsAndCommitments($commitments);
+        
         return  [
 
             'Finance_For_Business_Purposes__c'  =>      $attributes['finance-for-business-purposes'],
@@ -248,6 +251,7 @@ class LeadDataList
             'Mentioned_Rate__c'                 =>      $attributes['quoted-customer-rate'],
             'Scenario__c'                       =>      $this->sub->sf_scenario ?? null,
             'LeadSource'                        =>      $isPMC ? 'Price My Car' : null,
+            'Accepted_Nodifi_Terms__c'          =>      $terms
 
         ];
     }
@@ -278,4 +282,28 @@ class LeadDataList
 
         return $loan_type;
     }
+    
+    private function formatTermsAndCommitments($commitments){
+        
+        $terms = "";
+        
+        foreach ($commitments as $commitment) {
+            $dateTerm = date('Y-m-d', strtotime($commitment->created_at));
+            $terms .= "<b>Date: </b>". $dateTerm ."<br>";
+            $terms .= "<b>Terms and Conditions: </b>";
+            $commTerms = $commitment->terms()->pluck('content')->toArray();
+            $terms .= "<ul>";
+            foreach ($commTerms as $content) {
+                $terms .= "<li>".$content."</li><br>";
+            }
+            $terms .= "</ul>";
+            $terms .= "<br><br>";
+        }
+        
+        return $terms;
+    }
+
+
+
+
 }
