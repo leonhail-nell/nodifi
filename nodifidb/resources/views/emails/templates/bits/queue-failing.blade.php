@@ -8,23 +8,34 @@
 		<div>
 			<h1 style="margin-bottom: 30px;">Something's broke.</h1>
 			<p> While the queue was processing, a job has failed.</p>
-			<br />
 			<p>Job ID: {{ $body['job_id'] }}</p>
 
 			@if($body['data']['error'])
-				<p>Message: {{ $body['data']['error']  }}</p>
+				<h4>Summary</h4>
+				<p>message: {{ $body['data']['error']  }}</p>
 			@else
-				<h4> Other info </h4>
-				<p>Message: {{ $body['data']['error_message']  }}</p>
-				<p>Tenant: {{ $body['data']['domain'] }}</p>
-				<p>App ID: {{ $body['data']['app_id'] }}</p>
-				<p>App GUID: {{ $body['data']['app_guid'] }}</p>
-				<p>App owner ID: {{ $body['data']['app_owner_id'] }}</p>
-				<p>App owner username: {{ $body['data']['app_owner_username'] }}</p>
-				<p>App owner email: {{ $body['data']['app_owner_email'] }}</p>
-				<p>App submitter ID: {{ $body['data']['app_submitter_id'] }}</p>
-				<p>App submitter username: {{ $body['data']['app_submitter_username'] }}</p>
-				<p>App submitter email: {{ $body['data']['app_submitter_email'] }}</p>
+				<h4>Summary</h4>
+				<p>
+					message: {{ $body['data']['error_message']  }}<br>
+					tenant: {{ $body['data']['domain'] }}
+				</p>
+				<h4>Application</h4>
+				<p>
+					id: {{ $body['data']['app_id'] }}<br>
+					guid: {{ $body['data']['app_guid'] }}
+				</p>
+				<h4>Application Owner</h4>
+				<p>
+					id: {{ $body['data']['app_owner_id'] }}<br>
+					username: {{ $body['data']['app_owner_username'] }}<br>
+					email: {{ $body['data']['app_owner_email'] }}
+				</p>
+				<h4>Application Submitter</h4>
+				<p>
+					id: {{ $body['data']['app_submitter_id'] }}<br>
+					username: {{ $body['data']['app_submitter_username'] }}<br>
+					email: {{ $body['data']['app_submitter_email'] }}
+				</p>
 				<br />
 			@endif
 
