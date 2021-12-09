@@ -1,0 +1,46 @@
+{
+    "data": {
+        "type": "commitments",
+        "attributes": {},
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "terms": {
+                "data": [
+                    {
+                        "type": "terms",
+                        "id": "1"
+                    }
+                ]
+            },
+            "committed-people": {
+                "data": [
+                    {
+                        "type": "people",
+                        "id": "1"
+                    }
+                ]
+            },
+            "committed-businesses": {
+                "data": [
+                    {
+                        "type": "businesses",
+                        "id": "1"
+                    }
+                ]
+            },
+            "committed-users": {
+                "data": [
+                    {
+                        "type": "users",
+                        "id": "1"
+                    }
+                ]
+            }
+        }
+    }
+}

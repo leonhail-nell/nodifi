@@ -7,7 +7,7 @@ use Carbon\Carbon;
 use App\Models\Application\Kind;
 use App\Models\Application\Application;
 use App\Http\Helpers\DataHelpers;
-
+use App\Http\Helpers\Tests\CommonHelpers;
 use Str;
 
 class ProxyHelpers
@@ -337,8 +337,9 @@ class ProxyHelpers
 
 
     public static function getKindName($resource,$is_parent)
-    {
+    {   
         $children = Kind::find($resource->kind->id)->children()->pluck('id');
+        
         $parentKind = Kind::find($resource->kind->parent_kind_id);
         $childKind = null;
 

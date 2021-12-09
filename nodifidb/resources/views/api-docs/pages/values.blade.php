@@ -36,13 +36,22 @@
 							@foreach ($mapping as $field => $picklist)
 								@php
 									$field = DataHelpers::toKebabCase($field);
-									$mappingList = DataHelpers::toTitleCase($picklist);
+									$mappingList = DataHelpers::toTitleCase( str_replace('.', ' ', $picklist));
 								@endphp
-								<tr>
-									<td><span class="values-mapping-field"><code>{{ $field }}</code></span></td>
-									<td><span class="values-mapping-list">{{ $mappingList }}</span></td>
-									<td><a class="btn btn-tertiary values-mapping-link" href="#value-list-{{$picklist}}">Go to List</a></td>
-								</tr>
+								
+								@if($picklist == "sub_asset_types")
+									<tr>
+										<td><span class="values-mapping-field"><code>{{ $field }}</code></span></td>
+										<td><span class="values-mapping-list">{{ $mappingList }} <br> <b>Note:</b> This field is conditional on the <code>asset-type</code> field's value. See <a href='http://nodifi.dat.test/api/docs/v1/service-quote#conditionally-required-attributes' target='_self'>Conditionally Required Attributes</a> under <strong>Services >> Quote</strong> for details.</span></td>
+										<td><a class="btn btn-tertiary values-mapping-link" href="http://nodifi.dat.test/api/docs/v1/service-quote#conditionally-required-attributes">Go to List</a></td>
+									</tr>
+								@else
+									<tr>
+										<td><span class="values-mapping-field"><code>{{ $field }}</code></span></td>
+										<td><span class="values-mapping-list">{{ $mappingList }}</span></td>
+										<td><a class="btn btn-tertiary values-mapping-link" href="#value-list-{{$picklist}}">Go to List</a></td>
+									</tr>
+								@endif
 							@endforeach
 						</tbody>
 					</table>
@@ -88,9 +97,12 @@
 			<h3>Enum Value Lists</h3>
 
 			@foreach($data['values']['picklist'] as $name => $items)
+				
 				@if(count($items) == count($items, COUNT_RECURSIVE))
 					<hr class="my-5">
-					<h4 id="value-list-{{ $name }}">{{ DataHelpers::toTitleCase($name) }}</h4>
+					<a class="anchor" id="value-list-{{ $name }}" href="#"></a>
+					<!-- <h4 id="value-list-{{ $name }}">{{ DataHelpers::toTitleCase($name) }}</h4> -->
+					<h4 id="value-list-{{ $name }}">{{ DataHelpers::toTitleCase( str_replace('.', ' ', $name)) }}</h4>
 					<ul class="values-list">
 					@foreach($items as $item)
 						<li><code>{{ $item }}</code></li>

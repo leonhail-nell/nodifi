@@ -737,16 +737,6 @@ return [
         'Motorbike (Road Registered)',
         'Motorhome',
 	],
-    'lenders' => [
-        'plenti' => [
-            'residency' => [
-                'auNzCitizen',
-                'auPermanentResident',
-                'onVisa'
-            ]
-        ]
-    ],
-
     'group_types' => [
         'Organisation',
         'Business Group',
@@ -756,5 +746,84 @@ return [
         'Client Best Interest',
         'Client Requested',
         'Other'
-    ]
+    ],
+    'lenders' => [
+        'plenti' => [
+            'residency' => [
+                'auNzCitizen',
+                'auPermanentResident',
+                'onVisa'
+            ],
+            'industry'  => [
+                'Agribusiness',
+                'AssetWealthManagement',
+                'BankingAndCapitalMarkets',
+                'ConstructionTransportation',
+                'Defence',
+                'Education',
+                'EnergyOilGas',
+                'EntertainmentMedia',
+                'FinancialServices',
+                'Government',
+                'Healthcare',
+                'Infrastructure',
+                'Insurance',
+                'Mining',
+                'PowerUtilities',
+                'RealEstate',
+                'RetailConsumer',
+                'Superannuation',
+                'Technology',
+                'Other Industry',
+            ],
+            'occupation' => [
+                'AccountantFinancialAnalyst',
+                'Administrator',
+                'CabinCrew',
+                'CeoChairman',
+                'Chef',
+                'Clergy',
+                'ContractorConsultant',
+                'DefenceWorker',
+                'Diplomat',
+                'Driver',
+                'Engineer',
+                'FactoryWorker',
+                'GovernmentOfficial',
+                'HousePerson',
+                'Journalist',
+                'Labourer',
+                'LegalProfessional',
+                'Manager',
+                'ManagingDirector',
+                'MusicianActor',
+                'Nurse',
+                'OfficeWorker',
+                'Pensioner',
+                'Pilot',
+                'PoliceLawEnforcement',
+                'Professional',
+                'Sales',
+                'Scientist',
+                'SelfEmployed',
+                'SelfFundedRetiree',
+                'ServiceWorker',
+                'SystemsAnalystProgrammer',
+                'TeacherEducator',
+                'TeamLeaderSupervisor',
+                'Other Occupation',
+            ],
+            'customer_reason' => [
+                "LowerMonthlyPayment",
+                "PlannedUpgradeOfVehicle",
+                "Other"
+            ],
+            'customer_paid_method_when_loan_due' => [
+                "TradeIn",
+                "Cash",
+                "Refinance"
+            ],
+        ]
+    ],
+
 ];

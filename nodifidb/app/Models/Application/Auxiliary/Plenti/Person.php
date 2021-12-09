@@ -1,11 +1,19 @@
 <?php
 
-namespace App\Models\Application;
+namespace App\Models\Application\Auxiliary\Plenti;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Application\Auxiliary\AuxModel;
 
-class AuxPlentiPerson extends Model
+class Person extends AuxModel
 {
+    
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = "{prefix}plenti_people";
+    
     protected $fillable = [
         'residency',
     ];
@@ -17,23 +25,17 @@ class AuxPlentiPerson extends Model
      */
     protected $casts = [
         'id'              => 'integer',
-        'personable_id'   => 'integer',
-        'personable_type' => 'string',
         'residency'       => 'string',
         'created_at'      => 'datetime',
         'updated_at'      => 'datetime',
     ];
-    
-    static $excludeFromSchemaAttributes = [
-        'personable_type'
-    ];
 
     // default `type`
-    public $type = 'aux_plenti_people';
+    public $type = '{prefix}plenti_people';
     // base `route`
-    public $baseRoute = 'aux_plenti_people';
+    public $baseRoute = '{prefix}plenti_people';
     // foreign key name
-    protected const FOREIGN_KEY_NAME = 'aux_plenti_person_id';
+    protected const FOREIGN_KEY_NAME = 'person_id';
 
     /*
      * ****************************************
@@ -44,8 +46,8 @@ class AuxPlentiPerson extends Model
     public function getRelated()
     {
         return [
-            'source'      => null
-         
+            'application'   => null,
+            'person'        => null
         ];
     }
 
@@ -54,9 +56,14 @@ class AuxPlentiPerson extends Model
     /**
      * Return application this person belongs to
      */
-    public function source()
+    public function application()
     {
-        return $this->morphTo('personable');
+        return $this->belongsTo('\App\Models\Application\Application');
+    }
+    
+    public function person()
+    {
+        return $this->belongsTo('\App\Models\Application\Person');
     }
 
     // ---------------------------------------------

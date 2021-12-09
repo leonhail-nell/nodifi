@@ -125,6 +125,10 @@ class EventsTableSeeder extends Seeder
             [
                 'id'   => 22,
                 'name' => 'users.registered',
+            ],
+            [
+                'id'   => 23,
+                'name' => $this->resource('commitments')::EVENTS['created']
             ]
         );
     }

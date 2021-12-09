@@ -15,7 +15,8 @@ class Resources
         'businesses', 'expenses', 'incomes', 'liabilities',
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
-        'leads', 'aux-plenti-people',
+        'leads', 'aux-plenti-people', 'aux-plenti-loans',
+        'aux-plenti-incomes','lender-subs'
     ];
 
     const FAM_SYSTEM = [
@@ -26,6 +27,11 @@ class Resources
         'fields', 'kinds', 'themes',
         'validation-rules', 'visas'
     ];
+
+    const FAM_FIXED = [
+        'commitments'
+    ];
+
     const FLEX = [
         'blocks', 'components', 'flows',
         'layouts', 'settings', 'spaces', 'steps', 'subscriptions',

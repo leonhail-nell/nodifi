@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
+use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\Traits\SocietyOne as SocietyOneTraits;
 
 use App\Http\Helpers\Tests\CommonHelpers; 
@@ -9,6 +10,7 @@ use App\Http\Helpers\Tests\CommonHelpers;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
 use GuzzleHttp\Client;
+use Str;
 
 
 abstract class BaseApi
@@ -39,6 +41,10 @@ abstract class BaseApi
     public function __construct($application)
     {
         $this->application = $application;
+        
+        //* Load all the enums
+        $lenderName = ucfirst(Str::camel($this->name));
+        $this->enums = LenderHelpers::getEnumValues($lenderName);
     }
     
     protected function data() {
@@ -67,8 +73,8 @@ abstract class BaseApi
         return [
             'loan' => [
                 'amount' => $loan->lead_loan_amount,
-                'purpose' => $this->getEnumMapping($loan->personal_loan_reason, 'personal_loan_reason'),
-                'term' => $this->getEnumMapping($loan->quoted_term_months, 'quoted_term_months'),
+                'purpose' => $this->enums['purpose'][$loan->personal_loan_reason],
+                'term' => $this->enums['term'][$loan->quoted_term_months],
                 'repaymentFrequency' => 'Monthly',
                 'brokerServiceFee' => $loan->requested_broker_fee
             ],
@@ -79,7 +85,7 @@ abstract class BaseApi
             ],
             
             'residential' => [
-                'residenceType' => $this->getEnumMapping($occupancy->residential_situation, 'residential_situation'),
+                'residenceType' => $this->enums['residence_type'][$occupancy->residential_situation],
                 'timeAtAddressMonths' => round($termInMonthsResidential),
                 'timeAtAddressYears' => round($termInYearsResidential),
             ],
@@ -119,7 +125,7 @@ abstract class BaseApi
 		}
 		catch(\Exception $exception)
 		{
-            Log::debug("Application ID: ".$this->application->id." | SocietyOne unable to run: ".$exception->getMessage() ." | Payload : ". json_encode($payload));
+            Log::error("Application ID: ".$this->application->id." | SocietyOne unable to run: ".$exception->getMessage() ." | Payload : ". json_encode($payload));
             return [
                 'code' => 500,
                 'message' => 'SocietyOne unable to run. It might be an internal error.'
@@ -144,23 +150,5 @@ abstract class BaseApi
         }
         
         return Validator::make($validatable_payload, $rules);
-    }
-    
-    public function getEnumMapping($value, $field){
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\enum.php' : self::CONFIG_PATH_LINUX . '/enum.php';
-        $enum_map_list = include(base_path($path));
-        
-        $enums = $enum_map_list[$field];
-        
-        foreach ($enums as $key => $enum) {
-            if(is_array($enum)){
-                if(in_array($value,$enum)){
-                    return $key;
-                }
-            } else if($value == $enum) {
-                return $key;
-            } 
-        }
-        
     }
 }

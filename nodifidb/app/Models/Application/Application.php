@@ -110,7 +110,11 @@ class Application extends Model
             'mappingResults' => 'mapping-results',
             'fileNotes'      => 'file-notes',
             'auxPeople'      => 'aux-people',
-            'eventLogs'      => 'event-logs'
+            'auxIncomes'     => 'aux-incomes',
+            'auxLoans'       => 'aux-loans',
+            'eventLogs'      => 'event-logs',
+            'commitments'    => null,
+            'lenderSubs'     => 'lender-subs'
         ];
     }
 
@@ -330,10 +334,30 @@ class Application extends Model
     {
         return $this->hasMany('\App\Models\Application\FileNote');
     }
-    
+
     public function auxPeople()
     {
-        return $this->morphMany(AuxPlentiPerson::class, 'personable');
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Person');
+    }
+    
+    public function auxLoans()
+    {
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Loan');
+    }
+
+    public function auxIncomes()
+    {
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
+    }
+
+    public function lenderSubs()
+    {
+        return $this->hasMany('\App\Models\Application\LenderSub');
+    }
+
+    public function commitments()
+    {
+        return $this->hasMany('\App\Models\Application\Commitment');
     }
 
     /**
@@ -689,7 +713,7 @@ class Application extends Model
 
         if(!$this->isGuest()){
             $authUser = !is_null($user) ? $user->id : Auth::user()->id;
-        } 
+        }
         return !$this->isGuest() && $this->owner->id == $authUser;
     }
 

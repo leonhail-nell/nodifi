@@ -76,6 +76,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('roles');
                 $relation->hasOne('user-setting');
                 $relation->hasMany('quote-settings');
+                $relation->hasMany('committed-commitments');
+                $relation->hasMany('committer-commitments');
                 // $relation->hasOne('preference', 'user-preferences');
             });
 
@@ -186,6 +188,22 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('mapping');
             });
 
+            $api->resource('terms')->relationships(function ($relation) {
+                $relation->hasMany('term-groups');
+            });
+
+            $api->resource('term-groups')->relationships(function ($relation) {
+                $relation->hasMany('terms');
+            });
+
+            $api->resource('commitments')->relationships(function ($relation) {
+                $relation->hasOne('application');
+                $relation->hasMany('terms');
+                $relation->hasMany('committed-people');
+                $relation->hasMany('committed-businesses');
+                $relation->hasMany('committed-users');
+                $relation->hasOne('committer');
+            });
             // Primary Objects
             // Only allow validation for FAM resources
             // NOTE: Unsure of how this will  affect the relationship routes
@@ -199,7 +217,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('purchases');
                     $relation->hasMany('addresses');
                     $relation->hasMany('occupancies');
-                    $relation->hasMany('people')->readOnly();
+                    $relation->hasMany('people');
                     $relation->hasMany('businesses');
                     $relation->hasMany('references');
                     $relation->hasMany('validations');
@@ -220,6 +238,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('quote');
                     $relation->hasMany('mapping-results');
                     $relation->hasMany('file-notes');
+                    $relation->hasMany('commitments');
                     $relation->hasMany('event-logs');
                 });
 
@@ -236,12 +255,13 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 });
 
                 $api->resource('people')->relationships(function ($relation) {
-                    $relation->hasOne('application')->readOnly();
+                    $relation->hasOne('application');
                     $relation->hasMany('incomes');
                     $relation->hasMany('assets');
                     $relation->hasMany('liabilities');
                     $relation->hasMany('expenses');
                     $relation->hasMany('occupancies');
+                    $relation->hasMany('commitments');
                     // ! [FLEX1-569]
                     // $relation->hasMany('parent-businesses', 'businesses');
                     // $relation->hasMany('parent-loans', 'loans');
@@ -257,6 +277,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('assets');
                     $relation->hasMany('liabilities');
                     $relation->hasMany('expenses');
+                    $relation->hasMany('commitments');
                     // ! [FLEX1-569]
                     // $relation->hasMany('people');
                     // $relation->hasMany('businesses');
@@ -391,6 +412,16 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('person');
                 });
 
+                $api->resource('aux-plenti-incomes')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('income');
+                });
+                
+                $api->resource('aux-plenti-loans')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('loan'); 
+                });
+
                 $api->resource('events')->relationships(function ($relation) {
                     $relation->hasMany('event-logs');
                 });
@@ -401,6 +432,10 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('group');
                     $relation->hasOne('application');
                     $relation->hasOne('flow');
+                });
+                
+                $api->resource('lender-subs')->relationships(function ($relation) {
+                    $relation->hasOne('application');
                 });
             });
 

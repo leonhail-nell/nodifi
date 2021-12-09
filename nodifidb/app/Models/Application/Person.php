@@ -113,8 +113,9 @@ class Person extends Model
             // 'parentBusinesses' => 'parent-businesses',
             // 'parentLoans'      => 'parent-loans',
             'kind'             => null,
-            'parentParts'  => 'parent-parts',
+            'parentParts'      => 'parent-parts',
             'auxPeople'        => 'aux-people',
+            'commitments'      => null
         ];
     }
 
@@ -214,10 +215,15 @@ class Person extends Model
     {
         return $this->morphMany('App\Models\Application\Part', 'child_partable');
     }
-    
+
     public function auxPeople()
     {
-        return $this->morphMany(AuxPlentiPerson::class, 'personable');
+        return $this->hasMany('App\Models\Application\Auxiliary\Plenti\Person');
+    }
+
+    public function commitments()
+    {
+         return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
     }
 
     public static function foreignKeyName()

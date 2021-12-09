@@ -200,6 +200,11 @@ $quotes = [
         "resource" => "people",
         "field" => "previous_bankrupt",
         "function" => null
+    ],
+    "credit_score_range" => [
+        "resource" => "people",
+        "field" => "comprehensive_credit_score",
+        "function" => null
     ]
 
 ];
