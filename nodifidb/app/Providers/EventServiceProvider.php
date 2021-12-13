@@ -49,6 +49,7 @@ class EventServiceProvider extends ServiceProvider
         'App\Listeners\EmailEventSubscriber',
         'App\Listeners\EventLogEventSubscriber',
         'App\Listeners\ApplicationEventSubscriber',
+        'App\Listeners\tenant\group\PriceMyCarEventSubscriber',
         'App\Listeners\StepEventSubscriber',
         'App\Listeners\GroupEventSubscriber',
         'App\Listeners\QuoteSettingSubscriber',

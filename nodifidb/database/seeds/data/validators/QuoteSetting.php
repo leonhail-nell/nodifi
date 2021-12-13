@@ -1250,5 +1250,125 @@ return array(
         'data' => [
             'rule' => 'nullable',
         ]
+    ],
+    [
+        'id' => '105',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '44-3', // loan_product
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.loan_products'))
+        ]
+    ],
+    [
+        'id'        => '106',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-5', // term_requested
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.preferred_loan_terms'))
+        ]
+    ],
+    [
+        'id'        => '107',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-50', // payment_terms
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.payment_terms'))
+        ]
+    ],
+    [
+        'id'        => '108',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-17', // residential_status
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.residential_situations'))
+        ]
+    ],
+    [
+        'id'        => '109',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-18', // employment_type
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.employment_job_statuses'))
+        ]
+    ],
+    [
+        'id'        => '110',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-19', // credit_history
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.credit_statuses'))
+        ]
+    ],
+    [
+        'id'        => '111',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-45', // business_income_verification_method
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.income_verification_methods'))
+        ]
+    ],
+    [
+        'id'        => '112',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-7', // asset_type
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.asset_types'))
+        ]
+    ],
+    [
+        'id'        => '113',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-9', // vendor_type
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.sale_types'))
+        ]
+    ],
+    [
+        'id'        => '114',
+        'resource'  => $resource,
+        'active'    => 1,
+        'strict'    => '1',
+        'level'     => 'field',
+        'field_id'  => '44-10', // vehicle_condition
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:' . implode(',', config('values.conditions'))
+        ]
     ]
 );
