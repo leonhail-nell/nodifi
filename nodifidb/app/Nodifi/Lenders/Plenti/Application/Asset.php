@@ -23,7 +23,9 @@ class Asset extends BaseApi
 
     protected $updateURL = "FinanceQuote/application/";
 
-    private $request, $endpoint, $param, $payload;
+    protected $param = "?version=v2";
+
+    private $request, $endpoint, $payload;
 
     protected function runLender()
     {
@@ -80,10 +82,7 @@ class Asset extends BaseApi
     private function setPostRequest(){
 
         $this->request = $this->setRequest(self::LOAN_TYPE, $this->payload);
-
-        $partnerId = config('services.' . $this->name . '.partner-asset-id');
         $this->endpoint = config('services.' . $this->name . '.full-app.url');
-        $this->param = '?version=v2?partnerId=' . $partnerId;
 
     }
 

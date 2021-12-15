@@ -12,6 +12,7 @@ class ClientSeeder extends PassportClientSeeder
         	'motorscout',
         	'cybercx-1',
         	'cybercx-2',
+            'dealercell',
         ];
     }
 }

@@ -762,6 +762,20 @@ class UsersTableSeeder extends UserSeeder
 						'b2b' => 1,
 					]
 				],
+
+				// dealercell
+
+				[
+					'active'			=> '1',
+					'username' 			=> 'dealercell.user1',
+					'email'    			=> 'dealercell.user1@nodifi.com.au',
+					'password' 			=> '63!TXLD^M$$mX?zL',
+					'roles'				=> ['5-1'], // user
+					'user_settings'		=> [
+						'bid' => 0,
+						'b2b' => 1,
+					]
+				],
 	        );
 	    }
     }
