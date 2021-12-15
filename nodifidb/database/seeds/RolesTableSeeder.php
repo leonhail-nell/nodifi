@@ -122,7 +122,7 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search('read', 'group', ['users', 'user-settings']),
                     $this->permissions::search('read', 'group', Resources::FAM_SYSTEM),
                     $this->permissions::search(['create', 'read', 'update'], 'group', ['applications', 'quote-settings', 'flow-statuses', 'step-statuses']),
-                    $this->permissions::search(['create', 'read'], 'group', array_merge(Resources::FAM_FIXED, ['file-notes'])),
+                    $this->permissions::search(['create', 'read',], 'group', array_merge(Resources::FAM_FIXED)),
                     $this->permissions::search(self::CRUD, 'group', Resources::FAM),
                 ]),
             ],
@@ -205,7 +205,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(self::CRUD, 'own', Resources::FAM),
             $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read', 'update'], 'own', 'quote-settings'),
-            $this->permissions::search(['create', 'read'], 'own', array_merge(Resources::FAM_FIXED, ['file-notes'])),
+            $this->permissions::search(['create', 'read'], 'own', array_merge(Resources::FAM_FIXED)),
             $this->permissions::search(['read', 'update'], 'own', 'user-preferences'),
         ]);
 
@@ -232,7 +232,7 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(['create', 'read', 'update'], 'guest', ['applications', 'flow-statuses', 'step-statuses']),
             $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
             $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
-            $this->permissions::search(['create', 'read'], 'guest', array_merge(Resources::FAM_FIXED, ['file-notes'])),
+            $this->permissions::search(['create', 'read'], 'guest', array_merge(Resources::FAM_FIXED)),
             $this->permissions::search(['read'], 'all', ['terms', 'term-groups']),
         ]);
 
@@ -254,7 +254,7 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search('read', $level, Resources::FAM),
                     $this->permissions::search('read', $level, ['applications', 'flow-statuses', 'step-statuses']),
                     $this->permissions::search('read', $level, 'quote-settings'),
-                    $this->permissions::search('read', $level, array_merge(Resources::FAM_FIXED, ['file-notes'])),
+                    $this->permissions::search('read', $level, array_merge(Resources::FAM_FIXED)),
                 ]);
             break;
 
@@ -263,8 +263,8 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search(self::CRUD, $level, Resources::FAM),
                     $this->permissions::search(self::CRUD, $level, ['applications', 'flow-statuses', 'step-statuses']),
                     $this->permissions::search(self::CRUD, $level, 'quote-settings'),
-                    $this->permissions::search(['create', 'read'], $level, array_merge(Resources::FAM_FIXED, ['file-notes'])),
-                    $this->permissions::search('read', $level, ['events', 'event-logs']),
+                    $this->permissions::search(['create', 'read'], $level, array_merge(Resources::FAM_FIXED)),
+                    $this->permissions::search('read', $level, ['events', 'event-logs'])
                 ]);
             break;
 
