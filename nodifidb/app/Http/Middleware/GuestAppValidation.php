@@ -131,13 +131,17 @@ class GuestAppValidation
 
             $resource = Resources::getClass($resourceType)::find($id);
 
-            $_getApp = function() use ($resource) {
-                return $resource && method_exists($resource, 'application') ? $resource->application : null;
-            };
+            if ($resource) {
+                $_getApp = function() use ($resource) {
+                    return $resource && method_exists($resource, 'application') ? $resource->application : null;
+                };
 
-            $app = ($resourceType == 'applications') ? $resource : $_getApp();
+                $app = ($resourceType == 'applications') ? $resource : $_getApp();
+            } else {
+                $app = $this->getRelatedApp($request);
+            }
 
-            if ( is_null($app) ) return true;
+            //if ( is_null($app) ) return true;
 
             if ($user->hasPermission($action, $resourceType, 'all')) return true;
 
@@ -173,5 +177,21 @@ class GuestAppValidation
                 abort(403, "Key is incorrect for this/related application.");
             }
         }
+    }
+
+    private function getRelatedApp($request)
+    {
+        $data = json_decode($request->getContent(), true)['data'] ?? null;
+
+        if (is_null($data)) return;
+
+        $noRelationships = !array_key_exists('relationships', $data);
+
+        if ( $noRelationships || !array_key_exists('application', $data['relationships']) ) return;
+
+        $applicationId = $data['relationships']['application']['data']['id'];
+        $application = Resources::getClass('applications')::find($applicationId);
+
+        return $application ?? null;
     }
 }
