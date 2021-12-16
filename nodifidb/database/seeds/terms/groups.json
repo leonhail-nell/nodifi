@@ -1,0 +1,23 @@
+{
+    "lenders" : [
+        {
+            "lender_code": "plenti",
+            "groups" : [
+                {   "id": 1,
+                    "term_index": 4,
+                    "method": "delete", 
+                    "slug"  : {
+                        "old" : "application",
+                        "new" :  "Submission"
+                    },
+                    "terms" : [
+                        "plenti-submission-terms-1",
+                        "plenti-submission-terms-2",
+                        "plenti-submission-terms-3",
+                        "plenti-submission-terms-4"
+                    ]
+                }
+            ]
+        }
+    ]
+}
