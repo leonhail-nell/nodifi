@@ -97,6 +97,11 @@ abstract class Service
         return $this->data;
     }
 
+    protected function meta(){
+        $body = request()->input();
+        if (isset($body['meta']['service']['data'])) return $body['meta']['service']['data'];
+    }
+
     public function name() {
 
         if ( !isset($this->name) ) throw new Exception("Service Name not set in your Service Class.");
