@@ -576,4 +576,17 @@ trait Plenti
 
         return $sum;
     }
+
+    public function getRequestedTerm($requestedTerm)
+    {
+        // * 6 9 12 18 24 36 48 60
+        
+        if ($requestedTerm > 60) {
+            return 60;
+        }
+
+        return $requestedTerm;
+    }
+
+
 }
