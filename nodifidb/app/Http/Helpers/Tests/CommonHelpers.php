@@ -178,4 +178,8 @@ class CommonHelpers
     {
         return mb_strimwidth($str, $startIdx, $length, '...');
     }
+
+    static function buildFilePath($path) {
+        return join(DIRECTORY_SEPARATOR, $path);
+    }
 }
