@@ -162,7 +162,7 @@ class Asset extends BaseApi
             'Application' => [
                 'applicant' => [
                     'firstName' => $person->first_name,
-                    'middleName' => $person->middle_name,
+                    'middleName' => $isLocal ? 'CC RSONE' : $person->middle_name,
                     'lastName' => $person->last_name,
                     'dateOfBirth' => [
                         'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth))
@@ -229,7 +229,6 @@ class Asset extends BaseApi
                 ],
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
-                    // 'brokerMobile' => $this->getBrokerDetails($broker->email), //* this is not required
                     'brokerageAmount' => $loan->requested_broker_fee,
                     'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
                 ],
