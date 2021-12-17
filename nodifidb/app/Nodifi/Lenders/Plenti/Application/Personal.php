@@ -210,7 +210,7 @@ class Personal extends BaseApi
                 ],
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
-                    'brokerageAmount' => $isLocal? 2000 : $loan->requested_broker_fee,
+                    'brokerageAmount' => $this->getPersonalBrokerageAmount($loan) ?? 0,
                     'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more

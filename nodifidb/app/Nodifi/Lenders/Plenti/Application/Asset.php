@@ -110,6 +110,10 @@ class Asset extends BaseApi
         $people = $application->people;
         $person = $application->getPrimaryPerson();
 
+        //* Quote -------------------------------------
+        $quote = $application->quote;
+        $brokerageAmount = $this->getAssetBrokerageAmount($quote, $loan);
+
         // * Spouse Income -------------------------------------
 
         $spouse = $this->getNonBorrowerSpouse($people);
@@ -229,7 +233,7 @@ class Asset extends BaseApi
                 ],
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
-                    'brokerageAmount' => $loan->requested_broker_fee,
+                    'brokerageAmount' => $brokerageAmount ?? 0,
                     'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more

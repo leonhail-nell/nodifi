@@ -588,5 +588,28 @@ trait Plenti
         return $requestedTerm;
     }
 
+    public function getAssetBrokerageAmount($quote, $loan)
+    {
+        $quoteResult = json_decode($quote->results, TRUE);
+
+        if (isset($quoteResult['lenders']['nod-asset-plenti'])) {
+            $naf = $quoteResult['lenders']['nod-asset-plenti']['actual-payment']['naf'];
+        } else {
+            abort("400", "NAF is required to submit this application.");
+        }
+
+        $maxAllowableOrigin = MIN(990, $naf * 0.08);
+
+        return MIN($loan->requested_broker_fee, $maxAllowableOrigin) ?? 0;
+
+    }
+
+    public function getPersonalBrokerageAmount($loan)
+    {
+
+        return MIN($loan->requested_broker_fee, 3000);
+
+    }
+
 
 }
