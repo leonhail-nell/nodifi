@@ -66,7 +66,7 @@ class TermsAndConditionContent extends Seeder
                 }
 
                 if (empty($termGroup)) {
-                    $this->command->info($this->info_prefix. $newSlug . ' cant create group. Skipping this group');
+                    $this->command->info($this->info_prefix. $newSlug . ' cant create group. Skipping');
                     continue;
                 }
                     
@@ -95,20 +95,21 @@ class TermsAndConditionContent extends Seeder
             }
         }
 
-        $this->command->info($this->info_prefix . ' done');
+        $this->command->info($this->info_prefix . 'DONE');
 
     }
 
     private function deleteTermGroup($newSlug){
         $group = TermGroup::where('slug', $newSlug)->first();
         if (empty($group)) {
-            $this->command->info( $this->info_prefix . 'No record found for group name. unable to delete' . $oldSlug);
+            $this->command->info( $this->info_prefix . 'No record found for group name. unable to delete ' . $newSlug);
             return;
         }
         $group->save();
         
         // lets remove all related terms on this
         DB::table('term_term_group')->where('term_group_id',  $group->id)->delete();
+        $this->command->info( $this->info_prefix .  $newSlug . ' group successfully deleted but not the terms');
         $group->delete();
 
     }
@@ -117,7 +118,7 @@ class TermsAndConditionContent extends Seeder
         $group = TermGroup::where('slug', $newSlug)->first();
         // lets make sure the new name is unique
         if ( $group) {
-            $this->command->info( $this->info_prefix . 'Duplicate new slug name: ' . $newSlug);
+            $this->command->info( $this->info_prefix . 'Slug namne ' . $newSlug . ' already exist');
             return;
         }
 
@@ -132,6 +133,7 @@ class TermsAndConditionContent extends Seeder
         
         // lets remove all related terms on this
         DB::table('term_term_group')->where('term_group_id',  $currentGroup->id)->delete();
+        $this->command->info( $this->info_prefix . 'Slug namne ' . $newSlug . ' updated');
         return $currentGroup;
 
     }
@@ -142,7 +144,7 @@ class TermsAndConditionContent extends Seeder
         $group = TermGroup::where('slug', $slug)->first();
 
         if ($group) {
-            $this->command->info( $this->info_prefix . 'Duplicate slug name: ' . $slug);
+            $this->command->info( $this->info_prefix . 'Slug name ' . $slug . ' already exist');
             return;
         }
 
