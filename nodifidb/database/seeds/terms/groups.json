@@ -4,10 +4,9 @@
             "lender_code": "plenti",
             "groups" : [
                 {   "id": 1,
-                    "term_index": 4,
-                    "method": "delete", 
+                    "method": "post", 
                     "slug"  : {
-                        "old" : "application",
+                        "old" : "",
                         "new" :  "Submission"
                     },
                     "terms" : [
@@ -15,6 +14,31 @@
                         "plenti-submission-terms-2",
                         "plenti-submission-terms-3",
                         "plenti-submission-terms-4"
+                    ]
+                }
+            ]
+        },
+        {
+            "lender_code": "nowfinance",
+            "groups" : [
+                {   "id": 1,
+                    "method": "post", 
+                    "slug"  : {
+                        "old" : "",
+                        "new" :  "Joint Application"
+                    },
+                    "terms" : [
+                        "nowfinance-joint-application-terms-1"
+                    ]
+                },
+                {   "id": 2,
+                    "method": "post", 
+                    "slug"  : {
+                        "old" : "",
+                        "new" :  "Single Application"
+                    },
+                    "terms" : [
+                        "nowfinance-single-application-terms-1"
                     ]
                 }
             ]
