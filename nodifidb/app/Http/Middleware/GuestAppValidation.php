@@ -51,9 +51,9 @@ class GuestAppValidation
                     $this->checkRelatedApplication($request);
                 }
             }
-            else if (is_null($id) && $request->has('key')) {
-                $this->getGuid($request);
-            }
+            // else if (is_null($id) && $request->has('key')) {
+            //     $this->getGuid($request);
+            // }
         }
 
         return $next($request);
@@ -131,17 +131,16 @@ class GuestAppValidation
 
             $resource = Resources::getClass($resourceType)::find($id);
 
-            if ($resource) {
-                $_getApp = function() use ($resource) {
-                    return $resource && method_exists($resource, 'application') ? $resource->application : null;
-                };
+            $_getApp = function() use ($resource) {
+                return $resource && method_exists($resource, 'application') ? $resource->application : null;
+            };
 
-                $app = ($resourceType == 'applications') ? $resource : $_getApp();
-            } else {
+            $app = ($resourceType == 'applications') ? $resource : $_getApp();
+
+            if ( is_null($app) )
+            {
                 $app = $this->getRelatedApp($request);
             }
-
-            //if ( is_null($app) ) return true;
 
             if ($user->hasPermission($action, $resourceType, 'all')) return true;
 
@@ -153,6 +152,8 @@ class GuestAppValidation
                     return true;
                 }
             }
+
+            //$this->validateAppGuid($app);
         }
         catch (\Throwable $th) {
             //throw $th;
