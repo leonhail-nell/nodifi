@@ -31,6 +31,14 @@ class GroupsTableSeeder extends GroupSeeder
                 'themes'                  => [1, 3],
                 'organisation_id'         => Organisation::slug('nodifi-test-org-2'),
             ],
+            [
+                'active_theme_id'         => 1,
+                'name'                    => 'Motorscout',
+                'slug'                    => 'motorscout',
+                'themes'                  => [1],
+                'can_own_applications'    => 1,
+                'group_type'              => 'Site',
+            ],
         );
     }
 }
