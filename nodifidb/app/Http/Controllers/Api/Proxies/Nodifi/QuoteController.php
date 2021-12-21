@@ -16,7 +16,9 @@ use App\Events\Services\TriggeredService;
 
 class QuoteController extends NodifiApiController
 {
-    public $nodResponse, $apiDataRequest;
+    public $nodResponse;
+
+    protected $lendersSelected;
 
     public function __construct(Request $request = null)
     {
@@ -36,7 +38,7 @@ class QuoteController extends NodifiApiController
         
     }
 
-    public function runFullApp($application)
+    public function runFullApp($application, $meta = [])
     {
         $NOD_request_payload = [
             "data" => [
@@ -163,10 +165,10 @@ class QuoteController extends NodifiApiController
         } 
 
         $this->nodResponse = $this->nodAPICall();
-        
-        $this->apiDataRequest = request()->input();
 
         //* Check if Settings is in the request
+        $this->lendersSelected = $meta['lenders'];
+
         $results = $this->handleSettings($application);
 
         
@@ -266,12 +268,9 @@ class QuoteController extends NodifiApiController
     {
         $includedLenders = [];
         
-        if ( !isset($this->apiDataRequest['data']['settings']) ) return $includedLenders;
-        if( !isset($this->apiDataRequest['data']['settings']['lenders']) ) return $includedLenders;
+        if( empty($this->lendersSelected) ) return $includedLenders;
         
-        $payloadLenders = $this->apiDataRequest['data']['settings']['lenders'];
-        
-        foreach ($payloadLenders as $name => $lender) {
+        foreach ($this->lendersSelected as $name => $lender) {
             if($lender['include'] == 'Yes'){
                 array_push($includedLenders,$name);
             }

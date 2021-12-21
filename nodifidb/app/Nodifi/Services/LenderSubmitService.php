@@ -13,11 +13,11 @@ class LenderSubmitService extends Service {
     
     protected function runService() {
 
-        $data = request()->input();
+        $data = $this->meta();
 
-        if (!isset($data['data']['lenders'])) abort("400", "No Lenders Attribute");
+        if (!isset($data['lenders'])) abort("400", "No Lenders Attribute");
 
-        $lenderSelected = $data['data']['lenders']['name'];
+        $lenderSelected = $data['lenders']['name'];
 
         list($lenderLogo, $lenderName, $assetType) = config('lenders.' .$lenderSelected);
 
