@@ -12,13 +12,15 @@ class QuoteService extends Service
     protected function runService()
     {
         $data = $this->data();
+        $meta = $this->meta();
+
         $resource = $data['resource'];
         $record = $data['record'];
 
         $quoteController = new QuoteController();
 
         if ($resource == 'applications') {
-            $quoteController->runFullApp($record);
+            $quoteController->runFullApp($record, $meta);
         }
         else if($resource == 'quote-settings') {
             $quoteController->runQuoteSetting($record);

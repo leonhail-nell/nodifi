@@ -151,7 +151,7 @@ class Asset extends BaseApi
         $employmentArr = $this->mapEmployment($income, $this->enums, $auxIncome);
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
 
-        $isLocal = config('app.env') == 'local' ? true : false;
+        $isLocal = config('app.env') != 'production' ? true : false;
         $broker =  $application->owner;
         
         return [
@@ -228,7 +228,7 @@ class Asset extends BaseApi
                     'accountNumber' => $loan->bank_account_number ?? '00000000',
                 ],
                 'broker' => [
-                    'brokerEmail' => $isLocal ? 'nodifi.user1@nodifi.com.au' : $broker->email,
+                    'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
                     // 'brokerMobile' => $this->getBrokerDetails($broker->email), //* this is not required
                     'brokerageAmount' => $loan->requested_broker_fee,
                     'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
