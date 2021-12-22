@@ -2,8 +2,10 @@
 
 namespace App\Nodifi\Lenders\Plenti\Application;
 
+use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\LenderSub;
+use App\Models\Application\Term;
 use App\Nodifi\Lenders\Plenti\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Illuminate\Support\Facades\Log;
@@ -20,6 +22,8 @@ class Personal extends BaseApi
 
     const LENDER_PREFIX = 'aux_plenti_';
 
+    const PLENTI_SLUG = 'plenti-submission-terms-1';
+
     private $request, $endpoint, $param, $payload;
 
     protected function runLender()
@@ -29,7 +33,7 @@ class Personal extends BaseApi
 
         $this->payload = $this->preparePayload();
 
-        if (is_null($lenderSub) ) {
+        // if (is_null($lenderSub) ) {
 
             $this->setPostRequest();
 
@@ -51,11 +55,11 @@ class Personal extends BaseApi
             $lenderSub->save();
 
 
-        }else{
+        // }else{
 
-            Log::error("Update Application is not supported of Plenti API.");
+        //     Log::error("Update Application is not supported of Plenti API.");
 
-        }
+        // }
 
     }
 
@@ -87,6 +91,30 @@ class Personal extends BaseApi
 
         // * Personal Data -------------------------------------
         $application = $this->application;
+
+        //* get all the terms belongs to plenti-submission-terms-1
+        $commitments = $application->commitments;
+        $committer = $commitments[1]->committer;
+        $term = $commitments[0]->terms[0];
+
+        $terms = Term::all();
+
+        foreach ($terms as $key => $term) {
+
+            $termGroup = $term->termGroups;
+
+            foreach ($termGroup as $key => $tg) {
+                
+                // dd($tg->slug);
+                if (isset($tg->slug) && ($tg->slug == self::PLENTI_SLUG)) {
+                    $plentiTerms[] = $term;
+                }
+
+            }
+        }
+
+        // dd("here", $plentiTerms);
+
         $loan =   $application->loan;
         $people = $application->people;
         $person = $application->getPrimaryPerson();

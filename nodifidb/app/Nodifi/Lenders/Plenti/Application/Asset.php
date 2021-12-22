@@ -34,7 +34,9 @@ class Asset extends BaseApi
 
         $this->payload = $this->preparePayload();
 
-        if (is_null($lenderSub) ) {
+        //* Temporary removing the lender sub condition
+
+        // if (is_null($lenderSub) ) {
 
             $this->setPostRequest();
 
@@ -56,25 +58,25 @@ class Asset extends BaseApi
             $lenderSub->save();
 
 
-        }else{
+        // }else{
 
-            $this->referenceId = $lenderSub->external_reference;
+        //     $this->referenceId = $lenderSub->external_reference;
 
-            $this->setPatchRequest();
+        //     $this->setPatchRequest();
 
-            $response = $this->put($this->request, $this->endpoint);
+        //     $response = $this->put($this->request, $this->endpoint);
 
-            if (is_array($response)) {
+        //     if (is_array($response)) {
 
-                abort("400", $response['message']);
-            }
+        //         abort("400", $response['message']);
+        //     }
 
-            $response = json_decode($response, TRUE);   
+        //     $response = json_decode($response, TRUE);   
 
-            $lenderSub->external_reference = $response['Id'] ?? null;
-            $lenderSub->save();
+        //     $lenderSub->external_reference = $response['Id'] ?? null;
+        //     $lenderSub->save();
 
-        }
+        // }
 
     }
 
