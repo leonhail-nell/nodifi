@@ -133,7 +133,7 @@ abstract class BaseApi
                 'to' => 'chris.sims@nodifi.com.au',
                 'cc' => 'joy.tapar@nodifi.com.au',
                 'subject' => "Plenti JSON Request",
-                'body' =>  ['body' => json_encode($request['body'])],
+                'body' =>  ['body' =>  $request['body']],
                 'template' => 'emails/templates/bits/any'
             ];
 
