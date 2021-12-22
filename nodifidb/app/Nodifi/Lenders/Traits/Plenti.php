@@ -97,7 +97,7 @@ trait Plenti
             }
         }
 
-        return null;
+        return 0;
     }
 
     public function mapMonthlyMortgage($expenses)
@@ -116,7 +116,7 @@ trait Plenti
             }
         }
 
-        return null;
+        return 0;
     }
 
     public function mapPropertyValue($assets)
@@ -131,7 +131,7 @@ trait Plenti
             }
         }
 
-        return null;
+        return 0;
     }
 
     public function mapOwnershipStatusQuote($quote)
