@@ -175,7 +175,7 @@ class RolesTableSeeder extends Seeder
         $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, Resources::FAM_FIXED, [
             'organisations', 'users', 'user-preferences',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
-            'quote-settings', 'quotes', 'file-notes','groups','term-groups'
+            'quote-settings', 'quotes','groups','term-groups'
         ]);
 
         $permissions = $this->ids([
