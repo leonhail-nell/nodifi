@@ -1,0 +1,102 @@
+<?php
+
+// * Plenti Nodifi value => API value
+
+return [
+    
+    'residential_status' => [
+        "Mortgage - Owner Occupied" => "mortgaged",
+        "Own Outright" => "owner",
+        "Employer Provided" => "other",
+        "Renter - Agent" => "renting",
+        "Renter - Private" => "renting",
+        "Living With Parents" => "boarding_with_parents",
+        "Boarder" => "boarding_other"
+    ],
+    'gender' => [
+        'Female' => 'f',
+        'Male' => 'm'
+    ],
+    'marital_status' => [
+        'Single' => 'single',
+        'Married' => 'married',
+        'DeFacto' => 'de_facto',
+        'Separated' => 'separated',
+        'Divorced' => 'divorced',
+        'Widowed' => 'widowed'
+    ],
+    'income_type' => [
+        'Age Pension' => 'Pension',
+        'Carer Allowance' => 'Benefits',
+        'Child Care Benefit' => 'Benefits',
+        'Defence Service Pension' => 'Pension',
+        'Disability Support Pension' => 'Pension',
+        'Family Allowance' => 'Benefits',
+        'Family Tax Benefit' => 'Benefits',
+        'Newstart' => 'Benefits',
+        'Other Benefits' => 'Benefits',
+        'Parenting Payments' => 'Benefits',
+        'Widows Allowance' => 'Benefits',
+        'Youth Allowance' => 'Benefits',
+        'Child Support' => 'Other',
+        'Dividends' => 'Other',
+        'Other Investment' => 'Other',
+        'Private Pension' => 'Other',
+        'Private Pension' => 'Pension',
+        'Rental Income' => 'Rent',
+        'Superannuation' => 'Other',
+        'Other Income' => 'Other',
+        'Income Protection Payment' => 'Other',
+        'Workers Compensation' => 'Other',
+    ],
+    'employment_status' => [
+        'Full-Time' => 'permanent',
+        'Part-Time' => 'part_time',
+        'Contract' => 'casual',
+        'Self-Employed - Other' => 'self_employed',
+        'Self-Employed - Company' => 'self_employed',
+        'Self-Employed - Sole-Trader' => 'self_employed',
+        'Not Gainfully Employed' => 'other',
+        'Casual' => 'casual',
+        'Other Income' => 'other'
+    ],
+    'income_frequency' => [
+        'Weekly' => 'weekly',
+        'Fortnightly' => 'fortnightly',
+        'Monthly' => 'monthly',
+        'Annual' => '',
+    ],
+    'billing_frequency' => [
+        'Weekly' => 'weekly',
+        'Fortnightly' => 'fortnightly',
+        'Monthly' => 'weekly',
+        'Annual' => '',
+    ],
+    'loan_purpose' => [
+        'Debt Consolidation' => 'DebtConsolidation',
+        'Education' => 'Educational Expenses',
+        'Funeral Expenses' => 'Funeral Expenses',
+        'Furniture and Appliances' => 'Household Furnishings',
+        'Home Improvements' => 'Home Improvements',
+        'Medical Expenses' => 'Medical Expenses',
+        'Motor or Leisure Vehicle' => 'Other Vehicle Purchase',
+        'Other' => 'Other',
+        'Solar Energy' => 'Other',
+        'Tax Debt' => 'Other',
+        'Travel Vehicle' => 'Travel',
+        'Repairs' => 'Other',
+        'Wedding' => 'Wedding Expenses'
+    ],
+    'state' => [
+        'New South Wales' => 'NSW',
+        'Queensland' => 'QLD',
+        'Victoria' => 'VIC',
+        'Tasmania' => 'TAS',
+        'Western Australia' => 'WA',
+        'South Australia' => 'SA',
+        'New Zealand' => 'NZ',
+        'Northern Territory' => 'NT',
+        'Australian Capital Territory' => 'ACT',
+    ]
+
+];

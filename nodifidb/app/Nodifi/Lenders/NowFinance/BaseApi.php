@@ -3,11 +3,13 @@
 namespace App\Nodifi\Lenders\NowFinance;
 
 use App\Http\Helpers\Tests\CommonHelpers; 
+use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
 use GuzzleHttp\Client;
+use Str;
 
 
 abstract class BaseApi
@@ -15,7 +17,7 @@ abstract class BaseApi
     use NowFinanceTraits;
     protected $name = 'now-finance';
     protected $logo = 'lender-logo-nowfinance';
-    private $application;
+    private $application,$url,$request;
     
     protected $quoteResponse = [
         'name' => 'NowFinance',
@@ -38,6 +40,10 @@ abstract class BaseApi
     public function __construct($application)
     {
         $this->application = $application;
+        
+        //* Load all the enums
+        $lenderName = ucfirst(Str::camel($this->name));
+        $this->enums = LenderHelpers::getEnumValues($lenderName);
     }
     
     protected function data() {
@@ -50,32 +56,12 @@ abstract class BaseApi
         return $this->runLender();
     }
     
-    protected function preparePayload(){
+    protected function setRequest($endpoint,$payload){
         
-        $loan = $this->application->loan;
-        $person = $this->application->primaryApplicant();
-        
-        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
-        $originationFee = min($loan->requested_broker_fee,$orginationFeeCriteria);
-        $loanAmount = $loan->lead_loan_amount + $loan->requested_broker_fee;
-        
-        return [
-            'score' => $person->comprehensive_credit_score,
-            'loan_amount' => $loanAmount,
-            'term_in_months' => $loan->quoted_term_months,
-            'billing_frequency' => 'weekly',
-            'origination_fee' => $originationFee
-        ];
-    }
-    
-    protected function callAPI($payload){
-        
-        $client = new Client();
-        
-        $url    = config('services.'.$this->name.'.get-customer-rate.url');
+        $url = config('services.'.$this->name.'.api-url');
         $tokenKey = config('services.'.$this->name.'.token-key');
         
-        $request = [
+        $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
@@ -84,9 +70,17 @@ abstract class BaseApi
             'body' => json_encode($payload),
         ];
         
+        $this->url = $url."/".$endpoint;
+        
+    }
+    
+    protected function post($payload){
+        
+        $client = new Client();
+        
         try
 		{
-	        $response = $client->request('POST', $url, $request);
+	        $response = $client->request('POST', $this->url, $this->request);
             $response = $response->getBody()->getContents();
 		}
 		catch(\Exception $exception)

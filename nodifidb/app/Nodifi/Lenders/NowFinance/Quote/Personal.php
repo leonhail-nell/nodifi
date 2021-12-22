@@ -11,12 +11,14 @@ class Personal extends BaseApi
     {
         $application = $this->data();
         
-        $payload = $this->preparePayload();
+        $payload = $this->preparePayload($application);
         $validate = $this->getValidation($payload);
         
         if (!$validate->fails()) {
             
-            $results = $this->callAPI($payload);
+            $endpoint  = config('services.'.$this->name.'.get-customer-rate.url');
+            $this->setRequest($endpoint,$payload);
+            $results = $this->post($payload);
             
             if(!isset($results['code'])){
                 $this->formatResponse($results, $application);
@@ -35,6 +37,24 @@ class Personal extends BaseApi
         }
         
         return $this->quoteResponse;
+    }
+    
+    private function preparePayload($application){
+        
+        $loan = $application->loan;
+        $person = $application->primaryApplicant();
+        
+        $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
+        $originationFee = min($loan->requested_broker_fee,$orginationFeeCriteria);
+        $loanAmount = $loan->lead_loan_amount + $loan->requested_broker_fee;
+        
+        return [
+            'score' => $person->comprehensive_credit_score,
+            'loan_amount' => $loanAmount,
+            'term_in_months' => $loan->quoted_term_months,
+            'billing_frequency' => 'weekly',
+            'origination_fee' => $originationFee
+        ];
     }
     
     private function formatResponse($response, $application){
