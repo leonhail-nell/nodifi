@@ -24,7 +24,7 @@ class Personal extends BaseApi
 
     const LENDER_PREFIX = 'aux_now_finance_';
     
-    private $application, $income, $loan, $primaryApplicant;
+    private $application, $income, $loan, $primaryApplicant, $occupancies, $liabilities, $incomes, $expenses;
     
     protected function runLender()
     {
@@ -32,8 +32,12 @@ class Personal extends BaseApi
         $this->application = $this->data();
         $this->loan = $this->application->loan;
         $this->primaryApplicant = $this->application->primaryApplicant();
+        $this->occupancies = $this->primaryApplicant->occupancies()->get()->sortByDesc('start_date');
         $this->curr_occupancy = $this->getCurrentOccupancy($this->primaryApplicant->occupancies()->get());
         $this->curr_income = $this->getCurrentIncome($this->primaryApplicant->incomes()->get());
+        $this->liabilities = $this->primaryApplicant->liabilities()->get();
+        $this->incomes = $this->primaryApplicant->incomes()->get();
+        $this->expenses = $this->application->expenses()->get();
         
         $lenderSubs = $this->application->lenderSubs;
         $lenderSub = $lenderSubs->where('name', self::LENDER_NAME)->first();
@@ -56,8 +60,6 @@ class Personal extends BaseApi
     protected function postSubmitApp()
     {
         list($customerId,$hash) = $this->postAccessSeeker();
-        
-        dd($customerId,$hash);
         
         $endpoint  = config('services.'.$this->name.'.submit-app.url');
         $submitAppPayload = $this->prepareSubmitAppPayload($customerId,$hash);
@@ -95,10 +97,11 @@ class Personal extends BaseApi
     protected function prepareAccessSeekerPayload()
     {
         
-        $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason);
-        // $addresses = $this->getAddresses();
+        $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $this->liabilities);
+        $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($this->liabilities) : [];
+        $addresses = $this->getAddresses($this->occupancies, $this->enums);
         
-        return [
+        return array_merge($debtsDetails, $addresses, [
             "loan_purpose" => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
             "loan_amount" => $this->loan->lead_loan_amount,
             "term_in_months" => $this->loan->quoted_term_months,
@@ -115,25 +118,6 @@ class Personal extends BaseApi
             "mobile_phone" => $this->primaryApplicant->mobile_phone,
             "email" => $this->primaryApplicant->email,
             
-            "address" => "13, 12 testaddress ST 3112 asdfa VIC austrlia",
-            "current_unit_number" => "13",
-            "current_street_number" => "12",
-            "current_street_name" => "testaddress",
-            "current_street_type" => "ST",
-            "current_postcode" => "3112",
-            "current_suburb" => "asdfa",
-            "current_state" => "VIC",
-            "current_country" => "austrlia",
-            "length_residence" => "100",
-            "previous_unit_number" => "",
-            "previous_street_number" => "",
-            "previous_street_name" => "",
-            "previous_street_type" => "",
-            "previous_postcode" => "",
-            "previous_suburb" => "",
-            "previous_country" => "",
-            "previous_address" => "",
-            
             "residential_status" => $this->enums['residential_status'][$this->curr_occupancy->residential_situation],
             "marital_status" => $this->enums['marital_status'][$this->primaryApplicant->marital_status],
             "dependents" => $this->primaryApplicant->number_of_dependants,
@@ -147,42 +131,29 @@ class Personal extends BaseApi
             
             "access_seeker_authorisation" => true,
             "secured_application" => "0"
-        ];
+        ]);
     }
     
     protected function prepareSubmitAppPayload($customerId,$hash)
     {
-        return [
+        
+        $currDurationMonths = $this->getDurationMonths($this->incomes,'current');
+        $prevDurationMonths = $this->getDurationMonths($this->incomes,'previous');
+        $employmentStatus = $this->enums['employment_status'][$this->curr_income->employment_job_status];
+        $incomeFrequency = $this->enums['employment_status'][$this->curr_income->employment_job_status];
+        
+        $employerIncomeDetails = $this->getEmployerIncomeDetails($this->incomes,$this->enums);
+        $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses);
+        
+        // dd($livingExpensesDetails);
+        
+        return array_merge($employerIncomeDetails,$livingExpensesDetails,[
             "customer_id"=> "$customerId",
             "hash"=> "$hash",
 
-            "duration_months"=> "20",
-            "job_description"=> "EmployerRole",
-            "employer_name"=> "EmployerName",
-            "employer_primary_contact_phone_number"=> "0404111111",
-            "employer_australian_business_number"=> "11223491505",
-            "other_employment_description"=> "Not Gainfully Employed",
-            "previous_employment_status"=> "self_employed",
-            "previous_other_employment_description"=> "",
-            "previous_job_description"=> "",
-            "previous_employer_name"=> "",
-            "previous_employer_primary_contact_phone_number"=> "",
-            "previous_employer_australian_business_number"=> "",
-            "previous_duration_months"=> "",
+            "duration_months"=> $currDurationMonths,
+            "previous_duration_months"=> $prevDurationMonths,
             
-            "income_after_tax"=> 4300,
-            "income_frequency"=> "weekly",
-            "other_income_after_tax"=> 0,
-            "other_income_frequency"=> "",
-            "other_income_description"=> "",
-            "annual_bonus"=> 0,
-            "sales_incentive_commission"=> 0,
-
-            "general_wellbeing"=> 1,
-            "residence_cost"=> 1,
-            "transport_insurance"=> 1,
-            "other_living_expenses"=> 1,
-
             "monthly_rental_repayments"=> 1231,
             "mortgage_repayment_periodic_amount"=> "0",
 
@@ -200,8 +171,8 @@ class Personal extends BaseApi
 
             "partner_employed"=> 0,
             "accommodations_payed_by_partner"=> 0,
-            "living_expenses_payed_by_partner"=> 1200
-        ];
+            "living_expenses_payed_by_partner"=> 0
+        ]);
     }
 
 

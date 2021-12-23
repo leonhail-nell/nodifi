@@ -73,7 +73,7 @@ return [
         'Annual' => '',
     ],
     'loan_purpose' => [
-        'Debt Consolidation' => 'DebtConsolidation',
+        'Debt Consolidation' => 'Debt Consolidation',
         'Education' => 'Educational Expenses',
         'Funeral Expenses' => 'Funeral Expenses',
         'Furniture and Appliances' => 'Household Furnishings',
@@ -97,6 +97,7 @@ return [
         'New Zealand' => 'NZ',
         'Northern Territory' => 'NT',
         'Australian Capital Territory' => 'ACT',
-    ]
+    ],
+    'street' => ["ALLEY","ALLY","APPROACH","APP","ARCADE","ARC","AVENUE","AVE","BOULEVARD","BVD","BLVD","BROW","BYPASS","BYPA","CAUSEWAY","CWAY","CIRCUIT","CCT","CIRCUS","CIRC","CLOSE","CL","COPSE","CPSE","CORNER","CNR","COVE","COURT","CT","CRESCENT","CRES","DRIVE","DR","ELBOW","ELB","END","ESPLANADE","ESP","FLAT","FREEWAY","FWAY","FRONTAGE","FRNT","GARDENS","GDNS","GLADE","GLD","GLEN","GREEN","GRN","GROVE","GR","HEIGHTS","HTS","HIGHWAY","HWY","LANE","LN","LINK","LOOP","MALL","MEWS","PACKET","PCKT","PARADE","PDE","PARK","PARKWAY","PKWY","PLACE","PL","PROMENADE","PROM","RESERVE","RES","RIDGE","RDGE","RISE","ROAD","RD","ROW","SQUARE","SQ","STREET","ST","STRIP","STRP","TARN","TERRACE","TCE","THOROUGHFARE","TFRE","TRACK","TRAC","TRUNKWAY","TWAY","VIEW","VISTA","VSTA","WALK","WAY","WALKWAY","WWAY","YARD"]
 
 ];
