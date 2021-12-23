@@ -3,6 +3,7 @@
 namespace App\Http\Helpers;
 
 use Carbon\Carbon;
+use Str;
 
 class DataHelpers
 {
@@ -11,28 +12,35 @@ class DataHelpers
         return mb_strimwidth($string, 0, $maxLength, "...");
     }
 
-    public static function sanitizeKeys(array $array)
+    public static function sanitizeKeys(array $array, string $case='kebab')
     {
         $keys = array();
 
         foreach ($array as $key => $value) {
 
-            if(is_string($key)){
+            switch($case){
+                case "camel":
+                    $key = Str::camel($key);
+                break;
+                default: //Kebab Case
+                    if(is_string($key)){
 
-                $key = (strpos($key, ' ') !== false || strpos($key, '_') !== false) ? strtolower($key) : $key;
-
-                $newKey = str_replace('_', ' ', $key);
-                $newKey = str_replace(' ', '', ucwords($newKey));
-                $newKey = self::fromCamelCase($newKey);
-
-                $key = $newKey;
-
+                        $key = (strpos($key, ' ') !== false || strpos($key, '_') !== false) ? strtolower($key) : $key;
+        
+                        $newKey = str_replace('_', ' ', $key);
+                        $newKey = str_replace(' ', '', ucwords($newKey));
+                        $newKey = self::fromCamelCase($newKey);
+        
+                        $key = $newKey;
+        
+                    }
+                break;  
             }
-
+            
             $keys[$key] = $value;
 
             if (is_array($value)) {
-                $keys[$key] = self::sanitizeKeys($value);
+                $keys[$key] = self::sanitizeKeys($value, $case);
             }
         }
 
@@ -240,5 +248,103 @@ class DataHelpers
         
         return $data;
     }
+
+    /**
+     * 
+     * flattenToEndNodeArrays
+     * 
+     * Originally created for use in the ApiDocsController
+     * Takes a multi-dimensional array (of up to 3 levels deep) e.g...
+     * 
+     * 'a' => [
+     *    'b' => [
+     *       'c' => [
+     *          'd' => [
+     *               'dog',
+     *               'cat',
+     *               'mouse'
+     *          ],
+     *          'e' => [
+     *               'eagle',
+     *               'falcon',
+     *               'hawk'
+     *          ],
+     *       ]
+     *    ],
+     *    'f' => [
+     *       'g' => [
+     *            'cow',
+     *            'pig',
+     *            'sheep'
+     *       ]
+     *    ]
+     * ]
+     * 
+     * ... and flattens it to it's lowest depths, using the $glue param to build the array keys e.g. using '.' as the glue ...
+     * 
+     * 
+     * 'a' => [
+     *    'b.c.d' => [
+     *         'dog',
+     *         'cat',
+     *         'mouse'
+     *    ],
+     *    'b.c.e' => [
+     *         'eagle',
+     *         'falcon',
+     *         'hawk'
+     *    ],
+     *    'f.g' => [
+     *      'cow',
+     *      'pig',
+     *      'sheep'
+     *    ]
+     * ]
+     * 
+     */
+
+    public static function flattenToEndNodeArrays($array, $glue) {
+		
+		$return = [];
+
+		foreach($array as $key => $value) {
+
+			$returnKey = $key;
+
+			if (self::arrayIsAssociative($array[$key])) {
+
+				foreach($array[$key] as $key2 => $value2) {
+
+					if (self::arrayIsAssociative($array[$key][$key2])) {
+
+						foreach($array[$key][$key2] as $key3 => $value3) {
+
+							$return[$key.$glue.$key2.$glue.$key3] = $array[$key][$key2][$key3];
+		
+						}
+
+					} else {
+
+						$return[$key.$glue.$key2] = $array[$key][$key2];
+					}
+				}
+
+
+			} else {
+
+				 $return[$key] = $array[$key];
+
+			}
+
+		}
+		return $return;
+
+	}
+
+	public static function arrayIsAssociative(array $arr)
+	{
+		if (array() === $arr) return false;
+		return array_keys($arr) !== range(0, count($arr) - 1);
+	}
 
 }

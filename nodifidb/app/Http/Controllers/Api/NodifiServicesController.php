@@ -23,6 +23,8 @@ class NodifiServicesController extends Controller
         'AppCloneService',
         'MakeFileService',
         'CalculateService',
+        'SalesforceAccountProvisionService',
+        'LenderSubmitService',
     ];
 
     public function run(Request $request, $serviceName)

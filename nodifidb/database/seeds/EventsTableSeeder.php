@@ -105,6 +105,30 @@ class EventsTableSeeder extends Seeder
             [
                 'id'   => 17,
                 'name' => 'run.quote',
+            ],
+            [
+                'id'   => 18,
+                'name' => $this->resource('applications')::EVENTS['updated'],
+            ],
+            [
+                'id'   => 19,
+                'name' => $this->resource('groups')::EVENTS['created'],
+            ],
+            [
+                'id'   => 20,
+                'name' => $this->resource('groups')::EVENTS['updated'],
+            ],
+            [
+                'id'   => 21,
+                'name' => $this->resource('groups')::EVENTS['deleted'],
+            ],
+            [
+                'id'   => 22,
+                'name' => 'users.registered',
+            ],
+            [
+                'id'   => 23,
+                'name' => $this->resource('commitments')::EVENTS['created']
             ]
         );
     }

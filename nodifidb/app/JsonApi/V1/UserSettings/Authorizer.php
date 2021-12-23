@@ -11,44 +11,12 @@ class Authorizer extends BaseAuthorizer
 
     // note: overwrite functions here if necessary
 
-    protected function hasRecordPermission($userSetting, $action, $resource)
+    protected function hasRecordPermission($record, $action, $resource)
     {
-        if ($this->checkPermissions($action, $resource, 'all')) return $this->accessible();
+        if (parent::hasRecordPermission($record, $action, $resource)) return $this->accessible();
 
-        if ($this->checkPermissions($action, $resource, 'organisation')) {
+        $accessibleRecords = Resources::getClass('user-settings')::allAccessible($this->authUser);
 
-            if ( is_a($userSetting->owner, Resources::getClass('users')) ) {
-
-                $user = $userSetting->owner;
-
-                $org = $user->organisation;
-
-                if ( $org && $org->id == $this->authUser->organisation->id ) return $this->accessible();
-            }
-        }
-
-        if ($this->checkPermissions($action, $resource, 'group')) {
-
-            if ( is_a($userSetting->owner, Resources::getClass('users')) ) {
-
-                $user = $userSetting->owner;
-
-                $groups = $user->groups->isNotEmpty() ? $user->groups->pluck('id')->toArray() : null;
-
-                if ( $groups && $this->authUser->groups->whereIn('id', $groups)->isNotEmpty() ) return $this->accessible();
-            }
-        }
-
-        if ($this->checkPermissions($action, $resource, 'own')) {
-
-            if ( is_a($userSetting->owner, Resources::getClass('users')) ) {
-
-                $user = $userSetting->owner;
-
-                if ( $user->id == $this->authUser->id ) return $this->accessible();
-            }
-        }
-
-        return false;
+        return $accessibleRecords->where('id', $record->id)->isNotEmpty() ? $this->accessible() : false;
     }
 }

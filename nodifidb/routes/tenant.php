@@ -17,8 +17,8 @@ Route::group(['prefix' => 'test'], function () {
 	Route::get('/examples', 'Test\ExamplesTestController@index');
 	Route::get('/dave', 'Test\DaveTestController@index');
 	Route::get('/validation', 'Test\ValidationTestController@index');
+	Route::get('/move-expired-files', 'Test\MoveFileTestController@index');
 	Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
-	Route::get('/jobs/move-expired-files', 'Test\JobsTestController@index');
 	Route::get('/jobs/salesforce-flow-completed/{flow}/{app_id}', 'Test\JobsTestController@salesforceFlowCompleted');
 	Route::get('/salesforce-fetch-broker-data/{broker_id}', 'Test\SalesforceFetchBrokerDataTestController@index');
 	

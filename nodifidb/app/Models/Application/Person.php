@@ -34,7 +34,8 @@ class Person extends Model
         'passport_expiry',
         'gender',
         'credit_status',
-        'visa'
+        'visa',
+        'comprehensive_credit_score'
     ];
 
     /**
@@ -112,7 +113,9 @@ class Person extends Model
             // 'parentBusinesses' => 'parent-businesses',
             // 'parentLoans'      => 'parent-loans',
             'kind'             => null,
-            'parentParts'  => 'parent-parts',
+            'parentParts'      => 'parent-parts',
+            'auxPeople'        => 'aux-people',
+            'commitments'      => null
         ];
     }
 
@@ -211,6 +214,16 @@ class Person extends Model
     public function parentParts()
     {
         return $this->morphMany('App\Models\Application\Part', 'child_partable');
+    }
+
+    public function auxPeople()
+    {
+        return $this->hasMany('App\Models\Application\Auxiliary\Plenti\Person');
+    }
+
+    public function commitments()
+    {
+         return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
     }
 
     public static function foreignKeyName()

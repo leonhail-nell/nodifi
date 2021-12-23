@@ -612,7 +612,11 @@ return [
         'Own Outright',
         'Renter - Agent',
         'Renter - Private'
-    ],    
+    ],
+    'occupancy_situations' => [ 
+        'Current',
+        'Previous'
+    ],
     'application_types' => [
         'Consumer - Individual',
         'Consumer - Individual - Non Borrowing Spouse',
@@ -635,10 +639,12 @@ return [
         'Pre-Approval',
         'Credit Check',
         'Tick n Flick',
-        'Scenario'
+        'Scenario',
+        'Price My Car'
     ],
     'loan_products' => [
         'Consumer Asset',
+        'Consumer Unsecured',
         'Commercial Asset'
     ],
     'preferred_loan_terms' => [
@@ -692,10 +698,10 @@ return [
         'Solar Equipment'
     ],
 */
-    
-    // these are the same values as the commented out sub_asset_types, but they have been organised under their respective asset types. 
-    // This was altered to support the quote service page which needs to define the conditional logic around assets and sub-assets 
-    
+
+    // these are the same values as the commented out sub_asset_types, but they have been organised under their respective asset types.
+    // This was altered to support the quote service page which needs to define the conditional logic around assets and sub-assets
+
     'heavy_vehicle_sub_asset_types' => [
         'Bus',
         'Crane',
@@ -731,5 +737,93 @@ return [
         'Motorbike (Road Registered)',
         'Motorhome',
 	],
+    'group_types' => [
+        'Organisation',
+        'Business Group',
+        'Site',
+    ],
+    'tmd_client_recommendation_reasons' => [
+        'Client Best Interest',
+        'Client Requested',
+        'Other'
+    ],
+    'lenders' => [
+        'plenti' => [
+            'residency' => [
+                'auNzCitizen',
+                'auPermanentResident',
+                'onVisa'
+            ],
+            'industry'  => [
+                'Agribusiness',
+                'AssetWealthManagement',
+                'BankingAndCapitalMarkets',
+                'ConstructionTransportation',
+                'Defence',
+                'Education',
+                'EnergyOilGas',
+                'EntertainmentMedia',
+                'FinancialServices',
+                'Government',
+                'Healthcare',
+                'Infrastructure',
+                'Insurance',
+                'Mining',
+                'PowerUtilities',
+                'RealEstate',
+                'RetailConsumer',
+                'Superannuation',
+                'Technology',
+                'Other Industry',
+            ],
+            'occupation' => [
+                'AccountantFinancialAnalyst',
+                'Administrator',
+                'CabinCrew',
+                'CeoChairman',
+                'Chef',
+                'Clergy',
+                'ContractorConsultant',
+                'DefenceWorker',
+                'Diplomat',
+                'Driver',
+                'Engineer',
+                'FactoryWorker',
+                'GovernmentOfficial',
+                'HousePerson',
+                'Journalist',
+                'Labourer',
+                'LegalProfessional',
+                'Manager',
+                'ManagingDirector',
+                'MusicianActor',
+                'Nurse',
+                'OfficeWorker',
+                'Pensioner',
+                'Pilot',
+                'PoliceLawEnforcement',
+                'Professional',
+                'Sales',
+                'Scientist',
+                'SelfEmployed',
+                'SelfFundedRetiree',
+                'ServiceWorker',
+                'SystemsAnalystProgrammer',
+                'TeacherEducator',
+                'TeamLeaderSupervisor',
+                'Other Occupation',
+            ],
+            'customer_reason' => [
+                "LowerMonthlyPayment",
+                "PlannedUpgradeOfVehicle",
+                "Other"
+            ],
+            'customer_paid_method_when_loan_due' => [
+                "TradeIn",
+                "Cash",
+                "Refinance"
+            ],
+        ]
+    ],
 
 ];

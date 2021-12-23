@@ -10,6 +10,9 @@ class ClientSeeder extends PassportClientSeeder
     {
         return [
         	'motorscout',
+        	'cybercx-1',
+        	'cybercx-2',
+            'dealercell',
         ];
     }
 }

@@ -7,6 +7,8 @@ use Carbon\Carbon;
 use App\Models\Application\Kind;
 use App\Models\Application\Application;
 use App\Http\Helpers\DataHelpers;
+use App\Http\Helpers\Tests\CommonHelpers;
+use Str;
 
 class ProxyHelpers
 {
@@ -58,6 +60,8 @@ class ProxyHelpers
                         }
                     }
                     
+                    $inputs['vehicle_year'] = ($inputs['vehicle_year']) ?? 0;
+                    
                     $inputs['use_defaults'] = "No";
                     
                     return $inputs;
@@ -74,6 +78,7 @@ class ProxyHelpers
                     ];
 
                     return $inputs;
+                break;
 
                 case "abn-lookups":
 
@@ -109,9 +114,18 @@ class ProxyHelpers
                         ];
                     }
 
+                    return $inputs;
+                break;
+                
+                case "salesforce-account-provision":
 
+                    $payload = $payloadData['attributes']['input'];
+                    
+                    $inputs = DataHelpers::sanitizeKeys($payload, 'camel');
 
                     return $inputs;
+                break;
+                
                 default:
                     return null;
                 break;
@@ -270,6 +284,17 @@ class ProxyHelpers
                     }
 
                 break;
+                
+                case "lead_loan_amount":
+                   
+                    if(empty($value)){
+                        $purchases = $resource->application->purchases()->get();
+                        $value = self::getSumOfPurchases($purchases);
+                    } else {
+                        $value = $value;
+                    }
+                    
+                break;
 
                 default:
                     $value = $value;
@@ -312,8 +337,9 @@ class ProxyHelpers
 
 
     public static function getKindName($resource,$is_parent)
-    {
+    {   
         $children = Kind::find($resource->kind->id)->children()->pluck('id');
+        
         $parentKind = Kind::find($resource->kind->parent_kind_id);
         $childKind = null;
 
@@ -474,10 +500,12 @@ class ProxyHelpers
 
     public static function getLoanProduct($loans)
     {
-        if (in_array($loans->kind->name,['Individual'])) {
+        if ($loans->kind->name == 'Individual' && $loans->personal_loan_reason != null) {
+           return 'Consumer Unsecured';
+        }elseif ($loans->kind->name == 'Individual'){
            return 'Consumer Asset';
-        }else{
-           return 'Commercial Asset';
+        } else {
+            return 'Commercial Asset';
         }
     }
 

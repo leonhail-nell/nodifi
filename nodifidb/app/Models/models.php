@@ -14,6 +14,7 @@ $resources = [
         'roles'       => ['Role', null, '15'],
         'users'       => ['User', null, '16'],
         'permissions' => ['Permission', null, '17'],
+        // 'user-preferences' => ['UserPreference', null, null],
     ],
     'App\Models\Application' => [
         'addresses'          => ['Address'         ,  null, '8'],
@@ -41,7 +42,6 @@ $resources = [
         'validations'        => ['Validation'      ,  null, '24'],
         'validation-rules'   => ['ValidationRule'  ,  'validation_rules', '25'],
         'visas'              => ['Visa'            ,  null, '26'],
-        'events'             => ['Event'           ,  null, '50'],
         'subs'               => ['Sub'             ,  null, '37'],
         'bids'               => ['Bid'             ,  null, '38'],
         'bid-lenders'        => ['BidLender'       ,  'bid_lenders', '39'],
@@ -53,8 +53,21 @@ $resources = [
         'mappings'           => ['Mapping'         ,  null, '46'],
         'mapping-results'    => ['MappingResult'   ,  null, '48'],
         'file-notes'         => ['FileNote'        ,  null, '49'],
+        'events'             => ['Event'           ,  null, '50'],
         'event-logs'         => ['EventLog'        ,  null, '51'],
+        'lender-subs'        => ['LenderSub' ,  null, '55'],
+        'terms'              => ['Term'            ,  null, '56'],
+        'term-groups'        => ['TermGroup'       ,  null, '57'],
+        'commitments'        => ['Commitment'      ,  null, '58']
+
     ],
+    
+    'App\Models\Application\Auxiliary\Plenti' => [
+        'aux-plenti-people'  => ['Person' ,  null, '52'],
+        'aux-plenti-loans'   => ['Loan'   ,  null, '53'],
+        'aux-plenti-incomes' => ['Income' ,  null, '54']
+    ],
+    
     'App\Models\Flex' => [
         'blocks'        => ['Block'       , null, '27'],
         'components'    => ['Component'   , null, '28'],

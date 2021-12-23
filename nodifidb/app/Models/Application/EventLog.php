@@ -11,6 +11,7 @@ class EventLog extends Model
     protected $fillable = [
         'client_id',
         'user_id',
+        'group_id',
         'application_id',
         'flow_id',
         'event_id',
@@ -25,6 +26,7 @@ class EventLog extends Model
         'id'             => 'integer',
         'client_id'      => 'integer',
         'user_id'        => 'integer',
+        'group_id'       => 'integer',
         'application_id' => 'integer',
         'flow_id'        => 'integer',
         'event_id'       => 'integer',

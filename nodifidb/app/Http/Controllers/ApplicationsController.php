@@ -6,6 +6,7 @@ use App\Http\Controllers\JsonApiController;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\GenerateBidPdfService;
+use App\Nodifi\Services\LenderSubmitService;
 use App\Nodifi\Services\QuoteService;
 use App\Nodifi\Services\MappingService;
 use App\Nodifi\Services\SetupAppFlowService;
@@ -35,6 +36,10 @@ class ApplicationsController extends JsonApiController
                 'resource' => 'applications',
                 'record'   => $application,
             ]),
+            new LenderSubmitService([
+                'resource' => 'applications',
+                'record'   => $application,
+            ])
         ]);
     }
 }

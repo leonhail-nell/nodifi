@@ -10,6 +10,7 @@ use App\Nodifi\Services\MeService;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Events\User\Registered;
 
 class Adapter extends BaseAdapter
 {
@@ -36,13 +37,13 @@ class Adapter extends BaseAdapter
             $user->password = Hash::make($resource['password']);
         }
 
-        $relationships = $resource->getRelations()->toArray();
+        // $relationships = $resource->getRelations()->toArray();
 
-        $this->checkRoles($relationships['roles'] ?? null);
+        // $this->checkRoles($relationships['roles'] ?? null);
     }
 
     protected function created($user, $resource) {
-        event(new \App\Events\User\Registered($user));
+        event(new Registered($user));
     }
 
     protected function updating($user, ResourceObject $resource)
@@ -51,9 +52,9 @@ class Adapter extends BaseAdapter
             $user->password = Hash::make($resource['password']);
         }
 
-        $relationships = $resource->getRelations()->toArray();
+        // $relationships = $resource->getRelations()->toArray();
 
-        $this->checkRoles($relationships['roles'] ?? null);
+        // $this->checkRoles($relationships['roles'] ?? null);
     }
 
     protected function updated(User $user, $resource)
@@ -113,11 +114,6 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function organisation()
-    {
-        return $this->belongsTo();
-    }
-
     protected function userSetting()
     {
         return $this->hasOne();
@@ -127,6 +123,23 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+    protected function committedCommitments()
+    {
+        return $this->hasMany();
+    }
+
+    protected function committerCommitments()
+    {
+        return $this->hasMany();
+    }
+
+/*
+    protected function preference()
+    {
+        return $this->hasOne();
+    }
+*/
 
     protected function eventLogs()
     {

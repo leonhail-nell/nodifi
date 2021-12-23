@@ -42,6 +42,24 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-aux-plenti-incomes',
+				'plural'         => "aux-plenti-incomes",
+				'singular'       => "aux-plenti-income",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-aux-plenti-loans',
+				'plural'         => "aux-plenti-loans",
+				'singular'       => "aux-plenti-loan",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
+				'page'           => 'resource-aux-plenti-people',
+				'plural'         => "aux-plenti-people",
+				'singular'       => "aux-plenti-person",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-bids',
 				'plural'         => "bids",
 				'singular'       => "bid",
@@ -64,6 +82,12 @@ return [
 				'plural'         => "calculations",
 				'singular'       => "calculation",
 				'build-examples' => ['get-all', 'get-one'],
+			],
+			[
+				'page'           => 'resource-commitments',
+				'plural'         => "commitments",
+				'singular'       => "commitment",
+				'build-examples' => ['post', 'get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-events',
@@ -174,6 +198,18 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-terms',
+				'plural'         => "terms",
+				'singular'       => "term",
+				'build-examples' => ['get-all', 'get-one']
+			],
+			[
+				'page'           => 'resource-term-groups',
+				'plural'         => "term-groups",
+				'singular'       => "term-group",
+				'build-examples' => ['get-all', 'get-one']
+			],
+			[
 				'page'           => 'resource-themes',
 				'plural'         => 'themes',
 				'singular'       => 'theme',
@@ -202,7 +238,7 @@ return [
 				'plural'         => "file-notes",
 				'singular'       => "file-note",
 				'build-examples' => ['post', 'get-all', 'get-one']
-			],
+			]
 		],
 
 		'menu' => [
@@ -290,6 +326,10 @@ return [
 						'url'   => "resource-calculations"
 					],
 					[
+						'label' => "Commitments",
+						'url'   => "resource-commitments"
+					],
+					[
 						'label' => "Events",
 						'url'   => "resource-events"
 					],
@@ -358,6 +398,14 @@ return [
 						'url'   => "resource-subs"
 					],
 					[
+						'label' => "Terms",
+						'url'   => "resource-terms"
+					],
+					[
+						'label' => "Term Groups",
+						'url'   => "resource-term-groups"
+					],
+					[
 						'label' => "Themes",
 						'url'   => "resource-themes"
 					],
@@ -376,6 +424,33 @@ return [
 				]
 			],
 
+			// Aux Resources
+
+			[
+				'heading' => "Aux Resources",
+				'items'   => [
+					[
+						'heading' => "Plenti",
+						'items'	  => [
+							[
+								'label' => "Aux Plenti Incomes",
+								'url'   => "resource-aux-plenti-incomes"
+							],
+							[
+								'label' => "Aux Plenti Loans",
+								'url'   => "resource-aux-plenti-loans"
+							],
+							[
+								'label' => "Aux Plenti People",
+								'url'   => "resource-aux-plenti-people"
+							],
+						]
+					],
+
+				],
+
+			],
+			
 			// Modifiers
 
 			[
@@ -484,6 +559,25 @@ return [
 				'financial_institution' => 'financial_institutions',
 			],
 
+			'Aux Plenti Incomes' => [
+				'industry' => 'lenders.plenti.industry',
+				'occupation' => 'lenders.plenti.occupation',
+			],
+
+			'Aux Plenti Loans' => [
+				'customer_reason' => 'lenders.plenti.customer_reason',
+				'customer_paid_method_when_loan_due' => 'lenders.plenti.customer_paid_method_when_loan_due',
+			],
+
+			'Aux Plenti People' => [
+				'residency'   => 'lenders.plenti.residency',
+			],
+
+			'Bids' => [
+				'tmd_client_fit' => 'boolean',
+				'tmd_client_recommendation_reason' => 'tmd_client_recommendation_reasons'
+			],
+
 			'Calculations' => [
 				'application_type' => 'application_types',
 			],
@@ -535,7 +629,8 @@ return [
 
 			'Occupancies' => [
 				'residential_situation'        => 'residential_situations',
-				'residential_category'		   => 'residential_categories'
+				'residential_category'		   => 'residential_categories',
+				'occupancy_situation'		   => 'occupancy_situations'
 			],
 
 			'People' => [
@@ -557,6 +652,20 @@ return [
 			'References' => [
 				'relationship' => 'relationships',
 			],
+			
+			'Quote Settings' => [
+				'loan_product' 						  => 'loan_products',
+				'term_requested'  					  => 'preferred_loan_terms',
+				'payment_terms' 				   	  => 'payment_terms',
+				'residential_status' 				  => 'residential_situations',
+				'employment_type' 					  => 'employment_job_statuses',
+				'credit_history'					  => 'credit_statuses',
+				'business_income_verification_method' => 'income_verification_methods',
+				'asset_type' 						  => 'asset_types',
+				'sub_asset_type' 					  => 'sub_asset_types',
+				'vendor_type' 						  => 'sale_types',
+				'vehicle_condition' 				  => 'conditions'
+			],
 		],
 
 		'services-fields' => [
@@ -574,5 +683,21 @@ return [
 				'vehicle_condition' 				  => 'conditions'
 			]
 		]
+	],
+
+	'guarded-attributes' => [
+
+		/*
+		'resource' => [
+			'action' => [
+				['attributes'], // or table fields/columns
+				['except_levels'], // guarded except for users with these permission levels (e.g. all, group, etc.)
+			],
+		],
+		*/
+
+		'user-settings' => [
+			'update' => [ ['b2b'], [] ],
+		],
 	],
 ];

@@ -4,7 +4,6 @@ namespace Database\Seeds\Tenant\Pls\Seeders;
 
 use Database\Seeds\Tenant\UserSeeder;
 use App\Http\Helpers\TenantUserHelpers;
-use App\Models\Application\Organisation;
 
 class UsersTableSeeder extends UserSeeder
 {
@@ -36,7 +35,6 @@ class UsersTableSeeder extends UserSeeder
 				// dave
 
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username' 			=> 'admin',
 					'email'    			=> 'dave.longbottom@positivegroup.com.au',
@@ -63,7 +61,6 @@ class UsersTableSeeder extends UserSeeder
 				// jitterbit admin user
 
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username' 			=> 'jitterbit',
 					'email'    			=> 'jitterbit.user1@nodifi.com.au',
@@ -78,7 +75,6 @@ class UsersTableSeeder extends UserSeeder
 				// salesforce admin user
 
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username' 			=> 'salesforce',
 					'email'    			=> 'salesforce.user1@nodifi.com.au',
@@ -93,7 +89,6 @@ class UsersTableSeeder extends UserSeeder
 				// test users to test user roles and permissions
 
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username'          => 'admin',
 					'email'             => 'admin@user.com',
@@ -105,7 +100,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_app_manager',
 					'email'    			=> 'app_manager@tenant.com',
@@ -117,7 +111,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_app_viewer',
 					'email'    			=> 'app_viewer@tenant.com',
@@ -129,7 +122,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username' 			=> 'tenant_user_manager',
 					'email'    			=> 'user_manager@tenant.com',
@@ -141,19 +133,6 @@ class UsersTableSeeder extends UserSeeder
 					]
 				],
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
-					'active'			=> '1',
-					'username' 			=> 'org_user_manager',
-					'email'    			=> 'user_manager@org.com',
-					'password' 			=> 'omhpUBsPk6@T',
-					'roles'    			=> ['3-3', '5-1'], // org-user_manager
-					'user_settings'		=> [
-						'bid' => 0,
-						'b2b' => 1,
-					]
-				],
-				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username' 			=> 'group_user_manager',
 					'email'    			=> 'user_manager@group.com',
@@ -166,7 +145,6 @@ class UsersTableSeeder extends UserSeeder
 				],
 
 				[
-					'organisation_id'	=> Organisation::slug('pls'),
 					'active'			=> '1',
 					'username' 			=> 'nodifi.user1',
 					'email'    			=> 'nodifi.user1@nodifi.com.au',

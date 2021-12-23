@@ -33,16 +33,9 @@ class BoxController extends Controller
 
         $app = Application::find($application_id);
 
-        $org = "Nodifi"; //default if guest user that has no organisation
-
-        if ($app->owner != null) {
-            $owner = $app->owner;
-            $org = $owner->organisation->name;
-        };
-
         $guid = $app->guid;
 
-        $box_path = "nodifi-cloud/".$domain."/".$org."/applications/PARTNER FOLDER - ".$guid;
+        $box_path = "nodifi-cloud/$domain/applications/PARTNER FOLDER - $guid";
         $box_folders = explode("/",$box_path);
         // $parent_folder_items = $boxAPI->getFolderItems($parentFolderId);
         list($b2b_folder_id, $b2c_folder_id) = BoxHelpers::createFolderHierarchy($boxAPI,$box_folders,$parentFolderId);

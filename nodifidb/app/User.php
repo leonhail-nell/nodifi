@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App; 
 
 use App\Events\User\Registered;
 use App\Events\User\Saved;
@@ -39,7 +39,6 @@ class User extends Authenticatable
      */
     protected $casts = [
         'id'                 => 'integer',
-        'organisation_id'    => 'integer',
         'created_by_user_id' => 'integer',
         'active'             => 'integer',
         'username'           => 'string',
@@ -74,9 +73,11 @@ class User extends Authenticatable
             'applications'        => null,
             'groups'              => null,
             'roles'               => null,
-            'organisation'        => null,
             'userSetting'         => 'user-setting',
             'quoteSettings'       => 'quote-settings',
+            'committedCommitments' => 'committed-commitments',
+            'committerCommitments' => 'committer-commitments',
+            //'preference'          => null,
             'eventLogs'           => 'event-logs'
         ];
     }
@@ -121,11 +122,6 @@ class User extends Authenticatable
         return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
     }
 
-    public function organisation()
-    {
-        return $this->belongsTo('\App\Models\Application\Organisation');
-    }
-
     public function userSetting()
     {
         return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
@@ -141,6 +137,23 @@ class User extends Authenticatable
         return $this->hasMany('\App\Models\Application\EventLog');
     }
 
+    public function committedCommitments()
+    {
+        return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
+    }
+
+    public function committerCommitments()
+    {
+        return $this->hasMany('\App\Models\Application\Commitment', 'committer_user_id', 'id');
+    }
+
+/*
+    public function preference()
+    {
+        return $this->hasOne('\App\UserPreference');
+    }
+*/
+
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
@@ -151,7 +164,7 @@ class User extends Authenticatable
         return 'users.loggedIn';
     }
 
-    public function registeredEvent()
+    public static function registeredEvent()
     {
         return 'users.registered';
     }
@@ -199,27 +212,35 @@ class User extends Authenticatable
         return $this->hasPermission('read', $resource, $level);
     }
 
+    /**
+     * ! ATTENTION:
+     * * This is used by the following resources allAccessible method. Please be aware when updating this function.
+     * * 1. QuoteSetting
+     * * 2. UserSetting
+     *
+     * * Please search for any other uses of this function.
+     */
     public static function allAccessible($user): Collection
     {
+        if (is_null($user)) return collect([]);
+
+        if ($user->canRead('all', self::TYPE)) return collect(self::all());
+
         $records = collect([]);
 
-        if (is_null($user)) return $records;
+        $groups = $user->groups->pluck('id')->toArray();
 
-        if ($user->canRead('all', self::TYPE)) {
-            $records = $records->merge(self::all());
+        if ($groups && $user->canRead('group', self::TYPE)) {
+
+            $query = self::whereHas('groups', function($query) use ($groups) {
+                $query->whereIn('id', $groups);
+            });
+
+            $records = $records->merge($query->get());
         }
-        else {
 
-            if ($user->canRead('organisation', self::TYPE)) {
-
-                $org = $user->organisation;
-
-                $records = $records->merge($org->users()->get());
-            }
-
-            if ($user->canRead('own', self::TYPE)) {
-                $records = $records->merge([$user]);
-            }
+        if ($user->canRead('own', self::TYPE)) {
+            $records = $records->merge([$user]);
         }
 
         return $records;

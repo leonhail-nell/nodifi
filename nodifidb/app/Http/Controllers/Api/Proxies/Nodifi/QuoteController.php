@@ -10,10 +10,16 @@ use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
+use  App\Http\Controllers\Api\LenderApiController;
+
 use App\Events\Services\TriggeredService;
 
 class QuoteController extends NodifiApiController
 {
+    public $nodResponse;
+
+    protected $lendersSelected;
+
     public function __construct(Request $request = null)
     {
         $this->apiRouteNOD = 'quotes/run';
@@ -32,9 +38,9 @@ class QuoteController extends NodifiApiController
         
     }
 
-    public function runFullApp($application)
+    public function runFullApp($application, $meta = [])
     {
-        $result = [
+        $NOD_request_payload = [
             "data" => [
                 "type" => "app-quotes",
                 "attributes" => []
@@ -137,25 +143,17 @@ class QuoteController extends NodifiApiController
                     }
                 break;
                 
-                case "purchases":
-                    if($field == "required_loan_amount"){
-                        $resource = $application->{$relationship}()->get();
-                    } else {
-                        $resource = $application->{$relationship}()->first();
-                    }
-                break;
-
                 default:
                     $resource = $application->{$relationship}()->first();
                 break;
             }
             
             if(!empty($resource))
-                $result["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce);
+                $NOD_request_payload["data"]["attributes"][$key] = ProxyHelpers::getFieldValue($field,$resource,$callFunction,$application_type,$is_unbounce);
 
         }
 
-        $this->setPostParams($result);
+        $this->setPostParams($NOD_request_payload);
 
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
         
@@ -166,15 +164,20 @@ class QuoteController extends NodifiApiController
             abort(400, $validate->errors()->first());
         } 
 
-        $nodResponse = $this->nodAPICall();
-        $results = json_encode($nodResponse['data']['attributes']['output']);
+        $this->nodResponse = $this->nodAPICall();
 
+        //* Check if Settings is in the request
+        $this->lendersSelected = $meta['lenders'];
+
+        $results = $this->handleSettings($application);
+
+        
         $application->quote()->updateOrCreate(
             [
                 'quoteable_type' => 'applications',
                 'quoteable_id' => $application->id,
             ],
-            [ 'results' => $results ]
+            [ 'results' => json_encode($results) ]
         );
         
         event(new TriggeredService('run.quote'));
@@ -208,14 +211,14 @@ class QuoteController extends NodifiApiController
                 $result["data"]["attributes"][$key] = $data;
 
         }
-        
+
         $this->setPostParams($result);
 
         // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
 
-        $nodResponse = $this->nodAPICall();
+        $this->nodResponse = $this->nodAPICall();
         
-        $results = json_encode($nodResponse['data']['attributes']['output']);
+        $results = json_encode($this->nodResponse['data']['attributes']['output']);
 
         $quoteSetting->quote()->updateOrCreate(
             [
@@ -226,5 +229,86 @@ class QuoteController extends NodifiApiController
         );
     }
 
+    private function handleSettings($application)
+    {
+        $result = $this->nodResponse['data']['attributes']['output'];
+        $nv1Lenders = $this->nodResponse['data']['attributes']['output']['lenders'];
+        $result['lenders'] = [];
+        
+        $includedLenders = $this->getIncludedLenders();
+            
+        if( empty($includedLenders) ) return $result;
+        
+        $this->checkExistLenders($includedLenders);
+        
+        foreach ($includedLenders as $key => $lender) {
+            if(isset($nv1Lenders[$lender])){
+                $result['lenders'][$lender] = $nv1Lenders[$lender];
+                unset($includedLenders[$key]);
+            } else {
+                $nonProxyLenders = new LenderApiController();
+                $nonProxyLenders = $nonProxyLenders->run($lender, $application);
+
+                if ($nonProxyLenders) {
+                    $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
+                    unset($includedLenders[$key]);
+                }
+            }
+        }
+        
+        if(!empty($includedLenders)){
+            $result['lenders'] = array_merge($result['lenders'], $this->getNotQuotableResponse($includedLenders));
+        }
+        
+        return $result;
+        
+    }
+    
+    private function getIncludedLenders()
+    {
+        $includedLenders = [];
+        
+        if( empty($this->lendersSelected) ) return $includedLenders;
+        
+        foreach ($this->lendersSelected as $name => $lender) {
+            if($lender['include'] == 'Yes'){
+                array_push($includedLenders,$name);
+            }
+        }
+        
+        return $includedLenders;    
+        
+    }
+    
+    private function getNotQuotableResponse($includedLenders)
+    {
+        $notQuotableLenders = [];
+        
+        foreach ($includedLenders as $name) {
+            list($lenderLogo,$lenderName) = $this->lenders[$name];
+            
+            $notQuotableLenders[$name] = [
+                "name" => $lenderName,
+                "logo-class" => $lenderLogo,
+                "supporting-docs" => [
+                    "Please check with lender."
+                ],
+                "quotable" => "No"        
+            ];
+        }
+        
+        return $notQuotableLenders;
+    }
+    
+    private function checkExistLenders($includedLenders)
+    {
+        // NOTE: $this->lenders is set to NodifiApiController
+        $lenderKeys = array_keys($this->lenders);
+        
+        foreach ($includedLenders as $lender) {
+            if( !in_array($lender,$lenderKeys) ) abort(404, "$lender key does not exist. Please check your lender keys.");
+        }
+        
+    }
 
 }

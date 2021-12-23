@@ -18,6 +18,11 @@ $quotes = [
         "field" => "quoted_term_months",
         "function" => null
     ],
+    "amount_required" => [
+        "resource" => "loan",
+        "field" => "lead_loan_amount",
+        "function" => null
+    ],
     "balloon_requested" => [
         "resource" => "loan",
         "field" => "quoted_balloon",
@@ -79,11 +84,6 @@ $quotes = [
         "resource" => "purchases",
         "field" => "payout_amount",
         "function" => null
-    ],
-    "amount_required" => [
-        "resource" => "purchases",
-        "field" => "required_loan_amount",
-        "function" => "getSumOfPurchases"
     ],
     "vehicle_condition" => [
         "resource" => "purchases",
@@ -200,6 +200,11 @@ $quotes = [
         "resource" => "people",
         "field" => "previous_bankrupt",
         "function" => null
+    ],
+    "credit_score_range" => [
+        "resource" => "people",
+        "field" => "comprehensive_credit_score",
+        "function" => null
     ]
 
 ];
@@ -315,19 +320,19 @@ return [
                 "rules"     => "required",
             ],
             "asset_type" => [
-                "rules"     => "required",
+                "rules"     => "required_unless:loan_product,Consumer Unsecured",
             ],
             "sub_asset_type" => [
-                "rules"     => "required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery"
+                "rules"     => "sometimes|required_unless:asset_type,Motor Vehicle,Yellow Goods,Agricultural Machinery"
             ],
             "vendor_type" => [
-                "rules"     => "required",
+                "rules"     => "required_unless:loan_product,Consumer Unsecured",
             ],
             "vehicle_condition" => [
-                "rules"     => "required",
+                "rules"     => "required_unless:loan_product,Consumer Unsecured",
             ],
             "vehicle_year" => [
-                "rules"     => "required",
+                "rules"     => "required_unless:loan_product,Consumer Unsecured",
             ],
             "residential_status" => [
                 "rules"     => "required",
