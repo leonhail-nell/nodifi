@@ -7,4 +7,9 @@ return [
         'active'      => 1,
         'name'        => 'slug',
     ],
+    [
+        'id'          => '2',
+        'active'      => 1,
+        'name'        => 'description',
+    ]
 ];

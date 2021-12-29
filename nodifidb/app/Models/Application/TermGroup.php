@@ -8,6 +8,7 @@ class TermGroup extends Model
 {
     protected $fillable = [
         'slug',
+        'description'
     ];
 
     /**
@@ -17,7 +18,8 @@ class TermGroup extends Model
      */
     protected $casts = [
         'id'              => 'integer',
-        'slug'         => 'string',
+        'slug'            => 'string',
+        'description'     => 'string'
     ];
 
     protected const FOREIGN_KEY_NAME = 'term_group_id';

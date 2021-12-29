@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Term extends Model
 {
     protected $fillable = [
+        'slug',
+        'description',
         'content',
     ];
 
@@ -17,6 +19,8 @@ class Term extends Model
      */
     protected $casts = [
         'id'              => 'integer',
+        'slug'            => 'string',
+        'description'     => 'string',
         'content'         => 'string',
     ];
 
