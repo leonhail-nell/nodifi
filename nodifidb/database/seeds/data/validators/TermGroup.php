@@ -38,5 +38,17 @@ return array(
         "data" => [
             "rule" => "string",
         ],
+    ],
+    [
+        "id" => "4",
+        "resource" => "$resource",
+        "active" => 1,
+        "strict" => "1",
+        "level" => "field",
+        "field_id" => "57-2",
+        "validator" => "Laravel",
+        "data" => [
+            "rule" => "string",
+        ],
     ]
 );
