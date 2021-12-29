@@ -73,8 +73,9 @@ class CanRelateRecordValidator extends Validator {
     {
         $hasAllPermissions = $user && $user->hasPermission('read', $resource, 'all');
         $hasBasePermissions = Resources::hasBasePermissions('read', $resource);
+        $hasRegisteredPermissions = $user && $user->hasPermission('read', $resource, 'own');
 
-        return $hasAllPermissions || $hasBasePermissions;
+        return ($hasAllPermissions || $hasBasePermissions) || $hasRegisteredPermissions;
     }
 
     private function getRelationship($resource, $alias, $relationship)
