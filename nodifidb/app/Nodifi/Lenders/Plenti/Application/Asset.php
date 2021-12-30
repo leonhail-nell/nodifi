@@ -142,6 +142,8 @@ class Asset extends BaseApi
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
 
+        $ownershipStatus = $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']);
+
         // * AUX Fields -------------------------------------
         $auxPeople = $person->auxPeople;
         $auxLoans = $loan->auxLoans;
@@ -212,10 +214,11 @@ class Asset extends BaseApi
                     ]
                 ],
                 'housing' => [
-                    'ownershipStatus' => $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']),
-                    'propertyValue' => $this->mapPropertyValue($assets),
-                    'monthlyMortgage' => $this->mapMonthlyMortgage($expenses),
-                    'mortgageBalance' => $this->mapMortgageBalance($liabilities),
+                    'ownershipStatus' => $ownershipStatus ?? null,
+                    'propertyValue' => $this->mapPropertyValue($assets, $ownershipStatus) ?? 0,
+                    'monthlyMortgage' => $this->mapMonthlyMortgage($expenses, $ownershipStatus) ?? 0,
+                    'mortgageBalance' => $this->mapMortgageBalance($liabilities, $ownershipStatus) ?? 0,
+                    'monthlyRent' => $this->mapMonthlyRent($expenses, $ownershipStatus) ?? 0,
                 ],
                 'income' => [
                     'hasYTDDetail' => true,
@@ -243,7 +246,7 @@ class Asset extends BaseApi
                     'term' => "$loan->quoted_term_months",
                     'financeType' => $this->enums['finance_type'][$loan->sale_type],
                     'saleType' => $this->enums['sale_type'][$loan->sale_type],
-                    'deposit' => (int) $purchase->cash_deposit,
+                    'deposit' => (int) $purchase->cash_deposit + (int) $purchase->trade_in_amount,
                     'addon' => '0',
                     'purchasedPrice' => (int) $purchase->purchase_price,
                     'vehicleCondition' => $purchase->condition,
