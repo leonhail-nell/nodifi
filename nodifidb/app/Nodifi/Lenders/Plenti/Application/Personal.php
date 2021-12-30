@@ -84,7 +84,6 @@ class Personal extends BaseApi
         $this->endpoint = $this->updateURL . '/' .  $this->referenceId  . '/userquote';
 
     }
-    
 
     protected function preparePayload()
     {
@@ -92,32 +91,15 @@ class Personal extends BaseApi
         // * Personal Data -------------------------------------
         $application = $this->application;
 
-        //* get all the terms belongs to plenti-submission-terms-1
-        $commitments = $application->commitments;
-        $committer = $commitments[1]->committer;
-        $term = $commitments[0]->terms[0];
-
-        $terms = Term::all();
-
-        foreach ($terms as $key => $term) {
-
-            $termGroup = $term->termGroups;
-
-            foreach ($termGroup as $key => $tg) {
-                
-                // dd($tg->slug);
-                if (isset($tg->slug) && ($tg->slug == self::PLENTI_SLUG)) {
-                    $plentiTerms[] = $term;
-                }
-
-            }
-        }
-
-        // dd("here", $plentiTerms);
-
         $loan =   $application->loan;
         $people = $application->people;
         $person = $application->getPrimaryPerson();
+
+        // * Terms and Conditions -------------------------------------
+
+        $terms = LenderHelpers::getTermsPerLender(self::PLENTI_SLUG);
+        $commitments = $application->commitments;
+        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
 
         // * Spouse Income -------------------------------------
 
@@ -144,6 +126,8 @@ class Personal extends BaseApi
         $employmentStartDate =  (!empty($income->start_date)) ? date('Y-m-d\TH:i:s', strtotime($income->start_date)) : null;
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
+
+        $ownershipStatus = $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']);
 
         // * AUX Fields -------------------------------------
         $auxPeople = $person->auxPeople;
@@ -215,10 +199,10 @@ class Personal extends BaseApi
                     ]
                 ],
                 'housing' => [
-                    'ownershipStatus' => $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']),
-                    'propertyValue' => $this->mapPropertyValue($assets),
-                    'monthlyMortgage' => $this->mapMonthlyMortgage($expenses),
-                    'mortgageBalance' => $this->mapMortgageBalance($liabilities),
+                    'ownershipStatus' => $ownershipStatus,
+                    'propertyValue' => $this->mapPropertyValue($assets, $ownershipStatus),
+                    'monthlyMortgage' => $this->mapMonthlyMortgage($expenses, $ownershipStatus),
+                    'mortgageBalance' => $this->mapMortgageBalance($liabilities, $ownershipStatus),
                 ],
                 'income' => [
                     'hasYTDDetail' => true,
@@ -249,9 +233,9 @@ class Personal extends BaseApi
                     'term' => $this->getRequestedTerm($loan->quoted_term_months),
                 ],
                 'termsAndConditions' => [
-                    'privacyAgreement' => true, // * collect from lender submission page
-                    'creditReportingAgreement' => true, // * collect from lender submission page
-                    'creditGuideConfirmation' => true, // * collect from lender submission page
+                    'privacyAgreement' => LenderHelpers::getCommitment($commitedTerms, 1), //* second param is the id in terms
+                    'creditReportingAgreement' => LenderHelpers::getCommitment($commitedTerms, 2), //* second param is the id in terms
+                    'creditGuideConfirmation' => LenderHelpers::getCommitment($commitedTerms, 3), //* second param is the id in terms
                 ],
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,
