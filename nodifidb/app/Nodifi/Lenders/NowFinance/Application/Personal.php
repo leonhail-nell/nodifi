@@ -10,8 +10,6 @@ use App\Nodifi\Lenders\Traits\NowFinance;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 
-use Carbon\Carbon;
-
 
 class Personal extends BaseApi
 {
@@ -24,19 +22,17 @@ class Personal extends BaseApi
 
     const LENDER_PREFIX = 'aux_now_finance_';
     
-    private $application, $income, $loan, $primaryApplicant, $occupancies, $liabilities, $incomes, $expenses;
+    private $application, $income, $loan, $primaryApplicant, $occupancies, $liabilities, $expenses;
     
     protected function runLender()
     {
         
         $this->application = $this->data();
+        $this->calculation = $this->application->calculation;
         $this->loan = $this->application->loan;
         $this->primaryApplicant = $this->application->primaryApplicant();
-        $this->occupancies = $this->primaryApplicant->occupancies()->get()->sortByDesc('start_date');
-        $this->curr_occupancy = $this->getCurrentOccupancy($this->primaryApplicant->occupancies()->get());
-        $this->curr_income = $this->getCurrentIncome($this->primaryApplicant->incomes()->get());
-        $this->liabilities = $this->primaryApplicant->liabilities()->get();
-        $this->incomes = $this->primaryApplicant->incomes()->get();
+        $this->applicants = $this->application->people()->has('parentParts')->get();
+        $this->liabilities = $this->application->liabilities()->get();
         $this->expenses = $this->application->expenses()->get();
         
         $lenderSubs = $this->application->lenderSubs;
@@ -97,37 +93,22 @@ class Personal extends BaseApi
     protected function prepareAccessSeekerPayload()
     {
         
-        $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $this->liabilities);
-        $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($this->liabilities) : [];
-        $addresses = $this->getAddresses($this->occupancies, $this->enums);
+        $liabilities = $this->primaryApplicant->liabilities()->get();
         
-        return array_merge($debtsDetails, $addresses, [
+        $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
+        $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
+        $isJointApplication = ($this->calculation->application_type == "Consumer - Joint") ? 1 : 0;
+        
+        $applicantDetails = $this->getApplicantDetails($this->applicants, $this->enums);
+        
+        return array_merge($debtsDetails, $applicantDetails,[
             "loan_purpose" => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
             "loan_amount" => $this->loan->lead_loan_amount,
             "term_in_months" => $this->loan->quoted_term_months,
             "billing_frequency" => $this->enums['billing_frequency'][$this->loan->requested_payment_frequency],
-            "joint_application" => "0",
+            "joint_application" => $isJointApplication,
 
             "no_of_debts"=> $numOfDebts,
-
-            "first_name" => $this->primaryApplicant->first_name,
-            "middle_name" => $this->primaryApplicant->middle_name,
-            "last_name" => $this->primaryApplicant->last_name,
-            "dob" => Carbon::createFromFormat('Y-m-d H:i:s', $this->primaryApplicant->date_of_birth)->format('Y-m-d'),
-            "gender" => $this->enums['gender'][$this->primaryApplicant->gender],
-            "mobile_phone" => $this->primaryApplicant->mobile_phone,
-            "email" => $this->primaryApplicant->email,
-            
-            "residential_status" => $this->enums['residential_status'][$this->curr_occupancy->residential_situation],
-            "marital_status" => $this->enums['marital_status'][$this->primaryApplicant->marital_status],
-            "dependents" => $this->primaryApplicant->number_of_dependants,
-            "employment_status" => $this->enums['employment_status'][$this->curr_income->employment_job_status],
-            "primary_id_type" => $this->getPrimaryIdType($this->primaryApplicant),
-            "passport_number" => $this->primaryApplicant->passport_number,
-            "passport_expiry_date" => Carbon::createFromFormat('Y-m-d H:i:s', $this->primaryApplicant->passport_expiry)->format('Y-m-d'),
-            "driver_licence_number" => $this->primaryApplicant->drivers_licence_number,
-            "driver_licence_expires_at" => Carbon::createFromFormat('Y-m-d H:i:s', $this->primaryApplicant->drivers_licence_expiry)->format('Y-m-d'),
-            "driver_licence_origin_state_code" => $this->enums['state'][$this->primaryApplicant->drivers_licence_state],
             
             "access_seeker_authorisation" => true,
             "secured_application" => "0"
@@ -137,31 +118,14 @@ class Personal extends BaseApi
     protected function prepareSubmitAppPayload($customerId,$hash)
     {
         
-        $currDurationMonths = $this->getDurationMonths($this->incomes,'current');
-        $prevDurationMonths = $this->getDurationMonths($this->incomes,'previous');
-        $employmentStatus = $this->enums['employment_status'][$this->curr_income->employment_job_status];
-        $incomeFrequency = $this->enums['employment_status'][$this->curr_income->employment_job_status];
+        $applicantEmployerDetails = $this->getApplicantEmployerDetails($this->applicants, $this->enums);
         
-        $employerIncomeDetails = $this->getEmployerIncomeDetails($this->incomes,$this->enums);
-        $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses);
+        $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses,$this->enums);
+        $accomodationExpensesDetails = $this->getAccommodationExpensesDetails($this->liabilities,$this->enums);
         
-        // dd($livingExpensesDetails);
-        
-        return array_merge($employerIncomeDetails,$livingExpensesDetails,[
+        return array_merge($applicantEmployerDetails,$livingExpensesDetails,$accomodationExpensesDetails,[
             "customer_id"=> "$customerId",
             "hash"=> "$hash",
-
-            "duration_months"=> $currDurationMonths,
-            "previous_duration_months"=> $prevDurationMonths,
-            
-            "monthly_rental_repayments"=> 1231,
-            "mortgage_repayment_periodic_amount"=> "0",
-
-            "credit_card_limit"=> "0",
-            "credit_card_balance"=> "0",
-            "other_loan_repayment_periodic_amount"=> "0",
-            "other_loan_current_balance"=> "0",
-            "mortgage_current_balance"=> "0",
 
             "accuracy_acknowledgement"=> true,
             "privacy_consent_provided"=> true,

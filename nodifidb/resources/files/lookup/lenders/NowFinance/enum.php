@@ -5,13 +5,13 @@
 return [
     
     'residential_status' => [
-        "Mortgage - Owner Occupied" => "mortgaged",
-        "Own Outright" => "owner",
-        "Employer Provided" => "other",
-        "Renter - Agent" => "renting",
-        "Renter - Private" => "renting",
-        "Living With Parents" => "boarding_with_parents",
-        "Boarder" => "boarding_other"
+        'Mortgage - Owner Occupied' => 'mortgaged',
+        'Own Outright' => 'owner',
+        'Employer Provided' => 'other',
+        'Renter - Agent' => 'renting',
+        'Renter - Private' => 'renting',
+        'Living With Parents' => 'boarding_with_parents',
+        'Boarder' => 'boarding_other'
     ],
     'gender' => [
         'Female' => 'f',
@@ -98,6 +98,18 @@ return [
         'Northern Territory' => 'NT',
         'Australian Capital Territory' => 'ACT',
     ],
-    'street' => ["ALLEY","ALLY","APPROACH","APP","ARCADE","ARC","AVENUE","AVE","BOULEVARD","BVD","BLVD","BROW","BYPASS","BYPA","CAUSEWAY","CWAY","CIRCUIT","CCT","CIRCUS","CIRC","CLOSE","CL","COPSE","CPSE","CORNER","CNR","COVE","COURT","CT","CRESCENT","CRES","DRIVE","DR","ELBOW","ELB","END","ESPLANADE","ESP","FLAT","FREEWAY","FWAY","FRONTAGE","FRNT","GARDENS","GDNS","GLADE","GLD","GLEN","GREEN","GRN","GROVE","GR","HEIGHTS","HTS","HIGHWAY","HWY","LANE","LN","LINK","LOOP","MALL","MEWS","PACKET","PCKT","PARADE","PDE","PARK","PARKWAY","PKWY","PLACE","PL","PROMENADE","PROM","RESERVE","RES","RIDGE","RDGE","RISE","ROAD","RD","ROW","SQUARE","SQ","STREET","ST","STRIP","STRP","TARN","TERRACE","TCE","THOROUGHFARE","TFRE","TRACK","TRAC","TRUNKWAY","TWAY","VIEW","VISTA","VSTA","WALK","WAY","WALKWAY","WWAY","YARD"]
+    'street' => ['ALLEY','ALLY','APPROACH','APP','ARCADE','ARC','AVENUE','AVE','BOULEVARD','BVD','BLVD','BROW','BYPASS','BYPA','CAUSEWAY','CWAY','CIRCUIT','CCT','CIRCUS','CIRC','CLOSE','CL','COPSE','CPSE','CORNER','CNR','COVE','COURT','CT','CRESCENT','CRES','DRIVE','DR','ELBOW','ELB','END','ESPLANADE','ESP','FLAT','FREEWAY','FWAY','FRONTAGE','FRNT','GARDENS','GDNS','GLADE','GLD','GLEN','GREEN','GRN','GROVE','GR','HEIGHTS','HTS','HIGHWAY','HWY','LANE','LN','LINK','LOOP','MALL','MEWS','PACKET','PCKT','PARADE','PDE','PARK','PARKWAY','PKWY','PLACE','PL','PROMENADE','PROM','RESERVE','RES','RIDGE','RDGE','RISE','ROAD','RD','ROW','SQUARE','SQ','STREET','ST','STRIP','STRP','TARN','TERRACE','TCE','THOROUGHFARE','TFRE','TRACK','TRAC','TRUNKWAY','TWAY','VIEW','VISTA','VSTA','WALK','WAY','WALKWAY','WWAY','YARD'],
+    
+    'monthly_rental_repayments' => ['Boarder','Employer Provided','Living With Parents','Renter - Agent','Renter - Private'],
+    'mortgage_repayment_periodic_amount' => ['Mortgage - Investment','Mortgage - Owner Occupied'],
+    
+    'credit_card_limit' => ['Credit Card','Fuel Card','Store Card'],
+    'credit_card_balance' => ['Credit Card','Fuel Card','Store Card'],
+    
+    'other_loan_repayment_periodic_amount' => ['Novated Lease','Other Asset Loan','Interest-Free (non-card)','Loan as Guarantor','Other Loan','Pay-Day Loan','Unsecured Personal Loan','Line of Credit - Secured','HECS-HELP','Other Liability','Outstanding Taxation','Line of Credit - Unsecured','Overdraft','Car Loan'],
+    
+    'other_loan_current_balance' => ['Novated Lease','Other Asset Loan','Interest-Free (non-card)','Loan as Guarantor','Other Loan','Pay-Day Loan','Unsecured Personal Loan','Line of Credit - Secured','HECS-HELP','Other Liability','Outstanding Taxation','Line of Credit - Unsecured','Overdraft','Car Loan'],
+    
+    'mortgage_current_balance' => ['Mortgage - Investment','Mortgage - Owner Occupied'],
 
 ];
