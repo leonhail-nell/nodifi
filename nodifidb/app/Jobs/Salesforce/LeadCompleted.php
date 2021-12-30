@@ -219,7 +219,7 @@ class LeadCompleted implements ShouldQueue
                     "Primary_Applicant__c"          =>  $lead->person_1_first_name . ' ' . $lead->person_1_last_name,
                 ]
             ],
-            [
+            /*[
                 'accountList' => [
                     [
 
@@ -255,7 +255,7 @@ class LeadCompleted implements ShouldQueue
                         "Primary_Contact_for_Application__c" => true
                     ]
                 ]
-            ]
+            ]*/
 
         ];
 
