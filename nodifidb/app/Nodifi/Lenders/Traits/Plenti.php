@@ -37,6 +37,9 @@ trait Plenti
 
     public function getCurrentAddressOccupancy($occupancies)
     {
+
+        $previousAddress = [];
+
         foreach ($occupancies as $key => $occupancy) {
 
             if ($occupancy->occupancy_situation == 'Current') {
@@ -46,14 +49,29 @@ trait Plenti
 
             } else {
 
-                /*
-                * Plenti api allows 1 previous address
-                */
-
-                $address['Previous Address'] = $occupancy->address;
-                $address['Previous Occupancy'] = $occupancy;
+                $previousAddress[] = [
+                                        'address' => $occupancy->address,
+                                        'date' => $occupancy->start_date->format('Y-m-d'),
+                                        'occupancy' => $occupancy
+                                    ];
+            
             }
         }
+
+        if (!empty($previousAddress)) {
+
+            // $previousAddress = array('2012-11-01', '2014-12-01', '2014-03-31');
+
+            usort($previousAddress, function ($a, $b) {
+                return new \DateTime($a['date']) <=> new \DateTime($b['date']);
+            });
+
+            $mostRecentPrevAddr = end($previousAddress);
+
+            $address['Previous Address'] = $mostRecentPrevAddr['address'];
+            $address['Previous Occupancy'] = $mostRecentPrevAddr['occupancy'];
+        }
+       
 
         return $address;
     }
