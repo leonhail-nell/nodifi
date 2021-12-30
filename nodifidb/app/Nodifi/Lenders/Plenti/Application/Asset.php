@@ -239,7 +239,7 @@ class Asset extends BaseApi
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
                     'brokerageAmount' => $brokerageAmount ?? 0,
-                    'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
+                    'rateDiscount' => $loan->customer_discount_rate ?? 0,
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more
                 'loan' => [

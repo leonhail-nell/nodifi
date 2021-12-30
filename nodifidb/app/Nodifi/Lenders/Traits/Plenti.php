@@ -121,10 +121,10 @@ trait Plenti
                 if (strpos($related_kind, 'Renter') !== false) {
 
                     if ($expense->payment_frequency == 'Weekly') {
-                        $amount += ($expense->payment_amount * 4);
-                    }
-
-                    if ($expense->payment_frequency == 'Monthly') {
+                        $amount += ($expense->payment_amount * 4.333);
+                    } elseif ($expense->payment_frequency == 'Fortnightly') {
+                        $amount += $expense->payment_amount * 2.165;
+                    } else {
                         $amount += $expense->payment_amount;
                     }
                 }
@@ -147,7 +147,7 @@ trait Plenti
 
                 $related_kind = Helpers::getKindName('Liability', $liability->kind->id);
 
-                if ($related_kind == 'Mortgage - Owner Occupied') {
+                if ($related_kind == 'Mortgage - Owner Occupied' || $related_kind == 'Mortgage - Investment') {
                     $amount += $liability->amount_financed;
                 }
             }
@@ -170,9 +170,16 @@ trait Plenti
 
                 $related_kind = Helpers::getKindName('Expense', $expense->kind->id);
 
-                if ($related_kind == 'Mortgage - Owner Occupied') {
+                if ($related_kind == 'Mortgage - Owner Occupied' || $related_kind == 'Mortgage - Investment') {
 
-                    $amount += $expense->payment_amount;
+                    if ($expense->payment_frequency == 'Weekly') {
+                        $amount += ($expense->payment_amount * 4.333);
+                    }elseif($expense->payment_frequency == 'Fortnightly'){
+                        $amount += $expense->payment_amount * 2.165;
+                    }else{
+                        $amount += $expense->payment_amount;
+                    }
+                    
                 }
             }
 
@@ -193,7 +200,7 @@ trait Plenti
 
                 $kind = Helpers::getKindName('Asset', $asset->kind->id);
 
-                if ($kind == 'Owner Occupied') {
+                if ($kind == 'Owner Occupied' || $kind == 'Investment Property') {
 
                     $amount += $asset->asset_value;
                 }
