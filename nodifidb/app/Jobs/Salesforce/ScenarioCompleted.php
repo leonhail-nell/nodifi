@@ -161,12 +161,11 @@ class ScenarioCompleted implements ShouldQueue
 
     public static function leadData($lead)
     {
-
         $finalJSONList = [
 
             "Finance_For_Business_Purposes__c" => $lead->finance_for_business_purposes,
             "Additional_Information__c"        => $lead->notes,
-            "Subject"                          => "Scenario - " . $lead->name,
+            "Subject"                          => "Scenario - " . self::sanitizeName($lead->name),
             "Description"                      => $lead->description,
             "Strengths__c"                     => $lead->strengths,
             "Concerns__c"                      => $lead->concerns,
@@ -189,6 +188,11 @@ class ScenarioCompleted implements ShouldQueue
 
         return json_encode($finalJSONList);
 
+    }
+
+    public static function sanitizeName($name)
+    {
+        return str_replace("'", "`", $name);
     }
 
 }
