@@ -112,6 +112,7 @@ class Application extends Model
             'auxPeople'      => 'aux-people',
             'auxIncomes'     => 'aux-incomes',
             'auxLoans'       => 'aux-loans',
+            'auxExpenses'    => 'aux-expenses',
             'eventLogs'      => 'event-logs',
             'commitments'    => null,
             'lenderSubs'     => 'lender-subs'
@@ -348,6 +349,11 @@ class Application extends Model
     public function auxIncomes()
     {
         return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
+    }
+    
+    public function auxExpenses()
+    {
+        return $this->hasMany('\App\Models\Application\Auxiliary\NowFinance\Expense');
     }
 
     public function lenderSubs()

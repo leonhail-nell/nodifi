@@ -156,6 +156,15 @@ class Expense extends Model
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
+    
+    /**
+     * Return auxExpenses attached
+     */
+    
+    public function auxExpenses()
+    {
+        return $this->hasMany('\App\Models\Application\Auxiliary\NowFinance\Expense');
+    }
 
     /**
      * Return validations attached

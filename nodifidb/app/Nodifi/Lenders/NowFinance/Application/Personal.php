@@ -118,10 +118,22 @@ class Personal extends BaseApi
     protected function prepareSubmitAppPayload($customerId,$hash)
     {
         
+        $accommodationPayedByPartner = 0;
+        $livingExpensesPayedByPartner = 0;
+        
         $applicantEmployerDetails = $this->getApplicantEmployerDetails($this->applicants, $this->enums);
         
         $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses,$this->enums);
         $accomodationExpensesDetails = $this->getAccommodationExpensesDetails($this->liabilities,$this->enums);
+        
+        $auxExpenses = $this->application->auxExpenses()->get();
+        $auxExpense = LenderHelpers::aux($auxExpenses, self::LENDER_PREFIX . 'expenses');
+        
+        if(!empty($auxExpense)){
+            $accommodationPayedByPartner = (!empty($auxExpense->accommodations_payed_by_partner)) ? $auxExpense->accommodations_payed_by_partner : 0;
+            
+            $livingExpensesPayedByPartner = (!empty($auxExpense->living_expenses_payed_by_partner)) ? $auxExpense->living_expenses_payed_by_partner : 0;
+        }
         
         return array_merge($applicantEmployerDetails,$livingExpensesDetails,$accomodationExpensesDetails,[
             "customer_id"=> "$customerId",
@@ -134,8 +146,8 @@ class Personal extends BaseApi
             "equifax_ve_acknowledgement"=> true,
 
             "partner_employed"=> 0,
-            "accommodations_payed_by_partner"=> 0,
-            "living_expenses_payed_by_partner"=> 0
+            "accommodations_payed_by_partner"=> $accommodationPayedByPartner,
+            "living_expenses_payed_by_partner"=> $livingExpensesPayedByPartner
         ]);
     }
 
