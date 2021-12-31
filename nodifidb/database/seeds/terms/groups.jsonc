@@ -1,0 +1,61 @@
+
+/**
+======================================================================================================
+                            ATTENTION!!! HOW TO USE THIS FILE
+======================================================================================================
+
+  - DO NOT change the json structure
+  - ALWAYS make sure you have the UNIQUE slug value
+  - If ever you want to update the slug name, make sure to put the old name in slug "old" attribute
+    and type the new name in the "new" attribute. This will only update the slug name in the database
+    and not the relationship of its terms. 
+  - Make sure to inform the FRONTEND if you are to change any of the slug name
+  - ALWAYS make sure you have the id incremented properly
+  - The seeder is using the id to relate the terms, so make sure its UNIQUE across the entire file
+  - Id values in this file does not represent the actual id in the database
+  - ALWAYS MAKE SURE that "lender" value should be in kebab-case
+  - To add comment start it with /** and end it with ** /
+
+Contents of groups and terms is taken from 
+https://docs.google.com/spreadsheets/d/1eXqOeaFKclMVau_fsHle1rKDXW5QEiVSai0wqB5PERw/edit#gid=162531205
+======================================================================================================
+**/
+
+{
+    "lenders" : [
+         /** ======= PLENTI ================= **/
+        {
+            "lender": "plenti",
+            "term-groups" : [
+                {   "id": 1,
+                    "slug"  : {
+                        "old" : "",
+                        "new" :  "plenti-asset-submission"
+                    },
+                    "description" : "Used for all Plenti Asset submissions"
+                }
+            ]
+        },
+
+         /** ======= NOW FINANCE =================  **/
+        {
+            "lender": "now-finance",
+            "term-groups" : [
+                {   "id": 2,
+                    "slug"  : {
+                        "old" : "",
+                        "new" :  "now-pl-submission-individual"
+                    },
+                    "description" : "Used for Now Finance Personal Loan submissions for INDIVIDUAL applicants"
+                },
+                {   "id": 3,
+                    "slug"  : {
+                        "old" : "",
+                        "new" :  "now-pl-submission-joint"
+                    },
+                    "description" : "Used for Now Finance Personal Loan submissions for JOINT applicants"
+                }
+            ]
+        }
+    ]
+}
