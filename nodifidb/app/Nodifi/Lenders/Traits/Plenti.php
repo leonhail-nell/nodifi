@@ -37,6 +37,9 @@ trait Plenti
 
     public function getCurrentAddressOccupancy($occupancies)
     {
+
+        $previousAddress = [];
+
         foreach ($occupancies as $key => $occupancy) {
 
             if ($occupancy->occupancy_situation == 'Current') {
@@ -46,14 +49,29 @@ trait Plenti
 
             } else {
 
-                /*
-                * Plenti api allows 1 previous address
-                */
-
-                $address['Previous Address'] = $occupancy->address;
-                $address['Previous Occupancy'] = $occupancy;
+                $previousAddress[] = [
+                                        'address' => $occupancy->address,
+                                        'date' => $occupancy->start_date->format('Y-m-d'),
+                                        'occupancy' => $occupancy
+                                    ];
+            
             }
         }
+
+        if (!empty($previousAddress)) {
+
+            // $previousAddress = array('2012-11-01', '2014-12-01', '2014-03-31');
+
+            usort($previousAddress, function ($a, $b) {
+                return new \DateTime($a['date']) <=> new \DateTime($b['date']);
+            });
+
+            $mostRecentPrevAddr = end($previousAddress);
+
+            $address['Previous Address'] = $mostRecentPrevAddr['address'];
+            $address['Previous Occupancy'] = $mostRecentPrevAddr['occupancy'];
+        }
+       
 
         return $address;
     }
@@ -62,7 +80,7 @@ trait Plenti
         
         $payloadAddress['residentialAddress'] = [
             'streetNumber' => $address['Current Address']->street_number,
-            'street' => $address['Current Address']->street_name,
+            'street' => $address['Current Address']->street_name. ' ' . $address['Current Address']->street_type,
             'suburb' => $address['Current Address']->suburb,
             'postCode' => $address['Current Address']->postcode,
             'state' => $this->enums['state'][$address['Current Address']->state] ?? $address['Current Address']->state,
@@ -73,7 +91,7 @@ trait Plenti
             
             $payloadAddress['previousAddress'] = [
                 'streetNumber' => $address['Previous Address']->street_number,
-                'street' => $address['Previous Address']->street_name,
+                'street' => $address['Previous Address']->street_name . ' '. $address['Previous Address']->street_type,
                 'suburb' => $address['Previous Address']->suburb,
                 'postCode' => $address['Previous Address']->postcode,
                 'state' => $this->enums['state'][$address['Previous Address']->state] ?? $address['Previous Address']->state,
@@ -85,53 +103,112 @@ trait Plenti
         return $payloadAddress;
     }
 
-    public function mapMortgageBalance($liabilities)
+    public function mapMonthlyRent($expenses, $ownershipStatus)
     {
-        foreach ($liabilities as $key => $liability) {
+        $amount = 0;
 
-            $related_kind = Helpers::getKindName('Liability', $liability->kind->id);
+        if (
+            $ownershipStatus == 'TenantWithMortgage' ||
+            $ownershipStatus == 'TenantWithoutMortgage' ||
+            $ownershipStatus == 'Boarder'
+        ) {
+            foreach ($expenses as $key => $expense) {
 
-            if ($related_kind == 'Mortgage - Owner Occupied') {
+                // echo $expense->kind; echo "<br>";
 
-                return $liability->amount_financed;
+                $related_kind = Helpers::getKindName('Expense', $expense->kind->id);
+
+                if (strpos($related_kind, 'Renter') !== false) {
+
+                    if ($expense->payment_frequency == 'Weekly') {
+                        $amount += ($expense->payment_amount * 4.333);
+                    } elseif ($expense->payment_frequency == 'Fortnightly') {
+                        $amount += $expense->payment_amount * 2.165;
+                    } else {
+                        $amount += $expense->payment_amount;
+                    }
+                }
             }
-        }
 
-        return 0;
+            return (int) $amount;
+
+        }
     }
 
-    public function mapMonthlyMortgage($expenses)
+    public function mapMortgageBalance($liabilities, $ownershipStatus)
     {
+        $amount = 0;
 
-        // dd($expenses);
-        foreach ($expenses as $key => $expense) {
+        if (
+            $ownershipStatus == 'OwnAHomeWithMortgage' ||
+            $ownershipStatus == 'TenantWithMortgage'
+        ) {
+            foreach ($liabilities as $key => $liability) {
 
-            // echo $expense->kind; echo "<br>";
+                $related_kind = Helpers::getKindName('Liability', $liability->kind->id);
 
-            $related_kind = Helpers::getKindName('Expense', $expense->kind->id);
-
-            if ($related_kind == 'Mortgage - Owner Occupied') {
-
-                return $expense->payment_amount;
+                if ($related_kind == 'Mortgage - Owner Occupied' || $related_kind == 'Mortgage - Investment') {
+                    $amount += $liability->amount_financed;
+                }
             }
-        }
 
-        return 0;
+            return (int) $amount;
+        }
     }
 
-    public function mapPropertyValue($assets)
+    public function mapMonthlyMortgage($expenses, $ownershipStatus)
     {
-        foreach ($assets as $key => $asset) {
+        $amount = 0;
 
-            $kind = Helpers::getKindName('Asset', $asset->kind->id);
+        if (
+            $ownershipStatus == 'OwnAHomeWithMortgage' ||
+            $ownershipStatus == 'TenantWithMortgage'
+        ) {
+            foreach ($expenses as $key => $expense) {
 
-            if ($kind == 'Owner Occupied') {
+                // echo $expense->kind; echo "<br>";
 
-                return $asset->asset_value;
+                $related_kind = Helpers::getKindName('Expense', $expense->kind->id);
+
+                if ($related_kind == 'Mortgage - Owner Occupied' || $related_kind == 'Mortgage - Investment') {
+
+                    if ($expense->payment_frequency == 'Weekly') {
+                        $amount += ($expense->payment_amount * 4.333);
+                    }elseif($expense->payment_frequency == 'Fortnightly'){
+                        $amount += $expense->payment_amount * 2.165;
+                    }else{
+                        $amount += $expense->payment_amount;
+                    }
+                    
+                }
             }
-        }
 
-        return 0;
+            return (int) $amount;
+        }
+    }
+
+    public function mapPropertyValue($assets, $ownershipStatus)
+    {
+        $amount = 0;
+
+        if ($ownershipStatus == 'OwnAHomeWithMortgage' ||
+            $ownershipStatus == 'OwnAHomeWithoutMortgage' ||
+            $ownershipStatus == 'TenantWithMortgage'
+        ) {
+ 
+            foreach ($assets as $key => $asset) {
+
+                $kind = Helpers::getKindName('Asset', $asset->kind->id);
+
+                if ($kind == 'Owner Occupied' || $kind == 'Investment Property') {
+
+                    $amount += $asset->asset_value;
+                }
+            }
+
+            return (int) $amount;
+
+        }
     }
 
     public function mapOwnershipStatusQuote($quote)
@@ -321,14 +398,13 @@ trait Plenti
 
             $kind = Helpers::getKindName('Income', $income->kind->id);
 
-            if ($kind == 'Rental Income') {
+            // * "Rent" "Pension" "AdditionalJob" "Benefits" "SpouseIncome" "Other"
 
-                $secIncome[] = [
-                    'type' => $enum['income_type'][$kind] ?? null,
-                    'amount' => (int) $income->net_monthly_amount ?? 0,
-                    'frequency' => 'Monthly'
-                ];
-            }
+            $secIncome[] = [
+                'type' => $enum['income_type'][$kind] ?? null,
+                'amount' => (int) $income->net_monthly_amount ?? 0,
+                'frequency' => 'Monthly'
+            ];
         }
 
         return $secIncome;
@@ -567,7 +643,7 @@ trait Plenti
 
             foreach ($incomes as $income) {
 
-                if ($income->income_situation == 'Current' || $income->income_situation == 'Secondary') {
+                if ($income->income_situation == 'Current' /*|| $income->income_situation == 'Secondary'*/) {
 
                     $sum += $income->net_monthly_amount;
                 }
@@ -576,4 +652,40 @@ trait Plenti
 
         return $sum;
     }
+
+    public function getRequestedTerm($requestedTerm)
+    {
+        // * 6 9 12 18 24 36 48 60
+        
+        if ($requestedTerm > 60) {
+            return 60;
+        }
+
+        return $requestedTerm;
+    }
+
+    public function getAssetBrokerageAmount($quote, $loan)
+    {
+        $quoteResult = json_decode($quote->results, TRUE);
+
+        if (isset($quoteResult['lenders']['nod-asset-plenti'])) {
+            $naf = $quoteResult['lenders']['nod-asset-plenti']['actual-payment']['naf'];
+        } else {
+            abort("400", "NAF is required to submit this application.");
+        }
+
+        $maxAllowableOrigin = MIN(990, $naf * 0.08);
+
+        return MIN($loan->requested_broker_fee, $maxAllowableOrigin) ?? 0;
+
+    }
+
+    public function getPersonalBrokerageAmount($loan)
+    {
+
+        return MIN($loan->requested_broker_fee, 3000);
+
+    }
+
+
 }
