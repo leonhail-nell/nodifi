@@ -27,10 +27,21 @@ trait BoxContent {
 	public function createFolder($name, $parent_id) {
 		$url = $this->api_url . "/folders";
 		//$data = "-d '{\"name\":\"$name\", \"parent\": {\"id\": \"$parent_id\"}}'";
-		//JOY: Adding forward slash to run in both windows and linux
-		$string = "{\"name\":\"$name\", \"parent\": {\"id\": \"$parent_id\"}}";
-		$param = addslashes($string);
-		$data = "-d " . '"' . $param . '"';
+		
+		if (config('app.env') === 'local'){
+			$data = [
+				"name" => $name,
+				"parent" => [
+					"id" => $parent_id
+				]
+			];
+		} else {
+			//JOY: Adding forward slash to run in both windows and linux
+			$string = "{\"name\":\"$name\", \"parent\": {\"id\": \"$parent_id\"}}";
+			$param = addslashes($string);
+			$data = "-d " . '"' . $param . '"';
+		}
+		
 		return $this->post($url, $data);
 	}
 
@@ -328,18 +339,25 @@ trait BoxContent {
 	}
 
 	protected function post($url, $data = '') {
-		$data = shell_exec("curl $url $this->auth_header $data -X POST");
-		// $ch = curl_init($url);
-        // curl_setopt($ch, CURLOPT_HTTPHEADER, array($this->auth_header_php));
-        // curl_setopt($ch, CURLOPT_HEADER, true); //returns headers as part of output
-        // curl_setopt($ch, CURLOPT_POST, 1);
-        // curl_setopt($ch, CURLOPT_POSTFIELDS,$data);
-        // curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        // $response = curl_exec ($ch);
-        // $header_size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        // curl_close ($ch);
-                
-    	// $data = substr($response, $header_size);
+		
+		if(is_array($data)){
+			
+			$ch = curl_init($url);
+	        curl_setopt($ch, CURLOPT_HTTPHEADER, array($this->auth_header_php));
+	        curl_setopt($ch, CURLOPT_HEADER, true); //returns headers as part of output
+	        curl_setopt($ch, CURLOPT_POST, 1);
+	        curl_setopt($ch, CURLOPT_POSTFIELDS,json_encode($data));
+	        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+	        $response = curl_exec ($ch);
+	        $header_size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+	        curl_close ($ch);
+	                
+	    	$data = substr($response, $header_size);
+			
+		} else {
+			$data = shell_exec("curl $url $this->auth_header $data -X POST");
+		}
+		
 		return $data;
 	}
 
