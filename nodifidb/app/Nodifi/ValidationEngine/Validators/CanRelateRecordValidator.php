@@ -40,7 +40,8 @@ class CanRelateRecordValidator extends Validator {
             return;
         }
 
-        if ($this->hasPermission($this->authUser, $this->relationshipType)) {
+        if ($this->hasPermission($this->authUser, $this->relationshipType) || $this->canRelateOwn($this->authUser, $this->relationshipType)) {
+
             $this->passed = true;
             return;
         }
@@ -62,6 +63,7 @@ class CanRelateRecordValidator extends Validator {
 
         $records = $record->relationships($this->relationship);
         $this->recordRelationship = array_column($records,'0');
+        $this->recordIds = array_column($records,'1');
 
         $this->relationshipClass = $this->getRelationshipClass(Resources::getModel($record->type()), $this->getRelationship(Resources::getModel($record->type()), $this->relationship, null));
         $this->relationshipType = $this->getRelationshipType($this->relationshipClass);
@@ -73,9 +75,24 @@ class CanRelateRecordValidator extends Validator {
     {
         $hasAllPermissions = $user && $user->hasPermission('read', $resource, 'all');
         $hasBasePermissions = Resources::hasBasePermissions('read', $resource);
-        $hasRegisteredPermissions = $user && $user->hasPermission('read', $resource, 'own');
 
-        return ($hasAllPermissions || $hasBasePermissions) || $hasRegisteredPermissions;
+        return $hasAllPermissions || $hasBasePermissions;
+    }
+
+    private function canRelateOwn($user, $resource)
+    {
+        if ($user && $user->canRead('own', $resource))
+        {
+            foreach ($this->recordIds as $key => $id) {
+                if ($user->id != $id) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     private function getRelationship($resource, $alias, $relationship)
