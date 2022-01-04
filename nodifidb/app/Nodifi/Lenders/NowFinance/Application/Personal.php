@@ -17,6 +17,8 @@ class Personal extends BaseApi
     use NowFinance;
 
     const LENDER_NAME = 'api-personal-now-finance';
+    
+    const NOW_FINANCE_SLUG = 'now-finance-submission-terms-1';
 
     const LOAN_TYPE = 'personal';
 
@@ -59,6 +61,9 @@ class Personal extends BaseApi
         
         $endpoint  = config('services.'.$this->name.'.submit-app.url');
         $submitAppPayload = $this->prepareSubmitAppPayload($customerId,$hash);
+        
+        dd($submitAppPayload);
+        
         $this->setRequest($endpoint,$submitAppPayload);
         
         $response = $this->post($submitAppPayload);
@@ -129,6 +134,10 @@ class Personal extends BaseApi
         $auxExpenses = $this->application->auxExpenses()->get();
         $auxExpense = LenderHelpers::aux($auxExpenses, self::LENDER_PREFIX . 'expenses');
         
+        $terms = LenderHelpers::getTermsPerLender(self::NOW_FINANCE_SLUG);
+        $commitments = $this->application->commitments;
+        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
+        
         if(!empty($auxExpense)){
             $accommodationPayedByPartner = (!empty($auxExpense->accommodations_payed_by_partner)) ? $auxExpense->accommodations_payed_by_partner : 0;
             
@@ -139,11 +148,11 @@ class Personal extends BaseApi
             "customer_id"=> "$customerId",
             "hash"=> "$hash",
 
-            "accuracy_acknowledgement"=> true,
-            "privacy_consent_provided"=> true,
-            "discretionary_expenses_acknowledgement"=> true,
-            "electronic_communication_acknowledgement"=> true,
-            "equifax_ve_acknowledgement"=> true,
+            "accuracy_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 5),
+            "privacy_consent_provided"=> LenderHelpers::getCommitment($commitedTerms, 6),
+            "discretionary_expenses_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 7),
+            "electronic_communication_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 8),
+            "equifax_ve_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 9),
 
             "partner_employed"=> 0,
             "accommodations_payed_by_partner"=> $accommodationPayedByPartner,
