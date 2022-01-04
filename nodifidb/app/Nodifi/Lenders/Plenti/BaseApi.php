@@ -128,8 +128,9 @@ abstract class BaseApi
         $url    = $this->url . '/' . $endpoint;
 
         // * email sent to chris
+        if (config('app.env') != 'production') {
 
-        $emailData = [
+            $emailData = [
                 'to' => 'chris.sims@nodifi.com.au',
                 'cc' => 'joy.tapar@nodifi.com.au',
                 'subject' => "Plenti JSON Request",
@@ -137,8 +138,9 @@ abstract class BaseApi
                 'template' => 'emails/templates/bits/any'
             ];
 
-        $email = new EmailController((object) $emailData);
-        $email->sendMail();
+            $email = new EmailController((object) $emailData);
+            $email->sendMail();
+        }
 
         try
 		{
