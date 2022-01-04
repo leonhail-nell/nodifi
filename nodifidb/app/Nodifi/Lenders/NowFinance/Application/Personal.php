@@ -61,9 +61,6 @@ class Personal extends BaseApi
         
         $endpoint  = config('services.'.$this->name.'.submit-app.url');
         $submitAppPayload = $this->prepareSubmitAppPayload($customerId,$hash);
-        
-        dd($submitAppPayload);
-        
         $this->setRequest($endpoint,$submitAppPayload);
         
         $response = $this->post($submitAppPayload);
