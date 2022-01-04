@@ -74,7 +74,7 @@ abstract class BaseApi
             'loan' => [
                 'amount' => $loan->lead_loan_amount,
                 'purpose' => $this->enums['purpose'][$loan->personal_loan_reason],
-                'term' => $this->enums['term'][$loan->quoted_term_months],
+                'term' => $this->enums['term'][$loan->quoted_term_months] ?? null,
                 'repaymentFrequency' => 'Monthly',
                 'brokerServiceFee' => $loan->requested_broker_fee
             ],
