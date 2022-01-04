@@ -14,13 +14,14 @@ class AddDescriptionToTermGroup extends Migration
     public function up()
     {
         Schema::table('terms', function (Blueprint $table) {
+            $table->string('description')->after('id')->nullable();
             $table->string('slug')->after('id')->nullable();
-            $table->string('description')->before('content')->nullable();
             
         });
 
         Schema::table('term_groups', function (Blueprint $table) {
             $table->string('description')->after('slug')->nullable();
+            
         });
     }
 

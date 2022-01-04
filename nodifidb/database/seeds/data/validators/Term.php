@@ -40,7 +40,7 @@ return [
         ],
     ],
     [
-        "id" => "3",
+        "id" => "4",
         "resource" => "$resource",
         "active" => 1,
         "strict" => "1",
