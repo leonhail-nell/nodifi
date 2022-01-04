@@ -8,6 +8,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use App\Http\Helpers\DataHelpers;
 use Exception;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
@@ -165,7 +166,7 @@ class ScenarioCompleted implements ShouldQueue
 
             "Finance_For_Business_Purposes__c" => $lead->finance_for_business_purposes,
             "Additional_Information__c"        => $lead->notes,
-            "Subject"                          => "Scenario - " . self::sanitizeName($lead->name),
+            "Subject"                          => "Scenario - " . DataHelpers::sanitizeNames($lead->name),
             "Description"                      => $lead->description,
             "Strengths__c"                     => $lead->strengths,
             "Concerns__c"                      => $lead->concerns,
@@ -188,11 +189,6 @@ class ScenarioCompleted implements ShouldQueue
 
         return json_encode($finalJSONList);
 
-    }
-
-    public static function sanitizeName($name)
-    {
-        return str_replace("'", "`", $name);
     }
 
 }
