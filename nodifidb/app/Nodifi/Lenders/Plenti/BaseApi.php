@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\Plenti;
 
+use App\Http\Controllers\EmailController;
 use App\Nodifi\Lenders\Traits\Plenti as PlentiTraits;
 
 use App\Http\Helpers\Tests\CommonHelpers;
@@ -125,6 +126,19 @@ abstract class BaseApi
         
         $client = new Client();
         $url    = $this->url . '/' . $endpoint;
+
+        // * email sent to chris
+
+        $emailData = [
+                'to' => 'chris.sims@nodifi.com.au',
+                'cc' => 'joy.tapar@nodifi.com.au',
+                'subject' => "Plenti JSON Request",
+                'body' =>  ['body' =>  $request['body']],
+                'template' => 'emails/templates/bits/any'
+            ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
 
         try
 		{

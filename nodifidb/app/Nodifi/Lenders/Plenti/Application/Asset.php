@@ -34,7 +34,9 @@ class Asset extends BaseApi
 
         $this->payload = $this->preparePayload();
 
-        if (is_null($lenderSub) ) {
+        //* Temporary removing the lender sub condition
+
+        // if (is_null($lenderSub) ) {
 
             $this->setPostRequest();
 
@@ -56,25 +58,25 @@ class Asset extends BaseApi
             $lenderSub->save();
 
 
-        }else{
+        // }else{
 
-            $this->referenceId = $lenderSub->external_reference;
+        //     $this->referenceId = $lenderSub->external_reference;
 
-            $this->setPatchRequest();
+        //     $this->setPatchRequest();
 
-            $response = $this->put($this->request, $this->endpoint);
+        //     $response = $this->put($this->request, $this->endpoint);
 
-            if (is_array($response)) {
+        //     if (is_array($response)) {
 
-                abort("400", $response['message']);
-            }
+        //         abort("400", $response['message']);
+        //     }
 
-            $response = json_decode($response, TRUE);   
+        //     $response = json_decode($response, TRUE);   
 
-            $lenderSub->external_reference = $response['Id'] ?? null;
-            $lenderSub->save();
+        //     $lenderSub->external_reference = $response['Id'] ?? null;
+        //     $lenderSub->save();
 
-        }
+        // }
 
     }
 
@@ -110,6 +112,10 @@ class Asset extends BaseApi
         $people = $application->people;
         $person = $application->getPrimaryPerson();
 
+        //* Quote -------------------------------------
+        $quote = $application->quote;
+        $brokerageAmount = $this->getAssetBrokerageAmount($quote, $loan);
+
         // * Spouse Income -------------------------------------
 
         $spouse = $this->getNonBorrowerSpouse($people);
@@ -135,6 +141,8 @@ class Asset extends BaseApi
         $employmentStartDate =  (!empty($income->start_date)) ? date('Y-m-d\TH:i:s', strtotime($income->start_date)) : null;
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
+
+        $ownershipStatus = $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']);
 
         // * AUX Fields -------------------------------------
         $auxPeople = $person->auxPeople;
@@ -162,7 +170,7 @@ class Asset extends BaseApi
             'Application' => [
                 'applicant' => [
                     'firstName' => $person->first_name,
-                    'middleName' => $person->middle_name,
+                    'middleName' => $isLocal ? 'CC RSONE' : $person->middle_name,
                     'lastName' => $person->last_name,
                     'dateOfBirth' => [
                         'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth))
@@ -206,10 +214,11 @@ class Asset extends BaseApi
                     ]
                 ],
                 'housing' => [
-                    'ownershipStatus' => $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']),
-                    'propertyValue' => $this->mapPropertyValue($assets),
-                    'monthlyMortgage' => $this->mapMonthlyMortgage($expenses),
-                    'mortgageBalance' => $this->mapMortgageBalance($liabilities),
+                    'ownershipStatus' => $ownershipStatus ?? null,
+                    'propertyValue' => $this->mapPropertyValue($assets, $ownershipStatus) ?? 0,
+                    'monthlyMortgage' => $this->mapMonthlyMortgage($expenses, $ownershipStatus) ?? 0,
+                    'mortgageBalance' => $this->mapMortgageBalance($liabilities, $ownershipStatus) ?? 0,
+                    'monthlyRent' => $this->mapMonthlyRent($expenses, $ownershipStatus) ?? 0,
                 ],
                 'income' => [
                     'hasYTDDetail' => true,
@@ -229,16 +238,15 @@ class Asset extends BaseApi
                 ],
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
-                    // 'brokerMobile' => $this->getBrokerDetails($broker->email), //* this is not required
-                    'brokerageAmount' => $loan->requested_broker_fee,
-                    'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
+                    'brokerageAmount' => $brokerageAmount ?? 0,
+                    'rateDiscount' => $loan->customer_discount_rate ?? 0,
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more
                 'loan' => [
                     'term' => "$loan->quoted_term_months",
                     'financeType' => $this->enums['finance_type'][$loan->sale_type],
                     'saleType' => $this->enums['sale_type'][$loan->sale_type],
-                    'deposit' => (int) $purchase->cash_deposit,
+                    'deposit' => (int) $purchase->cash_deposit + (int) $purchase->trade_in_amount,
                     'addon' => '0',
                     'purchasedPrice' => (int) $purchase->purchase_price,
                     'vehicleCondition' => $purchase->condition,
