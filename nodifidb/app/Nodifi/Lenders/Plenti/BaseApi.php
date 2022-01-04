@@ -130,11 +130,13 @@ abstract class BaseApi
         // * email sent to chris
         if (config('app.env') != 'production') {
 
+            $nodifiURL = LenderHelpers::getApplicationURL($this->application);
+
             $emailData = [
                 'to' => 'chris.sims@nodifi.com.au',
                 'cc' => 'joy.tapar@nodifi.com.au',
                 'subject' => "Plenti JSON Request",
-                'body' =>  ['body' =>  $request['body']],
+                'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
                 'template' => 'emails/templates/bits/any'
             ];
 

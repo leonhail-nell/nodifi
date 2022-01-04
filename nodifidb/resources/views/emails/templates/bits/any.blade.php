@@ -3,6 +3,7 @@
     <div style="border-radius: 16px; background: #fff; padding: 40px;">
 
         <div>
+            <br>{{ $body['url'] }}
             <br>{{ $body['body'] }}
         </div>
 
