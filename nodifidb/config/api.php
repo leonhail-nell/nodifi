@@ -62,7 +62,7 @@ return [
 			[
 				'page'           => 'resource-aux-now-finance-expenses',
 				'plural'         => "aux-now-finance-expenses",
-				'singular'       => "aux-now-finance-expenses",
+				'singular'       => "aux-now-finance-expense",
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
@@ -449,6 +449,10 @@ return [
 							[
 								'label' => "Aux Plenti People",
 								'url'   => "resource-aux-plenti-people"
+							],
+							[
+								'label' => "Aux Now Finance Expenses",
+								'url'   => "resource-aux-now-finance-expenses"
 							],
 						]
 					],
