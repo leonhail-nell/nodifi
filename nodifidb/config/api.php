@@ -449,13 +449,18 @@ return [
 							[
 								'label' => "Aux Plenti People",
 								'url'   => "resource-aux-plenti-people"
-							],
+							]
+						]
+					],
+					[
+						'heading' => "Now Finance",
+						'items'	  => [
 							[
 								'label' => "Aux Now Finance Expenses",
 								'url'   => "resource-aux-now-finance-expenses"
 							],
 						]
-					],
+					]
 
 				],
 
