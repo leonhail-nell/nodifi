@@ -178,4 +178,8 @@ class CommonHelpers
     static function limitStrLen($str, $startIdx = 0, $length = 200) {
         return mb_strimwidth($str, $startIdx, $length, "...");
     }
+
+    static function buildFilePath($path) {
+        return join(DIRECTORY_SEPARATOR, $path);
+    }
 }
