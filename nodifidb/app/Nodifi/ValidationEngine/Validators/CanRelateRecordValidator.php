@@ -2,10 +2,10 @@
 
 /*
 *
-* CanRelateUserRecordValidator
+* CanRelateRecordValidator
 *
 * Checks the relationship in the payload of the resource request and if that type is users, the it runs the user logic (permission)
-* Fails validation if there is no permission for the related user record.
+* Fails validation if there is no permission for the related committed users record.
 *
 */
 
@@ -40,7 +40,7 @@ class CanRelateRecordValidator extends Validator {
             return;
         }
 
-        if ($this->hasPermission($this->authUser, $this->relationshipType) || $this->canRelateOwn($this->authUser, $this->relationshipType)) {
+        if ($this->hasPermission($this->authUser, $this->relationshipType)) {
 
             $this->passed = true;
             return;
@@ -69,6 +69,7 @@ class CanRelateRecordValidator extends Validator {
         $this->relationshipType = $this->getRelationshipType($this->relationshipClass);
 
         $this->permissions = Resources::getClass('permissions');
+        $this->user = Resources::getClass('users');
     }
 
     private function hasPermission($user, $resource)
@@ -76,15 +77,38 @@ class CanRelateRecordValidator extends Validator {
         $hasAllPermissions = $user && $user->hasPermission('read', $resource, 'all');
         $hasBasePermissions = Resources::hasBasePermissions('read', $resource);
 
-        return $hasAllPermissions || $hasBasePermissions;
+        return $hasAllPermissions || $hasBasePermissions || $this->canRelateOwn($user, $resource) || $this->canRelateOwnGroupUsers($user, $resource);
     }
 
     private function canRelateOwn($user, $resource)
     {
-        if ($user && $user->canRead('own', $resource))
-        {
+        if ($user && $user->canRead('own', $resource)) {
             foreach ($this->recordIds as $key => $id) {
                 if ($user->id != $id) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private function canRelateOwnGroupUsers($user, $resource)
+    {
+        $groups = $user->groups->pluck('id')->toArray();
+
+        if ($groups && $user->canRead('group', $resource)) {
+            foreach ($this->recordIds as $userKey => $userId) {
+                $groupUser = \App\User::where('id', $userId)->first()->groups()->pluck('id')->toArray();
+                if ($groupUser) {
+                    foreach ($groupUser as $groupKey => $groupId) {
+                        if (!in_array($groupId, $groups)) {
+                            return false;
+                        }
+                    }
+                } else {
                     return false;
                 }
             }
