@@ -60,6 +60,12 @@ return [
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
+				'page'           => 'resource-aux-now-finance-expenses',
+				'plural'         => "aux-now-finance-expenses",
+				'singular'       => "aux-now-finance-expenses",
+				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+			],
+			[
 				'page'           => 'resource-bids',
 				'plural'         => "bids",
 				'singular'       => "bid",

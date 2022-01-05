@@ -1,0 +1,35 @@
+{
+    "data": {
+        "type": "aux-now-finance-expenses",
+        "id": "1",
+        "attributes": {
+            "accommodations-payed-by-partner": "10.9",
+            "living-expenses-payed-by-partner": "5.5",
+            "created-at": "2022-01-04 22:21:15",
+            "updated-at": "2022-01-04 22:21:36"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "expense": {
+                "data": {
+                    "type": "expenses",
+                    "id": "1"
+                }
+            },
+            "validations": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/aux-now-finance-expenses/1/relationships/validations",
+                    "related": "http://nodifi.dat.test/api/v1/aux-now-finance-expenses/1/validations"
+                }
+            }
+        }
+    }
+}
