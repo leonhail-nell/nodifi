@@ -176,6 +176,10 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
     
+    protected function auxExpenses(){
+        return $this->hasMany();
+    }
+    
     protected function commitments()
     {
         return $this->hasMany();
