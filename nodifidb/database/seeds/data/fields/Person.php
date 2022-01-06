@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'people',
     [
         'id'          => '1',
@@ -146,5 +146,5 @@ return array(
         'id'          => '29',
         'active'      => 1,
         'name'        => 'visa',
-    ]
-);
+    ],
+];

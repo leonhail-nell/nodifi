@@ -21,7 +21,6 @@ class Term extends Model
     ];
 
     protected const FOREIGN_KEY_NAME = 'term_id';
-    
 
     public function getCasts()
     {
@@ -36,10 +35,9 @@ class Term extends Model
     public static function getRelated()
     {
         return [
-            'termGroups' => 'term-groups'
+            'termGroups' => 'term-groups',
         ];
     }
-
 
     public static function foreignKeyName()
     {

@@ -2,10 +2,8 @@
 
 namespace App\Nodifi\Lenders\Plenti\Application;
 
-use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\LenderSub;
-use App\Models\Application\Term;
 use App\Nodifi\Lenders\Plenti\BaseApi;
 use App\Nodifi\Lenders\Traits\Plenti;
 use Illuminate\Support\Facades\Log;
@@ -24,7 +22,10 @@ class Personal extends BaseApi
 
     const PLENTI_SLUG = 'plenti-submission-terms-1';
 
-    private $request, $endpoint, $param, $payload;
+    private $request;
+    private $endpoint;
+    private $param;
+    private $payload;
 
     protected function runLender()
     {
@@ -35,54 +36,47 @@ class Personal extends BaseApi
 
         // if (is_null($lenderSub) ) {
 
-            $this->setPostRequest();
+        $this->setPostRequest();
 
-            $response = $this->post($this->request, $this->endpoint);
+        $response = $this->post($this->request, $this->endpoint);
 
-            if (is_array($response)) {
+        if (is_array($response)) {
+            abort('400', $response['message']);
+        }
 
-                abort("400", $response['message']);
+        $response = json_decode($response, true);
 
-            }
-
-            $response = json_decode($response, TRUE);
-
-            $lenderSub = new LenderSub;
-            $lenderSub->application()->associate($this->application);
-            $lenderSub->application;
-            $lenderSub->external_reference = $response['Id'] ?? null;
-            $lenderSub->name = self::LENDER_NAME;
-            $lenderSub->save();
-
+        $lenderSub = new LenderSub;
+        $lenderSub->application()->associate($this->application);
+        $lenderSub->application;
+        $lenderSub->external_reference = $response['Id'] ?? null;
+        $lenderSub->name = self::LENDER_NAME;
+        $lenderSub->save();
 
         // }else{
 
         //     Log::error("Update Application is not supported of Plenti API.");
 
         // }
-
     }
 
-
-    private function setPostRequest(){
-
+    private function setPostRequest()
+    {
         $this->request = $this->setRequest(self::LOAN_TYPE, $this->payload);
-        $this->endpoint = config('services.' . $this->name . '.full-app.url');
-
+        $this->endpoint = config('services.'.$this->name.'.full-app.url');
     }
 
-    private function setPatchRequest(){
-
+    private function setPatchRequest()
+    {
         $appId = [
-            "ApplicationId" => $this->referenceId
+            'ApplicationId' => $this->referenceId,
         ];
 
         $payloadwithAppId = array_merge($appId, $this->payload);
 
         $this->request = $this->setRequest(self::LOAN_TYPE, $payloadwithAppId);
 
-        $this->endpoint = $this->updateURL . '/' .  $this->referenceId  . '/userquote';
-
+        $this->endpoint = $this->updateURL.'/'.$this->referenceId.'/userquote';
     }
 
     protected function preparePayload()
@@ -91,7 +85,7 @@ class Personal extends BaseApi
         // * Personal Data -------------------------------------
         $application = $this->application;
 
-        $loan =   $application->loan;
+        $loan = $application->loan;
         $people = $application->people;
         $person = $application->getPrimaryPerson();
 
@@ -105,8 +99,10 @@ class Personal extends BaseApi
 
         $spouse = $this->getNonBorrowerSpouse($people);
 
-        if (!is_null($spouse)) $spouseIncomes = $spouse->incomes;
-       
+        if (! is_null($spouse)) {
+            $spouseIncomes = $spouse->incomes;
+        }
+
         // * Financial Objects -------------------------------------
 
         $occupancies = $person->occupancies;
@@ -121,9 +117,9 @@ class Personal extends BaseApi
         $address = $this->getCurrentAddressOccupancy($occupancies);
         $income = $this->getCurrentIncome($incomes);
 
-        list($totalExpenses, $otherExpenses, $expense) = $this->sumLivingExpenses($expenses);
+        [$totalExpenses, $otherExpenses, $expense] = $this->sumLivingExpenses($expenses);
 
-        $employmentStartDate =  (!empty($income->start_date)) ? date('Y-m-d\TH:i:s', strtotime($income->start_date)) : null;
+        $employmentStartDate = (! empty($income->start_date)) ? date('Y-m-d\TH:i:s', strtotime($income->start_date)) : null;
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
 
@@ -134,9 +130,9 @@ class Personal extends BaseApi
         $auxLoans = $loan->auxLoans;
         $auxIncomes = $income->auxIncomes;
 
-        $auxPerson = LenderHelpers::aux($auxPeople, self::LENDER_PREFIX . 'people');
-        $auxLoan = LenderHelpers::aux($auxLoans, self::LENDER_PREFIX . 'loans');
-        $auxIncome = LenderHelpers::aux($auxIncomes, self::LENDER_PREFIX . 'incomes');
+        $auxPerson = LenderHelpers::aux($auxPeople, self::LENDER_PREFIX.'people');
+        $auxLoan = LenderHelpers::aux($auxLoans, self::LENDER_PREFIX.'loans');
+        $auxIncome = LenderHelpers::aux($auxIncomes, self::LENDER_PREFIX.'incomes');
 
         // * Array Map -------------------------------------
 
@@ -145,8 +141,8 @@ class Personal extends BaseApi
         $debtsArr = $this->mapDebts($liabilities, $this->enums);
 
         $isLocal = config('app.env') != 'production' ? true : false;
-        $broker =  $application->owner;
-        
+        $broker = $application->owner;
+
         return [
 
             'Type' => 2,
@@ -158,7 +154,7 @@ class Personal extends BaseApi
                     'middleName' => $isLocal ? 'CC RSONE' : $person->middle_name,
                     'lastName' => $person->last_name,
                     'dateOfBirth' => [
-                        'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth))
+                        'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth)),
                     ],
                     'maritalStatus' => $this->enums['marital_status'][$person->marital_status],
                     'residency' => $auxPerson->residency ?? null,
@@ -179,24 +175,24 @@ class Personal extends BaseApi
                     'forseeRepaymentAbilityChange' => false,
                     'foodAndGroceries' => [
                         'amount' => $expense->living_food_and_clothing ?? null,
-                        'frequency' => 'Monthly'
+                        'frequency' => 'Monthly',
                     ],
                     'utilities' => [
                         'amount' => $expense->living_utilities_and_rates ?? null,
-                        'frequency' => 'Monthly'
+                        'frequency' => 'Monthly',
                     ],
                     'phoneAndInternet' => [
                         'amount' => $expense->living_tv_and_communications ?? null,
-                        'frequency' => 'Monthly'
+                        'frequency' => 'Monthly',
                     ],
                     'transport' => [
                         'amount' => $expense->living_transport ?? null,
-                        'frequency' => 'Monthly'
+                        'frequency' => 'Monthly',
                     ],
                     'others' => [
                         'amount' => $otherExpenses ?? null,
-                        'frequency' => 'Monthly'
-                    ]
+                        'frequency' => 'Monthly',
+                    ],
                 ],
                 'housing' => [
                     'ownershipStatus' => $ownershipStatus,
@@ -215,7 +211,7 @@ class Personal extends BaseApi
                     'other' => $secIncomesArr ?? [],
                 ],
                 'employment' => [
-                    $employmentArr // * Employment can be 1 or more
+                    $employmentArr, // * Employment can be 1 or more
                 ],
                 'bank' => [
                     'accountNumber' => $loan->bank_account_number ?? '00000000',
@@ -241,32 +237,30 @@ class Personal extends BaseApi
                     'sourceFromApi' => true,
                 ],
                 'balloonPayment' => [
-                    'enableBalloonPayment' => !empty($loan->quoted_balloon) ? true : false,
+                    'enableBalloonPayment' => ! empty($loan->quoted_balloon) ? true : false,
                     'balloonPaymentAmount' => $loan->quoted_balloon ?? 0,
                     'balloonPaymentPercentage' => $loan->quoted_balloon > 0 ? ($loan->quoted_balloon / $purchase->required_loan_amount) * 100 : 0,
                     'customerReason' => $auxLoan->customer_reason ?? null,
                     'customerReasonExplanation' => $auxLoan->customer_reason_explanation ?? null,
                     'customerPaidMethodWhenLoanDue' => $auxLoan->customer_paid_method_when_loan_due ?? null,
-                ]
-            ]
+                ],
+            ],
         ];
-
-
     }
 
-    private function sampleResponse(){
-
+    private function sampleResponse()
+    {
         return [
-                "Id" => "2306e8d8-792e-42fe-b24d-cb346415e42a",
-                "Errors" => [],
-                "IsCompleted" => false,
-                "Type" => 0,
-                "_links" =>  [
+                'Id' => '2306e8d8-792e-42fe-b24d-cb346415e42a',
+                'Errors' => [],
+                'IsCompleted' => false,
+                'Type' => 0,
+                '_links' =>  [
                     0 =>  [
-                    "Rel" => "",
-                    "Href" => "/application/2306e8d8-792e-42fe-b24d-cb346415e42a"
-                    ]
-                ]
+                    'Rel' => '',
+                    'Href' => '/application/2306e8d8-792e-42fe-b24d-cb346415e42a',
+                    ],
+                ],
             ];
     }
 }

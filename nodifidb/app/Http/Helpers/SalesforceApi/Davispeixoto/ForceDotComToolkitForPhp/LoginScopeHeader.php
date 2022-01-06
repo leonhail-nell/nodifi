@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
     /*
      * Copyright (c) 2007, salesforce.com, inc.
@@ -28,8 +30,6 @@
 
 /**
  * To be used with the Login operation.
- *
- * @package SalesforceSoapClient
  */
 class LoginScopeHeader
 {
@@ -43,5 +43,3 @@ class LoginScopeHeader
         $this->portalId = $portalId;
     }
 }
-
-?>

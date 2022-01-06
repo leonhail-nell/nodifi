@@ -12,8 +12,8 @@ return [
     'nodifi_password' => env('NODIFI_PASSWORD', ''),
 
     /*
-    * Authenticate Nodifi tenant
-    */
+     * Authenticate Nodifi tenant
+     */
 
     'nodifi' => [
 
@@ -25,8 +25,8 @@ return [
     ],
 
     /*
-    * Authenticate Onlineloans tenant
-    */
+     * Authenticate Onlineloans tenant
+     */
 
     'onlineloans' => [
 
@@ -38,8 +38,8 @@ return [
     ],
 
     /*
-    * Authenticate Loan Market tenant
-    */
+     * Authenticate Loan Market tenant
+     */
 
     'loanmarket' => [
 
@@ -51,8 +51,8 @@ return [
     ],
 
     /*
-    * Authenticate Choice tenant
-    */
+     * Authenticate Choice tenant
+     */
 
     'choice' => [
 
@@ -64,8 +64,8 @@ return [
     ],
 
     /*
-    * Authenticate Fast tenant
-    */
+     * Authenticate Fast tenant
+     */
 
     'fast' => [
 
@@ -77,8 +77,8 @@ return [
     ],
 
     /*
-    * Authenticate Plan tenant
-    */
+     * Authenticate Plan tenant
+     */
 
     'plan' => [
 
@@ -87,6 +87,6 @@ return [
             'dat_password'      =>  env('ND_PLAN_API_PASSWORD'),
             'dat_client_id'     =>  env('ND_PLAN_API_CLIENT_ID'),
             'dat_client_secret' =>  env('ND_PLAN_API_CLIENT_SECRET'),
-    ]
+    ],
 
 ];

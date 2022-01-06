@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Liability;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Liability;
 use Faker\Generator as Faker;
 
 $factory->define(Liability::class, function (Faker $faker) {
@@ -32,7 +32,7 @@ $factory->afterCreating(Liability::class, function ($resource) {
     // belongsTo
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'liabilities'],
-        ['parent_kind_id', '<>', null]
+        ['parent_kind_id', '<>', null],
     ]));
 
     // morphedByMany

@@ -12,7 +12,7 @@ class Box extends Model
         'token',
         'b2c_folder',
         'b2c_iframe_url',
-        'b2c_token'
+        'b2c_token',
     ];
     /**
      * Primary key type.
@@ -71,9 +71,8 @@ class Box extends Model
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

@@ -118,11 +118,10 @@ class Array2XML
         $node = $xml->createElement($node_name);
 
         /*
-        * Added this line of codes for Equifax
-        */
+         * Added this line of codes for Equifax
+         */
 
-
-        if ($node_name == "soapenv:Envelope") {
+        if ($node_name == 'soapenv:Envelope') {
             $attrSoapenv = $xml->createAttribute('xmlns:soapenv');
             $attrSoapenv->nodeValue = 'http://schemas.xmlsoap.org/soap/envelope/';
             $node->setAttributeNode($attrSoapenv);
@@ -136,13 +135,12 @@ class Array2XML
             $node->setAttributeNode($attrScor);
         }
 
-
         if (is_array($arr)) {
             // get the attributes first.;
             if (array_key_exists('@attributes', $arr) && is_array($arr['@attributes'])) {
                 foreach ($arr['@attributes'] as $key => $value) {
-                    if (!self::isValidTagName($key)) {
-                        throw new Exception('[Array2XML] Illegal character in attribute name. attribute: ' . $key . ' in node: ' . $node_name);
+                    if (! self::isValidTagName($key)) {
+                        throw new Exception('[Array2XML] Illegal character in attribute name. attribute: '.$key.' in node: '.$node_name);
                     }
                     $node->setAttribute($key, self::bool2str($value));
                 }
@@ -169,19 +167,12 @@ class Array2XML
 
             // recurse to get the node for that key
             foreach ($arr as $key => $value) {
-
-                if (!self::isValidTagName($key)) {
-
+                if (! self::isValidTagName($key)) {
                     if (is_numeric($key)) {
-
                         $key = 'scor:address'; // This is just a workaround for address, I need to enhance this later.
-
-                    }else{
-
-                        throw new Exception('[Array2XML] Illegal character in tag name. tag: ' . $key . ' in node: ' . $node_name);
-
+                    } else {
+                        throw new Exception('[Array2XML] Illegal character in tag name. tag: '.$key.' in node: '.$node_name);
                     }
-
                 }
                 if (is_array($value) && is_numeric(key($value))) {
 
@@ -202,7 +193,7 @@ class Array2XML
 
         // after we are done with all the keys in the array (if it is one)
         // we check if it has any text value, if yes, append it.
-        if (!is_array($arr)) {
+        if (! is_array($arr)) {
             $node->appendChild($xml->createTextNode(self::bool2str($arr)));
         }
 
@@ -238,5 +229,3 @@ class Array2XML
         return preg_match($pattern, $tag, $matches) && $matches[0] == $tag;
     }
 }
-
-?>

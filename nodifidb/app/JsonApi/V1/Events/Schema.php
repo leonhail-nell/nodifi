@@ -11,7 +11,7 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'event-logs' => 'exclude'
+            'event-logs' => 'exclude',
         ]);
     }
 }

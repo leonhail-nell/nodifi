@@ -1,10 +1,10 @@
 <?php
 
-return array(
+return [
 
     'resource' => 'lender-subs',
 
     ['id' => '1', 'active' => 1, 'name' => 'name'],
-    ['id' => '2', 'active' => 1, 'name' => 'external_reference']
+    ['id' => '2', 'active' => 1, 'name' => 'external_reference'],
 
-);
+];

@@ -9,10 +9,10 @@ class Validators extends BaseValidators
     protected $resourceType = 'validation-rules';
 
     protected $blacklistedSortingParameters = [
-        'data'
+        'data',
     ];
 
     protected $blacklistedFilteringParameters = [
-        'data'
+        'data',
     ];
 }

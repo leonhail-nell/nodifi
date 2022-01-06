@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 
 class Commitment extends Model
 {
@@ -22,15 +21,15 @@ class Commitment extends Model
         'updated_at'               => 'datetime',
     ];
 
-    static $excludeFromSchemaAttributes = [
-        'commitmentable_type'
+    public static $excludeFromSchemaAttributes = [
+        'commitmentable_type',
     ];
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'commitment_id';
 
     const EVENTS = [
-        'created'   => 'commitments.created'
+        'created'   => 'commitments.created',
     ];
 
     /*
@@ -47,7 +46,7 @@ class Commitment extends Model
             'committedPeople'     => 'committed-people',
             'committedBusinesses' => 'committed-businesses',
             'committedUsers'      => 'committed-users',
-            'committer'           => null
+            'committer'           => null,
         ];
     }
 
@@ -57,6 +56,7 @@ class Commitment extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
+
     public function terms()
     {
         return $this->belongsToMany('\App\Models\Application\Term', 'commitment_term');

@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\Flex\Flow;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Flex\Flow;
 use Faker\Generator as Faker;
 
 $factory->define(Flow::class, function (Faker $faker) {
@@ -13,7 +13,7 @@ $factory->define(Flow::class, function (Faker $faker) {
     ];
 });
 
-$factory->afterCreating(Flow::class, function($resource) {
+$factory->afterCreating(Flow::class, function ($resource) {
 
     // hasMany
     $step = Helper::makeResource('steps');

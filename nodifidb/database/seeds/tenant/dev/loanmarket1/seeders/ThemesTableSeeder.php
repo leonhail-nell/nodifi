@@ -16,7 +16,7 @@ class ThemesTableSeeder extends ThemeSeeder
 
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'id'              => 1,
                 'name'            => 'Nodifi Default',
@@ -28,7 +28,7 @@ class ThemesTableSeeder extends ThemeSeeder
                 'name'            => 'Loan Market A',
                 'slug'            => 'loan-market-a',
                 'organisation_id' => Organisation::slug('loanmarket'),
-            ]
-        );
+            ],
+        ];
     }
 }

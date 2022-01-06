@@ -8,15 +8,18 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'roles';
 
-    protected function users() {
+    protected function users()
+    {
         return $this->hasMany();
     }
 
-    protected function assignees() {
+    protected function assignees()
+    {
         return $this->hasMany();
     }
 
-    protected function assigners() {
+    protected function assigners()
+    {
         return $this->hasMany();
     }
 }

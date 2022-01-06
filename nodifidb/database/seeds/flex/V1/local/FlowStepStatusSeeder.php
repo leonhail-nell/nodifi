@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Database\Seeder;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use Illuminate\Database\Seeder;
 
 class FlowStepStatusSeeder extends Seeder
 {
@@ -25,6 +25,5 @@ class FlowStepStatusSeeder extends Seeder
         $step_status->step()->associate($step);
         $step_status->value = 'dirty';
         $step_status->save();
-
     }
 }

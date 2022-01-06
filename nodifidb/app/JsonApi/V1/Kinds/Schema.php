@@ -3,7 +3,6 @@
 namespace App\JsonApi\V1\Kinds;
 
 use App\JsonApi\V1\BaseSchema;
-use Illuminate\Support\Facades\URL;
 
 class Schema extends BaseSchema
 {
@@ -22,8 +21,8 @@ class Schema extends BaseSchema
             'expenses'    => 'exclude',
             'references'  => 'exclude',
             'parts'       => 'exclude',
-            'children'    => array(),
-            'parent'      => array(),
+            'children'    => [],
+            'parent'      => [],
         ]);
     }
 }

@@ -11,8 +11,8 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'user'         => array(),
-            'active-group' => array(),
+            'user'         => [],
+            'active-group' => [],
         ]);
     }
 }

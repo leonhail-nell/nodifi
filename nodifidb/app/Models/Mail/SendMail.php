@@ -19,7 +19,7 @@ class SendMail extends Mailable
      */
     public function __construct($data)
     {
-       $this->data = $data;
+        $this->data = $data;
     }
 
     /**
@@ -31,30 +31,25 @@ class SendMail extends Mailable
     {
         $data = $this->data;
 
-        if (isset($data->attachment) && !empty($data->attachment)) {
+        if (isset($data->attachment) && ! empty($data->attachment)) {
             foreach ($data->attachment as $filePath) {
                 $this->attach(storage_path($filePath));
             }
         }
-        
+
         $body = $data->body;
 
-        ((isset($data->cc)) ? $this->cc($data->cc) : "");
+        ((isset($data->cc)) ? $this->cc($data->cc) : '');
 
         //get sender according to tenant
         $domain = tenant()->domains;
         $tenant = explode('.', array_pop($domain))[0];
 
-        $from = config('mail.from.'. $tenant . '.address');
-        $from_name = config('mail.from.'.$tenant. '.name');
-        
+        $from = config('mail.from.'.$tenant.'.address');
+        $from_name = config('mail.from.'.$tenant.'.name');
+
         return  $this->from($from, $from_name)
-        ->view($data->template, compact("body"))
+        ->view($data->template, compact('body'))
         ->subject($data->subject);
-        
     }
-
-    
 }
-
-?>

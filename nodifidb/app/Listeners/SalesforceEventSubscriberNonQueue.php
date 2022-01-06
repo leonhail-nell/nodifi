@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Log;
 
 class SalesforceEventSubscriberNonQueue
 {
-    public function sendFileNoteToSalesforce($event) {
-
+    public function sendFileNoteToSalesforce($event)
+    {
         $LOCAL_ENV = config('app.env') == 'local';
 
         $fileNote = $event->fileNote;
@@ -17,7 +17,7 @@ class SalesforceEventSubscriberNonQueue
         $application = $fileNote->application;
         $sub = $application->sub;
 
-        if ( is_null($sub) && !$LOCAL_ENV ) {
+        if (is_null($sub) && ! $LOCAL_ENV) {
             abort(404, "Application[$application->id] does not have Sub");
         }
 
@@ -27,7 +27,7 @@ class SalesforceEventSubscriberNonQueue
             $objectId = '00Q2O000001SzUMUA0'; //without Opp
         }
 
-        if ((is_null($objectId) && is_null($sub->sf_scenario)) && !$LOCAL_ENV ) {
+        if ((is_null($objectId) && is_null($sub->sf_scenario)) && ! $LOCAL_ENV) {
             abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario");
         }
 
@@ -36,38 +36,34 @@ class SalesforceEventSubscriberNonQueue
         $SalesforceOppId = $sub->sf_opportunity;
 
         if ($objectId != null && empty($sub->sf_opportunity)) {
-
             $SalesforceOppId = SalesforceDataController::fetchConvertedOpportunityId($objectId);
 
-            Log::info('Fetch Opportunity ID. Application ID: ' . $application->id . ', SF Object ID: ' . $SalesforceOppId);
+            Log::info('Fetch Opportunity ID. Application ID: '.$application->id.', SF Object ID: '.$SalesforceOppId);
         }
 
         $fileNoteData = [
-            "Lead__c"          => $objectId ?? null,
-            "Case__c"          => $sub->sf_scenario ?? null,
-            "Opportunity__c"   => $SalesforceOppId ?? null,
-            "Body__c"          => $fileNote->sf_comment_body,
-            "IsPublic__c"      => true,
-            "PathNotes__c"     => true,
+            'Lead__c'          => $objectId ?? null,
+            'Case__c'          => $sub->sf_scenario ?? null,
+            'Opportunity__c'   => $SalesforceOppId ?? null,
+            'Body__c'          => $fileNote->sf_comment_body,
+            'IsPublic__c'      => true,
+            'PathNotes__c'     => true,
         ];
 
-        $fileNoteId  = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
+        $fileNoteId = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application->id);
 
-        if (!is_array($fileNoteId)) {
-
-            Log::info('Created File Note Record. Application ID: ' . $application->id . ', SF Object ID: ' . $fileNoteId);
-
-        }else{
-
-            Log::debug('Error. No File Note Created. Application ID: ' . $application->id , $fileNoteId);
+        if (! is_array($fileNoteId)) {
+            Log::info('Created File Note Record. Application ID: '.$application->id.', SF Object ID: '.$fileNoteId);
+        } else {
+            Log::debug('Error. No File Note Created. Application ID: '.$application->id, $fileNoteId);
         }
 
-        $fileNote->sf_file_note             = $fileNoteId ?? null;
-        $fileNote->sf_lead                  = $objectId;
-        $fileNote->sf_opportunity           = $SalesforceOppId;
-        $fileNote->sf_is_published          = true;
-        $fileNote->sf_created_by            = $event->authUser->id ?? null;
-        $fileNote->sf_last_modified_by      = $event->authUser->id ?? null;
+        $fileNote->sf_file_note = $fileNoteId ?? null;
+        $fileNote->sf_lead = $objectId;
+        $fileNote->sf_opportunity = $SalesforceOppId;
+        $fileNote->sf_is_published = true;
+        $fileNote->sf_created_by = $event->authUser->id ?? null;
+        $fileNote->sf_last_modified_by = $event->authUser->id ?? null;
 
         // - populated when it's sf who calls the api
         // $fileNote->sf_created_date          = ;
@@ -89,6 +85,5 @@ class SalesforceEventSubscriberNonQueue
             FileNoteCreated::class,
             'App\Listeners\SalesforceEventSubscriberNonQueue@sendFileNoteToSalesforce'
         );
-
     }
 }

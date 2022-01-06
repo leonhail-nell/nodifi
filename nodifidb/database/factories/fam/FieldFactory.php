@@ -3,14 +3,14 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\Field;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Field;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 use Faker\Generator as Faker;
 
 $factory->define(Field::class, function (Faker $faker) {
     return [
-        'id'          => $faker->unique()->word . '-' . strval(mt_rand(1, 29) + mt_rand(1, 29)),
+        'id'          => $faker->unique()->word.'-'.strval(mt_rand(1, 29) + mt_rand(1, 29)),
         'active'      => 1,
         'resource'    => $faker->name,
         'name'        => $faker->name,
