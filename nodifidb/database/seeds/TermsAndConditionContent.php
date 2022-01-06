@@ -113,8 +113,9 @@ class TermsAndConditionContent extends Seeder
             
             // time to insert
             $term = new Term;
-            $term->content = $termConfig['content'];
-            $term->slug = $termSlug;
+            $term->content     = $termConfig['content'];
+            $term->description = $termConfig['description'];
+            $term->slug        = $termSlug;
             $term->save();
 
             $this->command->info($this->info_prefix. $termSlug . ' term succesfully created');
@@ -126,11 +127,36 @@ class TermsAndConditionContent extends Seeder
                     $termGroup->save();
                 }
             }
+
+            // lets check if there is a term that needed to be detach from its group
+            if (trim($termConfig['update-term']) != '') {
+                $this->unrelateTerm($termConfig['update-term']);
+            }
         }
 
         $this->command->info($this->info_prefix . 'END');
 
     }
+
+    /**
+     * This will unrelate specific term to its
+     * current term group
+     */
+    private function unrelateTerm($termSlug) {
+        // lets get the term id
+        $term = $this->isTermSlugExist($termSlug);
+
+        if (empty($term)) {
+            $this->command->warn( $this->info_prefix . 'Cannot unrelate ' . $termSlug . '. Term does not exist');
+            return;
+        }
+
+        // lets delete all relationship
+        DB::table('term_term_group')->where('term_id', $term->id)->delete();
+        $this->command->info($this->info_prefix. $termSlug . ' term succesfully removed from term group');
+
+    }
+
 
     /**
      * Get the database object thru config id
@@ -174,7 +200,7 @@ class TermsAndConditionContent extends Seeder
      */
     private function isTermSlugExist($slug) {
         $term = Term::where('slug', $slug)->first();
-        return !empty($term);
+        return $term;
     }
 
 

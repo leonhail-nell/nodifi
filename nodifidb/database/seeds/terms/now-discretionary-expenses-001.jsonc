@@ -9,6 +9,7 @@
   - Once you created a new one update the spreadsheet under IN SEEDER column and add created date
   - To relate the terms to term group, get the correct id in groups.jsonc put it in array under "term-group"
   - To add comment start it with /** and end it with ** /
+  - If you want to update the existing term to its new content you may put the term slug on the update-term property
 
 Contents of groups and terms is taken from 
 https://docs.google.com/spreadsheets/d/1eXqOeaFKclMVau_fsHle1rKDXW5QEiVSai0wqB5PERw/edit#gid=2138753915
@@ -17,6 +18,7 @@ https://docs.google.com/spreadsheets/d/1eXqOeaFKclMVau_fsHle1rKDXW5QEiVSai0wqB5P
 
 {
     "term-groups" : [2],
+    "update-term" : "",
     "description": "*single application",
     "content" : "I agree that my discretionary expenses may be reduced to accommodate the repayment of this personal loan"
 }
