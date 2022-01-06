@@ -16,4 +16,7 @@ return (new MattAllan\LaravelCodeStyle\Config())
     )
     ->setRules([
         '@Laravel' => true,
+        'ordered_imports' => [
+            'sort_algorithm' => 'alpha',
+        ],
     ]);
