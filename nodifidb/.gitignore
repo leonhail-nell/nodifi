@@ -20,3 +20,4 @@ phpunit.xml
 /.vscode
 /db/*
 !/db/readme.md
+.php_cs.cache
