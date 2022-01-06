@@ -52,7 +52,7 @@ class LenderHelpers
             foreach ($termGroup as $key => $tg) {
 
                 if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
-                    $lenderTerms[] = $term->slug;
+                    $lenderTerms[] = $term->id;
                 }
             }
         }

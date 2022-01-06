@@ -364,7 +364,8 @@ trait NowFinance
     public function getTermCommitments($params)
     {
         $commitments = $params['application']->commitments()->latest()->first();
-        $commitedTerms = $commitments->terms()->pluck('slug')->toArray();
+        $commitedTerms = $commitments->terms()->get();
+        //->pluck('slug')->toArray();
         
         dd($commitments,$commitedTerms);
         
