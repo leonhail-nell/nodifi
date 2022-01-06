@@ -3,18 +3,20 @@
 namespace App\JsonApi\V1\Commitments;
 
 use App\Events\Commitment\Created;
-use App\JsonApi\V1\BaseAdapter;
+use App\JsonApi\V1\FamAdapter;
 use App\Models\Application\Commitment;
 
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'commitments';
 
     // RELATIONSHIPS
 
-    protected function created(Commitment $commitment)
+    protected function created($commitment)
     {
-        event(new Created($commitment, []));
+        parent::created($commitment);
+
+        event(new Created($commitment));
     }
 
     protected function application()
