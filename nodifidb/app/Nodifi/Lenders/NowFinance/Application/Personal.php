@@ -136,16 +136,9 @@ class Personal extends BaseApi
         
         $termGroup = ($this->isJointApplication) ? self::NOW_FINANCE_JOINT_SLUG : self::NOW_FINANCE_INDIVIDUAL_SLUG;
         
-        $params = [
-            'application' => $this->application,
-            'term_group' => $termGroup,
-            'term_slugs' => $this->termSlugs,
-            'application_type' => ($this->isJointApplication) ? 'joint' : 'individual'
-        ];
+        $params = [$this->application,$termGroup,$this->termSlugs,$this->isJointApplication];
         
         $termCommitments = $this->getTermCommitments($params);
-        
-        dd($termsCommitments);
         
         if(!empty($auxExpense)){
             $accommodationPayedByPartner = (!empty($auxExpense->accommodations_payed_by_partner)) ? $auxExpense->accommodations_payed_by_partner : 0;
@@ -153,7 +146,7 @@ class Personal extends BaseApi
             $livingExpensesPayedByPartner = (!empty($auxExpense->living_expenses_payed_by_partner)) ? $auxExpense->living_expenses_payed_by_partner : 0;
         }
         
-        return array_merge($applicantEmployerDetails,$livingExpensesDetails,$accomodationExpensesDetails,$termsCommitments,[
+        return array_merge($applicantEmployerDetails,$livingExpensesDetails,$accomodationExpensesDetails,$termCommitments,[
             "customer_id"=> "$customerId",
             "hash"=> "$hash",
 

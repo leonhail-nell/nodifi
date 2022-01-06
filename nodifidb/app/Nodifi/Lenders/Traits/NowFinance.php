@@ -363,26 +363,32 @@ trait NowFinance
     
     public function getTermCommitments($params)
     {
-        $commitments = $params['application']->commitments()->latest()->first();
-        $commitedTerms = $commitments->terms()->get();
-        //->pluck('slug')->toArray();
+        list($application,$termGroup,$termSlugs,$isJointApp) = $params;
         
-        dd($commitments,$commitedTerms);
+        $terms = LenderHelpers::getTermsPerLender($termGroup);
+        $commitments = $application->commitments;
+        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
+        $applicationType = ($isJointApp) ? 'joint' : 'individual';
         
-        $terms = [
-            "accuracy_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 5),
-            "privacy_consent_provided"=> LenderHelpers::getCommitment($commitedTerms, 6),
-            "discretionary_expenses_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 7),
-            "electronic_communication_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 8),
-            "equifax_ve_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 9),
+        return [
+            "accuracy_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, $termSlugs['accuracy_acknowledgement'][$applicationType]),
+            "privacy_consent_provided"=> LenderHelpers::getCommitment($commitedTerms, $termSlugs['accuracy_acknowledgement'][$applicationType]),
+            "discretionary_expenses_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, $termSlugs['accuracy_acknowledgement'][$applicationType]),
+            "electronic_communication_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, $termSlugs['accuracy_acknowledgement'][$applicationType]),
+            "equifax_ve_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, $termSlugs['accuracy_acknowledgement'][$applicationType]),
         ];
         
-        return $terms;
     }
     
-    public function isTermChecked($commitedTerms,$termSlug)
+    public function getTermSlugsPerApplicationType()
     {
-        return in_array($termSlug,$commitedTerms);
+        return [
+            $termSlugs['accuracy_acknowledgement'][$type],
+            $termSlugs['privacy_consent_provided'][$type],
+            $termSlugs['discretionary_expenses_acknowledgement'][$type],
+            $termSlugs['electronic_communication_acknowledgement'][$type],
+            $termSlugs['equifax_ve_acknowledgement'][$type]
+        ];
     }
     
 }
