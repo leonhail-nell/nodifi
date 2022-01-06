@@ -18,13 +18,16 @@ class Personal extends BaseApi
 
     const LENDER_NAME = 'api-personal-now-finance';
     
-    const NOW_FINANCE_SLUG = 'now-finance-submission-terms-1';
+    const NOW_FINANCE_INDIVIDUAL_SLUG = 'now-pl-submission-individual';
+    const NOW_FINANCE_JOINT_SLUG = 'now-pl-submission-joint';
 
     const LOAN_TYPE = 'personal';
 
     const LENDER_PREFIX = 'aux_now_finance_';
     
     private $application, $income, $loan, $primaryApplicant, $occupancies, $liabilities, $expenses;
+    
+    private $isJointApplication;
     
     protected function runLender()
     {
@@ -99,7 +102,7 @@ class Personal extends BaseApi
         
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
-        $isJointApplication = ($this->calculation->application_type == "Consumer - Joint") ? 1 : 0;
+        $this->isJointApplication = ($this->calculation->application_type == "Consumer - Joint") ? 1 : 0;
         
         $applicantDetails = $this->getApplicantDetails($this->applicants, $this->enums);
         
@@ -108,7 +111,7 @@ class Personal extends BaseApi
             "loan_amount" => $this->loan->lead_loan_amount,
             "term_in_months" => $this->loan->quoted_term_months,
             "billing_frequency" => $this->enums['billing_frequency'][$this->loan->requested_payment_frequency],
-            "joint_application" => $isJointApplication,
+            "joint_application" => $this->isJointApplication,
 
             "no_of_debts"=> $numOfDebts,
             
@@ -131,9 +134,18 @@ class Personal extends BaseApi
         $auxExpenses = $this->application->auxExpenses()->get();
         $auxExpense = LenderHelpers::aux($auxExpenses, self::LENDER_PREFIX . 'expenses');
         
-        $terms = LenderHelpers::getTermsPerLender(self::NOW_FINANCE_SLUG);
-        $commitments = $this->application->commitments;
-        $commitedTerms = LenderHelpers::getCommitedTermPerLender($commitments, $terms);
+        $termGroup = ($this->isJointApplication) ? self::NOW_FINANCE_JOINT_SLUG : self::NOW_FINANCE_INDIVIDUAL_SLUG;
+        
+        $params = [
+            'application' => $this->application,
+            'term_group' => $termGroup,
+            'term_slugs' => $this->termSlugs,
+            'application_type' => ($this->isJointApplication) ? 'joint' : 'individual'
+        ];
+        
+        $termCommitments = $this->getTermCommitments($params);
+        
+        dd($termsCommitments);
         
         if(!empty($auxExpense)){
             $accommodationPayedByPartner = (!empty($auxExpense->accommodations_payed_by_partner)) ? $auxExpense->accommodations_payed_by_partner : 0;
@@ -141,15 +153,9 @@ class Personal extends BaseApi
             $livingExpensesPayedByPartner = (!empty($auxExpense->living_expenses_payed_by_partner)) ? $auxExpense->living_expenses_payed_by_partner : 0;
         }
         
-        return array_merge($applicantEmployerDetails,$livingExpensesDetails,$accomodationExpensesDetails,[
+        return array_merge($applicantEmployerDetails,$livingExpensesDetails,$accomodationExpensesDetails,$termsCommitments,[
             "customer_id"=> "$customerId",
             "hash"=> "$hash",
-
-            "accuracy_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 5),
-            "privacy_consent_provided"=> LenderHelpers::getCommitment($commitedTerms, 6),
-            "discretionary_expenses_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 7),
-            "electronic_communication_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 8),
-            "equifax_ve_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 9),
 
             "partner_employed"=> 0,
             "accommodations_payed_by_partner"=> $accommodationPayedByPartner,

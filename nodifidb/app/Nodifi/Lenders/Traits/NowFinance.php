@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\Traits;
 
+use App\Http\Helpers\LenderHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 
 use Carbon\Carbon;
@@ -358,6 +359,29 @@ trait NowFinance
         $termPreviousResidential = ProxyHelpers::getTermPreviousResidential($occupancies);
         
         return ($termCurrentResidential + $termPreviousResidential);
+    }
+    
+    public function getTermCommitments($params)
+    {
+        $commitments = $params['application']->commitments()->latest()->first();
+        $commitedTerms = $commitments->terms()->pluck('slug')->toArray();
+        
+        dd($commitments,$commitedTerms);
+        
+        $terms = [
+            "accuracy_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 5),
+            "privacy_consent_provided"=> LenderHelpers::getCommitment($commitedTerms, 6),
+            "discretionary_expenses_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 7),
+            "electronic_communication_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 8),
+            "equifax_ve_acknowledgement"=> LenderHelpers::getCommitment($commitedTerms, 9),
+        ];
+        
+        return $terms;
+    }
+    
+    public function isTermChecked($commitedTerms,$termSlug)
+    {
+        return in_array($termSlug,$commitedTerms);
     }
     
 }

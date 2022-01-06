@@ -44,6 +44,8 @@ abstract class BaseApi
         //* Load all the enums
         $lenderName = ucfirst(Str::camel($this->name));
         $this->enums = LenderHelpers::getEnumValues($lenderName);
+        
+        $this->termSlugs = LenderHelpers::getTermSlugsValues($lenderName);
     }
     
     protected function data() {
