@@ -37,7 +37,7 @@ class Role extends Model
     protected $casts = [
         'id'     => 'string',
         'name'   => 'string',
-        'active' => 'integer'
+        'active' => 'integer',
     ];
 
     /**
@@ -93,15 +93,14 @@ class Role extends Model
     }
 
     // * SCOPES -----------------------------------------
+
     /**
      * note:
-     * * reference: https://laravel.com/docs/6.x/eloquent#query-scopes
+     * * reference: https://laravel.com/docs/6.x/eloquent#query-scopes.
      */
-
     public function scopeBasePermissions($query, $actions, $resources, $levels = null)
     {
-        $filter = function ($query) use ($actions, $resources, $levels)
-        {
+        $filter = function ($query) use ($actions, $resources, $levels) {
             $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
 
             $query->whereIn('id', $ids);
@@ -112,7 +111,7 @@ class Role extends Model
 
     public function scopeUnassignable($query, $assignee, $assigners)
     {
-        $filter = function($query) use ($assignee) {
+        $filter = function ($query) use ($assignee) {
             $query->where('id', $assignee);
         };
 
@@ -125,5 +124,4 @@ class Role extends Model
     {
         return Role::FOREIGN_KEY_NAME;
     }
-
 }

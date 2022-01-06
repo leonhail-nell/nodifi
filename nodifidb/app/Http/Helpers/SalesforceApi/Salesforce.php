@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Helpers\SalesforceApi;
 
@@ -6,10 +6,7 @@ use App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp\SforceE
 use Exception;
 
 /**
- * Class Salesforce
- * @package Davispeixoto\Laravel5Salesforce
- *
- * The Salesforce service accessor Constructor
+ * Class Salesforce.
  */
 class Salesforce
 {
@@ -38,7 +35,7 @@ class Salesforce
     }
 
     /**
-     * Connect user into salesforce
+     * Connect user into salesforce.
      *
      * @param $configExternal
      * @throws SalesforceException
@@ -48,7 +45,7 @@ class Salesforce
         $wsdl = $configExternal->get('salesforce.wsdl');
 
         if (empty($wsdl)) {
-            $wsdl = __DIR__ . '/Wsdl/enterprise.wsdl.xml';
+            $wsdl = __DIR__.'/Wsdl/enterprise.wsdl.xml';
         }
 
         $user = $configExternal->get('salesforce.username');
@@ -57,9 +54,9 @@ class Salesforce
 
         try {
             $this->sfh->createConnection($wsdl);
-            $this->sfh->login($user, $pass . $token);
+            $this->sfh->login($user, $pass.$token);
         } catch (Exception $e) {
-            throw new SalesforceException('Exception at Constructor' . $e->getMessage() . "\n\n" . $e->getTraceAsString());
+            throw new SalesforceException('Exception at Constructor'.$e->getMessage()."\n\n".$e->getTraceAsString());
         }
     }
 

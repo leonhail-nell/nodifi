@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\DB;
 
 class ValidationRulesTableSeeder extends Seeder
 {
-    CONST DATA_PATH_WINDOWS = 'Database\Seeds\Data\validators';
-    CONST DATA_PATH_LINUX 	= 'database/seeds/data/validators';
+    const DATA_PATH_WINDOWS = 'Database\Seeds\Data\validators';
+    const DATA_PATH_LINUX = 'database/seeds/data/validators';
 
     private $fields = null;
 
@@ -38,22 +38,22 @@ class ValidationRulesTableSeeder extends Seeder
         }
     }
 
-    private function populate(Array &$container): void {
+    private function populate(array &$container): void
+    {
+        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-		$path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 
-        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
-
-        foreach (glob($fullPath."/*") as $filename) {
+        foreach (glob($fullPath.'/*') as $filename) {
             $container[] = require $filename;
         }
     }
 
     // recursive
-    private function insert(Array $data): void
+    private function insert(array $data): void
     {
         foreach ($data as $record) {
-            $record['id'] = Resources::getReferencePrefix($record['resource']) .'-'. $record['id'];
+            $record['id'] = Resources::getReferencePrefix($record['resource']).'-'.$record['id'];
             $this->validateFieldId($record);
             ValidationRule::create($record);
         }
@@ -63,8 +63,9 @@ class ValidationRulesTableSeeder extends Seeder
     {
         $id = $record['field_id'] ?? false;
 
-        if (!$id) return;
-
+        if (! $id) {
+            return;
+        }
 
         $field = $this->fields::find($id);
 

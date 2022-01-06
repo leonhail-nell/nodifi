@@ -6,8 +6,10 @@ use Illuminate\Support\Facades\Auth;
 
 class Completed
 {
-
-    public $flowStatus, $authUser, $eventName, $ip;
+    public $flowStatus;
+    public $authUser;
+    public $eventName;
+    public $ip;
 
     /**
      * Create a new event instance.

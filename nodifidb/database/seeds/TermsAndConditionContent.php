@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Database\Seeder;
 use App\Models\Application\Term;
 use App\Models\Application\TermGroup;
 use App\Http\Helpers\Tests\CommonHelpers;
@@ -11,6 +10,7 @@ use Illuminate\Support\Facades\File;
 /**
  *  php artisan tenant:seed --class=TermsAndConditionContent --tenants={TENANT ID}
  */
+use Illuminate\Database\Seeder;
 
 class TermsAndConditionContent extends Seeder
 {
@@ -220,6 +220,7 @@ class TermsAndConditionContent extends Seeder
         $termGroup->slug = $slug;
         $termGroup->description = $description;
         $termGroup->save();
+
         return $termGroup;
     }
 }

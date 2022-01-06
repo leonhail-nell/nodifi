@@ -66,7 +66,7 @@ class Group extends Model
             'organisation' => null,
             'parent'       => null,
             'children'     => null,
-            'eventLogs'    => 'event-logs'
+            'eventLogs'    => 'event-logs',
         ];
     }
 
@@ -105,11 +105,13 @@ class Group extends Model
         return $this->belongsTo('\App\Models\Application\Organisation');
     }
 
-    public function parent() {
+    public function parent()
+    {
         return $this->belongsTo(self::class, 'parent_id');
     }
 
-    public function children() {
+    public function children()
+    {
         return $this->hasMany(self::class, 'parent_id');
     }
 
@@ -123,7 +125,8 @@ class Group extends Model
         return Group::FOREIGN_KEY_NAME;
     }
 
-    public function canOwnApps() {
+    public function canOwnApps()
+    {
         return $this->can_own_applications === 1;
     }
 }

@@ -5,12 +5,11 @@ namespace App\Nodifi\Lenders\NowFinance;
 use App\Http\Helpers\Tests\CommonHelpers; 
 use App\Http\Helpers\LenderHelpers;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
-
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Log;
 use GuzzleHttp\Client;
 use Str;
 
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 abstract class BaseApi
 {
@@ -22,21 +21,21 @@ abstract class BaseApi
     protected $quoteResponse = [
         'name' => 'NowFinance',
         'logo-class' => 'lender-logo-nowfinance',
-        "supporting-docs" => [
-            "Please check with lender."
+        'supporting-docs' => [
+            'Please check with lender.',
         ],
-        "quotable" => 'No',
-        "actual-payment" => [],
-        "variables" => [
-            "ppsr" => 0,
-            "monthly-account-fee" => 0,
-            "setup-risk-fee" => 0
-        ]    
+        'quotable' => 'No',
+        'actual-payment' => [],
+        'variables' => [
+            'ppsr' => 0,
+            'monthly-account-fee' => 0,
+            'setup-risk-fee' => 0,
+        ],
     ];
-    
-    const CONFIG_PATH_WINDOWS   = 'resources\files\lookup\lenders\NowFinance';
-    const CONFIG_PATH_LINUX     = 'resources/files/lookup/lenders/NowFinance';
-    
+
+    const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\NowFinance';
+    const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders/NowFinance';
+
     public function __construct($application)
     {
         $this->application = $application;
@@ -47,14 +46,16 @@ abstract class BaseApi
         
         $this->termSlugs = LenderHelpers::getTermSlugsValues($lenderName);
     }
-    
-    protected function data() {
+
+    protected function data()
+    {
         return $this->application;
     }
-    
+
     abstract protected function runLender();
-    
-    public function run() {
+
+    public function run()
+    {
         return $this->runLender();
     }
     
@@ -84,33 +85,33 @@ abstract class BaseApi
 		{
 	        $response = $client->request('POST', $this->url, $this->request);
             $response = $response->getBody()->getContents();
-		}
-		catch(\Exception $exception)
-		{
-            Log::error("Application ID: ".$this->application->id." | NowFinance unable to run: ".$exception->getMessage() ." | Payload : ". json_encode($payload));
+        } catch (\Exception $exception) {
+            Log::error('Application ID: '.$this->application->id.' | NowFinance unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+
             return [
                 'code' => 500,
-                'message' => 'NowFinance unable to run. It might be an internal error.'
+                'message' => 'NowFinance unable to run. It might be an internal error.',
             ];
-		}
-        
+        }
+
         return $response;
     }
-    
-    public function getValidation($payload){
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\validation.php' : self::CONFIG_PATH_LINUX . '/validation.php';
-        $fields = include(base_path($path));
+
+    public function getValidation($payload)
+    {
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\validation.php' : self::CONFIG_PATH_LINUX.'/validation.php';
+        $fields = include base_path($path);
         $rules = [];
-        
+
         $validatable_payload = [];
-        array_walk_recursive($payload, function($val, $key) use (&$validatable_payload) {
+        array_walk_recursive($payload, function ($val, $key) use (&$validatable_payload) {
             $validatable_payload[$key] = $val;
         });
-        
+
         foreach ($fields as $fieldName => $field) {
             $rules[$fieldName] = $field['rules'];
         }
-        
+
         return Validator::make($validatable_payload, $rules);
     }
 }

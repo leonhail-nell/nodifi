@@ -6,11 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Organisation extends Model
 {
-
     // No mass assignment.
     protected $fillable = [
         'name',
-        'slug'
+        'slug',
     ];
 
     // The 'data' field is json data.

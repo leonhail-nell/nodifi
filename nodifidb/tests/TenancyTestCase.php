@@ -2,11 +2,10 @@
 
 namespace Tests;
 
-use Tests\TestCase as BaseTestCase;
 use App\Http\Helpers\Console;
-use App\Models\Application\Kind;
-use Illuminate\Support\Facades\DB;
 use App\Traits\TestLogging;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase as BaseTestCase;
 
 /**
  * ! If any changes are made to this class. PLEASE MAKE SURE it won't conflict with its child classes.
@@ -23,7 +22,7 @@ abstract class TenancyTestCase extends BaseTestCase
     protected $seeders = [];
 
     /**
-     * @param String $databaseSetting This runs AFTER all the TESTS
+     * @param string $databaseSetting This runs AFTER all the TESTS
      * null - removes all data
      * retain - retains data
      * delete - deletes tenant and database
@@ -42,11 +41,11 @@ abstract class TenancyTestCase extends BaseTestCase
     {
         parent::setUp();
 
-        $this->domain = "{$this->subDomain}." . config('tenancy.central_domain');
+        $this->domain = "{$this->subDomain}.".config('tenancy.central_domain');
 
         try {
             $tenant = tenancy()->findByDomain($this->domain);
-        } catch(\Exception $ex) {
+        } catch (\Exception $ex) {
             $tenant = tenancy()->create($this->domain);
         }
 
@@ -56,12 +55,12 @@ abstract class TenancyTestCase extends BaseTestCase
     }
 
     /**
-     * ! MUST BE DECLARED ***BEFORE*** All tests
+     * ! MUST BE DECLARED ***BEFORE*** All tests.
      */
-    abstract function testStart();
+    abstract public function testStart();
 
     /**
-     * ! MUST BE RUN BY ABSTRACT FUNCTION testStart()
+     * ! MUST BE RUN BY ABSTRACT FUNCTION testStart().
      */
     protected function start()
     {
@@ -76,20 +75,21 @@ abstract class TenancyTestCase extends BaseTestCase
     }
 
     // Run any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
     /**
-     * ! MUST BE DECLARED ***AFTER*** All tests
+     * ! MUST BE DECLARED ***AFTER*** All tests.
      */
-    abstract function testEnd();
+    abstract public function testEnd();
 
     /**
-     * ! MUST BE RUN BY ABSTRACT FUNCTION testEnd()
+     * ! MUST BE RUN BY ABSTRACT FUNCTION testEnd().
      */
     protected function end()
     {
-        switch($this->databaseSetting)
-        {
+        switch ($this->databaseSetting) {
             case 'retain':
                 $message = "{$this->domain} data retained.";
             break;
@@ -118,7 +118,8 @@ abstract class TenancyTestCase extends BaseTestCase
         $this->assertTrue(true);
     }
 
-    private function clearData($tenantId) {
+    private function clearData($tenantId)
+    {
         $this->artisan('tenants:migrate-fresh', ['--tenants' => $tenantId]);
     }
 
@@ -133,14 +134,16 @@ abstract class TenancyTestCase extends BaseTestCase
     {
         $this->artisan('tenants:seed', ['--tenants' => $tenantId]); // default DatabaseSeeder
 
-        foreach($this->seeders as $seeder) {
+        foreach ($this->seeders as $seeder) {
             $this->artisan('tenants:seed', ['--class' => $seeder, '--tenants' => $tenantId]);
         }
     }
 
     private function setMaxConnections($max_connections)
     {
-        if (!$this->persistentConnection) return;
+        if (! $this->persistentConnection) {
+            return;
+        }
 
         DB::statement(DB::raw("set global max_connections = $max_connections"));
     }

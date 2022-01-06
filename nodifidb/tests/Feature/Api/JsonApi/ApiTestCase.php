@@ -2,12 +2,11 @@
 
 namespace Tests\Feature\Api\JsonApi;
 
-use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
-use Illuminate\Support\Facades\URL;
-use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use Illuminate\Support\Facades\URL;
+use Tests\TenancyTestCase;
 
 // TODO Apply new ApiTestCase (the one in Tests\) to TestCase and JsonApi Tests
 abstract class ApiTestCase extends TenancyTestCase
@@ -16,7 +15,7 @@ abstract class ApiTestCase extends TenancyTestCase
     protected $namespace = 'api/v1';
     private $headers = [
         'Accept' => 'application/vnd.api+json',
-        'Content-Type' => 'application/vnd.api+json'
+        'Content-Type' => 'application/vnd.api+json',
     ];
 
     public function setUp(): void
@@ -27,9 +26,8 @@ abstract class ApiTestCase extends TenancyTestCase
     }
 
     /**
-     * Maybe create a Request Class for these
+     * Maybe create a Request Class for these.
      */
-
     protected function getRequest(String $resource, $id = null, String $parameters = null, String $namespace = '')
     {
         $api = $this->generateApiUrl($namespace, $resource, $id, $parameters);
@@ -90,26 +88,26 @@ abstract class ApiTestCase extends TenancyTestCase
         $id = is_null($id) ? '' : "/$id";
         $parameters = is_null($parameters) ? '' : "?$parameters";
 
-        return "$namespace/$resource" . $id . $parameters;
+        return "$namespace/$resource".$id.$parameters;
     }
 
-    protected function logs($method, Array $data, $body = null)
+    protected function logs($method, array $data, $body = null)
     {
-        list($resource, $response, $parameters) = $data;
+        [$resource, $response, $parameters] = $data;
         $parameters = is_null($parameters) ? '' : "?$parameters";
 
         Console::info("\nResource: $resource", false);
-        Console::info('['.strtoupper($method).'] URL: ' . url()->current() . $parameters, false);
+        Console::info('['.strtoupper($method).'] URL: '.url()->current().$parameters, false);
 
         if (in_array($method, ['post', 'patch'])) {
-            Console::log("Body:", false);
+            Console::log('Body:', false);
             Console::dump(json_encode($body, JSON_PRETTY_PRINT), false);
         }
 
         $content = json_decode($response->content());
 
         if ($content && property_exists($content, 'message')) {
-            Console::warning("Error in Request", false);
+            Console::warning('Error in Request', false);
             Console::warning($content->message, false);
         }
     }
@@ -121,11 +119,11 @@ abstract class ApiTestCase extends TenancyTestCase
      */
     protected function generateRequestBody(String $type, String $resource, String $id = null)
     {
-        $body = array(
+        $body = [
             'data' => [
-                'type' => $resource
+                'type' => $resource,
             ],
-        );
+        ];
 
         if ($attributes = $this->generateAttributes($resource)) {
             $body['data']['attributes'] = $attributes;
@@ -157,9 +155,10 @@ abstract class ApiTestCase extends TenancyTestCase
         $attributes = json_decode($dummyRecord, true);
 
         $formattedAttr = [];
-        foreach($attributes as $field => $value)
-        {
-            if (str_contains($field, 'id') || in_array($field, $relationships)) continue;
+        foreach ($attributes as $field => $value) {
+            if (str_contains($field, 'id') || in_array($field, $relationships)) {
+                continue;
+            }
 
             $field = str_replace('_', '-', $field);
             $formattedAttr[$field] = $value;
@@ -175,14 +174,15 @@ abstract class ApiTestCase extends TenancyTestCase
     {
         $relationships = config("test.api.relationships.$resource");
 
-        if (is_null($relationships)) return null;
+        if (is_null($relationships)) {
+            return;
+        }
 
         $output = [];
-        foreach($relationships as $relationship => $resourceType)
-        {
+        foreach ($relationships as $relationship => $resourceType) {
             $resource = FactoryHelpers::getRandomRecords($resourceType);
 
-            if (!$resource) {
+            if (! $resource) {
                 $resource = factory(Resources::getClass($resourceType))->create();
             }
 
@@ -194,7 +194,6 @@ abstract class ApiTestCase extends TenancyTestCase
 
         return $output;
     }
-
 
     // Needs to be called every after Request in a single test function.
     // Not doing this will result to each request appending to the previous request
@@ -208,7 +207,8 @@ abstract class ApiTestCase extends TenancyTestCase
         URL::forceRootUrl("http://{$this->domain}");
     }
 
-    protected function headers() {
+    protected function headers()
+    {
         return $this->headers;
     }
 }

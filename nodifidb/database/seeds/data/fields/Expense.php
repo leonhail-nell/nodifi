@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'expenses',
     [
         'id'          => '1',
@@ -81,5 +81,5 @@ return array(
         'id'          => '16',
         'active'      => 1,
         'name'        => 'living_other_living_expenses',
-    ]
-);
+    ],
+];

@@ -4,11 +4,9 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use Illuminate\Support\Facades\Log;
-use App\Models\Application\Kind;
-use Illuminate\Support\Facades\Config;
 
 /**
- * This validator allows you to apply the following logic:
+ * This validator allows you to apply the following logic:.
  *
  * IF (the resource is in a certain state)
  * THEN (the resource must also be in this state)
@@ -172,6 +170,7 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
         }
 
         $this->message = ($passed) ? $message : $data['error'];
+
         return $passed;
     }
 
@@ -214,7 +213,7 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
 
         // Get the comparison value.
         $values = $data['value'];
-        if (!is_array($values)) {
+        if (! is_array($values)) {
             $values = [$values];
         }
 
@@ -223,7 +222,6 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
         foreach ($values as $value) {
             $bools[] = $this->$operator($field, $value);
         }
-
 
         // If one of the operations is true, the operation succeeds.
         return $this->or($bools);
@@ -253,18 +251,18 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
         $resource = $this->resource;
 
         // Split the field name into bits based on '.'
-        Log::debug('Finding value for field: ' . $fieldName);
+        Log::debug('Finding value for field: '.$fieldName);
         $fieldPath = explode('.', $fieldName);
 
-        $value = "";
+        $value = '';
 
         if (count($fieldPath) > 1) {
             foreach ($fieldPath as $key => $path) {
                 if ($key != (count($fieldPath) - 1)) {
-                    if(isset($resource)){
+                    if (isset($resource)) {
                         $resource = $resource->$path()->first();
                     } else {
-                        return NULL;
+                        return;
                     }
                 } else {
                     $value = $resource->$path;
@@ -276,8 +274,9 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
                     Log::debug('Path found.');
                     $value = $resource->$path;
                 } else {
-                    Log::debug('The field \'' . $fieldName . '\' does not exist (or is NULL) on the resource \'' . $resource->type . '\'.');
-                    return NULL;
+                    Log::debug('The field \''.$fieldName.'\' does not exist (or is NULL) on the resource \''.$resource->type.'\'.');
+
+                    return;
                 }
             }
         }
@@ -311,55 +310,64 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
 
     private function neq($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' != ' . $value);
+        Log::debug('Boolean check: '.$field.' != '.$value);
+
         return $field != $value;
     }
 
     private function eq($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' == ' . $value);
+        Log::debug('Boolean check: '.$field.' == '.$value);
+
         return $field == $value;
     }
 
     private function gt($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' > ' . $value);
+        Log::debug('Boolean check: '.$field.' > '.$value);
+
         return floatval($field) > floatval($value);
     }
 
     private function gteq($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' >= ' . $value);
+        Log::debug('Boolean check: '.$field.' >= '.$value);
+
         return floatval($field) >= floatval($value);
     }
 
     private function lt($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' < ' . $value);
+        Log::debug('Boolean check: '.$field.' < '.$value);
+
         return floatval($field) < floatval($value);
     }
 
     private function truey($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' == true');
+        Log::debug('Boolean check: '.$field.' == true');
+
         return $field == true;
     }
 
     private function falsey($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' == false');
+        Log::debug('Boolean check: '.$field.' == false');
+
         return $field == false;
     }
 
     private function required($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' is not empty');
-        return !empty($field);
+        Log::debug('Boolean check: '.$field.' is not empty');
+
+        return ! empty($field);
     }
 
     private function empty($field, $value): bool
     {
-        Log::debug('Boolean check: ' . $field . ' is empty');
+        Log::debug('Boolean check: '.$field.' is empty');
+
         return empty($field);
     }
 }

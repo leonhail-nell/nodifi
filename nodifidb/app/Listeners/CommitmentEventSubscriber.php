@@ -7,12 +7,14 @@ use Illuminate\Support\Facades\Auth;
 
 class CommitmentEventSubscriber
 {
-    public function attachCommitter($event) {
-
+    public function attachCommitter($event)
+    {
         $authUser = Auth::user();
         $commitment = $event->commitment;
 
-        if ( $commitment->committer || is_null($authUser) ) return;
+        if ($commitment->committer || is_null($authUser)) {
+            return;
+        }
 
         $commitment->committer()->associate($authUser)->save();
     }
@@ -24,6 +26,6 @@ class CommitmentEventSubscriber
      */
     public function subscribe($events)
     {
-        $events->listen(Created::class, self::class . '@attachCommitter');
+        $events->listen(Created::class, self::class.'@attachCommitter');
     }
 }

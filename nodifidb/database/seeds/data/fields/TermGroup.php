@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'term-groups',
     [
         'id'          => '1',

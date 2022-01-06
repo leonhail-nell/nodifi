@@ -1,7 +1,7 @@
 <?php
 
 // note: does not get set in .env yet so defaults to 1
-$version = 'v' . env('API_VERSION', 1);
+$version = 'v'.env('API_VERSION', 1);
 
 return [
 
@@ -13,206 +13,206 @@ return [
 
 	'docs' => [
 
-		'path' => "api/docs/$version", // URL::to(config('api.docs.path')) to get full url
+		'path' => 'api/docs/$version', // URL::to(config('api.docs.path')) to get full url
 
 		'resources' => [
 
 			[
 				'page'           => 'resource-addresses',
-				'plural'         => "addresses",
-				'singular'       => "address",
+				'plural'         => 'addresses',
+				'singular'       => 'address',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-abn-lookups',
-				'plural'         => "ABN Lookups",
-				'singular'       => "ABN Lookup",
+				'plural'         => 'ABN Lookups',
+				'singular'       => 'ABN Lookup',
 				'build-examples' => null,
 			],
 			[
 				'page'           => 'resource-applications',
-				'plural'         => "applications",
-				'singular'       => "application",
+				'plural'         => 'applications',
+				'singular'       => 'application',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-assets',
-				'plural'         => "assets",
-				'singular'       => "asset",
+				'plural'         => 'assets',
+				'singular'       => 'asset',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-aux-plenti-incomes',
-				'plural'         => "aux-plenti-incomes",
-				'singular'       => "aux-plenti-income",
+				'plural'         => 'aux-plenti-incomes',
+				'singular'       => 'aux-plenti-income',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-aux-plenti-loans',
-				'plural'         => "aux-plenti-loans",
-				'singular'       => "aux-plenti-loan",
+				'plural'         => 'aux-plenti-loans',
+				'singular'       => 'aux-plenti-loan',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-aux-plenti-people',
-				'plural'         => "aux-plenti-people",
-				'singular'       => "aux-plenti-person",
+				'plural'         => 'aux-plenti-people',
+				'singular'       => 'aux-plenti-person',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-aux-now-finance-expenses',
-				'plural'         => "aux-now-finance-expenses",
-				'singular'       => "aux-now-finance-expense",
+				'plural'         => 'aux-now-finance-expenses',
+				'singular'       => 'aux-now-finance-expense',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-bids',
-				'plural'         => "bids",
-				'singular'       => "bid",
+				'plural'         => 'bids',
+				'singular'       => 'bid',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-bid-lenders',
-				'plural'         => "bid-lenders",
-				'singular'       => "bid-lender",
+				'plural'         => 'bid-lenders',
+				'singular'       => 'bid-lender',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-businesses',
-				'plural'         => "businesses",
-				'singular'       => "business",
+				'plural'         => 'businesses',
+				'singular'       => 'business',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-calculations',
-				'plural'         => "calculations",
-				'singular'       => "calculation",
+				'plural'         => 'calculations',
+				'singular'       => 'calculation',
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-commitments',
-				'plural'         => "commitments",
-				'singular'       => "commitment",
+				'plural'         => 'commitments',
+				'singular'       => 'commitment',
 				'build-examples' => ['post', 'get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-events',
-				'plural'         => "events",
-				'singular'       => "event",
+				'plural'         => 'events',
+				'singular'       => 'event',
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-event-logs',
-				'plural'         => "event-logs",
-				'singular'       => "event-log",
+				'plural'         => 'event-logs',
+				'singular'       => 'event-log',
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-expenses',
-				'plural'         => "expenses",
-				'singular'       => "expense",
+				'plural'         => 'expenses',
+				'singular'       => 'expense',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-groups',
-				'plural'         => "groups",
-				'singular'       => "group",
+				'plural'         => 'groups',
+				'singular'       => 'group',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-glasses-guides',
-				'plural'         => "Glasses Guides",
-				'singular'       => "Glasses Guide",
+				'plural'         => 'Glasses Guides',
+				'singular'       => 'Glasses Guide',
 				'build-examples' => null,
 			],
 			[
 				'page'           => 'resource-incomes',
-				'plural'         => "incomes",
-				'singular'       => "income",
+				'plural'         => 'incomes',
+				'singular'       => 'income',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-kinds',
-				'plural'         => "kinds",
-				'singular'       => "kind",
+				'plural'         => 'kinds',
+				'singular'       => 'kind',
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-leads',
-				'plural'         => "leads",
-				'singular'       => "lead",
+				'plural'         => 'leads',
+				'singular'       => 'lead',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-liabilities',
-				'plural'         => "liabilities",
-				'singular'       => "liability",
+				'plural'         => 'liabilities',
+				'singular'       => 'liability',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-loans',
-				'plural'         => "loans",
-				'singular'       => "loan",
+				'plural'         => 'loans',
+				'singular'       => 'loan',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-occupancies',
-				'plural'         => "occupancies",
-				'singular'       => "occupancy",
+				'plural'         => 'occupancies',
+				'singular'       => 'occupancy',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-organisations',
-				'plural'         => "organisations",
-				'singular'       => "organisation",
+				'plural'         => 'organisations',
+				'singular'       => 'organisation',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-parts',
-				'plural'         => "parts",
-				'singular'       => "part",
+				'plural'         => 'parts',
+				'singular'       => 'part',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-people',
-				'plural'         => "people",
-				'singular'       => "person",
+				'plural'         => 'people',
+				'singular'       => 'person',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-purchases',
-				'plural'         => "purchases",
-				'singular'       => "purchase",
+				'plural'         => 'purchases',
+				'singular'       => 'purchase',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-quotes',
-				'plural'         => "quotes",
-				'singular'       => "quote",
+				'plural'         => 'quotes',
+				'singular'       => 'quote',
 				'build-examples' => null,
 			],
 			[
 				'page'           => 'resource-references',
-				'plural'         => "references",
-				'singular'       => "reference",
+				'plural'         => 'references',
+				'singular'       => 'reference',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-subs',
-				'plural'         => "subs",
-				'singular'       => "sub",
+				'plural'         => 'subs',
+				'singular'       => 'sub',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
 			],
 			[
 				'page'           => 'resource-terms',
-				'plural'         => "terms",
-				'singular'       => "term",
+				'plural'         => 'terms',
+				'singular'       => 'term',
 				'build-examples' => ['post', 'get-all', 'get-one']
 			],
 			[
 				'page'           => 'resource-term-groups',
-				'plural'         => "term-groups",
-				'singular'       => "term-group",
+				'plural'         => 'term-groups',
+				'singular'       => 'term-group',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
 			],
 			[
@@ -223,26 +223,26 @@ return [
 			],
 			[
 				'page'           => 'resource-users',
-				'plural'         => "users",
-				'singular'       => "user",
+				'plural'         => 'users',
+				'singular'       => 'user',
 				'build-examples' => ['get-all', 'get-one'],
 			],
 			[
 				'page'           => 'resource-user-settings',
-				'plural'         => "user-settings",
-				'singular'       => "user-setting",
+				'plural'         => 'user-settings',
+				'singular'       => 'user-setting',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
 			],
 			[
 				'page'           => 'resource-quote-settings',
-				'plural'         => "quote-settings",
-				'singular'       => "quote-setting",
+				'plural'         => 'quote-settings',
+				'singular'       => 'quote-setting',
 				'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete']
 			],
 			[
 				'page'           => 'resource-file-notes',
-				'plural'         => "file-notes",
-				'singular'       => "file-note",
+				'plural'         => 'file-notes',
+				'singular'       => 'file-note',
 				'build-examples' => ['post', 'get-all', 'get-one']
 			]
 		],
@@ -252,36 +252,36 @@ return [
 			// Getting Started
 
 			[
-				'heading' => "Getting Started",
+				'heading' => 'Getting Started',
 				'items'   => [
 
 					[
-						'label' => "Introduction",
-						'url'   => "introduction",
+						'label' => 'Introduction',
+						'url'   => 'introduction',
 					],
 					[
-						'label' => "Authentication",
-						'url'   => "authentication",
+						'label' => 'Authentication',
+						'url'   => 'authentication',
 					],
 					[
-						'label' => "Resources",
-						'url'   => "resources",
+						'label' => 'Resources',
+						'url'   => 'resources',
 					],
 					[
-						'label' => "Modifiers",
-						'url'   => "modifiers",
+						'label' => 'Modifiers',
+						'url'   => 'modifiers',
 					],
 					[
-						'label' => "Services",
-						'url'   => "services",
+						'label' => 'Services',
+						'url'   => 'services',
 					],
 					[
-						'label' => "Meta",
-						'url'   => "meta",
+						'label' => 'Meta',
+						'url'   => 'meta',
 					],
 					[
-						'label' => "Keywords",
-						'url'   => "keywords"
+						'label' => 'Keywords',
+						'url'   => 'keywords'
 					],
 				]
 			],
@@ -289,11 +289,11 @@ return [
 			// Validation
 
 			[
-				'heading' => "Validation",
+				'heading' => 'Validation',
 				'items'   => [
 					[
-						'label' => "Enums",
-						'url'   => "values",
+						'label' => 'Enums',
+						'url'   => 'values',
 					],
 				]
 			],
@@ -301,131 +301,131 @@ return [
 			// Resources
 
 			[
-				'heading' => "Resources",
+				'heading' => 'Resources',
 				'items'   => [
 					[
-						'label' => "Addresses",
-						'url'   => "resource-addresses",
+						'label' => 'Addresses',
+						'url'   => 'resource-addresses',
 					],
 					[
-						'label' => "Applications",
-						'url'   => "resource-applications"
+						'label' => 'Applications',
+						'url'   => 'resource-applications'
 					],
 					[
-						'label' => "Assets",
-						'url'   => "resource-assets"
+						'label' => 'Assets',
+						'url'   => 'resource-assets'
 					],
 					[
-						'label' => "Bids",
-						'url'   => "resource-bids"
+						'label' => 'Bids',
+						'url'   => 'resource-bids'
 					],
 					[
-						'label' => "Bid Lenders",
-						'url'   => "resource-bid-lenders"
+						'label' => 'Bid Lenders',
+						'url'   => 'resource-bid-lenders'
 					],
 					[
-						'label' => "Businesses",
-						'url'   => "resource-businesses"
+						'label' => 'Businesses',
+						'url'   => 'resource-businesses'
 					],
 					[
-						'label' => "Calculations",
-						'url'   => "resource-calculations"
+						'label' => 'Calculations',
+						'url'   => 'resource-calculations'
 					],
 					[
-						'label' => "Commitments",
-						'url'   => "resource-commitments"
+						'label' => 'Commitments',
+						'url'   => 'resource-commitments'
 					],
 					[
-						'label' => "Events",
-						'url'   => "resource-events"
+						'label' => 'Events',
+						'url'   => 'resource-events'
 					],
 					[
-						'label' => "Event Logs",
-						'url'   => "resource-event-logs"
+						'label' => 'Event Logs',
+						'url'   => 'resource-event-logs'
 					],
 					[
-						'label' => "Expenses",
-						'url'   => "resource-expenses"
+						'label' => 'Expenses',
+						'url'   => 'resource-expenses'
 					],
 					[
-						'label' => "File Notes",
-						'url'   => "resource-file-notes"
+						'label' => 'File Notes',
+						'url'   => 'resource-file-notes'
 					],
 					[
-						'label' => "Groups",
-						'url'   => "resource-groups"
+						'label' => 'Groups',
+						'url'   => 'resource-groups'
 					],
 					[
-						'label' => "Incomes",
-						'url'   => "resource-incomes"
+						'label' => 'Incomes',
+						'url'   => 'resource-incomes'
 					],
 					[
-						'label' => "Kinds",
-						'url'   => "resource-kinds"
+						'label' => 'Kinds',
+						'url'   => 'resource-kinds'
 					],
 					[
-						'label' => "Leads",
-						'url'   => "resource-leads"
+						'label' => 'Leads',
+						'url'   => 'resource-leads'
 					],
 					[
-						'label' => "Liabilities",
-						'url'   => "resource-liabilities"
+						'label' => 'Liabilities',
+						'url'   => 'resource-liabilities'
 					],
 					[
-						'label' => "Loans",
-						'url'   => "resource-loans"
+						'label' => 'Loans',
+						'url'   => 'resource-loans'
 					],
 					[
-						'label' => "Occupancies",
-						'url'   => "resource-occupancies"
+						'label' => 'Occupancies',
+						'url'   => 'resource-occupancies'
 					],
 					[
-						'label' => "Organisations",
-						'url'   => "resource-organisations"
+						'label' => 'Organisations',
+						'url'   => 'resource-organisations'
 					],
 					[
-						'label' => "Parts",
-						'url'   => "resource-parts"
+						'label' => 'Parts',
+						'url'   => 'resource-parts'
 					],
 					[
-						'label' => "People",
-						'url'   => "resource-people"
+						'label' => 'People',
+						'url'   => 'resource-people'
 					],
 					[
-						'label' => "Purchases",
-						'url'   => "resource-purchases"
+						'label' => 'Purchases',
+						'url'   => 'resource-purchases'
 					],
 					[
-						'label' => "References",
-						'url'   => "resource-references"
+						'label' => 'References',
+						'url'   => 'resource-references'
 					],
 					[
-						'label' => "Subs",
-						'url'   => "resource-subs"
+						'label' => 'Subs',
+						'url'   => 'resource-subs'
 					],
 					[
-						'label' => "Terms",
-						'url'   => "resource-terms"
+						'label' => 'Terms',
+						'url'   => 'resource-terms'
 					],
 					[
-						'label' => "Term Groups",
-						'url'   => "resource-term-groups"
+						'label' => 'Term Groups',
+						'url'   => 'resource-term-groups'
 					],
 					[
-						'label' => "Themes",
-						'url'   => "resource-themes"
+						'label' => 'Themes',
+						'url'   => 'resource-themes'
 					],
 					[
-						'label' => "Users",
-						'url'   => "resource-users"
+						'label' => 'Users',
+						'url'   => 'resource-users'
 					],
 					[
-						'label' => "User Settings",
-						'url'   => "resource-user-settings"
+						'label' => 'User Settings',
+						'url'   => 'resource-user-settings'
 					],
 					[
-						'label' => "Quote Settings",
-						'url'   => "resource-quote-settings"
+						'label' => 'Quote Settings',
+						'url'   => 'resource-quote-settings'
 					]
 				]
 			],
@@ -433,31 +433,31 @@ return [
 			// Aux Resources
 
 			[
-				'heading' => "Aux Resources",
+				'heading' => 'Aux Resources',
 				'items'   => [
 					[
-						'heading' => "Plenti",
+						'heading' => 'Plenti',
 						'items'	  => [
 							[
-								'label' => "Aux Plenti Incomes",
-								'url'   => "resource-aux-plenti-incomes"
+								'label' => 'Aux Plenti Incomes',
+								'url'   => 'resource-aux-plenti-incomes'
 							],
 							[
-								'label' => "Aux Plenti Loans",
-								'url'   => "resource-aux-plenti-loans"
+								'label' => 'Aux Plenti Loans',
+								'url'   => 'resource-aux-plenti-loans'
 							],
 							[
-								'label' => "Aux Plenti People",
-								'url'   => "resource-aux-plenti-people"
+								'label' => 'Aux Plenti People',
+								'url'   => 'resource-aux-plenti-people'
 							]
 						]
 					],
 					[
-						'heading' => "Now Finance",
+						'heading' => 'Now Finance',
 						'items'	  => [
 							[
-								'label' => "Aux Now Finance Expenses",
-								'url'   => "resource-aux-now-finance-expenses"
+								'label' => 'Aux Now Finance Expenses',
+								'url'   => 'resource-aux-now-finance-expenses'
 							],
 						]
 					]
@@ -469,27 +469,27 @@ return [
 			// Modifiers
 
 			[
-				'heading' => "Modifiers",
+				'heading' => 'Modifiers',
 				'items'   => [
 					[
-						'label' => "Filtering",
-						'url'   => "filtering",
+						'label' => 'Filtering',
+						'url'   => 'filtering',
 					],
 					[
-						'label' => "Sorting",
-						'url'   => "sorting",
+						'label' => 'Sorting',
+						'url'   => 'sorting',
 					],
 					[
-						'label' => "Pagination",
-						'url'   => "pagination",
+						'label' => 'Pagination',
+						'url'   => 'pagination',
 					],
 					[
-						'label' => "Links",
-						'url'   => "links",
+						'label' => 'Links',
+						'url'   => 'links',
 					],
 					[
-						'label' => "Keys",
-						'url'   => "modifier-keys",
+						'label' => 'Keys',
+						'url'   => 'modifier-keys',
 					],
 				]
 			],
@@ -497,55 +497,55 @@ return [
 			// Services
 
 			[
-				'heading' => "Services",
+				'heading' => 'Services',
 				'items'   => [
 					[
-						'label' => "ABN Lookup",
-						'url'   => "service-abn-lookup"
+						'label' => 'ABN Lookup',
+						'url'   => 'service-abn-lookup'
 					],
 					[
-						'label' => "Calculate Application",
-						'url'   => "service-calculate",
+						'label' => 'Calculate Application',
+						'url'   => 'service-calculate',
 					],
 					[
-						'label' => "Expand",
-						'url'   => "service-expand",
+						'label' => 'Expand',
+						'url'   => 'service-expand',
 					],
 					[
-						'label' => "Glasses Guide",
-						'url'   => "service-glasses-guide"
+						'label' => 'Glasses Guide',
+						'url'   => 'service-glasses-guide'
 					],
 					[
-						'label' => "Quote",
-						'url'   => "service-quote"
+						'label' => 'Quote',
+						'url'   => 'service-quote'
 					],
 					[
-						'label' => "Template",
-						'url'   => "service-template",
+						'label' => 'Template',
+						'url'   => 'service-template',
 					],
 					[
-						'label' => "Convert Application",
-						'url'   => "service-convert",
+						'label' => 'Convert Application',
+						'url'   => 'service-convert',
 					],
 					[
-						'label' => "Email",
-						'url'   => "service-email",
+						'label' => 'Email',
+						'url'   => 'service-email',
 					],
 					[
-						'label' => "Invite to Application",
-						'url'   => "service-invite",
+						'label' => 'Invite to Application',
+						'url'   => 'service-invite',
 					],
 					[
-						'label' => "Bid PDF Generation",
-						'url'   => "service-bid",
+						'label' => 'Bid PDF Generation',
+						'url'   => 'service-bid',
 					],
 					[
-						'label' => "Clone Application",
-						'url'   => "service-clone",
+						'label' => 'Clone Application',
+						'url'   => 'service-clone',
 					],
 					[
-						'label' => "Init Flow",
-						'url'   => "service-init-flow",
+						'label' => 'Init Flow',
+						'url'   => 'service-init-flow',
 					],
 				]
 			],
@@ -553,11 +553,11 @@ return [
 			// Help
 
 			[
-				'heading' => "Help",
+				'heading' => 'Help',
 				'items'   => [
 					[
-						'label' => "Glossary",
-						'url'   => "help-glossary"
+						'label' => 'Glossary',
+						'url'   => 'help-glossary'
 					],
 				]
 			],

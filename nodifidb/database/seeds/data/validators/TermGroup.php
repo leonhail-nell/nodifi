@@ -2,41 +2,41 @@
 
 $resource = 'term-groups';
 
-return array(
+return [
     [
-        "id" => "1",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "57-1",
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "required",
+        'id' => '1',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '57-1',
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required',
         ],
     ],
     [
-        "id" => "2",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "57-1",
+        'id' => '2',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '57-1',
         'validator' => 'CommonStrictRules',
-        "data" => [
+        'data' => [
             'validation' => 'uniqueSlug',
         ],
     ],
     [
-        "id" => "3",
-        "resource" => "$resource",
-        "active" => 1,
-        "strict" => "1",
-        "level" => "field",
-        "field_id" => "57-1",
-        "validator" => "Laravel",
-        "data" => [
-            "rule" => "string",
+        'id' => '3',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '57-1',
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
         ],
     ],
     [

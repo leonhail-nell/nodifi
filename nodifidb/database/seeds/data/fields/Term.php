@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'terms',
     [
         'id'          => '1',

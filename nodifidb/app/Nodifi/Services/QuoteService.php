@@ -21,8 +21,7 @@ class QuoteService extends Service
 
         if ($resource == 'applications') {
             $quoteController->runFullApp($record, $meta);
-        }
-        else if($resource == 'quote-settings') {
+        } elseif ($resource == 'quote-settings') {
             $quoteController->runQuoteSetting($record);
         }
     }

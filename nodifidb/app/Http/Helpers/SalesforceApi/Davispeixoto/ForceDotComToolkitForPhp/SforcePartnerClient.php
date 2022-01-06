@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
     /*
      * Copyright (c) 2007, salesforce.com, inc.
@@ -29,8 +31,6 @@ use stdClass;
 
 /**
  * SforcePartnerClient class.
- *
- * @package SalesforceSoapClient
  */
 class SforcePartnerClient extends SforceBaseClient
 {
@@ -55,7 +55,7 @@ class SforcePartnerClient extends SforceBaseClient
     {
         $arg = new stdClass;
         foreach ($sObjects as $sObject) {
-            if (isset ($sObject->fields)) {
+            if (isset($sObject->fields)) {
                 $sObject->any = $this->_convertToAny($sObject->fields);
             }
         }
@@ -65,10 +65,10 @@ class SforcePartnerClient extends SforceBaseClient
     }
 
     /**
-     * Merge records
+     * Merge records.
      *
      * @param stdclass $mergeRequest
-     * @param String $type
+     * @param string $type
      * @return mixed
      */
     public function merge($mergeRequest)
@@ -85,13 +85,12 @@ class SforcePartnerClient extends SforceBaseClient
     }
 
     /**
-     *
      * @param array $request
      */
     public function sendSingleEmail($request)
     {
         if (is_array($request)) {
-            $messages = array();
+            $messages = [];
             foreach ($request as $r) {
                 $email = new \SoapVar($r, SOAP_ENC_OBJECT, 'SingleEmailMessage', $this->namespace);
                 array_push($messages, $email);
@@ -101,20 +100,20 @@ class SforcePartnerClient extends SforceBaseClient
             return parent::_sendEmail($arg);
         } else {
             $backtrace = debug_backtrace();
-            error_log('Please pass in array to this function:  ' . $backtrace[0]['function']);
+            error_log('Please pass in array to this function:  '.$backtrace[0]['function']);
+
             return false;
         }
     }
 
     /**
-     *
      * @param array $request
      */
     public function sendMassEmail($request)
     {
         $arg = new stdClass();
         if (is_array($request)) {
-            $messages = array();
+            $messages = [];
             foreach ($request as $r) {
                 $email = new \SoapVar($r, SOAP_ENC_OBJECT, 'MassEmailMessage', $this->namespace);
                 array_push($messages, $email);
@@ -124,7 +123,8 @@ class SforcePartnerClient extends SforceBaseClient
             return parent::_sendEmail($arg);
         } else {
             $backtrace = debug_backtrace();
-            error_log('Please pass in array to this function:  ' . $backtrace[0]['function']);
+            error_log('Please pass in array to this function:  '.$backtrace[0]['function']);
+
             return false;
         }
     }
@@ -162,7 +162,7 @@ class SforcePartnerClient extends SforceBaseClient
         $arg = new stdClass;
         $arg->externalIDFieldName = new \SoapVar($ext_Id, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
         foreach ($sObjects as $sObject) {
-            if (isset ($sObject->fields)) {
+            if (isset($sObject->fields)) {
                 $sObject->any = $this->_convertToAny($sObject->fields);
             }
         }
@@ -183,13 +183,12 @@ class SforcePartnerClient extends SforceBaseClient
     }
 
     /**
-     *
      * @param mixed $response
      * @return array
      */
     private function _retrieveResult($response)
     {
-        $arr = array();
+        $arr = [];
         if (is_array($response)) {
             foreach ($response as $r) {
                 $sobject = new SObject($r);
@@ -202,5 +201,4 @@ class SforcePartnerClient extends SforceBaseClient
 
         return $arr;
     }
-
 }

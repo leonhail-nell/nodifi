@@ -32,5 +32,8 @@ return[
     ],
     "currentEmploymentTimeMonths" => [
         "rules"     => "required",
+    ],
+    "term" => [
+        "rules"     => "required|in:24,36,60,84",
     ]
 ];

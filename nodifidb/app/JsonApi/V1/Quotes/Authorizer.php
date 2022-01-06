@@ -30,10 +30,9 @@ class Authorizer extends BaseAuthorizer
     private function restrictReadAccess()
     {
         // if auth user does not have access to read ALL quotes, then he does not have access to READ resource
-        if ( !$this->authUser->hasPermission('read', $this->resourceType, 'all') )
-        {
+        if (! $this->authUser->hasPermission('read', $this->resourceType, 'all')) {
             $docsPath = config('api.docs.path');
-            $message = config("api.messages.restrict-quote-read");
+            $message = config('api.messages.restrict-quote-read');
 
             $message .= URL::to("$docsPath/resource-quotes");
 

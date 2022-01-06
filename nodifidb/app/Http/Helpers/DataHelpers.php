@@ -9,34 +9,31 @@ class DataHelpers
 {
     public static function maxString($maxLength, $string)
     {
-        return mb_strimwidth($string, 0, $maxLength, "...");
+        return mb_strimwidth($string, 0, $maxLength, '...');
     }
 
-    public static function sanitizeKeys(array $array, string $case='kebab')
+    public static function sanitizeKeys(array $array, string $case = 'kebab')
     {
-        $keys = array();
+        $keys = [];
 
         foreach ($array as $key => $value) {
-
-            switch($case){
-                case "camel":
+            switch ($case) {
+                case 'camel':
                     $key = Str::camel($key);
                 break;
                 default: //Kebab Case
-                    if(is_string($key)){
-
+                    if (is_string($key)) {
                         $key = (strpos($key, ' ') !== false || strpos($key, '_') !== false) ? strtolower($key) : $key;
-        
+
                         $newKey = str_replace('_', ' ', $key);
                         $newKey = str_replace(' ', '', ucwords($newKey));
                         $newKey = self::fromCamelCase($newKey);
-        
+
                         $key = $newKey;
-        
                     }
-                break;  
+                break;
             }
-            
+
             $keys[$key] = $value;
 
             if (is_array($value)) {
@@ -53,102 +50,99 @@ class DataHelpers
         $str = $matches[0];
 
         foreach ($str as &$match) {
-          $match = $match == strtoupper($match) ? strtolower($match) : lcfirst($match);
+            $match = $match == strtoupper($match) ? strtolower($match) : lcfirst($match);
         }
 
         return implode('-', $str);
     }
 
-    public static function arrayValuesToCase(array $input, string $case) {
+    public static function arrayValuesToCase(array $input, string $case)
+    {
+        $output = [];
 
-	    $output = [];
+        foreach ($input as $key => $value) {
+            switch ($case) {
 
-	    foreach($input as $key => $value) {
+                case 'kebab':
+                    $output[$key] = self::toKebabCase($value);
+                    break;
+                case 'snake':
+                    $output[$key] = self::toSnakeCase($value);
+                    break;
+                case 'title':
+                    $output[$key] = self::toTitleCase($value);
+                    break;
+            }
+        }
 
-		    switch ($case) {
-
-			    case "kebab":
-			    	$output[$key] = self::toKebabCase($value);
-			    	break;
-			    case "snake":
-			    	$output[$key] = self::toSnakeCase($value);
-			    	break;
-			    case "title":
-			    	$output[$key] = self::toTitleCase($value);
-			    	break;
-		    }
-	    }
-
-	    return $output;
-
+        return $output;
     }
 
-    public static function arrayKeysToCase(array $input, string $case) {
+    public static function arrayKeysToCase(array $input, string $case)
+    {
+        $output = [];
 
-	    $output = [];
+        foreach ($input as $key => $value) {
+            switch ($case) {
 
-	    foreach($input as $key => $value) {
+                case 'kebab':
+                    $output[self::toKebabCase($key)] = $value;
+                    break;
+                case 'snake':
+                    $output[self::toSnakeCase($key)] = $value;
+                    break;
+                case 'title':
+                    $output[self::toTitleCase($key)] = $value;
+                    break;
+            }
+        }
 
-		    switch ($case) {
-
-			    case "kebab":
-			    	$output[self::toKebabCase($key)] = $value;
-			    	break;
-			    case "snake":
-			    	$output[self::toSnakeCase($key)] = $value;
-			    	break;
-			    case "title":
-			    	$output[self::toTitleCase($key)] = $value;
-			    	break;
-		    }
-	    }
-
-	    return $output;
-
+        return $output;
     }
 
     public static function toKebabCase(string $string)
     {
-	    $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
+        $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
 
-	    //Clean up multiple dashes or whitespaces
-	    $string = preg_replace("/[\s-]+/", " ", $string);
+        //Clean up multiple dashes or whitespaces
+        $string = preg_replace("/[\s-]+/", ' ', $string);
 
-	    //Convert whitespaces and underscore to dash
-	    $string = preg_replace("/[\s_]/", "-", $string);
+        //Convert whitespaces and underscore to dash
+        $string = preg_replace("/[\s_]/", '-', $string);
 
-	    return $string;
+        return $string;
     }
 
     public static function toSnakeCase(string $string)
     {
-	    $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
+        $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
 
-	    //Clean up multiple underscores or whitespaces
-	    $string = preg_replace("/[\s_]+/", " ", $string);
+        //Clean up multiple underscores or whitespaces
+        $string = preg_replace("/[\s_]+/", ' ', $string);
 
-	    //Convert whitespaces and dash to underscore
-	    $string = preg_replace("/[\s-]/", "_", $string);
+        //Convert whitespaces and dash to underscore
+        $string = preg_replace("/[\s-]/", '_', $string);
 
-	    return $string;
+        return $string;
     }
 
     public static function toTitleCase(string $string)
     {
-	    $string = self::toKebabCase($string);
-	    $string = str_replace("-", " ", $string);
-		$string = ucwords($string);
+        $string = self::toKebabCase($string);
+        $string = str_replace('-', ' ', $string);
+        $string = ucwords($string);
 
-	    return $string;
+        return $string;
     }
 
     public static function sanitiseConfirmPasswordPayload($payload)
     {
-        $dataArray = array();
+        $dataArray = [];
 
-        foreach($payload['data']['attributes'] as $key => $data){
-            if($key == "password-confirmation")
-                $key = str_replace("-","_",$key);
+        foreach ($payload['data']['attributes'] as $key => $data) {
+            if ($key == 'password-confirmation') {
+                $key = str_replace('-', '_', $key);
+            }
 
             $dataArray['data']['attributes'][$key] = $data;
         }
@@ -158,31 +152,30 @@ class DataHelpers
 
     public static function sanitizePicklistValues(string $string)
     {
-        $string = str_replace(" - ", "_", $string);
-        $string = str_replace("-", " ", $string);
-        $string = str_replace("_", " - ", $string);
+        $string = str_replace(' - ', '_', $string);
+        $string = str_replace('-', ' ', $string);
+        $string = str_replace('_', ' - ', $string);
 
         return $string;
     }
 
     public static function readableRandomString($length = 6)
-	{
-	    $string = '';
-	    $vowels = array("a","e","i","o","u");
-	    $consonants = array(
-	        'b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm',
-	        'n', 'p', 'r', 's', 't', 'v', 'w', 'x', 'y', 'z'
-	    );
+    {
+        $string = '';
+        $vowels = ['a', 'e', 'i', 'o', 'u'];
+        $consonants = [
+            'b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm',
+            'n', 'p', 'r', 's', 't', 'v', 'w', 'x', 'y', 'z',
+        ];
 
-	    $max = $length / 2;
-	    for ($i = 1; $i <= $max; $i++)
-	    {
-	        $string .= $consonants[rand(0,19)];
-	        $string .= $vowels[rand(0,4)];
-	    }
+        $max = $length / 2;
+        for ($i = 1; $i <= $max; $i++) {
+            $string .= $consonants[rand(0, 19)];
+            $string .= $vowels[rand(0, 4)];
+        }
 
-	    return $string;
-	}
+        return $string;
+    }
 
     public static function removeEmptyItemsFromArray($arr)
     {
@@ -193,18 +186,20 @@ class DataHelpers
                     $new_arr[$key] = $item;
                 }
             }
+
             return $new_arr;
         }
+
         return $arr;
     }
 
     public static function removeItemByKeyFromArray($keys, $arr)
     {
-
         $array = array_map(
             function (array $elem) use ($keys) {
-                if (!is_array($keys)) {
+                if (! is_array($keys)) {
                     unset($elem[$keys]);
+
                     return $elem;
                 } else {
                     return array_diff_key($elem, array_flip($keys));
@@ -219,43 +214,40 @@ class DataHelpers
     public static function removeNullValues($array)
     {
         foreach ($array as $key => $value) {
-
             $new_array[] = array_filter($value);
         }
 
         return $new_array;
-
     }
-    
-    public static function parseDateFormat($date,$format='Y-m-d H:i:s')
+
+    public static function parseDateFormat($date, $format = 'Y-m-d H:i:s')
     {
         $date = Carbon::parse(strtotime($date))->format($format);
-        return $date;
 
+        return $date;
     }
-    
-    public static function sanitizeNames($data, $fields = ['FirstName','LastName'])
+
+    public static function sanitizeNames($data, $fields = ['FirstName', 'LastName'])
     {
-        if(is_array($data)){
+        if (is_array($data)) {
             foreach ($data as $field => $value) {
-                if(in_array($field,$fields)){
-                    $data[$field] = str_replace("'", "`", $value);
+                if (in_array($field, $fields)) {
+                    $data[$field] = str_replace("'", '`', $value);
                 }
             }
         } else {
-            return str_replace("'", "`", $data);
+            return str_replace("'", '`', $data);
         }
-        
+
         return $data;
     }
 
     /**
-     * 
-     * flattenToEndNodeArrays
-     * 
+     * flattenToEndNodeArrays.
+     *
      * Originally created for use in the ApiDocsController
      * Takes a multi-dimensional array (of up to 3 levels deep) e.g...
-     * 
+     *
      * 'a' => [
      *    'b' => [
      *       'c' => [
@@ -279,10 +271,10 @@ class DataHelpers
      *       ]
      *    ]
      * ]
-     * 
+     *
      * ... and flattens it to it's lowest depths, using the $glue param to build the array keys e.g. using '.' as the glue ...
-     * 
-     * 
+     *
+     *
      * 'a' => [
      *    'b.c.d' => [
      *         'dog',
@@ -300,51 +292,38 @@ class DataHelpers
      *      'sheep'
      *    ]
      * ]
-     * 
      */
+    public static function flattenToEndNodeArrays($array, $glue)
+    {
+        $return = [];
 
-    public static function flattenToEndNodeArrays($array, $glue) {
-		
-		$return = [];
+        foreach ($array as $key => $value) {
+            $returnKey = $key;
 
-		foreach($array as $key => $value) {
+            if (self::arrayIsAssociative($array[$key])) {
+                foreach ($array[$key] as $key2 => $value2) {
+                    if (self::arrayIsAssociative($array[$key][$key2])) {
+                        foreach ($array[$key][$key2] as $key3 => $value3) {
+                            $return[$key.$glue.$key2.$glue.$key3] = $array[$key][$key2][$key3];
+                        }
+                    } else {
+                        $return[$key.$glue.$key2] = $array[$key][$key2];
+                    }
+                }
+            } else {
+                $return[$key] = $array[$key];
+            }
+        }
 
-			$returnKey = $key;
+        return $return;
+    }
 
-			if (self::arrayIsAssociative($array[$key])) {
+    public static function arrayIsAssociative(array $arr)
+    {
+        if ([] === $arr) {
+            return false;
+        }
 
-				foreach($array[$key] as $key2 => $value2) {
-
-					if (self::arrayIsAssociative($array[$key][$key2])) {
-
-						foreach($array[$key][$key2] as $key3 => $value3) {
-
-							$return[$key.$glue.$key2.$glue.$key3] = $array[$key][$key2][$key3];
-		
-						}
-
-					} else {
-
-						$return[$key.$glue.$key2] = $array[$key][$key2];
-					}
-				}
-
-
-			} else {
-
-				 $return[$key] = $array[$key];
-
-			}
-
-		}
-		return $return;
-
-	}
-
-	public static function arrayIsAssociative(array $arr)
-	{
-		if (array() === $arr) return false;
-		return array_keys($arr) !== range(0, count($arr) - 1);
-	}
-
+        return array_keys($arr) !== range(0, count($arr) - 1);
+    }
 }

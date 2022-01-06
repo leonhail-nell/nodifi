@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Log;
 
 class SendSMS
 {
-
     protected $params;
 
     protected $apiRoute = 'sms/send';
@@ -18,10 +17,9 @@ class SendSMS
         'sender_id',
     ];
 
-
     public function __construct($params)
     {
-       $this->params = $params;
+        $this->params = $params;
     }
 
     public function send()
@@ -33,26 +31,21 @@ class SendSMS
         return $this->sendApiRequest();
     }
 
-
     private function validateRequest()
     {
-
         $requiredFields = self::SMS_REQUIRED_FIELDS;
 
         foreach ($requiredFields as $field) {
-
-            if (!isset($this->params[$field])) {
-
+            if (! isset($this->params[$field])) {
                 abort(400, "Send SMS failed. SMS data insufficient. (Missing required parameter: $field)");
             }
         }
     }
 
-
     private function sendApiRequest()
     {
         $response = $this->post();
-        
+
         //* Use this for test purposes. This is the sample response from SMS Magic API
         // $response = (object) [
         //     "status" => "submitted",
@@ -61,25 +54,22 @@ class SendSMS
         // ];
 
         if ($response->status == 'submitted') {
-
             return [
                 'status' => 200,
                 'data' => [
-                    'message' => "Text message has been successfully sent.",
+                    'message' => 'Text message has been successfully sent.',
                     'sms-queue-id' => $response->id,
-                    'mobile-number' => $this->params['mobile_number']
+                    'mobile-number' => $this->params['mobile_number'],
                 ],
             ];
-
         } else {
-
-            Log::error('Unable to send sms message for mobiler number ' . $this->params['mobile_number'], array($response));
+            Log::error('Unable to send sms message for mobiler number '.$this->params['mobile_number'], [$response]);
 
             return [
                 'status' => 400,
                 'data' => [
                     'message'   => 'Error. Unable to send message.',
-                    'mobile-number' => $this->params['mobile_number']
+                    'mobile-number' => $this->params['mobile_number'],
                 ],
             ];
         }
@@ -88,24 +78,23 @@ class SendSMS
     private function post()
     {
         $client = new Client();
-        $url    = config('sms.url') . $this->apiRoute;
+        $url = config('sms.url').$this->apiRoute;
 
-        Log::debug("API Params ", array($this->params));
+        Log::debug('API Params ', [$this->params]);
 
         $response = $client->post($url, [
             'headers' => [
                 'cache-control' => 'no-cache',
                 'content-type' => 'application/json',
-                'apikey' =>  config('sms.api_key')
+                'apikey' =>  config('sms.api_key'),
             ],
             'json' => $this->params,
         ]);
 
         $response = json_decode($response->getBody()->getContents());
 
-        Log::debug('SMS send message API response ', array($response));
+        Log::debug('SMS send message API response ', [$response]);
 
         return $response;
     }
-
 }

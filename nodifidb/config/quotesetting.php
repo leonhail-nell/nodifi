@@ -1,4 +1,5 @@
 <?php
+
 return [
 
     /*
@@ -10,8 +11,7 @@ return [
     */
 
     'templates'  => [
-        'consumer_owner' => 
-        [
+        'consumer_owner' => [
             'active'                             => 1,
             'name'                               => 'Consumer New MV Property Owner',
             'loan_product'                       => 'Consumer Asset',
@@ -36,8 +36,7 @@ return [
             'customer_discount_rate'             => 0,
             'template'                           => '1',
         ],
-        'consumer_renter' => 
-        [
+        'consumer_renter' => [
             'active'                             => 1,
             'name'                               => 'Consumer 5yo Used MV Renter',
             'loan_product'                       => 'Consumer Asset',
@@ -62,8 +61,7 @@ return [
             'customer_discount_rate'             => 0,
             'template'                           => '1',
         ],
-        'commercial_rigid' => 
-        [
+        'commercial_rigid' => [
             'active'                             => 1,
             'name'                               => 'Commercial New Rigid Truck',
             'loan_product'                       => 'Commercial Asset',
@@ -92,8 +90,7 @@ return [
             'requested_broker_fee'               => 2500,
             'template'                           => '1',
         ],
-        'commercial_new_car' => 
-        [
+        'commercial_new_car' => [
             'active'                             => 1,
             'name'                               => 'Commercial New Car',
             'loan_product'                       => 'Commercial Asset',
@@ -120,6 +117,6 @@ return [
             'credit_score_range'                 => 0,
             'requested_broker_fee'               => 2500,
             'template'                           => '1',
-        ]
-    ]
+        ],
+    ],
 ];

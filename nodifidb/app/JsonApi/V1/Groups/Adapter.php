@@ -11,15 +11,18 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'groups';
 
-    protected function created($record) {
+    protected function created($record)
+    {
         event(new Created($record));
     }
 
-    protected function updated($record) {
+    protected function updated($record)
+    {
         event(new Updated($record));
     }
 
-    protected function deleted($record) {
+    protected function deleted($record)
+    {
         event(new Deleted($record));
     }
 
