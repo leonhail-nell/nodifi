@@ -2,13 +2,13 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\User;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\User;
 use Faker\Generator as Faker;
 
 $factory->define(User::class, function (Faker $faker) {
     return [
-        'username' => $faker->unique()->userName . strval(mt_rand(1, 1000)),
+        'username' => $faker->unique()->userName.strval(mt_rand(1, 1000)),
         'email' => $faker->email,
         'email_verified_at' => $faker->dateTime(),
         'password' => $faker->password,

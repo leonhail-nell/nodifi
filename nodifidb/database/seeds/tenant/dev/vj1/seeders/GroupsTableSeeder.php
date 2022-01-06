@@ -8,13 +8,13 @@ class GroupsTableSeeder extends GroupSeeder
 {
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'active_theme_id'         => 1,
                 'name'                    => 'Test VJ Group',
                 'slug'                    => 'test-vj-group',
                 'themes'                  => [1],
             ],
-        );
+        ];
     }
 }

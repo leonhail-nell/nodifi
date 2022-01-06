@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'subs',
     [
         'id'          => '1',
@@ -22,4 +22,4 @@ return array(
         'active'      => 1,
         'name'        => 'closed_date',
     ],
-);
+];

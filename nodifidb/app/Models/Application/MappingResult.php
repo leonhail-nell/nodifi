@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class MappingResult extends Model
 {
     protected $fillable = [
-        'output'
+        'output',
     ];
-    
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'mapping_result_id';
 
@@ -22,9 +22,8 @@ class MappingResult extends Model
         'id'             => 'string',
         'application_id' => 'integer',
         'mapping_id'     => 'string',
-        'output'         => 'string'
+        'output'         => 'string',
     ];
-
 
     /*
      * ****************************************
@@ -44,7 +43,7 @@ class MappingResult extends Model
     {
         return $this->casts;
     }
-    
+
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -54,7 +53,7 @@ class MappingResult extends Model
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     public function mapping()
     {
         return $this->belongsTo('\App\Models\Application\Mapping');

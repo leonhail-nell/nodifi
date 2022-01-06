@@ -2,16 +2,14 @@
 
 namespace App\JsonApi\V1;
 
-use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
-use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 use App\Http\Helpers\JsonApi\AdapterHelpers as Helper;
 use App\Http\Helpers\JsonApi\Filters\AuthFilter;
 use App\Http\Helpers\JsonApi\Filters\ComplexFilter;
 use App\Http\Helpers\JsonApi\Resources;
-
-use App\JsonApi\V1\HasMany;
+use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
+use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class BaseAdapter extends AbstractAdapter
 {
@@ -66,7 +64,8 @@ class BaseAdapter extends AbstractAdapter
         Helper::filterRelationships($this->resourceType, $query, $filters);
     }
 
-    protected function authFilter($query) {
+    protected function authFilter($query)
+    {
         return (new AuthFilter($this->resourceType, $query))->run();
     }
 
@@ -84,7 +83,7 @@ class BaseAdapter extends AbstractAdapter
      */
     protected function guessRelation()
     {
-        list($one, $two, $caller) = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 3);
+        [$one, $two, $caller] = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 3);
 
         return $this->modelRelationForField($caller['function']);
     }

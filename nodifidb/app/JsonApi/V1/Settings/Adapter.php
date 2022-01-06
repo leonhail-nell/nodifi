@@ -8,7 +8,8 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'settings';
 
-    protected function block() {
+    protected function block()
+    {
         return $this->belongsTo();
     }
 }

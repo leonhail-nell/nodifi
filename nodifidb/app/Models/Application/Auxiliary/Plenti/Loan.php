@@ -11,8 +11,8 @@ class Loan extends AuxModel
      *
      * @var string
      */
-    protected $table = "{prefix}plenti_loans";
-    
+    protected $table = '{prefix}plenti_loans';
+
     protected $fillable = [
         'customer_reason',
         'customer_reason_explanation',
@@ -50,7 +50,7 @@ class Loan extends AuxModel
     {
         return [
             'application'   => null,
-            'loan'          => null
+            'loan'          => null,
         ];
     }
 
@@ -60,7 +60,7 @@ class Loan extends AuxModel
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     public function loan()
     {
         return $this->belongsTo('\App\Models\Application\Loan');
@@ -78,11 +78,9 @@ class Loan extends AuxModel
         return SELF::FOREIGN_KEY_NAME;
     }
 
-
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

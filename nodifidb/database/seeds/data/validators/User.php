@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
-
 $resource = 'users';
 
-return array(
+return [
     [
         'id' => '1',
         'resource' => $resource,
@@ -109,4 +107,4 @@ return array(
             'validation' => 'cannotUpdateWithActiveGroup',
         ],
     ],
-);
+];

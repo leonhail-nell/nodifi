@@ -11,7 +11,7 @@ class Schema extends BaseSchema
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
-            'field' => array(),
+            'field' => [],
             'flows' => 'exclude',
             'validations' => 'exclude',
         ]);

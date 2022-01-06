@@ -84,7 +84,7 @@ class Business extends Model
             'parentParts'       => 'parent-parts',
             'childParts'        => 'child-parts',
             'validations'       => null,
-            'commitments'       => null
+            'commitments'       => null,
         ];
     }
 
@@ -94,7 +94,7 @@ class Business extends Model
     }
 
     /**
-     * Return application this business belongs to
+     * Return application this business belongs to.
      */
     public function application()
     {
@@ -102,16 +102,15 @@ class Business extends Model
     }
 
     /**
-     * Return kind this business belongs to
+     * Return kind this business belongs to.
      */
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
 
-
     /**
-     * Return addresses attached
+     * Return addresses attached.
      */
     public function addresses()
     {
@@ -120,7 +119,7 @@ class Business extends Model
     }
 
     /**
-     * Return incomes attached
+     * Return incomes attached.
      */
     public function incomes()
     {
@@ -129,7 +128,7 @@ class Business extends Model
     }
 
     /**
-     * Return assets attached
+     * Return assets attached.
      */
     public function assets()
     {
@@ -137,7 +136,7 @@ class Business extends Model
     }
 
     /**
-     * Return liabilities attached
+     * Return liabilities attached.
      */
     public function liabilities()
     {
@@ -145,7 +144,7 @@ class Business extends Model
     }
 
     /**
-     * Return expenses attached
+     * Return expenses attached.
      */
     public function expenses()
     {
@@ -153,9 +152,8 @@ class Business extends Model
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
@@ -167,7 +165,7 @@ class Business extends Model
     }
 
     /**
-     * Return people attached as children to this business
+     * Return people attached as children to this business.
      */
     // ! [FLEX1-569]
     // public function people()
@@ -177,7 +175,7 @@ class Business extends Model
     // }
 
     /**
-     * Return businesses attached as children to this business
+     * Return businesses attached as children to this business.
      */
     // ! [FLEX1-569]
     // public function businesses()
@@ -187,7 +185,7 @@ class Business extends Model
     // }
 
     /**
-     * Return businesses attached as parents to this business
+     * Return businesses attached as parents to this business.
      */
     // ! [FLEX1-569]
     // public function parentBusinesses()
@@ -197,7 +195,7 @@ class Business extends Model
     // }
 
     /**
-     * Return loans attached as parents to this person
+     * Return loans attached as parents to this person.
      */
     // ! [FLEX1-569]
     // public function parentLoans()
@@ -206,19 +204,23 @@ class Business extends Model
     //         ->withPivot('role_id');
     // }
 
-    public function parentParts() {
+    public function parentParts()
+    {
         return $this->morphMany('App\Models\Application\Part', 'child_partable');
     }
 
-    public function childParts() {
+    public function childParts()
+    {
         return $this->morphMany('App\Models\Application\Part', 'parent_partable');
     }
 
-    public function isPrimaryBusiness() {
-
+    public function isPrimaryBusiness()
+    {
         $part = $this->parentParts()->where('priority', 1)->first(); // added where clause to look for priority 1
 
-        if ( !isset($part) ) return false;
+        if (! isset($part)) {
+            return false;
+        }
 
         $kind = $part->kind()->first();
 

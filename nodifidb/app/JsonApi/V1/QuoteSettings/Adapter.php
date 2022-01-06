@@ -22,7 +22,7 @@ class Adapter extends BaseAdapter
         $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
 
         if ($userInPayload->doesntExist() && $user) {
-        	$quoteSetting->owner()->associate($user)->save();
+            $quoteSetting->owner()->associate($user)->save();
         }
     }
 

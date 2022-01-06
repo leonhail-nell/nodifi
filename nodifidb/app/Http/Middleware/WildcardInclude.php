@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use Closure;
 use App\Http\Helpers\JsonApi\Resources;
+use Closure;
 use Illuminate\Support\Str;
 
 class WildcardInclude
@@ -15,9 +15,9 @@ class WildcardInclude
      */
     public function handle($request, Closure $next)
     {
-        list($resourceType, $id, $fullUrl) = parseUrl($request);
+        [$resourceType, $id, $fullUrl] = parseUrl($request);
 
-        if (!Str::contains($fullUrl, '%2A')) { // %2A is the encoded value of *
+        if (! Str::contains($fullUrl, '%2A')) { // %2A is the encoded value of *
             return $next($request);
         }
 
@@ -28,10 +28,10 @@ class WildcardInclude
         $includeStr = implode(',', $relationships);
 
         // this code updates the request passed before it is processed
-        $request->query->set('include',$includeStr);
-        $request->server->set('REQUEST_URI',"/api/v1/".$resourceType."?include=$includeStr");
-        $request->server->set('REDIRECT_QUERY_STRING',"include=$includeStr");
-        $request->server->set('QUERY_STRING',"include=$includeStr");
+        $request->query->set('include', $includeStr);
+        $request->server->set('REQUEST_URI', '/api/v1/'.$resourceType."?include=$includeStr");
+        $request->server->set('REDIRECT_QUERY_STRING', "include=$includeStr");
+        $request->server->set('QUERY_STRING', "include=$includeStr");
 
         return $next($request);
     }

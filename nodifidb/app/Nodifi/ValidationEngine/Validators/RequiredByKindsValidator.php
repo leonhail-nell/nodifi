@@ -2,10 +2,9 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
+use App\Models\Application\Kind;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use Illuminate\Support\Facades\Log;
-use App\Models\Application\Kind;
-use Illuminate\Support\Facades\Config;
 
 /**
  * This validator allows you to make a field required if the resource
@@ -23,10 +22,11 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
         $kindsOptional = null;
         $message = null;
         $missingField = false;
-        
+
         // If there are no types or a field to check, then the validation passes.
-        if (!isset($data['kinds']) || $validation_rule->field_id === '') {
+        if (! isset($data['kinds']) || $validation_rule->field_id === '') {
             $this->message = 'Validation passed.';
+
             return true;
         } else {
             $kindsRequired = $data['kinds']['required'];
@@ -34,7 +34,7 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
         }
 
         // Ensure arrays are arrays.
-        $allKinds = array_merge($kindsRequired,$kindsOptional);
+        $allKinds = array_merge($kindsRequired, $kindsOptional);
 
         // Get all types for this rule, then check if the resource has one of those types.
         $kinds = Kind::whereIn('id', $allKinds)->get();
@@ -46,23 +46,25 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
             }
         }
 
-		Log::debug($validation_rule->field()->first()->name);
+        Log::debug($validation_rule->field()->first()->name);
         $this->message = 'Validation passed.';
         $field = $validation_rule->field()->first()->name;
         // If the resource has the kind, check to see if the field is set.
         if ($resourceKind) {
-            if(in_array($resourceKind->id,$kindsRequired)){
-                $assertField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
+            if (in_array($resourceKind->id, $kindsRequired)) {
+                $assertField = (! isset($resource->$field) || $resource->$field === '') ? true : false;
                 if ($assertField) {
                     $this->message = $this->makeMessage(false, "{$validation_rule->resource} of kind '{$resourceKind->name}' require the field '{$field}'.");
+
                     return false;
                 }
             }
         } else {
             $kind = Kind::find($resource->kind_id);
-            $assertField = (!isset($resource->$field) || $resource->$field === '') ? true : false;
-            if (!$assertField) {
+            $assertField = (! isset($resource->$field) || $resource->$field === '') ? true : false;
+            if (! $assertField) {
                 $this->message = $this->makeMessage(false, "The field '{$field}' must be null for {$validation_rule->resource} of kind '{$kind->name}'");
+
                 return false;
             }
         }

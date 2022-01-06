@@ -2,10 +2,10 @@
 
 namespace App\Nodifi\Services;
 
-use App\Nodifi\CalculationEngine;
+use App\Events\Application\Converted;
 use App\Http\Helpers\Business\TemplateHelpers;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Events\Application\Converted;
+use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
 
 class AppConvertService extends Service
@@ -16,7 +16,7 @@ class AppConvertService extends Service
         '3-2', // Applicant
         '3-6', // Non-Borrowing Spouse
         '3-7', // Partner
-        '3-13' // Trustee
+        '3-13', // Trustee
     ];
 
     protected const APPLICANT_PART_KIND_ID = '3-2';
@@ -35,8 +35,7 @@ class AppConvertService extends Service
         $data = $this->data();
         $data = $data['data'] ?? $data;
 
-        foreach($data as $key => $value)
-        {
+        foreach ($data as $key => $value) {
             $key = str_replace('-', '_', $key);
 
             $this->$key = $value;
@@ -47,9 +46,8 @@ class AppConvertService extends Service
     {
         $app = Resources::getClass('applications')::where('id', $this->application_id)->first();
 
-        if ( !$app->accessible('update') )
-        {
-            abort(403, "You have no access to this application.");
+        if (! $app->accessible('update')) {
+            abort(403, 'You have no access to this application.');
         }
 
         $this->dismantle($app);
@@ -57,30 +55,30 @@ class AppConvertService extends Service
         if ($app->loan()->exists()) {
             $loan = $app->loan()->first();
             switch ($this->to) {
-                case 'consumer-individual' :
-                case 'consumer-joint' :
-                case 'consumer-individual-non-borrowing-spouse' :
+                case 'consumer-individual':
+                case 'consumer-joint':
+                case 'consumer-individual-non-borrowing-spouse':
                     $loan->kind_id = '2-5'; // Individual
                     $loan->finance_for_business_purposes = 'No';
                 break;
-                case 'commercial-company' :
+                case 'commercial-company':
                     $loan->kind_id = '2-2'; // Company
                     $loan->finance_for_business_purposes = 'Yes';
                 break;
-                case 'commercial-partnership' :
+                case 'commercial-partnership':
                     $loan->kind_id = '2-3'; // Partnership
                     $loan->finance_for_business_purposes = 'Yes';
                 break;
-                case 'commercial-trust-individual-trustee' :
-                case 'commercial-trust-company-trustee' :
+                case 'commercial-trust-individual-trustee':
+                case 'commercial-trust-company-trustee':
                     $loan->kind_id = '2-4'; // Trust
                     $loan->finance_for_business_purposes = 'Yes';
                 break;
-                case 'commercial-sole-trader' :
+                case 'commercial-sole-trader':
                     $loan->kind_id = '2-6'; // Sole Trader
                     $loan->finance_for_business_purposes = 'Yes';
                 break;
-                case 'commercial-payg-chattel-mortgage' :
+                case 'commercial-payg-chattel-mortgage':
                     $loan->kind_id = '2-5'; // Individual
                     $loan->finance_for_business_purposes = 'Yes';
                 break;
@@ -89,38 +87,38 @@ class AppConvertService extends Service
         }
 
         switch ($this->to) {
-            case 'consumer-individual' :
-            case 'commercial-sole-trader' :
-            case 'commercial-payg-chattel-mortgage' :
+            case 'consumer-individual':
+            case 'commercial-sole-trader':
+            case 'commercial-payg-chattel-mortgage':
                 $people = $app->people()->get();
                 $person = $people->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $person, ['priority' => 1]);
             break;
-            case 'consumer-joint' :
+            case 'consumer-joint':
                 $people = $app->people()->get();
                 $primary_applicant = $people->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $primary_applicant, ['priority' => 1]);
                 $secondary_applicant = $people->where('id', $this->applicant_2_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $secondary_applicant, ['priority' => 2]);
             break;
-            case 'consumer-individual-non-borrowing-spouse' :
+            case 'consumer-individual-non-borrowing-spouse':
                 $people = $app->people()->get();
                 $primary_applicant = $people->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $primary_applicant, ['priority' => 1]);
                 $secondary_applicant = $people->where('id', $this->non_borrowing_spouse_1_id)->first();
                 TemplateHelpers::relateParts($app, self::NON_BORROWING_SPOUSE_PART_KIND_ID, $loan, $secondary_applicant, ['priority' => 2]);
             break;
-            case 'commercial-company' :
+            case 'commercial-company':
                 $businesses = $app->businesses()->get();
                 $business = $businesses->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1]);
             break;
-            case 'commercial-partnership' :
+            case 'commercial-partnership':
                 $businesses = $app->businesses()->get();
                 $business = $businesses->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1]);
             break;
-            case 'commercial-trust-individual-trustee' :
+            case 'commercial-trust-individual-trustee':
                 $businesses = $app->businesses()->get();
                 $people = $app->people()->get();
                 $business = $businesses->where('id', $this->applicant_1_id)->first();
@@ -128,7 +126,7 @@ class AppConvertService extends Service
                 $trustee = $people->where('id', $this->trustee_1_id)->first();
                 TemplateHelpers::relateParts($app, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
             break;
-            case 'commercial-trust-company-trustee' :
+            case 'commercial-trust-company-trustee':
                 $businesses = $app->businesses()->get();
                 $business = $businesses->where('id', $this->applicant_1_id)->first();
                 TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1]);
@@ -138,20 +136,20 @@ class AppConvertService extends Service
         }
 
         $this->calculate($app);
-        
+
         event(new Converted($app));
     }
 
     /*
     Delete all parts that are of the following kinds:
 
-		- Applicant
-		- Non-Borrowing Spouse
-		- Partner
-		- Trustee
+        - Applicant
+        - Non-Borrowing Spouse
+        - Partner
+        - Trustee
 
-	We're basically dismantling any top-level applicant, partnership or trust structures. We don't dismantle companies as the entire company entity can be reassigned to a new role with all its sub structure in tact.
-	*/
+    We're basically dismantling any top-level applicant, partnership or trust structures. We don't dismantle companies as the entire company entity can be reassigned to a new role with all its sub structure in tact.
+    */
     private function dismantle($app)
     {
         $parts = $app->parts()->whereIn('kind_id', self::PART_KIND_IDS_TO_REMOVE);
