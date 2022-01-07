@@ -12,4 +12,4 @@ return [
         'active'      => 1,
         'name'        => 'description',
     ]
-);
+];
