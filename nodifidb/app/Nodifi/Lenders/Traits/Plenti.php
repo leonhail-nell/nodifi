@@ -136,7 +136,7 @@ trait Plenti
                 $related_kind = Helpers::getKindName('Liability', $liability->kind->id);
 
                 if ($related_kind == 'Mortgage - Owner Occupied' || $related_kind == 'Mortgage - Investment') {
-                    $amount += $liability->amount_financed;
+                    $amount += $liability->amount_owing;
                 }
             }
 

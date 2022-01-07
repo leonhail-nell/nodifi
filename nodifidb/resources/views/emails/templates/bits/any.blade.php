@@ -3,7 +3,8 @@
     <div style="border-radius: 16px; background: #fff; padding: 40px;">
 
         <div>
-            <br>{{ $body['body'] }}
+            Application URL : {{ $body['url'] }}
+            <br><br>Request Body : {{ $body['body'] }}
         </div>
 
     </div>
