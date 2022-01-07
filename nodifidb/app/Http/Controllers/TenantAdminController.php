@@ -32,8 +32,12 @@ class TenantAdminController extends Controller
      */
     public function add(Request $request)
     {
+        $tenantName = str_replace($request->getHost(), '', $request->input('tenant_name'));
+        $tenantName = rtrim($tenantName, '.');
+        $tenantName .= ".{$request->getHost()}";
+
         Tenant::new()
-            ->withDomains([$request->input('tenant_name').'.'.$_SERVER['SERVER_NAME']])
+            ->withDomains([$tenantName])
             //->withData(['plan' => 'free'])
             ->save();
 
