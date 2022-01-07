@@ -9,7 +9,7 @@ class Method extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}methods";
+    protected $table = '{prefix}methods';
 
     /**
      * The attributes that are mass assignable.
@@ -41,17 +41,20 @@ class Method extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'methodType' => 'method-type',
         ];
     }
 
-    public function methodable() {
+    public function methodable()
+    {
         return $this->morphTo();
     }
 
-    public function methodType() {
+    public function methodType()
+    {
         return $this->belongsTo("$this->modelPath\MethodType");
     }
 }

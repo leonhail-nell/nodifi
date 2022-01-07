@@ -9,7 +9,7 @@ class Component extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}components";
+    protected $table = '{prefix}components';
 
     /**
      * The attributes that are mass assignable.
@@ -38,13 +38,15 @@ class Component extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'blocks' => null,
         ];
     }
 
-    public function blocks() {
+    public function blocks()
+    {
         return $this->hasMany("$this->modelPath\Block");
     }
 }

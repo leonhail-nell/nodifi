@@ -42,7 +42,7 @@ class MakeRenameColMigration extends GeneratorCommand
      */
     protected function getStub()
     {
-		return  app_path() . '/Console/Commands/Stubs/migrations/rename-columns.stub';
+        return  app_path().'/Console/Commands/Stubs/migrations/rename-columns.stub';
     }
 
     /**
@@ -124,7 +124,7 @@ class MakeRenameColMigration extends GeneratorCommand
     /**
      * * -------------------------------------------------------------------------------------------------------
      * * HELPERS
-     * * -------------------------------------------------------------------------------------------------------
+     * * -------------------------------------------------------------------------------------------------------.
      */
 
     /**
@@ -175,15 +175,14 @@ class MakeRenameColMigration extends GeneratorCommand
 
         $count = count($ogColsArr);
 
-        for($idx = 0; $idx < $count; $idx++)
-        {
+        for ($idx = 0; $idx < $count; $idx++) {
             $from = $ogColsArr[$idx];
             $to = $newColsArr[$idx];
 
             $br = "\n\t\t\t";
 
-            $renameColumns .= '$table->' . "renameColumn('$from', '$to');";
-            $rollbackRename .= '$table->' . "renameColumn('$to', '$from');";
+            $renameColumns .= '$table->'."renameColumn('$from', '$to');";
+            $rollbackRename .= '$table->'."renameColumn('$to', '$from');";
 
             if ($idx < $count - 1) {
                 $renameColumns .= $br;
@@ -206,12 +205,11 @@ class MakeRenameColMigration extends GeneratorCommand
 
         // 2 - check if the columns to be renamed exists in the table
         $columns = Resources::getTableColumns($resource);
-        $nonExistingCols = array_filter($ogColsArr, function($col) use ($columns) {
-            return !in_array($col, $columns);
+        $nonExistingCols = array_filter($ogColsArr, function ($col) use ($columns) {
+            return ! in_array($col, $columns);
         });
 
-        if (!empty($nonExistingCols))
-        {
+        if (! empty($nonExistingCols)) {
             Console::alert("The following columns don't exist in $resource Table.");
             Console::info("Check input. Check table's structure.");
             Console::info(json_encode($nonExistingCols, JSON_PRETTY_PRINT));
@@ -220,8 +218,7 @@ class MakeRenameColMigration extends GeneratorCommand
 
         // 3 - check if the columns to be renamed exists in Fields table
         $fields = Resources::getClass('fields');
-        $nonExistingCols = array_filter($ogColsArr, function($col) use ($fields, $resource)
-        {
+        $nonExistingCols = array_filter($ogColsArr, function ($col) use ($fields, $resource) {
             $field = $fields::where('resource', $resource)
                 ->where('name', $col)
                 ->first();
@@ -229,10 +226,9 @@ class MakeRenameColMigration extends GeneratorCommand
             return empty($field);
         });
 
-        if (!empty($nonExistingCols))
-        {
+        if (! empty($nonExistingCols)) {
             Console::alert("The following columns don't exist in Fields Table.");
-            Console::info("Check input. Check fields table. You might need to rerun FieldsTableSeeder in tenant");
+            Console::info('Check input. Check fields table. You might need to rerun FieldsTableSeeder in tenant');
             Console::info(json_encode($nonExistingCols, JSON_PRETTY_PRINT));
             die();
         }

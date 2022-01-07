@@ -27,17 +27,17 @@ return [
     */
 
     'env' => env('APP_ENV', 'production'),
-    
+
     /*
-	|---------------------------------------
-	| Processing Platfrom
-	|---------------------------------------
-	|
-	| Determines which Job/Command Processing classes to use
-	|
-	| Options: 'salesforce' or  'jitterbit'
-	|
-	*/
+    |---------------------------------------
+    | Processing Platfrom
+    |---------------------------------------
+    |
+    | Determines which Job/Command Processing classes to use
+    |
+    | Options: 'salesforce' or  'jitterbit'
+    |
+    */
     'processing_platform' => env('PROCESSING_PLATFORM', 'salesforce'),
 
     /*
@@ -50,7 +50,7 @@ return [
     | large batches
     |
     */
-    
+
     'requests_per_minute' => env('APP_REQUESTS_PER_MINUTE', 60),
 
     /*
@@ -80,11 +80,10 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     'web_url' => env('APP_WEB_URL', 'https://nodifi.1nodifi.cloud'),
-    
+
     'nodifi_cloud_domain' => env('APP_NODIFI_CLOUD_DOMAIN', '1nodifi.cloud'),
-    
+
     'nodifi_cloud_protocol' => env('APP_NODIFI_CLOUD_PROTOCOL', 'https'),
-    
 
     'asset_url' => env('ASSET_URL', null),
 

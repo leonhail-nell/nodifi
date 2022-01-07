@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use Illuminate\Http\Request;
 
 class ValidationController extends Controller
 {

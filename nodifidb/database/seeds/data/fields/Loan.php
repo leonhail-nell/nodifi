@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'loans',
     [
         'id'          => '1',
@@ -152,4 +152,4 @@ return array(
         'active'      => 1,
         'name'        => 'loan_type',
     ],
-);
+];

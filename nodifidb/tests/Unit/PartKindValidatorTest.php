@@ -2,13 +2,12 @@
 
 namespace Tests\Unit;
 
-use Tests\TenancyTestCase;
-use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Http\Helpers\Tests\FactoryHelpers;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 use App\Traits\TestLogging;
+use Tests\TenancyTestCase;
 
 class PartKindValidatorTest extends TenancyTestCase
 {
@@ -16,11 +15,11 @@ class PartKindValidatorTest extends TenancyTestCase
 
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
@@ -30,14 +29,18 @@ class PartKindValidatorTest extends TenancyTestCase
     protected $seeders = [];
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
@@ -56,19 +59,19 @@ class PartKindValidatorTest extends TenancyTestCase
             'optional' => [
                 [
                     'kinds' => ['2-6'], // Sole Trader (Loan)
-                ]
+                ],
             ],
         ];
 
         $partKind = '3-12';
         $related = [
             'relationship' => 'childParts',
-            'kinds' => [$partKind] // Reference - Personal (Part)
+            'kinds' => [$partKind], // Reference - Personal (Part)
         ];
 
         $rule = $this->makeRule($validatable, $related);
 
-        $this->description("Tests Loan-Part Kinds Relationship. Using Rule: \n" .
+        $this->description("Tests Loan-Part Kinds Relationship. Using Rule: \n".
                             json_encode($rule->data, JSON_PRETTY_PRINT));
 
         $application = FactoryHelpers::makeResource('applications');
@@ -127,12 +130,12 @@ class PartKindValidatorTest extends TenancyTestCase
         $partKind = '3-2';
         $related = [
             'relationship' => 'childParts',
-            'kinds' => [$partKind] // Applicant (Part)
+            'kinds' => [$partKind], // Applicant (Part)
         ];
 
         $rule = $this->makeRule($validatable, $related);
 
-        $this->description("Tests Loan-Part Kinds Relationship. Using Rule: \n" .
+        $this->description("Tests Loan-Part Kinds Relationship. Using Rule: \n".
                             json_encode($rule->data, JSON_PRETTY_PRINT));
 
         $application = FactoryHelpers::makeResource('applications');
@@ -142,7 +145,6 @@ class PartKindValidatorTest extends TenancyTestCase
 
         $messages = ['Validation is passing', 'Validation is failing'];
         $expectedPassing = true;
-
 
         $this->scenario('A Loan (Company, Partnership, Trust, Sole Trader) has 1 part (Applicant)');
 
@@ -165,7 +167,8 @@ class PartKindValidatorTest extends TenancyTestCase
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -175,16 +178,16 @@ class PartKindValidatorTest extends TenancyTestCase
         CommonHelpers::truncateTable('validation-rules');
 
         $rule = Resources::getModel('validation-rules');
-        $rule->id        = 'test-29';
-        $rule->active    = 1;
-        $rule->field_id  = null;
-        $rule->resource  = 'loans';
-        $rule->strict    = '0';
-        $rule->level     = 'record';
-        $rule->name      = 'PartKindValidator_Test';
-        $rule->value     = null;
+        $rule->id = 'test-29';
+        $rule->active = 1;
+        $rule->field_id = null;
+        $rule->resource = 'loans';
+        $rule->strict = '0';
+        $rule->level = 'record';
+        $rule->name = 'PartKindValidator_Test';
+        $rule->value = null;
         $rule->validator = 'PartKind';
-        $rule->data      = [
+        $rule->data = [
             'validatable' => $validatable,
             'related' => $related,
         ];
@@ -196,15 +199,14 @@ class PartKindValidatorTest extends TenancyTestCase
 
     private function runScenario($application, $kinds, $validatableKind, $partKind, $partsCount, $expectedAssertion, $messages)
     {
-        list($passing, $failing) = $messages;
+        [$passing, $failing] = $messages;
 
         $loan = FactoryHelpers::makeResource('loans');
         $loan->application()->associate($application);
         $loan->kind()->associate($kinds::find($validatableKind));
         $loan->save();
 
-        for($count = 1; $count <= $partsCount; $count++)
-        {
+        for ($count = 1; $count <= $partsCount; $count++) {
             $part = FactoryHelpers::makeResource('parts');
             $part->kind()->associate($kinds::find($partKind));
             $part->parent()->associate($loan);
@@ -229,21 +231,21 @@ class PartKindValidatorTest extends TenancyTestCase
                 'id'      => $loan->id,
                 'kind_id' => $loan->kind()->first()->id,
                 'kind'    => $loan->kind()->first()->name,
-                'parts'   => array_map(function($part) {
+                'parts'   => array_map(function ($part) {
                     return [
                         'id'      => $part->id,
                         'kind_id' => $part->kind()->first()->id,
                         'kind'    => $part->kind()->first()->name,
                     ];
                 }, $loanParts),
-                'validations' => array_map(function($validation) {
+                'validations' => array_map(function ($validation) {
                     return [
                         'id' => $validation->id,
                         'passed' => $validation->passed,
                         'message' => $validation->message,
                     ];
-                }, $loan->validations()->get()->all())
-            ]
+                }, $loan->validations()->get()->all()),
+            ],
         ]);
 
         $this->log();

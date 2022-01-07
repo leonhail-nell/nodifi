@@ -16,25 +16,25 @@ class ThemesTableSeeder extends ThemeSeeder
 
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'id'              => 1,
                 'name'            => 'Loan Market A',
                 'slug'            => 'loan-market-a',
-                'organisation_id' => Organisation::slug('plan')
+                'organisation_id' => Organisation::slug('plan'),
             ],
             [
                 'id'              => 2,
                 'name'            => 'Nodifi Default',
                 'slug'            => 'nodifi-default',
-                'organisation_id' => Organisation::slug('plan')
+                'organisation_id' => Organisation::slug('plan'),
             ],
             [
                 'id'              => 3,
                 'name'            => 'Plan A',
                 'slug'            => 'plan-a',
-                'organisation_id' => Organisation::slug('plan')
+                'organisation_id' => Organisation::slug('plan'),
             ],
-        );
+        ];
     }
 }

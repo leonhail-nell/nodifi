@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'businesses',
     [
         'id'          => '1',
@@ -61,5 +61,5 @@ return array(
         'id'          => '12',
         'active'      => 1,
         'name'        => 'cash_flow_forecast_available',
-    ]
-);
+    ],
+];

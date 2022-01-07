@@ -21,7 +21,7 @@ class TermGroup extends Model
     ];
 
     protected const FOREIGN_KEY_NAME = 'term_group_id';
-    
+
     public function getRelated()
     {
         return [
@@ -30,15 +30,14 @@ class TermGroup extends Model
     }
 
     public function terms()
-{
-    return $this->belongsToMany('\App\Models\Application\Term', 'term_term_group');
-}
+    {
+        return $this->belongsToMany('\App\Models\Application\Term', 'term_term_group');
+    }
 
     public function getCasts()
     {
         return $this->casts;
     }
-
 
     public static function foreignKeyName()
     {

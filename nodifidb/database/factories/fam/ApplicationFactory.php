@@ -1,20 +1,19 @@
 <?php
 
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
-
 use Faker\Generator as Faker;
 
 $factory->define(Application::class, function (Faker $faker) {
     return [];
 });
 
-$factory->afterMaking(Application::class, function($resource) {
+$factory->afterMaking(Application::class, function ($resource) {
     $resource->group()->associate(Group::find(1)->first());
 });
 
-$factory->afterCreating(Application::class, function($resource) {
+$factory->afterCreating(Application::class, function ($resource) {
 
     // belongsTo
     $resource->creator()->associate(Helper::makeResource('users'));

@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\Application\Address;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Address;
 use Faker\Generator as Faker;
 
 $factory->define(Address::class, function (Faker $faker) {

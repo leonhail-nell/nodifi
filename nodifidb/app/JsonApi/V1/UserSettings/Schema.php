@@ -22,7 +22,7 @@ class Schema extends BaseSchema
                     // NOTE: This will depend to Laravel instead of JSON API Package because in the package, if its morphTo relationship, the data will be placed to $resource attribute with "able" suffix.
                     return (UserSetting::find($resource->id)->owner) ? $resource->owner()->first() : null;
                 },
-            ]
+            ],
         ]);
     }
 }

@@ -2,15 +2,13 @@
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 
 /**
  *  Seeder convert all Secured into Asses
- *  https://positivegroup.atlassian.net/browse/FLEX1-6900
- * 
+ *  https://positivegroup.atlassian.net/browse/FLEX1-6900.
+ *
  *  php artisan  tenants:seed --class=UpdateLoanProductQuotesettingsSeeder --tenants={TENANTGUID}
  */
-
 class UpdateLoanProductQuotesettingsSeeder extends Seeder
 {
     private $replaceRecords = [
@@ -26,16 +24,13 @@ class UpdateLoanProductQuotesettingsSeeder extends Seeder
     public function run()
     {
         $idUpdated = [];
-        foreach($this->replaceRecords  as $from => $to) {
+        foreach ($this->replaceRecords  as $from => $to) {
             // lets get all the records affected
             $ids = DB::table('quote_settings')->where('loan_product', $from)->get()->pluck('id');
-            DB::table('quote_settings')->whereIn('id',  $ids)->update(['loan_product' => $to]);
+            DB::table('quote_settings')->whereIn('id', $ids)->update(['loan_product' => $to]);
             $this->command->info(
-                count($ids) . " records converted from '". $from ."' to '".$to."'"
+                count($ids)." records converted from '".$from."' to '".$to."'"
             );
         }
-
     }
-
-
 }

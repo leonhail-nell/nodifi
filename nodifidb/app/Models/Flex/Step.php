@@ -9,7 +9,7 @@ class Step extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}steps";
+    protected $table = '{prefix}steps';
 
     /**
      * The attributes that are mass assignable.
@@ -42,7 +42,8 @@ class Step extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'blocks'   => null,
             'flow'     => null,
@@ -52,15 +53,18 @@ class Step extends FlexModel
         ];
     }
 
-    public function blocks() {
+    public function blocks()
+    {
         return $this->hasMany("$this->modelPath\Block");
     }
 
-    public function flow() {
+    public function flow()
+    {
         return $this->belongsTo("$this->modelPath\Flow");
     }
 
-    public function layout() {
+    public function layout()
+    {
         return $this->belongsTo("$this->modelPath\Layout");
     }
 

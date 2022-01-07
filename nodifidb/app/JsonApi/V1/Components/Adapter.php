@@ -8,7 +8,8 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'components';
 
-    protected function blocks() {
+    protected function blocks()
+    {
         return $this->hasMany();
     }
 }

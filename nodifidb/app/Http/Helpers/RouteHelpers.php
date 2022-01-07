@@ -2,9 +2,10 @@
 
 namespace App\Http\Helpers;
 
-class RouteHelpers 
+class RouteHelpers
 {
-    static function isCLI() {
-        return PHP_SAPI == "cli";
-    }    
+    public static function isCLI()
+    {
+        return PHP_SAPI == 'cli';
+    }
 }

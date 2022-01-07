@@ -2,17 +2,16 @@
 
 namespace App\Jobs\Jitterbit;
 
+use App\Jitterbit;
+use Config;
 use Illuminate\Bus\Queueable;
-use Illuminate\Queue\SerializesModels;
-use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
-use Config;
-use App\Jitterbit;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
 
 class JitterbitJob implements ShouldQueue
 {
-
     use Dispatchable,
         InteractsWithQueue,
         Queueable,
@@ -21,6 +20,7 @@ class JitterbitJob implements ShouldQueue
     protected $process_name;
     protected $id;
     public $timeout = 300;
+
     /**
      * Create a new command instance.
      *
@@ -28,7 +28,6 @@ class JitterbitJob implements ShouldQueue
      */
     public function __construct($id)
     {
-
         $this->id = $id;
     }
 
@@ -39,14 +38,14 @@ class JitterbitJob implements ShouldQueue
      */
     public function handle()
     {
-        $process_name = Config::get('jitterbit.' . $this->process_name);
+        $process_name = Config::get('jitterbit.'.$this->process_name);
         $id = $this->id;
         $job_name = get_called_class();
         Jitterbit::sendRequestWithLog($id, $process_name, $job_name);
     }
 
     /**
-     * As of Laravel 5.3 and onwards, the Exception param is needed so that the JobFailed event will trigger
+     * As of Laravel 5.3 and onwards, the Exception param is needed so that the JobFailed event will trigger.
      *
      * @param \Exception $e
      * @return void
@@ -54,6 +53,5 @@ class JitterbitJob implements ShouldQueue
     public function failed(\Exception $e = null)
     {
         //handle error
-
     }
 }

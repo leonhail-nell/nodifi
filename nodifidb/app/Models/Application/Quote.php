@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Quote extends Model
 {
     protected $fillable = [
-        'results'
+        'results',
     ];
 
     /**
@@ -22,8 +22,8 @@ class Quote extends Model
         'results'        => 'object',
     ];
 
-    static $excludeFromSchemaAttributes = [
-        'quoteable_type'
+    public static $excludeFromSchemaAttributes = [
+        'quoteable_type',
     ];
 
     // default `type`
@@ -41,7 +41,7 @@ class Quote extends Model
     public function getRelated()
     {
         return [
-            'source' => null
+            'source' => null,
         ];
     }
 

@@ -9,7 +9,7 @@ class ClientSeeder extends PassportClientSeeder
     protected function clients(): array
     {
         return [
-        	'positivelendingsolutions-com-au',
+            'positivelendingsolutions-com-au',
         ];
     }
 }

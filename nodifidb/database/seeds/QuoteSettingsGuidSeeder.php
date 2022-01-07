@@ -1,8 +1,7 @@
 <?php
 
-use Illuminate\Database\Seeder;
-
 use App\Models\Application\QuoteSetting;
+use Illuminate\Database\Seeder;
 use Webpatser\Uuid\Uuid;
 
 class QuoteSettingsGuidSeeder extends Seeder
@@ -30,6 +29,5 @@ class QuoteSettingsGuidSeeder extends Seeder
             $qs->save();
         }
 
-        return;
     }
 }

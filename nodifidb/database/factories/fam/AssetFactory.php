@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Asset;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Asset;
 use Faker\Generator as Faker;
 
 $factory->define(Asset::class, function (Faker $faker) {
@@ -34,7 +34,7 @@ $factory->afterCreating(Asset::class, function ($resource, $faker) {
     // belongsTo
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'assets'],
-        ['parent_kind_id', '<>', null]
+        ['parent_kind_id', '<>', null],
     ]));
     $resource->address()->associate(Helper::makeResource('addresses'));
 

@@ -1,14 +1,14 @@
 <?php
+
 namespace App\Nodifi\Mapping\Salesforce;
-use App\Nodifi\Mapping\Salesforce\ApplicationData;
-use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+
 use App\Http\Helpers\LeadRelatedDataHelpers;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 
 class LeadToLeadData extends ApplicationData
 {
-
     public function __construct($app_id)
     {
         parent::__construct($app_id);
@@ -19,39 +19,39 @@ class LeadToLeadData extends ApplicationData
         $leads = self::$resources['leads'];
         $attributes = null;
         foreach ($leads as $key => $value) {
-           if ($value['attributes']['form'] == 'Tick n Flick') {
+            if ($value['attributes']['form'] == 'Tick n Flick') {
                 $attributes = $value['attributes'];
                 break;
-           }
+            }
         }
 
-        if (!is_array($attributes)) {
-            abort(400, "Tick n Flick data is empty.");
+        if (! is_array($attributes)) {
+            abort(400, 'Tick n Flick data is empty.');
         }
 
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c'  =>      $attributes['finance-for-business-purposes'],
-            "Loan_Type__c"                      =>      $attributes['loan-type'],
-            "Bypass_Dupecheck__c"               =>      true,
+            'Loan_Type__c'                      =>      $attributes['loan-type'],
+            'Bypass_Dupecheck__c'               =>      true,
             'Email'                             =>      $attributes['person-1-email'],
             'FirstName'                         =>      $attributes['person-1-first-name'],
             'LastName'                          =>      $attributes['person-1-last-name'],
             'MiddleName'                        =>      $attributes['person-1-middle-name'],
             'MobilePhone'                       =>      $attributes['person-1-mobile'],
             'Inbound_Submission_Comments__c'    =>      $attributes['notes'],
-            "RecordTypeId"                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
-            "Closed_Reason__c"                  =>      null,
-            "From_Positive_Path__c"             =>      false,
-            "Latest_Comment__c"                 =>      null,
-            "Lead_Creation_Method__c"           =>      "Frontend Load",
-            "Positive_Path_Latest_Screen__c"    =>      "LPA - Roles",
-            "Selected_Path__c"                  =>      "Lead Preliminary Assessment",
-            "Stage__c"                          =>      "Open",
-            "Status"                            =>      "New",
-            "Channel__c"                        =>      self::$channel,
-            "Partition__c"                      =>      self::$partition,
-            "NODIFI_Submission_Type__c"         =>      "Lead",
+            'RecordTypeId'                      =>      Helpers::getLeadRecordType($attributes['loan-type']),
+            'Closed_Reason__c'                  =>      null,
+            'From_Positive_Path__c'             =>      false,
+            'Latest_Comment__c'                 =>      null,
+            'Lead_Creation_Method__c'           =>      'Frontend Load',
+            'Positive_Path_Latest_Screen__c'    =>      'LPA - Roles',
+            'Selected_Path__c'                  =>      'Lead Preliminary Assessment',
+            'Stage__c'                          =>      'Open',
+            'Status'                            =>      'New',
+            'Channel__c'                        =>      self::$channel,
+            'Partition__c'                      =>      self::$partition,
+            'NODIFI_Submission_Type__c'         =>      'Lead',
 
         ];
 
@@ -60,15 +60,10 @@ class LeadToLeadData extends ApplicationData
 
         $introducer = LeadRelatedDataHelpers::setIntroducerAndSupport($application, 'Lead', Lead::EVENTS['created']);
 
-        if (!empty($introducer)) {
+        if (! empty($introducer)) {
             $finalJSONList = array_merge($finalJSONList, $introducer);
         }
 
         return json_encode($finalJSONList);
-
     }
-
 }
-
-
-?>

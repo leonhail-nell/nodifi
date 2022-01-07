@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api\JsonApi;
 
-use Tests\Feature\Api\JsonApi\TestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\JsonApi\ValidatorsHelpers;
@@ -15,7 +14,7 @@ class IncludedResourcesTest extends TestCase
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
@@ -42,7 +41,7 @@ class IncludedResourcesTest extends TestCase
 
         $content = json_decode($response->content());
 
-        $assertion = !isset($content->included);
+        $assertion = ! isset($content->included);
 
         Console::info('Content Payload:', false);
         Console::dump($content, false);
@@ -58,12 +57,10 @@ class IncludedResourcesTest extends TestCase
 
         if (empty($allowedIncludePaths)) {
             $this->getRequest($this->resource, null);
-            Console::warning("Does not have relationships. Passing Automatically.", false);
+            Console::warning('Does not have relationships. Passing Automatically.', false);
             $assertion = true;
-        }
-        else
-        {
-            $params = 'include=' . $allowedIncludePaths;
+        } else {
+            $params = 'include='.$allowedIncludePaths;
             $response = $this->getRequest($this->resource, $this->resourceRecord->id, $params);
 
             $content = json_decode($response->content());
@@ -85,25 +82,23 @@ class IncludedResourcesTest extends TestCase
         $relatedResources = Resources::getRelated($record->type);
 
         // if included resource does not have any related resources, automatically pass.
-        return !empty($relatedResources) ? isset($record->relationships) : true;
+        return ! empty($relatedResources) ? isset($record->relationships) : true;
     }
 
     private function getAllowedIncludePaths()
     {
         $allowedIncludePaths = ValidatorsHelpers::getAllowedIncludePaths($this->resource);
         $includePaths = [];
-        foreach($allowedIncludePaths as $path)
-        {
+        foreach ($allowedIncludePaths as $path) {
             $relation = $path;
             $related = Resources::getRelated($this->resource);
-            foreach($related as $relationship => $alias) {
+            foreach ($related as $relationship => $alias) {
                 if ($relation == $alias) {
                     $relation = $relationship;
                 }
             }
 
-            if ($this->resourceRecord->$relation()->get()->count() > 0)
-            {
+            if ($this->resourceRecord->$relation()->get()->count() > 0) {
                 $includePaths[] = $path;
             }
         }

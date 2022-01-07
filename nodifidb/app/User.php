@@ -1,12 +1,11 @@
 <?php
 
-namespace App; 
+namespace App;
 
-use App\Events\User\Registered;
 use App\Events\User\Saved;
 use App\Http\Helpers\JsonApi\Resources;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
 use Laravel\Passport\HasApiTokens;
 
@@ -20,7 +19,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'active','username', 'email', 'password',
+        'active', 'username', 'email', 'password',
     ];
 
     /**
@@ -50,8 +49,8 @@ class User extends Authenticatable
         'updated_at'         => 'datetime',
     ];
 
-    static $excludeFromSchemaAttributes = [
-        'password'
+    public static $excludeFromSchemaAttributes = [
+        'password',
     ];
 
     // default `type`
@@ -78,7 +77,7 @@ class User extends Authenticatable
             'committedCommitments' => 'committed-commitments',
             'committerCommitments' => 'committer-commitments',
             //'preference'          => null,
-            'eventLogs'           => 'event-logs'
+            'eventLogs'           => 'event-logs',
         ];
     }
 
@@ -90,7 +89,7 @@ class User extends Authenticatable
     // - source: https://laravel.com/docs/6.x/passport#customizing-the-username-field
     public function findForPassport($value)
     {
-        $usernameOrEmail = function($query) use ($value) {
+        $usernameOrEmail = function ($query) use ($value) {
             return $query->where('username', $value)->orWhere('email', $value);
         };
 
@@ -147,12 +146,12 @@ class User extends Authenticatable
         return $this->hasMany('\App\Models\Application\Commitment', 'committer_user_id', 'id');
     }
 
-/*
-    public function preference()
-    {
-        return $this->hasOne('\App\UserPreference');
-    }
-*/
+    /*
+        public function preference()
+        {
+            return $this->hasOne('\App\UserPreference');
+        }
+    */
 
     public static function foreignKeyName()
     {
@@ -174,20 +173,21 @@ class User extends Authenticatable
         return 'users.forgotPassword';
     }
 
-    public function hasRole($names) {
-        $names = is_array($names) ? $names : array($names);
+    public function hasRole($names)
+    {
+        $names = is_array($names) ? $names : [$names];
 
         return $this->roles()->where('active', 1)->whereIn('name', $names)->exists();
     }
 
-    public function hasRoles(Array $roles) {
+    public function hasRoles(array $roles)
+    {
         return $this->roles()->where('active', 1)->whereIn('id', $roles)->exists();
     }
 
     public function hasPermission($actions, $resources, $levels = null)
     {
-        $filter = function ($query) use ($actions, $resources, $levels)
-        {
+        $filter = function ($query) use ($actions, $resources, $levels) {
             $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
 
             $query->whereIn('id', $ids);
@@ -197,18 +197,19 @@ class User extends Authenticatable
                          implode('.', is_array($resources) ? $resources : [$resources]).'-'.
                          implode('.', is_array($levels) ? $levels : [$levels]);
 
-        $hasPermission = cache()->store('array')->remember("auth-permissions-$permissionKey", 60*60*24, function () use ($filter) {
+        $hasPermission = cache()->store('array')->remember("auth-permissions-$permissionKey", 60 * 60 * 24, function () use ($filter) {
             return $this->roles()->where('active', 1)->whereHas('permissions', $filter)->exists();
         });
 
-        $hasBasePermission = cache()->store('array')->remember("base-permissions-$permissionKey", 60*60*24, function() use ($actions, $resources, $levels) {
+        $hasBasePermission = cache()->store('array')->remember("base-permissions-$permissionKey", 60 * 60 * 24, function () use ($actions, $resources, $levels) {
             return Resources::getClass('roles')::basePermissions($actions, $resources, $levels)->exists();
         });
 
         return $hasPermission || $hasBasePermission;
     }
 
-    public function canRead($level, $resource) {
+    public function canRead($level, $resource)
+    {
         return $this->hasPermission('read', $resource, $level);
     }
 
@@ -216,23 +217,26 @@ class User extends Authenticatable
      * ! ATTENTION:
      * * This is used by the following resources allAccessible method. Please be aware when updating this function.
      * * 1. QuoteSetting
-     * * 2. UserSetting
+     * * 2. UserSetting.
      *
      * * Please search for any other uses of this function.
      */
     public static function allAccessible($user): Collection
     {
-        if (is_null($user)) return collect([]);
+        if (is_null($user)) {
+            return collect([]);
+        }
 
-        if ($user->canRead('all', self::TYPE)) return collect(self::all());
+        if ($user->canRead('all', self::TYPE)) {
+            return collect(self::all());
+        }
 
         $records = collect([]);
 
         $groups = $user->groups->pluck('id')->toArray();
 
         if ($groups && $user->canRead('group', self::TYPE)) {
-
-            $query = self::whereHas('groups', function($query) use ($groups) {
+            $query = self::whereHas('groups', function ($query) use ($groups) {
                 $query->whereIn('id', $groups);
             });
 
@@ -246,9 +250,9 @@ class User extends Authenticatable
         return $records;
     }
 
-    public function scopeOfGroups($query, $groups) {
-
-        return $query->whereHas('groups', function($query) use ($groups) {
+    public function scopeOfGroups($query, $groups)
+    {
+        return $query->whereHas('groups', function ($query) use ($groups) {
             $query->whereIn('id', $groups);
         });
     }

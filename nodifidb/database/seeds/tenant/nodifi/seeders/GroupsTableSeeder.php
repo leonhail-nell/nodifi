@@ -9,7 +9,7 @@ class GroupsTableSeeder extends GroupSeeder
 {
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'active_theme_id'         => 1,
                 'name'                    => 'Nodifi',
@@ -39,6 +39,6 @@ class GroupsTableSeeder extends GroupSeeder
                 'can_own_applications'    => 1,
                 'group_type'              => 'Site',
             ],
-        );
+        ];
     }
 }

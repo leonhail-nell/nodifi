@@ -24,7 +24,7 @@ class LaravelValidator extends BaseValidator implements ValidatorInterface
         // get field specified in the validation rule
         $field = Field::find($validation_rule->field_id);
 
-        $validator = Validator::make($record->toArray(), [ $field->name => $this->data ]);
+        $validator = Validator::make($record->toArray(), [$field->name => $this->data]);
 
         if ($validator->fails()) {
             $passed = false;
@@ -39,5 +39,4 @@ class LaravelValidator extends BaseValidator implements ValidatorInterface
     {
         return $this->message;
     }
-
 }

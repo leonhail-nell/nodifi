@@ -8,9 +8,9 @@ class Mapping extends Model
 {
     protected $fillable = [
         'method',
-        'description'
+        'description',
     ];
-    
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'mapping_id';
 
@@ -23,9 +23,8 @@ class Mapping extends Model
         'id'            => 'string',
         'software_id'   => 'integer',
         'method'        => 'string',
-        'description'   => 'string'
+        'description'   => 'string',
     ];
-
 
     /*
      * ****************************************
@@ -37,7 +36,7 @@ class Mapping extends Model
     {
         return [
             'software' => null,
-            'mappingResults' => "mapping-results",
+            'mappingResults' => 'mapping-results',
         ];
     }
 
@@ -45,7 +44,7 @@ class Mapping extends Model
     {
         return $this->casts;
     }
-    
+
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -55,7 +54,7 @@ class Mapping extends Model
     {
         return $this->belongsTo('\App\Models\Application\Software');
     }
-    
+
     public function mappingResults()
     {
         return $this->hasMany('\App\Models\Application\MappingResult');

@@ -14,7 +14,7 @@ class Reference extends Model
         'is_business',
         'phone',
         'date',
-        'relationship'
+        'relationship',
     ];
 
     /**
@@ -77,16 +77,15 @@ class Reference extends Model
     }
 
     /**
-     * Return Application attached
+     * Return Application attached.
      */
-
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
-     * Return loans attached as parents to this person
+     * Return loans attached as parents to this person.
      */
     // ! [FLEX1-569]
     // public function parentLoans()
@@ -101,24 +100,23 @@ class Reference extends Model
     }
 
     /**
-     * Return kind attached
+     * Return kind attached.
      */
-
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
-    public function parentParts() {
+    public function parentParts()
+    {
         return $this->morphMany('App\Models\Application\Part', 'child_partable');
     }
 
@@ -126,5 +124,4 @@ class Reference extends Model
     {
         return Reference::FOREIGN_KEY_NAME;
     }
-
 }

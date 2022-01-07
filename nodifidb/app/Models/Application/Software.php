@@ -6,16 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Software extends Model
 {
-    
     public $timestamps = false;
-    
+
     protected $fillable = [
         'name',
-        'description'
+        'description',
     ];
-    
+
     protected $table = 'softwares';
-    
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'software_id';
 
@@ -27,9 +26,8 @@ class Software extends Model
     protected $casts = [
         'id'          => 'integer',
         'name'        => 'string',
-        'description' => 'string'
+        'description' => 'string',
     ];
-
 
     /*
      * ****************************************
@@ -40,7 +38,7 @@ class Software extends Model
     public function getRelated()
     {
         return [
-            'mappings' => null
+            'mappings' => null,
         ];
     }
 
@@ -48,7 +46,7 @@ class Software extends Model
     {
         return $this->casts;
     }
-    
+
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;

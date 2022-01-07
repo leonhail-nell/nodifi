@@ -4,7 +4,6 @@ namespace App\Events\FlowStatus;
 
 class Created
 {
-
     public $flowStatus;
 
     /**

@@ -6,7 +6,10 @@ use Illuminate\Support\Facades\Log;
 
 class Invited
 {
-    public $user, $application, $urlRedirect, $eventName;
+    public $user;
+    public $application;
+    public $urlRedirect;
+    public $eventName;
 
     /**
      * Create a new event instance.
@@ -15,10 +18,10 @@ class Invited
      */
     public function __construct($user, $application, $urlRedirect)
     {
-        $this->user        = $user;
+        $this->user = $user;
         $this->application = $application;
         $this->urlRedirect = $urlRedirect;
-        $this->eventName   = $application::EVENTS['invite'];
+        $this->eventName = $application::EVENTS['invite'];
 
         Log::info('EVENT applicant invited to edit', ['application' => $application, 'user' => $user]);
     }
