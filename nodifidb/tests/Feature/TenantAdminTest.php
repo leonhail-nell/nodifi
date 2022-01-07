@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Stancl\Tenancy\Exceptions\DomainsOccupiedByOtherTenantException;
 use Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedException;
@@ -107,5 +108,23 @@ class TenantAdminTest extends TestCase
             Tenant::class,
             tenancy()->findByDomain('anothertest.localhost')
         );
+    }
+
+    /** @test */
+    public function it_migrates_a_new_tenant_database()
+    {
+        $tenant = tenancy()->create('testmigrate');
+
+        $this
+            ->actingAs($user = $this->centralUser())
+            ->post('/tenant-admin/migrate', [
+                'tenant_uuid' => $tenant->id,
+            ])
+            ->assertRedirect('/tenant-admin');
+
+        // Run a query against the migrated tenant database to ensure it was created,
+        // that the central user exists where it should and not where it shouldn't.
+        $this->assertTrue(User::where('id', $user->id)->exists());
+        $this->assertTrue($tenant->run(fn () => User::where('id', $user->id)->doesntExist()));
     }
 }
