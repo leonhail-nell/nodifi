@@ -189,6 +189,11 @@ trait NowFinance
                     }
                 }
                 
+                $incomeAfterTax = $this->getIncomeAfterTax($income->net_income, $income->overtime_pay_monthly_net, $income->work_allowance_net_monthly, $income->income_period);
+                
+                $details[$prefix.'income_after_tax'] = $incomeAfterTax;
+                $details[$prefix.'income_frequency'] = $enums['income_frequency'][$income->income_period];
+                
                 $annualBonus = (empty($income->net_monthly_amount)) ? 0 : round($income->bonus_monthly_net/$income->net_monthly_amount);
                 
                 $sic = (empty($income->net_monthly_amount)) ? 0 :round($income->commission_monthly_net/$income->net_monthly_amount);
