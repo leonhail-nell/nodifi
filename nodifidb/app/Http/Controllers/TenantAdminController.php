@@ -36,12 +36,7 @@ class TenantAdminController extends Controller
         $tenantName = rtrim($tenantName, '.');
         $tenantName .= ".{$request->getHost()}";
 
-        Tenant::new()
-            ->withDomains([$tenantName])
-            //->withData(['plan' => 'free'])
-            ->save();
-
-        //tenant()->create($request->input('tenant_name'));
+        tenancy()->create($tenantName);
 
         return Redirect::action('TenantAdminController@index');
     }
