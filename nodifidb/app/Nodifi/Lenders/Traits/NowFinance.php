@@ -153,11 +153,20 @@ trait NowFinance
         $details[$prefix.'other_income_after_tax'] = 0;
         
         foreach ($incomes as $income) {
+            
+            $employmentStatus = $enums['employment_status'][$income->employment_job_status];
+            $situation = ($income->income_situation == "Previous") ? "previous_" : "";
+            
+            if($employmentStatus == "other"){
+                $details[$prefix.$situation.'other_employment_description'] = $income->kind->name;
+            }
+            
+            $incomeAfterTax = $this->getIncomeAfterTax($income->net_income, $income->overtime_pay_monthly_net, $income->work_allowance_net_monthly, $income->income_period);
+            
+            $details[$prefix.'income_after_tax'] = $incomeAfterTax;
+            $details[$prefix.'income_frequency'] = $enums['income_frequency'][$income->income_period];
+            
             if(in_array($income->kind->name,['PAYG Employment','Self-Employed'])){
-                
-                $employmentStatus = $enums['employment_status'][$income->employment_job_status];
-                
-                $situation = ($income->income_situation == "Previous") ? "previous_" : "";
                 
                 $details[$prefix.$situation.'job_description'] = $income->job_title;
                 $details[$prefix.$situation.'employer_name'] = $income->employer_name;
@@ -169,16 +178,6 @@ trait NowFinance
                     $details[$prefix.$situation.'employer_primary_contact_phone_number'] = $income->employment_contact_phone;
                 }
                 
-                if($employmentStatus == "other"){
-                    $details[$prefix.$situation.'other_employment_description'] = $income->kind->name;
-                }
-                
-                $incomeAfterTax = $this->getIncomeAfterTax($income->net_income, $income->overtime_pay_monthly_net, $income->work_allowance_net_monthly, $income->income_period);
-                
-                $details[$prefix.'income_after_tax'] = $incomeAfterTax;
-                $details[$prefix.'income_frequency'] = $enums['income_frequency'][$income->income_period];
-                  
-                
             } else {
                 
                 if($income->income_situation == "Secondary"){
@@ -188,11 +187,6 @@ trait NowFinance
                         $details[$prefix.'other_income_description'] = "Secondary Income";
                     }
                 }
-                
-                $incomeAfterTax = $this->getIncomeAfterTax($income->net_income, $income->overtime_pay_monthly_net, $income->work_allowance_net_monthly, $income->income_period);
-                
-                $details[$prefix.'income_after_tax'] = $incomeAfterTax;
-                $details[$prefix.'income_frequency'] = $enums['income_frequency'][$income->income_period];
                 
                 $annualBonus = (empty($income->net_monthly_amount)) ? 0 : round($income->bonus_monthly_net/$income->net_monthly_amount);
                 
