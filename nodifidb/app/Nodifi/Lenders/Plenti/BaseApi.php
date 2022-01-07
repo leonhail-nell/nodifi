@@ -128,7 +128,7 @@ abstract class BaseApi
             $emailData = [
                 'to' => 'chris.sims@nodifi.com.au',
                 'cc' => 'joy.tapar@nodifi.com.au',
-                'subject' => "Plenti JSON Request",
+                'subject' => ucfirst(config('app.env'))." - Plenti JSON Request",
                 'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
                 'template' => 'emails/templates/bits/any'
             ];
