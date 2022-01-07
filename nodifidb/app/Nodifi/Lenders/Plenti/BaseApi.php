@@ -135,7 +135,7 @@ abstract class BaseApi
 
             $email = new EmailController((object) $emailData);
             $email->sendMail();
-        }
+        } 
 
         try {
             $response = $client->request('POST', $url, $request);
