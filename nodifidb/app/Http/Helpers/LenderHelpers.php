@@ -74,4 +74,21 @@ class LenderHelpers
 
         return false;
     }
+
+    public static function getApplicationURL($application)
+    {
+        $guid = $application->guid;
+        $flowsStatuses = $application->flowStatuses;
+
+        foreach ($flowsStatuses as $key => $flowStatus) {
+
+            if (strpos($flowStatus->flow->slug, 'b2b') !== false) {
+
+                $flow = $flowStatus->flow->slug;
+                $step = $flowStatus->current_step;
+            }
+        }
+
+        return getNodifiCloudUrl() . '/' . 'nodifi/flows/' . $flow . '/' . $step . '/' . $guid;
+    }
 }
