@@ -28,11 +28,11 @@ class LenderHelpers
 
         return $enumMapList;
     }
-    
+
     public static function getTermSlugsValues($lender)
     {
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\\' . $lender . '\term.php' : self::CONFIG_PATH_LINUX . '/' . $lender . '/term.php';
-        $termMapList = include(base_path($path));
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\\'.$lender.'\term.php' : self::CONFIG_PATH_LINUX.'/'.$lender.'/term.php';
+        $termMapList = include base_path($path);
 
         return $termMapList;
     }
@@ -47,7 +47,7 @@ class LenderHelpers
 
             foreach ($termGroup as $key => $tg) {
                 if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
-                    $lenderTerms[] = $term->slug;
+                    $lenderTerms[] = $term->id;
                 }
             }
         }
@@ -63,8 +63,8 @@ class LenderHelpers
 
                 if (! empty($terms)) {
                     foreach ($terms as $key => $t) {
-                        if (in_array($t->slug, $lenderTerms)) {
-                            $termList[] = $t->slug;
+                        if (in_array($t->id, $lenderTerms)) {
+                            $termList[] = $t->id;
                         }
                     }
 
@@ -77,7 +77,7 @@ class LenderHelpers
     public static function getCommitment($commitedTerms, $termSlug)
     {
         if (in_array($termSlug, $commitedTerms)) {
-           return true;
+            return true;
         }
 
         return false;
@@ -89,14 +89,12 @@ class LenderHelpers
         $flowsStatuses = $application->flowStatuses;
 
         foreach ($flowsStatuses as $key => $flowStatus) {
-
             if (strpos($flowStatus->flow->slug, 'b2b') !== false) {
-
                 $flow = $flowStatus->flow->slug;
                 $step = $flowStatus->current_step;
             }
         }
 
-        return getNodifiCloudUrl() . '/' . 'nodifi/flows/' . $flow . '/' . $step . '/' . $guid;
+        return getNodifiCloudUrl().'/'.'nodifi/flows/'.$flow.'/'.$step.'/'.$guid;
     }
 }
