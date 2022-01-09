@@ -128,7 +128,7 @@ abstract class BaseApi
         $url    = $this->url . '/' . $endpoint;
 
         // * email sent to chris
-        if (config('app.env') != 'production') {
+        if (config('app.env') != 'production' && $endpoint == 'lenderApplication') {
 
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
