@@ -2,19 +2,19 @@
 
 namespace Tests\Unit\Flex;
 
-use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
+use Tests\TenancyTestCase;
 
 class RelationshipsTest extends TenancyTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
@@ -24,7 +24,8 @@ class RelationshipsTest extends TenancyTestCase
     protected $seeders = [];
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
@@ -37,23 +38,26 @@ class RelationshipsTest extends TenancyTestCase
     private static $subscriptions;
 
     // Add any one time initializations here
-    protected function init() {
-        self::$flows         = factory(Resources::getClass('flows'), 2)->create();
-        self::$steps         = factory(Resources::getClass('steps'), 6)->create();
-        self::$layouts       = factory(Resources::getClass('layouts'), 2)->create();
-        self::$blocks        = factory(Resources::getClass('blocks'), 7)->create();
-        self::$spaces        = factory(Resources::getClass('spaces'), 2)->create();
-        self::$components    = factory(Resources::getClass('components'), 2)->create();
+    protected function init()
+    {
+        self::$flows = factory(Resources::getClass('flows'), 2)->create();
+        self::$steps = factory(Resources::getClass('steps'), 6)->create();
+        self::$layouts = factory(Resources::getClass('layouts'), 2)->create();
+        self::$blocks = factory(Resources::getClass('blocks'), 7)->create();
+        self::$spaces = factory(Resources::getClass('spaces'), 2)->create();
+        self::$components = factory(Resources::getClass('components'), 2)->create();
         self::$subscriptions = factory(Resources::getClass('subscriptions'), 2)->create();
     }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
     // ****** Add your testFunctions here ******************************
 
-    public function testFlowSteps() {
+    public function testFlowSteps()
+    {
         self::$flows[0]->steps()->save(self::$steps[0]);
         self::$steps[1]->flow()->associate(self::$flows[1]);
 
@@ -62,12 +66,13 @@ class RelationshipsTest extends TenancyTestCase
 
         $assertion = $flow->isNotEmpty() && $step->isNotEmpty();
 
-        Console::assertion("Flow-Steps", $assertion, false);
+        Console::assertion('Flow-Steps', $assertion, false);
 
         $this->assertTrue($assertion);
     }
 
-    public function testLayoutSteps() {
+    public function testLayoutSteps()
+    {
         self::$layouts[0]->steps()->save(self::$steps[2]);
         self::$steps[3]->layout()->associate(self::$layouts[1]);
 
@@ -76,12 +81,13 @@ class RelationshipsTest extends TenancyTestCase
 
         $assertion = $layout->isNotEmpty() && $step->isNotEmpty();
 
-        Console::assertion("Layout-Steps", $assertion, false);
+        Console::assertion('Layout-Steps', $assertion, false);
 
         $this->assertTrue($assertion);
     }
 
-    public function testStepBlocks() {
+    public function testStepBlocks()
+    {
         self::$steps[4]->blocks()->save(self::$blocks[0]);
         self::$blocks[1]->step()->associate(self::$steps[5]);
 
@@ -90,12 +96,13 @@ class RelationshipsTest extends TenancyTestCase
 
         $assertion = $step->isNotEmpty() && $block->isNotEmpty();
 
-        Console::assertion("Step-Blocks", $assertion, false);
+        Console::assertion('Step-Blocks', $assertion, false);
 
         $this->assertTrue($assertion);
     }
 
-    public function testSpaceBlocks() {
+    public function testSpaceBlocks()
+    {
         self::$spaces[0]->blocks()->save(self::$blocks[2]);
         self::$blocks[3]->space()->associate(self::$spaces[1]);
 
@@ -104,12 +111,13 @@ class RelationshipsTest extends TenancyTestCase
 
         $assertion = $space->isNotEmpty() && $block->isNotEmpty();
 
-        Console::assertion("Space-Blocks", $assertion, false);
+        Console::assertion('Space-Blocks', $assertion, false);
 
         $this->assertTrue($assertion);
     }
 
-    public function testComponentBlocks() {
+    public function testComponentBlocks()
+    {
         self::$components[0]->blocks()->save(self::$blocks[4]);
         self::$blocks[5]->component()->associate(self::$components[1]);
 
@@ -118,12 +126,13 @@ class RelationshipsTest extends TenancyTestCase
 
         $assertion = $component->isNotEmpty() && $block->isNotEmpty();
 
-        Console::assertion("Component-Blocks", $assertion, false);
+        Console::assertion('Component-Blocks', $assertion, false);
 
         $this->assertTrue($assertion);
     }
 
-    public function testLayoutSpace() {
+    public function testLayoutSpace()
+    {
         self::$spaces[0]->layouts()->save(self::$layouts[0]);
         self::$layouts[1]->spaces()->save(self::$spaces[1]);
 
@@ -132,12 +141,13 @@ class RelationshipsTest extends TenancyTestCase
 
         $assertion = $space->isNotEmpty() && $layout->isNotEmpty();
 
-        Console::assertion("Layout-Spaces", $assertion, false);
+        Console::assertion('Layout-Spaces', $assertion, false);
 
         $this->assertTrue($assertion);
     }
 
-    public function testBlockSubscription() {
+    public function testBlockSubscription()
+    {
         self::$blocks[0]->subscriptions()->save(self::$subscriptions[0]);
         self::$subscriptions[1]->blocks()->save(self::$blocks[1]);
 
@@ -146,14 +156,15 @@ class RelationshipsTest extends TenancyTestCase
 
         $assertion = $block->isNotEmpty() && $subscription->isNotEmpty();
 
-        Console::assertion("Block-Subscription", $assertion, false);
+        Console::assertion('Block-Subscription', $assertion, false);
 
         $this->assertTrue($assertion);
     }
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 }

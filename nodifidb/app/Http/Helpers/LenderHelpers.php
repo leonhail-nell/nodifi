@@ -8,26 +8,23 @@ use App\Models\Application\Term;
 class LenderHelpers
 {
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders';
-    const CONFIG_PATH_LINUX     = 'resources/files/lookup/lenders';
+    const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders';
 
     public static function aux($resource, $type)
     {
         if ($resource->isNotEmpty()) {
-
             foreach ($resource as $key => $aux) {
-
-                if ($aux->type == $type) return $aux;
-
+                if ($aux->type == $type) {
+                    return $aux;
+                }
             }
-
         }
-    
     }
 
     public static function getEnumValues($lender)
     {
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS . '\\' . $lender . '\enum.php' : self::CONFIG_PATH_LINUX . '/' . $lender . '/enum.php';
-        $enumMapList = include(base_path($path));
+        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\\'.$lender.'\enum.php' : self::CONFIG_PATH_LINUX.'/'.$lender.'/enum.php';
+        $enumMapList = include base_path($path);
 
         return $enumMapList;
     }
@@ -38,11 +35,9 @@ class LenderHelpers
         $lenderTerms = [];
 
         foreach ($terms as $key => $term) {
-
             $termGroup = $term->termGroups;
 
             foreach ($termGroup as $key => $tg) {
-
                 if (isset($tg->slug) && (strpos($tg->slug, strtolower($lender)) !== false)) {
                     $lenderTerms[] = $term->id;
                 }
@@ -54,14 +49,11 @@ class LenderHelpers
 
     public static function getCommitedTermPerLender($commitments, $lenderTerms)
     {
-        if (!empty($commitments)) {
-
+        if (! empty($commitments)) {
             foreach ($commitments as $key => $commitment) {
-
                 $terms = $commitment->terms;
 
-                if (!empty($terms)) {
-
+                if (! empty($terms)) {
                     foreach ($terms as $key => $t) {
                         if (in_array($t->id, $lenderTerms)) {
                             $termList[] = $t->id;
@@ -77,7 +69,7 @@ class LenderHelpers
     public static function getCommitment($commitedTerms, $termId)
     {
         if (in_array($termId, $commitedTerms)) {
-           return true;
+            return true;
         }
 
         return false;

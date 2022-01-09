@@ -3,11 +3,11 @@
 namespace App\Events\Application;
 
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
 
 class Template
 {
-    public $application, $template;
+    public $application;
+    public $template;
 
     /**
      * Create a new event instance.
@@ -16,10 +16,10 @@ class Template
      */
     public function __construct($sourceApp, $template)
     {
-        $this->user        = Auth::user();
+        $this->user = Auth::user();
         $this->application = $sourceApp;
-        $this->template   = $template;
+        $this->template = $template;
 
-        $this->eventName   = $sourceApp::EVENTS['template'];
+        $this->eventName = $sourceApp::EVENTS['template'];
     }
 }

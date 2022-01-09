@@ -6,52 +6,38 @@ use Illuminate\Support\Facades\Log;
 
 class BoxHelpers
 {
-
-    public static function createFolderHierarchy($boxAPI,$folders,$folder_id)
-    {   
+    public static function createFolderHierarchy($boxAPI, $folders, $folder_id)
+    {
         foreach ($folders as $folder_name) {
-
-            $folder_id = self::folderHierarchyProcess($boxAPI,$folder_name,$folder_id);
-
+            $folder_id = self::folderHierarchyProcess($boxAPI, $folder_name, $folder_id);
         }
-        
-        $b2c_folder_id = self::folderHierarchyProcess($boxAPI,"CLIENT FILES",$folder_id);
-        
-        return array($folder_id, $b2c_folder_id);
-        
-    }
-    
-    public static function folderHierarchyProcess($boxAPI,$folder_name,$folder_id){
 
-        $folderId = null;    
+        $b2c_folder_id = self::folderHierarchyProcess($boxAPI, 'CLIENT FILES', $folder_id);
+
+        return [$folder_id, $b2c_folder_id];
+    }
+
+    public static function folderHierarchyProcess($boxAPI, $folder_name, $folder_id)
+    {
+        $folderId = null;
         $response = $boxAPI->createFolder($folder_name, $folder_id);
         $responseArr = json_decode($response);
-        
+
         if ($responseArr->type == 'error' && $responseArr->code == 'item_name_in_use') {
-            
+
             // * get the folder Id
 
             $folderId = $responseArr->context_info->conflicts[0]->id;
-
-        }else{
-
+        } else {
             if (isset($responseArr->id)) {
-
                 $folderId = $responseArr->id;
-
-            }else{
-
-                Log::error('Unable to create a folder in Box ' , array($responseArr));
-
+            } else {
+                Log::error('Unable to create a folder in Box ', [$responseArr]);
             }
-
         }
 
-        Log::debug('Folder Id: '. $folderId. 'Foler Name: '. $folder_name);
+        Log::debug('Folder Id: '.$folderId.'Foler Name: '.$folder_name);
 
         return $folderId;
     }
-
 }
-
-?>

@@ -2,11 +2,11 @@
 
 namespace Database\Seeds\Tenant;
 
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Theme;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ThemeSeeder extends Seeder
 {
@@ -24,7 +24,7 @@ class ThemeSeeder extends Seeder
 
         $themeArr = $this->data();
 
-        if (!$this->integrityCheck($themeArr)) {
+        if (! $this->integrityCheck($themeArr)) {
             throw new \Exception($this->error);
         }
 
@@ -34,9 +34,9 @@ class ThemeSeeder extends Seeder
     }
 
     // Data that will feed THEME resource
-    protected function data(): Array
+    protected function data(): array
     {
-        return array();
+        return [];
     }
 
     // integrityCheck - theme names must be kebab-case (aside from consistency concerns, they are used as directory names by the Flex App client)
@@ -44,10 +44,8 @@ class ThemeSeeder extends Seeder
     private function integrityCheck($themesData)
     {
         foreach ($themesData as $themeData) {
-
             if (DataHelpers::toKebabCase($themeData['slug']) !== $themeData['slug']) {
-
-                $this->error =  "Error: Theme slug '" . $themeData['slug'] . "' failed integrity check. All theme slugs must be kebab-case. Suggested correction: '" . DataHelpers::toKebabCase($themeData['slug']) . "'. See ThemeSeeder.";
+                $this->error = "Error: Theme slug '".$themeData['slug']."' failed integrity check. All theme slugs must be kebab-case. Suggested correction: '".DataHelpers::toKebabCase($themeData['slug'])."'. See ThemeSeeder.";
 
                 return false;
             }

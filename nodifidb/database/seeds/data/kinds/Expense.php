@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
 
     'resource' => 'expenses',
 
@@ -39,4 +39,4 @@ return array(
     ['id' => '32', 	'active' => 1, 	'parent_kind_id' => '31', 	'name' => 'HECS-Help'],
     ['id' => '33', 	'active' => 1, 	'parent_kind_id' => '31', 	'name' => 'Other Expense'],
     ['id' => '34', 	'active' => 1, 	'parent_kind_id' => '31', 	'name' => 'Outstanding Taxation'],
-);
+];

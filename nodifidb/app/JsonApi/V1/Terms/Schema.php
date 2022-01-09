@@ -8,13 +8,11 @@ class Schema extends BaseSchema
 {
     protected $resourceType = 'terms';
 
-    
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
             'term-groups'      => 'exclude',
-            'commitments'      => 'exclude'
+            'commitments'      => 'exclude',
         ]);
     }
-    
 }

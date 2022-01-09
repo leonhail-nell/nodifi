@@ -16,7 +16,7 @@ class ThemesTableSeeder extends ThemeSeeder
 
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'id'              => 1,
                 'name'            => 'Online Loans Default',
@@ -47,6 +47,6 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug'            => 'online-loans-2021',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
-        );
+        ];
     }
 }

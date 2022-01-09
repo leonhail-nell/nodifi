@@ -6,14 +6,13 @@ use App\Models\Application\Auxiliary\AuxModel;
 
 class Person extends AuxModel
 {
-    
     /**
      * The table associated with the model.
      *
      * @var string
      */
-    protected $table = "{prefix}plenti_people";
-    
+    protected $table = '{prefix}plenti_people';
+
     protected $fillable = [
         'residency',
     ];
@@ -47,20 +46,20 @@ class Person extends AuxModel
     {
         return [
             'application'   => null,
-            'person'        => null
+            'person'        => null,
         ];
     }
 
     // Relationships
 
     /**
-     * Return application this person belongs to
+     * Return application this person belongs to.
      */
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
-    
+
     public function person()
     {
         return $this->belongsTo('\App\Models\Application\Person');
@@ -78,11 +77,9 @@ class Person extends AuxModel
         return SELF::FOREIGN_KEY_NAME;
     }
 
-
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

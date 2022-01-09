@@ -27,10 +27,9 @@ class Validation
 
         if ($isAllowedMethod && $isValidate) {
             config([
-                'models.validate' => $request->input('validate') // # sets type of validate (app/whole application or this/record)
+                'models.validate' => $request->input('validate'), // # sets type of validate (app/whole application or this/record)
             ]);
         }
 
-        return;
     }
 }

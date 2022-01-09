@@ -121,12 +121,12 @@ return [
     'to' => [
 
         /*
-        * override
-        *
-        * Can be used during testing to override all 'to' addresses (I haven't added the override to all implementations yet, but we will do this as we go)
-        * SHOULD ALWAYS BE false on production, so mails go to where they are configured to go
-        *
-        */
+         * override
+         *
+         * Can be used during testing to override all 'to' addresses (I haven't added the override to all implementations yet, but we will do this as we go)
+         * SHOULD ALWAYS BE false on production, so mails go to where they are configured to go
+         *
+         */
 
         'override' => [
             'on' => env('MAIL_TO_OVERRIDE_ON', false),
@@ -187,15 +187,15 @@ return [
                 'mary.tapar@positivelendingsolutions.com.au',
                 'ralph.sison@positivegroup.com.au',
                 'felix.notarte@nodifi.com.au',
-                'chris.sims@positivegroup.com.au'
+                'chris.sims@positivegroup.com.au',
             ],
             'name' => 'Devs',
-        ]
+        ],
     ],
 
     'bcc' => [
         'web_support' => [
-            'address' => ['vianca.aquino@positivegroup.com.au','mary.tapar@positivelendingsolutions.com.au'],
+            'address' => ['vianca.aquino@positivegroup.com.au', 'mary.tapar@positivelendingsolutions.com.au'],
             'name' => 'Devs',
         ],
     ],

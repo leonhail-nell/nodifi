@@ -10,14 +10,15 @@ class GreetingService extends Service
 
     protected $allowedActions = ['read', 'index'];
 
-    private function isNotLocalEnv() {
+    private function isNotLocalEnv()
+    {
         return config('app.env') != 'local';
     }
 
     // * Query
     // protected function runService()
     // {
-        // if ($this->isNotLocalEnv()) return;
+    // if ($this->isNotLocalEnv()) return;
 
     //     $greeting = $this->data();
     //     $name = $this->paramValue() ?? 'there';
@@ -39,37 +40,39 @@ class GreetingService extends Service
     // }
 
     // * Both Query and Route
-    protected function runService() {
-
-        if ($this->isNotLocalEnv()) return;
+    protected function runService()
+    {
+        if ($this->isNotLocalEnv()) {
+            return;
+        }
 
         if ($this->isQueryService()) {
             $this->runQueryService();
-        }
-        else {
+        } else {
             $this->runRouteService();
         }
     }
 
-    private function runQueryService() {
-
+    private function runQueryService()
+    {
         $greeting = $this->data();
         $name = $this->paramValue() ?? 'there';
 
         $this->greet($greeting, $name, 'Query');
     }
 
-    private function runRouteService() {
-
+    private function runRouteService()
+    {
         $data = $this->data();
 
-        $greeting = $data['greeting'] ?? "Hello";
-        $name = $data['name'] ?? "there";
+        $greeting = $data['greeting'] ?? 'Hello';
+        $name = $data['name'] ?? 'there';
 
         $this->greet($greeting, $name, 'Route');
     }
 
-    private function greet($greeting, $name, $source) {
+    private function greet($greeting, $name, $source)
+    {
         dd("$greeting $name. I'm a $source service!");
     }
 }

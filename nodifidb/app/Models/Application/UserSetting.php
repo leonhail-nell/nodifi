@@ -54,8 +54,8 @@ class UserSetting extends Model
         'b2b' => 0,
     ];
 
-    static $excludeFromSchemaAttributes = [
-        'settingable_type'
+    public static $excludeFromSchemaAttributes = [
+        'settingable_type',
     ];
 
     // default `type`
@@ -73,7 +73,7 @@ class UserSetting extends Model
     public function getRelated()
     {
         return [
-            'owner' => null
+            'owner' => null,
         ];
     }
 
@@ -98,7 +98,7 @@ class UserSetting extends Model
         $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
 
         $userSettings = self::where('settingable_type', 'users');
-        $records = collect($userSettings->where(function($query) use ($accessibleUsers) {
+        $records = collect($userSettings->where(function ($query) use ($accessibleUsers) {
             $query->whereIn('settingable_id', $accessibleUsers);
         })->get());
 

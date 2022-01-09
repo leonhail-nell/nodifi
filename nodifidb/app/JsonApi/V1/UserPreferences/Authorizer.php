@@ -11,11 +11,13 @@ class Authorizer extends BaseAuthorizer
 
     /**
      * note:
-     * * overwrote the parent's function to be able to check record level
+     * * overwrote the parent's function to be able to check record level.
      */
     protected function hasRecordPermission($record, $action, $resource)
     {
-        if (parent::hasRecordPermission($record, $action, $resource)) return $this->accessible();
+        if (parent::hasRecordPermission($record, $action, $resource)) {
+            return $this->accessible();
+        }
 
         $accessibleRecords = Resources::getClass('user-preferences')::allAccessible($this->authUser);
 

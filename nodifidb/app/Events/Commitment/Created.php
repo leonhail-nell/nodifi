@@ -4,7 +4,9 @@ namespace App\Events\Commitment;
 
 class Created
 {
-    public $commitment, $eventName, $data;
+    public $commitment;
+    public $eventName;
+    public $data;
 
     /**
      * Create a new event instance.
@@ -14,7 +16,7 @@ class Created
     public function __construct($commitment, $data = null)
     {
         $this->commitment = $commitment;
-        $this->eventName   = $commitment::EVENTS['created'];
-        $this->data        = $data;
+        $this->eventName = $commitment::EVENTS['created'];
+        $this->data = $data;
     }
 }

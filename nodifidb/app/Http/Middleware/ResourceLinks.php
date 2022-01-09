@@ -15,8 +15,7 @@ class ResourceLinks
      */
     public function handle($request, Closure $next)
     {
-        if ($hasLinks = $request->has('links'))
-        {
+        if ($hasLinks = $request->has('links')) {
             $links = array_filter(explode(',', $request->links));
 
             config([

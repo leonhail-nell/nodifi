@@ -3,14 +3,14 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\ValidationRule;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 use Faker\Generator as Faker;
 
 $factory->define(ValidationRule::class, function (Faker $faker) {
     return [
-        'id' => $faker->unique()->word . '-' . strval(mt_rand(1, 29) + mt_rand(1, 29)),
+        'id' => $faker->unique()->word.'-'.strval(mt_rand(1, 29) + mt_rand(1, 29)),
         'active' => 1,
         'resource' => $faker->randomElement(['applications', 'loans', 'addresses']),
         'strict' => $faker->randomElement([0, 1]),
@@ -19,8 +19,8 @@ $factory->define(ValidationRule::class, function (Faker $faker) {
         'value' => $faker->sentence(),
         'validator' => $faker->sentence(),
         'data' => json_encode([
-            'name' => 'rule'
-        ])
+            'name' => 'rule',
+        ]),
     ];
 });
 

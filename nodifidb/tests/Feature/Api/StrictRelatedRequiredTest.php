@@ -18,7 +18,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
@@ -39,7 +39,9 @@ class StrictRelatedRequiredTest extends ApiTestCase
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
     public function testStart()
     {
@@ -59,25 +61,25 @@ class StrictRelatedRequiredTest extends ApiTestCase
         $min = 1;
         $max = 1;
 
-        $rule->id        = 'test-29';
-        $rule->active    = 1;
-        $rule->resource  = $resource;
-        $rule->strict    = '1';
-        $rule->level     = 'record';
-        $rule->value     = 'validator';
-        $rule->name      = 'strict_related_required_unit_test';
+        $rule->id = 'test-29';
+        $rule->active = 1;
+        $rule->resource = $resource;
+        $rule->strict = '1';
+        $rule->level = 'record';
+        $rule->value = 'validator';
+        $rule->name = 'strict_related_required_unit_test';
         $rule->validator = $this->validatorName;
-        $rule->data      = [
+        $rule->data = [
             'related' => [
                 'relationship' => $relationship,
                 'min' => $min,
-                'max' => $max
-            ]
+                'max' => $max,
+            ],
         ];
 
         $rule->save();
 
-        $this->description("Tests a strict validator that's a non laravel rule. Rule: \n" . json_encode($rule->toArray(), JSON_PRETTY_PRINT));
+        $this->description("Tests a strict validator that's a non laravel rule. Rule: \n".json_encode($rule->toArray(), JSON_PRETTY_PRINT));
 
         // * FAILING
 
@@ -92,8 +94,8 @@ class StrictRelatedRequiredTest extends ApiTestCase
         $assertion = isset($content->exception);
 
         $assertion = isset($content->exception);
-        $expects = "Response to have an exception and with the validator error message";
-        $actual = $assertion ? $expects : "There is something wrong. Check debug.";
+        $expects = 'Response to have an exception and with the validator error message';
+        $actual = $assertion ? $expects : 'There is something wrong. Check debug.';
 
         $this->result($assertion);
         $this->expected($expects);
@@ -124,8 +126,8 @@ class StrictRelatedRequiredTest extends ApiTestCase
         $content = json_decode($response->content());
 
         $assertion = isset($content->exception);
-        $expects = "Response to have an exception and with the validator error message";
-        $actual = $assertion ? $expects : "There is something wrong. Check debug.";
+        $expects = 'Response to have an exception and with the validator error message';
+        $actual = $assertion ? $expects : 'There is something wrong. Check debug.';
 
         $this->result($assertion);
         $this->expected($expects);
@@ -145,7 +147,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
 
         // ----------------------------------------------------------------------------------
 
-        /**
+        /*
          * NOTE: you can only delete relationships from a resource using the following url format:
          *
          * * api/v1/{resource}/{record}/relationships/{related}
@@ -169,8 +171,8 @@ class StrictRelatedRequiredTest extends ApiTestCase
         $content = json_decode($response->content());
 
         $assertion = isset($content->exception) && str_contains($content->message, 'not supported');
-        $expects = "Response to have an exception saying that HTTP Method is not supported.";
-        $actual = $assertion ? $expects : "There is something wrong. Check debug.";
+        $expects = 'Response to have an exception saying that HTTP Method is not supported.';
+        $actual = $assertion ? $expects : 'There is something wrong. Check debug.';
 
         $this->result($assertion, true);
         $this->expected($expects);
@@ -198,9 +200,9 @@ class StrictRelatedRequiredTest extends ApiTestCase
         $response = $this->postRequest($resource);
         $content = json_decode($response->content());
 
-        $assertion = !isset($content->exception);
-        $expects = "Expects no exception";
-        $actual = $assertion ? $expects : "There is something wrong. Check debug.";
+        $assertion = ! isset($content->exception);
+        $expects = 'Expects no exception';
+        $actual = $assertion ? $expects : 'There is something wrong. Check debug.';
 
         $this->result($assertion);
         $this->expected($expects);
@@ -230,9 +232,9 @@ class StrictRelatedRequiredTest extends ApiTestCase
         $response = $this->patchRequest($resource, $application->id);
         $content = json_decode($response->content());
 
-        $assertion = !isset($content->exception);
-        $expects = "Expects no exception";
-        $actual = $assertion ? $expects : "There is something wrong. Check debug.";
+        $assertion = ! isset($content->exception);
+        $expects = 'Expects no exception';
+        $actual = $assertion ? $expects : 'There is something wrong. Check debug.';
 
         $this->result($assertion);
         $this->expected($expects);
@@ -260,10 +262,8 @@ class StrictRelatedRequiredTest extends ApiTestCase
 
     protected function modifyRequestBody(&$body)
     {
-        if ($this->httpMethod != 'delete')
-        {
-            switch($this->httpMethod)
-            {
+        if ($this->httpMethod != 'delete') {
+            switch ($this->httpMethod) {
                 case 'post':
                     $count = $this->scenarioType == 'passing' ? 1 : 0; break;
                 case 'patch':
@@ -272,7 +272,9 @@ class StrictRelatedRequiredTest extends ApiTestCase
                     $count = 0; break;
             }
 
-            if ($count == 0) return;
+            if ($count == 0) {
+                return;
+            }
 
             $relationships = [];
             $loans = FactoryHelpers::makeResource('loans', $count);
@@ -292,7 +294,7 @@ class StrictRelatedRequiredTest extends ApiTestCase
         } else {
             $body['data'][] = [
                 'type' => 'loans',
-                'id' => strval($this->loan->id)
+                'id' => strval($this->loan->id),
             ];
         }
     }

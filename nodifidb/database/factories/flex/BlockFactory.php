@@ -1,16 +1,16 @@
 <?php
 
-use App\Models\Flex\Block;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Flex\Block;
 use Faker\Generator as Faker;
 
 $factory->define(Block::class, function (Faker $faker) {
     return [
-        'order' => $faker->numberBetween($min=1, $max=10)
+        'order' => $faker->numberBetween($min = 1, $max = 10),
     ];
 });
 
-$factory->afterCreating(Block::class, function($resource) {
+$factory->afterCreating(Block::class, function ($resource) {
 
     // hasMany
     $resource->settings()->save(Helper::makeResource('settings'));

@@ -7,16 +7,16 @@ use Illuminate\Support\Facades\DB;
 
 class PermissionsTableSeeder extends Seeder
 {
-    CONST RESOURCE = 'permissions';
+    const RESOURCE = 'permissions';
 
-    CONST DATA_PATH_WINDOWS = [
+    const DATA_PATH_WINDOWS = [
         'core'          => 'Database\Seeds\Data\Permissions\Core',
         'fam'           => 'Database\Seeds\Data\Permissions\Fam',
         'fam_reference' => 'Database\Seeds\Data\Permissions\Fam\Reference',
         'flex'          => 'Database\Seeds\Data\Permissions\Flex',
     ];
 
-	CONST DATA_PATH_LINUX 	= [
+    const DATA_PATH_LINUX = [
         'core'          => 'database/seeds/data/permissions/core',
         'fam'           => 'database/seeds/data/permissions/fam',
         'fam_reference' => 'database/seeds/data/permissions/fam/reference',
@@ -40,15 +40,13 @@ class PermissionsTableSeeder extends Seeder
 
         $this->populate($container);
 
-        foreach($container as $data)
-        {
+        foreach ($container as $data) {
             $resourceType = $data['resource'];
             unset($data['resource']);
 
             $prefix = Resources::getReferencePrefix($resourceType);
 
-            foreach($data as $record)
-            {
+            foreach ($data as $record) {
                 $record['id'] = "$prefix-{$record['id']}";
                 $record['resource'] = $resourceType;
 
@@ -57,17 +55,17 @@ class PermissionsTableSeeder extends Seeder
         }
     }
 
-    private function populate(Array &$container): void
+    private function populate(array &$container): void
     {
         $paths = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-        foreach($paths as $path)
-        {
-            $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
+        foreach ($paths as $path) {
+            $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 
-            foreach (glob($fullPath."/*") as $filename)
-            {
-                if (is_dir($filename)) continue;
+            foreach (glob($fullPath.'/*') as $filename) {
+                if (is_dir($filename)) {
+                    continue;
+                }
 
                 $container[] = require $filename;
             }
