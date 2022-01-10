@@ -3,7 +3,10 @@
 namespace Tests\Feature;
 
 use App\User;
+use Illuminate\Database\Events\MigrationsEnded;
+use Illuminate\Database\Events\MigrationsStarted;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Support\Facades\Event;
 use Stancl\Tenancy\Exceptions\DomainsOccupiedByOtherTenantException;
 use Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedException;
 use Stancl\Tenancy\Tenant;
@@ -110,6 +113,66 @@ class TenantAdminTest extends TestCase
             ->assertDontSee('Irreversible Actions')
             ->assertDontSeeText('Refresh')
             ->assertDontSeeText('Delete');
+    }
+
+    /** @test */
+    public function it_does_not_allow_deleting_tenants_in_production()
+    {
+        $this->simulateProduction();
+
+        $tenant = tenancy()->create('undeletable.localhost');
+
+        $this
+            ->actingAs($this->centralUser())
+            ->post('/tenant-admin/delete', [
+                'tenant_uuid' => $tenant->id,
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('tenants', [
+            'id' => $tenant->id,
+        ], 'central');
+    }
+
+    /** @test */
+    public function it_allows_deleting_tenants_out_of_production()
+    {
+        $tenant = tenancy()->create('deletable.localhost');
+
+        $this
+            ->actingAs($this->centralUser())
+            ->post('/tenant-admin/delete', [
+                'tenant_uuid' => $tenant->id,
+            ])
+            ->assertRedirect('/tenant-admin');
+
+        $this->assertDatabaseMissing('tenants', [
+            'id' => $tenant->id,
+        ], 'central');
+    }
+
+    /** @test */
+    public function it_disallows_refreshing_a_tenant_in_production()
+    {
+        Event::fake([MigrationsStarted::class, MigrationsEnded::class]);
+
+        $this->simulateProduction();
+
+        $tenant = tenancy()->create('unrefreshable.localhost');
+
+        $this
+            ->actingAs($this->centralUser())
+            ->post('/tenant-admin/refresh', [
+                'tenant_uuid' => $tenant->id,
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('tenants', [
+            'id' => $tenant->id,
+        ], 'central');
+
+        Event::assertNotDispatched(MigrationsStarted::class);
+        Event::assertNotDispatched(MigrationsEnded::class);
     }
 
     /** @test */
