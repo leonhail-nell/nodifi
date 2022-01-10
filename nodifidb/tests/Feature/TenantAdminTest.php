@@ -2,8 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\Permission;
 use App\User;
+use Database\Seeds\Flex\V1\Bits\BaseData;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Database\Events\MigrationsStarted;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
@@ -269,5 +272,31 @@ class TenantAdminTest extends TestCase
                 '--class' => 'TenantnameDatabaseSeeder',
                 '--force' => true,
             ]);
+    }
+
+    /** @test */
+    public function it_can_setup_flex_for_a_tenant()
+    {
+        $tenant = tenancy()->create('flex');
+
+        Artisan::call('tenants:migrate', [
+            '--tenants' => [$tenant->id],
+            '--force' => true,
+        ]);
+
+        $this
+            ->actingAs($this->centralUser())
+            ->post('/tenant-admin/setup-flex', [
+                'tenant_uuid' => $tenant->id,
+            ])
+            ->assertRedirect('/tenant-admin');
+
+        $tenant->run(function () {
+            foreach (array_keys(BaseData::getConstants()) as $type) {
+                $resource = Resources::getClass($type);
+
+                $this->assertNotEquals(0, $resource::count());
+            }
+        });
     }
 }
