@@ -82,14 +82,20 @@ abstract class BaseApi
     {
         $client = new Client();
 
+        $endpoint = (strpos($this->url, 'getCustomerAccessSeekerEligibility') !== false) ? 'getCustomerAccessSeekerEligibility' : false;
+
+        if (! $endpoint) {
+            $endpoint = (strpos($this->url, 'customerApplicationSubmission') !== false) ? 'customerApplicationSubmission' : false;
+        }
+
         // * email sent to chris
-        if (config('app.env') == 'dev' && strpos($this->url, 'customerApplicationSubmission') !== false) {
+        if (config('app.env') == 'dev' && ($endpoint)) {
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
                 'to' => 'chris.sims@nodifi.com.au',
                 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
-                'subject' => ucfirst(config('app.env')).' - Now Finance JSON Request',
+                'subject' => ucfirst(config('app.env')).' - Now Finance JSON Request - '.$endpoint,
                 'body' =>  ['url'=> $nodifiURL, 'body' =>  json_encode($payload)],
                 'template' => 'emails/templates/bits/any',
             ];
