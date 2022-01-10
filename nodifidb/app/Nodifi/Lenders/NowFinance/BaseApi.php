@@ -2,22 +2,24 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
-use App\Http\Helpers\Tests\CommonHelpers; 
+use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
+use App\Http\Helpers\Tests\CommonHelpers;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
 use GuzzleHttp\Client;
-use Str;
-
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Str;
 
 abstract class BaseApi
 {
     use NowFinanceTraits;
     protected $name = 'now-finance';
     protected $logo = 'lender-logo-nowfinance';
-    private $application,$url,$request;
-    
+    private $application;
+    private $url;
+    private $request;
+
     protected $quoteResponse = [
         'name' => 'NowFinance',
         'logo-class' => 'lender-logo-nowfinance',
@@ -39,11 +41,11 @@ abstract class BaseApi
     public function __construct($application)
     {
         $this->application = $application;
-        
+
         //* Load all the enums
         $lenderName = ucfirst(Str::camel($this->name));
         $this->enums = LenderHelpers::getEnumValues($lenderName);
-        
+
         $this->termSlugs = LenderHelpers::getTermSlugsValues($lenderName);
     }
 
@@ -58,12 +60,12 @@ abstract class BaseApi
     {
         return $this->runLender();
     }
-    
-    protected function setRequest($endpoint,$payload){
-        
+
+    protected function setRequest($endpoint, $payload)
+    {
         $url = config('services.'.$this->name.'.api-url');
         $tokenKey = config('services.'.$this->name.'.token-key');
-        
+
         $this->request = [
             'headers' => [
                 'Content-Type' => 'application/json',
@@ -72,18 +74,32 @@ abstract class BaseApi
             ],
             'body' => json_encode($payload),
         ];
-        
-        $this->url = $url."/".$endpoint;
-        
+
+        $this->url = $url.'/'.$endpoint;
     }
-    
-    protected function post($payload){
-        
+
+    protected function post($payload)
+    {
         $client = new Client();
-        
-        try
-		{
-	        $response = $client->request('POST', $this->url, $this->request);
+
+        // * email sent to chris
+        if (config('app.env') != 'production' && strpos($this->url, 'customerApplicationSubmission') !== false) {
+            $nodifiURL = LenderHelpers::getApplicationURL($this->application);
+
+            $emailData = [
+                'to' => 'chris.sims@nodifi.com.au',
+                'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                'subject' => ucfirst(config('app.env')).' - Now Finance JSON Request',
+                'body' =>  ['url'=> $nodifiURL, 'body' =>  json_encode($payload)],
+                'template' => 'emails/templates/bits/any',
+            ];
+
+            $email = new EmailController((object) $emailData);
+            $email->sendMail();
+        }
+
+        try {
+            $response = $client->request('POST', $this->url, $this->request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
             Log::error('Application ID: '.$this->application->id.' | NowFinance unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
