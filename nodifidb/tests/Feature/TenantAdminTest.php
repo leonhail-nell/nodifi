@@ -7,6 +7,7 @@ use App\User;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Database\Events\MigrationsStarted;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Event;
 use Stancl\Tenancy\Exceptions\DomainsOccupiedByOtherTenantException;
 use Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedException;
@@ -240,5 +241,33 @@ class TenantAdminTest extends TestCase
             ->assertRedirect('/tenant-admin');
 
         $this->assertNotEquals(0, $tenant->run(fn () => Permission::count()));
+    }
+
+    /** @test */
+    public function it_runs_a_tenant_specific_seeder_if_it_exists()
+    {
+        $tenant = tenancy()->create('tenantname');
+
+        Artisan::call('tenants:migrate', [
+            '--tenants' => [$tenant->id],
+            '--force' => true,
+        ]);
+
+        $artisan = Artisan::spy();
+
+        $this
+            ->actingAs($this->centralUser())
+            ->post('/tenant-admin/seed', [
+                'tenant_uuid' => $tenant->id,
+            ])
+            ->assertRedirect('/tenant-admin');
+
+        $artisan
+            ->shouldHaveReceived('call')
+            ->with('tenants:seed', [
+                '--tenants' => [$tenant->id],
+                '--class' => 'TenantnameDatabaseSeeder',
+                '--force' => true,
+            ]);
     }
 }
