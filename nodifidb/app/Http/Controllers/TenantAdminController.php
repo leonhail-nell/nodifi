@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Redirect;
 use Laravel\Passport\Passport;
-use Stancl\Tenancy\Tenant;
 
 class TenantAdminController extends Controller
 {
@@ -20,8 +19,6 @@ class TenantAdminController extends Controller
     public function index()
     {
         $tenants = tenancy()->all();
-
-        //dd($tenants);
 
         return view('tenant-admin', compact('tenants'));
     }
