@@ -7,6 +7,7 @@ use App\Http\Helpers\RouteHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
+use App\Nodifi\Flex;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
@@ -45,6 +46,8 @@ class AppServiceProvider extends ServiceProvider
                 $config['api']['token_timeout'],
             );
         });
+
+        $this->app->singleton('nodifi.flex', fn () => new Flex);
     }
 
     /**

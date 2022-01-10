@@ -168,7 +168,7 @@
 	                    <th>UUID</th>
 	                    <th colspan="4">Safe Actions</th>
 	
-	                    @unless(app()->isProduction())
+	                    @unless(Flex::isInProduction())
 	                      <th> <!-- spacer --> </th>
 	                      <th colspan="2">Irreversible Actions</th>
 	                    @endunless
@@ -210,7 +210,7 @@
 	                      <td style="width:60px;">
 	                      </td>
 	
-	                      @unless(app()->isProduction())
+	                      @unless(Flex::isInProduction())
 	                        <td>
 	                          <form action="{{ url('tenant-admin/refresh') }}" method="POST">
 	                            @csrf
@@ -262,7 +262,7 @@
 			                <td>Quotable</td>
 			                <td>Runs seeder that creates and populates 2 new applications with enough attached resources to produce a quote.</td>
 		                </tr>
-		                @unless(app()->isProduction())
+		                @unless(Flex::isInProduction())
 		                  <tr>
 			                  <td>Refresh</td>
 			                  <td>Drops all tables for tenant then runs all of the above commands (except for Quotable). <span class="warning">WARNING:</span> this will delete all of your tenants data.</td>
