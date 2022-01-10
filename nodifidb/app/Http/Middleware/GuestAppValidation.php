@@ -49,9 +49,10 @@ class GuestAppValidation
                 if (strtolower($request->method()) == 'patch') {
                     $this->checkRelatedApplication($request);
                 }
-            } elseif (is_null($id) && $request->has('key')) {
-                $this->getGuid($request);
             }
+            // else if (is_null($id) && $request->has('key')) {
+            //     $this->getGuid($request);
+            // }
         }
 
         return $next($request);
@@ -143,7 +144,7 @@ class GuestAppValidation
             $app = ($resourceType == 'applications') ? $resource : $_getApp();
 
             if (is_null($app)) {
-                return true;
+                $app = $this->getRelatedApp($request);
             }
 
             if ($user->hasPermission($action, $resourceType, 'all')) {
@@ -157,6 +158,8 @@ class GuestAppValidation
                     return true;
                 }
             }
+
+            //$this->validateAppGuid($app);
         } catch (\Throwable $th) {
             //throw $th;
         }
@@ -179,5 +182,25 @@ class GuestAppValidation
                 abort(403, 'Key is incorrect for this/related application.');
             }
         }
+    }
+
+    private function getRelatedApp($request)
+    {
+        $data = json_decode($request->getContent(), true)['data'] ?? null;
+
+        if (is_null($data)) {
+            return;
+        }
+
+        $noRelationships = !array_key_exists('relationships', $data);
+
+        if ($noRelationships || !array_key_exists('application', $data['relationships'])) {
+            return;
+        }
+
+        $applicationId = $data['relationships']['application']['data']['id'];
+        $application = Resources::getClass('applications')::find($applicationId);
+
+        return $application ?? null;
     }
 }
