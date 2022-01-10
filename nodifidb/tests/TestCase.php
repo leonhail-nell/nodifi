@@ -51,4 +51,9 @@ abstract class TestCase extends BaseTestCase
     {
         Flex::shouldReceive('isInProduction')->andReturn(true);
     }
+
+    public function simulateProduction(): void
+    {
+        Flex::shouldReceive('isInProduction')->andReturn(true);
+    }
 }

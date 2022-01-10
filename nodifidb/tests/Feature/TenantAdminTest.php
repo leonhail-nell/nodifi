@@ -14,6 +14,24 @@ class TenantAdminTest extends TestCase
     use DatabaseMigrations;
 
     /** @test */
+    public function it_disallows_tenant_creation_in_production_without_an_authorised_user()
+    {
+        $this->simulateProduction();
+
+        $this->expectException(AuthenticationException::class);
+
+        $this
+            ->withoutExceptionHandling()
+            ->post('/tenant-admin/add', [
+                'tenant_name' => 'testing',
+            ]);
+
+        $this->expectException(TenantCouldNotBeIdentifiedException::class);
+
+        tenancy()->findByDomain('testing.localhost');
+    }
+
+    /** @test */
     public function it_can_create_a_new_tenant()
     {
         $this->actingAs($this->centralUser());
@@ -65,11 +83,23 @@ class TenantAdminTest extends TestCase
     }
 
     /** @test */
+    public function it_reveals_destructive_actions_in_non_production()
+    {
+        tenancy()->create('thisisatest.localhost');
+
+        $this
+            ->actingAs($this->centralUser())
+            ->get('/tenant-admin')
+            ->assertSeeText('thisisatest')
+            ->assertSee('Irreversible Actions')
+            ->assertSeeText('Refresh')
+            ->assertSeeText('Delete');
+    }
+
+    /** @test */
     public function it_does_not_reveal_destructive_actions_on_production()
     {
-        // This test is meant to verify that things don't appear when we are in production
-        // but there does not appear to be a good way to mock the environment for views.
-        $this->markTestSkipped('Requires environment mocking');
+        $this->simulateProduction();
 
         tenancy()->create('thisisatest.localhost');
 
