@@ -3,15 +3,13 @@
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Models\Application\Field;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class FieldsTableSeeder extends Seeder
 {
-
-    CONST DATA_PATH_WINDOWS = 'Database\Seeds\Data\Fields';
-    CONST DATA_PATH_LINUX 	= 'database/seeds/data/fields';
+    const DATA_PATH_WINDOWS = 'Database\Seeds\Data\Fields';
+    const DATA_PATH_LINUX = 'database/seeds/data/fields';
 
     /**
      * Run the database seeds.
@@ -38,13 +36,13 @@ class FieldsTableSeeder extends Seeder
         }
     }
 
-    private function insert_field(Array $data, string $resource, string $prefix): void {
+    private function insert_field(array $data, string $resource, string $prefix): void
+    {
         // unset unwanted mapping to avoid issue in loop
         unset($data['resource']);
 
-        foreach ($data as $key => $value)
-        {
-            $id = $prefix . '-' . $value['id'];
+        foreach ($data as $key => $value) {
+            $id = $prefix.'-'.$value['id'];
 
             $data = [
                 'id' => $id,
@@ -57,16 +55,15 @@ class FieldsTableSeeder extends Seeder
             Field::create($data);
         }
 
-        return;
     }
 
-    private function populate(Array &$container): void {
+    private function populate(array &$container): void
+    {
+        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-		$path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 
-        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
-
-        foreach (glob($fullPath."/*") as $filename) {
+        foreach (glob($fullPath.'/*') as $filename) {
             $container[] = require $filename;
         }
     }

@@ -4,28 +4,32 @@ namespace App\Nodifi\Services;
 
 use App\Nodifi\Service;
 
-class LenderSubmitService extends Service {
-
+class LenderSubmitService extends Service
+{
     protected $name = 'lender-submit';
     protected $allowedActions = ['update'];
-    
+
     private const LENDERS_PATH = 'App\Nodifi\Lenders\\';
-    
-    protected function runService() {
 
-        $data = request()->input();
+    protected function runService()
+    {
+        $data = $this->meta();
 
-        if (!isset($data['data']['lenders'])) abort("400", "No Lenders Attribute");
+        if (! isset($data['lenders'])) {
+            abort('400', 'No Lenders Attribute');
+        }
 
-        $lenderSelected = $data['data']['lenders']['name'];
+        $lenderSelected = $data['lenders']['name'];
 
-        list($lenderLogo, $lenderName, $assetType) = config('lenders.' .$lenderSelected);
+        [$lenderLogo, $lenderName, $assetType] = config('lenders.'.$lenderSelected);
 
-        $lenderServiceFolder =  self::LENDERS_PATH . $lenderName;
+        $lenderServiceFolder = self::LENDERS_PATH.$lenderName;
 
-        $lenderServiceClass = $lenderServiceFolder . "\\Application\\" . $assetType;
+        $lenderServiceClass = $lenderServiceFolder.'\\Application\\'.$assetType;
 
-        if (!class_exists($lenderServiceClass)) return false;
+        if (! class_exists($lenderServiceClass)) {
+            return false;
+        }
 
         $request = $this->data();
         $application = $request['record'];
@@ -34,5 +38,4 @@ class LenderSubmitService extends Service {
 
         return $lenderService->run();
     }
-    
 }

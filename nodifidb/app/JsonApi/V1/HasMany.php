@@ -1,6 +1,6 @@
 <?php
 /**
- * Copyright 2020 Cloud Creativity Limited
+ * Copyright 2020 Cloud Creativity Limited.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,12 +17,11 @@
 
 namespace App\JsonApi\V1;
 
+use CloudCreativity\LaravelJsonApi\Eloquent\HasMany as JsonApiHasMany;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations;
 use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
-
-use CloudCreativity\LaravelJsonApi\Eloquent\HasMany as JsonApiHasMany;
-use Illuminate\Database\Eloquent\Collection;
 
 // We need to create our own HasMany class and override the update function
 // For this ticket: https://positivegroup.atlassian.net/browse/FLEX1-2168 (Patch Strategy)
@@ -41,10 +40,8 @@ class HasMany extends JsonApiHasMany
         $related = $this->findRelated($record, $relationship);
         $relation = $this->getRelation($record, $this->key);
 
-        if ($relation instanceof Relations\BelongsToMany)
-        {
-            switch ($strategy)
-            {
+        if ($relation instanceof Relations\BelongsToMany) {
+            switch ($strategy) {
                 // "replaces" all resource relationships with the ones in request payload
                 case 'replace':
                     // note: ticket requirement's "replace" behavior matches the "detach" behavior of Laravel
@@ -110,8 +107,7 @@ class HasMany extends JsonApiHasMany
             });
         }
 
-        if (in_array($strategy, ['replace', 'detach']))
-        {
+        if (in_array($strategy, ['replace', 'detach'])) {
             $remove = $strategy == 'detach' ? $add : $existing->reject(function ($model) use ($updated) {
                 return $updated->contains($model);
             });
@@ -143,11 +139,11 @@ class HasMany extends JsonApiHasMany
     private function detachBelongsToMany($relation, $related, $touch = true)
     {
         // adapted from Illuminate\Database\Eloquent\Relations\Concerns\InteractsWithPivotTable::newPivotQuery
-        $newPivotQuery = function() use ($relation)
-        {
+        $newPivotQuery = function () use ($relation) {
             // adapted from Illuminate\Database\Eloquent\Relations\Concerns\InteractsWithPivotTable::newPivotStatement
-            $newPivotStatement = function() use ($relation) {
+            $newPivotStatement = function () use ($relation) {
                 $relatedTable = $relation->getTable();
+
                 return $relation->getBaseQuery()->newQuery()->from($relatedTable);
             };
 

@@ -2,20 +2,20 @@
 
 namespace Tests\Unit\Validators;
 
-use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\TenancyTestCase;
 
 class RelatedRequiredTest extends TenancyTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting;
     // Sometimes there's an issue where there are too many db connections,
@@ -30,14 +30,18 @@ class RelatedRequiredTest extends TenancyTestCase
     private $validatorName = 'RelatedRequired';
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
@@ -53,37 +57,36 @@ class RelatedRequiredTest extends TenancyTestCase
         $min = 2;
         $max = 4;
 
-        $rule->id        = 'test-29';
-        $rule->resource  = $resource;
-        $rule->active    = '1';
-        $rule->strict    = '0';
-        $rule->level     = 'record';
-        $rule->value     = 'validator';
-        $rule->name      = 'related_required_unit_test';
+        $rule->id = 'test-29';
+        $rule->resource = $resource;
+        $rule->active = '1';
+        $rule->strict = '0';
+        $rule->level = 'record';
+        $rule->value = 'validator';
+        $rule->name = 'related_required_unit_test';
         $rule->validator = $this->validatorName;
-        $rule->data      = [
+        $rule->data = [
             'related' => [
                 'relationship' => $relationship,
                 'min' => $min,
-                'max' => $max
-            ]
+                'max' => $max,
+            ],
         ];
 
         $rule->save();
 
         $validator = $this->getValidatorClass();
 
-		Console::logTitle($this->validatorName);
+        Console::logTitle($this->validatorName);
 
-		// passing scenario
-		Console::logScenario("Passing scenario - Has related record count within $min and $max records");
+        // passing scenario
+        Console::logScenario("Passing scenario - Has related record count within $min and $max records");
 
-		$expectedResult = true; // pass
+        $expectedResult = true; // pass
 
         $passingRecord = FactoryHelpers::makeResource($resource);
 
-        for($count = 1; $count <= $min + 1; $count++)
-        {
+        for ($count = 1; $count <= $min + 1; $count++) {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
             $passingRecord->$relationship()->save($relatedRecord);
         }
@@ -92,12 +95,12 @@ class RelatedRequiredTest extends TenancyTestCase
 
         $output = $this->makeOutput($resource, $passingRecord, $relationship);
 
-		Console::logRule($resource, $rule);
+        Console::logRule($resource, $rule);
         Console::logResult($output, $result, $expectedResult);
 
         $this->assertEquals($expectedResult, $result);
 
-		// failing scenario
+        // failing scenario
 
         $expectedResult = false; // fail
 
@@ -107,8 +110,7 @@ class RelatedRequiredTest extends TenancyTestCase
 
         $failingRecord = FactoryHelpers::makeResource($resource);
 
-        for($count = 1; $count <= $min - 1; $count++)
-        {
+        for ($count = 1; $count <= $min - 1; $count++) {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
             $failingRecord->$relationship()->save($relatedRecord);
         }
@@ -117,8 +119,8 @@ class RelatedRequiredTest extends TenancyTestCase
 
         $output = $this->makeOutput($resource, $failingRecord, $relationship);
 
-		Console::logRule($resource, $rule);
-		Console::logResult($output, $result, $expectedResult);
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
 
         $this->assertEquals($expectedResult, $result);
 
@@ -128,8 +130,7 @@ class RelatedRequiredTest extends TenancyTestCase
 
         $failingRecord = FactoryHelpers::makeResource($resource);
 
-        for($count = 1; $count <= $max + 1; $count++)
-        {
+        for ($count = 1; $count <= $max + 1; $count++) {
             $relatedRecord = FactoryHelpers::makeResource($relatedResource);
             $failingRecord->$relationship()->save($relatedRecord);
         }
@@ -138,16 +139,16 @@ class RelatedRequiredTest extends TenancyTestCase
 
         $output = $this->makeOutput($resource, $failingRecord, $relationship);
 
-		Console::logRule($resource, $rule);
-		Console::logResult($output, $result, $expectedResult);
+        Console::logRule($resource, $rule);
+        Console::logResult($output, $result, $expectedResult);
 
         $this->assertEquals($expectedResult, $result);
-
     }
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 
@@ -157,20 +158,21 @@ class RelatedRequiredTest extends TenancyTestCase
             dd('Please set $validatorName in your test!');
         }
 
-        $class = $this->validatorPath . $this->validatorName . 'Validator';
+        $class = $this->validatorPath.$this->validatorName.'Validator';
 
         return new $class();
     }
 
-    private function makeOutput($resource, $record, $relationship) {
+    private function makeOutput($resource, $record, $relationship)
+    {
         return [
             $resource => [
                 'id' => $record->id,
                 $relationship => [
                     'count' => $record->$relationship()->get()->count(),
-                    'ids' => $record->$relationship()->get()->pluck('id')
-                ]
-            ]
+                    'ids' => $record->$relationship()->get()->pluck('id'),
+                ],
+            ],
         ];
     }
 }

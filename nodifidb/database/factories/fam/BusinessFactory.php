@@ -2,9 +2,9 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Business;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Business;
 use Faker\Generator as Faker;
 
 $factory->define(Business::class, function (Faker $faker) {
@@ -33,7 +33,7 @@ $factory->afterCreating(Business::class, function ($resource) {
     // belongsTo
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'businesses'],
-        ['parent_kind_id', '<>', null]
+        ['parent_kind_id', '<>', null],
     ]));
 
     // morphedByMany

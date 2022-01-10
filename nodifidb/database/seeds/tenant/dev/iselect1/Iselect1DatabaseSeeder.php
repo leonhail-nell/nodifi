@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Database\Seeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\ClientSeeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\GroupsTableSeeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\OrganisationsTableSeeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\ThemesTableSeeder;
 use Database\Seeds\Tenant\Dev\Iselect1\Seeders\UsersTableSeeder;
+use Illuminate\Database\Seeder;
 
 class Iselect1DatabaseSeeder extends Seeder
 {

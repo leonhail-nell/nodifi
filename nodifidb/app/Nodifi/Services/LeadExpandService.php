@@ -2,11 +2,9 @@
 
 namespace App\Nodifi\Services;
 
+use App\Events\Lead\Expand;
 use App\Http\Helpers\Business\TemplateHelpers;
 use App\Nodifi\Service;
-
-
-use App\Events\Lead\Expand;
 
 class LeadExpandService extends Service
 {
@@ -14,7 +12,7 @@ class LeadExpandService extends Service
 
     // templates path
     const TEMPLATE_PATH_WINDOWS = 'App\Http\Templates';
-    const TEMPLATE_PATH_LINUX     = 'app/Http/Templates';
+    const TEMPLATE_PATH_LINUX = 'app/Http/Templates';
 
     const LEAD_REQUIRED_FIELDS = [
         'application_type',
@@ -27,13 +25,13 @@ class LeadExpandService extends Service
         'CommercialCompany',
         'CommercialPartnership',
         'CommercialTrustIndividualTrustee',
-        'CommercialTrustCompanyTrustee'
+        'CommercialTrustCompanyTrustee',
     ];
 
     const CONSUMER_APP_TYPES = [
         'ConsumerIndividual',
         'ConsumerIndividualNonBorrowingSpouse',
-        'ConsumerJoint'
+        'ConsumerJoint',
     ];
 
     const LEAD_ADDRESS_FIELDS = [
@@ -66,25 +64,27 @@ class LeadExpandService extends Service
     const PARTNERSHIP_BUSINESSES_RESOURCE_KIND = '5-3';
     const TRUST_BUSINESSES_RESOURCE_KIND = '5-4';
 
-    protected function runService() {
-
+    protected function runService()
+    {
         $data = $this->data();
-        $resource   = $data['resource'];
+        $resource = $data['resource'];
         $leadRecord = $data['record'];
 
-        if ($resource != 'leads') return;
+        if ($resource != 'leads') {
+            return;
+        }
 
         $this->expandTo($leadRecord);
     }
 
     /**
-     * Expands the lead to a corresponding full app type
+     * Expands the lead to a corresponding full app type.
      *
-     * @param integer $lead_id
+     * @param int $lead_id
      * @return void
      */
-    private function expandTo($lead) {
-
+    private function expandTo($lead)
+    {
         $appType = $this->getAppType($lead);
 
         $this->isLeadFieldsSufficient($appType, $lead);
@@ -96,11 +96,13 @@ class LeadExpandService extends Service
         $this->mapLeadDataToFam($lead, $application, $appType);
     }
 
-    private function getAppType($record) {
+    private function getAppType($record)
+    {
         return $this->sanitizeAppType($record->application_type);
     }
 
-    private function mapLeadDataToFam($lead, $application, $appType) {
+    private function mapLeadDataToFam($lead, $application, $appType)
+    {
 
         // * Update Loan --------------------------------------------------------------------------------
 
@@ -125,13 +127,12 @@ class LeadExpandService extends Service
             'last_name'    => $lead->person_1_last_name,
             'email'        => $lead->person_1_email,
             'mobile_phone' => $lead->person_1_mobile,
-            'other_phone'  => $lead->person_1_other_phone
+            'other_phone'  => $lead->person_1_other_phone,
         ]);
 
         // * Update Business --------------------------------------------------------------------------------
 
-        if (in_array($appType, self::APP_TYPES_FOR_BUSINESS_APPLICANTS))
-        {
+        if (in_array($appType, self::APP_TYPES_FOR_BUSINESS_APPLICANTS)) {
             $business = $application->businesses()->first();
 
             if ($appType == 'CommercialTrustCompanyTrustee') {
@@ -141,7 +142,7 @@ class LeadExpandService extends Service
 
             $this->updateApplicationResource($business, [
                 'abn_number' => $lead->business_1_abn_number,
-                'gst_registered' => $lead->business_1_gst_registered
+                'gst_registered' => $lead->business_1_gst_registered,
             ]);
 
             switch ($appType) {
@@ -163,21 +164,20 @@ class LeadExpandService extends Service
 
         // * Conditionally Create Occupancy/Address ------------------------------------------------------------
 
-        $isComplete = count(array_filter(array_keys(self::LEAD_ADDRESS_FIELDS), function($field) use ($lead) {
-            return !is_null($lead->$field);
+        $isComplete = count(array_filter(array_keys(self::LEAD_ADDRESS_FIELDS), function ($field) use ($lead) {
+            return ! is_null($lead->$field);
         })) == count(self::LEAD_ADDRESS_FIELDS);
 
         if ($isComplete) {
-
             $address = $application->addresses()->make();
-            foreach(self::LEAD_ADDRESS_FIELDS as $leadField => $field) {
+            foreach (self::LEAD_ADDRESS_FIELDS as $leadField => $field) {
                 $address->$field = $lead->$leadField;
             }
 
             $address->save();
 
             $occupancy = $application->occupancies()->create([
-                'occupancy_situation' => 'Current'
+                'occupancy_situation' => 'Current',
             ]);
 
             $person->occupancies()->save($occupancy);
@@ -186,28 +186,26 @@ class LeadExpandService extends Service
 
         $lead->expanded = 1;
         $lead->save();
-        
+
         event(new Expand($lead));
-        
     }
 
     /**
-     * Checks if the required lead fields (based on application type) are met to expand to a full app
+     * Checks if the required lead fields (based on application type) are met to expand to a full app.
      *
      * @param string $appType
      * @return void
      */
-    private function isLeadFieldsSufficient($appType, $lead) {
-
+    private function isLeadFieldsSufficient($appType, $lead)
+    {
         $requiredFields = self::LEAD_REQUIRED_FIELDS;
 
-        if ( in_array($appType, ['CommercialCompany', 'CommercialTrustCompanyTrustee']) ) {
-            $requiredFields[] ='person_1_part';
+        if (in_array($appType, ['CommercialCompany', 'CommercialTrustCompanyTrustee'])) {
+            $requiredFields[] = 'person_1_part';
         }
 
         foreach ($requiredFields as $field) {
-            if (!isset($lead->$field)) {
-
+            if (! isset($lead->$field)) {
                 $field = str_replace('_', '-', $field);
 
                 abort(400, "Expansion failed. Lead data insufficient. (Missing required field: $field)");
@@ -215,9 +213,9 @@ class LeadExpandService extends Service
         }
     }
 
-    private function updateApplicationResource($resource, $attributes) {
-
-        foreach($attributes as $field => $value) {
+    private function updateApplicationResource($resource, $attributes)
+    {
+        foreach ($attributes as $field => $value) {
             $resource->$field = $value;
         }
 
@@ -225,17 +223,18 @@ class LeadExpandService extends Service
     }
 
     /**
-     * Retrieves the application record through the lead record
+     * Retrieves the application record through the lead record.
      *
      * @param Lead $lead
      * @return application
      */
-    private function getApplicationThroughLead($lead) {
+    private function getApplicationThroughLead($lead)
+    {
         return $lead->application()->first() ?? abort(400, 'Application for lead id '.$lead->id.' is not existing.');
     }
 
-    private function sanitizeAppType($appType) {
-
+    private function sanitizeAppType($appType)
+    {
         $appType = str_replace(' - ', '', $appType);
         $appType = str_replace(' ', '', $appType);
 

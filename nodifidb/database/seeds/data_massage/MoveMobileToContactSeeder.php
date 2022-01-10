@@ -15,7 +15,7 @@ class MoveMobileToContactSeeder extends Seeder
     {
         $incomes = Resources::getClass('incomes')::whereNotNull('contact_person_direct_mobile')->get();
 
-        foreach($incomes as $income) {
+        foreach ($incomes as $income) {
             $income->employment_contact_phone = $income->contact_person_direct_mobile;
             $income->save();
         }

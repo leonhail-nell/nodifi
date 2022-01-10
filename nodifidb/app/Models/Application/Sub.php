@@ -63,7 +63,7 @@ class Sub extends Model
         'nvic',
         'purchase_price',
         'deposit',
-        'trade_in_value'
+        'trade_in_value',
     ];
 
     /**
@@ -131,7 +131,7 @@ class Sub extends Model
         'deposit'                          => 'double',
         'trade_in_value'                   => 'double',
         'created_at'                       => 'datetime',
-        'updated_at'                       => 'datetime'
+        'updated_at'                       => 'datetime',
     ];
 
     // foreign key name
@@ -147,7 +147,7 @@ class Sub extends Model
     {
         return [
             'application' => null,
-            'validations' => null
+            'validations' => null,
         ];
     }
 
@@ -162,9 +162,8 @@ class Sub extends Model
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

@@ -2,9 +2,8 @@
 
 namespace Tests\Feature\Api\JsonApi;
 
-use Tests\Feature\Api\JsonApi\TestCase;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Console;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
 
 class PaginationTest extends TestCase
@@ -14,7 +13,7 @@ class PaginationTest extends TestCase
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = null;
     // This Test has "too many db connections" issue. so we set persistent conn to true
@@ -45,7 +44,7 @@ class PaginationTest extends TestCase
         $content = json_decode($response->content());
         $page = $content->meta->page;
 
-        $assertion  =   $page->{'per-page'} == self::DEFAULT_PAGE_SIZE &&
+        $assertion = $page->{'per-page'} == self::DEFAULT_PAGE_SIZE &&
                         $page->{'current-page'} == self::DEFAULT_PAGE_NUMBER;
 
         Console::assertion('Pagination Default', $assertion, false);
@@ -81,7 +80,7 @@ class PaginationTest extends TestCase
         $content = json_decode($response->content());
         $page = $content->meta->page;
 
-        $assertion  =   $page->{'per-page'} == $assertSizeValue &&
+        $assertion = $page->{'per-page'} == $assertSizeValue &&
                         $page->{'current-page'} == $assertPageNumber;
 
         Console::assertion('Pagination with Args', $assertion, false);
@@ -97,18 +96,15 @@ class PaginationTest extends TestCase
     {
         $assertion = true;
 
-        if (!property_exists($this->content, 'links'))
-        {
+        if (! property_exists($this->content, 'links')) {
             $assertion = false;
 
             Console::warning('No Page Links');
-        }
-        else
-        {
+        } else {
             $links = $this->content->links;
 
-            if (!property_exists($links, 'first') && !property_exists($links, 'last') &&
-                !property_exists($links, 'next') && !property_exists($links, 'prev')) {
+            if (! property_exists($links, 'first') && ! property_exists($links, 'last') &&
+                ! property_exists($links, 'next') && ! property_exists($links, 'prev')) {
                 $assertion = false;
             }
 

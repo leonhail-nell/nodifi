@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'references',
     [
         'id'          => '1',
@@ -36,5 +36,5 @@ return array(
         'id'          => '7',
         'active'      => 1,
         'name'        => 'name',
-    ]
-);
+    ],
+];

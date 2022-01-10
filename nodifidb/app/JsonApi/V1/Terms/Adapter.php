@@ -8,12 +8,8 @@ class Adapter extends BaseAdapter
 {
     protected $resourceType = 'terms';
 
-
     protected function termGroups()
     {
         return $this->hasMany();
     }
-
-
-
 }

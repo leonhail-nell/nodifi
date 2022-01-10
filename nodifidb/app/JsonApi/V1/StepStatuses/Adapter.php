@@ -10,15 +10,18 @@ class Adapter extends FamAdapter
     protected $resourceType = 'step-statuses';
     protected $hasAppThrough = 'flowStatus';
 
-    protected function flowStatus() {
+    protected function flowStatus()
+    {
         return $this->belongsTo();
     }
 
-    protected function step() {
+    protected function step()
+    {
         return $this->belongsTo();
     }
 
-    protected function updated($stepStatus) {
+    protected function updated($stepStatus)
+    {
         event(new Updated($stepStatus));
     }
 

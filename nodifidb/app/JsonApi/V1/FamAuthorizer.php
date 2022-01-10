@@ -2,11 +2,9 @@
 
 namespace App\JsonApi\V1;
 
-use App\JsonApi\V1\BaseAuthorizer;
-
 /**
  * note:
- * * Fam resources almost have the same processes. They extend this class
+ * * Fam resources almost have the same processes. They extend this class.
  */
 class FamAuthorizer extends BaseAuthorizer
 {
@@ -15,7 +13,7 @@ class FamAuthorizer extends BaseAuthorizer
 
     /**
      * note:
-     * * overwrote the parent's function to be able to check record level
+     * * overwrote the parent's function to be able to check record level.
      */
     protected function hasRecordPermission($record, $action, $resource)
     {
@@ -26,22 +24,19 @@ class FamAuthorizer extends BaseAuthorizer
             return $this->accessible();
         }
 
-        if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest'))
-        {
+        if ($application->isGuest() && $this->checkPermissions($action, $resource, 'guest')) {
             return $this->accessible();
         }
 
-        if ($this->checkPermissions($action, $resource, 'group'))
-        {
+        if ($this->checkPermissions($action, $resource, 'group')) {
             $appGroup = $application->group;
 
-            if ( $this->authUser->groups()->where('id', $appGroup->id)->exists() ) {
+            if ($this->authUser->groups()->where('id', $appGroup->id)->exists()) {
                 return $this->accessible();
             }
         }
 
-        if ($this->checkPermissions($action, $resource, 'own'))
-        {
+        if ($this->checkPermissions($action, $resource, 'own')) {
             $ownerAndUsers = array_merge(
                 $application->owner()->pluck('id')->toArray(),
                 $application->users()->pluck('id')->toArray()

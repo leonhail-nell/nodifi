@@ -2,37 +2,32 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-use App\Nodifi\ValidationEngine\ValidatorInterface;
-use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Kind;
+use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 /**
  * This validator checks if the selected validatbale is the lowest depth kind.
  */
-
 class ChildKindRequiredValidator extends Validator implements ValidatorInterface
 {
-    
     protected $message;
 
     public function validate($resource, $validation_rule): bool
     {
-        
         $passed = true;
         $fail_message = null;
-        
-        if(isset($resource->kind)) // checks if resource has kind relationship
-        {
+
+        if (isset($resource->kind)) { // checks if resource has kind relationship
             $kind = Kind::find($resource->kind->id);
             $children = $kind->children()->pluck('name'); // get all the children if it has
 
             $passed = $children->isEmpty();
-            
+
             $fail_message = ucfirst($resource->type)." of kind '".$kind->name."' require a sub-selection of 1 of these kinds: '".$children->implode("','")."'";
         }
 
         $this->message = $this->makeMessage($passed, $fail_message);
-        
+
         return $passed;
     }
 
@@ -40,5 +35,4 @@ class ChildKindRequiredValidator extends Validator implements ValidatorInterface
     {
         return $this->message;
     }
-    
 }

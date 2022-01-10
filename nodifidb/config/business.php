@@ -3,12 +3,12 @@
 return [
     'rules'     => [
         /*
-        *  `PERMISSIONS`
-        *
-        *  Rules -> Actor -> Action -> Action Receiver -> sub rules [ 'actor fields' => 'action reciever fields']
-        *  if 'actor fields' have `_r_` it means => `relationship model`_r_`relationship model field`
-        *
-        * */
+         *  `PERMISSIONS`
+         *
+         *  Rules -> Actor -> Action -> Action Receiver -> sub rules [ 'actor fields' => 'action reciever fields']
+         *  if 'actor fields' have `_r_` it means => `relationship model`_r_`relationship model field`
+         *
+         * */
         'permissions' => [
             'user' => [
                 'view'   => [],
@@ -18,19 +18,19 @@ return [
                         'role_r_name=applicant' => 'role_r_name=guest',
                         'role_r_name=broker' => 'role_r_name=broker,guest,applicant',
                         'role_r_name=group_manager' => 'role_r_name=broker,group_manager,guest,applicant',
-                        'role_r_name=tenant_manager' => 'role_r_name=tenant_manager,group_manager,broker,guest,applicant'
-                    ]
+                        'role_r_name=tenant_manager' => 'role_r_name=tenant_manager,group_manager,broker,guest,applicant',
+                    ],
                 ],
                 'update' => [],
-                'delete' => []
+                'delete' => [],
             ],
         ],
 
         /*
-        * `TRANSACTIONS`
-        *
-        *
-        * */
+         * `TRANSACTIONS`
+         *
+         *
+         * */
 
         'transactions' => [],
 
@@ -44,8 +44,8 @@ return [
             'default'    => [
                 'api:v1:users.create' => [
                     'auth:api',
-                    'can:create,App\User'
-                ]
+                    'can:create,App\User',
+                ],
             ],
             'noauth' => [
                 env('TPA_1') => [
@@ -69,9 +69,9 @@ return [
                         'api:v1:people.create',
                         'api:v1:purchases.create',
                         'api:v1:references.create',
-                    ]
-                ]
-            ]
+                    ],
+                ],
+            ],
         ],
-    ]
+    ],
 ];

@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
     /*
      * Copyright (c) 2007, salesforce.com, inc.
@@ -28,8 +30,6 @@
 
 /**
  * To be used with Create and Update operations.
- *
- * @package SalesforceSoapClient
  */
 class MruHeader
 {
@@ -41,5 +41,3 @@ class MruHeader
         $this->updateMruFlag = $bool;
     }
 }
-
-?>

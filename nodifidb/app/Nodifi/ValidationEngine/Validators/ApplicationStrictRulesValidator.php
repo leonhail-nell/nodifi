@@ -7,48 +7,51 @@ use App\Http\Helpers\JsonApi\Resources;
 
 class ApplicationStrictRulesValidator extends StrictRulesValidator
 {
-    public function validateOwner(RequestResource $application) {
-
+    public function validateOwner(RequestResource $application)
+    {
         $owner = $application->relationships('owner');
 
         if ($application->requestMethod() == 'update') {
-
             $app = $application->record();
 
-            if ( $app->owner ) {
-                $this->errorMessage = "Cannot change owner of application.";
+            if ($app->owner) {
+                $this->errorMessage = 'Cannot change owner of application.';
                 $this->passed = empty($owner);
             }
 
-            if (!$this->passed) return;
+            if (! $this->passed) {
+                return;
+            }
         }
 
-        if (empty($owner)) return;
+        if (empty($owner)) {
+            return;
+        }
 
-        list($type, $id) = collect($owner)->first();
+        [$type, $id] = collect($owner)->first();
 
         $accessibleUsers = Resources::getClass($type)::allAccessible($this->authUser);
 
         $this->errorMessage = 'Forbidden Access. User cannot be the owner of this application.';
-        $this->passed       = $accessibleUsers->where('id', $id)->isNotEmpty();
+        $this->passed = $accessibleUsers->where('id', $id)->isNotEmpty();
     }
 
-    public function validateUsers(RequestResource $application) {
-
+    public function validateUsers(RequestResource $application)
+    {
         $users = $application->relationships('users');
 
-        if (empty($users)) return;
+        if (empty($users)) {
+            return;
+        }
 
         $accessibleUsers = Resources::getClass('users')::allAccessible($this->authUser);
 
-        foreach($users as $user) {
-
-            list($type, $id) = $user;
+        foreach ($users as $user) {
+            [$type, $id] = $user;
 
             $this->passed = $accessibleUsers->where('id', $id)->isNotEmpty();
 
-            if ( $this->passed === false ) {
-
+            if ($this->passed === false) {
                 $this->errorMessage = "Forbidden Access. Cannot relate user ($id) to application.";
 
                 break;
@@ -56,42 +59,50 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
         }
     }
 
-    public function relatableGroup(RequestResource $application) {
-
+    public function relatableGroup(RequestResource $application)
+    {
         $group = $application->relationships('group');
 
-        if ( empty($group) ) return;
+        if (empty($group)) {
+            return;
+        }
 
-        if ( $isGuest = is_null($this->authUser) ||
-             $this->authUser->hasPermission(['create', 'update'], 'applications', 'all')) return;
+        if ($isGuest = is_null($this->authUser) ||
+             $this->authUser->hasPermission(['create', 'update'], 'applications', 'all')) {
+            return;
+        }
 
-        list($type, $id) = collect($group)->first();
+        [$type, $id] = collect($group)->first();
 
         $this->errorMessage = "Forbidden Access. Cannot relate group ($id) to application.";
         $this->passed = $this->authUser->groups->where('id', $id)->isNotEmpty();
     }
 
-    public function groupCannotChange(RequestResource $application) {
-
+    public function groupCannotChange(RequestResource $application)
+    {
         $group = $application->relationships('group');
 
-        if (empty($group) || $application->requestMethod() !== 'update') return;
+        if (empty($group) || $application->requestMethod() !== 'update') {
+            return;
+        }
 
         $app = $application->record();
 
-        if ( $app->group ) {
-            $this->errorMessage = "Cannot change group of application.";
+        if ($app->group) {
+            $this->errorMessage = 'Cannot change group of application.';
             $this->passed = empty($group);
         }
     }
 
-    public function canGroupOwnApps(RequestResource $application) {
-
+    public function canGroupOwnApps(RequestResource $application)
+    {
         $group = $application->relationships('group');
 
-        if ( empty($group) ) return;
+        if (empty($group)) {
+            return;
+        }
 
-        list($type, $id) = collect($group)->first();
+        [$type, $id] = collect($group)->first();
         $group = Resources::getClass('groups')::find($id);
 
         $this->errorMessage = "Cannot relate. Group ($id) cannot have applications.";
