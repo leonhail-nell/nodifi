@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Permission;
 use App\User;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Database\Events\MigrationsStarted;
@@ -219,5 +220,25 @@ class TenantAdminTest extends TestCase
         // that the central user exists where it should and not where it shouldn't.
         $this->assertTrue(User::where('id', $user->id)->exists());
         $this->assertTrue($tenant->run(fn () => User::where('id', $user->id)->doesntExist()));
+    }
+
+    /** @test */
+    public function it_seeds_a_new_tenant()
+    {
+        $tenant = tenancy()->create('testseed');
+
+        Artisan::call('tenants:migrate', [
+            '--tenants' => [$tenant->id],
+            '--force' => true,
+        ]);
+
+        $this
+            ->actingAs($this->centralUser())
+            ->post('/tenant-admin/seed', [
+                'tenant_uuid' => $tenant->id,
+            ])
+            ->assertRedirect('/tenant-admin');
+
+        $this->assertNotEquals(0, $tenant->run(fn () => Permission::count()));
     }
 }
