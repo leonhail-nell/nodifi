@@ -83,7 +83,7 @@ abstract class BaseApi
         $client = new Client();
 
         // * email sent to chris
-        if (config('app.env') != 'production' && strpos($this->url, 'customerApplicationSubmission') !== false) {
+        if (config('app.env') == 'dev' && strpos($this->url, 'customerApplicationSubmission') !== false) {
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
