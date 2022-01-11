@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Nodifi\SimpleKyc;
+
+use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
+use Zttp\PendingZttpRequest;
+use Zttp\ZttpResponse;
+
+class SimpleKycClient
+{
+    public const METHOD_POST = 'POST';
+
+    protected PendingZttpRequest $request;
+
+    protected array $options = [];
+
+    protected string $baseUrl;
+
+    protected string $ocpmApiSubscriptionKey;
+
+    protected string $token;
+
+    public function __construct(
+        string $baseUrl,
+        string $ocpmApiSubscriptionKey,
+        string $username,
+        string $password
+    ) {
+        $this->baseUrl = $baseUrl;
+        $this->ocpmApiSubscriptionKey = $ocpmApiSubscriptionKey;
+
+        $this->init();
+
+        $this->login($username, $password);
+    }
+
+    public function login(string $username, string $password): void
+    {
+        /** @var \Zttp\ZttpResponse $response */
+        $response = $this->request->post($this->url('/login/login'), [
+            'username' => $username,
+            'password' => $password,
+        ]);
+
+        if ($this->hasClientError($response)) {
+            throw LoginFailedException::invalidCredentials(data_get($response->json(), 'message'));
+        }
+
+        $this->setToken(data_get($response->json(), 'token'));
+    }
+
+    public function newApp()
+    {
+    }
+
+    public function getFullTree()
+    {
+    }
+
+    public function getTreeServices()
+    {
+    }
+
+    public function getTreeItem()
+    {
+    }
+
+    public function createTree()
+    {
+    }
+
+    protected function init()
+    {
+        $this->request = tap(new PendingZttpRequest, function (PendingZttpRequest $request) {
+            $request
+                ->asFormParams()
+                ->accept('application/json')
+                ->withHeaders([
+                    'User-Agent' => 'PositiveLendingSolutions-Nodifi/1.0.0',
+                    'Ocp-Apim-Subscription-Key' => $this->ocpmApiSubscriptionKey,
+                ]);
+        });
+    }
+
+    protected function setToken(string $token): self
+    {
+        $this->token = $token;
+
+        return $this;
+    }
+
+    protected function url(string $path): string
+    {
+        return vsprintf('%s/%s', [
+            $this->baseUrl,
+            ltrim($path, '/'),
+        ]);
+    }
+
+    protected function hasClientError(ZttpResponse $response): bool
+    {
+        if ($response->isClientError()) {
+            return true;
+        }
+
+        // The SimpleKYC API returns errors with a 200 status code
+        $code = data_get($response->json(), 'response');
+
+        return $code >= 400 && $code < 500;
+    }
+}
