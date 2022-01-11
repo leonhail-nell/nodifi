@@ -14,7 +14,7 @@ interface Client
 
     public function getFullTree(Application $application);
 
-    public function getTreeServices();
+    public function getTreeServices(Application $application);
 
     public function getTreeItem();
 

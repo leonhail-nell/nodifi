@@ -91,8 +91,13 @@ class SimpleKycClient implements Client
         return $this->json();
     }
 
-    public function getTreeServices()
+    public function getTreeServices(Application $application)
     {
+        $this->send('POST', $this->url('/get-tree-services/get-tree-services'), [
+            'id' => $application->id,
+        ]);
+
+        return $this->json();
     }
 
     public function getTreeItem()
