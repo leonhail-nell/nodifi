@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
 
     'resource' => 'user-settings', // prefix: 42
 
@@ -8,5 +8,10 @@ return array(
     ['id' => '2', 'active' => 1, 'name' => 'b2b'],
     ['id' => '3', 'active' => 1, 'name' => 'locked_discount'],
     ['id' => '4', 'active' => 1, 'name' => 'locked_rate'],
-
-);
+    ['id' => '5', 'active' => 1, 'name' => 'can_submit_app_own'],
+    ['id' => '6', 'active' => 1, 'name' => 'can_submit_app_others'],
+    ['id' => '7', 'active' => 1, 'name' => 'can_select_app_owner_own'],
+    ['id' => '8', 'active' => 1, 'name' => 'can_select_app_owner_others'],
+    ['id' => '9', 'active' => 1, 'name' => 'attach_to_users_on_applications_created'],
+    ['id' => '10', 'active' => 1, 'name' => 'attach_to_users_on_applications_updated'],
+];

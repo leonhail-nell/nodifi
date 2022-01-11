@@ -1,0 +1,23 @@
+{
+    "data": {
+        "type": "aux-plenti-incomes",
+        "id": "1",
+        "attributes": {
+            "industry" : "Defence"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "person": {
+                "data": {
+                    "type": "incomes",
+                    "id": "1"
+                }
+            }
+        }
+    }
+}

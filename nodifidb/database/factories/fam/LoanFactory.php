@@ -2,9 +2,9 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Loan;
-use App\Http\Helpers\Tests\FactoryHelpers as Helper;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Loan;
 use Faker\Generator as Faker;
 
 $factory->define(Loan::class, function (Faker $faker) {
@@ -37,7 +37,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'customer_discount_rate'           => $faker->randomFloat(),
         'quoted_results'                   => $faker->text,
         'budgeted_payment_amount'          => $faker->randomFloat(),
-        'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean'))
+        'finance_for_business_purposes'    => $faker->randomElement(config('values.boolean')),
     ];
 });
 
@@ -50,7 +50,7 @@ $factory->afterCreating(Loan::class, function ($resource) {
     // belongsTo
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'loans'],
-        ['parent_kind_id', '<>', null]
+        ['parent_kind_id', '<>', null],
     ]));
 
     // morphedToMany

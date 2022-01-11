@@ -1,0 +1,34 @@
+{
+    "data": {
+        "type": "aux-plenti-people",
+        "id": "1",
+        "attributes": {
+            "residency": "auPermanentResident",
+            "created-at": "2021-12-01 07:12:08",
+            "updated-at": "2021-12-01 07:12:08"
+        },
+        "relationships": {
+            "application": {
+                "data": {
+                    "type": "applications",
+                    "id": "1"
+                }
+            },
+            "person": {
+                "data": {
+                    "type": "people",
+                    "id": "1"
+                }
+            },
+            "validations": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://nodifi.dat.test/api/v1/aux-plenti-people/1/relationships/validations",
+                    "related": "http://nodifi.dat.test/api/v1/aux-plenti-people/1/validations"
+                }
+            }
+        }
+    }
+}

@@ -2,20 +2,20 @@
 
 namespace App\Nodifi\Services;
 
-use App\Nodifi\Service;
 use App\Models\Flex\Flow;
+use App\Nodifi\Service;
 
 class SetupAppFlowService extends Service
 {
     protected $name = 'init-flow';
-    protected $allowedActions = [ 'update' ];
+    protected $allowedActions = ['update'];
 
     protected function runService()
     {
         $this->setClassVars();
 
         if (is_null($this->param)) {
-            abort(400, "Setup app flow service must contain a flow.");
+            abort(400, 'Setup app flow service must contain a flow.');
         }
 
         $this->setupFlow();
@@ -27,7 +27,7 @@ class SetupAppFlowService extends Service
                         ->first();
 
         if (is_null($flow)) {
-            abort(400, "Flow is invalid.");
+            abort(400, 'Flow is invalid.');
         }
 
         $flow_status = new \App\Models\Flex\FlowStatus();
@@ -39,7 +39,6 @@ class SetupAppFlowService extends Service
         $steps = $flow->steps()->get();
 
         foreach ($steps as $step) {
-
             $step_status = new \App\Models\Flex\StepStatus();
 
             $step_status->flowStatus()->associate($flow_status);
@@ -47,13 +46,12 @@ class SetupAppFlowService extends Service
             $step_status->step()->associate($step);
             $step_status->value = 'pristine';
             $step_status->save();
-
         }
     }
 
     private function setClassVars()
     {
         $this->application = $this->data();
-        $this->param       = $this->paramValue()['flow'];
+        $this->param = $this->paramValue()['flow'];
     }
 }

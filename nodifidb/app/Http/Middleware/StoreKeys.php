@@ -7,6 +7,7 @@ use Closure;
 class StoreKeys
 {
     private $keys;
+
     /**
      * Handle an incoming request.
      *

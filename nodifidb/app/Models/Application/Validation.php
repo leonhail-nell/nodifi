@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Nodifi\ValidationEngine\ValidationEngine;
 
 class Validation extends Model
 {
@@ -27,8 +26,8 @@ class Validation extends Model
         'updated_at'         => 'datetime',
     ];
 
-    static $excludeFromSchemaAttributes = [
-        'validatable_type'
+    public static $excludeFromSchemaAttributes = [
+        'validatable_type',
     ];
 
     // foreign key name

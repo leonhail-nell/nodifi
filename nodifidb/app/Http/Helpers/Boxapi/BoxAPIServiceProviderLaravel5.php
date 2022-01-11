@@ -14,7 +14,7 @@ class BoxAPIServiceProviderLaravel5 extends ServiceProvider
     public function boot()
     {
         $this->publishes([
-            __DIR__.'/config/boxapi.php' => config_path('boxapi.php')
+            __DIR__.'/config/boxapi.php' => config_path('boxapi.php'),
         ], 'boxapi');
     }
 
@@ -32,17 +32,16 @@ class BoxAPIServiceProviderLaravel5 extends ServiceProvider
 
         // create appuser
         $app->singleton('boxappuser', function ($app) {
-            return new BoxAppUser( $app['config']->get('boxapi') );
+            return new BoxAppUser($app['config']->get('boxapi'));
         });
 
         $app->alias('boxappuser', 'App\Helpers\Boxapi\BoxAppUser');
 
         // create standard user
         $app->singleton('boxstandarduser', function ($app) {
-            return new BoxStandardUser( $app['config']->get('boxapi') );
+            return new BoxStandardUser($app['config']->get('boxapi'));
         });
 
         $app->alias('boxstandarduser', 'App\Helpers\Boxapi\BoxStandardUser');
-
     }
 }

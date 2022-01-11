@@ -11,7 +11,7 @@ class StepStatus extends FlexModel
      *
      * @var string
      */
-    protected $table = "{prefix}step_statuses";
+    protected $table = '{prefix}step_statuses';
 
     protected $fillable = [
         'value',
@@ -47,7 +47,8 @@ class StepStatus extends FlexModel
      'relationshipName' => 'relationship-name'
      * ****************************************
      */
-    public function getRelated() {
+    public function getRelated()
+    {
         return [
             'flowStatus'  => 'flow-status',
             'step'        => null,
@@ -65,7 +66,6 @@ class StepStatus extends FlexModel
     {
         return $this->belongsTo("$this->modelPath\Step");
     }
-
 
     // ! NOTE: Custom relationship function doesn't work with Laravel JSON API Package.
 

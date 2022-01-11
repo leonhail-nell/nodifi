@@ -4,28 +4,26 @@ namespace App\Nodifi\StateMethods\Traits;
 
 use Illuminate\Support\Facades\Log;
 
-trait EvaluateConditionsMethod {
-
-    protected function evaluateConditions($args) {
-
-        $operator   = $args['operator'] ?? 'and'; // can be AND / OR. Default: and
+trait EvaluateConditionsMethod
+{
+    protected function evaluateConditions($args)
+    {
+        $operator = $args['operator'] ?? 'and'; // can be AND / OR. Default: and
         $conditions = $args['conditions'];
 
         // when there are no conditions, we automatically 'enable' and/or 'include' this state
-        if ( empty($conditions) ) return 1;
+        if (empty($conditions)) {
+            return 1;
+        }
 
         $results = [];
 
         foreach ($conditions as $data) {
-
             if ($data['conditions'] ?? false) {
-
                 $result = $this->evaluateConditions($data);
 
                 $results[] = $result === 1 ? 'true' : 'false';
-            }
-            else {
-
+            } else {
                 $record = $this->getRecord($data['record']);
 
                 // - if record doesn't exist yet in current step, resolve to false by default.
@@ -35,14 +33,13 @@ trait EvaluateConditionsMethod {
             }
         }
 
-        if ( $operator == 'and' ) {
+        if ($operator == 'and') {
             $state = in_array('false', $results) ? 0 : 1; // if any of the results is false, return 0 else 1
-        }
-        else if ( $operator == 'or' ) {
+        } elseif ($operator == 'or') {
             $state = in_array('true', $results) ? 1 : 0; // if any of results is true, return 1 else 0
         }
 
-        /**
+        /*
          * state can be either 0 or 1
          *
          * where:
@@ -53,17 +50,16 @@ trait EvaluateConditionsMethod {
         return $state;
     }
 
-    private function getRecord($data) {
-
+    private function getRecord($data)
+    {
         $record = null;
 
         if ($keyword = $data['keyword'] ?? false) {
-           $record = $this->getRecordByKeyword($keyword);
+            $record = $this->getRecordByKeyword($keyword);
         }
 
-        if ( is_null($record) || (is_object($record) && $record->doesntExist()) ) {
-
-            Log::info("StateMethod Warning: Record - not found", array_merge(['application' => $this->app->id, 'current-step' => $this->currentStep->id], $data));
+        if (is_null($record) || (is_object($record) && $record->doesntExist())) {
+            Log::info('StateMethod Warning: Record - not found', array_merge(['application' => $this->app->id, 'current-step' => $this->currentStep->id], $data));
 
             $record = null;
         }
@@ -71,8 +67,8 @@ trait EvaluateConditionsMethod {
         return $record;
     }
 
-    private function getRecordByKeyword($name) {
-
+    private function getRecordByKeyword($name)
+    {
         switch ($name) {
 
             case 'purchase':
@@ -91,7 +87,7 @@ trait EvaluateConditionsMethod {
 
                 $primaryApplicant = $this->app->primaryApplicant();
 
-                if ( $primaryApplicant ) {
+                if ($primaryApplicant) {
                     $occupancy = $primaryApplicant->occupancies()->where('occupancy_situation', 'Current')->first();
                 }
 
@@ -103,7 +99,7 @@ trait EvaluateConditionsMethod {
 
                 $primaryApplicant = $this->app->primaryApplicant();
 
-                if ( $primaryApplicant ) {
+                if ($primaryApplicant) {
                     $income = $primaryApplicant->incomes()->where('income_situation', 'Current')->first();
                 }
 
@@ -119,30 +115,29 @@ trait EvaluateConditionsMethod {
         return $record;
     }
 
-    private function evaluate($record, $data) {
-
-        $operator       = $data['operator'];
+    private function evaluate($record, $data)
+    {
+        $operator = $data['operator'];
         $conditionValue = $data['value'];
 
-        if ( !array_key_exists('attribute', $data) ) abort(500, "Step State Error: Missing attribute on condition [Step: {$this->currentStep->name}]");
+        if (! array_key_exists('attribute', $data)) {
+            abort(500, "Step State Error: Missing attribute on condition [Step: {$this->currentStep->name}]");
+        }
 
         $attribute = str_replace('-', '_', $data['attribute']);
 
         if ($relationship = $data['relationship'] ?? false) {
-
             $result = $record->$relationship()->where($attribute, $operator, $conditionValue)->exists();
-
         } else {
 
             /**
-             * ! note:
+             * ! note:.
              *
              * - when "where" is used on a record (e.g. Person), it searches the whole resource again.
              * - so here we filter that using the record's ID and we now return a query builder
              * - now we can now use the where(attribute, operator, value) feature
              */
             $result = $record->where('id', $record->id)->where($attribute, $operator, $conditionValue)->exists();
-
         }
 
         return $result;

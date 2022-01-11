@@ -44,11 +44,54 @@ return [
         ],
     ],
 
+    /*
+     *
+     * Identity Providers
+     *
+     */
+
     'okta' => [
         'client_id' => env('OKTA_CLIENT_ID'),
         'client_secret' => env('OKTA_CLIENT_SECRET'),
         'redirect' => env('OKTA_REDIRECT_URI'),
-        'base_url' => env('OKTA_BASE_URL')
+        'base_url' => env('OKTA_BASE_URL'),
+    ],
+
+    /*
+     *
+     * Lenders
+     *
+     */
+
+    'society-one' => [
+        'mode' => env('SOCIETYONE_MODE', 'development'),
+        'rate-estimate' => [
+            'url' => env('SOCIETYONE_API_ENDPOINT'),
+        ],
+        'aggregator-id' => env('SOCIETYONE_AGGREGATOR_ID'),
+        'broker-id' => env('SOCIETYONE_BROKER_ID'),
+        'api-key' => env('SOCIETYONE_API_KEY'),
+    ],
+
+    'plenti' => [
+        'url' => env('PLENTI_URL'),
+        'mode' => env('PLENTI_MODE', 'development'),
+        'get-rate' => [
+            'url' => env('PLENTI_GET_RATE_ENDPOINT'),
+        ],
+        'full-app' => [
+            'url' => env('PLENTI_API_FULLAPP_ENDPOINT'),
+        ],
+        'partner-personal-id' => env('PLENTI_PERSONAL_PARTNER_ID'),
+        'partner-asset-id' => env('PLENTI_ASSET_PARTNER_ID'),
+    ],
+
+    'now-finance' => [
+        'mode' => env('NOWFINANCE_MODE', 'development'),
+        'get-customer-rate' => [
+            'url' => env('NOWFINANCE_API_ENDPOINT'),
+        ],
+        'token-key' => env('NOWFINANCE_TOKEN_KEY'),
     ],
 
 ];

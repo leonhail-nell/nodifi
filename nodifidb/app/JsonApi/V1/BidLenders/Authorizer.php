@@ -12,7 +12,7 @@ class Authorizer extends FamAuthorizer
 
     /**
      * note:
-     * * overwrote the parent's function to be able to check record level
+     * * overwrote the parent's function to be able to check record level.
      */
     protected function hasRecordPermission($record, $action, $resource)
     {

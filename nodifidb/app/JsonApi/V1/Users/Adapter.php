@@ -2,11 +2,12 @@
 
 namespace App\JsonApi\V1\Users;
 
+use App\Events\User\Registered;
+use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAdapter;
+use App\Nodifi\Services\MeService;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
-use App\Http\Helpers\JsonApi\Resources;
-use App\Nodifi\Services\MeService;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -16,15 +17,15 @@ class Adapter extends BaseAdapter
     protected $resourceType = 'users';
     protected $meService;
 
-    public function __construct(StandardStrategy $paging) {
-
+    public function __construct(StandardStrategy $paging)
+    {
         parent::__construct($paging);
 
         $this->meService = new MeService(Auth::user());
     }
 
-    protected function filter($query, $filters) {
-
+    protected function filter($query, $filters)
+    {
         parent::filter($query, $filters);
 
         $this->meService->process('filterMyself', $query)->run();
@@ -41,8 +42,9 @@ class Adapter extends BaseAdapter
         // $this->checkRoles($relationships['roles'] ?? null);
     }
 
-    protected function created($user, $resource) {
-        event(new \App\Events\User\Registered($user));
+    protected function created($user, $resource)
+    {
+        event(new Registered($user));
     }
 
     protected function updating($user, ResourceObject $resource)
@@ -58,7 +60,7 @@ class Adapter extends BaseAdapter
 
     protected function updated(User $user, $resource)
     {
-        /**
+        /*
          * note:
          *
          * * Added an event trigger here because the update event runs before package's HasMany::update() function
@@ -69,7 +71,9 @@ class Adapter extends BaseAdapter
 
     private function checkRoles($assignees)
     {
-        if (is_null($assignees)) return;
+        if (is_null($assignees)) {
+            return;
+        }
 
         $authUser = Auth::user();
 
@@ -80,14 +84,13 @@ class Adapter extends BaseAdapter
         $assigners = $authUser ? $authUser->roles()->where('active', 1)->pluck('id')->toArray() : [];
         $assigners[] = '6-1'; //  add base assignables
 
-        foreach($assignees as $data)
-        {
+        foreach ($assignees as $data) {
             $assignee = $data['id'];
 
-			$roleName = \App\Role::where('id', $data['id'])->first()->name;
+            $roleName = \App\Role::where('id', $data['id'])->first()->name;
 
             if ($roles::unassignable($assignee, $assigners)) {
-				abort(403, "Forbidden action. You do not have authorisation to assign the '$roleName' role (id {$data['id']}).");
+                abort(403, "Forbidden action. You do not have authorisation to assign the '$roleName' role (id {$data['id']}).");
             }
         }
     }
@@ -113,11 +116,6 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function organisation()
-    {
-        return $this->belongsTo();
-    }
-
     protected function userSetting()
     {
         return $this->hasOne();
@@ -127,6 +125,23 @@ class Adapter extends BaseAdapter
     {
         return $this->hasMany();
     }
+
+    protected function committedCommitments()
+    {
+        return $this->hasMany();
+    }
+
+    protected function committerCommitments()
+    {
+        return $this->hasMany();
+    }
+
+    /*
+        protected function preference()
+        {
+            return $this->hasOne();
+        }
+    */
 
     protected function eventLogs()
     {

@@ -128,18 +128,16 @@ class Purchase extends Model
     }
 
     /**
-     * Return kind attached
+     * Return kind attached.
      */
-
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

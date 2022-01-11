@@ -34,7 +34,7 @@ class Theme extends Model
     {
         return [
             'organisation'    => null,
-            'groups'    => null
+            'groups'    => null,
         ];
     }
 

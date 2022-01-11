@@ -15,11 +15,13 @@ class Authorizer extends BaseAuthorizer
      * note:
      * * DEFAULT: Specific records can only be accessed by admins, forbidden access to guests
      * * this function MUST be overwritten if a record should be given access to a user
-     * * MUST return a BOOLEAN
+     * * MUST return a BOOLEAN.
      */
     protected function hasRecordPermission($record, $action, $resource): bool
     {
-        if (parent::hasRecordPermission($record, $action, $resource)) return $this->accessible();
+        if (parent::hasRecordPermission($record, $action, $resource)) {
+            return $this->accessible();
+        }
 
         $accessibleRecords = Resources::getClass('quote-settings')::allAccessible($this->authUser);
 

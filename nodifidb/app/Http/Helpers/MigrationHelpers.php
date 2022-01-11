@@ -2,7 +2,6 @@
 
 namespace App\Http\Helpers;
 
-use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 
 class MigrationHelpers
@@ -17,16 +16,17 @@ class MigrationHelpers
     {
         $fields = Resources::getClass('fields');
 
-        /**
+        /*
          * This checks if there is already data in fields i.e. FieldsValidationSeeder has been run
          * This also prevents issues with fresh setup
          */
-        if($fields::all()->isEmpty()) return;
+        if ($fields::all()->isEmpty()) {
+            return;
+        }
 
         $count = count($ogCols);
 
-        for($idx = 0; $idx < $count; $idx++)
-        {
+        for ($idx = 0; $idx < $count; $idx++) {
             $fieldName = ($type == 'migrate') ? $ogCols[$idx] : $newCols[$idx];
             $newFieldName = ($type == 'migrate') ? $newCols[$idx] : $ogCols[$idx];
 

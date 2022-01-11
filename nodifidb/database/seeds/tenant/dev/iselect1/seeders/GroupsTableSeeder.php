@@ -8,7 +8,7 @@ class GroupsTableSeeder extends GroupSeeder
 {
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'active_theme_id'         => 1,
                 'name'                    => 'iSelect Test Group A',
@@ -20,7 +20,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'name'                    => 'iSelect Test Group B',
                 'slug'                    => 'group-b',
                 'themes'                  => [1, 2],
-            ]
-        );
+            ],
+        ];
     }
 }

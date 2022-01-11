@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 
 class Income extends Model
 {
@@ -50,7 +49,6 @@ class Income extends Model
         'start_date',
         'end_date',
     ];
-
 
     /**
      * Primary key type.
@@ -134,6 +132,8 @@ class Income extends Model
             'assets'      => null,
             'kind'        => null,
             'validations' => null,
+            'auxIncomes'   => 'aux-incomes',
+
         ];
     }
 
@@ -143,63 +143,61 @@ class Income extends Model
     }
 
     /**
-     * Return Application attached
+     * Return Application attached.
      */
-
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
-     * Return businesses attached
+     * Return businesses attached.
      */
-
     public function businesses()
     {
         return $this->morphedByMany('\App\Models\Application\Business', 'incomeable');
     }
 
     /**
-     * Return people attached
+     * Return people attached.
      */
-
     public function people()
     {
         return $this->morphedByMany('\App\Models\Application\Person', 'incomeable');
     }
 
     /**
-     * Return addresses attached
+     * Return addresses attached.
      */
-
     public function address()
     {
         return $this->belongsTo('\App\Models\Application\Address');
     }
 
     /**
-     * Return assets attached
+     * Return assets attached.
      */
-
     public function assets()
     {
         return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
     }
 
-    /**
-     * Return validations attached
-     */
+    public function auxIncomes()
+    {
+        return $this->hasMany('\App\Models\Application\Auxiliary\Plenti\Income');
+    }
 
+    /**
+     * Return validations attached.
+     */
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
     /**
-     * Return kind attached
+     * Return kind attached.
      */
-
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');

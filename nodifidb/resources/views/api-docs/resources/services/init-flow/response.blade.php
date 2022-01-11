@@ -8,6 +8,7 @@
             "guid": "291c7b91-9c5c-41f7-8700-39741ecbf94b",
             "clone": 0,
             "meta-data": null,
+            "tnf": null,
             "created-at": "2021-10-15 00:58:26",
             "updated-at": "2021-10-15 00:58:26",
             "archived-at": null

@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
-
 $resource = 'users';
 
-return array(
+return [
     [
         'id' => '1',
         'resource' => $resource,
@@ -68,7 +66,7 @@ return array(
     [
         'id' => '6',
         'resource' => $resource,
-        'active' => 1,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
         'strict' => 1,
         'level' => 'record',
         'validator' => 'UserStrictRules',
@@ -79,7 +77,7 @@ return array(
     [
         'id' => '7',
         'resource' => $resource,
-        'active' => 1,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
         'strict' => 1,
         'level' => 'record',
         'validator' => 'UserStrictRules',
@@ -90,7 +88,7 @@ return array(
     [
         'id' => '8',
         'resource' => $resource,
-        'active' => 1,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
         'strict' => 1,
         'level' => 'record',
         'validator' => 'UserStrictRules',
@@ -98,4 +96,15 @@ return array(
             'validation' => 'validateGroupsToOrgGroups',
         ],
     ],
-);
+    [
+        'id' => '9',
+        'resource' => $resource,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserStrictRules',
+        'data' => [
+            'validation' => 'cannotUpdateWithActiveGroup',
+        ],
+    ],
+];

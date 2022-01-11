@@ -59,11 +59,31 @@
 
 		        <ul class="nav flex-column">
 					@foreach($menuBlock['items'] as $menuItem)
-						<li class="nav-item {{ $menuItem['class'] }}">
-							<a class="nav-link" href="{{ $menuItem['url'] }}">
-							{{ $menuItem['label'] }}
-							</a>
-						</li>
+						@if (isset($menuItem['heading']))
+							<li class="nav-item">
+								<strong>
+									<span class="nav-link text-muted">
+										{{ $menuItem['heading'] }}
+									</span>
+								</strong>
+							</li>
+							 <ul class="sub-nav">
+								@foreach ($menuItem['items'] as $subItem)
+									<li class="nav-item {{ $subItem['class'] }}">
+										<a class="nav-link" href="{{ $subItem['url'] }}">
+											{{ $subItem['label'] }}
+										</a>
+									</li>
+								@endforeach
+							 </ul>
+						@else
+							<li class="nav-item {{ $menuItem['class'] }}">
+								<a class="nav-link" href="{{ $menuItem['url'] }}">
+								{{ $menuItem['label'] }}
+								</a>
+							</li>
+						@endif
+						
 				    @endforeach
 		        </ul>
 

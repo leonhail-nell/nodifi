@@ -7,7 +7,7 @@ return [
     |--------------------------------------------------------------------------
     */
     'default' => [
-        'minutes_until_expiry' => env('EXPIRY_TIME', 60)
+        'minutes_until_expiry' => env('EXPIRY_TIME', 60),
     ],
-    
+
 ];

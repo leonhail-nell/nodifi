@@ -9,16 +9,15 @@ use http\Env\Request;
 
 class GroupTenantHelpers
 {
-
     private $group = null;
 
     public function __construct()
     {
-        $url    = request()->url();
+        $url = request()->url();
         $groups = Group::all();
 
         foreach ($groups as $g) {
-            if (strpos($url, '/' . strtolower($g->slug) . '/') !== false) {
+            if (strpos($url, '/'.strtolower($g->slug).'/') !== false) {
                 $this->group = $g;
             }
         }
@@ -38,7 +37,7 @@ class GroupTenantHelpers
             }])
             ->first();
 
-        if($user) {
+        if ($user) {
             return $user;
         }
 

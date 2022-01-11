@@ -2,19 +2,9 @@
 
 namespace App\Events\Group;
 
-class Created
+use App\Events\CRUD;
+
+class Created extends CRUD
 {
-
-    public $group;
-
-    /**
-     * Create a new event instance.
-     *
-     * @return void
-     */
-    public function __construct($group, $eventName)
-    {
-        $this->group     = $group;
-        $this->eventName = $eventName;
-    }
+    protected $type = 'created';
 }

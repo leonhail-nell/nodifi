@@ -5,15 +5,21 @@
             "bid": 0,
             "b2b": 1,
             "locked-rate": 0,
-            "locked-discount": 0
+            "locked-discount": 0,
+            "can-submit-app-own": 0,
+            "can-submit-app-others": 0,
+            "can-select-app-owner-own": 0,
+            "can-select-app-owner-others": 0,
+            "attach-to-users-on-applications-created": 0,
+            "attach-to-users-on-applications-updated": 0
         },
         "relationships": {
             "owner": {
-                    "data": {
-                        "type": "users",
-                        "id": "1"
-                    }
+                "data": {
+                    "type": "users",
+                    "id": "1"
                 }
+            }
         }
     }
 }

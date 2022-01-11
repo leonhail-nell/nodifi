@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Helpers\Console;
 use App\Models\Application\Application;
-use App\Models\Application\EventLog;
-use App\Models\Application\Event;
-use App\Models\Flex\FlowStatus;
-use App\Models\Application\Lead;
 use App\Models\Application\Bid;
 use App\Models\Application\Calculation;
+use App\Models\Application\Event;
+use App\Models\Application\EventLog;
+use App\Models\Application\Group;
+use App\Models\Application\Lead;
+use App\Models\Flex\FlowStatus;
 use App\User;
-
 use Illuminate\Support\Facades\Auth;
 use Laravel\Passport\Passport;
 
@@ -22,44 +23,68 @@ class EventLogController extends Controller
     {
         $this->eventName = $eventName;
 
+        Console::info($eventName);
         switch ($eventName) {
+
+            case Group::EVENTS['created']:
+            case Group::EVENTS['updated']:
+            case Group::EVENTS['deleted']:
+
+                $this->store(['group' => $event->record]);
+                break;
 
             case Application::EVENTS['created']:
             case Application::EVENTS['invite']:
             case Application::EVENTS['clone']:
-            case Application::EVENTS['submitted']:
             case Application::EVENTS['template']:
             case Application::EVENTS['convert']:
             case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
 
-                $this->store([ 'application' => $event->application ]);
+                $this->store(['application' => $event->application]);
+                break;
+
+            case Application::EVENTS['submitted']:
+
+                $this->store(['application' => $event->application, 'flow' => $event->flow, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
                 break;
 
             case FlowStatus::createdEvent():
             case FlowStatus::completedEvent():
 
-                $flowStatus  = $event->flowStatus;
+                $flowStatus = $event->flowStatus;
                 $application = $flowStatus->application;
-                $flow        = $flowStatus->flow;
+                $flow = $flowStatus->flow;
 
-                $this->store([ 'application' => $application, 'flow' => $flow ]);
+                $this->store(['application' => $application, 'flow' => $flow]);
+
+                break;
+
+            case Lead::EVENTS['expand']:
+
+                $lead = $event->lead;
+                $application = $lead->application;
+
+                $this->store(['application' => $application]);
 
                 break;
 
             case Lead::EVENTS['created']:
-            case Lead::EVENTS['expand']:
 
-                $lead        = $event->lead;
+                $lead = $event->lead;
                 $application = $lead->application;
 
-                $this->store([ 'application' => $application ]);
+                $this->store(['application' => $application, 'user' => $event->user, 'ip' => $event->ip]);
+
+                break;
+            case User::loggedInEvent():
+
+                $this->store(['user' => $event, 'client' => $data['client']]);
 
                 break;
 
-            case User::loggedInEvent():
-
-                $this->store([ 'user' => $event, 'client' => $data['client'] ]);
+            case User::registeredEvent():
+                $this->store(['user' => $event->user]);
 
                 break;
 
@@ -69,30 +94,43 @@ class EventLogController extends Controller
 
                 break;
         }
-
     }
 
     public function store($data = [])
     {
-/*
-        \Log::info('LISTEN store event_log',
-        ['event: ' . $eventName,
-        'application ' . $application,
-        'flow '. $flow,
-        'user '. $user
-        ]);
-*/
+        /*
+                \Log::info('LISTEN store event_log',
+                ['event: ' . $eventName,
+                'application ' . $application,
+                'flow '. $flow,
+                'user '. $user
+                ]);
+        */
         $application = $data['application'] ?? null;
-        $flow        = $data['flow'] ?? null;
-        $user        = $data['user'] ?? null;
+        $flow = $data['flow'] ?? null;
+        $user = $data['user'] ?? null;
+        $group = $data['group'] ?? null;
+
+        $ip = $data['ip'] ?? null;
 
         $events = Event::where('name', $this->eventName)->first();
 
         $eventLogs = new EventLog;
 
-        //application
-        if (!empty($application)) {
+        //group
+        if (! empty($group)) {
+            $eventLogs->group()->associate($group);
+        } else {
+            if (! empty($application)) {
 
+                //applications always have a group, add it to the log.
+                $group = $application->group()->first();
+                $eventLogs->group()->associate($group);
+            }
+        }
+
+        //application
+        if (! empty($application)) {
             $eventLogs->application()->associate($application);
         }
 
@@ -103,10 +141,10 @@ class EventLogController extends Controller
         $eventLogs->event()->associate($events);
 
         //ip address
-        $eventLogs->ip = \Request::server('REMOTE_ADDR');
+        $eventLogs->ip = (! empty($ip)) ? $ip : \Request::server('REMOTE_ADDR');
 
         //flow_id
-        if (!empty($flow)) {
+        if (! empty($flow)) {
             $flow->eventLogs()->save($eventLogs);
         }
 
@@ -117,7 +155,5 @@ class EventLogController extends Controller
         $eventLogs->client()->associate($client);
 
         $eventLogs->save();
-
     }
-
 }

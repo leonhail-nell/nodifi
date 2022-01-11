@@ -9,7 +9,7 @@ class GroupsTableSeeder extends GroupSeeder
 {
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'active_theme_id'    => 1,
                 'name'               => 'Leads',
@@ -17,6 +17,6 @@ class GroupsTableSeeder extends GroupSeeder
                 'themes'             => [1],
                 'organisation_id'    => Organisation::slug('pls'),
             ],
-        );
+        ];
     }
 }
