@@ -609,4 +609,48 @@ trait Plenti
     {
         return min($loan->requested_broker_fee, 3000);
     }
+    
+    public function getOriginationFee($loanAmount,$requestedBrokerFee)
+    {
+        return min(3000, ($loanAmount * 0.10), $requestedBrokerFee);
+    }
+    
+    public function getUpfrontRepaymentFees($productQuote,$loanAmount)
+    {
+        $bankFees = 0;
+        $monthlyAccountFee = 0;
+        $commissionIncGst = 0;
+        $originationFee = 0;
+        $riskFee = 0;
+        
+        foreach ($productQuote['upfrontFees'] as $fee) {
+            if($fee['name'] == "Credit Assistance Fee"){
+                $bankFees = $fee['amount'];
+            }
+            
+            if($fee['name'] == "Brokerage"){
+                $originationFee = $fee['amount'];
+            }
+            
+            if($fee['name'] == "Broker Commission"){
+                $commissionIncGst = $fee['amount'];
+            }
+            
+            if($fee['name'] == "Risk Assurance Charge"){
+                $riskFee = $fee['amount'];
+            }
+        }
+        
+        if($commissionIncGst == 0){
+            $commissionIncGst = ($loanAmount - $bankFees - $originationFee) * 0.025;
+        }
+        
+        if(!empty($productQuote['repaymentFees'])){
+            $monthlyAccountFee = $productQuote['repaymentFees'][0]['amount'];
+        }
+        
+        $riskFee = $bankFees + $riskFee;
+        
+        return array($bankFees,$monthlyAccountFee,$commissionIncGst,$riskFee,$originationFee);
+    }
 }
