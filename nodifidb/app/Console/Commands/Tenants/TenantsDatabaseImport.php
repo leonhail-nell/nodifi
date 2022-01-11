@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands\tenants;
+namespace App\Console\Commands\Tenants;
 
 use App\Libraries\NodifiDBHelperCommand;
 
@@ -58,48 +58,55 @@ class TenantsDatabaseImport extends Command
         $path         = str_replace('{domain}', $domain, $path);
         $fullPath     = $path . '/' . $source . '.zip';
 
-         // check env
-         if (strtolower($environment) ==  'production')
+        // check env
+        if (strtolower($environment) ==  'production') {
             return $this->error('it CAN NOT be run on production env');
+        }
 
-        // make sure it has value           
-        if (empty($tenantGuid))
+        // make sure it has value
+        if (empty($tenantGuid)) {
             return $this->error('Please specify tenant database');
+        }
         
-            // check if domain is found
-        if (empty($domain)) 
+        // check if domain is found
+        if (empty($domain)) {
             return $this->error(sprintf('Tenant domain not found for database %s', $dbName));
+        }
 
-         // lets chec if database exisit
-        if(!$nodifiHelper->isDatabaseExist($dbName)) 
+        // lets chec if database exisit
+        if (!$nodifiHelper->isDatabaseExist($dbName)) {
             return $this->error(sprintf('Database %s does not exist', $dbName));
+        }
 
         // lets check if its just to display the list
         if ($this->option('list')) {
             // lets check if the path exist
-            if (!file_exists($path))
+            if (!file_exists($path)) {
                 return $this->error(sprintf('Directory %s does not exist', $path));
+            }
 
             $files = scandir($path);
             $backups = [];
-            foreach($files as $file) {
+            foreach ($files as $file) {
                 // lets just get those files related to backup. start from 18 to ignore datetime prefix
-                if(substr($file, 18, strlen($dbPrefix)) == $dbPrefix)
+                if (substr($file, 18, strlen($dbPrefix)) == $dbPrefix) {
                     array_push($backups, ['backups' => str_replace('.zip', '', $file) ]);
+                }
             }
 
             // display the result
             $label = count($backups) > 0 ? 'Source list' : 'No possible source';
-            $this->table( [$label], $backups );
+            $this->table([$label], $backups);
             return;
         }
 
 
         // lets check if there is existing file in the backup folder
         if (strtolower($source) == 'latest') {
-            // check directory 
-            if (!file_exists($path)) 
+            // check directory
+            if (!file_exists($path)) {
                 $fullPath = '';
+            }
             
             if (!empty($fullPath)) {
                 $files = scandir($path);
@@ -109,14 +116,16 @@ class TenantsDatabaseImport extends Command
             }
         }
 
-        if (!file_exists($fullPath))
+        if (!file_exists($fullPath)) {
             return $this->error(sprintf('Source file %s does not exist', $source));
+        }
 
         
         $this->warn("\n" . sprintf('Warning! This will replace all tables and existing data in the database %s', $dbName));
         $choice = $this->confirm('Are you sure?', false);
-        if (!$choice) 
+        if (!$choice) {
             return;
+        }
 
         $connection = [
             'password' =>  $config['password'],
@@ -127,9 +136,10 @@ class TenantsDatabaseImport extends Command
             'path'     =>  $path
         ];
         
-        if(!$nodifiHelper->executeUnzipImport($connection))
+        if (!$nodifiHelper->executeUnzipImport($connection)) {
             return $this->error($nodifiHelper->getError());
+        }
         $removeExtention = str_replace('.zip', '', $source);
-        $this->info(sprintf('Success: source %s imported to database %s', $removeExtention, $dbName));        
+        $this->info(sprintf('Success: source %s imported to database %s', $removeExtention, $dbName));
     }
 }

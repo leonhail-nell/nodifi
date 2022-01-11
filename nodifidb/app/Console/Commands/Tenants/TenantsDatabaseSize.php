@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands\tenants;
+namespace App\Console\Commands\Tenants;
 
 use App\Libraries\NodifiDBHelperCommand;
 use Illuminate\Console\Command;
@@ -46,24 +46,26 @@ class TenantsDatabaseSize extends Command
 
         $dbName =  $dbPrefix . $tenantGuid;
 
-        // make sure it has value           
-        if (empty($tenantGuid)) 
+        // make sure it has value
+        if (empty($tenantGuid)) {
             return $this->error('Please specify tenant database');
+        }
 
 
         // lets chec if database exisit
-        if(!$nodifiHelper->isDatabaseExist($dbName)) 
+        if (!$nodifiHelper->isDatabaseExist($dbName)) {
             return $this->error(sprintf('Tenant database %s does not exist', $dbName));
+        }
 
 
 
         $size = $nodifiHelper->getDatabseSize($dbName);
-         // make sure it has value           
-        if (is_null($size)) 
+        // make sure it has value
+        if (is_null($size)) {
             return $this->error(sprintf('Unable to retrieve information for database %s', $dbName));
+        }
 
 
-        $this->info(sprintf('Database %s size is %d MB', $dbName, $size));        
-
+        $this->info(sprintf('Database %s size is %d MB', $dbName, $size));
     }
 }
