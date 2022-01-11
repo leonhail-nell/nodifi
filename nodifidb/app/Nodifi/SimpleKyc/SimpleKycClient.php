@@ -134,6 +134,15 @@ class SimpleKycClient implements Client
         return $this->response()->json();
     }
 
+    public function token(?string $token = null)
+    {
+        if (! is_null($token)) {
+            $this->token = $token;
+        }
+
+        return $this->token;
+    }
+
     public function status(): int
     {
         return $this->response->status();
