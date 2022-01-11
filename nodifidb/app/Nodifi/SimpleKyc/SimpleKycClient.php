@@ -82,8 +82,13 @@ class SimpleKycClient implements Client
         return data_get($this->json(), 'id');
     }
 
-    public function getFullTree()
+    public function getFullTree(Application $application)
     {
+        $this->send('POST', $this->url('/get-full-tree/get-full-tree'), [
+            'id' => $application->id,
+        ]);
+
+        return $this->json();
     }
 
     public function getTreeServices()

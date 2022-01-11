@@ -12,7 +12,7 @@ interface Client
 
     public function newApp(Application $application): string;
 
-    public function getFullTree();
+    public function getFullTree(Application $application);
 
     public function getTreeServices();
 
