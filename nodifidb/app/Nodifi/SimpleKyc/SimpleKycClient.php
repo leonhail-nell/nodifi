@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\SimpleKyc;
 
+use App\Nodifi\SimpleKyc\Contracts\Client;
+use App\Nodifi\SimpleKyc\Exceptions\InvalidApplication;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use Illuminate\Contracts\Support\MessageBag;
@@ -180,7 +182,7 @@ class SimpleKycClient implements Client
                 ->accept('application/json')
                 ->withHeaders([
                     'User-Agent' => 'PositiveLendingSolutions-Nodifi/1.0.0',
-                    'Ocp-Apim-Subscription-Key' => $this->ocpmApiSubscriptionKey,
+                    'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
                 ]);
         });
     }
