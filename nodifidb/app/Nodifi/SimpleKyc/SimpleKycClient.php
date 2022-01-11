@@ -4,6 +4,7 @@ namespace App\Nodifi\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Resources\Application;
+use Illuminate\Contracts\Support\MessageBag;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Zttp\PendingZttpRequest;
@@ -21,9 +22,11 @@ class SimpleKycClient implements Client
 
     protected string $baseUrl;
 
-    protected string $ocpmApiSubscriptionKey;
+    protected string $ocpApimSubscriptionKey;
 
     protected string $token;
+
+    protected ?MessageBag $errors;
 
     public function __construct(
         string $baseUrl,
@@ -32,7 +35,7 @@ class SimpleKycClient implements Client
         string $password
     ) {
         $this->baseUrl = $baseUrl;
-        $this->ocpmApiSubscriptionKey = $ocpmApiSubscriptionKey;
+        $this->ocpApimSubscriptionKey = $ocpmApiSubscriptionKey;
 
         $this->init();
 
@@ -41,17 +44,16 @@ class SimpleKycClient implements Client
 
     public function login(string $username, string $password): void
     {
-        /** @var \Zttp\ZttpResponse $response */
-        $response = $this->request->post($this->url('/login/login'), [
+        $this->response = $this->request->post($this->url('/login/login'), [
             'username' => $username,
             'password' => $password,
         ]);
 
-        if ($this->hasClientError($response)) {
-            throw LoginFailedException::invalidCredentials(data_get($response->json(), 'message'));
+        if ($this->hasClientError()) {
+            throw LoginFailedException::invalidCredentials(data_get($this->json(), 'message'));
         }
 
-        $this->setToken(data_get($response->json(), 'token'));
+        $this->token(data_get($this->response()->json(), 'token'));
     }
 
     /**
