@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Nodifi\SimpleKyc\Resources;
+
+use Spatie\DataTransferObject\DataTransferObject;
+
+class Application extends DataTransferObject
+{
+    public ?string $id;
+
+    public ?string $abn;
+
+    public ?string $acn;
+
+    public ?string $pcn;
+
+    public ?string $organisationName;
+
+    public ?string $url;
+
+    public ?string $referenceId;
+
+    public function __construct(array $parameters = [])
+    {
+        if (! isset($parameters['referenceId']) || blank($parameters['referenceId'])) {
+            $parameters['referenceId'] = $this->referenceId();
+        }
+
+        parent::__construct($parameters);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter([
+            'bn' => $this->abn,
+            'cn' => $this->acn,
+            'pcn' => $this->pcn,
+            'organisation_name' => $this->organisationName,
+            'url' => $this->url,
+            'reference_id' => $this->referenceId,
+        ]);
+    }
+
+    protected function referenceId(): string
+    {
+        return 'PositiveLendingSolutions-Nodifi-'.uniqid();
+    }
+}

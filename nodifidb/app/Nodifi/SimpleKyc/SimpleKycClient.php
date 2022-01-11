@@ -3,14 +3,19 @@
 namespace App\Nodifi\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
+use App\Nodifi\SimpleKyc\Resources\Application;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use Zttp\PendingZttpRequest;
 use Zttp\ZttpResponse;
 
-class SimpleKycClient
+class SimpleKycClient implements Client
 {
     public const METHOD_POST = 'POST';
 
     protected PendingZttpRequest $request;
+
+    protected ?ZttpResponse $response;
 
     protected array $options = [];
 
@@ -49,8 +54,32 @@ class SimpleKycClient
         $this->setToken(data_get($response->json(), 'token'));
     }
 
-    public function newApp()
+    /**
+     * @throws \Illumiante\Validate\ValidationException
+     */
+    public function newApp(Application $application): string
     {
+        $this->clearErrors();
+
+        $validator = Validator::make($fields = $application->toArray(), [
+            'bn' => ['required_without:cn'],
+            'cn' => ['required_without:bn'],
+            'url' => ['sometimes', 'min:10', 'url'],
+        ]);
+
+        if ($validator->fails()) {
+            $this->errors = $validator->errors();
+
+            throw new ValidationException($validator);
+        }
+
+        $this->send('POST', $this->url('/new-app/new-app'), $fields);
+
+        if ($this->hasClientError()) {
+            throw InvalidApplication::validationFailed($this->json());
+        }
+
+        return data_get($this->json(), 'id');
     }
 
     public function getFullTree()
@@ -69,6 +98,59 @@ class SimpleKycClient
     {
     }
 
+    public function send(string $method = 'POST', string $url, $fields)
+    {
+        $this->response = $this->request->send($method, $url, $this->request->mergeOptions([
+            'headers' => [
+                'Authorization' => "Bearer {$this->token()}",
+            ],
+            $this->request->bodyFormat => $fields,
+        ]));
+    }
+
+    public function response(): ZttpResponse
+    {
+        return $this->response;
+    }
+
+    public function json(): array
+    {
+        if (! $this->response()) {
+            return json_encode([]);
+        }
+
+        return $this->response()->json();
+    }
+
+    public function status(): int
+    {
+        return $this->response->status();
+    }
+
+    public function isOk(): bool
+    {
+        return data_get($this->json(), 'response')
+            && $this->response->isOk();
+    }
+
+    public function hasClientError(): bool
+    {
+        if ($this->response->isClientError()) {
+            return true;
+        }
+
+        // The SimpleKYC API returns errors with a 200 status code
+        $code = data_get($this->json(), 'response');
+
+        return $code === false
+            || ($code >= 400 && $code < 500);
+    }
+
+    public function errors(): ?MessageBag
+    {
+        return $this->errors;
+    }
+
     protected function init()
     {
         $this->request = tap(new PendingZttpRequest, function (PendingZttpRequest $request) {
@@ -82,13 +164,6 @@ class SimpleKycClient
         });
     }
 
-    protected function setToken(string $token): self
-    {
-        $this->token = $token;
-
-        return $this;
-    }
-
     protected function url(string $path): string
     {
         return vsprintf('%s/%s', [
@@ -97,15 +172,8 @@ class SimpleKycClient
         ]);
     }
 
-    protected function hasClientError(ZttpResponse $response): bool
+    protected function clearErrors(): void
     {
-        if ($response->isClientError()) {
-            return true;
-        }
-
-        // The SimpleKYC API returns errors with a 200 status code
-        $code = data_get($response->json(), 'response');
-
-        return $code >= 400 && $code < 500;
+        $this->errors = null;
     }
 }

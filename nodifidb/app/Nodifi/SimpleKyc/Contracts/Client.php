@@ -2,11 +2,15 @@
 
 namespace App\Nodifi\SimpleKyc\Contracts;
 
+use App\Nodifi\SimpleKyc\Resources\Application;
+use Illuminate\Contracts\Support\MessageBag;
+use Zttp\ZttpResponse;
+
 interface Client
 {
     public function login(string $username, string $password): void;
 
-    public function newApp();
+    public function newApp(Application $application): string;
 
     public function getFullTree();
 
@@ -15,4 +19,18 @@ interface Client
     public function getTreeItem();
 
     public function createTree();
+
+    public function token(?string $token = null);
+
+    public function response(): ?ZttpResponse;
+
+    public function json(): array;
+
+    public function errors(): ?MessageBag;
+
+    public function status(): int;
+
+    public function isOk(): bool;
+
+    public function hasClientError(): bool;
 }
