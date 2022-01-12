@@ -111,8 +111,7 @@ class NodifiDBHelperCommand
     public function executeDump($args = []) {
         if (strtolower($this->driver) == 'mysql') {
             $dumpFile =  $args['path'] . DIRECTORY_SEPARATOR . $args['filename'] ;
-            $command = sprintf('mysqldump --user=%s --password=%s --host=%s %s > %s',
-            $command = sprintf('mysqldump --single-transaction --user=%s --password=%s --host=%s %s > %s',
+            $command = sprintf('mysqldump --single-transaction --column-statistics=0 --user=%s --password=%s --host=%s %s > %s',
                 escapeshellarg($args['username']),
                 escapeshellarg($args['password']),
                 escapeshellarg($args['host']),
