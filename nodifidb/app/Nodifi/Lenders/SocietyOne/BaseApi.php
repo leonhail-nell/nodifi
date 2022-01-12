@@ -68,7 +68,7 @@ abstract class BaseApi
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
         $maritalStatus = ($person->marital_status === 'DeFacto') ? 'Defacto' : $person->marital_status;
-        $brokerServiceFee = $this->getOriginationFee($loan->requested_broker_fee);
+        $brokerServiceFee = $this->getOriginationFee($loan->requested_broker_fee); 
 
         return [
             'loan' => [
