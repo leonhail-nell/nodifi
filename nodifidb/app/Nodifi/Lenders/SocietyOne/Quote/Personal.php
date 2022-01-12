@@ -77,6 +77,5 @@ class Personal extends BaseApi
                 return $rateEstimate;
             }
         }
-
     }
 }
