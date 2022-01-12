@@ -28,7 +28,8 @@ class SimpleKycClient implements Client
 
     protected string $token;
 
-    protected ?MessageBag $errors;
+
+    protected MessageBag $errors;
 
     public function __construct(
         string $baseUrl,
@@ -169,13 +170,15 @@ class SimpleKycClient implements Client
             || ($code >= 400 && $code < 500);
     }
 
-    public function errors(): ?MessageBag
+    public function errors(): MessageBag
     {
         return $this->errors;
     }
 
     protected function init()
     {
+        $this->errors = new MessageBag;
+
         $this->request = tap(new PendingZttpRequest, function (PendingZttpRequest $request) {
             $request
                 ->asFormParams()
@@ -197,6 +200,6 @@ class SimpleKycClient implements Client
 
     protected function clearErrors(): void
     {
-        $this->errors = null;
+        $this->errors = new MessageBag;
     }
 }

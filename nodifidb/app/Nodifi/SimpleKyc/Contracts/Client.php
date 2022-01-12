@@ -26,7 +26,7 @@ interface Client
 
     public function json(): array;
 
-    public function errors(): ?MessageBag;
+    public function errors(): MessageBag;
 
     public function status(): int;
 
