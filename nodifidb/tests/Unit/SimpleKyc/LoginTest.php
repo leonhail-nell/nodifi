@@ -16,9 +16,7 @@ class LoginTest extends TestCase
      */
     public function it_can_login_to_the_simplekyc_api()
     {
-        tap(App::make(Client::class), function (Client $client) {
-            $this->assertNotNull($client->token());
-        });
+        $this->assertNotNull(App::make(Client::class)->token());
     }
 
     /**
