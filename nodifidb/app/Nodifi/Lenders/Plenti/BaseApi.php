@@ -141,10 +141,24 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+            
+            if (config('app.env') != 'production') {
+                $data = [
+                    'application' => $this->application,
+                    'api-endpoint' => $url,
+                    'error-message' => $exception->getMessage(),
+                    'request-payload' => $request['body'],
+                ];
+    
+                $lenderName = ucwords(str_replace('-', ' ', $this->name));
+    
+                LenderHelpers::sendErrorEmailNotif($data, $lenderName);
+            } else {
+                Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+            }
 
             return [
-                'code' => 400,
+                'code' => 500,
                 'message' => 'Plenti unable to run. '.$exception->getMessage(),
             ];
         }

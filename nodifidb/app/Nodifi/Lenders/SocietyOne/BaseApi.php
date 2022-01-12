@@ -121,7 +121,21 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+            
+            if (config('app.env') == 'production') {
+                $data = [
+                    'application' => $this->application,
+                    'api-endpoint' => $url,
+                    'error-message' => $exception->getMessage(),
+                    'request-payload' => json_encode($payload),
+                ];
+
+                $lenderName = ucwords(str_replace('-', ' ', $this->name));
+
+                LenderHelpers::sendErrorEmailNotif($data, $lenderName);
+            } else {
+                Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+            }
 
             return [
                 'code' => 500,
