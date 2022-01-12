@@ -10,6 +10,7 @@ class Role extends Model
 
     protected $fillable = [
         'name',
+        'active',
     ];
 
     //protected $table = 'approles';
@@ -34,8 +35,18 @@ class Role extends Model
      * @var array
      */
     protected $casts = [
-        'id'   => 'string',
-        'name' => 'string',
+        'id'     => 'string',
+        'name'   => 'string',
+        'active' => 'integer',
+    ];
+
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array
+     */
+    protected $attributes = [
+        'active' => 1,
     ];
 
     // default `type`
@@ -82,26 +93,25 @@ class Role extends Model
     }
 
     // * SCOPES -----------------------------------------
+
     /**
      * note:
-     * * reference: https://laravel.com/docs/6.x/eloquent#query-scopes
+     * * reference: https://laravel.com/docs/6.x/eloquent#query-scopes.
      */
-
     public function scopeBasePermissions($query, $actions, $resources, $levels = null)
     {
-        $filter = function ($query) use ($actions, $resources, $levels)
-        {
+        $filter = function ($query) use ($actions, $resources, $levels) {
             $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
 
             $query->whereIn('id', $ids);
         };
 
-        return $query->where('name', 'base')->whereHas('permissions', $filter);
+        return $query->where('active', 1)->where('name', 'base')->whereHas('permissions', $filter);
     }
 
     public function scopeUnassignable($query, $assignee, $assigners)
     {
-        $filter = function($query) use ($assignee) {
+        $filter = function ($query) use ($assignee) {
             $query->where('id', $assignee);
         };
 
@@ -114,5 +124,4 @@ class Role extends Model
     {
         return Role::FOREIGN_KEY_NAME;
     }
-
 }

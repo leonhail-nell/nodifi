@@ -2,16 +2,18 @@
 
 namespace App\JsonApi\V1\People;
 
-use App\JsonApi\V1\BaseAdapter;
+use App\JsonApi\V1\FamAdapter;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EquifaxService;
 
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'people';
 
-    protected function updated($person, $resource)
+    protected function updated($person)
     {
+        parent::updated($person);
+
         Service::runMany([
             'equifax@getCreditScore' => new EquifaxService($person),
         ]);
@@ -48,6 +50,11 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
+    protected function commitments()
+    {
+        return $this->hasMany();
+    }
+
     // ! [FLEX1-569]
     // protected function parentBusinesses()
     // {
@@ -74,6 +81,11 @@ class Adapter extends BaseAdapter
     }
 
     protected function validations()
+    {
+        return $this->hasMany();
+    }
+
+    protected function auxPeople()
     {
         return $this->hasMany();
     }

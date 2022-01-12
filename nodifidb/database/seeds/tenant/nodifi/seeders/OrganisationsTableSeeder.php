@@ -13,13 +13,21 @@ class OrganisationsTableSeeder extends OrganisationSeeder
     // DO NOT remove any records (we may add soft deletes / deactivation flags later)
     // Theme slugs MUST be kebab-case (the integrityCheck will catch this)
 
-    protected function data(): Array
+    protected function data(): array
     {
-        return array(
+        return [
             [
-                'id'              => 1,
                 'name'            => 'Nodifi',
+                'slug'            => 'nodifi',
             ],
-        );
+            [
+                'name'            => 'Nodifi-Test-Org-1',
+                'slug'            => 'nodifi-test-org-1',
+            ],
+            [
+                'name'            => 'Nodifi-Test-Org-2',
+                'slug'            => 'nodifi-test-org-2',
+            ],
+        ];
     }
 }

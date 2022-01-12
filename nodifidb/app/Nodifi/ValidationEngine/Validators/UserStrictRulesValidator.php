@@ -5,62 +5,46 @@ namespace App\Nodifi\ValidationEngine\Validators;
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
 
-/**
- * This validator checks if resource has a particular related record based on the the resource, min and max constraints
- *
- * Examples of this validator's usage can be found in the `ValidationRulesSeeder` on the record level validations.
- */
-
-class UserStrictRulesValidator extends Validator
+class UserStrictRulesValidator extends StrictRulesValidator
 {
-    // - NOT USED
-    public function validate($record, $rule): bool {
-       return false;
-    }
-
-    public function validateRequest(RequestResource $resource, $rule): void
+    public function uniqueActiveEmail(RequestResource $resource)
     {
         $attributes = $resource->attributes();
-        $validation = $rule->data['validation'];
 
-        if (method_exists($this, $validation)) {
-            $this->$validation($attributes, $resource);
-        } else {
-            abort(404, "Error in User Validation. Validation [$validation] does not exist.");
+        if (! isset($attributes['email'])) {
+            return;
         }
-    }
 
-    private function uniqueActiveEmail($attributes) {
+        $activeEmailDoesntExist = Resources::getClass('users')::where(['email' => $attributes['email'], 'active' => 1])->doesntExist();
 
-        if ( !isset($attributes['email']) ) return;
-
-        $activeEmailDoesntExist = Resources::getClass('users')::where([ 'email' => $attributes['email'], 'active' => 1 ])->doesntExist();
-
+        $this->errorMessage = 'Email is already in use.';
         $this->passed = $activeEmailDoesntExist;
-
-        $this->message = $this->makeMessage($this->passed, "Email is already in use.");
     }
 
-    private function uniqueUsername($attributes) {
+    public function uniqueUsername(RequestResource $resource)
+    {
+        $attributes = $resource->attributes();
 
-        if ( !isset($attributes['username']) ) return;
+        if (! isset($attributes['username'])) {
+            return;
+        }
 
         $usernameDoesntExist = Resources::getClass('users')::where('username', $attributes['username'])->doesntExist();
 
+        $this->errorMessage = 'Username is already in use.';
         $this->passed = $usernameDoesntExist;
-
-        $this->message = $this->makeMessage($this->passed, "Username is already in use.");
     }
 
-    private function passwordIsRequired($attributes, $resource) {
+    public function passwordIsRequired(RequestResource $resource)
+    {
+        $attributes = $resource->attributes();
+
+        $this->errorMessage = 'Password is required and must not be empty.';
 
         if ($resource->requestMethod() == 'create') {
-            $this->passed = isset($attributes['password']) && !empty($attributes['password']);
+            $this->passed = isset($attributes['password']) && ! empty($attributes['password']);
+        } elseif ($resource->requestMethod() == 'update' && array_key_exists('password', $attributes)) {
+            $this->passed = ! empty($attributes['password']);
         }
-        else if ($resource->requestMethod() == 'update' && array_key_exists('password', $attributes)) {
-            $this->passed = !empty($attributes['password']);
-        }
-
-        $this->message = $this->makeMessage($this->passed, "Password is required and must not be empty.");
     }
 }

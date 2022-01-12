@@ -9,6 +9,7 @@
             "business-name": "Oswald Wunsch IV",
             "commission-monthly-net": 194381.182,
             "contact-person-direct-mobile": "+5159070090384",
+            "employment-contact-phone": "+5159070090384",
             "depreciation": 0,
             "employer-name": "Vivienne Carter",
             "employment-contact-person": "Orion Dickinson",
@@ -19,6 +20,7 @@
             "income-additional-comments": "Hic eaque odio repudiandae totam.",
             "income-period": "Weekly",
             "income-situation": "Secondary",
+            "situation_casual_under_20_hours" : null,
             "income-verification-method": "No Documentation",
             "investment-income": 1.295,
             "job-title": "Bernita Windler",
@@ -87,6 +89,14 @@
                     {
                         "type": "assets",
                         "id": "2"
+                    }
+                ]
+            },
+            "aux-incomes": {
+                "data": [
+                    {
+                        "type": "aux-plenti-incomes",
+                        "id": "1"
                     }
                 ]
             },

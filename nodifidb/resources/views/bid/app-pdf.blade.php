@@ -281,8 +281,8 @@
                                 <td>{{ $pdfData['selected_product']['Loan Term'] }}</td>
                             </tr>
                             <tr>
-                                <td class="text-gray"> Rate Range </td>
-                                <td>{{ $pdfData['selected_product']['Rate Range From'] }}% - {{ $pdfData['selected_product']['Rate Range To'] }}%</td>
+                                <td class="text-gray"> Estimated Interest Rate </td>
+                                <td>{{ $pdfData['selected_product']['Estimated Interest Rate'] }}%</td>
                             </tr>
                             <tr>
                                 <td class="text-gray">Required Amount </td>
@@ -301,8 +301,8 @@
                     <div class="inner">
                         <table class="tbl-basic-2">
                             <tr>
-                                <td class="text-blue"> Payment Range </td>
-                                <td>{{ $pdfData['selected_product']['Payment Range From'] }} - {{ $pdfData['selected_product']['Payment Range To'] }} per month</td>
+                                <td class="text-blue"> Estimated Repayment </td>
+                                <td>{{ $pdfData['selected_product']['Estimated Repayment'] }} per month</td>
                             </tr>
                             <!-- <tr>
                                 <td class="text-blue">Total Cost Range</td>
@@ -335,6 +335,14 @@
             </ul>
 
             <p>Taking into account these considerations, I believe the recommended solution is in your best interest. </p>
+
+        </div>
+
+        <div class="body-1">
+
+            <p class="text-blue mb-0">Design and Distribution Obligations</p>
+
+            <p class="text-gray">Design and distribution obligations are intended to help consumers obtain financial products that are appropriate for them. Each product  must have a Target Market Determination (TMD) which specifies the product issuer’s distribution conditions including who the target market of the product is. For more information, or to see the TMD for the recommended product, please ask your broker.</p>
 
         </div>
 
@@ -402,8 +410,8 @@
                                 <td>{{ $pdfData['alternative']['Loan Term'] }}</td>
                             </tr>
                             <tr>
-                                <td class="text-gray"> Rate Range </td>
-                                <td>{{ $pdfData['alternative']['Rate Range From'] }}% - {{ $pdfData['alternative']['Rate Range To'] }}%</td>
+                                <td class="text-gray"> Estimated Interest Rate </td>
+                                <td>{{ $pdfData['alternative']['Estimated Interest Rate'] }}%</td>
                             </tr>
                             <tr>
                                 <td class="text-gray">Required Amount </td>
@@ -422,8 +430,8 @@
                     <div class="inner">
                         <table class="tbl-basic-2">
                             <tr>
-                                <td class="text-blue"> Payment Range </td>
-                                <td>{{ $pdfData['alternative']['Payment Range From'] }} - {{ $pdfData['alternative']['Payment Range To'] }}</td>
+                                <td class="text-blue"> Estimated Repayment </td>
+                                <td>{{ $pdfData['alternative']['Estimated Repayment'] }} per month</td>
                             </tr>
                             <!-- <tr>
                                 <td class="text-blue">Total Cost Range</td>
@@ -772,10 +780,10 @@
                         <table class="tbl-basic">
                             <tr>
                                 <td>
-                                    <strong class="title-2">Brokerage Commission Range Estimate</strong>
+                                    <strong class="title-2">Brokerage Commission Estimate</strong>
                                 </td>
                                 <td>
-                                    {{ $pdfData['full_transparency_p2']['Brokerage Commission From'] }} - {{ $pdfData['full_transparency_p2']['Brokerage Commission To'] }}
+                                    {{ $pdfData['full_transparency_p2']['Brokerage Commission Estimate'] }}
                                 </td>
                             </tr>
                             <tr>

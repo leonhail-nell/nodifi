@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Helpers\JsonApi\Resources;
-
 use App\Models\Application\Event;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -37,39 +36,104 @@ class EventsTableSeeder extends Seeder
         // DO NOT insert before or inbetween existing records.
         // DO NOT remove any records (we may add soft deletes / deactivation flags later)
 
-        return array(
+        return [
             [
                 'id'   => 1,
-                'name' => 'users.loggedIn'
+                'name' => 'users.loggedIn',
             ],
             [
                 'id'   => 2,
-                'name' => 'flows.started'
+                'name' => 'flows.started',
             ],
             [
                 'id'   => 3,
-                'name' => 'flows.completed'
+                'name' => 'flows.completed',
             ],
             [
                 'id'   => 4,
-                'name' => 'leads.created'
+                'name' => 'leads.created',
             ],
             [
                 'id'   => 5,
-                'name' => $this->resource('applications')::createdEvent(), // note: single source of truth.
+                'name' => $this->resource('applications')::EVENTS['created'], // note: single source of truth.
             ],
             [
                 'id'   => 6,
-                'name' => $this->resource('bids')::generatedPdfEvent()
+                'name' => $this->resource('bids')::generatedPdfEvent(),
             ],
             [
                 'id'   => 7,
-                'name' => $this->resource('applications')::inviteEvent(),
+                'name' => $this->resource('applications')::EVENTS['invite'],
             ],
-        );
+            [
+                'id'   => 8,
+                'name' => $this->resource('applications')::EVENTS['clone'],
+            ],
+            [
+                'id'   => 9,
+                'name' => $this->resource('applications')::EVENTS['submitted'],
+            ],
+            [
+                'id'   => 10,
+                'name' => $this->resource('applications')::EVENTS['template'],
+            ],
+            [
+                'id'   => 11,
+                'name' => $this->resource('applications')::EVENTS['convert'],
+            ],
+            [
+                'id'   => 12,
+                'name' => $this->resource('leads')::EVENTS['expand'],
+            ],
+            [
+                'id'   => 13,
+                'name' => $this->resource('calculations')::createdEvent(),
+            ],
+            [
+                'id'   => 14,
+                'name' => 'run.email',
+            ],
+            [
+                'id'   => 15,
+                'name' => 'run.abnLookup',
+            ],
+            [
+                'id'   => 16,
+                'name' => 'run.glassesGuide',
+            ],
+            [
+                'id'   => 17,
+                'name' => 'run.quote',
+            ],
+            [
+                'id'   => 18,
+                'name' => $this->resource('applications')::EVENTS['updated'],
+            ],
+            [
+                'id'   => 19,
+                'name' => $this->resource('groups')::EVENTS['created'],
+            ],
+            [
+                'id'   => 20,
+                'name' => $this->resource('groups')::EVENTS['updated'],
+            ],
+            [
+                'id'   => 21,
+                'name' => $this->resource('groups')::EVENTS['deleted'],
+            ],
+            [
+                'id'   => 22,
+                'name' => 'users.registered',
+            ],
+            [
+                'id'   => 23,
+                'name' => $this->resource('commitments')::EVENTS['created'],
+            ],
+        ];
     }
 
-    private function resource($name) {
+    private function resource($name)
+    {
         return Resources::getClass($name);
     }
 }

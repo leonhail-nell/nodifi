@@ -2,43 +2,27 @@
 
 namespace App\JsonApi\V1\StepStatuses;
 
-use App\JsonApi\V1\BaseAdapter;
+use App\Events\StepStatus\Updated;
+use App\JsonApi\V1\FamAdapter;
 
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'step-statuses';
-    protected $updatingWithApplication;
+    protected $hasAppThrough = 'flowStatus';
 
-    protected function flowStatus() {
-        return $this->belongsTo();
-    }
-
-    protected function step() {
-        return $this->belongsTo();
-    }
-
-    protected function creating($stepStatus, $resource) {
-        $this->checkApplicationRelationship($stepStatus, 'create');
-    }
-
-    protected function updating($stepStatus, $resource) {
-        $this->checkApplicationRelationship($stepStatus, 'update');
-    }
-
-    protected function checkApplicationRelationship($record, $action, $relationship = 'flow-status')
+    protected function flowStatus()
     {
-        $flowStatus = $record->flowStatus;
+        return $this->belongsTo();
+    }
 
-        if (is_null($flowStatus)) {
-            abort(400, "Cannot $action resource without a $relationship.");
-        }
+    protected function step()
+    {
+        return $this->belongsTo();
+    }
 
-        $application = $flowStatus->application;
-
-        // * if the flow-status doesn't have an application, the step-status can freely be related to it.
-        if (is_null($application)) return;
-
-        parent::checkApplicationRelationship($flowStatus, $action, $relationship);
+    protected function updated($stepStatus)
+    {
+        event(new Updated($stepStatus));
     }
 
     // ! see note on model

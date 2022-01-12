@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'resource' => 'purchases',
     [
         'id'          => '1',
@@ -151,5 +151,5 @@ return array(
         'id'          => '30',
         'active'      => 1,
         'name'        => 'purchase_known',
-    ]
-);
+    ],
+];

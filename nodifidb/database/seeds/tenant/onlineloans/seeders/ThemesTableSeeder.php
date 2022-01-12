@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant\Onlineloans\Seeders;
 
+use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\ThemeSeeder;
 
 class ThemesTableSeeder extends ThemeSeeder
@@ -15,37 +16,37 @@ class ThemesTableSeeder extends ThemeSeeder
 
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'id'              => 1,
                 'name'            => 'Online Loans Default',
                 'slug'            => 'online-loans-default',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
                 'id'              => 2,
                 'name'            => 'iSelect A',
                 'slug'            => 'iselect-a',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
                 'id'              => 3,
                 'name'            => 'iSelect B',
                 'slug'            => 'iselect-b',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
                 'id'              => 4,
                 'name'            => 'Nodifi Default',
                 'slug'            => 'nodifi-default',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('onlineloans'),
             ],
             [
                 'id'              => 5,
                 'name'            => 'Online Loans 2021',
                 'slug'            => 'online-loans-2021',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('onlineloans'),
             ],
-        );
+        ];
     }
 }

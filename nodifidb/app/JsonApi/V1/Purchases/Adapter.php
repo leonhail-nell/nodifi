@@ -2,9 +2,9 @@
 
 namespace App\JsonApi\V1\Purchases;
 
-use App\JsonApi\V1\BaseAdapter;
+use App\JsonApi\V1\FamAdapter;
 
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'purchases';
 

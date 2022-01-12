@@ -4,17 +4,19 @@ namespace App\Events\Application;
 
 class Created
 {
-    public $application, $eventName, $data;
+    public $application;
+    public $eventName;
+    public $data;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($application, $eventName, $data = null)
+    public function __construct($application, $data = null)
     {
         $this->application = $application;
-        $this->eventName   = $eventName;
-        $this->data        = $data;
+        $this->eventName = $application::EVENTS['created'];
+        $this->data = $data;
     }
 }

@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
-use App\Http\Controllers\Controller;
+use App\Events\Services\TriggeredService;
 use Illuminate\Http\Request;
-use GuzzleHttp\Client;
 
 class GlassesGuideController extends NodifiApiController
 {
@@ -16,8 +15,12 @@ class GlassesGuideController extends NodifiApiController
 
     public function run(Request $request)
     {
-        
-        return $this->nodAPICall($this->apiRouteNOD);
-        
+        $response = $this->nodAPICall($this->apiRouteNOD);
+
+        if (! empty($response)) {
+            event(new TriggeredService('run.glassesGuide'));
+
+            return $response;
+        }
     }
 }

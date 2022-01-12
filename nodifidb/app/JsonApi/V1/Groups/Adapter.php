@@ -2,25 +2,29 @@
 
 namespace App\JsonApi\V1\Groups;
 
+use App\Events\Group\Created;
+use App\Events\Group\Deleted;
+use App\Events\Group\Updated;
 use App\JsonApi\V1\BaseAdapter;
-use App\Http\Helpers\JsonApi\Resources;
-use App\Models\Application\Group;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Auth;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'groups';
 
-    // note: groups CANNOT be created via api
-    // protected function creating(Group $group)
-    // {
-    //     $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
+    protected function created($record)
+    {
+        event(new Created($record));
+    }
 
-    //     $group->creator()->associate($user);
+    protected function updated($record)
+    {
+        event(new Updated($record));
+    }
 
-    //     $group->save();
-    // }
+    protected function deleted($record)
+    {
+        event(new Deleted($record));
+    }
 
     protected function users()
     {
@@ -45,5 +49,25 @@ class Adapter extends BaseAdapter
     protected function activeTheme()
     {
         return $this->belongsTo();
+    }
+
+    protected function organisation()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function children()
+    {
+        return $this->hasMany();
+    }
+
+    protected function parent()
+    {
+        return $this->belongsTo();
+    }
+
+    protected function eventLogs()
+    {
+        return $this->hasMany();
     }
 }

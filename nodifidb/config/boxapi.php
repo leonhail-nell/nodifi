@@ -69,6 +69,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Folder list limit
+    |--------------------------------------------------------------------------
+    |
+    | Set folder list limit
+    |
+    */
+
+    'folder_limit'        => env('BOX_FOLDER_ITEM_LIMIT', '2000'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Expiration Time for Access Token
     |--------------------------------------------------------------------------
     |
@@ -79,7 +90,7 @@ return [
     */
 
     'public_key_id'     => env('BOX_PUBLIC_KEY_ID'),
-    'private_key_file'  => base_path() . '/box_private_key.pem',
+    'private_key_file'  => base_path().'/box_private_key.pem',
     'passphrase'        => env('BOX_PASSPHRASE'),
 
 ];

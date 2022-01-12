@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Database\Seeder;
 use Database\Seeds\Tenant\Dev\Vj1\Seeders\GroupsTableSeeder;
 use Database\Seeds\Tenant\Dev\Vj1\Seeders\ThemesTableSeeder;
+use Illuminate\Database\Seeder;
 
 class Vj1DatabaseSeeder extends Seeder
 {

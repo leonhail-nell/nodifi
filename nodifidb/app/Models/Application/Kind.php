@@ -124,11 +124,13 @@ class Kind extends Model
         return $this->hasMany('\App\Models\Application\Part');
     }
 
-    public function parent() {
+    public function parent()
+    {
         return $this->belongsTo(Kind::class, 'parent_kind_id');
     }
 
-    public function children() {
+    public function children()
+    {
         return $this->hasMany(Kind::class, 'parent_kind_id');
     }
 
@@ -140,11 +142,11 @@ class Kind extends Model
     public static function resource($name, $id)
     {
         $prefix = Resources::getReferencePrefix($name);
-        $id = "$prefix-" . strval($id);
+        $id = "$prefix-".strval($id);
 
         return SELF::where([
             'id' => $id,
-            'resource' => $name
+            'resource' => $name,
         ])->first();
     }
 }

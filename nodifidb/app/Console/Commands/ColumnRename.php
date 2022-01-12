@@ -14,7 +14,7 @@ class ColumnRename extends Command
      *
      * @var string
      */
-     // TODO: Will we run migrations in all tenants?
+    // TODO: Will we run migrations in all tenants?
     protected $signature = 'column:rename
         {resource : the resource name}
         {from : column(s) to be renamed FROM - comma-delimited for multiple}
@@ -26,10 +26,10 @@ class ColumnRename extends Command
      *
      * @var string
      */
-    protected $description = "
+    protected $description = '
         1) Creates and runs a migration file to update the column(s) and the fields table
         2) Edits name in resource validator rules data file
-    ";
+    ';
 
     private $resource;
     private $origColumns = [];
@@ -85,9 +85,9 @@ class ColumnRename extends Command
 
         $this->info("\n Please run PHP ARTISAN TEST to check for issues.");
 
-        $this->info("\n" . Resources::getClass($this->resource, true) . " columns succesfully renamed. Please commit and push changes after checking for issues.");
+        $this->info("\n".Resources::getClass($this->resource, true).' columns succesfully renamed. Please commit and push changes after checking for issues.');
 
-        for($idx = 0; $idx < count($this->origColumns); $idx++) {
+        for ($idx = 0; $idx < count($this->origColumns); $idx++) {
             Console::info("[$tableName] {$this->origColumns[$idx]} => {$this->newColumns[$idx]}");
         }
     }
@@ -107,7 +107,8 @@ class ColumnRename extends Command
         }
     }
 
-    private function initalizeTenancy($tenant) {
+    private function initalizeTenancy($tenant)
+    {
         $tenant = tenancy()->find($tenant);
         tenancy()->initialize($tenant);
     }
@@ -117,9 +118,9 @@ class ColumnRename extends Command
         $path = 'database\\seeds\\data\\validators';
 
         $model = Resources::getClass($this->resource, true);
-        $fileName = $model . 'Validators';
+        $fileName = $model.'Validators';
 
-        $emptyAlertFn = function() use ($fileName) {
+        $emptyAlertFn = function () use ($fileName) {
             Console::info("Validator data file [$fileName] not found. Skipping file update.");
             Console::info("Naming convention is [#][validatorName].php. It searches the file that contains the name above.\n");
         };
@@ -132,9 +133,9 @@ class ColumnRename extends Command
         $path = 'database\\factories';
 
         $model = Resources::getClass($this->resource, true);
-        $fileName = $model . 'Factory';
+        $fileName = $model.'Factory';
 
-        $emptyAlertFn = function() use ($fileName) {
+        $emptyAlertFn = function () use ($fileName) {
             Console::info("Resource factory [$fileName] not found. Skipping file update.");
         };
 
@@ -143,11 +144,11 @@ class ColumnRename extends Command
 
     private function updateResourceModel($path = '')
     {
-        $path = "app\\Models";
+        $path = 'app\\Models';
 
         $model = Resources::getClass($this->resource, true);
 
-        $emptyAlertFn = function() use ($model) {
+        $emptyAlertFn = function () use ($model) {
             Console::info("Resource model [$model] not found. Skipping file update.");
         };
 
@@ -159,14 +160,16 @@ class ColumnRename extends Command
         $file = $this->getFile($filePath, $fileName);
 
         if (empty($file)) {
-            $emptyAlertFn(); return;
+            $emptyAlertFn();
+
+            return;
         }
 
         $filePath = base_path($file);
         $fileString = file_get_contents($filePath);
 
         // Edit the file. Update field references
-        for($idx = 0; $idx < count($this->origColumns); $idx++) {
+        for ($idx = 0; $idx < count($this->origColumns); $idx++) {
             $fileString = str_replace("'{$this->origColumns[$idx]}'", "'{$this->newColumns[$idx]}'", $fileString);
         }
 
@@ -186,12 +189,11 @@ class ColumnRename extends Command
         $files = scandir($path);
 
         // remove current and parent directories
-        $files = array_diff($files, array('.', '..'));
+        $files = array_diff($files, ['.', '..']);
 
         $nestedFile = null;
 
-        foreach($files as $file)
-        {
+        foreach ($files as $file) {
             $dir = "$filePath\\$file";
 
             if (is_dir(base_path($dir))) {

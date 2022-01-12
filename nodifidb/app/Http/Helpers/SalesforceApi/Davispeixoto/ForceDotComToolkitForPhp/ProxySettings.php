@@ -1,4 +1,6 @@
-<?php namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
+<?php
+
+namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
 /*
  * Copyright (c) 2007, salesforce.com, inc.
@@ -32,5 +34,3 @@ class ProxySettings
     public $login;
     public $password;
 }
-
-?>

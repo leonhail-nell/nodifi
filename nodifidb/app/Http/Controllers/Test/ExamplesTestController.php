@@ -2,21 +2,18 @@
 
 namespace App\Http\Controllers\Test;
 
-use App\Tenant;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Income;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
-use App\Models\Application\Business;
-use App\Models\Application\Address;
-use App\Models\Application\Income;
 
 class ExamplesTestController extends Controller
 {
-
     /**
-     * Basic examples for showing relationships
+     * Basic examples for showing relationships.
      *
      * @return Response
      */
@@ -45,7 +42,7 @@ class ExamplesTestController extends Controller
          *
          */
 
-        $person   = Person::find(1);
+        $person = Person::find(1);
         $business = Business::find(1);
 
         /***********************************************************
@@ -61,7 +58,7 @@ class ExamplesTestController extends Controller
         // Other methods of dealing with relationships
         // Populate new address, save and attach in one call
 
-        $address                = new Address;
+        $address = new Address;
         $address->street_number = 50;
 
         $person->addresses()->save($address, ['residential_situation_pvid' => 12]);
@@ -125,7 +122,7 @@ class ExamplesTestController extends Controller
 
         // Attaching a business to a loan, including the role ID
 
-        $loan     = Loan::find(1);
+        $loan = Loan::find(1);
         $business = Business::find(1);
 
         $loan->businesses()->attach($business, ['role_id' => 1]);
@@ -133,17 +130,15 @@ class ExamplesTestController extends Controller
         // Attaching a business to a another business, including the role ID
 
         $parent_business = Business::find(1);
-        $child_business  = Business::find(2);
+        $child_business = Business::find(2);
 
         $child_business->businesses()->attach($parent_business, ['role_id' => 1]);
 
         //Attaching a business to a person, including the role ID
 
         $business = Business::find(1);
-        $person   = Person::find(1);
+        $person = Person::find(1);
 
         $person->businesses()->attach($business, ['role_id' => 1]);
-
     }
-
 }

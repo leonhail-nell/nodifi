@@ -2,8 +2,8 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Models\Application\Purchase;
 use App\Http\Helpers\Tests\FactoryHelpers as Helper;
+use App\Models\Application\Purchase;
 use Faker\Generator as Faker;
 
 $factory->define(Purchase::class, function (Faker $faker) {
@@ -49,7 +49,7 @@ $factory->afterCreating(Purchase::class, function ($resource) {
     // belongsTo
     $resource->kind()->associate(Helper::getRandomRecords('kinds', [
         ['resource', 'purchases'],
-        ['parent_kind_id', '<>', null]
+        ['parent_kind_id', '<>', null],
     ]));
 
     // morphMany

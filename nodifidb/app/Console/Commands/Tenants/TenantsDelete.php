@@ -2,8 +2,9 @@
 
 namespace App\Console\Commands\Tenants;
 
-use Illuminate\Console\Command;
 use App\Http\Helpers\Console;
+use Illuminate\Console\Command;
+
 //use Tenancy;
 
 class TenantsDelete extends Command
@@ -39,123 +40,116 @@ class TenantsDelete extends Command
      */
     public function handle()
     {
-		$databaseOpt = $this->option('database');
-		$forceOpt = $this->option('force');
-		$tenantOpt = $this->option('tenants');
-		
-		try {
-			$tenant = \Tenancy::find($tenantOpt);
-		} catch (\Exception $e) {
-	    	Console::alert("Error: ".$e->getMessage());
-	    	die();
-		}
-		
-		if ($forceOpt) {
-			
-			$this->deleteTenant($tenant, $databaseOpt);
-			
-		} else {
-			
-			if (!$databaseOpt) {
-				$this->logWarning($tenant);
-			} else {
-				$this->logWarningWithDatabase($tenant);
-			}
-			
-	        if ($this->confirm('Do you wish to continue?')) {
-				
-				$this->deleteTenant($tenant, $databaseOpt);
-			}
+        $databaseOpt = $this->option('database');
+        $forceOpt = $this->option('force');
+        $tenantOpt = $this->option('tenants');
 
-		}
-		 
-    }
-    private function deleteTenant($tenant, $databaseOpt) {
-	    
-    	$tenant->delete();
-		
-        Console::success("Successfully deleted tenant.");
-		
-		if ($databaseOpt) {
-			$this->dropDatabase($tenant->getDatabaseName());
-		}
-    }
-    private function dropDatabase($db) {
-	    
-	    // Fetch the defined database name
-	    
-	    $db_type = \Config::get('database.default');
-	    $connection = \Config::get('database.connections.'.$db_type);
-	    
-	    //dd($connection);
+        try {
+            $tenant = \Tenancy::find($tenantOpt);
+        } catch (\Exception $e) {
+            Console::alert('Error: '.$e->getMessage());
+            die();
+        }
 
-	    $host = $connection['host'];
-	    $username = $connection['username'];
-	    $password = $connection['password'];
-	    
-	    try {
-		    
+        if ($forceOpt) {
+            $this->deleteTenant($tenant, $databaseOpt);
+        } else {
+            if (! $databaseOpt) {
+                $this->logWarning($tenant);
+            } else {
+                $this->logWarningWithDatabase($tenant);
+            }
+
+            if ($this->confirm('Do you wish to continue?')) {
+                $this->deleteTenant($tenant, $databaseOpt);
+            }
+        }
+    }
+
+    private function deleteTenant($tenant, $databaseOpt)
+    {
+        $tenant->delete();
+
+        Console::success('Successfully deleted tenant.');
+
+        if ($databaseOpt) {
+            $this->dropDatabase($tenant->getDatabaseName());
+        }
+    }
+
+    private function dropDatabase($db)
+    {
+
+        // Fetch the defined database name
+
+        $db_type = \Config::get('database.default');
+        $connection = \Config::get('database.connections.'.$db_type);
+
+        //dd($connection);
+
+        $host = $connection['host'];
+        $username = $connection['username'];
+        $password = $connection['password'];
+
+        try {
+
             // Create connection
-            
+
             $conn = new \mysqli($host, $username, $password);
-            
+
             // Check connection
-            
+
             if ($conn->connect_error) {
-	    		Console::alert("Database connection failed: " . $conn->connect_error);
+                Console::alert('Database connection failed: '.$conn->connect_error);
                 die();
-            } 
-            
+            }
+
             // Drop database
-            
+
             $sql = "DROP DATABASE `$db`";
-            if ($conn->query($sql) === TRUE) {
+            if ($conn->query($sql) === true) {
                 Console::success("Successfully dropped database $db.");
             } else {
-                Console::alert("Error dropping database: " . $conn->error);
+                Console::alert('Error dropping database: '.$conn->error);
             }
             $conn->close();
-            
-        } catch(\Exception $e){
-	        
+        } catch (\Exception $e) {
             $this->info('');
             Console::alert("Error dropping database: $db");
             Console::alert($e->getMessage());
         }
+    }
 
-	    
-    } 
-    private function logWarning($tenant) {
-	    
-	    $this->warn('');
-	    $this->warn('WARNING! - you are about to delete a tenant. This can not be undone.');
-	    $this->warn('');
-	    Console::alert('This tenant WILL be deleted');
-	    $this->line('id: '.$tenant->id);
-	    foreach($tenant->domains as $domain) {
-	    	$this->line('domain: '.$domain);
-	    }
-	    Console::success("This tenant database WILL NOT be deleted (note: use --database to also delete the database):");
-	    $this->line($tenant->getDatabaseName());
-	    
+    private function logWarning($tenant)
+    {
+        $this->warn('');
+        $this->warn('WARNING! - you are about to delete a tenant. This can not be undone.');
+        $this->warn('');
+        Console::alert('This tenant WILL be deleted');
+        $this->line('id: '.$tenant->id);
+        foreach ($tenant->domains as $domain) {
+            $this->line('domain: '.$domain);
+        }
+        Console::success('This tenant database WILL NOT be deleted (note: use --database to also delete the database):');
+        $this->line($tenant->getDatabaseName());
     }
-    
-    private function logWarningWithDatabase($tenant) {
-	    
-	    $this->warn('');
-	    $this->warn('WARNING! - you are about to delete a tenant. This can not be undone.');
-	    $this->warn('');
-	    Console::alert('This tenant WILL be deleted');
-	    $this->line('id: '.$tenant->id);
-	    foreach($tenant->domains as $domain) {
-	    	$this->line('domain: '.$domain);
-	    }
-	    Console::alert("This tenant database WILL be deleted");
-	    $this->line($tenant->getDatabaseName());
-	    
+
+    private function logWarningWithDatabase($tenant)
+    {
+        $this->warn('');
+        $this->warn('WARNING! - you are about to delete a tenant. This can not be undone.');
+        $this->warn('');
+        Console::alert('This tenant WILL be deleted');
+        $this->line('id: '.$tenant->id);
+        foreach ($tenant->domains as $domain) {
+            $this->line('domain: '.$domain);
+        }
+        Console::alert('This tenant database WILL be deleted');
+        $this->line($tenant->getDatabaseName());
     }
-    private function logErrorNoDatabase() {
-	    
-		Console::alert('Error: Database not found for tenant. Expecting database. Manual inspection required.');
+
+    private function logErrorNoDatabase()
+    {
+        Console::alert('Error: Database not found for tenant. Expecting database. Manual inspection required.');
     }
 }

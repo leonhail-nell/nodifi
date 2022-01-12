@@ -2,33 +2,33 @@
 
 namespace App\Nodifi;
 
+use App\Http\Helpers\Tests\CommonHelpers;
 use Exception;
 use Illuminate\Support\Str;
-use App\Http\Helpers\Tests\CommonHelpers;
 
 abstract class Service
 {
-	private const SERVICES_CLASS_PATH = '\App\Nodifi\Services\\';
-	private const SERVICES_FILE_PATH_LINUX = '/app/Nodifi/Services/';
+    private const SERVICES_CLASS_PATH = '\App\Nodifi\Services\\';
+    private const SERVICES_FILE_PATH_LINUX = '/app/Nodifi/Services/';
 
     /**
-     * @type  \Illuminate\Http\Request
+     * @var  \Illuminate\Http\Request
      *
      * * Gets set in NodifiServices middleware
      */
-    static $request;
+    public static $request;
 
     /**
-     * @type String
+     * @var string
      *
      * * Gets set in NodifiServicesController
      */
-    static $routeName;
+    public static $routeName;
 
     private const PARAM_PREFIX = 'run-';
 
     /**
-     * @type Mixed
+     * @var mixed
      * @required in __construct
      *
      * * Data needed for the service
@@ -36,19 +36,19 @@ abstract class Service
     private $data;
 
     /**
-     * @type Boolean
+     * @var bool
      * @required
      * @default true. Is set to false in NodifiServicesController which controls all route services
      */
     private $isQueryService;
     /**
-     * @type String
+     * @var string
      * @required if your service is Query-based. This is what your Query Service will look for in the query params.
      */
     protected $name = null;
 
     /**
-     * @type Array
+     * @var array
      * @default QUERY Services can only be run on create & update methods, overwrite if otherwise.
      *
      * @values = create, read, update, delete, index
@@ -63,51 +63,61 @@ abstract class Service
     ];
 
     public $responseData = [
-        'message' => 'Successful Service call.'
+        'message' => 'Successful Service call.',
     ];
 
     public $responseStatus = 200;
 
-    public function __construct($data, $isQueryService = true) {
-
+    public function __construct($data, $isQueryService = true)
+    {
         $this->data = $data;
         $this->isQueryService = $isQueryService;
     }
 
-    static function list() {
-
+    public static function list()
+    {
         $delimeter = CommonHelpers::isWindows() ? '\\' : '/';
-		$path = CommonHelpers::isWindows() ? SELF::SERVICES_CLASS_PATH : SELF::SERVICES_FILE_PATH_LINUX;
+        $path = CommonHelpers::isWindows() ? SELF::SERVICES_CLASS_PATH : SELF::SERVICES_FILE_PATH_LINUX;
 
-        $classFiles = glob(base_path() . $path . '*');
+        $classFiles = glob(base_path().$path.'*');
 
-        $classes = array_map(function($file) use ($delimeter) {
-
-            $class = SELF::SERVICES_CLASS_PATH . Str::before(Str::afterLast($file, $delimeter), '.php');
+        $classes = array_map(function ($file) use ($delimeter) {
+            $class = SELF::SERVICES_CLASS_PATH.Str::before(Str::afterLast($file, $delimeter), '.php');
 
             return new $class([]);
-
         }, $classFiles);
 
         return $classes;
     }
 
     // * get your service data through this function
-    protected function data() {
+    protected function data()
+    {
         return $this->data;
     }
 
-    public function name() {
+    protected function meta()
+    {
+        $body = request()->input();
+        if (isset($body['meta']['service']['data'])) {
+            return $body['meta']['service']['data'];
+        }
+    }
 
-        if ( !isset($this->name) ) throw new Exception("Service Name not set in your Service Class.");
+    public function name()
+    {
+        if (! isset($this->name)) {
+            throw new Exception('Service Name not set in your Service Class.');
+        }
 
-        return $this->isQueryService() ? self::PARAM_PREFIX . $this->name : $this->name;
+        return $this->isQueryService() ? self::PARAM_PREFIX.$this->name : $this->name;
     }
 
     // * Gets the query param's value. Not found will return -> null
-    protected function paramValue() {
+    protected function paramValue()
+    {
 
-        /**
+        /*
          * * e.g.
          *
          *
@@ -140,26 +150,29 @@ abstract class Service
         return $this->queryParams()[$this->name()] ?? null;
     }
 
-    protected function queryParams() {
+    protected function queryParams()
+    {
         return self::$request->query();
     }
 
-    public function isQueryService() {
+    public function isQueryService()
+    {
         return $this->isQueryService;
     }
 
-    public function isMethodForbidden() {
-        return !in_array(strtolower(self::$request->route()->getActionMethod()), $this->allowedActions);
+    public function isMethodForbidden()
+    {
+        return ! in_array(strtolower(self::$request->route()->getActionMethod()), $this->allowedActions);
     }
 
-    private function cantRunQueryService() {
+    private function cantRunQueryService()
+    {
 
         // * DOES NOT run service if it is a Query Service and doesn't have the Service's Query Param i.e. $this->paramName
         $inQueryParams = array_key_exists($this->name(), $this->queryParams());
 
         if ($inQueryParams && $this->isMethodForbidden()) {
-
-            foreach($this->allowedActions as $action) {
+            foreach ($this->allowedActions as $action) {
                 $allowedHttpMethods[] = self::ACTION_METHODS_ALIAS[$action];
             }
 
@@ -171,18 +184,22 @@ abstract class Service
         return $inQueryParams == false;
     }
 
-    private function cantRunRouteService() {
+    private function cantRunRouteService()
+    {
         return $this->name() != self::$routeName;
     }
 
-    public function cannotRun() {
+    public function cannotRun()
+    {
         return $this->isQueryService() ? $this->cantRunQueryService() : $this->cantRunRouteService();
     }
 
     // * This is what the service instance uses to run your service logic.
-    public function run() {
-
-        if ( $this->cannotRun() ) return false;
+    public function run()
+    {
+        if ($this->cannotRun()) {
+            return false;
+        }
 
         $this->runService();
 
@@ -192,9 +209,9 @@ abstract class Service
     /**
      * @param Array<Service>
      */
-    static function runMany(Array $services) {
-
-        foreach($services as $service) {
+    public static function runMany(array $services)
+    {
+        foreach ($services as $service) {
             $service->run();
         }
     }
@@ -202,5 +219,5 @@ abstract class Service
     /**
      * @required in your service implementation. This is where your service logic will be located in.
      */
-	abstract protected function runService();
+    abstract protected function runService();
 }

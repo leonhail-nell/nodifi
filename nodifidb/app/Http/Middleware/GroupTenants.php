@@ -2,13 +2,10 @@
 
 namespace App\Http\Middleware;
 
-use App\Http\Helpers\Response\Format\JsonApi\Response;
-use App\Models\Application\Group;
 use Closure;
 
 class GroupTenants
 {
-
     /**
      * Handle an incoming request.
      *
@@ -20,6 +17,4 @@ class GroupTenants
     {
         return $next($request);
     }
-
-
 }

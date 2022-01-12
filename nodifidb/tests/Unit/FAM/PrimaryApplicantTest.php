@@ -2,20 +2,20 @@
 
 namespace Tests\Unit\FAM;
 
-use Tests\TenancyTestCase;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\FactoryHelpers;
+use Tests\TenancyTestCase;
 
 class PrimaryApplicantTest extends TenancyTestCase
 {
     // See other Variables in Parent Class
 
-	/**
+    /**
      * Can be set to refresh / delete
      * null - recreates database. basically cleans it up
      * retain - retains data
-     * delete - deletes tenant and database
+     * delete - deletes tenant and database.
      */
     protected $databaseSetting = null;
     // Sometimes there's an issue where there are too many db connections,
@@ -27,14 +27,18 @@ class PrimaryApplicantTest extends TenancyTestCase
     protected $debug = false;
 
     // This runs every for testFunction
-    public function setUp(): void {
+    public function setUp(): void
+    {
         parent::setUp();
     }
 
     // Add any one time initializations here
-    protected function init() {}
+    protected function init()
+    {
+    }
 
-    public function testStart() {
+    public function testStart()
+    {
         $this->start();
     }
 
@@ -50,10 +54,9 @@ class PrimaryApplicantTest extends TenancyTestCase
         $priority = 1;
         $primaryApplicant = null;
 
-        foreach($people as $person)
-        {
+        foreach ($people as $person) {
             $person->parentParts()->save(FactoryHelpers::makePart('parent', 'businesses', [
-                'priority' => $priority
+                'priority' => $priority,
             ]));
 
             $part = $person->parentParts()->first();
@@ -61,13 +64,12 @@ class PrimaryApplicantTest extends TenancyTestCase
             $part->kind()->associate($applicantKind);
             $part->save();
 
-
             if ($priority++ == 1) {
                 $primaryApplicant = $person;
-                Console::info("Debug Data:", $this->debug);
-                Console::log("PrimaryApplicant User ID: " . $primaryApplicant->id, $this->debug);
-                Console::log("Part ID: " . $part->id, $this->debug);
-            };
+                Console::info('Debug Data:', $this->debug);
+                Console::log('PrimaryApplicant User ID: '.$primaryApplicant->id, $this->debug);
+                Console::log('Part ID: '.$part->id, $this->debug);
+            }
 
             $application->people()->save($person);
         }
@@ -80,7 +82,8 @@ class PrimaryApplicantTest extends TenancyTestCase
 
     // ************************************************************
 
-    public function testEnd() {
+    public function testEnd()
+    {
         $this->end();
     }
 }

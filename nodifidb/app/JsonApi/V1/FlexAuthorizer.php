@@ -2,11 +2,9 @@
 
 namespace App\JsonApi\V1;
 
-use App\JsonApi\V1\BaseAuthorizer;
-
 /**
  * note:
- * * Fam resources almost have the same processes. They extend this class
+ * * Fam resources almost have the same processes. They extend this class.
  */
 class FlexAuthorizer extends BaseAuthorizer
 {

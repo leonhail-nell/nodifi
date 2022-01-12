@@ -3,59 +3,31 @@
 namespace App\JsonApi\V1\Applications;
 
 use App\Events\Application\Created;
+use App\Events\Application\Updated;
 use App\JsonApi\V1\BaseAdapter;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\Services\AppTemplateService;
-use Illuminate\Support\Facades\Auth;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 
 class Adapter extends BaseAdapter
 {
     protected $resourceType = 'applications';
 
-    protected function creating($application, ResourceObject $resource)
-    {
-        $this->attachCreator($application);
-    }
-
     protected function created(Application $application)
     {
-        $this->attachUser($application);
         $appTemplateService = new AppTemplateService($application);
         $appTemplateService->run();
 
-        event(new Created($application, $application->createdEvent(), []));
+        event(new Created($application, []));
     }
 
-    // We will not use template generation for update for now
     protected function updated(Application $application)
     {
-        // $appTemplateService = new AppTemplateService($application);
-        // $appTemplateService->run();
-    }
-
-    private function attachCreator($application)
-    {
-        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user(); // phpunit tests omi
-
-        if ($user) {
-        	$application->creator()->associate($user);
-        }
-    }
-
-    private function attachUser($application)
-    {
-        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
-
-        if ($user) {
-        	$application->users()->save($user);
-        }
+        event(new Updated($application));
     }
 
     // Relationships --------------------------------------------------------------
 
-    protected function creator()
+    protected function owner()
     {
         //return $this->belongsTo('user');
         return $this->belongsTo();
@@ -187,6 +159,36 @@ class Adapter extends BaseAdapter
     }
 
     protected function fileNotes()
+    {
+        return $this->hasMany();
+    }
+
+    protected function auxPeople()
+    {
+        return $this->hasMany();
+    }
+
+    protected function auxIncomes()
+    {
+        return $this->hasMany();
+    }
+
+    protected function auxLoans()
+    {
+        return $this->hasMany();
+    }
+
+    protected function commitments()
+    {
+        return $this->hasMany();
+    }
+
+    protected function eventLogs()
+    {
+        return $this->hasMany();
+    }
+
+    protected function lenderSubs()
     {
         return $this->hasMany();
     }

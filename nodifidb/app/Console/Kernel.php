@@ -2,10 +2,9 @@
 
 namespace App\Console;
 
+use App\Http\Controllers\FileExpireController;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-
-use App\Jobs\MoveExpireBidFiles;
 
 class Kernel extends ConsoleKernel
 {
@@ -28,7 +27,9 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')
         //          ->hourly();
-        $schedule->job(new MoveExpireBidFiles)->everyFifteenMinutes();
+        $schedule->call(function () {
+            FileExpireController::moveExpireFiles();
+        })->everyFifteenMinutes();
     }
 
     /**

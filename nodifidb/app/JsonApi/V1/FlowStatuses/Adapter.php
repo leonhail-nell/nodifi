@@ -2,35 +2,33 @@
 
 namespace App\JsonApi\V1\FlowStatuses;
 
-use App\Events\FlowStatus\Created;
 use App\Events\FlowStatus\Completed;
-use App\Http\Helpers\JsonApi\Resources;
-use App\JsonApi\V1\BaseAdapter;
-use App\Models\Flex\FlowStatus;
-use App\Models\Application\Event;
-use App\Models\Application\Eventlog;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
+use App\Events\FlowStatus\Created;
+use App\JsonApi\V1\FamAdapter;
+use Illuminate\Http\Request;
 
-
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'flow-statuses';
     protected $creatingWithApplication;
     protected $updatingWithApplication;
 
-    protected function application() {
+    protected function application()
+    {
         return $this->belongsTo();
     }
 
-    protected function flow() {
+    protected function flow()
+    {
         return $this->belongsTo();
     }
 
-    protected function stepStatuses() {
+    protected function stepStatuses()
+    {
         return $this->hasMany();
     }
 
-    protected function created(FlowStatus $flowStatus)
+    protected function created($flowStatus)
     {
         if (is_null($flowStatus->highest_step)) {
             $flowStatus->highest_step = $flowStatus->current_step;
@@ -38,22 +36,42 @@ class Adapter extends BaseAdapter
         }
 
         if ($flowStatus->completed == 1) {
-            event(new Completed($flowStatus, $flowStatus->completedEvent()));
-        }else{
+            parent::created($flowStatus); // trigger FamUpdated
+            $data = [
+                'eventName' => $flowStatus->completedEvent(),
+                'ip'        => request()->server('REMOTE_ADDR'),
+            ];
+            event(new Completed($flowStatus, $data));
+        } else {
             event(new Created($flowStatus, $flowStatus->createdEvent()));
         }
-
     }
 
-    protected function updated(FlowStatus $flowStatus)
+    protected function updated($flowStatus)
     {
         if ($flowStatus->current_step > $flowStatus->highest_step) {
             $flowStatus->highest_step = $flowStatus->current_step;
             $flowStatus->save();
         }
 
+        if (request()->has('source')) {
+            $source = request()->query('source');
+            $flow = $flowStatus->flow;
+
+            if (in_array($source, $flow::SOURCE_NAMES)) {
+                $flow->source_name = $source;
+            } else {
+                abort(400, "Source '$source' name not found. It m not yet set in the Flow model");
+            }
+        }
+
         if ($flowStatus->completed == 1) {
-            event(new Completed($flowStatus, $flowStatus->completedEvent()));
+            parent::updated($flowStatus); // trigger FamUpdated
+            $data = [
+                'eventName' => $flowStatus->completedEvent(),
+                'ip'        => request()->server('REMOTE_ADDR'),
+            ];
+            event(new Completed($flowStatus, $data));
         }
         //JOY: commenting this as old logic in getting the last step of the flow to trigger the event
         /*$application = $flowstatus->application;

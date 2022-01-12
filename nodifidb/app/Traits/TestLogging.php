@@ -30,10 +30,10 @@ trait TestLogging
         $this->require('description');
 
         $this->require('scenario');
-        Console::h2("SCENARIO " . SELF::$scenarioCount++ .": $this->scenario", $this->show);
+        Console::h2('SCENARIO '.SELF::$scenarioCount++.": $this->scenario", $this->show);
 
         $this->require('result');
-        Console::assertion("Result", boolval($this->result), $this->show);
+        Console::assertion('Result', boolval($this->result), $this->show);
 
         $this->require('expected');
         Console::log("Expected: {$this->expected}", $this->show);
@@ -43,37 +43,42 @@ trait TestLogging
         Console::log("--------------------------------------------------------------------------------\n", $this->show);
 
         $this->require('debug');
-        Console::info("DEBUG DATA: -----------------------------------------------------", $this->show);
+        Console::info('DEBUG DATA: -----------------------------------------------------', $this->show);
         $this->logFormattedData($this->debug);
-        Console::info("-----------------------------------------------------------------", $this->show);
+        Console::info('-----------------------------------------------------------------', $this->show);
 
-        Console::log("", $this->show);
+        Console::log('', $this->show);
     }
 
     /**
-     * FUNCTIONS FOR EACH TEST SCENARIO -----------------------------------------------
+     * FUNCTIONS FOR EACH TEST SCENARIO -----------------------------------------------.
      */
-
-    public function scenario($data = null) {
+    public function scenario($data = null)
+    {
         return $this->getOrSet('scenario', $data);
     }
 
-    public function debug($data = null) {
+    public function debug($data = null)
+    {
         return $this->getOrSet('debug', $data);
     }
 
-    public function expected($data = null) {
+    public function expected($data = null)
+    {
         return $this->getOrSet('expected', $data);
     }
 
-    public function actual($data = null) {
+    public function actual($data = null)
+    {
         return $this->getOrSet('actual', $data);
     }
 
-    public function result($data = null) {
+    public function result($data = null)
+    {
         // must be boolean
-        if (!is_null($data) && !is_bool($data)) {
-            Console::alert("Result value MUST be boolean (true or false). Value passed => $data. Please check code."); die();
+        if (! is_null($data) && ! is_bool($data)) {
+            Console::alert("Result value MUST be boolean (true or false). Value passed => $data. Please check code.");
+            die();
         }
 
         return $this->getOrSet('result', $data);
@@ -81,8 +86,11 @@ trait TestLogging
 
     // ---------------------------------------------------
 
-    private function require($name) {
-        if (!is_bool($this->$name) && empty($this->$name)) { Console::alert("$name not set. Please add the said data for test clarity. Thank you."); }
+    private function require($name)
+    {
+        if (! is_bool($this->$name) && empty($this->$name)) {
+            Console::alert("$name not set. Please add the said data for test clarity. Thank you.");
+        }
     }
 
     private function getOrSet($name, $data)
@@ -92,7 +100,8 @@ trait TestLogging
         return $value;
     }
 
-    private function _get($name) {
+    private function _get($name)
+    {
         return $this->$name;
     }
 
@@ -100,13 +109,11 @@ trait TestLogging
     {
         $this->$name = $data;
 
-        return null;
     }
 
     private function logFormattedData($data)
     {
-        foreach($data as $name => $value)
-        {
+        foreach ($data as $name => $value) {
             $name = str_replace('_', ' ', ucwords($name, '_'));
             $value = is_array($value) ? json_encode($value, JSON_PRETTY_PRINT) : $value;
 

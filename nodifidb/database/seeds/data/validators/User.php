@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Helpers\JsonApi\Resources;
-
 $resource = 'users';
 
-return array(
+return [
     [
         'id' => '1',
         'resource' => $resource,
@@ -65,4 +63,48 @@ return array(
             'validation' => 'passwordIsRequired',
         ],
     ],
-);
+    [
+        'id' => '6',
+        'resource' => $resource,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserStrictRules',
+        'data' => [
+            'validation' => 'orgIsRequiredIfB2B',
+        ],
+    ],
+    [
+        'id' => '7',
+        'resource' => $resource,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserStrictRules',
+        'data' => [
+            'validation' => 'validateGroupAndOrgRelationship',
+        ],
+    ],
+    [
+        'id' => '8',
+        'resource' => $resource,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserStrictRules',
+        'data' => [
+            'validation' => 'validateGroupsToOrgGroups',
+        ],
+    ],
+    [
+        'id' => '9',
+        'resource' => $resource,
+        'active' => 0, // ! No longer applies as of FLEX1-6441
+        'strict' => 1,
+        'level' => 'record',
+        'validator' => 'UserStrictRules',
+        'data' => [
+            'validation' => 'cannotUpdateWithActiveGroup',
+        ],
+    ],
+];

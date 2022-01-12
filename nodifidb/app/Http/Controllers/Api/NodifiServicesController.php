@@ -20,17 +20,23 @@ class NodifiServicesController extends Controller
         'InviteApplicantService',
         'SalesforceLeadToLeadService',
         'SalesforceLeadToCaseService',
+        'AppCloneService',
+        'MakeFileService',
+        'CalculateService',
+        'SalesforceAccountProvisionService',
+        'LenderSubmitService',
     ];
 
     public function run(Request $request, $serviceName)
     {
         Service::$routeName = $serviceName;
 
-        foreach(self::ROUTE_SERVICES as $serviceClass)
-        {
-            $serviceClass = self::SERVICES_PATH . $serviceClass;
+        foreach (self::ROUTE_SERVICES as $serviceClass) {
+            $serviceClass = self::SERVICES_PATH.$serviceClass;
 
-            if ( !class_exists($serviceClass) ) throw new Exception("$serviceClass does not exist.");
+            if (! class_exists($serviceClass)) {
+                throw new Exception("$serviceClass does not exist.");
+            }
 
             $data = $request->input();
             $service = new $serviceClass($data, false);

@@ -2,18 +2,14 @@
 
 namespace App\JsonApi\V1;
 
+use App\Http\Helpers\JsonApi\AdapterHelpers as Helper;
+use App\Http\Helpers\JsonApi\Filters\AuthFilter;
+use App\Http\Helpers\JsonApi\Filters\ComplexFilter;
+use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
-use App\Http\Helpers\JsonApi\AdapterHelpers as Helper;
-use App\Http\Helpers\JsonApi\Filter;
-use App\Http\Helpers\JsonApi\Resources;
-use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
-
-use App\JsonApi\V1\HasMany;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str;
 
 class BaseAdapter extends AbstractAdapter
 {
@@ -61,94 +57,16 @@ class BaseAdapter extends AbstractAdapter
      */
     protected function filter($query, Collection $filters)
     {
-        $this->filterFamResource($query);
-
-        Resources::filterToLevel($this->resourceType, $query);
-
-        (new Filter($this->resourceType, $query, $filters))->run();
+        $this->authFilter($query);
+        (new ComplexFilter($this->resourceType, $query, $filters))->run();
 
         Helper::filterFields($this->resourceType, $query, $filters);
         Helper::filterRelationships($this->resourceType, $query, $filters);
     }
 
-    protected function filterFamResource($query)
+    protected function authFilter($query)
     {
-        $authUser = Auth::user();
-
-        $related = Resources::getRelated($this->resourceType);
-
-        if (in_array('application', array_keys($related)))
-        {
-            /**
-             * note:
-             * * if user can read all records of a resource, do not filter out
-             */
-            if ($authUser && $authUser->canRead('all', $this->resourceType)) return;
-
-            $ids = [-1];
-
-            /**
-             * note:
-             * * If Base (role) has permission to access guest resources
-             * * THEN Include guest apps
-             */
-            if (Resources::hasBasePermissions('read', $this->resourceType, 'guest')) {
-
-                $guids = getMiddlewareData('GuestAppValidation');
-                $ids = Resources::getClass('applications')::guestApps()->whereIn('guid', $guids)->pluck('id')->toArray();
-            }
-
-            /**
-             * note:
-             * * If authenticated user can access own, also get own apps
-             */
-            if ($authUser && $authUser->canRead('own', $this->resourceType)) {
-                $ids = array_merge($ids, $authUser->applications()->pluck('id')->toArray());
-            }
-
-            $query->whereIn('application_id', $ids);
-        }
-    }
-
-    /**
-     * note:
-     *
-     * todo:
-     * * Update and test application process of other FAM resources with these two hooks.
-     * * 1) Remove process in JsonApiController
-     * * 2) Add private $creatingWithApplication and private $updatingWithApplication variables to each of the FAM Resource adapters
-     */
-    protected function creating($record, ResourceObject $resource)
-    {
-        if (property_exists($this, 'creatingWithApplication')) {
-            $this->checkApplicationRelationship($record, 'create');
-        }
-    }
-
-    protected function updating($record, ResourceObject $resource)
-    {
-        if (property_exists($this, 'updatingWithApplication')) {
-            $this->checkApplicationRelationship($record, 'update');
-        }
-    }
-
-    protected function checkApplicationRelationship($record, $action, $relationship = 'application')
-    {
-        $application = $record->application;
-
-        if (is_null($application)) {
-            abort(400, "Cannot $action resource without an application.");
-        }
-
-        $application = Resources::getClass('applications')::find($application->id);
-
-        if ( !$application->accessible($action) )
-        {
-            $id = $relationship == 'application' ? $application->id : $record->id;
-            $type = Str::plural($relationship);
-
-            abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: $type, id: $id).");
-        }
+        return (new AuthFilter($this->resourceType, $query))->run();
     }
 
     /**
@@ -165,7 +83,7 @@ class BaseAdapter extends AbstractAdapter
      */
     protected function guessRelation()
     {
-        list($one, $two, $caller) = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 3);
+        [$one, $two, $caller] = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 3);
 
         return $this->modelRelationForField($caller['function']);
     }

@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
 
     'resource' => 'quote-settings',
 
@@ -55,4 +55,6 @@ return array(
     ['id' => '49', 'active' => 1, 'name' => 'credit_score_range'],
     ['id' => '50', 'active' => 1, 'name' => 'payment_terms'],
     ['id' => '51', 'active' => 1, 'name' => 'customer_discount_rate'],
-);
+    ['id' => '52', 'active' => 1, 'name' => 'guid'],
+    ['id' => '53', 'active' => 1, 'name' => 'template'],
+];

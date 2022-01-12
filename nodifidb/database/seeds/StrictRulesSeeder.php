@@ -1,16 +1,14 @@
 <?php
 
-use Illuminate\Database\Seeder;
-
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\Tests\CommonHelpers;
-use App\Models\Application\ValidationRule;
+use Illuminate\Database\Seeder;
 
 class StrictRulesSeeder extends Seeder
 {
-	CONST DATA_PATH_WINDOWS = 'Database\Seeds\Data\ValidationRules';
-    CONST DATA_PATH_LINUX 	= 'database/seeds/data/validationRules';
+    const DATA_PATH_WINDOWS = 'Database\Seeds\Data\ValidationRules';
+    const DATA_PATH_LINUX = 'database/seeds/data/validationRules';
 
     /**
      * Run the database seeds.
@@ -28,13 +26,13 @@ class StrictRulesSeeder extends Seeder
         }
     }
 
-    private function populate(Array &$container): void {
+    private function populate(array &$container): void
+    {
+        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
 
-		$path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 
-        $fullPath = base_path()."/".$path; // absolute path is important so we can run this from processes initated from the browser
-
-        foreach (glob($fullPath."/*") as $filename) {
+        foreach (glob($fullPath.'/*') as $filename) {
             $container[] = require $filename;
         }
     }
@@ -49,27 +47,27 @@ class StrictRulesSeeder extends Seeder
 
         $id = 1;
 
-        foreach($rules as $field => $rule)
-        {
+        foreach ($rules as $field => $rule) {
             $fieldId = $this->getFieldRecordId($resourceType, $field);
             $fieldRules = explode('|', $rule);
 
-            foreach($fieldRules as $fieldRule)
-            {
+            foreach ($fieldRules as $fieldRule) {
                 $ruleName = explode(':', $fieldRule)[0];
 
                 $blacklist = ['nullable'];
-                if (in_array($ruleName, $blacklist)) continue;
+                if (in_array($ruleName, $blacklist)) {
+                    continue;
+                }
 
                 $output[] = [
-                    "id" => "$id\",//",
-                    'resource' => "\$resource\",//",
-                    'strict' => "1\",//",
-                    'level' => "field\",//",
-                    "field_id" => $fieldId . "\", // $field", // 'being_sold_traded'
-                    'validator' => "Laravel\",//",
+                    'id' => "$id\",//",
+                    'resource' => '$resource",//',
+                    'strict' => '1",//',
+                    'level' => 'field",//',
+                    'field_id' => $fieldId."\", // $field", // 'being_sold_traded'
+                    'validator' => 'Laravel",//',
                     'data' => [
-                        "rule" => $fieldRule,
+                        'rule' => $fieldRule,
                     ],
                 ];
 
@@ -90,7 +88,8 @@ class StrictRulesSeeder extends Seeder
         ])->first();
 
         if (is_null($record)) {
-            Console::alert("Table [$resource] - Field [$field] does not exist in Fields Table"); die();
+            Console::alert("Table [$resource] - Field [$field] does not exist in Fields Table");
+            die();
         }
 
         return $record->id;

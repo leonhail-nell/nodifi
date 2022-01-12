@@ -3,7 +3,11 @@
         "type": "applications",
         "id": "1",
         "attributes": {
-            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d"
+            "guid": "e89082c4-6297-4f49-ae14-dd8b2b61aa5d",
+            "clone": 0,
+            "meta-data": null,
+            "tnf": null,
+            "archived-at": null
         },
         "relationships": {
             "addresses": {
@@ -70,6 +74,15 @@
                 "data": {
                     "type": "calculations",
                     "id": "1"
+                }
+            },
+            "event-logs": {
+                "meta": {
+                    "data-excluded": 1
+                },
+                "links": {
+                    "self": "http://tenant.domain/api/v1/applications/1/relationships/event-logs",
+                    "related": "http://tenant.domain/api/v1/applications/1/event-logs"
                 }
             },
             "expenses": {
@@ -180,7 +193,7 @@
                     }
                 ]
             },
-            "creator": {
+            "owner": {
                 "data": {
                     "type": "users",
                     "id": "1"
@@ -212,6 +225,30 @@
                     "type": "subs",
                     "id": "1"
                 }
+            },
+            "aux-people": {
+                "data": [
+                    {
+                        "type": "aux-plenti-people",
+                        "id": "1"
+                    }
+                ]
+            },
+            "aux-incomes": {
+                "data": [
+                    {
+                        "type": "aux-plenti-incomes",
+                        "id": "1"
+                    }
+                ]
+            },
+            "aux-loans": {
+                "data": [
+                    {
+                        "type": "aux-plenti-loans",
+                        "id": "1"
+                    }
+                ]
             }
         }
     }

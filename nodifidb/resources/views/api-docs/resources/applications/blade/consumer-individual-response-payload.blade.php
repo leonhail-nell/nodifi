@@ -32,6 +32,9 @@
             "calculation": {
                 "data": null
             },
+            "event-logs": {
+                "data": null
+            },
             "expenses": {
                 "data": []
             },
@@ -76,7 +79,7 @@
             "sub": {
                 "data": null
             },
-            "creator": {
+            "owner": {
                 "data": {
                     "type": "users",
                     "id": "1"

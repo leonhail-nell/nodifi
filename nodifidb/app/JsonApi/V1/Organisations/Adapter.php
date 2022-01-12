@@ -13,13 +13,8 @@ class Adapter extends BaseAdapter
         return $this->hasMany();
     }
 
-    protected function users()
+    protected function groups()
     {
         return $this->hasMany();
-    }
-
-    protected function userSetting()
-    {
-        return $this->hasOne();
     }
 }

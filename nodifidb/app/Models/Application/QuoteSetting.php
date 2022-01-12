@@ -2,8 +2,11 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+use Webpatser\Uuid\Uuid;
 
 class QuoteSetting extends Model
 {
@@ -60,7 +63,19 @@ class QuoteSetting extends Model
         'credit_score_range',
         'payment_terms',
         'customer_discount_rate',
+        'template',
     ];
+
+    /**
+     *  Setup model event hooks for guid.
+     */
+    public static function boot()
+    {
+        parent::boot();
+        self::creating(function ($model) {
+            $model->guid = (string) Uuid::generate(4);
+        });
+    }
 
     /**
      * The attributes that should be cast to native types.
@@ -68,6 +83,7 @@ class QuoteSetting extends Model
      * @var array
      */
     protected $casts = [
+        'guid'                                => 'string',
         'active'                              => 'integer',
         'name'                                => 'string',
         'loan_product'                        => 'string',
@@ -120,11 +136,12 @@ class QuoteSetting extends Model
         'credit_score_range'                  => 'string',
         'payment_terms'                       => 'string',
         'customer_discount_rate'              => 'string',
+        'template'                            => 'integer',
         'created_at'                          => 'datetime',
         'updated_at'                          => 'datetime',
     ];
 
-    static $excludeFromSchemaAttributes = [];
+    public static $excludeFromSchemaAttributes = [];
 
     // default `type`
     const TYPE = 'quote-settings';
@@ -166,25 +183,20 @@ class QuoteSetting extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermission)
+    public static function allAccessible($user): Collection
     {
-        $ids = [-1]; // default, no records
+        $records = collect([]);
 
-        if ($authUser->canRead('organisation', self::TYPE)) {
-            // todo $query filter all records under organisation
+        if (is_null($user)) {
+            return $records;
         }
 
-        else if ($authUser->canRead('group', self::TYPE)) {
-            // todo $query filter all records under group
-        }
+        $users = Resources::getClass('users')::allAccessible($user)->pluck('id')->toArray();
 
-        else if ($authUser->canRead('own', self::TYPE))
-        {
-            $ids = self::whereHas('owner', function($query) use ($authUser) {
-                $query->where('id', $authUser->id);
-            })->pluck('id')->toArray();
-        }
+        $records = $records->merge(self::whereHas('owner', function ($query) use ($users) {
+            $query->whereIn('id', $users);
+        })->get());
 
-        return $query->whereIn('id', array_unique($ids));
+        return $records;
     }
 }

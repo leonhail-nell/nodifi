@@ -12,7 +12,7 @@ class Field extends Model
     protected $fillable = [
         'resource',
         'name',
-        'label'
+        'label',
     ];
 
     protected $casts = [
@@ -53,7 +53,7 @@ class Field extends Model
 
     public function flows()
     {
-        return $this->belongsToMany('\App\Models\Flex\Flow','field_flx1_flow');
+        return $this->belongsToMany('\App\Models\Flex\Flow', 'field_flx1_flow');
     }
 
     public static function foreignKeyName()

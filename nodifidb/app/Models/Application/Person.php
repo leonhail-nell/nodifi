@@ -34,7 +34,8 @@ class Person extends Model
         'passport_expiry',
         'gender',
         'credit_status',
-        'visa'
+        'visa',
+        'comprehensive_credit_score',
     ];
 
     /**
@@ -112,7 +113,9 @@ class Person extends Model
             // 'parentBusinesses' => 'parent-businesses',
             // 'parentLoans'      => 'parent-loans',
             'kind'             => null,
-            'parentParts'  => 'parent-parts',
+            'parentParts'      => 'parent-parts',
+            'auxPeople'        => 'aux-people',
+            'commitments'      => null,
         ];
     }
 
@@ -122,7 +125,7 @@ class Person extends Model
     }
 
     /**
-     * Return application this person belongs to
+     * Return application this person belongs to.
      */
     public function application()
     {
@@ -130,7 +133,7 @@ class Person extends Model
     }
 
     /**
-     * Return incomes attached
+     * Return incomes attached.
      */
     public function incomes()
     {
@@ -139,7 +142,7 @@ class Person extends Model
     }
 
     /**
-     * Return assets attached
+     * Return assets attached.
      */
     public function assets()
     {
@@ -147,7 +150,7 @@ class Person extends Model
     }
 
     /**
-     * Return liabilities attached
+     * Return liabilities attached.
      */
     public function liabilities()
     {
@@ -155,7 +158,7 @@ class Person extends Model
     }
 
     /**
-     * Return expenses attached
+     * Return expenses attached.
      */
     public function expenses()
     {
@@ -163,7 +166,7 @@ class Person extends Model
     }
 
     /**
-     * Return occupancies attached
+     * Return occupancies attached.
      */
     public function occupancies()
     {
@@ -171,16 +174,15 @@ class Person extends Model
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
     }
 
     /**
-     * Return businesses attached as parents to this person
+     * Return businesses attached as parents to this person.
      */
     // ! [FLEX1-569]
     // public function parentBusinesses()
@@ -190,7 +192,7 @@ class Person extends Model
     // }
 
     /**
-     * Return loans attached as parents to this person
+     * Return loans attached as parents to this person.
      */
     // ! [FLEX1-569]
     // public function parentLoans()
@@ -200,9 +202,8 @@ class Person extends Model
     // }
 
     /**
-     * Return kind attached
+     * Return kind attached.
      */
-
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
@@ -213,6 +214,16 @@ class Person extends Model
         return $this->morphMany('App\Models\Application\Part', 'child_partable');
     }
 
+    public function auxPeople()
+    {
+        return $this->hasMany('App\Models\Application\Auxiliary\Plenti\Person');
+    }
+
+    public function commitments()
+    {
+        return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
+    }
+
     public static function foreignKeyName()
     {
         return Person::FOREIGN_KEY_NAME;
@@ -221,7 +232,7 @@ class Person extends Model
     public function isPrimaryApplicant()
     {
         $part = $this->parentParts()->where('priority', 1)->first(); // added where clause to look for priority 1
-        if (!$part) { // added checking if part is existing
+        if (! $part) { // added checking if part is existing
             return false;
         }
         $kind = $part->kind()->first();
@@ -232,11 +243,11 @@ class Person extends Model
     public function isNonBorrorwer()
     {
         $part = $this->parentParts()->first();
-        if (!$part) { // added checking if part is existing
+        if (! $part) { // added checking if part is existing
             return false;
         }
         $kind = $part->kind()->first();
 
-        return $kind->name == "Non-Borrowing Spouse";
+        return $kind->name == 'Non-Borrowing Spouse';
     }
 }

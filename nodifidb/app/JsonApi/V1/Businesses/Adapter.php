@@ -2,9 +2,9 @@
 
 namespace App\JsonApi\V1\Businesses;
 
-use App\JsonApi\V1\BaseAdapter;
+use App\JsonApi\V1\FamAdapter;
 
-class Adapter extends BaseAdapter
+class Adapter extends FamAdapter
 {
     protected $resourceType = 'businesses';
 
@@ -35,6 +35,11 @@ class Adapter extends BaseAdapter
     }
 
     protected function expenses()
+    {
+        return $this->hasMany();
+    }
+
+    protected function commitments()
     {
         return $this->hasMany();
     }

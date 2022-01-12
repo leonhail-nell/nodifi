@@ -2,6 +2,7 @@
 
 namespace Database\Seeds\Tenant\Money3\Seeders;
 
+use App\Models\Application\Organisation;
 use Database\Seeds\Tenant\ThemeSeeder;
 
 class ThemesTableSeeder extends ThemeSeeder
@@ -15,19 +16,19 @@ class ThemesTableSeeder extends ThemeSeeder
 
     protected function data(): array
     {
-        return array(
+        return [
             [
                 'id'              => 1,
                 'name'            => 'Money3 A',
                 'slug'            => 'money3-a',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('money3'),
             ],
             [
                 'id'              => 2,
                 'name'            => 'Nodifi Default',
                 'slug'            => 'nodifi-default',
-                'organisation_id' => 1
+                'organisation_id' => Organisation::slug('money3'),
             ],
-        );
+        ];
     }
 }

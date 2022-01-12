@@ -2,12 +2,10 @@
 
 namespace App\Nodifi;
 
-use Illuminate\Support\Facades\Log;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Calculation;
-use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
-use Illuminate\Support\Facades\Config;
-use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Support\Facades\Log;
 
 abstract class CalculationEngine
 {
@@ -17,14 +15,12 @@ abstract class CalculationEngine
      * @var array
      */
     private static $calculableResources = [
-        'applications'
+        'applications',
     ];
 
     /**
-     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html
-     *
+     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html.
      */
-
     protected const STATUS_200 = '200 OK';
     protected const STATUS_400 = '400 Bad Request';
 
@@ -34,6 +30,7 @@ abstract class CalculationEngine
     {
         return self::STATUS_200;
     }
+
     public static function status400()
     {
         return self::STATUS_400;
@@ -49,7 +46,7 @@ abstract class CalculationEngine
      */
     public static function calculateValuesInApplication(Application $application)
     {
-        Log::debug('in CalculationEngine::calculateValuesInApplication(' . $application->id . ')');
+        Log::debug('in CalculationEngine::calculateValuesInApplication('.$application->id.')');
 
         self::calculateValuesInResource($application, 'applications', $application->id);
 
@@ -60,7 +57,7 @@ abstract class CalculationEngine
     }
 
     /**
-     * Calculates the supported values/attributes
+     * Calculates the supported values/attributes.
      *
      * @param App\Models\Application\Application $application
      * @param string $resource
@@ -70,7 +67,7 @@ abstract class CalculationEngine
      */
     public static function calculateValuesInResource(Application $application, string $resource, int $resourceId = 0)
     {
-        Log::debug('in CalculationEngine::calculateValuesInResource(' . $application->id . ', ' . $resource . ', ' . $resourceId . ')');
+        Log::debug('in CalculationEngine::calculateValuesInResource('.$application->id.', '.$resource.', '.$resourceId.')');
 
         // Delete existing calculation for this resource/record.
         self::deleteCalculation($application, $resource);
@@ -84,9 +81,9 @@ abstract class CalculationEngine
 
         // Create a calculation record in the database.
         $calculation = new Calculation();
-        $calculation->application_type       = $record->applicationType();
-        $calculation->loan_amount            = $record->loanAmount();
-        $calculation->primary_applicant_id   = $record->primaryApplicantId();
+        $calculation->application_type = $record->applicationType();
+        $calculation->loan_amount = $record->loanAmount();
+        $calculation->primary_applicant_id = $record->primaryApplicantId();
         $calculation->primary_applicant_type = $record->primaryApplicantType();
         $calculation->application()->associate($record);
         $calculation->save();

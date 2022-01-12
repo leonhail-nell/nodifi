@@ -2,7 +2,9 @@
 
 namespace App\Models\Application;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class UserSetting extends Model
 {
@@ -11,7 +13,14 @@ class UserSetting extends Model
         'settingable_type',
         'bid',
         'b2b',
-        'locked_rate'
+        'locked_rate',
+        'locked_discount',
+        'can_submit_app_own',
+        'can_submit_app_others',
+        'can_select_app_owner_own',
+        'can_select_app_owner_others',
+        'attach_to_users_on_applications_created',
+        'attach_to_users_on_applications_updated',
     ];
 
     /**
@@ -20,16 +29,33 @@ class UserSetting extends Model
      * @var array
      */
     protected $casts = [
-        'id'                               => 'integer',
-        'settingable_id'                   => 'integer',
-        'settingable_type'                 => 'string',
-        'bid'                              => 'integer',
-        'b2b'                              => 'integer',
-        'locked_rate'                      => 'integer'
+        'id'                                      => 'integer',
+        'settingable_id'                          => 'integer',
+        'settingable_type'                        => 'string',
+        'bid'                                     => 'integer',
+        'b2b'                                     => 'integer',
+        'locked_rate'                             => 'float',
+        'locked_discount'                         => 'float',
+        'can_submit_app_own'                      => 'integer',
+        'can_submit_app_others'                   => 'integer',
+        'can_select_app_owner_own'                => 'integer',
+        'can_select_app_owner_others'             => 'integer',
+        'attach_to_users_on_applications_created' => 'integer',
+        'attach_to_users_on_applications_updated' => 'integer',
     ];
-    
-    static $excludeFromSchemaAttributes = [
-        'settingable_type'
+
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array
+     */
+    protected $attributes = [
+        'bid' => 0,
+        'b2b' => 0,
+    ];
+
+    public static $excludeFromSchemaAttributes = [
+        'settingable_type',
     ];
 
     // default `type`
@@ -47,7 +73,7 @@ class UserSetting extends Model
     public function getRelated()
     {
         return [
-            'owner' => null
+            'owner' => null,
         ];
     }
 
@@ -66,33 +92,16 @@ class UserSetting extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public static function filterToLevel($authUser, $query, $hasBasePermissions)
+    public static function allAccessible($user): Collection
     {
-        /**
-         * note:
-         * * Get all guest app regardless of app group (since guest users don't have groups)
-         */
-        if (is_null($authUser) && $hasBasePermissions('read', 'guest')) {
-            $ids = self::where('settingable_type', 'users')->whereNull('settingable_id')->pluck('id')->toArray();
-        }
-        else if ($authUser)
-        {
-            if ($authUser->canRead('organisation', self::TYPE)) {
-                // $authUserOrg = $authUser->organisation()->pluck('id')->toArray();
-                // todo $query filter all records under organisation (regardless if guest or not)
-            }
+        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
+        $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
 
-            else if ($authUser->canRead('group', self::TYPE)) {
-                // $authUserGroups = $authUser->groups()->pluck('id')->toArray();
-                // todo $query filter all records under group (regardless if guest or not)
-            }
+        $userSettings = self::where('settingable_type', 'users');
+        $records = collect($userSettings->where(function ($query) use ($accessibleUsers) {
+            $query->whereIn('settingable_id', $accessibleUsers);
+        })->get());
 
-            else if ($authUser->canRead('own', self::TYPE))
-            {
-                $ids = self::where('settingable_type', 'users')->where('settingable_id', $authUser->id)->pluck('id')->toArray();
-            }
-        }
-
-        return $query->whereIn('id', array_unique($ids));
+        return $records;
     }
 }

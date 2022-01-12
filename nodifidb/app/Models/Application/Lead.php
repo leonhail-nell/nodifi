@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 
 class Lead extends Model
 {
@@ -103,6 +102,11 @@ class Lead extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lead_id';
 
+    const EVENTS = [
+        'created'   => 'leads.created',
+        'expand'    => 'run.expand',
+    ];
+
     public static function foreignKeyName()
     {
         return Lead::FOREIGN_KEY_NAME;
@@ -117,7 +121,7 @@ class Lead extends Model
     public function getRelated()
     {
         return [
-            'application' => null
+            'application' => null,
         ];
     }
 
@@ -127,9 +131,8 @@ class Lead extends Model
     }
 
     /**
-     * Return Application attached
+     * Return Application attached.
      */
-
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');

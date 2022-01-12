@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 
 class Asset extends Model
 {
@@ -99,81 +98,72 @@ class Asset extends Model
     }
 
     /**
-     * Return Application attached
+     * Return Application attached.
      */
-
     public function application()
     {
         return $this->belongsTo('\App\Models\Application\Application');
     }
 
     /**
-     * Return businesses attached
+     * Return businesses attached.
      */
-
     public function businesses()
     {
         return $this->morphedByMany('\App\Models\Application\Business', 'assetable');
     }
 
     /**
-     * Return people attached
+     * Return people attached.
      */
-
     public function people()
     {
         return $this->morphedByMany('\App\Models\Application\Person', 'assetable');
     }
 
     /**
-     * Return addresses attached
+     * Return addresses attached.
      */
-
     public function address()
     {
         return $this->belongsTo('\App\Models\Application\Address');
     }
 
     /**
-     * Return incomes attached
+     * Return incomes attached.
      */
-
     public function incomes()
     {
         return $this->morphedByMany('\App\Models\Application\Income', 'assetable');
     }
 
     /**
-     * Return liabilities attached
+     * Return liabilities attached.
      */
-
     public function liabilities()
     {
         return $this->morphedByMany('\App\Models\Application\Liability', 'assetable');
     }
 
     /**
-     * Return expenses attached
+     * Return expenses attached.
      */
-
     public function expenses()
     {
         return $this->morphedByMany('\App\Models\Application\Expense', 'assetable');
     }
 
     /**
-     * Return kinds attached
+     * Return kinds attached.
      */
-
     public function kind()
     {
         return $this->belongsTo('\App\Models\Application\Kind');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');

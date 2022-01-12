@@ -27,7 +27,13 @@ class BidLender extends Model
         'establishment_fee',
         'risk_fee',
         'ppsr_fee',
-        'monthly_account_fee'
+        'monthly_account_fee',
+        'payment_terms',
+        'base_rate',
+        'customer_rate',
+        'brokerage_commission',
+        'total_commission',
+        'monthly_payment',
     ];
 
     /**
@@ -37,7 +43,6 @@ class BidLender extends Model
      */
     protected $casts = [
         'id'                        => 'integer',
-        //'application_id'            => 'integer',
         'bid_id'                    => 'integer',
         'lender_type'               => 'string',
         'lender_name'               => 'string',
@@ -60,8 +65,14 @@ class BidLender extends Model
         'risk_fee'                  => 'decimal:2',
         'ppsr_fee'                  => 'decimal:2',
         'monthly_account_fee'       => 'decimal:2',
+        'payment_terms'             => 'string',
+        'base_rate'                 => 'decimal:2',
+        'customer_rate'             => 'decimal:2',
+        'brokerage_commission'      => 'decimal:2',
+        'total_commission'          => 'decimal:2',
+        'monthly_payment'           => 'decimal:2',
         'created_at'                => 'datetime',
-        'updated_at'                => 'datetime'
+        'updated_at'                => 'datetime',
     ];
 
     // foreign key name
@@ -78,7 +89,7 @@ class BidLender extends Model
         return [
             //'application' => null,
             'bid'         => null,
-            'validations' => null
+            'validations' => null,
         ];
     }
 
@@ -87,19 +98,14 @@ class BidLender extends Model
         return $this->casts;
     }
 
-    // public function application()
-    // {
-    //     return $this->belongsTo('\App\Models\Application\Application');
-    // }
-
-    public function bid() {
+    public function bid()
+    {
         return $this->belongsTo('\App\Models\Application\Bid');
     }
 
     /**
-     * Return validations attached
+     * Return validations attached.
      */
-
     public function validations()
     {
         return $this->morphMany('\App\Models\Application\Validation', 'validatable');
