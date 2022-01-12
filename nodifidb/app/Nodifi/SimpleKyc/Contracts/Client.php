@@ -8,8 +8,6 @@ use Zttp\ZttpResponse;
 
 interface Client
 {
-    public function login(string $username, string $password): void;
-
     public function newApp(Application $application): string;
 
     public function getFullTree(Application $application);
