@@ -16,15 +16,15 @@ class SimpleKycClient implements Client
 {
     public const METHOD_POST = 'POST';
 
-    protected PendingZttpRequest $request;
-
-    protected ?ZttpResponse $response;
     protected string $baseUrl;
 
     protected string $ocpApimSubscriptionKey;
 
     protected string $token;
 
+    protected PendingZttpRequest $request;
+
+    protected ?ZttpResponse $response;
 
     protected MessageBag $errors;
 
