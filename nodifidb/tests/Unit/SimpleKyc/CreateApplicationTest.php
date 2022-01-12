@@ -25,32 +25,6 @@ class CreateApplicationTest extends TestCase
      * @test
      * @group SimpleKyc
      */
-    public function it_generates_a_reference_id_when_not_explicitly_passed_one()
-    {
-        tap(new Application(['abn' => '12345678901']), function ($application) {
-            $this->assertNotNull($application->referenceId);
-        });
-
-        tap(new Application(['referenceId' => '']), function ($application) {
-            $this->assertNotNull($application->referenceId);
-        });
-    }
-
-    /**
-     * @test
-     * @group SimpleKyc
-     */
-    public function it_overrides_the_reference_id_when_explicitly_passed()
-    {
-        tap(new Application(['referenceId' => 'this-is-the-reference']), function ($application) {
-            $this->assertEquals('this-is-the-reference', $application->referenceId);
-        });
-    }
-
-    /**
-     * @test
-     * @group SimpleKyc
-     */
     public function it_requires_a_business_number_or_company_number_to_create_an_application()
     {
         $this->expectException(ValidationException::class);
