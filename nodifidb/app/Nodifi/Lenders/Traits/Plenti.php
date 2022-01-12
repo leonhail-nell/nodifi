@@ -638,6 +638,8 @@ trait Plenti
             }
         }
 
+        $bankFees = $bankFees + $riskFee;
+
         if ($commissionIncGst == 0) {
             $commissionIncGst = ($loanAmount - $bankFees - $originationFee) * 0.02;
         }
@@ -645,8 +647,6 @@ trait Plenti
         if (! empty($productQuote['repaymentFees'])) {
             $monthlyAccountFee = $productQuote['repaymentFees'][0]['amount'];
         }
-
-        $bankFees = $bankFees + $riskFee;
 
         return [$bankFees, $monthlyAccountFee, $commissionIncGst, $riskFee, $originationFee];
     }
