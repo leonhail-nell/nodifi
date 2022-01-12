@@ -27,7 +27,7 @@ class LoginTest extends TestCase
      */
     public function it_handles_invalid_login_credentials()
     {
-        Config::set(['simplekyc.api.username' => '']);
+        Config::set(['services.simplekyc.api.username' => '']);
 
         $this->expectException(LoginFailedException::class);
 
@@ -43,7 +43,7 @@ class LoginTest extends TestCase
      */
     public function it_handles_missing_missing_subscription_key()
     {
-        Config::set(['simplekyc.ocp_apim_subscription_key' => '']);
+        Config::set(['services.simplekyc.ocp_apim_subscription_key' => '']);
 
         $this->expectException(LoginFailedException::class);
 

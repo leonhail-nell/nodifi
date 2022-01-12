@@ -35,7 +35,7 @@ class AppServiceProvider extends ServiceProvider
         Passport::routes(null, ['middleware' => 'tenancy']);
 
         $this->app->singleton(Client::class, function (Application $app) {
-            $config = $app['config']['simplekyc'];
+            $config = $app['config']->get('services.simplekyc');
 
             return new SimpleKycClient(
                 $config['api']['base_url'],
