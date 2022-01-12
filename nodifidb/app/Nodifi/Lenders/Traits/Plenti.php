@@ -646,7 +646,7 @@ trait Plenti
             $monthlyAccountFee = $productQuote['repaymentFees'][0]['amount'];
         }
 
-        $riskFee = $bankFees + $riskFee;
+        $bankFees = $bankFees + $riskFee;
 
         return [$bankFees, $monthlyAccountFee, $commissionIncGst, $riskFee, $originationFee];
     }
