@@ -19,9 +19,6 @@ class SimpleKycClient implements Client
     protected PendingZttpRequest $request;
 
     protected ?ZttpResponse $response;
-
-    protected array $options = [];
-
     protected string $baseUrl;
 
     protected string $ocpApimSubscriptionKey;
