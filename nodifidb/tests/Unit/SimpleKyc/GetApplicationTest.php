@@ -74,9 +74,28 @@ class GetApplicationTest extends TestCase
         $this->assertTrue(
             Collection::make(data_get($applications, 'data'))
                 ->filter(function ($app) use ($applicationId, $application) {
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_can_ommit_the_created_to_argument()
+    {
+        Date::setTestNow('2022-01-13');
+
+        // This application was already created
+        $applicationId = '8964-3913-8956-8409';
+        $referenceId = 'PositiveLendingSolutions-Nodifi-61dfb8d0c5c47';
+
+        $applications = $this->client->getApplications(Date::now());
+
+        $this->assertTrue($this->client->isOk());
+
+        $this->assertTrue(
+            Collection::make(data_get($applications, 'data'))
+                ->filter(function ($app) use ($applicationId, $referenceId) {
                     return $app['application_id'] === $applicationId
-                        && $app['reference_id'] === $application->referenceId
-                        && $app['organization_name'] === 'New entity';
+                        && $app['reference_id'] === $referenceId;
                 })
                 ->isNotEmpty()
         );

@@ -90,6 +90,17 @@ class SimpleKycClient implements Client
     }
 
     public function getFullTree(Application $application)
+    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null)
+    {
+        if (is_null($createdTo)) {
+            $createdTo = $createdFrom;
+        }
+
+        return $this->send(self::METHOD_POST, $this->url('/get-apps/get-apps'), [
+            'created_from' => $createdFrom->format('Y-m-d'),
+            'created_to' => $createdFrom->format('Y-m-d'),
+        ])->json();
+    }
     {
         return $this->send(self::METHOD_POST, $this->url('/get-full-tree/get-full-tree'), [
             'id' => $application->id,
@@ -116,14 +127,6 @@ class SimpleKycClient implements Client
                 'applicationId' => $application->id,
             ])->json()
         );
-    }
-
-    public function getApplications(DateTime $createdFrom, DateTime $createdTo)
-    {
-        return $this->send(self::METHOD_POST, $this->url('/get-apps/get-apps'), [
-            'created_from' => $createdFrom->format('Y-m-d'),
-            'created_to' => $createdTo->format('Y-m-d'),
-        ])->json();
     }
 
     public function getApplicationData(Application $application)

@@ -17,6 +17,7 @@ interface Client
     public function getAllApplicationReports(Application $application): ApplicationReportsResponse;
 
     public function getFullTree(Application $application);
+    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null);
 
     public function getApplications(DateTime $createdFrom, DateTime $createdTo);
 
