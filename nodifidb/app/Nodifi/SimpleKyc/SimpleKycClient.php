@@ -6,6 +6,7 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\InvalidApplication;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Resources\Application;
+use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
@@ -100,6 +101,15 @@ class SimpleKycClient implements Client
         ]);
 
         return $this->json();
+    public function getAllApplicationReports(Application $application): ApplicationReportsResponse
+    {
+        return new ApplicationReportsResponse(
+            $this->send(self::METHOD_POST, $this->url('/get-all-reports/get-all-reports'), [
+                'applicationId' => $application->id,
+            ])->json()
+        );
+    }
+    {
     }
 
     public function getTreeItem()

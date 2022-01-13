@@ -3,12 +3,15 @@
 namespace App\Nodifi\SimpleKyc\Contracts;
 
 use App\Nodifi\SimpleKyc\Resources\Application;
+use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use Illuminate\Contracts\Support\MessageBag;
 use Zttp\ZttpResponse;
 
 interface Client
 {
     public function newApp(Application $application): string;
+
+    public function getAllApplicationReports(Application $application): ApplicationReportsResponse;
 
     public function getFullTree(Application $application);
 
