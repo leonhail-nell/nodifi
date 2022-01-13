@@ -96,6 +96,8 @@ class SimpleKycClient implements Client
         ])->json();
     }
 
+    public function getApplicationTreeItem(Application $application, string $service)
+    {
     }
 
     public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse
@@ -124,10 +126,11 @@ class SimpleKycClient implements Client
         ])->json();
     }
 
-    public function getTreeItem()
+    public function getApplicationData(Application $application)
     {
     }
 
+    public function getApplicationReport(Application $application, string $hash, string $type)
     {
     }
 
@@ -140,6 +143,9 @@ class SimpleKycClient implements Client
         );
     }
 
+    public function updateApplication(Application $application)
+    {
+    }
 
     /**
      * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException

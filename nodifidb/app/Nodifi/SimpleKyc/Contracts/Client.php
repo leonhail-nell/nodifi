@@ -20,13 +20,17 @@ interface Client
 
     public function getApplications(DateTime $createdFrom, DateTime $createdTo);
 
-    public function getTreeItem();
+    public function getApplicationData(Application $application);
 
+    public function getApplicationReport(Application $application, string $hash, string $type);
 
     public function getApplicationStatus(Application $application): ApplicationStatusResponse;
 
+    public function getApplicationTreeItem(Application $application, string $service);
 
     public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse;
+
+    public function updateApplication(Application $application);
 
     public function token(?string $token = null);
 
