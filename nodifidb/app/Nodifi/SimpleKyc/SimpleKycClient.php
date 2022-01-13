@@ -94,10 +94,17 @@ class SimpleKycClient implements Client
         ])->json();
     }
 
-    public function getApplication(Application $application)
+    public function getApplication(Application $application): array
     {
         return $this->send(self::METHOD_POST, $this->url('/get-full-tree/get-full-tree'), [
             'id' => $application->id,
+        ])->json();
+    }
+
+    public function getApplicationData(Application $application): array
+    {
+        return $this->send(self::METHOD_POST, $this->url('/get-data/get-data'), [
+            'applicationId' => $application->id,
         ])->json();
     }
 
@@ -121,10 +128,6 @@ class SimpleKycClient implements Client
                 'applicationId' => $application->id,
             ])->json()
         );
-    }
-
-    public function getApplicationData(Application $application)
-    {
     }
 
     public function getApplicationReport(Application $application, string $hash, string $type)

@@ -104,4 +104,17 @@ class GetApplicationTest extends TestCase
                 ->isNotEmpty()
         );
     }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_can_get_application_data()
+    {
+        $response = $this->client->getApplicationData(
+            Application::forId('8964-3913-8956-8409')
+        );
+
+        $this->markTestIncomplete('This is where I got to today.');
+    }
 }
