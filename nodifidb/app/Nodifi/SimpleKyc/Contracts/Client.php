@@ -5,6 +5,7 @@ namespace App\Nodifi\SimpleKyc\Contracts;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
 use Illuminate\Contracts\Support\MessageBag;
 use Zttp\ZttpResponse;
 
@@ -23,6 +24,9 @@ interface Client
     public function createTree();
 
     public function getApplicationStatus(Application $application): ApplicationStatusResponse;
+
+
+    public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse;
 
     public function token(?string $token = null);
 
