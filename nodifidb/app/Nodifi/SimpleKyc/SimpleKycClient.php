@@ -66,19 +66,12 @@ class SimpleKycClient implements Client
      */
     public function createApplication(Application $application): Application
     {
-        $this->clearErrors();
-
-        $validator = Validator::make($fields = $application->toArray(), [
+        $fields = $this->validate($application->toArray(), [
+            'reference_id' => ['required'],
             'bn' => ['required_without:cn'],
             'cn' => ['required_without:bn'],
             'url' => ['sometimes', 'min:10', 'url'],
         ]);
-
-        if ($validator->fails()) {
-            $this->errors = $validator->errors();
-
-            throw new ValidationException($validator);
-        }
 
         $this->send(self::METHOD_POST, $this->url('/new-app/new-app'), $fields);
 
@@ -230,6 +223,24 @@ class SimpleKycClient implements Client
                     'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
                 ]);
         });
+    }
+
+    /**
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    protected function validate(array $fields, array $rules): array
+    {
+        $this->clearErrors();
+
+        $validator = Validator::make($fields, $rules);
+
+        if ($validator->fails()) {
+            $this->errors = $validator->errors();
+
+            throw new ValidationException($validator);
+        }
+
+        return $validator->validated();
     }
 
     protected function url(string $path): string
