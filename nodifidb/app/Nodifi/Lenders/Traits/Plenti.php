@@ -337,7 +337,6 @@ trait Plenti
         if (is_array($totalExpenses) && is_array($otherExpenses)) {
             return [array_sum($totalExpenses), array_sum($otherExpenses), $expenseObj];
         }
-
     }
 
     public function getNonBorrowerSpouse($people)
@@ -347,7 +346,6 @@ trait Plenti
                 return $person;
             }
         }
-
     }
 
     public function getSecondaryIncomes($secondaryIncomes, $enum)
@@ -430,7 +428,6 @@ trait Plenti
                 'isCurrent' => true,
             ];
         }
-
     }
 
     public function mapDebts($liabilities, $enum)
@@ -611,5 +608,49 @@ trait Plenti
     public function getPersonalBrokerageAmount($loan)
     {
         return min($loan->requested_broker_fee, 3000);
+    }
+
+    public function getOriginationFee($loanAmount, $requestedBrokerFee)
+    {
+        return min(3000, ($loanAmount * 0.10), $requestedBrokerFee);
+    }
+
+    public function getUpfrontRepaymentFees($productQuote, $loanAmount)
+    {
+        $bankFees = 0;
+        $monthlyAccountFee = 0;
+        $commissionIncGst = 0;
+        $originationFee = 0;
+        $riskFee = 0;
+
+        foreach ($productQuote['upfrontFees'] as $fee) {
+            if ($fee['name'] == 'Credit Assistance Fee') {
+                $bankFees = $fee['amount'];
+            }
+
+            if ($fee['name'] == 'Brokerage') {
+                $originationFee = $fee['amount'];
+            }
+
+            if ($fee['name'] == 'Broker Commission') {
+                $commissionIncGst = $fee['amount'];
+            }
+
+            if ($fee['name'] == 'Risk Assurance Charge') {
+                $riskFee = $fee['amount'];
+            }
+        }
+
+        $bankFees = $bankFees + $riskFee;
+
+        if ($commissionIncGst == 0) {
+            $commissionIncGst = ($loanAmount - $bankFees - $originationFee) * 0.02;
+        }
+
+        if (! empty($productQuote['repaymentFees'])) {
+            $monthlyAccountFee = $productQuote['repaymentFees'][0]['amount'];
+        }
+
+        return [$bankFees, $monthlyAccountFee, $commissionIncGst, $riskFee, $originationFee];
     }
 }
