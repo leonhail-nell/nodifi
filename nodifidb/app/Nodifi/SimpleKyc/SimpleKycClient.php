@@ -128,7 +128,6 @@ class SimpleKycClient implements Client
     {
     }
 
-    public function createTree()
     {
     }
 

@@ -22,7 +22,6 @@ interface Client
 
     public function getTreeItem();
 
-    public function createTree();
 
     public function getApplicationStatus(Application $application): ApplicationStatusResponse;
 
