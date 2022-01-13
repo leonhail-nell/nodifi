@@ -58,7 +58,7 @@ class SimpleKycClient implements Client
             throw LoginFailedException::invalidCredentials(data_get($this->json(), 'message'));
         }
 
-        $this->token(data_get($this->response()->json(), 'token'));
+        $this->token = data_get($this->response()->json(), 'token');
     }
 
     /**
@@ -160,7 +160,7 @@ class SimpleKycClient implements Client
 
         /* @var \Zttp\ZttpResponse $this->response */
         $this->response = $this->request->withHeaders([
-            'Authorization' => "Bearer {$this->token()}",
+            'Authorization' => "Bearer {$this->token}",
         ])->{$method}($url, $fields);
 
         if ($this->response->isServerError()) {
@@ -186,15 +186,6 @@ class SimpleKycClient implements Client
         }
 
         return $this->response()->json();
-    }
-
-    public function token(?string $token = null)
-    {
-        if (! is_null($token)) {
-            $this->token = $token;
-        }
-
-        return $this->token;
     }
 
     public function status(): int
