@@ -6,6 +6,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use DateTime;
 use Illuminate\Contracts\Support\MessageBag;
 use Zttp\ZttpResponse;
 
@@ -17,7 +18,7 @@ interface Client
 
     public function getFullTree(Application $application);
 
-    public function getTreeServices(Application $application);
+    public function getApplications(DateTime $createdFrom, DateTime $createdTo);
 
     public function getTreeItem();
 

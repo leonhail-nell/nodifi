@@ -3,8 +3,11 @@
 namespace Tests\Unit\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
+use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -43,14 +46,39 @@ class GetApplicationTest extends TestCase
      */
     public function it_handles_a_missing_application()
     {
-        $response = $this->client->getFullTree(
+        $this->expectException(SimpleKycClientException::class);
+        $this->expectExceptionCode(400);
+
+        $this->client->getFullTree(
             new Application([
                 'id' => 'this-app-is-invalid',
             ])
         );
+    }
 
-        $this->assertFalse($this->client->isOk());
-        $this->assertTrue($this->client->hasClientError());
-        $this->assertMatchesJsonSnapshot($response);
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_can_fetch_all_applications_created_between_two_dates()
+    {
+        $applicationId = $this->client->createApplication(
+            $application = new Application(['abn' => '12142682513'])
+        );
+
+        $applications = $this->client->getApplications(Date::now(), Date::now());
+
+        $this->assertTrue($this->client->isOk());
+        $this->assertFalse($this->client->hasClientError());
+
+        $this->assertTrue(
+            Collection::make(data_get($applications, 'data'))
+                ->filter(function ($app) use ($applicationId, $application) {
+                    return $app['application_id'] === $applicationId
+                        && $app['reference_id'] === $application->referenceId
+                        && $app['organization_name'] === 'New entity';
+                })
+                ->isNotEmpty()
+        );
     }
 }

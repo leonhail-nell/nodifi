@@ -9,6 +9,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use DateTime;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
@@ -113,7 +114,13 @@ class SimpleKycClient implements Client
             ])->json()
         );
     }
+
+    public function getApplications(DateTime $createdFrom, DateTime $createdTo)
     {
+        return $this->send(self::METHOD_POST, $this->url('/get-apps/get-apps'), [
+            'created_from' => $createdFrom->format('Y-m-d'),
+            'created_to' => $createdTo->format('Y-m-d'),
+        ])->json();
     }
 
     public function getTreeItem()
