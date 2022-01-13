@@ -32,4 +32,23 @@ class ApplicationDtoTest extends TestCase
             $this->assertEquals('this-is-the-reference', $application->referenceId);
         });
     }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_returns_a_new_application_instance_when_setting_the_id()
+    {
+        $original = new Application();
+
+        $application = $original->setId('this-is-the-id');
+
+        $this->assertNotSame($original, $application);
+        $this->assertNotSame(spl_object_hash($original), spl_object_hash($application));
+
+        $this->assertNull($original->id);
+        $this->assertEquals('this-is-the-id', $application->id);
+
+        $this->assertEquals($original->referenceId, $application->referenceId);
+    }
 }

@@ -64,7 +64,7 @@ class SimpleKycClient implements Client
     /**
      * @throws \Illumiante\Validate\ValidationException
      */
-    public function createApplication(Application $application): string
+    public function createApplication(Application $application): Application
     {
         $this->clearErrors();
 
@@ -86,7 +86,7 @@ class SimpleKycClient implements Client
             throw InvalidApplication::validationFailed($this->json());
         }
 
-        return data_get($this->json(), 'id');
+        return $application->setId(data_get($this->json(), 'id'));
     }
 
     public function getFullTree(Application $application)

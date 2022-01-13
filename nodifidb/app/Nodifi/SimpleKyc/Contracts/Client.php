@@ -12,8 +12,8 @@ use Zttp\ZttpResponse;
 
 interface Client
 {
-    public function createApplication(Application $application): string;
 
+    public function createApplication(Application $application): Application;
     public function getAllApplicationReports(Application $application): ApplicationReportsResponse;
 
     public function getFullTree(Application $application);

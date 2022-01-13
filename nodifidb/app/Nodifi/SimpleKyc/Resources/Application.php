@@ -29,6 +29,19 @@ class Application extends DataTransferObject
         parent::__construct($parameters);
     }
 
+    public function setId(string $applicationId): self
+    {
+        return new self([
+            'id' => $applicationId,
+            'abn' => $this->abn,
+            'acn' => $this->acn,
+            'pcn' => $this->pcn,
+            'organisationName' => $this->organisationName,
+            'url' => $this->url,
+            'referenceId' => $this->referenceId,
+        ]);
+    }
+
     public function toArray(): array
     {
         return array_filter([
@@ -44,5 +57,10 @@ class Application extends DataTransferObject
     protected function referenceId(): string
     {
         return 'PositiveLendingSolutions-Nodifi-'.uniqid();
+    }
+
+    public function __toString(): string
+    {
+        return $this->id ?: '';
     }
 }
