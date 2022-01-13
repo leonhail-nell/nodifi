@@ -12,7 +12,7 @@ use Zttp\ZttpResponse;
 
 interface Client
 {
-    public function newApp(Application $application): string;
+    public function createApplication(Application $application): string;
 
     public function getAllApplicationReports(Application $application): ApplicationReportsResponse;
 

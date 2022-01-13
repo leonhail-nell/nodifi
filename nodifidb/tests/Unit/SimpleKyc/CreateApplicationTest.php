@@ -3,7 +3,7 @@
 namespace Tests\Unit\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
-use App\Nodifi\SimpleKyc\Exceptions\InvalidApplication;
+use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use Illuminate\Contracts\Support\MessageBag;
 use Illuminate\Support\Facades\App;
@@ -29,7 +29,7 @@ class CreateApplicationTest extends TestCase
     {
         $this->expectException(ValidationException::class);
 
-        $this->client->newApp(
+        $this->client->createApplication(
             new Application()
         );
 
@@ -45,7 +45,7 @@ class CreateApplicationTest extends TestCase
      */
     public function it_can_create_a_new_application_with_an_abn()
     {
-        tap($this->client->newApp(
+        tap($this->client->createApplication(
             new Application(['abn' => '12142682513'])
         ), function ($applicationId) {
             $this->assertTrue($this->client->isOk());
@@ -60,7 +60,7 @@ class CreateApplicationTest extends TestCase
      */
     public function it_can_create_a_new_application_with_an_acn()
     {
-        tap($this->client->newApp(
+        tap($this->client->createApplication(
             new Application(['acn' => '142682513'])
         ), function ($applicationId) {
             $this->assertTrue($this->client->isOk());
@@ -75,14 +75,12 @@ class CreateApplicationTest extends TestCase
      */
     public function it_handles_an_invalid_abn_being_sent()
     {
-        $this->expectException(InvalidApplication::class);
+        $this->expectException(SimpleKycClientException::class);
+        $this->expectExceptionCode(400);
 
-        $this->client->newApp(
+        $this->client->createApplication(
             new Application(['abn' => 'abc123456'])
         );
-
-        $this->assertFalse($this->client->isOk());
-        $this->assertTrue($this->client->hasClientError());
     }
 
     /**
@@ -91,15 +89,11 @@ class CreateApplicationTest extends TestCase
      */
     public function it_handles_an_invalid_acn_being_sent()
     {
-        $this->markTestSkipped('This test causes the SimpleKYC API to throw a 500 error.');
+        $this->expectException(SimpleKycClientException::class);
+        $this->expectExceptionCode(500);
 
-        $this->expectException(InvalidApplication::class);
-
-        $this->client->newApp(
+        $this->client->createApplication(
             new Application(['acn' => 'abc123456'])
         );
-
-        $this->assertFalse($this->client->isOk());
-        $this->assertTrue($this->client->hasClientError());
     }
 }

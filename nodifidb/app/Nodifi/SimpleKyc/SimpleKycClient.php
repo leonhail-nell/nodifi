@@ -63,7 +63,7 @@ class SimpleKycClient implements Client
     /**
      * @throws \Illumiante\Validate\ValidationException
      */
-    public function newApp(Application $application): string
+    public function createApplication(Application $application): string
     {
         $this->clearErrors();
 
@@ -79,7 +79,7 @@ class SimpleKycClient implements Client
             throw new ValidationException($validator);
         }
 
-        $this->send('POST', $this->url('/new-app/new-app'), $fields);
+        $this->send(self::METHOD_POST, $this->url('/new-app/new-app'), $fields);
 
         if ($this->hasClientError()) {
             throw InvalidApplication::validationFailed($this->json());
