@@ -62,9 +62,11 @@ class GetApplicationTest extends TestCase
      */
     public function it_can_fetch_all_applications_created_between_two_dates()
     {
-        $applicationId = $this->client->createApplication(
-            $application = new Application(['abn' => '12142682513'])
-        );
+        Date::setTestNow('2022-01-13');
+
+        // This application was already created
+        $applicationId = '1466-6978-9524-7798';
+        $referenceId = 'PositiveLendingSolutions-Nodifi-61dfb91cac870';
 
         $applications = $this->client->getApplications(Date::now(), Date::now());
 
@@ -73,7 +75,13 @@ class GetApplicationTest extends TestCase
 
         $this->assertTrue(
             Collection::make(data_get($applications, 'data'))
-                ->filter(function ($app) use ($applicationId, $application) {
+                ->filter(function ($app) use ($applicationId, $referenceId) {
+                    return $app['application_id'] === $applicationId
+                        && $app['reference_id'] === $referenceId;
+                })
+                ->isNotEmpty()
+        );
+    }
 
     /**
      * @test
