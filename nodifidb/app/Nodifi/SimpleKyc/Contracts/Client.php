@@ -16,10 +16,10 @@ interface Client
     public function createApplication(Application $application): Application;
     public function getAllApplicationReports(Application $application): ApplicationReportsResponse;
 
-    public function getFullTree(Application $application);
     public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null);
 
     public function getApplications(DateTime $createdFrom, DateTime $createdTo);
+    public function getApplication(Application $application);
 
     public function getApplicationData(Application $application);
 

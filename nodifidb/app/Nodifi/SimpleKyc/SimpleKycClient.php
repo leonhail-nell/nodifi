@@ -89,7 +89,6 @@ class SimpleKycClient implements Client
         return $application->setId(data_get($this->json(), 'id'));
     }
 
-    public function getFullTree(Application $application)
     public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null)
     {
         if (is_null($createdTo)) {
@@ -101,6 +100,8 @@ class SimpleKycClient implements Client
             'created_to' => $createdFrom->format('Y-m-d'),
         ])->json();
     }
+
+    public function getApplication(Application $application)
     {
         return $this->send(self::METHOD_POST, $this->url('/get-full-tree/get-full-tree'), [
             'id' => $application->id,

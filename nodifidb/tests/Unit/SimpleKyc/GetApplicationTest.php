@@ -30,7 +30,7 @@ class GetApplicationTest extends TestCase
      */
     public function it_can_fetch_an_existing_application()
     {
-        $response = $this->client->getFullTree(
+        $response = $this->client->getApplication(
             new Application([
                 'id' => '3929-1272-4948-3539',
             ])
@@ -49,7 +49,7 @@ class GetApplicationTest extends TestCase
         $this->expectException(SimpleKycClientException::class);
         $this->expectExceptionCode(400);
 
-        $this->client->getFullTree(
+        $this->client->getApplication(
             new Application([
                 'id' => 'this-app-is-invalid',
             ])
