@@ -12,38 +12,85 @@ use Zttp\ZttpResponse;
 
 interface Client
 {
-
+    /**
+     * Create a new application, returning the application ID for subsequent requests.
+     */
     public function createApplication(Application $application): Application;
+
+    /**
+     * Get all available reports for the given application.
+     */
     public function getAllApplicationReports(Application $application): ApplicationReportsResponse;
 
+    /**
+     * Get all applications created between two dates.
+     *
+     * If $createdTo is omitted, the $createdFrom value will be used.
+     */
     public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null);
 
-    public function getApplications(DateTime $createdFrom, DateTime $createdTo);
-    public function getApplication(Application $application);
+    /**
+     * Get a specific application (get-full-tree).
+     */
+    public function getApplication(Application $application): array;
 
-    public function getApplicationData(Application $application);
+    /**
+     * Get a specific application (get-data).
+     */
+    public function getApplicationData(Application $application): array;
 
+    /**
+     * Get a specific application report.
+     */
     public function getApplicationReport(Application $application, string $hash, string $type);
 
+    /**
+     * Get the status of an existing application.
+     */
     public function getApplicationStatus(Application $application): ApplicationStatusResponse;
 
-    public function getApplicationTreeItem(Application $application, string $service);
-
+    /**
+     * Get all services available for a given application.
+     */
     public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse;
 
+    /**
+     * Get a specific item from the application data tree.
+     */
+    public function getApplicationTreeItem(Application $application, string $service);
+
+    /**
+     * Update an existing application.
+     */
     public function updateApplication(Application $application);
 
-    public function token(?string $token = null);
-
+    /**
+     * Return the full response from the last request.
+     */
     public function response(): ?ZttpResponse;
 
+    /**
+     * Return the JSON payload from the last recorded response.
+     */
     public function json(): array;
 
+    /**
+     * Return any validation errors athat were captured before sending the request.
+     */
     public function errors(): MessageBag;
 
+    /**
+     * Return the status code from the last recorded response.
+     */
     public function status(): int;
 
+    /**
+     * Determine if the last recorded request was successful.
+     */
     public function isOk(): bool;
 
+    /**
+     * Determine if the last recorded request had a client error.
+     */
     public function hasClientError(): bool;
 }
