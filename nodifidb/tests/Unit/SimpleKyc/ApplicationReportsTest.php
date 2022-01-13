@@ -31,9 +31,7 @@ class ApplicationReportsTest extends TestCase
     public function it_can_fetch_all_reports_for_an_application()
     {
         $report = $this->client->getAllApplicationReports(
-            $application = new Application([
-                'id' => '3929-1272-4948-3539',
-            ])
+            $application = Application::forId('3929-1272-4948-3539')
         );
 
         $this->assertTrue($this->client->isOk());
@@ -57,9 +55,7 @@ class ApplicationReportsTest extends TestCase
         $this->expectExceptionCode(400);
 
         $this->client->getAllApplicationReports(
-            new Application([
-                'id' => 'this-app-is-invalid',
-            ])
+            Application::forId('this-app-is-invalid')
         );
     }
 }

@@ -51,4 +51,16 @@ class ApplicationDtoTest extends TestCase
 
         $this->assertEquals($original->referenceId, $application->referenceId);
     }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_can_instantiate_an_application_from_an_id()
+    {
+        $application = Application::forId('this-is-the-id');
+
+        $this->assertInstanceOf(Application::class, $application);
+        $this->assertEquals('this-is-the-id', $application->id);
+    }
 }

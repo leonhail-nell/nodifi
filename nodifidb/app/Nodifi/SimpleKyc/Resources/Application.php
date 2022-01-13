@@ -20,6 +20,13 @@ class Application extends DataTransferObject
 
     public ?string $referenceId;
 
+    public static function forId(string $applicationId): self
+    {
+        return new self([
+            'id' => $applicationId,
+        ]);
+    }
+
     public function __construct(array $parameters = [])
     {
         if (! isset($parameters['referenceId']) || blank($parameters['referenceId'])) {

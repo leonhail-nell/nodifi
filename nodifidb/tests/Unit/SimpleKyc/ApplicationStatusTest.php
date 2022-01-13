@@ -30,9 +30,7 @@ class ApplicationStatusTest extends TestCase
     public function it_can_retrieve_an_application_status()
     {
         $response = $this->client->getApplicationStatus(
-            new Application([
-                'id' => '3929-1272-4948-3539',
-            ])
+            Application::forId('3929-1272-4948-3539')
         );
 
         $this->assertTrue($this->client->isOk());
