@@ -47,10 +47,12 @@ class CreateApplicationTest extends TestCase
     {
         tap($this->client->createApplication(
             new Application(['abn' => '12142682513'])
-        ), function ($applicationId) {
+        ), function (Application $application) {
             $this->assertTrue($this->client->isOk());
-            $this->assertNotEmpty($applicationId);
             $this->assertTrue(data_get($this->client->json(), 'response'));
+
+            $this->assertInstanceOf(Application::class, $application);
+            $this->assertNotNull($application->id);
         });
     }
 
@@ -62,10 +64,12 @@ class CreateApplicationTest extends TestCase
     {
         tap($this->client->createApplication(
             new Application(['acn' => '142682513'])
-        ), function ($applicationId) {
+        ), function ($application) {
             $this->assertTrue($this->client->isOk());
-            $this->assertNotEmpty($applicationId);
             $this->assertTrue(data_get($this->client->json(), 'response'));
+
+            $this->assertInstanceOf(Application::class, $application);
+            $this->assertNotNull($application->id);
         });
     }
 
