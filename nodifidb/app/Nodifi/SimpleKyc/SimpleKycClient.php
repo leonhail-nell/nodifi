@@ -7,6 +7,7 @@ use App\Nodifi\SimpleKyc\Exceptions\InvalidApplication;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
@@ -120,14 +121,13 @@ class SimpleKycClient implements Client
     {
     }
 
-    public function send(string $method = 'POST', string $url, $fields)
+    public function getApplicationStatus(Application $application): ApplicationStatusResponse
     {
-        $this->response = $this->request->send($method, $url, $this->request->mergeOptions([
-            'headers' => [
-                'Authorization' => "Bearer {$this->token()}",
-            ],
-            $this->request->bodyFormat => $fields,
-        ]));
+        return  new ApplicationStatusResponse(
+            $this->send(self::METHOD_POST, $this->url('/get-status/get-status'), [
+                'applicationId' => $application->id,
+            ])->json()
+        );
     }
 
     public function response(): ZttpResponse
