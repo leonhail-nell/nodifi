@@ -91,11 +91,11 @@ class SimpleKycClient implements Client
 
     public function getFullTree(Application $application)
     {
-        $this->send('POST', $this->url('/get-full-tree/get-full-tree'), [
+        return $this->send(self::METHOD_POST, $this->url('/get-full-tree/get-full-tree'), [
             'id' => $application->id,
-        ]);
+        ])->json();
+    }
 
-        return $this->json();
     }
 
     public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse
