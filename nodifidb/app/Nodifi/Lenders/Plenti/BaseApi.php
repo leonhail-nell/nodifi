@@ -28,11 +28,7 @@ abstract class BaseApi
         ],
         'quotable' => 'No',
         'actual-payment' => [],
-        'variables' => [
-            'ppsr' => 0,
-            'monthly-account-fee' => 0,
-            'setup-risk-fee' => 0,
-        ],
+        'variables' => [],
     ];
 
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders\Plenti';
@@ -95,6 +91,8 @@ abstract class BaseApi
                 $amountFinance = $productQuote['loanAmount'];
 
                 $comparison_rate = $this->getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, 0);
+                
+                list($bankFees,$monthlyAccountFee,$commissionIncGst, $riskFee, $originationFee) = $this->getUpfrontRepaymentFees($productQuote, $amountFinance);
 
                 $this->quoteResponse['quotable'] = 'Yes';
 
@@ -103,13 +101,19 @@ abstract class BaseApi
                     'customer-rate' => $productQuote['annualRate'],
                     'term-in-months' => $termInMonths,
                     'monthly-payment' => $monthlyPayment,
-                    'commission-inc-gst' => 0,
-                    'bank-fees' => 0,
-                    'broker-fee' => 0,
+                    'commission-inc-gst' => $commissionIncGst,
+                    'bank-fees' => $bankFees,
+                    'broker-fee' => $originationFee,
                     'naf' => $amountFinance,
                     'balloon' => 0,
-                    'account-fee' => 0,
+                    'account-fee' => $monthlyAccountFee,
                     'comparison-rate' => $comparison_rate,
+                ];
+                
+                $this->quoteResponse['variables'] = [
+                    'ppsr' => 0,
+                    'monthly-account-fee' => $monthlyAccountFee,
+                    'setup-risk-fee' => $riskFee,
                 ];
             }
         }
@@ -119,18 +123,17 @@ abstract class BaseApi
     {
         $client = new Client();
         $url = $this->url.'/'.$endpoint;
-        
-        // * email sent to chris
-        if (config('app.env') == 'dev' && strpos($endpoint,'lenderApplication') !== false) {
 
+        // * email sent to chris
+        if (config('app.env') == 'dev' && strpos($endpoint, 'lenderApplication') !== false) {
             $nodifiURL = LenderHelpers::getApplicationURL($this->application);
 
             $emailData = [
                 'to' => 'chris.sims@nodifi.com.au',
-                'cc' => ['joy.tapar@nodifi.com.au','vianca.aquino@nodifi.com.au'],
-                'subject' => ucfirst(config('app.env'))." - Plenti JSON Request",
+                'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                'subject' => ucfirst(config('app.env')).' - Plenti JSON Request',
                 'body' =>  ['url'=> $nodifiURL, 'body' =>  $request['body']],
-                'template' => 'emails/templates/bits/any'
+                'template' => 'emails/templates/bits/any',
             ];
 
             $email = new EmailController((object) $emailData);

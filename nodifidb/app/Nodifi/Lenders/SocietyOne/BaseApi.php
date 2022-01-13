@@ -68,6 +68,7 @@ abstract class BaseApi
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
         $maritalStatus = ($person->marital_status === 'DeFacto') ? 'Defacto' : $person->marital_status;
+        $brokerServiceFee = $this->getOriginationFee($loan->requested_broker_fee);
 
         return [
             'loan' => [
@@ -75,7 +76,7 @@ abstract class BaseApi
                 'purpose' => $this->enums['purpose'][$loan->personal_loan_reason],
                 'term' => $this->enums['term'][$loan->quoted_term_months] ?? null,
                 'repaymentFrequency' => 'Monthly',
-                'brokerServiceFee' => $loan->requested_broker_fee,
+                'brokerServiceFee' => $brokerServiceFee,
             ],
 
             'applicant' => [
