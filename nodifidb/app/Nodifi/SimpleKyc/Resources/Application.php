@@ -27,6 +27,20 @@ class Application extends DataTransferObject
         ]);
     }
 
+    public static function forBusiness(string $abn): self
+    {
+        return new self([
+            'abn' => $abn,
+        ]);
+    }
+
+    public static function forCompany(string $acn): self
+    {
+        return new self([
+            'acn' => $acn,
+        ]);
+    }
+
     public function __construct(array $parameters = [])
     {
         if (! isset($parameters['referenceId']) || blank($parameters['referenceId'])) {

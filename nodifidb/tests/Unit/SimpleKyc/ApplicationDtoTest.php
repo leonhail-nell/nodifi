@@ -63,4 +63,28 @@ class ApplicationDtoTest extends TestCase
         $this->assertInstanceOf(Application::class, $application);
         $this->assertEquals('this-is-the-id', $application->id);
     }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_can_instantiate_an_application_from_a_business()
+    {
+        $application = Application::forBusiness('12142682513');
+
+        $this->assertInstanceOf(Application::class, $application);
+        $this->assertEquals('12142682513', $application->abn);
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_can_instantiate_an_application_from_a_company()
+    {
+        $application = Application::forCompany('142682513');
+
+        $this->assertInstanceOf(Application::class, $application);
+        $this->assertEquals('142682513', $application->acn);
+    }
 }

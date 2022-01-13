@@ -31,9 +31,7 @@ class GetApplicationTest extends TestCase
     public function it_can_fetch_an_existing_application()
     {
         $response = $this->client->getApplication(
-            new Application([
-                'id' => '3929-1272-4948-3539',
-            ])
+            Application::forId('3929-1272-4948-3539')
         );
 
         $this->assertTrue($this->client->isOk());
@@ -50,9 +48,7 @@ class GetApplicationTest extends TestCase
         $this->expectExceptionCode(400);
 
         $this->client->getApplication(
-            new Application([
-                'id' => 'this-app-is-invalid',
-            ])
+            Application::forId('this-app-is-invalid')
         );
     }
 

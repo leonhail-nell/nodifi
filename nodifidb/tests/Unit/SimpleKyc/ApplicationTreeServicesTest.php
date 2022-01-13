@@ -29,9 +29,7 @@ class ApplicationTreeServicesTest extends TestCase
     public function it_can_fetch_the_tree_services_for_an_application()
     {
         $response = $this->client->getApplicationTreeServices(
-            new Application([
-                'id' => '3929-1272-4948-3539',
-            ])
+            Application::forId('3929-1272-4948-3539')
         );
 
         $this->assertTrue($this->client->isOk());

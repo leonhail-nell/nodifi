@@ -46,7 +46,7 @@ class CreateApplicationTest extends TestCase
     public function it_can_create_a_new_application_with_an_abn()
     {
         tap($this->client->createApplication(
-            new Application(['abn' => '12142682513'])
+            Application::forBusiness('12142682513')
         ), function (Application $application) {
             $this->assertTrue($this->client->isOk());
             $this->assertTrue(data_get($this->client->json(), 'response'));
@@ -63,7 +63,7 @@ class CreateApplicationTest extends TestCase
     public function it_can_create_a_new_application_with_an_acn()
     {
         tap($this->client->createApplication(
-            new Application(['acn' => '142682513'])
+            Application::forCompany('142682513')
         ), function ($application) {
             $this->assertTrue($this->client->isOk());
             $this->assertTrue(data_get($this->client->json(), 'response'));
@@ -83,7 +83,7 @@ class CreateApplicationTest extends TestCase
         $this->expectExceptionCode(400);
 
         $this->client->createApplication(
-            new Application(['abn' => 'abc123456'])
+            Application::forBusiness('abc123456')
         );
     }
 
@@ -97,7 +97,7 @@ class CreateApplicationTest extends TestCase
         $this->expectExceptionCode(500);
 
         $this->client->createApplication(
-            new Application(['acn' => 'abc123456'])
+            Application::forCompany('abc123456')
         );
     }
 }
