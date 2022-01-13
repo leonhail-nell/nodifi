@@ -15,7 +15,8 @@ class Personal extends BaseApi
         $validate = $this->getValidation($payload);
 
         if (! $validate->fails()) {
-            $results = $this->callAPI($payload);
+            $endpoint = config('services.'.$this->name.'.rate-estimate.url');
+            $results = $this->post($payload,$endpoint);
 
             if (! isset($results['code'])) {
                 $this->formatResponse($results, $application);

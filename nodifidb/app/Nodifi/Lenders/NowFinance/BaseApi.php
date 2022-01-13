@@ -69,11 +69,11 @@ abstract class BaseApi
         ];
     }
 
-    protected function callAPI($payload)
+    protected function post($payload, $endpoint)
     {
         $client = new Client();
 
-        $url = config('services.'.$this->name.'.get-customer-rate.url');
+        $url = config('services.'.$this->name.'.url').'/'.$endpoint;
         $tokenKey = config('services.'.$this->name.'.token-key');
 
         $request = [
@@ -101,10 +101,10 @@ abstract class BaseApi
                 $lenderName = ucwords(str_replace('-', ' ', $this->name));
 
                 LenderHelpers::sendErrorEmailNotif($data, $lenderName);
-            } else {
-                Log::error('Application ID: '.$this->application->id.' | NowFinance unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
             }
 
+            // Log::error('Application ID: '.$this->application->id.' | NowFinance unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+            
             return [
                 'code' => 500,
                 'message' => 'NowFinance unable to run. It might be an internal error.',

@@ -148,7 +148,7 @@ abstract class BaseApi
             if (config('app.env') == 'production') {
                 $data = [
                     'application' => $this->application,
-                    'api-endpoint' => $url,
+                    'api-endpoint' => $endpoint,
                     'error-message' => $exception->getMessage(),
                     'request-payload' => $request['body'],
                 ];
@@ -156,9 +156,10 @@ abstract class BaseApi
                 $lenderName = ucwords(str_replace('-', ' ', $this->name));
     
                 LenderHelpers::sendErrorEmailNotif($data, $lenderName);
-            } else {
-                Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
-            }
+            } 
+            
+            // Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+            
 
             return [
                 'code' => 500,

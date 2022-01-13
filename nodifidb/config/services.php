@@ -65,8 +65,9 @@ return [
 
     'society-one' => [
         'mode' => env('SOCIETYONE_MODE', 'development'),
+        'url' => env('SOCIETYONE_URL'),
         'rate-estimate' => [
-            'url' => env('SOCIETYONE_API_ENDPOINT'),
+            'url' => env('SOCIETYONE_GET_RATE_ENDPOINT'),
         ],
         'aggregator-id' => env('SOCIETYONE_AGGREGATOR_ID'),
         'broker-id' => env('SOCIETYONE_BROKER_ID'),
@@ -88,8 +89,9 @@ return [
 
     'now-finance' => [
         'mode' => env('NOWFINANCE_MODE', 'development'),
+        'url' => env('NOWFINANCE_URL'),
         'get-customer-rate' => [
-            'url' => env('NOWFINANCE_API_ENDPOINT'),
+            'url' => env('NOWFINANCE_CUSTOMER_RATE_ENDPOINT'),
         ],
         'token-key' => env('NOWFINANCE_TOKEN_KEY'),
     ],

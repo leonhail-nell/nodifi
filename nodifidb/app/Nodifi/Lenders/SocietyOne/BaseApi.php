@@ -98,11 +98,11 @@ abstract class BaseApi
         ];
     }
 
-    protected function callAPI($payload)
+    protected function post($payload, $endpoint)
     {
         $client = new Client();
 
-        $url = config('services.'.$this->name.'.rate-estimate.url');
+        $url = config('services.'.$this->name.'.url').'/'.$endpoint;
         $aggregator_id = config('services.'.$this->name.'.aggregator-id');
         $broker_id = config('services.'.$this->name.'.broker-id');
         $api_key = config('services.'.$this->name.'.api-key');
@@ -126,7 +126,7 @@ abstract class BaseApi
             if (config('app.env') == 'production') {
                 $data = [
                     'application' => $this->application,
-                    'api-endpoint' => $url,
+                    'api-endpoint' => $endpoint,
                     'error-message' => $exception->getMessage(),
                     'request-payload' => json_encode($payload),
                 ];
@@ -134,10 +134,10 @@ abstract class BaseApi
                 $lenderName = ucwords(str_replace('-', ' ', $this->name));
 
                 LenderHelpers::sendErrorEmailNotif($data, $lenderName);
-            } else {
-                Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
-            }
-
+            } 
+            
+            // Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+            
             return [
                 'code' => 500,
                 'message' => 'SocietyOne unable to run. It might be an internal error.',
