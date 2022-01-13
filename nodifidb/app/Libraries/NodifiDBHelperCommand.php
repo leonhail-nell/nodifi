@@ -7,11 +7,11 @@ use Symfony\Component\Process\Process;
 use ZipArchive;
 
 /**
- * This class is a handler for all nodifi 
+ * This class is a handler for all nodifi
  * added database commands. Each script
  * varies depending on the database connection.
  */
-class NodifiDBHelperCommand 
+class NodifiDBHelperCommand
 {
     private $driver = '';
     private $errorMessage = '';
@@ -26,9 +26,10 @@ class NodifiDBHelperCommand
     /**
      * this will get the config for databse import/export
      */
-    public function getConfig() {
+    public function getConfig()
+    {
         // lets make sure to clear cache to always get env values
-        Artisan::call('config:clear'); 
+        Artisan::call('config:clear');
         $this->config = [
             'environment'    => config('nodifi-export-import.environment'),
             'db_prefix'       => config('nodifi-export-import.db_prefix'),
@@ -44,17 +45,18 @@ class NodifiDBHelperCommand
         return $this->config ;
     }
 
-        /**
+    /**
      * run the command
      */
-    public function run($commanScript) {
+    public function run($commanScript)
+    {
         $process = new Process($commanScript);
-		$process->setTimeout($this->config['script_timeout']); 
-		$process->run();
+        $process->setTimeout($this->config['script_timeout']);
+        $process->run();
 
-        if ($process->isSuccessful()){
-			return true;
-		}
+        if ($process->isSuccessful()) {
+            return true;
+        }
 
         $this->errorMessage =  $process->getErrorOutput();
         return false;
@@ -64,12 +66,12 @@ class NodifiDBHelperCommand
      * Handles the truncate table
      * Proceedure may vary depending on driver
      */
-    public function truncateTables($args = []) {
-
+    public function truncateTables($args = [])
+    {
         if ($this->driver == 'mysql') {
             DB::statement('SET foreign_key_checks=0');
             $dbTables = DB::select('SELECT TABLE_NAME as "table_name" FROM information_schema.tables WHERE table_schema = "' . $args['database'] . '"');
-            foreach($dbTables as $table) {
+            foreach ($dbTables as $table) {
                 DB::statement('TRUNCATE TABLE `'. $args['database'] .'`.'. $table->table_name);
             }
             return true;
@@ -82,10 +84,11 @@ class NodifiDBHelperCommand
     /**
      * execute database size
      */
-    public function getDatabseSize($database = '') {
+    public function getDatabseSize($database = '')
+    {
         if (strtolower($this->driver) == 'mysql') {
             $rec =  DB::select('SELECT SUM(ROUND(((DATA_LENGTH + INDEX_LENGTH) / 1024 / 1024), 2)) AS "size"  FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = ?', [$database]);
-            // make sure it has value           
+            // make sure it has value
             if (empty($rec)) {
                 return;
             }
@@ -97,8 +100,8 @@ class NodifiDBHelperCommand
     /**
      * Query if database exists
      */
-    public function isDatabaseExist($database = '') {
-
+    public function isDatabaseExist($database = '')
+    {
         if (strtolower($this->driver) == 'mysql') {
             $rec =  DB::select('SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME =  ?', [$database]);
             return !empty($rec);
@@ -108,10 +111,12 @@ class NodifiDBHelperCommand
     /**
      * this will jsut dump sql
      */
-    public function executeDump($args = []) {
+    public function executeDump($args = [])
+    {
         if (strtolower($this->driver) == 'mysql') {
             $dumpFile =  $args['path'] . DIRECTORY_SEPARATOR . $args['filename'] ;
-            $command = sprintf('mysqldump --single-transaction --column-statistics=0 --user=%s --password=%s --host=%s %s > %s',
+            $command = sprintf(
+                'mysqldump --single-transaction --user=%s --password=%s --host=%s %s > %s',
                 escapeshellarg($args['username']),
                 escapeshellarg($args['password']),
                 escapeshellarg($args['host']),
@@ -128,11 +133,12 @@ class NodifiDBHelperCommand
     /**
      * Check if zip php ext is installed
      */
-    private function hasZipLibary() {
-         try {
+    private function hasZipLibary()
+    {
+        try {
             $zip = new ZipArchive;
             return true;
-        } catch(\Throwable $e) {
+        } catch (\Throwable $e) {
             $this->errorMessage = 'php ext-zip is not installed. Please check package dependencies';
             return false;
         }
@@ -142,10 +148,12 @@ class NodifiDBHelperCommand
     /**
      * Execute dump script and zip
      */
-    public function executeDumpAndZip($args = []) {
+    public function executeDumpAndZip($args = [])
+    {
         // lets check if zip archive is install and php ext-zip is enabled
-        if (!$this->hasZipLibary()) 
+        if (!$this->hasZipLibary()) {
             return false;
+        }
         
 
         // execute dump
@@ -157,8 +165,8 @@ class NodifiDBHelperCommand
         $zip = new ZipArchive;
         $dumpFile =  $args['path'] . DIRECTORY_SEPARATOR . $args['filename'] ;
         $zipFile = $dumpFile . '.zip';
-        if ($zip->open($zipFile, ZipArchive::CREATE) === TRUE) {
-            $zip->addFile($dumpFile, $args['filename']);  
+        if ($zip->open($zipFile, ZipArchive::CREATE) === true) {
+            $zip->addFile($dumpFile, $args['filename']);
             $zip->close();
             // lers remove dump file
             @unlink($dumpFile);
@@ -171,15 +179,17 @@ class NodifiDBHelperCommand
     /**
      * Unzipped file and import to dataabase
      */
-    public function executeUnzipImport($args = []) {
+    public function executeUnzipImport($args = [])
+    {
         // lets check if zip archive is install and php ext-zip is enabled
-        if (!$this->hasZipLibary())
+        if (!$this->hasZipLibary()) {
             return false;
+        }
 
         // lets start unzipping
         $zip = new ZipArchive;
 
-        if ($zip->open($args['fullpath']) !== TRUE) {
+        if ($zip->open($args['fullpath']) !== true) {
             $this->errorMessage = 'Unable to open zip file';
             return false;
         }
@@ -190,7 +200,7 @@ class NodifiDBHelperCommand
         $extractedFile = str_replace('.zip', '', $args['fullpath']);
 
         // lets execut dump
-        if(!$this->executeImport($args)) {
+        if (!$this->executeImport($args)) {
             @unlink($extractedFile);
             return false;
         }
@@ -199,21 +209,23 @@ class NodifiDBHelperCommand
         return true;
     }
 
-     /**
-     * Execute import script
-     */
-    public function executeImport($args = []) {
+    /**
+    * Execute import script
+    */
+    public function executeImport($args = [])
+    {
         if (strtolower($this->driver) == 'mysql') {
 
             // just to make sure to empty tables though sql dump has drop tables already
             DB::statement('SET foreign_key_checks=0');
             $dbTables = DB::select('SELECT TABLE_NAME as "table_name" FROM information_schema.tables WHERE table_schema = "' . $args['database'] . '"');
-            foreach($dbTables as $table) {
+            foreach ($dbTables as $table) {
                 DB::statement('TRUNCATE TABLE `'. $args['database'] .'`.'. $table->table_name);
             }
             
             $extractedFile = str_replace('.zip', '', $args['fullpath']);
-            $command = sprintf('mysql --user=%s --password=%s --host=%s %s < %s',
+            $command = sprintf(
+                'mysql --user=%s --password=%s --host=%s %s < %s',
                 escapeshellarg($args['username']),
                 escapeshellarg($args['password']),
                 escapeshellarg($args['host']),
@@ -235,7 +247,8 @@ class NodifiDBHelperCommand
     /**
      * script for getting domains
      */
-    public function getTenantDomain($tenantGuid) {
+    public function getTenantDomain($tenantGuid)
+    {
         $dt        = DB::connection('central')->select('select domain from domains where tenant_id = "' . $tenantGuid . '"');
         return empty($dt) ? null : explode('.', $dt[0]->domain)[0];
     }
@@ -243,8 +256,8 @@ class NodifiDBHelperCommand
     /**
      * just return  the error
      */
-    public function getError() {
+    public function getError()
+    {
         return  $this->errorMessage;
     }
-
 }
