@@ -5,6 +5,7 @@ namespace App\Nodifi\SimpleKyc;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\InvalidApplication;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
+use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
@@ -138,6 +139,30 @@ class SimpleKycClient implements Client
                 'applicationId' => $application->id,
             ])->json()
         );
+    }
+
+
+    /**
+     * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException
+     */
+    protected function send(string $method = 'POST', string $url, $fields): self
+    {
+        $method = strtolower($method);
+
+        /* @var \Zttp\ZttpResponse $this->response */
+        $this->response = $this->request->withHeaders([
+            'Authorization' => "Bearer {$this->token()}",
+        ])->{$method}($url, $fields);
+
+        if ($this->response->isServerError()) {
+            throw SimpleKycClientException::serverError($this->json(), $this->response->status());
+        }
+
+        if ($this->hasClientError()) {
+            throw SimpleKycClientException::fromResponse($this->json());
+        }
+
+        return $this;
     }
 
     public function response(): ZttpResponse
