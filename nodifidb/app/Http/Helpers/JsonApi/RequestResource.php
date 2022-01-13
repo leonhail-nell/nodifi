@@ -91,4 +91,26 @@ class RequestResource
 
         return $method;
     }
+
+    public function requestMethodIsCreate()
+    {
+        return $this->requestMethod() == "create";
+    }
+    public function requestMethodIsRead()
+    {
+        return $this->requestMethod() == "read";
+    }
+    public function requestMethodIsUpdate()
+    {
+        return $this->requestMethod() == "update";
+    }
+    public function requestMethodIsDelete()
+    {
+        return $this->requestMethod() == "delete";
+    }
+
+    public static function formatRelationshipAlias($alias)
+    {
+        return str_replace('-', '', lcfirst(ucwords($alias, '-')));
+    }
 }
