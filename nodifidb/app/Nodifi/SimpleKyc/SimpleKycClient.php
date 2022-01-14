@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
 use Zttp\PendingZttpRequest;
-use Zttp\Zttp;
 use Zttp\ZttpResponse;
 
 class SimpleKycClient implements Client
@@ -258,19 +257,19 @@ class SimpleKycClient implements Client
     protected function login(): void
     {
         $token = Cache::remember(self::TOKEN_CACHE_KEY, $this->tokenTimeout, function () {
-            return data_get(
-                Zttp::asFormParams()->accept('application/json')->withHeaders([
-                    'User-Agent' => 'PositiveLendingSolutions-Nodifi/1.0.0',
-                    'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
-                ])->post($this->url('/login/login'), [
-                    'username' => $this->username,
-                    'password' => $this->password,
-                ])->json(),
-                'token'
-            );
+            $response = (new PendingZttpRequest)->accept('application/json')->withHeaders([
+                'User-Agent' => self::USER_AGENT,
+                'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
+            ])->post($this->url('/login/login'), [
+                'username' => $this->username,
+                'password' => $this->password,
+            ])->json();
+
             if (SimpleKycError::isUnauthorised($response)) {
                 throw SimpleKycClientException::fromResponse($response);
             }
+
+            return data_get($response, 'token');
         });
 
         $this->request->withHeaders([
