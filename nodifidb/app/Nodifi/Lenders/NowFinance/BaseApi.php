@@ -8,6 +8,7 @@ use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Str;
 
 abstract class BaseApi
 {
@@ -37,6 +38,9 @@ abstract class BaseApi
     public function __construct($application)
     {
         $this->application = $application;
+
+        $lenderName = ucfirst(Str::camel($this->name));
+        $this->enums = LenderHelpers::getEnumValues($lenderName);
     }
 
     protected function data()
@@ -64,7 +68,7 @@ abstract class BaseApi
             'score' => $person->comprehensive_credit_score,
             'loan_amount' => $loanAmount,
             'term_in_months' => $loan->quoted_term_months,
-            'billing_frequency' => 'weekly',
+            'billing_frequency' => $this->enums['billing_frequency'][$loan->requested_payment_frequency],
             'origination_fee' => $originationFee,
         ];
     }
