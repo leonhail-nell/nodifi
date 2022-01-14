@@ -28,7 +28,7 @@ class TermGroupsBaseData
             'slug' => 'term-group-test-2',
             'description' => 'Term group test 2',
             'terms' => [
-                "test-2a",
+                "test-2",
                 "test-3",
             ],
         ],
@@ -51,14 +51,13 @@ class TermGroupsBaseData
                 "now-discretionary-expenses-001",
                 "now-electronic-communication-001",
                 "now-equifax-verification-exchange-001",
-                "plenti-balloon-001",
             ],
         ],
         [
             'slug' => 'now-pl-submission-joint',
             'description' => 'Used for Now Finance Personal Loan submissions for JOINT applicants',
             'terms' => [
-                "now-accuracy-002",
+                "now-accuracy-002a",
                 "now-privacy-002",
                 "now-discretionary-expenses-002",
                 "now-electronic-communication-002",

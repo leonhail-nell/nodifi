@@ -54,24 +54,24 @@ class TermsBaseData
         // plenti - individual
 
         [
-            'slug' => 'plenti-privacy-individual-1',
+            'slug' => 'plenti-privacy-001',
             'description' => null,
-            'content' => 'plenti/individual/plenti-privacy-individual-1.jsonc',
+            'content' => 'plenti/plenti-privacy-001.jsonc',
         ],
         [
-            'slug' => 'plenti-credit-reporting-individual-1',
+            'slug' => 'plenti-credit-reporting-001',
             'description' => null,
-            'content' => 'plenti/individual/plenti-credit-reporting-individual-1.jsonc',
+            'content' => 'plenti/plenti-credit-reporting-001.jsonc',
         ],
         [
-            'slug' => 'plenti-credit-guide-individual-1',
+            'slug' => 'plenti-credit-guide-001',
             'description' => null,
-            'content' => 'plenti/individual/plenti-credit-guide-individual-1.jsonc',
+            'content' => 'plenti/plenti-credit-guide-001.jsonc',
         ],
         [
-            'slug' => 'plenti-balloon-individual-1',
+            'slug' => 'plenti-balloon-001',
             'description' => null,
-            'content' => 'plenti/individual/plenti-balloon-individual-1.jsonc',
+            'content' => 'plenti/plenti-balloon-001.jsonc',
         ],
 
         /**
@@ -84,57 +84,57 @@ class TermsBaseData
         // now - individual
 
         [
-            'slug' => 'now-accuracy-individual-1',
+            'slug' => 'now-accuracy-001',
             'description' => null,
-            'content' => 'now/individual/now-accuracy-individual-1.jsonc',
+            'content' => 'now/now-accuracy-001.jsonc',
         ],
         [
-            'slug' => 'now-privacy-individual-1',
+            'slug' => 'now-privacy-001',
             'description' => null,
-            'content' => 'now/individual/now-privacy-individual-1.jsonc',
+            'content' => 'now/now-privacy-001.jsonc',
         ],
         [
-            'slug' => 'now-discretionary-expenses-individual-1',
+            'slug' => 'now-discretionary-expenses-001',
             'description' => null,
-            'content' => 'now/individual/now-discretionary-expenses-individual-1.jsonc',
+            'content' => 'now/now-discretionary-expenses-001.jsonc',
         ],
         [
-            'slug' => 'now-electronic-communication-individual-1',
+            'slug' => 'now-electronic-communication-001',
             'description' => null,
-            'content' => 'now/individual/now-electronic-communication-individual-1.jsonc',
+            'content' => 'now/now-electronic-communication-001.jsonc',
         ],
         [
-            'slug' => 'now-equifax-verification-exchange-individual-1',
+            'slug' => 'now-equifax-verification-exchange-001',
             'description' => null,
-            'content' => 'now/individual/now-equifax-verification-exchange-individual-1.jsonc',
+            'content' => 'now/now-equifax-verification-exchange-001.jsonc',
         ],
 
         // now - joint
 
         [
-            'slug' => 'now-accuracy-joint-1',
+            'slug' => 'now-accuracy-002',
             'description' => null,
-            'content' => 'now/joint/now-accuracy-joint-1.jsonc',
+            'content' => 'now/now-accuracy-002.jsonc',
         ],
         [
-            'slug' => 'now-privacy-joint-1',
+            'slug' => 'now-privacy-002',
             'description' => null,
-            'content' => 'now/joint/now-privacy-joint-1.jsonc',
+            'content' => 'now/now-privacy-002.jsonc',
         ],
         [
-            'slug' => 'now-discretionary-expenses-joint-1',
+            'slug' => 'now-discretionary-expenses-002',
             'description' => null,
-            'content' => 'now/joint/now-discretionary-expenses-joint-1.jsonc',
+            'content' => 'now/now-discretionary-expenses-002.jsonc',
         ],
         [
-            'slug' => 'now-electronic-communication-joint-1',
+            'slug' => 'now-electronic-communication-002',
             'description' => null,
-            'content' => 'now/joint/now-electronic-communication-joint-1.jsonc',
+            'content' => 'now/now-electronic-communication-002.jsonc',
         ],
         [
-            'slug' => 'now-equifax-verification-exchange-joint-1',
+            'slug' => 'now-equifax-verification-exchange-002',
             'description' => null,
-            'content' => 'now/joint/now-equifax-verification-exchange-joint-1.jsonc',
+            'content' => 'now/now-equifax-verification-exchange-002.jsonc',
         ],
     ];
 
