@@ -41,9 +41,7 @@ class LoginTest extends TestCase
         $this->expectException(LoginFailedException::class);
         $this->expectExceptionCode(401);
 
-        tap(app(Client::class), function (Client $client) {
-            $this->assertTrue($client->hasClientError());
-        });
+        app(Client::class);
     }
 
     /**
@@ -57,8 +55,6 @@ class LoginTest extends TestCase
         $this->expectException(LoginFailedException::class);
         $this->expectExceptionCode(401);
 
-        tap(app(Client::class), function (Client $client) {
-            $this->assertTrue($client->hasClientError());
-        });
+        app(Client::class);
     }
 }
