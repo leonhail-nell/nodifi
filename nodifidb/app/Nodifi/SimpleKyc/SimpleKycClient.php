@@ -109,10 +109,6 @@ class SimpleKycClient implements Client
         ])->json();
     }
 
-    public function getApplicationTreeItem(Application $application, string $service)
-    {
-    }
-
     public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse
     {
         return new ApplicationTreeServicesResponse(
@@ -120,6 +116,10 @@ class SimpleKycClient implements Client
                 'id' => $application->id,
             ])->json()
         );
+    }
+
+    public function getApplicationTreeItem(Application $application, string $service)
+    {
     }
 
     public function getAllApplicationReports(Application $application): ApplicationReportsResponse
