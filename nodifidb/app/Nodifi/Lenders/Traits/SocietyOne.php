@@ -96,10 +96,7 @@ trait SocietyOne
 
     public function sumLivingExpenses($expenses)
     {
-        $exclude = ['living_food_and_clothing', 'living_utilities_and_rates', 'living_tv_and_communications', 'living_transport'];
-        $livingKey = null;
-        $totalExpenses = null;
-        $otherExpenses = null;
+        $totalExpenses = 0;
 
         foreach ($expenses as $key => $expense) {
             $attributes = array_keys($expense->toArray());
@@ -112,22 +109,16 @@ trait SocietyOne
 
             foreach ($attributes as $keys => $value) {
                 if (strpos($value, 'living_') !== false) {
-                    if (! in_array($value, $exclude) && $expense->$value != null) {
-                        $otherExpenses[] = $expense->$value;
-                    }
 
                     if ($expense->$value != null) {
-                        $totalExpenses[] = $expense->$value;
+                        $totalExpenses += $expense->$value;
                     }
                 }
             }
         }
 
-        $expenseObj = $expenses[$livingKey] ?? null;
+        return $totalExpenses;
 
-        if (is_array($totalExpenses) && is_array($otherExpenses)) {
-            return [array_sum($totalExpenses), array_sum($otherExpenses), $expenseObj];
-        }
     }
 
     public function sumMonthlyNetIncome($incomes)
@@ -150,12 +141,10 @@ trait SocietyOne
         $secIncome = [];
 
         foreach ($secondaryIncomes as $income) {
-
-            $kind = Helpers::getKindName('Income', $income->kind->id);
             
             $secIncome[] = [
                 'type' => $enum['income_type'][$income->employment_job_status] ?? null,
-                'amount' => (int) $income->net_monthly_amount ?? 0, //* convert this to monthly
+                'amount' => (int) $income->net_monthly_amount ?? 0,
                 'frequency' => 'Monthly',
             ];
         }
@@ -167,4 +156,97 @@ trait SocietyOne
     {
         return min(990, $requestedBrokerFee);
     }
+
+    public function mapDebts($liabilities, $enum)
+    {
+        $debts = [];
+
+        if ($liabilities) {
+            foreach ($liabilities as $key => $liability) {
+
+                $kind = Helpers::getMostParentKindName('Liability', $liability->kind->id);
+                $type = $enum['debt_type'][$kind] ?? null;
+
+                if ($type) {
+                    $expenses = $liability->expenses->toArray();
+
+                    $sumClaimedMonthlyRepayment = 0;
+                    foreach ($expenses as $k => $expense) {
+                        $sumClaimedMonthlyRepayment += $expense['payment_amount'];
+                    }
+
+                    $debts[] = [
+                        'type' => $type,
+                        'financialInstitution' => $liability->financial_institution,
+                        'consolidate' => $type == 'Mortgage' ? true : false,
+                        'limit' => (int) $liability->credit_limit ?? 0,
+                        'amountOwing' => (int) $liability->amount_owing ?? 0,
+                        'repaymentAmount' => (int) $sumClaimedMonthlyRepayment ?? 0,
+                        'repaymentFrequency' => $enum['frequency'][$expense['payment_frequency']],
+                        'jointMortgage' => $type == 'Mortgage' ? true : false,
+                    ];
+                }
+            }
+        }
+
+        return $debts;
+    }
+
+    public function sumRental($expenses)
+    {
+        $amount = 0;
+
+        if (!empty($expenses)) {
+
+            foreach ($expenses as $key => $expense) {
+
+                $related_kind = Helpers::getKindName('Expense', $expense->kind->id);
+
+                if (strpos($related_kind, 'Renter') !== false) {
+
+                    $amount += $this->getMonthlyPayment($expense->payment_frequency , $expense->payment_amount);
+                }
+            }
+
+            return (int) $amount;
+        }
+    }
+
+    public function getMonthlyPayment($repaymentFrequency, $repaymentAmount)
+    {
+        if ($repaymentFrequency == 'Weekly') {
+            return ($repaymentAmount * 52) / 12;
+        } elseif ($repaymentFrequency == 'Fortnightly') {
+            return ($repaymentAmount * 26) / 12;
+        }else{
+            return $repaymentAmount;
+        }
+    }
+
+    public function mapAssets($assets, $enum)
+    {
+
+        if (!empty($assets)) {
+
+            foreach ($assets as $key => $asset) {
+
+                $address = $asset->address;
+                if ($address) {
+                    $state = $enum['state'][$address->state] ?? $address->state;
+                }
+
+                $kind = Helpers::getMostParentKindName('Asset', $asset->kind->id);
+
+                return  [
+                    'ownership' => 'Dealer sale', // * dont know where to map this
+                    'assetType' => 'Motor vehicle', // * need to map this
+                    'make' => $asset->make ?? null,
+                    // 'model' => 1234 ?? null,
+                    // 'registrationNumber' => null,
+                    'state' => $state ?? null
+                ];
+            }
+        }
+    }
+
 }

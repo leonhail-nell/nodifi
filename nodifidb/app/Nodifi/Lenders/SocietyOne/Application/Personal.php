@@ -35,13 +35,9 @@ class Personal extends BaseApi
 
         $this->payload = $this->preparePayload();
 
-        // dd($this->payload);
+        $response = $this->post($this->payload, $this->endpoint);
 
-        // if (is_null($lenderSub) ) {
-
-        $this->setRequest($this->payload);
-
-        $response = $this->post($this->request, $this->endpoint);
+        dd($response);
 
         if (is_array($response)) {
             abort('400', $response['message']);
@@ -55,12 +51,6 @@ class Personal extends BaseApi
         $lenderSub->external_reference = $response['Id'] ?? null;
         $lenderSub->name = self::LENDER_NAME;
         $lenderSub->save();
-
-        // }else{
-
-        //     Log::error("Update Application is not supported of Plenti API.");
-
-        // }
     }
 
     protected function preparePayload()
@@ -90,7 +80,6 @@ class Personal extends BaseApi
         // * Financial Objects -------------------------------------
 
         $occupancies = $person->occupancies;
-        $purchase = $application->purchases->first();
         $incomes = $person->incomes;
         $expenses = $person->expenses;
         $assets = $person->assets;
@@ -98,42 +87,27 @@ class Personal extends BaseApi
 
         // * Calculate Variables -------------------------------------
 
-        $address = $this->getCurrentAddressOccupancy($occupancies);
         $income = $this->getCurrentIncome($incomes);
 
-        [$totalExpenses, $otherExpenses, $expense] = $this->sumLivingExpenses($expenses);
-
-        $employmentStartDate = (! empty($income->start_date)) ? date('Y-m-d\TH:i:s', strtotime($income->start_date)) : null;
+        $totalLivingExpenses = (int) $this->sumLivingExpenses($expenses) ?? 0;
 
         $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
-
-      
-
-        // $ownershipStatus = $this->mapOwnershipStatusFullapp($assets, $address['Current Occupancy']);
 
         // * AUX Fields -------------------------------------
 
         // * Array Map -------------------------------------
-        // $debtsArr = $this->mapDebts($liabilities, $this->enums);
-
-        $secIncomesArr = $this->getSecondaryIncomes($secondaryIncomes, $this->enums);
-
-        dd($secIncomesArr);
 
         $isLocal = config('app.env') != 'production' ? true : false;
-        $broker = $application->owner;
-
-       
 
         return [
 
             'quote' => [
                 'applicationId' => $application->guid,
-                'amount' => $loan->lead_loan_amount,
+                'amount' => (int) $loan->lead_loan_amount,
                 'term' => $loan->quoted_term_months, //* need enum
                 'repaymentFrequency' => 'Monthly',
                 'loanType' => $loan->loan_type, //* need enum
-                'brokerServiceFee' => $loan->requested_broker_fee,
+                'brokerServiceFee' => (int) $loan->requested_broker_fee,
             ],
             'primaryIncome' => [
                 'type' => $income->employment_job_status, //* need enum
@@ -142,36 +116,14 @@ class Personal extends BaseApi
                 'frequency' => 'Monthly',
                 'partnerIncome' => ($spouse != null) ? (int) $this->sumMonthlyNetIncome($spouseIncomes) : 0,
             ],
-            'additionalIncome' => [
-                'type' => null,
-                'name' => null,
-                'amount' => null,
-                'frequency' => null,
-            ],
-            'debts' => [
-                'type' => null,
-                'financialInstitution' => null,
-                'consolidate' => true,
-                'limit' => null,
-                'amountOwing' => null,
-                'repaymentAmount' => null,
-                'repaymentFrequency' => null,
-                'jointMortgage' => null,
-            ],
+            'additionalIncome' => $this->getSecondaryIncomes($secondaryIncomes, $this->enums),
+            'debts' => $this->mapDebts($liabilities, $this->enums),
             'expenses' => [
-                'rentAmount' => null,
-                'rentFrequency' => null,
-                'livingExpenses' => null,
+                'rentAmount' => (int) $this->sumRental($expenses) ?? 0,
+                'rentFrequency' => 'Monthly',
+                'livingExpenses' => (int) $totalLivingExpenses,
             ],
-            'assets' => [
-                'ownership' => null,
-                'assetType' => null,
-                'make' => null,
-                'model' => null,
-                'registrationNumber' => null,
-                'state' => 'NSW',
-            ]
-        
+            'assets' => $this->mapAssets($assets, $this->enums)
         ];
     }
 }

@@ -124,8 +124,6 @@ abstract class BaseApi
 
         $request = $this->setRequest($payload);
 
-        dd($request);
-
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();

@@ -49,10 +49,10 @@ return [
     ],
 
     'debt_type' => [
-        'Cards & Credit' => '',
-        'Loan - Asset' => '',
+        'Cards & Credit' => 'Credit Card/Overdraft',
+        'Loan - Asset' => 'Personal loan/Car loan',
         'Loan - Other' => '',
-        'Loan - Real Estate' => '',
+        'Loan - Real Estate' => 'Mortgage',
         'Other Liability' => ''
     ],
 
@@ -67,12 +67,21 @@ return [
     ],
 
     'state' => [
-        'Cash in Bank' => '',
-        'Home Contents' => '',
-        'Property - Investment' => '',
-        'Property - Owner Occupied' => '',
-        'Stock & Equipment' => '',
-        'Vehicle - Motor' => '',
-        'Vehicle - Other' => ''
+        'New South Wales' => 'NSW',
+        'Queensland' => 'QLD',
+        'Victoria' => 'VIC',
+        'Tasmania' => 'TAS',
+        'Western Australia' => 'WA',
+        'South Australia' => 'SA',
+        'New Zealand' => 'NZ',
+        'Northern Territory' => 'NT',
+        'Australian Capital Territory' => 'ACT',
+    ],
+
+    'frequency' => [
+        'Weekly' => 'Weekly',
+        'Fortnightly' => 'Fortnightly',
+        'Monthly' => 'Monthly',
+        'Annual' => 'Yearly',
     ]
 ];
