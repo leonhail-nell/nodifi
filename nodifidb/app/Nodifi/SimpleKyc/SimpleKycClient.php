@@ -42,6 +42,8 @@ class SimpleKycClient implements Client
      */
     protected int $tokenTimeout;
 
+    protected bool $retried = false;
+
     public function __construct(
         string $baseUrl,
         string $ocpmApiSubscriptionKey,
@@ -167,9 +169,26 @@ class SimpleKycClient implements Client
             throw SimpleKycClientException::serverError($this->json(), $this->response->status());
         }
 
+        if ($this->isUnauthorised() && ! $this->retried) {
+            // Ensure we don't get into a retry loop
+            $this->retried = true;
+
+            // The token we had was either invalid or expired
+            Cache::forget(self::TOKEN_CACHE_KEY);
+
+            // Reinitialise the client, such that the headers are reset with new token
+            $this->init();
+
+            // Retry the request
+            return $this->send(...func_get_args());
+        }
+
         if ($this->hasClientError()) {
             throw SimpleKycClientException::fromResponse($this->json());
         }
+
+        // Ensure subsequent requests will be possible
+        $this->retried = false;
 
         return $this;
     }
