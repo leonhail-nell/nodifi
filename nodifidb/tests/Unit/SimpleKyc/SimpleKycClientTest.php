@@ -5,7 +5,9 @@ namespace Tests\Unit\SimpleKyc;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Resources\Application;
+use App\Nodifi\SimpleKyc\SimpleKycClient;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Tests\TestCase;
 
@@ -21,6 +23,13 @@ class SimpleKycClientTest extends TestCase
 
         $this->expectException(LoginFailedException::class);
         $this->expectExceptionCode(401);
+        // Place a token into cache so the API login is skipped, but will
+        // still raise an authorisation exception that triggers reauth.
+        Cache::put(
+            SimpleKycClient::TOKEN_CACHE_KEY,
+            'thisisinvalid-'.uniqid(),
+            Date::now()->addSeconds(10)
+        );
 
         /** @var Client $client */
         $client = App::make(Client::class);

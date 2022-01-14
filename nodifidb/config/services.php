@@ -92,6 +92,7 @@ return [
             'username' => env('SIMPLEKYC_API_USERNAME'),
             'password' => env('SIMPLEKYC_API_PASSWORD'),
             'token' => env('SIMPLEKYC_API_TOKEN'),
+            'token_timeout' => env('SIMPLEKYC_TOKEN_TIMEOUT', 11 * 60 * 60), // 11 hours in seconds
         ],
     ],
 ];

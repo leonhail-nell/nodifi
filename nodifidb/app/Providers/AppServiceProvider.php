@@ -42,7 +42,7 @@ class AppServiceProvider extends ServiceProvider
                 $config['ocp_apim_subscription_key'],
                 $config['api']['username'],
                 $config['api']['password'],
-                $config['api']['token'],
+                $config['api']['token_timeout'],
             );
         });
     }

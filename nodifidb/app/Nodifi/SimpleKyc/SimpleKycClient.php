@@ -9,6 +9,7 @@ use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
 use DateTime;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
@@ -19,11 +20,12 @@ class SimpleKycClient implements Client
 {
     public const METHOD_POST = 'POST';
 
+    public const TOKEN_CACHE_KEY = 'simplekyc::api.token';
+
     protected string $baseUrl;
 
     protected string $ocpApimSubscriptionKey;
 
-    protected ?string $token;
 
     protected PendingZttpRequest $request;
 
@@ -31,41 +33,29 @@ class SimpleKycClient implements Client
 
     protected MessageBag $errors;
 
+    /**
+     * How long - in seconds - the token should be kept in our cache before refreshing.
+     */
+    protected int $tokenTimeout;
+
     public function __construct(
         string $baseUrl,
         string $ocpmApiSubscriptionKey,
         string $username,
         string $password,
-        ?string $token = null
+        int $tokenTimeout
     ) {
         $this->baseUrl = $baseUrl;
         $this->ocpApimSubscriptionKey = $ocpmApiSubscriptionKey;
         $this->token = $token;
+        $this->tokenTimeout = $tokenTimeout;
 
         $this->init();
-
-        if (blank($this->token)) {
-            $this->login($username, $password);
-        }
     }
 
-    public function login(string $username, string $password): void
+    public function token(): ?string
     {
-        $this->post('/login/login', [
-            'username' => $username,
-            'password' => $password,
-        ]);
-
-        $this->token = data_get($this->response()->json(), 'token');
-
-        $this->request->withHeaders([
-            'Authorization' => "Bearer {$this->token()}",
-        ]);
-    }
-
-    public function token(): string
-    {
-        return $this->token;
+        return Cache::get(self::TOKEN_CACHE_KEY);
     }
 
     /**
@@ -222,7 +212,7 @@ class SimpleKycClient implements Client
         return $this->errors;
     }
 
-    protected function init()
+    protected function init(): void
     {
         $this->errors = new MessageBag;
 
@@ -235,6 +225,29 @@ class SimpleKycClient implements Client
                     'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
                 ]);
         });
+
+        $this->login();
+    }
+
+    protected function login(): void
+    {
+        $token = Cache::remember(self::TOKEN_CACHE_KEY, $this->tokenTimeout, function () {
+            return data_get(
+                Zttp::asFormParams()->accept('application/json')->withHeaders([
+                    'User-Agent' => 'PositiveLendingSolutions-Nodifi/1.0.0',
+                    'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
+                ])->post($this->url('/login/login'), [
+                    'username' => $this->username,
+                    'password' => $this->password,
+                ])->json(),
+                'token'
+            );
+        });
+
+        $this->request->withHeaders([
+            'Authorization' => "Bearer {$token}",
+        ]);
+    }
 
     protected function isUnauthorised(): bool
     {
