@@ -46,7 +46,7 @@ class Personal extends BaseApi
         }
 
         $termInMonths = $response['data']['loan_term'];
-        $monthlyPayment = $response['data']['repayment_amount'];
+        $monthlyPayment = $this->getMonthlyPayment($response['data']['repayment_frequency'], $response['data']['repayment_amount']);
         $amountFinance = $response['data']['total_amount_inc_fees'];
         $originationFee = (isset($response['data']['origination_fee'])) ? $response['data']['origination_fee'] : $response['origination_fee'];
 
@@ -77,6 +77,5 @@ class Personal extends BaseApi
                 return $rateEstimate;
             }
         }
-
     }
 }

@@ -162,4 +162,9 @@ trait SocietyOne
 
         return $secIncome;
     }
+    
+    public function getOriginationFee($requestedBrokerFee)
+    {
+        return min(990, $requestedBrokerFee);
+    }
 }

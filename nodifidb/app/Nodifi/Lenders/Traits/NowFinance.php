@@ -29,4 +29,13 @@ trait NowFinance
             break;
         }
     }
+
+    public function getMonthlyPayment($repaymentFrequency, $repaymentAmount)
+    {
+        if ($repaymentFrequency == 'weekly') {
+            return ($repaymentAmount * 52) / 12;
+        } elseif ($repaymentFrequency == 'fortnightly') {
+            return ($repaymentAmount * 26) / 12;
+        }
+    }
 }
