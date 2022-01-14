@@ -6,8 +6,8 @@ use RuntimeException;
 
 class LoginFailedException extends RuntimeException
 {
-    public static function invalidCredentials(string $message)
+    public static function invalidCredentials(string $message, int $code)
     {
-        return new self($message);
+        return new self($message, $code);
     }
 }
