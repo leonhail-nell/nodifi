@@ -50,7 +50,7 @@ class SimpleKycClientException extends InvalidArgumentException
             $code,
             data_get($error, 'message'),
             data_get($error, 'details.field') ?: 'Unspecified',
-        ]), (int) Str::after(data_get($error, 'errorId'), 'ERROR-'));
+        ]), static::code($error));
     }
 
     protected static function simpleError(array $error): self
@@ -61,7 +61,7 @@ class SimpleKycClientException extends InvalidArgumentException
             $message = sprintf('%s: %s', $message, implode(' ', $details));
         }
 
-        return new self($message, self::CODE_BAD_REQUEST);
+        return new self($message, static::code($error));
     }
 
     protected static function unhandledError(string $code, array $error): self
@@ -81,5 +81,22 @@ class SimpleKycClientException extends InvalidArgumentException
     public static function unauthorised(array $error): bool
     {
         return SimpleKycError::isUnauthorised($error);
+    }
+
+    public static function code(array $error): int
+    {
+        if (static::unauthorised($error)) {
+            return SimpleKycError::CODE_UNAUTHORISED;
+        }
+
+        if (static::notFound($error)) {
+            return SimpleKycError::CODE_NOT_FOUND;
+        }
+
+        if ($errorId = data_get($error, 'errorId')) {
+            return (int) Str::after($errorId, 'ERROR-');
+        }
+
+        return SimpleKycError::CODE_BAD_REQUEST;
     }
 }

@@ -49,7 +49,7 @@ class GetApplicationTest extends TestCase
         $this->expectExceptionCode(SimpleKycError::CODE_BAD_REQUEST);
 
         $this->client->getApplication(
-            Application::forId('this-app-is-invalid')
+            Application::forId('1111-1111-1111-1111')
         );
     }
 
@@ -116,6 +116,21 @@ class GetApplicationTest extends TestCase
             Application::forId('8964-3913-8956-8409')
         );
 
-        $this->markTestIncomplete('This is where I got to today.');
+        $this->assertTrue($this->client->isOk());
+        $this->assertEquals('8964-3913-8956-8409', data_get($response, 'applicationId'));
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_handles_a_missing_application_when_fetching_application_data()
+    {
+        $this->expectException(SimpleKycClientException::class);
+        $this->expectExceptionCode(SimpleKycError::CODE_NOT_FOUND);
+
+        $this->client->getApplicationData(
+            Application::forId('1111-1111-1111-1111')
+        );
     }
 }

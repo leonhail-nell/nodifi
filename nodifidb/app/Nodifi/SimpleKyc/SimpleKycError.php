@@ -18,6 +18,8 @@ class SimpleKycError
 
     public const ERROR_NOT_FOUND = 'SK-400-4';
 
+    protected string $code;
+
     protected array $errors = [
         'SK-400-1' => 'Invalid format. Please check your input and try again.',
         'SK-400-2' => 'Invalid type parameter. Valid options are `entity` and `individual`.',
@@ -39,8 +41,6 @@ class SimpleKycError
         'SK-401-1' => 'User access rejected. Please check your token.',
         'SK-403-2' => 'Forbidden.',
     ];
-
-    protected string $code;
 
     protected function __construct(string $code)
     {
