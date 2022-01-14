@@ -219,6 +219,11 @@ class SimpleKycClient implements Client
             && $this->response->isOk();
     }
 
+    public function notFound(): bool
+    {
+        return SimpleKycError::isNotFound($this->json());
+    }
+
     public function hasClientError(): bool
     {
         if ($this->response->isClientError()) {

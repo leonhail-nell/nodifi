@@ -66,6 +66,11 @@ class SimpleKycError
         return false;
     }
 
+    public static function isNotFound(array $error): bool
+    {
+        return data_get($error, 'details.errorCode') === self::ERROR_NOT_FOUND;
+    }
+
     public static function fromCode(string $code): self
     {
         return new self($code);

@@ -73,6 +73,11 @@ class SimpleKycClientException extends InvalidArgumentException
         return new self(sprintf('Unhandled error `%s`: %s', $code, $message));
     }
 
+    public static function notFound(array $error): bool
+    {
+        return SimpleKycError::isNotFound($error);
+    }
+
     public static function unauthorised(array $error): bool
     {
         return SimpleKycError::isUnauthorised($error);

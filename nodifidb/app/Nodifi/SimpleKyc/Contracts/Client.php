@@ -90,6 +90,11 @@ interface Client
     public function isOk(): bool;
 
     /**
+     * Determine if the last recorded request resulted in a not found error.
+     */
+    public function notFound(): bool;
+
+    /**
      * Determine if the last recorded request had a client error.
      */
     public function hasClientError(): bool;

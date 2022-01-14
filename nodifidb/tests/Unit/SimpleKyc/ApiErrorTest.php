@@ -92,6 +92,17 @@ class ApiErrorTest extends TestCase
         SimpleKycError::fromCode('SK-999-99');
     }
 
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_handles_not_found_errors()
+    {
+        $this->assertTrue(
+            SimpleKycError::isNotFound($this->fixture('simplekyc-api-error-detailed-not-found'))
+        );
+    }
+
     public function authorisationErrorProvider(): array
     {
         return [
