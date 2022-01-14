@@ -235,6 +235,10 @@ class SimpleKycClient implements Client
                     'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
                 ]);
         });
+
+    protected function isUnauthorised(): bool
+    {
+        return SimpleKycError::isUnauthorised($this->json());
     }
 
     /**

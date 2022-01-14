@@ -6,6 +6,10 @@ use InvalidArgumentException;
 
 class SimpleKycError
 {
+    public const CODE_UNAUTHORISED = 401;
+
+    public const ERROR_UNAUTHORISED = 'ERROR-401';
+
     protected array $errors = [
         'SK-400-1' => 'Invalid format. Please check your input and try again.',
         'SK-400-2' => 'Invalid type parameter. Valid options are `entity` and `individual`.',
@@ -37,6 +41,21 @@ class SimpleKycError
         }
 
         $this->code = $code;
+    }
+
+    public static function isUnauthorised(array $error): bool
+    {
+        foreach (['response', 'statusCode'] as $key) {
+            if (data_get($error, $key) === self::CODE_UNAUTHORISED) {
+                return true;
+            }
+        }
+
+        if (data_get($error, 'errorId') === self::ERROR_UNAUTHORISED) {
+            return true;
+        }
+
+        return false;
     }
 
     public static function fromCode(string $code): self

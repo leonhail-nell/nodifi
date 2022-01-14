@@ -10,10 +10,6 @@ class SimpleKycClientException extends InvalidArgumentException
 {
     public const CODE_BAD_REQUEST = 400;
 
-    public const CODE_UNAUTHORISED = 401;
-
-    public const ERROR_UNAUTHORISED = 'ERROR-401';
-
     public static function error(string $code): ?string
     {
         return SimpleKycError::fromCode($code);
@@ -27,7 +23,10 @@ class SimpleKycClientException extends InvalidArgumentException
     public static function fromResponse(array $error)
     {
         if (static::unauthorised($error)) {
-            throw LoginFailedException::invalidCredentials(data_get($error, 'message'), self::CODE_UNAUTHORISED);
+            throw LoginFailedException::invalidCredentials(
+                data_get($error, 'message'),
+                SimpleKycError::CODE_UNAUTHORISED
+            );
         }
 
         if (static::hasErrorDetails($error)) {
@@ -78,16 +77,6 @@ class SimpleKycClientException extends InvalidArgumentException
 
     public static function unauthorised(array $error): bool
     {
-        foreach (['response', 'statusCode'] as $key) {
-            if (data_get($error, $key) === self::CODE_UNAUTHORISED) {
-                return true;
-            }
-        }
-
-        if (data_get($error, 'errorId') === self::ERROR_UNAUTHORISED) {
-            return true;
-        }
-
-        return false;
+        return SimpleKycError::isUnauthorised($error);
     }
 }
