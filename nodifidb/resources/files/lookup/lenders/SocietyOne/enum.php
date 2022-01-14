@@ -34,5 +34,45 @@ return [
         "Renter - Private" => "Renting",
         "Living With Parents" => "Living with Parents",
         "Boarder" => "Boarding"
+    ],
+
+    'income_type' => [
+        'Full-Time' => 'Permanent Full Time',
+        'Part-Time' => 'Permanent Part Time',
+        'Casual' => 'Casual',
+        'Contract' => '',
+        'Self-Employed - Sole-Trader' => '',
+        'Self-Employed - Company' => '',
+        'Self-Employed - Other' => '',
+        'Not Gainfully Employed' => '',
+        'Other Income' => 'Other'
+    ],
+
+    'debt_type' => [
+        'Cards & Credit' => '',
+        'Loan - Asset' => '',
+        'Loan - Other' => '',
+        'Loan - Real Estate' => '',
+        'Other Liability' => ''
+    ],
+
+    'asset_type' => [
+        'Cash in Bank' => '',
+        'Home Contents' => '',
+        'Property - Investment' => '',
+        'Property - Owner Occupied' => '',
+        'Stock & Equipment' => '',
+        'Vehicle - Motor' => '',
+        'Vehicle - Other' => ''
+    ],
+
+    'state' => [
+        'Cash in Bank' => '',
+        'Home Contents' => '',
+        'Property - Investment' => '',
+        'Property - Owner Occupied' => '',
+        'Stock & Equipment' => '',
+        'Vehicle - Motor' => '',
+        'Vehicle - Other' => ''
     ]
 ];

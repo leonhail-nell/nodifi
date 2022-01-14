@@ -64,6 +64,7 @@ return [
      */
 
     'society-one' => [
+        'url' => env('SOCIETYONE_URL'),
         'mode' => env('SOCIETYONE_MODE', 'development'),
         'rate-estimate' => [
             'url' => env('SOCIETYONE_API_ENDPOINT'),

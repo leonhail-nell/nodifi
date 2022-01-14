@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lenders\Traits;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 
 trait SocietyOne
 {
@@ -48,5 +49,117 @@ trait SocietyOne
     public function getComparisonRate($termInMonths, $monthlyPayment, $amountFinance, $balloon)
     {
         return round(ProxyHelpers::RATE($termInMonths, $monthlyPayment, $amountFinance, $balloon) * 12 * 100, 2);
+    }
+
+    public function getNonBorrowerSpouse($people)
+    {
+        foreach ($people as $person) {
+            if ($person->isNonBorrorwer()) {
+                return $person;
+            }
+        }
+    }
+
+    public function getCurrentAddressOccupancy($occupancies)
+    {
+        $previousAddress = [];
+
+        foreach ($occupancies as $key => $occupancy) {
+            if ($occupancy->occupancy_situation == 'Current') {
+                $address['Current Address'] = $occupancy->address;
+                $address['Current Occupancy'] = $occupancy;
+            } else {
+                $previousAddress[] = [
+                                        'address' => $occupancy->address,
+                                        'date' => $occupancy->start_date->format('Y-m-d'),
+                                        'occupancy' => $occupancy,
+                                    ];
+            }
+        }
+
+        if (! empty($previousAddress)) {
+
+            // $previousAddress = array('2012-11-01', '2014-12-01', '2014-03-31');
+
+            usort($previousAddress, function ($a, $b) {
+                return new \DateTime($a['date']) <=> new \DateTime($b['date']);
+            });
+
+            $mostRecentPrevAddr = end($previousAddress);
+
+            $address['Previous Address'] = $mostRecentPrevAddr['address'];
+            $address['Previous Occupancy'] = $mostRecentPrevAddr['occupancy'];
+        }
+
+        return $address;
+    }
+
+    public function sumLivingExpenses($expenses)
+    {
+        $exclude = ['living_food_and_clothing', 'living_utilities_and_rates', 'living_tv_and_communications', 'living_transport'];
+        $livingKey = null;
+        $totalExpenses = null;
+        $otherExpenses = null;
+
+        foreach ($expenses as $key => $expense) {
+            $attributes = array_keys($expense->toArray());
+
+            $kind = Helpers::getKindName('Expense', $expense->kind->id);
+
+            if ($kind == 'Living Expenses') {
+                $livingKey = $key;
+            }
+
+            foreach ($attributes as $keys => $value) {
+                if (strpos($value, 'living_') !== false) {
+                    if (! in_array($value, $exclude) && $expense->$value != null) {
+                        $otherExpenses[] = $expense->$value;
+                    }
+
+                    if ($expense->$value != null) {
+                        $totalExpenses[] = $expense->$value;
+                    }
+                }
+            }
+        }
+
+        $expenseObj = $expenses[$livingKey] ?? null;
+
+        if (is_array($totalExpenses) && is_array($otherExpenses)) {
+            return [array_sum($totalExpenses), array_sum($otherExpenses), $expenseObj];
+        }
+    }
+
+    public function sumMonthlyNetIncome($incomes)
+    {
+        $sum = 0;
+
+        if ($incomes != null) {
+            foreach ($incomes as $income) {
+                if ($income->income_situation == 'Current' /*|| $income->income_situation == 'Secondary'*/) {
+                    $sum += $income->net_monthly_amount;
+                }
+            }
+        }
+
+        return $sum;
+    }
+
+    public function getSecondaryIncomes($secondaryIncomes, $enum)
+    {
+        $secIncome = [];
+
+        foreach ($secondaryIncomes as $income) {
+
+            $kind = Helpers::getKindName('Income', $income->kind->id);
+            
+            $secIncome[] = [
+                'type' => $enum['income_type'][$income->employment_job_status] ?? null,
+                'amount' => (int) $income->net_monthly_amount ?? 0, //* convert this to monthly
+                'frequency' => 'Monthly',
+            ];
+        }
+
+        return $secIncome;
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\SocietyOne;
 
+use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Nodifi\Lenders\Traits\SocietyOne as SocietyOneTraits;
@@ -15,7 +16,7 @@ abstract class BaseApi
     use SocietyOneTraits;
     protected $name = 'society-one';
     protected $logo = 'lender-logo-society';
-    private $application;
+    protected $application;
 
     protected $quoteResponse = [
         'name' => 'SocietyOne',
@@ -42,6 +43,9 @@ abstract class BaseApi
         //* Load all the enums
         $lenderName = ucfirst(Str::camel($this->name));
         $this->enums = LenderHelpers::getEnumValues($lenderName);
+
+         //* Plenti URL
+        $this->url = config('services.'.$this->name.'.url');
     }
 
     protected function data()
@@ -95,6 +99,46 @@ abstract class BaseApi
                 'currentEmploymentTimeMonths' => round($termInMonthsEmployment),
             ],
         ];
+    }
+
+    protected function setRequest($payload)
+    {
+        return [
+            'headers' => [
+                'Content-Type' => 'application/json',
+                'Accept' => 'application/json',
+                'x-aggregator-id' => config('services.'.$this->name.'.aggregator-id'),
+                'x-broker-id' => config('services.'.$this->name.'.broker-id'),
+                'x-api-key' => config('services.'.$this->name.'.api-key'),
+            ],
+            'body' => json_encode($payload),
+        ];
+
+    }
+
+    protected function post($payload, $endpoint)
+    {
+        $client = new Client();
+        $url = $this->url.'/'.$endpoint;
+
+        $request = $this->setRequest($payload);
+
+        dd($request);
+
+        try {
+            $response = $client->request('POST', $url, $request);
+            $response = $response->getBody()->getContents();
+        } catch (\Exception $exception) {
+            
+            Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+
+            return [
+                'code' => 400,
+                'message' => 'Plenti unable to run. '.$exception->getMessage(),
+            ];
+        }
+
+        return $response;
     }
 
     protected function callAPI($payload)
