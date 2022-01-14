@@ -10,17 +10,16 @@ class Personal extends BaseApi
     protected function runLender()
     {
         $application = $this->data();
-        
+
         $payload = $this->preparePayload($application);
         $validate = $this->getValidation($payload);
-        
-        if (!$validate->fails()) {
-            
-            $endpoint  = config('services.'.$this->name.'.get-customer-rate.url');
-            $this->setRequest($endpoint,$payload);
+
+        if (! $validate->fails()) {
+            $endpoint = config('services.'.$this->name.'.get-customer-rate.url');
+            $this->setRequest($endpoint, $payload);
             $results = $this->post($payload);
-            
-            if(!isset($results['code'])){
+
+            if (! isset($results['code'])) {
                 $this->formatResponse($results, $application);
 
                 if (empty($this->quoteResponse['actual-payment'])) {
@@ -39,35 +38,35 @@ class Personal extends BaseApi
 
         return $this->quoteResponse;
     }
-    
-    private function preparePayload($application){
-        
+
+    private function preparePayload($application)
+    {
         $loan = $application->loan;
         $person = $application->primaryApplicant();
-        
+
         $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
-        $originationFee = min($loan->requested_broker_fee,$orginationFeeCriteria);
+        $originationFee = min($loan->requested_broker_fee, $orginationFeeCriteria);
         $loanAmount = $loan->lead_loan_amount + $loan->requested_broker_fee;
-        
+
         return [
             'score' => $person->comprehensive_credit_score,
             'loan_amount' => $loanAmount,
             'term_in_months' => $loan->quoted_term_months,
-            'billing_frequency' => 'weekly',
-            'origination_fee' => $originationFee
+            'billing_frequency' => $this->enums['billing_frequency'][$loan->requested_payment_frequency],
+            'origination_fee' => $originationFee,
         ];
     }
-    
-    private function formatResponse($response, $application){
-        
-        $response = json_decode($response,true);
-        
-        if(empty($response)){
-            return null;
+
+    private function formatResponse($response, $application)
+    {
+        $response = json_decode($response, true);
+
+        if (empty($response)) {
+            return;
         }
 
         $termInMonths = $response['data']['loan_term'];
-        $monthlyPayment = $response['data']['repayment_amount'];
+        $monthlyPayment = $this->getMonthlyPayment($response['data']['repayment_frequency'], $response['data']['repayment_amount']);
         $amountFinance = $response['data']['total_amount_inc_fees'];
         $originationFee = (isset($response['data']['origination_fee'])) ? $response['data']['origination_fee'] : $response['origination_fee'];
 
@@ -98,6 +97,5 @@ class Personal extends BaseApi
                 return $rateEstimate;
             }
         }
-
     }
 }

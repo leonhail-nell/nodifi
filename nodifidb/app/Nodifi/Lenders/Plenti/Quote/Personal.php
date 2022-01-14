@@ -49,6 +49,8 @@ class Personal extends BaseApi
         $income = $this->getCurrentIncome($person->incomes()->get());
         $termInMonthsEmployment = $this->getTimeInEmploymentMonths($person->incomes()->get());
         $termInYearsEmployment = $this->getTimeInEmploymentYears($person->incomes()->get());
+        $originationFee = $this->getOriginationFee($loan->lead_loan_amount,$loan->requested_broker_fee);
+        
 
         return [
             'experience' => 'Standard',
@@ -69,7 +71,9 @@ class Personal extends BaseApi
             'housing'=> [
                 'ownershipStatus'=> $this->enums['ownership_status'][$occupancy->residential_situation],
             ],
-            'extraFields'=> (object) [],
+            'extraFields'=> [
+                'brokerage' => $originationFee
+            ],
             'platform'=> 'Retail',
         ];
     }
