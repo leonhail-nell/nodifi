@@ -3,7 +3,7 @@
 namespace Tests\Unit\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Resources\Application;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class ApplicationDtoTest extends TestCase
 {
