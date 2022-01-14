@@ -23,6 +23,28 @@ class LoginTest extends TestCase
      * @test
      * @group SimpleKyc
      */
+    public function it_does_not_login_multiple_times()
+    {
+        $token = App::make(Client::class)->token();
+
+        $this->assertSame($token, App::make(Client::class)->token());
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_does_not_login_if_a_token_has_been_configured()
+    {
+        Config::set(['services.simplekyc.api.token' => 'tokenalreadyset']);
+
+        $this->assertSame('tokenalreadyset', App::make(Client::class)->token());
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
     public function it_handles_invalid_login_credentials()
     {
         Config::set(['services.simplekyc.api.username' => '']);

@@ -23,7 +23,7 @@ class SimpleKycClient implements Client
 
     protected string $ocpApimSubscriptionKey;
 
-    protected string $token;
+    protected ?string $token;
 
     protected PendingZttpRequest $request;
 
@@ -35,14 +35,18 @@ class SimpleKycClient implements Client
         string $baseUrl,
         string $ocpmApiSubscriptionKey,
         string $username,
-        string $password
+        string $password,
+        ?string $token = null
     ) {
         $this->baseUrl = $baseUrl;
         $this->ocpApimSubscriptionKey = $ocpmApiSubscriptionKey;
+        $this->token = $token;
 
         $this->init();
 
-        $this->login($username, $password);
+        if (blank($this->token)) {
+            $this->login($username, $password);
+        }
     }
 
     public function login(string $username, string $password): void
@@ -53,6 +57,15 @@ class SimpleKycClient implements Client
         ]);
 
         $this->token = data_get($this->response()->json(), 'token');
+
+        $this->request->withHeaders([
+            'Authorization' => "Bearer {$this->token()}",
+        ]);
+    }
+
+    public function token(): string
+    {
+        return $this->token;
     }
 
     /**
@@ -145,9 +158,7 @@ class SimpleKycClient implements Client
         $method = strtolower($method);
 
         /* @var \Zttp\ZttpResponse $this->response */
-        $this->response = $this->request->withHeaders([
-            'Authorization' => "Bearer {$this->token}",
-        ])->{$method}($url, $fields);
+        $this->response = $this->request->{$method}($this->url($url), $fields);
 
         if ($this->response->isServerError()) {
             throw SimpleKycClientException::serverError($this->json(), $this->response->status());
