@@ -1,0 +1,128 @@
+<?php
+
+namespace Tests\Unit\SimpleKyc;
+
+use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
+use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
+use App\Nodifi\SimpleKyc\SimpleKycError;
+use InvalidArgumentException;
+use Tests\TestCase;
+
+class ApiErrorTest extends TestCase
+{
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_can_parse_a_simple_client_error()
+    {
+        $error = $this->fixture('simplekyc-api-error-simple');
+
+        $exception = SimpleKycClientException::fromResponse($error);
+
+        $this->assertSame(SimpleKycClientException::CODE_BAD_REQUEST, $exception->getCode());
+        $this->assertSame('Application not found', $exception->getMessage());
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_can_parse_a_detailed_client_error()
+    {
+        $error = $this->fixture('simplekyc-api-error-detailed-client-400');
+
+        $exception = SimpleKycClientException::fromResponse($error);
+
+        $this->assertSame(400, $exception->getCode());
+        $this->assertSame(
+            'ERROR-400 [SK-400-4]: Invalid Format: The applicationId does not exist in the database. [Field: Unspecified]',
+            $exception->getMessage()
+        );
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     * @dataProvider errorCodeProvider
+     */
+    public function it_can_resolve_an_error_from_a_client_exception(string $code)
+    {
+        $error = SimpleKycError::fromCode($code);
+
+        $exceptionError = SimpleKycClientException::error($code);
+
+        $this->assertSame((string) $error, $exceptionError);
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     * @dataProvider errorCodeProvider
+     */
+    public function it_returns_the_known_error_messages(string $code)
+    {
+        $error = SimpleKycError::fromCode($code);
+
+        $this->assertIsString((string) $error);
+        $this->assertSame($code, $error->code());
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     * @dataProvider authorisationErrorProvider
+     */
+    public function it_handles_authorisation_errors(string $fixture)
+    {
+        $this->expectException(LoginFailedException::class);
+        $this->expectExceptionCode(401);
+
+        SimpleKycClientException::fromResponse($this->fixture($fixture));
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc
+     */
+    public function it_accounts_for_unhandled_error_codes()
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        SimpleKycError::fromCode('SK-999-99');
+    }
+
+    public function authorisationErrorProvider(): array
+    {
+        return [
+            ['simplekyc-api-error-unauthorised-username'],
+            ['simplekyc-api-error-unauthorised-subscription-key'],
+            ['simplekyc-api-error-unauthorised-token'],
+        ];
+    }
+
+    public function errorCodeProvider(): array
+    {
+        return [
+            ['SK-400-1'],
+            ['SK-400-2'],
+            ['SK-400-3'],
+            ['SK-400-4'],
+            ['SK-400-5'],
+            ['SK-400-6'],
+            ['SK-400-7'],
+            ['SK-400-8'],
+            ['SK-400-9'],
+            ['SK-400-10'],
+            ['SK-400-11'],
+            ['SK-400-12'],
+            ['SK-400-13'],
+            ['SK-400-14'],
+            ['SK-400-15'],
+            ['SK-400-24'],
+            ['SK-400-26'],
+            ['SK-401-1'],
+            ['SK-403-2'],
+        ];
+    }
+}

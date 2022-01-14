@@ -28,6 +28,7 @@ class LoginTest extends TestCase
         Config::set(['services.simplekyc.api.username' => '']);
 
         $this->expectException(LoginFailedException::class);
+        $this->expectExceptionCode(401);
 
         tap(app(Client::class), function (Client $client) {
             $this->assertTrue($client->hasClientError());
@@ -43,6 +44,7 @@ class LoginTest extends TestCase
         Config::set(['services.simplekyc.ocp_apim_subscription_key' => '']);
 
         $this->expectException(LoginFailedException::class);
+        $this->expectExceptionCode(401);
 
         tap(app(Client::class), function (Client $client) {
             $this->assertTrue($client->hasClientError());

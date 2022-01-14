@@ -3,8 +3,6 @@
 namespace App\Nodifi\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
-use App\Nodifi\SimpleKyc\Exceptions\InvalidApplication;
-use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
@@ -54,10 +52,6 @@ class SimpleKycClient implements Client
             'password' => $password,
         ]);
 
-        if ($this->hasClientError()) {
-            throw LoginFailedException::invalidCredentials(data_get($this->json(), 'message'));
-        }
-
         $this->token = data_get($this->response()->json(), 'token');
     }
 
@@ -74,10 +68,6 @@ class SimpleKycClient implements Client
         ]);
 
         $this->send(self::METHOD_POST, $this->url('/new-app/new-app'), $fields);
-
-        if ($this->hasClientError()) {
-            throw InvalidApplication::validationFailed($this->json());
-        }
 
         return $application->setId(data_get($this->json(), 'id'));
     }

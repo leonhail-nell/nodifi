@@ -1,0 +1,12 @@
+{
+  "errorId": "ERROR-400",
+  "message": "Invalid Format: The applicationId does not exist in the database.",
+  "informationLink": "",
+  "details": { 
+      "errorCode": "SK-400-4",
+      "issue": "Invalid Format: The applicationId does not exist in the database.",
+      "field": "",
+      "location": "",
+      "value": ""
+  }
+}
