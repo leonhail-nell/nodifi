@@ -266,6 +266,9 @@ class SimpleKycClient implements Client
                 ])->json(),
                 'token'
             );
+            if (SimpleKycError::isUnauthorised($response)) {
+                throw SimpleKycClientException::fromResponse($response);
+            }
         });
 
         $this->request->withHeaders([
