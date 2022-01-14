@@ -46,11 +46,10 @@ class Personal extends BaseApi
 
         $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
         $originationFee = min($loan->requested_broker_fee, $orginationFeeCriteria);
-        $loanAmount = $loan->lead_loan_amount + $loan->requested_broker_fee;
 
         return [
             'score' => $person->comprehensive_credit_score,
-            'loan_amount' => $loanAmount,
+            'loan_amount' => $loan->lead_loan_amount,
             'term_in_months' => $loan->quoted_term_months,
             'billing_frequency' => $this->enums['billing_frequency'][$loan->requested_payment_frequency],
             'origination_fee' => $originationFee,
