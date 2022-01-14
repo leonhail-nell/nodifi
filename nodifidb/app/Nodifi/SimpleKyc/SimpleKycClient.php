@@ -51,7 +51,7 @@ class SimpleKycClient implements Client
 
     public function login(string $username, string $password): void
     {
-        $this->response = $this->request->post($this->url('/login/login'), [
+        $this->post('/login/login', [
             'username' => $username,
             'password' => $password,
         ]);
@@ -80,7 +80,7 @@ class SimpleKycClient implements Client
             'url' => ['sometimes', 'min:10', 'url'],
         ]);
 
-        $this->send(self::METHOD_POST, $this->url('/new-app/new-app'), $fields);
+        $this->post('/new-app/new-app', $fields);
 
         return $application->setId(data_get($this->json(), 'id'));
     }
@@ -91,7 +91,7 @@ class SimpleKycClient implements Client
             $createdTo = $createdFrom;
         }
 
-        return $this->send(self::METHOD_POST, $this->url('/get-apps/get-apps'), [
+        return $this->post('/get-apps/get-apps', [
             'created_from' => $createdFrom->format('Y-m-d'),
             'created_to' => $createdFrom->format('Y-m-d'),
         ])->json();
@@ -99,14 +99,14 @@ class SimpleKycClient implements Client
 
     public function getApplication(Application $application): array
     {
-        return $this->send(self::METHOD_POST, $this->url('/get-full-tree/get-full-tree'), [
+        return $this->post('/get-full-tree/get-full-tree', [
             'id' => $application->id,
         ])->json();
     }
 
     public function getApplicationData(Application $application): array
     {
-        return $this->send(self::METHOD_POST, $this->url('/get-data/get-data'), [
+        return $this->post('/get-data/get-data', [
             'applicationId' => $application->id,
         ])->json();
     }
@@ -118,7 +118,7 @@ class SimpleKycClient implements Client
     public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse
     {
         return new ApplicationTreeServicesResponse(
-            $this->send(self::METHOD_POST, $this->url('/get-tree-services/get-tree-services'), [
+            $this->post('/get-tree-services/get-tree-services', [
                 'id' => $application->id,
             ])->json()
         );
@@ -127,7 +127,7 @@ class SimpleKycClient implements Client
     public function getAllApplicationReports(Application $application): ApplicationReportsResponse
     {
         return new ApplicationReportsResponse(
-            $this->send(self::METHOD_POST, $this->url('/get-all-reports/get-all-reports'), [
+            $this->post('/get-all-reports/get-all-reports', [
                 'applicationId' => $application->id,
             ])->json()
         );
@@ -140,7 +140,7 @@ class SimpleKycClient implements Client
     public function getApplicationStatus(Application $application): ApplicationStatusResponse
     {
         return  new ApplicationStatusResponse(
-            $this->send(self::METHOD_POST, $this->url('/get-status/get-status'), [
+            $this->post('/get-status/get-status', [
                 'applicationId' => $application->id,
             ])->json()
         );
@@ -148,6 +148,14 @@ class SimpleKycClient implements Client
 
     public function updateApplication(Application $application)
     {
+    }
+
+    /**
+     * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException
+     */
+    protected function post(string $url, array $fields): self
+    {
+        return $this->send(self::METHOD_POST, $url, $fields);
     }
 
     /**
