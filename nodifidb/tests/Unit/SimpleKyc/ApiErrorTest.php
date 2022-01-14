@@ -20,7 +20,7 @@ class ApiErrorTest extends TestCase
 
         $exception = SimpleKycClientException::fromResponse($error);
 
-        $this->assertSame(SimpleKycClientException::CODE_BAD_REQUEST, $exception->getCode());
+        $this->assertSame(SimpleKycError::CODE_BAD_REQUEST, $exception->getCode());
         $this->assertSame('Application not found', $exception->getMessage());
     }
 
@@ -34,7 +34,7 @@ class ApiErrorTest extends TestCase
 
         $exception = SimpleKycClientException::fromResponse($error);
 
-        $this->assertSame(400, $exception->getCode());
+        $this->assertSame(SimpleKycError::CODE_NOT_FOUND, $exception->getCode());
         $this->assertSame(
             'ERROR-400 [SK-400-4]: Invalid Format: The applicationId does not exist in the database. [Field: Unspecified]',
             $exception->getMessage()
@@ -76,7 +76,7 @@ class ApiErrorTest extends TestCase
     public function it_handles_authorisation_errors(string $fixture)
     {
         $this->expectException(LoginFailedException::class);
-        $this->expectExceptionCode(401);
+        $this->expectExceptionCode(SimpleKycError::CODE_UNAUTHORISED);
 
         SimpleKycClientException::fromResponse($this->fixture($fixture));
     }

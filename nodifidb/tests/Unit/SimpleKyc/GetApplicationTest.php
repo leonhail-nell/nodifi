@@ -5,6 +5,7 @@ namespace Tests\Unit\SimpleKyc;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
+use App\Nodifi\SimpleKyc\SimpleKycError;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
@@ -45,7 +46,7 @@ class GetApplicationTest extends TestCase
     public function it_handles_a_missing_application()
     {
         $this->expectException(SimpleKycClientException::class);
-        $this->expectExceptionCode(400);
+        $this->expectExceptionCode(SimpleKycError::CODE_BAD_REQUEST);
 
         $this->client->getApplication(
             Application::forId('this-app-is-invalid')

@@ -7,6 +7,7 @@ use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\OperationalStatus;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
+use App\Nodifi\SimpleKyc\SimpleKycError;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -55,7 +56,7 @@ class ApplicationStatusTest extends TestCase
     public function it_handles_a_missing_application()
     {
         $this->expectException(SimpleKycClientException::class);
-        $this->expectExceptionCode(400);
+        $this->expectExceptionCode(SimpleKycError::CODE_NOT_FOUND);
 
         $this->client->getApplicationStatus(
             new Application([

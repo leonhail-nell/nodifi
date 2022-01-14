@@ -7,6 +7,7 @@ use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Report;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
+use App\Nodifi\SimpleKyc\SimpleKycError;
 use Illuminate\Support\Facades\App;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
@@ -52,7 +53,7 @@ class ApplicationReportsTest extends TestCase
     public function it_handles_a_report_that_does_not_exist()
     {
         $this->expectException(SimpleKycClientException::class);
-        $this->expectExceptionCode(400);
+        $this->expectExceptionCode(SimpleKycError::CODE_NOT_FOUND);
 
         $this->client->getAllApplicationReports(
             Application::forId('this-app-is-invalid')

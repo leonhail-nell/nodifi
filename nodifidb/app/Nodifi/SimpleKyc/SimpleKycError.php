@@ -6,9 +6,17 @@ use InvalidArgumentException;
 
 class SimpleKycError
 {
+    public const CODE_BAD_REQUEST = 400;
+
     public const CODE_UNAUTHORISED = 401;
 
+    public const CODE_NOT_FOUND = 404;
+
+    public const CODE_SERVER_ERROR = 500;
+
     public const ERROR_UNAUTHORISED = 'ERROR-401';
+
+    public const ERROR_NOT_FOUND = 'SK-400-4';
 
     protected array $errors = [
         'SK-400-1' => 'Invalid format. Please check your input and try again.',

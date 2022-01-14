@@ -8,8 +8,6 @@ use InvalidArgumentException;
 
 class SimpleKycClientException extends InvalidArgumentException
 {
-    public const CODE_BAD_REQUEST = 400;
-
     public static function error(string $code): ?string
     {
         return SimpleKycError::fromCode($code);
