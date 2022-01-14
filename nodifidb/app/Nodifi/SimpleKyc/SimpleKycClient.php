@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
 use Zttp\PendingZttpRequest;
+use Zttp\Zttp;
 use Zttp\ZttpResponse;
 
 class SimpleKycClient implements Client
@@ -26,6 +27,9 @@ class SimpleKycClient implements Client
 
     protected string $ocpApimSubscriptionKey;
 
+    protected string $username;
+
+    protected string $password;
 
     protected PendingZttpRequest $request;
 
@@ -47,7 +51,8 @@ class SimpleKycClient implements Client
     ) {
         $this->baseUrl = $baseUrl;
         $this->ocpApimSubscriptionKey = $ocpmApiSubscriptionKey;
-        $this->token = $token;
+        $this->username = $username;
+        $this->password = $password;
         $this->tokenTimeout = $tokenTimeout;
 
         $this->init();
