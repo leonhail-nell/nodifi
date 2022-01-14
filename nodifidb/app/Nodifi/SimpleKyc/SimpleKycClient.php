@@ -23,6 +23,8 @@ class SimpleKycClient implements Client
 
     public const TOKEN_CACHE_KEY = 'simplekyc::api.token';
 
+    protected const USER_AGENT = 'PositiveLendingSolutions-Nodifi/1.0.0';
+
     protected string $baseUrl;
 
     protected string $ocpApimSubscriptionKey;
@@ -245,7 +247,7 @@ class SimpleKycClient implements Client
                 ->asFormParams()
                 ->accept('application/json')
                 ->withHeaders([
-                    'User-Agent' => 'PositiveLendingSolutions-Nodifi/1.0.0',
+                    'User-Agent' => self::USER_AGENT,
                     'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
                 ]);
         });
