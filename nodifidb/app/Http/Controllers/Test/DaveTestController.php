@@ -1,7 +1,5 @@
 <?php
 
-// comment for git test 3
-
 namespace App\Http\Controllers\Test;
 
 use App\Http\Controllers\Controller;
