@@ -1,6 +1,6 @@
 <?php
 
-// comment for git test 2
+// comment for git test 3
 
 namespace App\Http\Controllers\Test;
 
