@@ -1,5 +1,7 @@
 <?php
 
+// comment for git test
+
 namespace App\Http\Controllers\Test;
 
 use App\Http\Controllers\Controller;
@@ -643,7 +645,8 @@ class DaveTestController extends Controller
             [
                 'people', 'people.addresses', 'people.incomes', 'people.assets', 'people.liabilities', 'people.expenses',
                 'businesses', 'businesses.addresses', 'businesses.incomes', 'businesses.assets', 'businesses.liabilities', 'businesses.expenses',
-            ])
+            ]
+        )
             ->where('id', 1)->get();
 
         dd($application);
