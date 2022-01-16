@@ -118,8 +118,12 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getApplicationTreeItem(Application $application, string $service)
+    public function getApplicationTreeService(Application $application, string $service)
     {
+        return $this->post('/get-tree-item/get-tree-item', [
+            'id' => $application->id,
+            'service' => $service,
+        ])->json();
     }
 
     public function getAllApplicationReports(Application $application): ApplicationReportsResponse

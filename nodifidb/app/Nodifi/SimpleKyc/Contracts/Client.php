@@ -55,9 +55,9 @@ interface Client
     public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse;
 
     /**
-     * Get a specific item from the application data tree.
+     * Get a specific service from the application data tree.
      */
-    public function getApplicationTreeItem(Application $application, string $service);
+    public function getApplicationTreeService(Application $application, string $service);
 
     /**
      * Update an existing application.
