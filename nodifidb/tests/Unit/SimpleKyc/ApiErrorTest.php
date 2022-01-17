@@ -16,12 +16,14 @@ class ApiErrorTest extends TestCase
      */
     public function it_can_parse_a_simple_client_error()
     {
-        $error = $this->fixture('simplekyc-api-error-simple');
+        tap(SimpleKycClientException::fromResponse(
+            $this->fixture('simplekyc-api-error-simple')
+        ), function (SimpleKycClientException $exception) {
+            $this->assertSame(SimpleKycError::CODE_BAD_REQUEST, $exception->getCode());
+            $this->assertSame('Application not found', $exception->getMessage());
+        });
+    }
 
-        $exception = SimpleKycClientException::fromResponse($error);
-
-        $this->assertSame(SimpleKycError::CODE_BAD_REQUEST, $exception->getCode());
-        $this->assertSame('Application not found', $exception->getMessage());
     /**
      * @test
      * @group SimpleKyc-Unit
@@ -42,15 +44,15 @@ class ApiErrorTest extends TestCase
      */
     public function it_can_parse_a_detailed_client_error()
     {
-        $error = $this->fixture('simplekyc-api-error-detailed-client-400');
-
-        $exception = SimpleKycClientException::fromResponse($error);
-
-        $this->assertSame(SimpleKycError::CODE_NOT_FOUND, $exception->getCode());
-        $this->assertSame(
-            'ERROR-400 [SK-400-4]: Invalid Format: The applicationId does not exist in the database. [Field: Unspecified]',
-            $exception->getMessage()
-        );
+        tap(SimpleKycClientException::fromResponse(
+            $this->fixture('simplekyc-api-error-detailed-client-400')
+        ), function (SimpleKycClientException $exception) {
+            $this->assertSame(SimpleKycError::CODE_NOT_FOUND, $exception->getCode());
+            $this->assertSame(
+                'ERROR-400 [SK-400-4]: Invalid Format: The applicationId does not exist in the database. [Field: Unspecified]',
+                $exception->getMessage()
+            );
+        });
     }
 
     /**
