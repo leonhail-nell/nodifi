@@ -98,11 +98,11 @@ abstract class BaseApi
         ];
     }
 
-    protected function callAPI($payload)
+    protected function post($payload, $endpoint)
     {
         $client = new Client();
 
-        $url = config('services.'.$this->name.'.rate-estimate.url');
+        $url = config('services.'.$this->name.'.url').'/'.$endpoint;
         $aggregator_id = config('services.'.$this->name.'.aggregator-id');
         $broker_id = config('services.'.$this->name.'.broker-id');
         $api_key = config('services.'.$this->name.'.api-key');
@@ -122,6 +122,19 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
+            if (config('app.env') == 'production') {
+                $data = [
+                    'application' => $this->application,
+                    'api-endpoint' => $endpoint,
+                    'error-message' => $exception->getMessage(),
+                    'request-payload' => json_encode($payload),
+                ];
+
+                $lenderName = ucwords(str_replace('-', ' ', $this->name));
+
+                LenderHelpers::sendErrorEmailNotif($data, $lenderName);
+            }
+
             Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
 
             return [

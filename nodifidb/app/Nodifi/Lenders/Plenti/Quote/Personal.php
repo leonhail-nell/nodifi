@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Log;
 
 class Personal extends BaseApi
 {
+
+    private $endpoint = 'FinanceQuote/application/quote';
+
     protected function runLender()
     {
         $application = $this->data();
@@ -15,10 +18,9 @@ class Personal extends BaseApi
         $validate = $this->getValidation($payload);
 
         $request = $this->setRequest('personal', $payload);
-        $endpoint = config('services.'.$this->name.'.get-rate.url').'/quote';
 
         if (! $validate->fails()) {
-            $results = $this->post($request, $endpoint);
+            $results = $this->post($request, $this->endpoint);
 
             if (! isset($results['code'])) {
                 $this->formatQuoteResponse($results);
