@@ -12,7 +12,7 @@ class ApiErrorTest extends TestCase
 {
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Unit
      */
     public function it_can_parse_a_simple_client_error()
     {
@@ -38,7 +38,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Unit
      */
     public function it_can_parse_a_detailed_client_error()
     {
@@ -55,7 +55,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Unit
      * @dataProvider errorCodeProvider
      */
     public function it_can_resolve_an_error_from_a_client_exception(string $code)
@@ -69,7 +69,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Unit
      * @dataProvider errorCodeProvider
      */
     public function it_returns_the_known_error_messages(string $code)
@@ -82,7 +82,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Unit
      * @dataProvider authorisationErrorProvider
      */
     public function it_handles_authorisation_errors(string $fixture)
@@ -95,7 +95,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Unit
      */
     public function it_accounts_for_unhandled_error_codes()
     {
@@ -106,7 +106,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Unit
      */
     public function it_handles_not_found_errors()
     {
