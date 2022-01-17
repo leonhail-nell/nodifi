@@ -76,8 +76,8 @@ class SimpleKycClient implements Client
     {
         $fields = $this->validate($application->toArray(), [
             'reference_id' => ['required'],
-            'bn' => ['required_without:cn', 'digits:11'],
-            'cn' => ['required_without:bn', 'digits:9'],
+            'bn' => ['required_without:cn', 'abn'],
+            'cn' => ['required_without:bn', 'acn'],
             'url' => ['sometimes', 'min:10', 'url'],
         ]);
 
