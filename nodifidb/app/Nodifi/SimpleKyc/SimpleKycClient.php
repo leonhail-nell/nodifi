@@ -157,7 +157,7 @@ class SimpleKycClient implements Client
     {
         return  new ApplicationStatusResponse(
             $this->post('/get-status/get-status', [
-                'applicationId' => $application->id,
+                'applicationId' => $application->applicationId,
             ])->json()
         );
     }
