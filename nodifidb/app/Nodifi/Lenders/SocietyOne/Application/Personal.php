@@ -104,13 +104,13 @@ class Personal extends BaseApi
             'quote' => [
                 'applicationId' => $application->guid,
                 'amount' => (int) $loan->lead_loan_amount,
-                'term' => $loan->quoted_term_months, //* need enum
+                'term' => $this->mapTerms($loan->quoted_term_months),
                 'repaymentFrequency' => 'Monthly',
                 'loanType' => $loan->loan_type, //* need enum
                 'brokerServiceFee' => (int) $loan->requested_broker_fee,
             ],
             'primaryIncome' => [
-                'type' => $income->employment_job_status, //* need enum
+                'type' => $this->enums['income_type'][$income->employment_job_status], //* need enum
                 'name' => $income->employer_name ?? 'N/A',
                 'amount' => (int) $this->sumMonthlyNetIncome($incomes) ?? 0,
                 'frequency' => 'Monthly',
@@ -123,7 +123,7 @@ class Personal extends BaseApi
                 'rentFrequency' => 'Monthly',
                 'livingExpenses' => (int) $totalLivingExpenses,
             ],
-            'assets' => $this->mapAssets($assets, $this->enums)
+            // 'assets' => $this->mapAssets($assets, $this->enums)
         ];
     }
 }

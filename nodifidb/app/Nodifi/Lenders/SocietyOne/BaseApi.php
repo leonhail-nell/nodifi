@@ -129,11 +129,11 @@ abstract class BaseApi
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
             
-            Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+            Log::error('Application ID: '.$this->application->id.' | '. $this->name . ' unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
 
             return [
                 'code' => 400,
-                'message' => 'Plenti unable to run. '.$exception->getMessage(),
+                'message' => $this->name . ' unable to run. '.$exception->getMessage(),
             ];
         }
 
@@ -144,7 +144,8 @@ abstract class BaseApi
     {
         $client = new Client();
 
-        $url = config('services.'.$this->name.'.rate-estimate.url');
+        // $url = config('services.'.$this->name.'.rate-estimate.url');
+        $url = $this->url.'/'.'get-rate-estimate';
         $aggregator_id = config('services.'.$this->name.'.aggregator-id');
         $broker_id = config('services.'.$this->name.'.broker-id');
         $api_key = config('services.'.$this->name.'.api-key');
@@ -163,6 +164,9 @@ abstract class BaseApi
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
+
+            Log::info('API response ', [$response] );
+
         } catch (\Exception $exception) {
             Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
 

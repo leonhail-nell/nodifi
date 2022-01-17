@@ -144,6 +144,7 @@ trait SocietyOne
             
             $secIncome[] = [
                 'type' => $enum['income_type'][$income->employment_job_status] ?? null,
+                'name' => $income->employer_name ?? 'N/A',
                 'amount' => (int) $income->net_monthly_amount ?? 0,
                 'frequency' => 'Monthly',
             ];
@@ -225,8 +226,9 @@ trait SocietyOne
 
     public function mapAssets($assets, $enum)
     {
-
         if (!empty($assets)) {
+
+        $assetsArr = [];
 
             foreach ($assets as $key => $asset) {
 
@@ -237,16 +239,40 @@ trait SocietyOne
 
                 $kind = Helpers::getMostParentKindName('Asset', $asset->kind->id);
 
-                return  [
+                $assetsArr[] =  [
                     'ownership' => 'Dealer sale', // * dont know where to map this
                     'assetType' => 'Motor vehicle', // * need to map this
                     'make' => $asset->make ?? null,
-                    // 'model' => 1234 ?? null,
-                    // 'registrationNumber' => null,
+                    'model' => $asset->model ?? null,
+                    'registrationNumber' => null,
                     'state' => $state ?? null
                 ];
             }
+
+            return $assetsArr;
         }
+    }
+
+    public function mapTerms($term)
+    {
+        switch ($term) {
+            case 12:
+            case 24:
+                return 2;
+                break;
+            case 48:
+            case 60:
+                return 5;
+                break;
+            case 72:
+            case 84:
+                return 7;
+                break;
+            default:
+                return 3;
+                break;
+        }
+
     }
 
 }
