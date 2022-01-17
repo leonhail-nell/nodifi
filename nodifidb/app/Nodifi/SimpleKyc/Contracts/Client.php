@@ -6,6 +6,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use DateTime;
@@ -44,7 +45,7 @@ interface Client
     /**
      * Get a specific application report.
      */
-    public function getApplicationReport(Application $application, string $hash, string $type);
+    public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse;
 
     /**
      * Get the status of an existing application.
