@@ -10,9 +10,9 @@ use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use Illuminate\Support\Facades\App;
 use Tests\TestCase;
 
-class GetApplicationReportsTest extends TestCase
+class GetAllApplicationReportsTest extends TestCase
 {
-    protected Client $client;
+    protected FakeSimpleKycClient $client;
 
     public function setUp(): void
     {
