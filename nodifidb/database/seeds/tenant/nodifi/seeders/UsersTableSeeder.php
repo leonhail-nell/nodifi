@@ -736,6 +736,18 @@ class UsersTableSeeder extends UserSeeder
 
                 [
                     'active'			=> '1',
+                    'username' 			=> 'cybercx.user0',
+                    'email'    			=> 'cybercx.user0@nodifi.com.au',
+                    'password' 			=> 'rAVJFSuaedN[[5sh',
+                    'roles'				=> ['5-1', '1-1'], // admin - cybercx are the 1 exception for external admin users, as this is for the pen test
+                    'user_settings'		=> [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                ],
+
+                [
+                    'active'			=> '1',
                     'username' 			=> 'cybercx.user1',
                     'email'    			=> 'cybercx.user1@nodifi.com.au',
                     'password' 			=> 'ZDFs^aP^90.*bFk6',
@@ -756,6 +768,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
+                    'groups'			=> ['5'], // auto incrememnt id, not reliable (confirm after seed)
                 ],
 
                 // dealercell
