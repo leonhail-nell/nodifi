@@ -63,7 +63,7 @@ abstract class BaseApi
 
     protected function setRequest($endpoint, $payload)
     {
-        $url = config('services.'.$this->name.'.api-url');
+        $url = config('services.'.$this->name.'.url');
         $tokenKey = config('services.'.$this->name.'.token-key');
 
         $this->request = [
@@ -111,7 +111,7 @@ abstract class BaseApi
             if (config('app.env') == 'production') {
                 $data = [
                     'application' => $this->application,
-                    'api-endpoint' => $url,
+                    'api-endpoint' => $endpoint,
                     'error-message' => $exception->getMessage(),
                     'request-payload' => json_encode($payload),
                 ];
