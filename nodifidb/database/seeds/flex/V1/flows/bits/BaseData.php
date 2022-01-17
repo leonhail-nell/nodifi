@@ -632,6 +632,47 @@ class BaseData
             'description' => 'B2B full application for consumer personal bid loans with app owner info in sidebar.',
             'config' => 'b2b/b2b-consumer-personal-bid-5.json',
         ],
+
+        // version 5 flows
+
+        [
+            'slug' => 'b2c-consumer-personal-5',
+            'description' => 'B2C full application for consumer personal loans.',
+            'config' => 'b2c/b2c-consumer-personal-5.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-5',
+            'description' => 'B2C full application for consumer asset loans.',
+            'config' => 'b2c/b2c-consumer-asset-5.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-asset-5',
+            'description' => 'B2C full application for commercial asset loans.',
+            'config' => 'b2c/b2c-commercial-asset-5.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-funding-5',
+            'description' => 'B2C full application for commercial funding loans.',
+            'config' => 'b2c/b2c-commercial-funding-5.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-asset-5',
+            'description' => 'B2C full application for commercial individual asset loans.',
+            'config' => 'b2c/b2c-commercial-individual-asset-5.json',
+        ],
+        [
+            'slug' => 'b2c-commercial-individual-funding-5',
+            'description' => 'B2C full application for commercial individual funding loans.',
+            'config' => 'b2c/b2c-commercial-individual-funding-5.json',
+        ],
+
+        // FLX-7138
+        // [
+        //     'slug' => 'b2c-consumer-asset-5-person-1',
+        //     'description' => 'B2C full application for consumer asset loans person 1 w/ parent flow.',
+        //     'config' => 'b2c/b2c-consumer-asset-5-person-1.json',
+        //     'parent-flow-id' => '',
+        // ],
     ];
 
     public static function flows()

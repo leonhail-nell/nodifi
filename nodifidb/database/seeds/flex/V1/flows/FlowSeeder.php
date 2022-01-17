@@ -85,8 +85,9 @@ class FlowSeeder extends Seeder
                 // flows
 
                 $flow = new Flow([
-                                'slug' 			=> $data['slug'],
-                                'description' 	=> $data['description'],
+                                'slug' 			 => $data['slug'],
+                                'description' 	 => $data['description'],
+                                'parent_flow_id' => $data['parent-flow-id'] ?? null,
                                 ]);
                 $flow->save();
 
