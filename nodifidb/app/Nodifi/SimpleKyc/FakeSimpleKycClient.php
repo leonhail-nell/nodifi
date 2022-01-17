@@ -1,0 +1,151 @@
+<?php
+
+namespace App\Nodifi\SimpleKyc;
+
+use App\Nodifi\SimpleKyc\Contracts\Client;
+use App\Nodifi\SimpleKyc\Resources\Application;
+use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
+use DateTime;
+use GuzzleHttp\Psr7\Response;
+use Illuminate\Contracts\Support\MessageBag;
+use Zttp\ZttpResponse;
+
+class FakeSimpleKycClient implements Client
+{
+    private ZttpResponse $response;
+
+    private ?string $fixtureName = null;
+
+    private int $statusCode = 200;
+
+    public function createApplication(Application $application): Application
+    {
+        return new Application(
+            $this->respond('simplekyc-api-response-createApplication')->json()
+        );
+    }
+
+    public function getAllApplicationReports(Application $application): ApplicationReportsResponse
+    {
+        return new ApplicationReportsResponse(
+            $this->respond('simplekyc-api-response-getAllApplicationReports')->json()
+        );
+    }
+
+    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse
+    {
+        return GetApplicationsResponse::fromResponse(
+            $this->respond('simplekyc-api-response-getApplications')->json()
+        );
+    }
+
+    public function getApplication(Application $application): GetApplicationResponse
+    {
+        return new GetApplicationResponse(
+            $this->respond('simplekyc-api-response-getApplication')->json()
+        );
+    }
+
+    public function getApplicationData(Application $application): array
+    {
+        return $this->respond('simplekyc-api-response-getApplicationData')->json();
+    }
+
+    public function getApplicationReport(Application $application, string $hash, string $type)
+    {
+        //return $this->fixture('simplekyc-api-response-getApplicationReport');
+    }
+
+    public function getApplicationStatus(Application $application): ApplicationStatusResponse
+    {
+        return new ApplicationStatusResponse(
+            $this->respond('simplekyc-api-response-getApplicationStatus')->json()
+        );
+    }
+
+    public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse
+    {
+        return new ApplicationTreeServicesResponse(
+            $this->respond('simplekyc-api-response-getApplicationTreeServices')->json()
+        );
+    }
+
+    public function getApplicationTreeService(Application $application, string $service)
+    {
+        return $this->respond('simplekyc-api-response-getApplicationTreeService-ubos')->json();
+    }
+
+    public function updateApplication(Application $application)
+    {
+    }
+
+    public function response(): ?ZttpResponse
+    {
+        return $this->response;
+    }
+
+    public function json(): array
+    {
+        return $this->response->json();
+    }
+
+    public function errors(): MessageBag
+    {
+        return new MessageBag;
+    }
+
+    public function status(): int
+    {
+        return $this->response->status();
+    }
+
+    public function isOk(): bool
+    {
+        return $this->response->isOk();
+    }
+
+    public function notFound(): bool
+    {
+        return $this->response->status() === 404;
+    }
+
+    public function hasClientError(): bool
+    {
+        return $this->response->isClientError();
+    }
+
+    public function snapshot(): Client
+    {
+        return $this;
+    }
+
+    public function overrideResponse(string $fixtureName, int $statusCode = 200): self
+    {
+        $this->fixtureName = $fixtureName;
+        $this->statusCode = $statusCode;
+
+        return $this;
+    }
+
+    private function respond(string $fixtureName): self
+    {
+        $this->response = new ZttpResponse(
+            new Response($this->statusCode, [], $this->fixture($this->fixtureName ?: $fixtureName))
+        );
+
+        return $this;
+    }
+
+    private function fixture(string $name): string
+    {
+        $path = base_path("tests/fixtures/{$name}.json");
+
+        if (file_exists($path)) {
+            return file_get_contents($path);
+        }
+    }
+}

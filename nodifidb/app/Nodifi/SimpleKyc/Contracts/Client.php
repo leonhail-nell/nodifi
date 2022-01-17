@@ -6,6 +6,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use DateTime;
 use Illuminate\Contracts\Support\MessageBag;
@@ -33,7 +34,7 @@ interface Client
     /**
      * Get a specific application (get-full-tree).
      */
-    public function getApplication(Application $application): array;
+    public function getApplication(Application $application): GetApplicationResponse;
 
     /**
      * Get a specific application (get-data).

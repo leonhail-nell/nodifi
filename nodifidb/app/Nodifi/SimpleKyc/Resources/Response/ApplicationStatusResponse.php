@@ -15,7 +15,7 @@ class ApplicationStatusResponse extends DataTransferObject
     public string $message;
 
     /** @var \App\Nodifi\SimpleKyc\Resources\OperationalStatus[] */
-    public $operationalStatus;
+    public array $operationalStatus;
 
     public string $applicationStatus;
 

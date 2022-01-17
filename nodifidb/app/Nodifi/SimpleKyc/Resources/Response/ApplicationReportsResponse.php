@@ -15,7 +15,7 @@ class ApplicationReportsResponse extends DataTransferObject
     public string $responseCode;
 
     /** @var \App\Nodifi\SimpleKyc\Resources\Report[] */
-    public $reports;
+    public array $reports;
 
     public function __construct(array $parameters)
     {

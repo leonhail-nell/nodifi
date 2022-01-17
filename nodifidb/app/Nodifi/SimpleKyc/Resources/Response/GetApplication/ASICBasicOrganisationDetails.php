@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
+
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use DateTime;
+use Spatie\DataTransferObject\DataTransferObject;
+
+class ASICBasicOrganisationDetails extends DataTransferObject
+{
+    use ParsesDates;
+
+    public string $OrganisationName;
+
+    public string $OrganisationHeadingType;
+
+    public string $CompanyNum;
+
+    public string $ABN;
+
+    public string $RegIncorpIn;
+
+    public DateTime $RegIncorpDate;
+
+    public string $GovernanceType;
+
+    public DateTime $ExtractDate;
+
+    public DateTime $ReviewDate;
+
+    public function __construct(array $parameters)
+    {
+        $parameters['RegIncorpDate'] = $this->parseDate(data_get($parameters, 'RegIncorpDate'));
+        $parameters['ExtractDate'] = $this->parseDate(data_get($parameters, 'ExtractDate'));
+        $parameters['ReviewDate'] = $this->parseDate(data_get($parameters, 'ReviewDate'));
+
+        parent::__construct($parameters);
+    }
+}

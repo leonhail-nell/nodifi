@@ -8,6 +8,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use DateTime;
 use Illuminate\Support\Facades\Cache;
@@ -98,11 +99,13 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getApplication(Application $application): array
+    public function getApplication(Application $application): GetApplicationResponse
     {
-        return $this->post('/get-full-tree/get-full-tree', [
-            'id' => $application->applicationId,
-        ])->json();
+        return new GetApplicationResponse(
+            $this->post('/get-full-tree/get-full-tree', [
+                'id' => $application->applicationId,
+            ])->snapshot()->json()
+        );
     }
 
     public function getApplicationData(Application $application): array
