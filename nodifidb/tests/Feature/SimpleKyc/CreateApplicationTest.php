@@ -3,9 +3,7 @@
 namespace Tests\Feature\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
-use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
-use App\Nodifi\SimpleKyc\SimpleKycError;
 use Illuminate\Contracts\Support\MessageBag;
 use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
@@ -53,7 +51,7 @@ class CreateApplicationTest extends TestCase
             $this->assertTrue(data_get($this->client->json(), 'response'));
 
             $this->assertInstanceOf(Application::class, $application);
-            $this->assertNotNull($application->id);
+            $this->assertNotNull($application->applicationId);
         });
     }
 
@@ -70,7 +68,7 @@ class CreateApplicationTest extends TestCase
             $this->assertTrue(data_get($this->client->json(), 'response'));
 
             $this->assertInstanceOf(Application::class, $application);
-            $this->assertNotNull($application->id);
+            $this->assertNotNull($application->applicationId);
         });
     }
 
@@ -80,8 +78,7 @@ class CreateApplicationTest extends TestCase
      */
     public function it_handles_an_invalid_abn_being_sent()
     {
-        $this->expectException(SimpleKycClientException::class);
-        $this->expectExceptionCode(SimpleKycError::CODE_BAD_REQUEST);
+        $this->expectException(ValidationException::class);
 
         $this->client->createApplication(
             Application::forBusiness('abc123456')
@@ -94,8 +91,7 @@ class CreateApplicationTest extends TestCase
      */
     public function it_handles_an_invalid_acn_being_sent()
     {
-        $this->expectException(SimpleKycClientException::class);
-        $this->expectExceptionCode(SimpleKycError::CODE_SERVER_ERROR);
+        $this->expectException(ValidationException::class);
 
         $this->client->createApplication(
             Application::forCompany('abc123456')
