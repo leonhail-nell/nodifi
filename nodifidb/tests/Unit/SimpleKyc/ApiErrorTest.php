@@ -22,6 +22,18 @@ class ApiErrorTest extends TestCase
 
         $this->assertSame(SimpleKycError::CODE_BAD_REQUEST, $exception->getCode());
         $this->assertSame('Application not found', $exception->getMessage());
+    /**
+     * @test
+     * @group SimpleKyc-Unit
+     */
+    public function it_can_parse_a_simple_client_error_with_an_error_stack()
+    {
+        tap(SimpleKycClientException::fromResponse(
+            $this->fixture('simplekyc-api-error-simple-error-stack')
+        ), function (SimpleKycClientException $exception) {
+            $this->assertSame(SimpleKycError::CODE_BAD_REQUEST, $exception->getCode());
+            $this->assertSame('Invalid params: BN is not valid.', $exception->getMessage());
+        });
     }
 
     /**
