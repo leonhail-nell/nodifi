@@ -20,8 +20,6 @@ class FakeSimpleKycClient implements Client
 
     private ?string $fixtureName = null;
 
-    private int $statusCode = 200;
-
     public function createApplication(Application $application): Application
     {
         return new Application(
@@ -123,10 +121,9 @@ class FakeSimpleKycClient implements Client
         return $this;
     }
 
-    public function overrideResponse(string $fixtureName, int $statusCode = 200): self
+    public function overrideResponse(string $fixtureName): self
     {
         $this->fixtureName = $fixtureName;
-        $this->statusCode = $statusCode;
 
         return $this;
     }
@@ -134,7 +131,7 @@ class FakeSimpleKycClient implements Client
     private function respond(string $fixtureName): self
     {
         $this->response = new ZttpResponse(
-            new Response($this->statusCode, [], $this->fixture($this->fixtureName ?: $fixtureName))
+            new Response(200, [], $this->fixture($this->fixtureName ?: $fixtureName))
         );
 
         return $this;
