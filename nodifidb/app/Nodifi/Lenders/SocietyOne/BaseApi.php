@@ -136,7 +136,7 @@ abstract class BaseApi
                 LenderHelpers::sendErrorEmailNotif($data, $lenderName);
             } 
             
-            // Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+            Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
             
             return [
                 'code' => 500,

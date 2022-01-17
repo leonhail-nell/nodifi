@@ -158,7 +158,7 @@ abstract class BaseApi
                 LenderHelpers::sendErrorEmailNotif($data, $lenderName);
             } 
             
-            // Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
+            Log::error('Application ID: '.$this->application->id.' | Plenti unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
             
 
             return [
