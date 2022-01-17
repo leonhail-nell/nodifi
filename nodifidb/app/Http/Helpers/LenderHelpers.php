@@ -96,7 +96,7 @@ class LenderHelpers
         $nodifiURL = self::getApplicationURL($data['application']);
 
         $emailData = [
-                'to' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
+                'to' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au', 'chris.sims@nodifi.com.au'],
                 // 'cc' => ['joy.tapar@nodifi.com.au', 'vianca.aquino@nodifi.com.au'],
                 'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Internal Error',
                 'body' =>  ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
