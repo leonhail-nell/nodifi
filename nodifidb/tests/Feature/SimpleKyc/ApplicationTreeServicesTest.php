@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\SimpleKyc;
+namespace Tests\Feature\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
@@ -24,7 +24,7 @@ class ApplicationTreeServicesTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_fetch_the_tree_services_for_an_application()
     {
@@ -41,7 +41,7 @@ class ApplicationTreeServicesTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_a_missing_application()
     {

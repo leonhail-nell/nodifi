@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\SimpleKyc;
+namespace Tests\Feature\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
@@ -16,7 +16,7 @@ class SimpleKycClientTest extends TestCase
 {
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_an_invalid_bearer_token()
     {
@@ -40,7 +40,7 @@ class SimpleKycClientTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_accounts_for_expiring_bearer_token()
     {

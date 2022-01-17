@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\SimpleKyc;
+namespace Tests\Feature\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
@@ -24,7 +24,7 @@ class CreateApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_requires_a_business_number_or_company_number_to_create_an_application()
     {
@@ -42,7 +42,7 @@ class CreateApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_create_a_new_application_with_an_abn()
     {
@@ -59,7 +59,7 @@ class CreateApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_create_a_new_application_with_an_acn()
     {
@@ -76,7 +76,7 @@ class CreateApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_an_invalid_abn_being_sent()
     {
@@ -90,7 +90,7 @@ class CreateApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_an_invalid_acn_being_sent()
     {

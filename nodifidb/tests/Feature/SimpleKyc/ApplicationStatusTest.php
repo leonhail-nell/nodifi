@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\SimpleKyc;
+namespace Tests\Feature\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
@@ -26,7 +26,7 @@ class ApplicationStatusTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_retrieve_an_application_status()
     {
@@ -51,7 +51,7 @@ class ApplicationStatusTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_a_missing_application()
     {

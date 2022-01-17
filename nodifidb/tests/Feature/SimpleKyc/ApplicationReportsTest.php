@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\SimpleKyc;
+namespace Tests\Feature\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
@@ -27,7 +27,7 @@ class ApplicationReportsTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_fetch_all_reports_for_an_application()
     {
@@ -48,7 +48,7 @@ class ApplicationReportsTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_a_report_that_does_not_exist()
     {

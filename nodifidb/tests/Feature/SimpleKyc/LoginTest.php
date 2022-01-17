@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\SimpleKyc;
+namespace Tests\Feature\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
@@ -12,7 +12,7 @@ class LoginTest extends TestCase
 {
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_login_to_the_simplekyc_api()
     {
@@ -21,7 +21,7 @@ class LoginTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_does_not_login_multiple_times()
     {
@@ -32,7 +32,7 @@ class LoginTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_invalid_login_credentials()
     {
@@ -46,7 +46,7 @@ class LoginTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_missing_missing_subscription_key()
     {

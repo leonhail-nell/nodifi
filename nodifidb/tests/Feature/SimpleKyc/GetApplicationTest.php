@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\SimpleKyc;
+namespace Tests\Feature\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
@@ -27,7 +27,7 @@ class GetApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_fetch_an_existing_application()
     {
@@ -41,7 +41,7 @@ class GetApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_a_missing_application()
     {
@@ -55,7 +55,7 @@ class GetApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_fetch_all_applications_created_between_two_dates()
     {
@@ -75,6 +75,7 @@ class GetApplicationTest extends TestCase
                 ->filter(function ($app) use ($applicationId, $referenceId) {
                     return $app['application_id'] === $applicationId
                         && $app['reference_id'] === $referenceId;
+                        && $app->referenceId === $referenceId;
                 })
                 ->isNotEmpty()
         );
@@ -82,7 +83,7 @@ class GetApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_ommit_the_created_to_argument()
     {
@@ -91,8 +92,8 @@ class GetApplicationTest extends TestCase
         // This application was already created
         $applicationId = '8964-3913-8956-8409';
         $referenceId = 'PositiveLendingSolutions-Nodifi-61dfb8d0c5c47';
-
         $applications = $this->client->getApplications(Date::now());
+        $applications = $this->client->zzzvgetApplications(Date::now());
 
         $this->assertTrue($this->client->isOk());
 
@@ -108,7 +109,7 @@ class GetApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_can_get_application_data()
     {
@@ -122,7 +123,7 @@ class GetApplicationTest extends TestCase
 
     /**
      * @test
-     * @group SimpleKyc
+     * @group SimpleKyc-Integration
      */
     public function it_handles_a_missing_application_when_fetching_application_data()
     {
