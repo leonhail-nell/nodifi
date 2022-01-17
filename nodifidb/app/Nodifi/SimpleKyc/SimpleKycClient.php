@@ -101,14 +101,14 @@ class SimpleKycClient implements Client
     public function getApplication(Application $application): array
     {
         return $this->post('/get-full-tree/get-full-tree', [
-            'id' => $application->id,
+            'id' => $application->applicationId,
         ])->json();
     }
 
     public function getApplicationData(Application $application): array
     {
         return $this->post('/get-data/get-data', [
-            'applicationId' => $application->id,
+            'applicationId' => $application->applicationId,
         ])->json();
     }
 
@@ -116,7 +116,7 @@ class SimpleKycClient implements Client
     {
         return new ApplicationTreeServicesResponse(
             $this->post('/get-tree-services/get-tree-services', [
-                'id' => $application->id,
+                'id' => $application->applicationId,
             ])->json()
         );
     }
@@ -124,7 +124,7 @@ class SimpleKycClient implements Client
     public function getApplicationTreeService(Application $application, string $service)
     {
         return $this->post('/get-tree-item/get-tree-item', [
-            'id' => $application->id,
+            'id' => $application->applicationId,
             'service' => $service,
         ])->json();
     }
@@ -133,7 +133,7 @@ class SimpleKycClient implements Client
     {
         return new ApplicationReportsResponse(
             $this->post('/get-all-reports/get-all-reports', [
-                'applicationId' => $application->id,
+                'applicationId' => $application->applicationId,
             ])->json()
         );
     }

@@ -46,8 +46,8 @@ class ApplicationDtoTest extends TestCase
         $this->assertNotSame($original, $application);
         $this->assertNotSame(spl_object_hash($original), spl_object_hash($application));
 
-        $this->assertNull($original->id);
-        $this->assertEquals('this-is-the-id', $application->id);
+        $this->assertNull($original->applicationId);
+        $this->assertEquals('this-is-the-id', $application->applicationId);
 
         $this->assertEquals($original->referenceId, $application->referenceId);
     }
@@ -61,7 +61,7 @@ class ApplicationDtoTest extends TestCase
         $application = Application::forId('this-is-the-id');
 
         $this->assertInstanceOf(Application::class, $application);
-        $this->assertEquals('this-is-the-id', $application->id);
+        $this->assertEquals('this-is-the-id', $application->applicationId);
     }
 
     /**
