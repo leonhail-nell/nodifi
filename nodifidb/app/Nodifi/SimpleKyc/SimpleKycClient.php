@@ -8,6 +8,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use DateTime;
@@ -141,8 +142,15 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getApplicationReport(Application $application, string $hash, string $type)
+    public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse
     {
+        return new GetApplicationReportResponse(
+            $this->post('/get-report/get-report', dump([
+                'applicationId' => $application->applicationId,
+                'hash' => $hash,
+                'type' => $type,
+            ]))->json()
+        );
     }
 
     public function getApplicationStatus(Application $application): ApplicationStatusResponse

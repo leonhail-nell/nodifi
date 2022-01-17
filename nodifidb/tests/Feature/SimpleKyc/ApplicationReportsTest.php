@@ -38,7 +38,7 @@ class ApplicationReportsTest extends TestCase
         $this->assertTrue($this->client->isOk());
 
         $this->assertInstanceOf(ApplicationReportsResponse::class, $report);
-        $this->assertEquals($application->id, $report->applicationId);
+        $this->assertEquals($application->applicationId, $report->applicationId);
         $this->assertTrue($report->response);
         $this->assertEquals('SKYC-200', $report->responseCode);
 
