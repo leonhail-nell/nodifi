@@ -2,11 +2,13 @@
 
 namespace App\Nodifi\Lenders\NowFinance;
 
+use App\Http\Helpers\LenderHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Nodifi\Lenders\Traits\NowFinance as NowFinanceTraits;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Str;
 
 abstract class BaseApi
 {
@@ -36,6 +38,9 @@ abstract class BaseApi
     public function __construct($application)
     {
         $this->application = $application;
+
+        $lenderName = ucfirst(Str::camel($this->name));
+        $this->enums = LenderHelpers::getEnumValues($lenderName);
     }
 
     protected function data()
@@ -57,22 +62,21 @@ abstract class BaseApi
 
         $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
         $originationFee = min($loan->requested_broker_fee, $orginationFeeCriteria);
-        $loanAmount = $loan->lead_loan_amount + $loan->requested_broker_fee;
 
         return [
             'score' => $person->comprehensive_credit_score,
-            'loan_amount' => $loanAmount,
+            'loan_amount' => $loan->lead_loan_amount,
             'term_in_months' => $loan->quoted_term_months,
-            'billing_frequency' => 'weekly',
+            'billing_frequency' => $this->enums['billing_frequency'][$loan->requested_payment_frequency],
             'origination_fee' => $originationFee,
         ];
     }
 
-    protected function callAPI($payload)
+    protected function post($payload, $endpoint)
     {
         $client = new Client();
 
-        $url = config('services.'.$this->name.'.get-customer-rate.url');
+        $url = config('services.'.$this->name.'.url').'/'.$endpoint;
         $tokenKey = config('services.'.$this->name.'.token-key');
 
         $request = [
@@ -88,8 +92,22 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | NowFinance unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+            
+            if (config('app.env') == 'production') {
+                $data = [
+                    'application' => $this->application,
+                    'api-endpoint' => $url,
+                    'error-message' => $exception->getMessage(),
+                    'request-payload' => json_encode($payload),
+                ];
 
+                $lenderName = ucwords(str_replace('-', ' ', $this->name));
+
+                LenderHelpers::sendErrorEmailNotif($data, $lenderName);
+            }
+
+            Log::error('Application ID: '.$this->application->id.' | NowFinance unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+            
             return [
                 'code' => 500,
                 'message' => 'NowFinance unable to run. It might be an internal error.',

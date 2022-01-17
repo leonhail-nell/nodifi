@@ -22,8 +22,9 @@ class Personal extends BaseApi
 
     const PLENTI_SLUG = 'plenti-submission-terms-1';
 
+    private $endpoint = 'lenderApplication';
+
     private $request;
-    private $endpoint;
     private $param;
     private $payload;
 
@@ -63,7 +64,6 @@ class Personal extends BaseApi
     private function setPostRequest()
     {
         $this->request = $this->setRequest(self::LOAN_TYPE, $this->payload);
-        $this->endpoint = config('services.'.$this->name.'.full-app.url');
     }
 
     private function setPatchRequest()
@@ -219,7 +219,7 @@ class Personal extends BaseApi
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
                     'brokerageAmount' => $this->getPersonalBrokerageAmount($loan) ?? 0,
-                    'rateDiscount' => (int) $loan->customer_discount_rate ?? 0,
+                    'rateDiscount' => (int) $loan->customer_discount_rate * 100 ?? 0,
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more
                 'loan' => [
@@ -229,9 +229,9 @@ class Personal extends BaseApi
                     'term' => $this->getRequestedTerm($loan->quoted_term_months),
                 ],
                 'termsAndConditions' => [
-                    'privacyAgreement' => LenderHelpers::getCommitment($commitedTerms, 1), //* second param is the id in terms
-                    'creditReportingAgreement' => LenderHelpers::getCommitment($commitedTerms, 2), //* second param is the id in terms
-                    'creditGuideConfirmation' => LenderHelpers::getCommitment($commitedTerms, 3), //* second param is the id in terms
+                    'privacyAgreement' => true,//LenderHelpers::getCommitment($commitedTerms, 1), //* second param is the id in terms
+                    'creditReportingAgreement' => true, //LenderHelpers::getCommitment($commitedTerms, 2), //* second param is the id in terms
+                    'creditGuideConfirmation' => true, //LenderHelpers::getCommitment($commitedTerms, 3), //* second param is the id in terms
                 ],
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,
