@@ -81,9 +81,6 @@ return [
     'now-finance' => [
         'mode' => env('NOWFINANCE_MODE', 'development'),
         'url' => env('NOWFINANCE_URL'),
-        'get-customer-rate' => [
-            'url' => env('NOWFINANCE_CUSTOMER_RATE_ENDPOINT'),
-        ],
         'token-key' => env('NOWFINANCE_TOKEN_KEY'),
     ],
 
