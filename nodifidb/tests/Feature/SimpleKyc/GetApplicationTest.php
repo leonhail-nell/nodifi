@@ -65,18 +65,15 @@ class GetApplicationTest extends TestCase
         $applicationId = '1466-6978-9524-7798';
         $referenceId = 'PositiveLendingSolutions-Nodifi-61dfb91cac870';
 
-        $applications = $this->client->getApplications(Date::now(), Date::now());
+        $response = $this->client->getApplications(Date::now(), Date::now());
 
         $this->assertTrue($this->client->isOk());
         $this->assertFalse($this->client->hasClientError());
 
         $this->assertTrue(
-            Collection::make(data_get($applications, 'data'))
-                ->filter(function ($app) use ($applicationId, $referenceId) {
-                    return $app['application_id'] === $applicationId
-                        && $app['reference_id'] === $referenceId;
-                        && $app->referenceId === $referenceId;
-                })
+            Collection::make($response->applications)
+                ->where('applicationId', $applicationId)
+                ->where('referenceId', $referenceId)
                 ->isNotEmpty()
         );
     }
@@ -92,17 +89,14 @@ class GetApplicationTest extends TestCase
         // This application was already created
         $applicationId = '8964-3913-8956-8409';
         $referenceId = 'PositiveLendingSolutions-Nodifi-61dfb8d0c5c47';
-        $applications = $this->client->getApplications(Date::now());
-        $applications = $this->client->zzzvgetApplications(Date::now());
 
+        $response = $this->client->getApplications(Date::now());
         $this->assertTrue($this->client->isOk());
 
         $this->assertTrue(
-            Collection::make(data_get($applications, 'data'))
-                ->filter(function ($app) use ($applicationId, $referenceId) {
-                    return $app['application_id'] === $applicationId
-                        && $app['reference_id'] === $referenceId;
-                })
+            Collection::make($response->applications)
+                ->where('applicationId', $applicationId)
+                ->where('referenceId', $referenceId)
                 ->isNotEmpty()
         );
     }
