@@ -44,7 +44,7 @@ abstract class BaseApi
         $lenderName = ucfirst(Str::camel($this->name));
         $this->enums = LenderHelpers::getEnumValues($lenderName);
 
-         //* Plenti URL
+         //* Society One URL
         $this->url = config('services.'.$this->name.'.url');
     }
 
@@ -124,55 +124,31 @@ abstract class BaseApi
 
         $request = $this->setRequest($payload);
 
+        $lenderName = ucwords(str_replace('-', ' ', $this->name));
+
         try {
+
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
-        } catch (\Exception $exception) {
             
-            Log::error('Application ID: '.$this->application->id.' | '. $this->name . ' unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
-
-            return [
-                'code' => 400,
-                'message' => $this->name . ' unable to run. '.$exception->getMessage(),
-            ];
-        }
-
-        return $response;
-    }
-
-    protected function callAPI($payload)
-    {
-        $client = new Client();
-
-        // $url = config('services.'.$this->name.'.rate-estimate.url');
-        $url = $this->url.'/'.'get-rate-estimate';
-        $aggregator_id = config('services.'.$this->name.'.aggregator-id');
-        $broker_id = config('services.'.$this->name.'.broker-id');
-        $api_key = config('services.'.$this->name.'.api-key');
-
-        $request = [
-            'headers' => [
-                'Content-Type' => 'application/json',
-                'Accept' => 'application/json',
-                'x-aggregator-id' => $aggregator_id,
-                'x-broker-id' => $broker_id,
-                'x-api-key' => $api_key,
-            ],
-            'body' => json_encode($payload),
-        ];
-
-        try {
-            $response = $client->request('POST', $url, $request);
-            $response = $response->getBody()->getContents();
-
-            Log::info('API response ', [$response] );
-
         } catch (\Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | SocietyOne unable to run: '.$exception->getMessage().' | Payload : '.json_encode($payload));
+
+            if (config('app.env') == 'production') {
+                $data = [
+                    'application' => $this->application,
+                    'api-endpoint' => $endpoint,
+                    'error-message' => $exception->getMessage(),
+                    'request-payload' => json_encode($payload),
+                ];
+
+                LenderHelpers::sendErrorEmailNotif($data, $lenderName);
+            }
+            
+            Log::error('Application ID: '.$this->application->id.' | '. $lenderName . ' unable to run POST method: '.$exception->getMessage().' | Payload : '.$request['body']);
 
             return [
                 'code' => 500,
-                'message' => 'SocietyOne unable to run. It might be an internal error.',
+                'message' => $lenderName . ' unable to run. '.$exception->getMessage(),
             ];
         }
 

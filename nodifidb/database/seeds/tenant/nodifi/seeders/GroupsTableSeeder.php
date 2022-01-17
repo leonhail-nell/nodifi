@@ -39,6 +39,14 @@ class GroupsTableSeeder extends GroupSeeder
                 'can_own_applications'    => 1,
                 'group_type'              => 'Site',
             ],
+            [
+                'active_theme_id'         => 1,
+                'name'                    => 'CyberCX',
+                'slug'                    => 'cybercx',
+                'themes'                  => [1],
+                'can_own_applications'    => 1,
+                'group_type'              => 'Site',
+            ],
         ];
     }
 }
