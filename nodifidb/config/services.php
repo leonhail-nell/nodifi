@@ -66,9 +66,6 @@ return [
     'society-one' => [
         'mode' => env('SOCIETYONE_MODE', 'development'),
         'url' => env('SOCIETYONE_URL'),
-        'rate-estimate' => [
-            'url' => env('SOCIETYONE_GET_RATE_ENDPOINT'),
-        ],
         'aggregator-id' => env('SOCIETYONE_AGGREGATOR_ID'),
         'broker-id' => env('SOCIETYONE_BROKER_ID'),
         'api-key' => env('SOCIETYONE_API_KEY'),
