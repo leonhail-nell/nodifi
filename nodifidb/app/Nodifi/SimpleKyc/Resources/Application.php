@@ -4,9 +4,15 @@ namespace App\Nodifi\SimpleKyc\Resources;
 
 use DateTime;
 use Illuminate\Support\Facades\Date;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-class Application extends DataTransferObject
+/**
+ * We use the FlexibleDataTransferObject here rather than the plan DataTransferObject
+ * as SimpleKYC's data model for the Application resource changes, depending which
+ * endpoint it is being returned from. In this way, we can accept what's needed
+ * dropping extra fields that aren't ever required (response, message, data).
+ */
+class Application extends FlexibleDataTransferObject
 {
     public ?int $id;
 
@@ -124,6 +130,12 @@ class Application extends DataTransferObject
 
                 unset($parameters[$key]);
             }
+        }
+
+        if (is_string($id = data_get($parameters, 'id'))) {
+            $parameters['applicationId'] = $id;
+
+            unset($parameters['id']);
         }
 
         return $parameters;
