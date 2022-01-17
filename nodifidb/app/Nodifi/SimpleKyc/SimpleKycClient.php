@@ -8,6 +8,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use DateTime;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
@@ -83,16 +84,18 @@ class SimpleKycClient implements Client
         return $application->setId(data_get($this->json(), 'id'));
     }
 
-    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null)
+    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse
     {
         if (is_null($createdTo)) {
             $createdTo = $createdFrom;
         }
 
-        return $this->post('/get-apps/get-apps', [
-            'created_from' => $createdFrom->format('Y-m-d'),
-            'created_to' => $createdFrom->format('Y-m-d'),
-        ])->json();
+        return GetApplicationsResponse::fromResponse(
+            $this->post('/get-apps/get-apps', [
+                'created_from' => $createdFrom->format('Y-m-d'),
+                'created_to' => $createdFrom->format('Y-m-d'),
+            ])->json()
+        );
     }
 
     public function getApplication(Application $application): array

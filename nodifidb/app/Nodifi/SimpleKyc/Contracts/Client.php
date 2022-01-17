@@ -6,6 +6,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use DateTime;
 use Illuminate\Contracts\Support\MessageBag;
 use Zttp\ZttpResponse;
@@ -27,7 +28,7 @@ interface Client
      *
      * If $createdTo is omitted, the $createdFrom value will be used.
      */
-    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null);
+    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse;
 
     /**
      * Get a specific application (get-full-tree).

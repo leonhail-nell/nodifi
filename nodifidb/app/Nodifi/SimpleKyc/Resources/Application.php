@@ -2,28 +2,53 @@
 
 namespace App\Nodifi\SimpleKyc\Resources;
 
+use DateTime;
+use Illuminate\Support\Facades\Date;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Application extends DataTransferObject
 {
-    public ?string $id;
+    public ?int $id;
+
+    public ?string $applicationId;
+
+    public ?string $referenceId;
+
+    public ?string $organisationName;
 
     public ?string $abn;
 
     public ?string $acn;
 
-    public ?string $pcn;
+    public ?string $type;
 
-    public ?string $organisationName;
+    public ?DateTime $createdAt;
+
+    public ?string $user;
+
+    public ?string $pcn;
 
     public ?string $url;
 
-    public ?string $referenceId;
+    public function __construct(array $parameters = [])
+    {
+        $parameters = $this->mapParameters($parameters);
+
+        if (! isset($parameters['referenceId']) || blank($parameters['referenceId'])) {
+            $parameters['referenceId'] = $this->referenceId();
+        }
+
+        if (isset($parameters['createdAt']) && ! $parameters['createdAt'] instanceof DateTime) {
+            $parameters['createdAt'] = Date::parse($parameters['createdAt']);
+        }
+
+        parent::__construct($parameters);
+    }
 
     public static function forId(string $applicationId): self
     {
         return new self([
-            'id' => $applicationId,
+            'application_id' => $applicationId,
         ]);
     }
 
@@ -41,37 +66,34 @@ class Application extends DataTransferObject
         ]);
     }
 
-    public function __construct(array $parameters = [])
-    {
-        if (! isset($parameters['referenceId']) || blank($parameters['referenceId'])) {
-            $parameters['referenceId'] = $this->referenceId();
-        }
-
-        parent::__construct($parameters);
-    }
-
     public function setId(string $applicationId): self
     {
         return new self([
-            'id' => $applicationId,
+            'id' => $this->id,
+            'application_id' => $applicationId,
+            'referenceId' => $this->referenceId,
+            'organisationName' => $this->organisationName,
             'abn' => $this->abn,
             'acn' => $this->acn,
+            'type' => $this->type,
+            'createdAt' => $this->createdAt,
+            'user' => $this->user,
             'pcn' => $this->pcn,
-            'organisationName' => $this->organisationName,
             'url' => $this->url,
-            'referenceId' => $this->referenceId,
         ]);
     }
 
     public function toArray(): array
     {
         return array_filter([
+            'id' => $this->id,
+            'application_id' => $this->applicationId,
+            'reference_id' => $this->referenceId,
+            'organisation_name' => $this->organisationName,
             'bn' => $this->abn,
             'cn' => $this->acn,
             'pcn' => $this->pcn,
-            'organisation_name' => $this->organisationName,
             'url' => $this->url,
-            'reference_id' => $this->referenceId,
         ]);
     }
 
@@ -82,6 +104,28 @@ class Application extends DataTransferObject
 
     public function __toString(): string
     {
-        return $this->id ?: '';
+        return $this->application_id ?: '';
+    }
+
+    protected function mapParameters(array $parameters): array
+    {
+        $map = [
+            'application_id' => 'applicationId',
+            'reference_id' => 'referenceId',
+            'organization_name' => 'organisationName',
+            'bn' => 'abn',
+            'cn' => 'acn',
+            'created_at' => 'createdAt',
+        ];
+
+        foreach ($parameters as $key => $value) {
+            if (array_key_exists($key, $map)) {
+                $parameters[$map[$key]] = $value;
+
+                unset($parameters[$key]);
+            }
+        }
+
+        return $parameters;
     }
 }
