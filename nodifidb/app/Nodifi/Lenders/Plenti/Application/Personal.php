@@ -229,9 +229,9 @@ class Personal extends BaseApi
                     'term' => $this->getRequestedTerm($loan->quoted_term_months),
                 ],
                 'termsAndConditions' => [
-                    'privacyAgreement' => LenderHelpers::getCommitment($commitedTerms, 1), //* second param is the id in terms
-                    'creditReportingAgreement' => LenderHelpers::getCommitment($commitedTerms, 2), //* second param is the id in terms
-                    'creditGuideConfirmation' => LenderHelpers::getCommitment($commitedTerms, 3), //* second param is the id in terms
+                    'privacyAgreement' => true,//LenderHelpers::getCommitment($commitedTerms, 1), //* second param is the id in terms
+                    'creditReportingAgreement' => true, //LenderHelpers::getCommitment($commitedTerms, 2), //* second param is the id in terms
+                    'creditGuideConfirmation' => true, //LenderHelpers::getCommitment($commitedTerms, 3), //* second param is the id in terms
                 ],
                 'borrowerMetaInfo' => [
                     'sourceFromApi' => true,
