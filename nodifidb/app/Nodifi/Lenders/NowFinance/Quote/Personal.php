@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Log;
 
 class Personal extends BaseApi
 {
+    private $endpoint = 'getCustomerRate';
+
     protected function runLender()
     {
         $application = $this->data();
@@ -15,8 +17,7 @@ class Personal extends BaseApi
         $validate = $this->getValidation($payload);
 
         if (! $validate->fails()) {
-            $endpoint = config('services.'.$this->name.'.get-customer-rate.url');
-            $this->setRequest($endpoint, $payload);
+            $this->setRequest($this->endpoint, $payload);
             $results = $this->post($payload);
 
             if (! isset($results['code'])) {
