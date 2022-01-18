@@ -12,8 +12,8 @@ abstract class TestCase extends BaseTestCase
     {
         $path = base_path("tests/fixtures/{$fixture}.json");
 
-        if (file_exists($path)) {
-            return json_decode(file_get_contents($path), true);
-        }
+        return file_exists($path)
+            ? json_decode(file_get_contents($path), true)
+            : [];
     }
 }
