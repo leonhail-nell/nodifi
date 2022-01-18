@@ -4,12 +4,12 @@ namespace App\Nodifi\SimpleKyc\Contracts;
 
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
-use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
 use DateTime;
 use Illuminate\Contracts\Support\MessageBag;
 use Zttp\ZttpResponse;
@@ -56,7 +56,7 @@ interface Client
     /**
      * Get all services available for a given application.
      */
-    public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse;
+    public function getApplicationTreeServices(Application $application): GetApplicationTreeServicesResponse;
 
     /**
      * Get a specific service from the application data tree.

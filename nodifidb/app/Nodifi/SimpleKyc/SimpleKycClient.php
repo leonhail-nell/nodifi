@@ -6,12 +6,12 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
-use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
 use DateTime;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
@@ -119,9 +119,9 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse
+    public function getApplicationTreeServices(Application $application): GetApplicationTreeServicesResponse
     {
-        return new ApplicationTreeServicesResponse(
+        return new GetApplicationTreeServicesResponse(
             $this->post('/get-tree-services/get-tree-services', [
                 'id' => $application->applicationId,
             ])->json()
