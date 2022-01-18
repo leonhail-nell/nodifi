@@ -1,0 +1,12 @@
+{
+  "errorId": "ERROR-500",
+  "message": "Internal Server Error",
+  "informationLink": "",
+  "details": {
+    "errorCode": "SK-500-1",
+    "issue": "Internal Server Error",
+    "field": "",
+    "location": "",
+    "value": ""
+  }
+}

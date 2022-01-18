@@ -173,6 +173,20 @@ class ApiErrorTest extends TestCase
         });
     }
 
+    /**
+     * @test
+     * @group SimpleKyc-Unit
+     */
+    public function it_handles_detailed_server_errors()
+    {
+        tap(SimpleKycClientException::serverError(
+            $this->fixture('simplekyc-api-error-detailed-server')
+        ), function (SimpleKycClientException $exception) {
+            $this->assertSame('Internal Server Error', $exception->getMessage());
+            $this->assertSame(500, $exception->getCode());
+        });
+    }
+
     public function authorisationErrorProvider(): array
     {
         return [

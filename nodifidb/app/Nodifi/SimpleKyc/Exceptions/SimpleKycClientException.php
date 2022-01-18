@@ -15,6 +15,10 @@ class SimpleKycClientException extends InvalidArgumentException
 
     public static function serverError(array $error, int $code = SimpleKycError::CODE_SERVER_ERROR)
     {
+        if (static::hasErrorDetails($error)) {
+            return new self(data_get($error, 'details.issue'), static::code($error));
+        }
+
         return new self(data_get($error, 'description'), $code);
     }
 
