@@ -1,0 +1,1404 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "7954-7549-6420-8933",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "54007507002",
+            "skycReference": "7954-7549-6420-8933",
+            "customerReference": "PositiveLendingSolutions-Nodifi-61e4fca4ed82e",
+            "createdOn": "17\/01\/2022 at 04:20 PM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "ROSA VERITAS INC "
+        },
+        "businessOverview": {
+            "legalBusinessName": "ROSA VERITAS INC",
+            "entityType": "Company",
+            "companyNumber": "007507002",
+            "companyNumberStatus": "Registered",
+            "businessNumber": "54007507002",
+            "businessNumberStatus": "Active",
+            "arbn": "007507002",
+            "registeredOffice": "",
+            "principalPlaceOfBusiness": "",
+            "mailingAddress": "",
+            "registeredLocation": "",
+            "abrAddress": "VIC, 3910 Effective from: 02 Sep 2019",
+            "website": "gaytana-adorna.com\/",
+            "email": "",
+            "previousStateOfNumber": "F0013054C",
+            "previousStateOfRegistration": "VIC",
+            "duns": "750131930",
+            "dateOfEstablishment": "19 Jun 1980",
+            "countryOfEstablishment": "Australia",
+            "typeOfCompany": "Registered Australian Body",
+            "companyClass": "Does Not Have An Equivalent Australian Liability",
+            "companySubclass": "Registrable Australian Corp- Non Association",
+            "typeOfNonProfit": "Charity",
+            "phone": "\n                      \n                      \n                    ",
+            "parentCompany": "",
+            "lineOfBusiness": "EMPLOYMENT AGENCIES",
+            "sicCode": "7361: Operates employment agencies ",
+            "gstStatus": "Effective from: 01 Jul 2000",
+            "abnLastUpdated": "24-03-2021",
+            "nextReviewDate": "",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "",
+            "legalBusinessNameOnAbr": ""
+        },
+        "reportSummary": [
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "ROBERT  JOHN",
+                "dateOfBirth": "1958-8-31",
+                "address": "28, Southgateway, LANGWARRIN, VIC, 3910, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "ANTOINETTE MARINA SCHOENMAKER",
+                "dateOfBirth": "1961-6-15",
+                "address": "unit 17, 51, Ocean Parade, Coffs Harbour, NSW, 2450, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "formerNames": [
+            {
+                "name": "THE INDEPENDENT CHURCH OF AUSTRALIA",
+                "effectiveFrom": "30 Jun 1988",
+                "effectiveTo": "01 Aug 2017"
+            },
+            {
+                "name": "THE CENTRE-THE CHURCH OF THE MYSTIC CHRIST INC.",
+                "effectiveFrom": "19 Jun 1980",
+                "effectiveTo": "29 Jun 1988"
+            }
+        ],
+        "businessNames": [
+            {
+                "name": "Rosa Veritas Publishing",
+                "effectiveFrom": "11 Sep 2017",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "robertjohn.org.au",
+                "effectiveFrom": "26 Jul 2012",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "tradingNames": [
+            {
+                "name": "THE INDEPENDENT CHURCH OF AUSTRALIA",
+                "effectiveFrom": "08 Nov 2000",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "abrHistoricalDetails": {
+            "entityName": [
+                {
+                    "value": "ROSA VERITAS INC",
+                    "from": "03 Aug 2017",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "THE INDEPENDENT CHURCH OF AUSTRALIA",
+                    "from": "10 Oct 2000",
+                    "to": "03 Aug 2017"
+                },
+                {
+                    "value": "INDEPENDENT CHURCH OF AUSTRALIA",
+                    "from": "17 May 2000",
+                    "to": "10 Oct 2000"
+                }
+            ],
+            "abnStatus": [
+                {
+                    "value": "Active",
+                    "from": "01 Nov 1999",
+                    "to": "(Current)"
+                }
+            ],
+            "entityType": "Other Incorporated Entity",
+            "gst": [
+                {
+                    "value": "Registered",
+                    "from": "01 Jul 2000",
+                    "to": "(Current)"
+                }
+            ],
+            "mainBusinessLocation": [
+                {
+                    "value": "VIC 3910",
+                    "from": "02 Sep 2019",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "VIC 3150",
+                    "from": "11 Sep 2014",
+                    "to": "02 Sep 2019"
+                },
+                {
+                    "value": "VIC 3150",
+                    "from": "20 Feb 2009",
+                    "to": "11 Sep 2014"
+                },
+                {
+                    "value": "VIC 3765",
+                    "from": "08 Nov 2000",
+                    "to": "20 Feb 2009"
+                }
+            ],
+            "businessName": [
+                {
+                    "value": "Rosa Veritas Publishing",
+                    "from": "11 Sep 2017",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "robertjohn.org.au",
+                    "from": "26 Jul 2012",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Rosa Veritas",
+                    "from": "30 Oct 2016",
+                    "to": "16 Mar 2018"
+                },
+                {
+                    "value": "Church of the Mystic Christ",
+                    "from": "26 Jul 2014",
+                    "to": "07 Dec 2017"
+                },
+                {
+                    "value": "CentreBooks",
+                    "from": "17 Jul 2014",
+                    "to": "29 Nov 2018"
+                },
+                {
+                    "value": "Esoteric Christian Centre",
+                    "from": "16 Jul 2014",
+                    "to": "23 Nov 2017"
+                },
+                {
+                    "value": "I.C.A BOOK SHOP",
+                    "from": "02 Feb 2011",
+                    "to": "10 Feb 2021"
+                },
+                {
+                    "value": "I.C.A. PRESS",
+                    "from": "02 Feb 2011",
+                    "to": "04 Oct 2019"
+                },
+                {
+                    "value": "THE AUSTRALIAN COLLEGE OF PSYCHODRAMA",
+                    "from": "04 Dec 2006",
+                    "to": "14 Dec 2015"
+                },
+                {
+                    "value": "AUSTRALIAN COLLEGE OF PSYCHODRAMA",
+                    "from": "19 Feb 2003",
+                    "to": "06 Jan 2021"
+                },
+                {
+                    "value": "THE ORDER OF MELCHIZEDEK",
+                    "from": "07 Feb 2002",
+                    "to": "24 Mar 2021"
+                },
+                {
+                    "value": "THE ORDER OF THE MYSTIC CHRIST",
+                    "from": "08 Dec 2000",
+                    "to": "18 Apr 2019"
+                },
+                {
+                    "value": "INSTITUTE OF METAPHYSICS",
+                    "from": "01 Nov 1999",
+                    "to": "24 Jan 2019"
+                },
+                {
+                    "value": "CAMPASPE HOUSE",
+                    "from": "01 Nov 1999",
+                    "to": "22 Jun 2002"
+                },
+                {
+                    "value": "M.A.S. \u0026 ASSOCIATES",
+                    "from": "01 Nov 1999",
+                    "to": "26 Jan 2002"
+                },
+                {
+                    "value": "THE AUSTRALIAN COLLEGE OF PSYCHODRAMA",
+                    "from": "01 Nov 1999",
+                    "to": "01 Dec 2001"
+                },
+                {
+                    "value": "I.C.A. BOOK SHOP",
+                    "from": "01 Nov 1999",
+                    "to": "14 Nov 2010"
+                },
+                {
+                    "value": "I.C.A. PRESS",
+                    "from": "01 Nov 1999",
+                    "to": "14 Nov 2010"
+                },
+                {
+                    "value": "THE AUSTRALIAN COLLEGE OF METAPHYSICAL STUDIES",
+                    "from": "01 Nov 1999",
+                    "to": "24 Jan 2000"
+                }
+            ],
+            "tradingName": [
+                {
+                    "name": "THE INDEPENDENT CHURCH OF AUSTRALIA",
+                    "effectiveFrom": "08 Nov 2000",
+                    "effectiveTo": "(Current)"
+                },
+                {
+                    "name": "AUSTRALIAN COLLEGE OF PSYCHODRAMA",
+                    "effectiveFrom": "17 May 2000",
+                    "effectiveTo": "08 Nov 2000"
+                }
+            ]
+        },
+        "interestedPersons": [
+            {
+                "name": "ROBERT JOHN ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "31-08-1958",
+                "address": "28, Southgateway, LANGWARRIN, VIC, 3910, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10351
+            },
+            {
+                "name": "ANTOINETTE MARINA SCHOENMAKER ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "15-06-1961",
+                "address": "unit 17, 51, Ocean Parade, Coffs Harbour, NSW, 2450, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10352
+            }
+        ],
+        "nonBeneficialOwnership": [],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "ROSA VERITAS INC ",
+                "entityType": "Company",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "reverend david perry, 25, Moat Street, Mandurah, WA, 6210, AUSTRALIA, AU",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10353,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [],
+            "holdingEntities": []
+        },
+        "flagsToInvestigate": [],
+        "entitiesDetail": [
+            {
+                "name": "ROSA VERITAS INC ",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "ROSA VERITAS INC",
+                    "entityType": "Company",
+                    "companyNumber": "007507002",
+                    "companyNumberStatus": "Registered",
+                    "businessNumber": "54007507002",
+                    "businessNumberStatus": "Active",
+                    "arbn": "007507002",
+                    "registeredOffice": "",
+                    "principalPlaceOfBusiness": "",
+                    "mailingAddress": "",
+                    "registeredLocation": "",
+                    "abrAddress": "VIC, 3910 Effective from: 02 Sep 2019",
+                    "website": "gaytana-adorna.com\/",
+                    "email": "",
+                    "previousStateOfNumber": "F0013054C",
+                    "previousStateOfRegistration": "VIC",
+                    "duns": "750131930",
+                    "dateOfEstablishment": "19 Jun 1980",
+                    "countryOfEstablishment": "Australia",
+                    "typeOfCompany": "Registered Australian Body",
+                    "companyClass": "Does Not Have An Equivalent Australian Liability",
+                    "companySubclass": "Registrable Australian Corp- Non Association",
+                    "typeOfNonProfit": "Charity",
+                    "phone": "\n                      \n                      \n                    ",
+                    "parentCompany": "",
+                    "lineOfBusiness": "EMPLOYMENT AGENCIES",
+                    "sicCode": "7361: Operates employment agencies ",
+                    "gstStatus": "Effective from: 01 Jul 2000",
+                    "abnLastUpdated": "24-03-2021",
+                    "nextReviewDate": "",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [
+                    {
+                        "name": "THE INDEPENDENT CHURCH OF AUSTRALIA",
+                        "effectiveFrom": "30 Jun 1988",
+                        "effectiveTo": "01 Aug 2017"
+                    },
+                    {
+                        "name": "THE CENTRE-THE CHURCH OF THE MYSTIC CHRIST INC.",
+                        "effectiveFrom": "19 Jun 1980",
+                        "effectiveTo": "29 Jun 1988"
+                    }
+                ],
+                "businessNames": [
+                    {
+                        "name": "Rosa Veritas Publishing",
+                        "effectiveFrom": "11 Sep 2017",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "robertjohn.org.au",
+                        "effectiveFrom": "26 Jul 2012",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "tradingNames": [
+                    {
+                        "name": "THE INDEPENDENT CHURCH OF AUSTRALIA",
+                        "effectiveFrom": "08 Nov 2000",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "abrHistoricalDetails": {
+                    "entityName": [
+                        {
+                            "value": "ROSA VERITAS INC",
+                            "from": "03 Aug 2017",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "THE INDEPENDENT CHURCH OF AUSTRALIA",
+                            "from": "10 Oct 2000",
+                            "to": "03 Aug 2017"
+                        },
+                        {
+                            "value": "INDEPENDENT CHURCH OF AUSTRALIA",
+                            "from": "17 May 2000",
+                            "to": "10 Oct 2000"
+                        }
+                    ],
+                    "abnStatus": [
+                        {
+                            "value": "Active",
+                            "from": "01 Nov 1999",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "entityType": "Other Incorporated Entity",
+                    "gst": [
+                        {
+                            "value": "Registered",
+                            "from": "01 Jul 2000",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "mainBusinessLocation": [
+                        {
+                            "value": "VIC 3910",
+                            "from": "02 Sep 2019",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "VIC 3150",
+                            "from": "11 Sep 2014",
+                            "to": "02 Sep 2019"
+                        },
+                        {
+                            "value": "VIC 3150",
+                            "from": "20 Feb 2009",
+                            "to": "11 Sep 2014"
+                        },
+                        {
+                            "value": "VIC 3765",
+                            "from": "08 Nov 2000",
+                            "to": "20 Feb 2009"
+                        }
+                    ],
+                    "businessName": [
+                        {
+                            "value": "Rosa Veritas Publishing",
+                            "from": "11 Sep 2017",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "robertjohn.org.au",
+                            "from": "26 Jul 2012",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Rosa Veritas",
+                            "from": "30 Oct 2016",
+                            "to": "16 Mar 2018"
+                        },
+                        {
+                            "value": "Church of the Mystic Christ",
+                            "from": "26 Jul 2014",
+                            "to": "07 Dec 2017"
+                        },
+                        {
+                            "value": "CentreBooks",
+                            "from": "17 Jul 2014",
+                            "to": "29 Nov 2018"
+                        },
+                        {
+                            "value": "Esoteric Christian Centre",
+                            "from": "16 Jul 2014",
+                            "to": "23 Nov 2017"
+                        },
+                        {
+                            "value": "I.C.A BOOK SHOP",
+                            "from": "02 Feb 2011",
+                            "to": "10 Feb 2021"
+                        },
+                        {
+                            "value": "I.C.A. PRESS",
+                            "from": "02 Feb 2011",
+                            "to": "04 Oct 2019"
+                        },
+                        {
+                            "value": "THE AUSTRALIAN COLLEGE OF PSYCHODRAMA",
+                            "from": "04 Dec 2006",
+                            "to": "14 Dec 2015"
+                        },
+                        {
+                            "value": "AUSTRALIAN COLLEGE OF PSYCHODRAMA",
+                            "from": "19 Feb 2003",
+                            "to": "06 Jan 2021"
+                        },
+                        {
+                            "value": "THE ORDER OF MELCHIZEDEK",
+                            "from": "07 Feb 2002",
+                            "to": "24 Mar 2021"
+                        },
+                        {
+                            "value": "THE ORDER OF THE MYSTIC CHRIST",
+                            "from": "08 Dec 2000",
+                            "to": "18 Apr 2019"
+                        },
+                        {
+                            "value": "INSTITUTE OF METAPHYSICS",
+                            "from": "01 Nov 1999",
+                            "to": "24 Jan 2019"
+                        },
+                        {
+                            "value": "CAMPASPE HOUSE",
+                            "from": "01 Nov 1999",
+                            "to": "22 Jun 2002"
+                        },
+                        {
+                            "value": "M.A.S. \u0026 ASSOCIATES",
+                            "from": "01 Nov 1999",
+                            "to": "26 Jan 2002"
+                        },
+                        {
+                            "value": "THE AUSTRALIAN COLLEGE OF PSYCHODRAMA",
+                            "from": "01 Nov 1999",
+                            "to": "01 Dec 2001"
+                        },
+                        {
+                            "value": "I.C.A. BOOK SHOP",
+                            "from": "01 Nov 1999",
+                            "to": "14 Nov 2010"
+                        },
+                        {
+                            "value": "I.C.A. PRESS",
+                            "from": "01 Nov 1999",
+                            "to": "14 Nov 2010"
+                        },
+                        {
+                            "value": "THE AUSTRALIAN COLLEGE OF METAPHYSICAL STUDIES",
+                            "from": "01 Nov 1999",
+                            "to": "24 Jan 2000"
+                        }
+                    ],
+                    "tradingName": [
+                        {
+                            "name": "THE INDEPENDENT CHURCH OF AUSTRALIA",
+                            "effectiveFrom": "08 Nov 2000",
+                            "effectiveTo": "(Current)"
+                        },
+                        {
+                            "name": "AUSTRALIAN COLLEGE OF PSYCHODRAMA",
+                            "effectiveFrom": "17 May 2000",
+                            "effectiveTo": "08 Nov 2000"
+                        }
+                    ]
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [],
+                    "shareholders": [],
+                    "partner": []
+                },
+                "officerRoles": [
+                    {
+                        "name": "ANTOINETTE MARINA SCHOENMAKER",
+                        "officerRole": "Director",
+                        "residentialAddress": "unit 17, 51, Ocean Parade, Coffs Harbour, NSW, 2450, AUSTRALIA, AU",
+                        "dateOfBirth": "1961-6-15",
+                        "placeOfBirth": "BUNBURY (WA)",
+                        "appointedDate": "2006-10-11",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "ROBERT JOHN",
+                        "officerRole": "Director",
+                        "residentialAddress": "28, Southgateway,  langwarrin, VIC, 3910, AUSTRALIA, AU",
+                        "dateOfBirth": "1958-8-31",
+                        "placeOfBirth": "ALBANY (WA)",
+                        "appointedDate": "2006-10-11",
+                        "source": "Illion-ASIC"
+                    }
+                ],
+                "additionalInformation": {
+                    "courtActions": "0",
+                    "enquiries": "3",
+                    "collections": "0",
+                    "directors": "2",
+                    "directorCourtActions": "0",
+                    "directorFailedBusiness": "0",
+                    "tradeReferences": "0"
+                },
+                "generalEnquiries": [
+                    {
+                        "name": "REDZED LENDING SOLUTIONS PTY",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "22 Dec 2021"
+                    },
+                    {
+                        "name": "HSBC Bank Australia Limited",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "07 Dec 2021"
+                    },
+                    {
+                        "name": "REDZED LENDING SOLUTIONS PTY",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "03 Sep 2021"
+                    }
+                ],
+                "documentsLodgedWithAsic": [
+                    {
+                        "documentNumber": "030689657",
+                        "dateReceived": "05 Sep 2019",
+                        "formCode": "489",
+                        "description": "CHANGE OF REGISTERED OFFICE OR OFFICE HOURS OF A REGD BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "030019590",
+                        "dateReceived": "31 Jul 2017",
+                        "formCode": "416",
+                        "description": "CERTIFIED COPY CONSTITUTION (FOREIGN CO)",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "030019589",
+                        "dateReceived": "31 Jul 2017",
+                        "formCode": "415",
+                        "description": "CERTIFIED COPY-CERTIFICATE OF INCORPORATION - FOREIGN COY",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "030019588",
+                        "dateReceived": "31 Jul 2017",
+                        "formCode": "409",
+                        "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "409A",
+                                "description": "CHANGE OF NAME"
+                            },
+                            {
+                                "formCode": "409B",
+                                "description": "CHANGE IN CONSTITUTION"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029532101",
+                        "dateReceived": "09 Feb 2016",
+                        "formCode": "489",
+                        "description": "CHANGE OF REGISTERED OFFICE OR OFFICE HOURS OF A REGD BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "409B",
+                                "description": "CHANGE IN CONSTITUTION"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029506008",
+                        "dateReceived": "02 Feb 2016",
+                        "formCode": "106",
+                        "description": "NOTICE OF CANCELLATION OR REVOCATION OF A LODGED DOCUMENT",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "409B",
+                                "description": "CHANGE IN CONSTITUTION"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029506007",
+                        "dateReceived": "02 Feb 2016",
+                        "formCode": "106",
+                        "description": "NOTICE OF CANCELLATION OR REVOCATION OF A LODGED DOCUMENT",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "409B",
+                                "description": "CHANGE IN CONSTITUTION"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029395347",
+                        "dateReceived": "16 Nov 2015",
+                        "formCode": "489",
+                        "description": "CHANGE OF REGISTERED OFFICE OR OFFICE HOURS OF A REGD BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "029395346",
+                        "dateReceived": "16 Nov 2015",
+                        "formCode": "490",
+                        "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "490B",
+                                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "920115799",
+                        "dateReceived": "21 Jul 2011",
+                        "formCode": "9204",
+                        "description": "PRE 1991 MEMORANDUM AND ARTICLES",
+                        "detailDescription": [
+                            {
+                                "formCode": "490B",
+                                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "920115800",
+                        "dateReceived": "21 Jul 2011",
+                        "formCode": "9205",
+                        "description": "PRE 1991 REGD OFFICE\/PLACE OF BUSINESS, AGENT,OFFICEHOLDERS",
+                        "detailDescription": [
+                            {
+                                "formCode": "490B",
+                                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "920115801",
+                        "dateReceived": "21 Jul 2011",
+                        "formCode": "9207",
+                        "description": "PRE 1991 MORTGAGES, CHARGES, DEBENTURES RECEIVER APPOINT\/",
+                        "detailDescription": [
+                            {
+                                "formCode": "490B",
+                                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "920115802",
+                        "dateReceived": "21 Jul 2011",
+                        "formCode": "9209",
+                        "description": "PRE 1991 SECURITY REGISTER RELATING TO COMPANY CHARGES",
+                        "detailDescription": [
+                            {
+                                "formCode": "490B",
+                                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027232677",
+                        "dateReceived": "06 May 2011",
+                        "formCode": "489",
+                        "description": "CHANGE OF REGISTERED OFFICE OR OFFICE HOURS OF A REGD BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "027232678",
+                        "dateReceived": "06 May 2011",
+                        "formCode": "490",
+                        "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "490B",
+                                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "023314676",
+                        "dateReceived": "23 Oct 2006",
+                        "formCode": "418",
+                        "description": "MEMORANDUM OF APPOINTMENT OF AGENT OF FOREIGN CO",
+                        "detailDescription": [
+                            {
+                                "formCode": "490B",
+                                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "021687064",
+                        "dateReceived": "17 Oct 2006",
+                        "formCode": "489",
+                        "description": "CHANGE OF REGISTERED OFFICE OR OFFICE HOURS OF A REGD BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "489A",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "021687063",
+                        "dateReceived": "17 Oct 2006",
+                        "formCode": "490",
+                        "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "490A",
+                                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489B",
+                                "description": "CHANGE IN OFFICE HOURS OF A REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "021687062",
+                        "dateReceived": "17 Oct 2006",
+                        "formCode": "404",
+                        "description": "NOTICE OF CHANGE TO AGENT OF A FOREIGN COMPANY",
+                        "detailDescription": [
+                            {
+                                "formCode": "404A",
+                                "description": "APPOINTMENT OF AGENT"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "017691649",
+                        "dateReceived": "26 Mar 2002",
+                        "formCode": "203",
+                        "description": "NOTICE OF CHANGE-OFFICE HOURS OR ADDRESS OF 1 OR MORE CORPS",
+                        "detailDescription": [
+                            {
+                                "formCode": "203C",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "017246677",
+                        "dateReceived": "10 Sep 2001",
+                        "formCode": "409",
+                        "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+                        "detailDescription": [
+                            {
+                                "formCode": "409B",
+                                "description": "CHANGE IN CONSTITUTION"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "012912737",
+                        "dateReceived": "21 Mar 2000",
+                        "formCode": "312",
+                        "description": "NOTICE OF DISCHARGE OR RELEASE OF PROPERTY FROM A CHARGE",
+                        "detailDescription": [
+                            {
+                                "formCode": "312C",
+                                "description": "RELEASE OF PROPERTY"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "013056694",
+                        "dateReceived": "30 Apr 1998",
+                        "formCode": "312",
+                        "description": "NOTICE OF DISCHARGE OR RELEASE OF PROPERTY FROM A CHARGE",
+                        "detailDescription": [
+                            {
+                                "formCode": "312C",
+                                "description": "RELEASE OF PROPERTY"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "008613889",
+                        "dateReceived": "11 Sep 1997",
+                        "formCode": "410",
+                        "description": "APPLN FOR RESERVATION OF A NAME",
+                        "detailDescription": [
+                            {
+                                "formCode": "410B",
+                                "description": "CHANGE OF NAME RESERVATION (ALL TYPES)"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "011229680",
+                        "dateReceived": "02 May 1997",
+                        "formCode": "205",
+                        "description": "NOTIFICATION OF RESOLUTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "205R",
+                                "description": "GENERAL LODGEMENT"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "011086330",
+                        "dateReceived": "03 Feb 1997",
+                        "formCode": "205",
+                        "description": "NOTIFICATION OF RESOLUTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "205R",
+                                "description": "GENERAL LODGEMENT"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "010552248",
+                        "dateReceived": "15 Jan 1996",
+                        "formCode": "309",
+                        "description": "NOTIFICATION OF DETAILS OF A CHARGE",
+                        "detailDescription": [
+                            {
+                                "formCode": "309A",
+                                "description": "CHARGE FOR A REGISTERED CORPORATION"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "010552247",
+                        "dateReceived": "15 Jan 1996",
+                        "formCode": "312",
+                        "description": "NOTICE OF DISCHARGE OR RELEASE OF PROPERTY FROM A CHARGE",
+                        "detailDescription": [
+                            {
+                                "formCode": "312A",
+                                "description": "FULL SATISFACTION"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "010552246",
+                        "dateReceived": "15 Jan 1996",
+                        "formCode": "312",
+                        "description": "NOTICE OF DISCHARGE OR RELEASE OF PROPERTY FROM A CHARGE",
+                        "detailDescription": [
+                            {
+                                "formCode": "312A",
+                                "description": "FULL SATISFACTION"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "009487714",
+                        "dateReceived": "29 May 1995",
+                        "formCode": "205",
+                        "description": "NOTIFICATION OF RESOLUTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "205R",
+                                "description": "GENERAL LODGEMENT"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "006005480",
+                        "dateReceived": "14 Apr 1994",
+                        "formCode": "309",
+                        "description": "NOTIFICATION OF DETAILS OF A CHARGE",
+                        "detailDescription": [
+                            {
+                                "formCode": "309A",
+                                "description": "CHARGE FOR A REGISTERED CORPORATION"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "004915110",
+                        "dateReceived": "27 Sep 1993",
+                        "formCode": "404",
+                        "description": "NOTICE OF CHANGE TO AGENT OF A FOREIGN COMPANY",
+                        "detailDescription": [
+                            {
+                                "formCode": "404A",
+                                "description": "APPOINTMENT OF AGENT"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "004915109",
+                        "dateReceived": "27 Sep 1993",
+                        "formCode": "205",
+                        "description": "NOTIFICATION OF RESOLUTION",
+                        "detailDescription": [
+                            {
+                                "formCode": "205K",
+                                "description": "ALTERATION TO COMPANY\u0027S ARTICLES"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "004031433",
+                        "dateReceived": "03 Mar 1993",
+                        "formCode": "203",
+                        "description": "NOTICE OF CHANGE-OFFICE HOURS OR ADDRESS OF 1 OR MORE CORPS",
+                        "detailDescription": [
+                            {
+                                "formCode": "203C",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "000071783",
+                        "dateReceived": "29 Nov 1990",
+                        "formCode": "C1",
+                        "description": "NOTICE OF CHARGE",
+                        "detailDescription": [
+                            {
+                                "formCode": "203C",
+                                "description": "CHANGE OF ADDRESS IN AUSTRALIA OF REGISTERED BODY"
+                            },
+                            {
+                                "formCode": "404B",
+                                "description": "CESSATION OF AGENCY (NOTICE BY AGENT)"
+                            },
+                            {
+                                "formCode": "489C",
+                                "description": "CHANGE OF FOREIGN ADDRESS - REGISTERED BODY"
+                            }
+                        ]
+                    }
+                ],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273199488\u0026path=S-BFUQT1STqF1MNVlRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=62c2e602b82f4667d8cb043b1714971db32ae7e0736f510ef7ef22b8ff8e96c9",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273199488\u0026path=S-BFUQT1STqF1MNVlRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=ccf4a658f629c8929bd545f87e8d9d36b0d1289a3fb2fa68d7acf4dae83f08ff"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "director, other controller, Ultimate Holding Company",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}

@@ -1,0 +1,604 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "3929-1272-4948-3539",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "12142682513",
+            "skycReference": "3929-1272-4948-3539",
+            "customerReference": "PGA-NodifiTest-CreateNewApplication-61dcf799574b2",
+            "createdOn": "11\/01\/2022 at 02:20 PM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "A FINE BALANCE PTY LTD "
+        },
+        "businessOverview": {
+            "legalBusinessName": "A FINE BALANCE PTY LTD",
+            "entityType": "Company",
+            "companyNumber": "142682513",
+            "companyNumberStatus": "Registered",
+            "businessNumber": "12142682513",
+            "businessNumberStatus": "Active",
+            "arbn": "",
+            "registeredOffice": "suite 4, 2, Centro Avenue,  subiaco, WA, 6008, AUSTRALIA, AU",
+            "principalPlaceOfBusiness": "14, Green Street,  joondanna, WA, 6060, AUSTRALIA, AU",
+            "mailingAddress": "",
+            "registeredLocation": "SUBIACO, WA, 6008, AU",
+            "abrAddress": "WA, 6060 Effective from: 18 Oct 2019",
+            "website": "afinebalancephysio.com.au",
+            "email": "reception@afinebalancephysio.com.au",
+            "previousStateOfNumber": "",
+            "previousStateOfRegistration": "",
+            "duns": "743574758",
+            "dateOfEstablishment": "19 Mar 2010",
+            "countryOfEstablishment": "Australia",
+            "typeOfCompany": "Australian Proprietary Company",
+            "companyClass": "Limited By Shares",
+            "companySubclass": "Proprietary  Company",
+            "typeOfNonProfit": "Na",
+            "phone": "\n                      \n                      \n                    ",
+            "parentCompany": "",
+            "lineOfBusiness": "PHYSIOTHERAPHY CLINIC",
+            "sicCode": "8049: Operates  offices of health practitioner ",
+            "gstStatus": "Effective from: 01 Apr 2010",
+            "abnLastUpdated": "18-10-2019",
+            "nextReviewDate": "19 Mar 2022",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "",
+            "legalBusinessNameOnAbr": ""
+        },
+        "reportSummary": [
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "ROSHAN  SINGH",
+                "dateOfBirth": "1981-10-7",
+                "address": "160, Coogee Street, MOUNT HAWTHORN, WA, 6016, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "formerNames": [],
+        "businessNames": [
+            {
+                "name": "A FINE BALANCE PHYSIOTHERAPY",
+                "effectiveFrom": "29 Apr 2010",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "JOONDANNA PHYSIOTHERAPY",
+                "effectiveFrom": "29 Apr 2010",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "tradingNames": [
+            {
+                "name": "A FINE BALANCE PTY LTD",
+                "effectiveFrom": "24 Mar 2010",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "abrHistoricalDetails": {
+            "entityName": [
+                {
+                    "value": "A FINE BALANCE PTY LTD",
+                    "from": "24 Mar 2010",
+                    "to": "(Current)"
+                }
+            ],
+            "abnStatus": [
+                {
+                    "value": "Active",
+                    "from": "24 Mar 2010",
+                    "to": "(Current)"
+                }
+            ],
+            "entityType": "Australian Private Company",
+            "gst": [
+                {
+                    "value": "Registered",
+                    "from": "01 Apr 2010",
+                    "to": "(Current)"
+                }
+            ],
+            "mainBusinessLocation": [
+                {
+                    "value": "WA 6060",
+                    "from": "18 Oct 2019",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "WA 6052",
+                    "from": "22 Sep 2014",
+                    "to": "18 Oct 2019"
+                },
+                {
+                    "value": "WA 6052",
+                    "from": "26 Mar 2010",
+                    "to": "22 Sep 2014"
+                },
+                {
+                    "value": "WA 6052",
+                    "from": "24 Mar 2010",
+                    "to": "26 Mar 2010"
+                }
+            ],
+            "businessName": [
+                {
+                    "value": "A FINE BALANCE PHYSIOTHERAPY",
+                    "from": "29 Apr 2010",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "JOONDANNA PHYSIOTHERAPY",
+                    "from": "29 Apr 2010",
+                    "to": "(Current)"
+                }
+            ],
+            "tradingName": [
+                {
+                    "name": "A FINE BALANCE PTY LTD",
+                    "effectiveFrom": "24 Mar 2010",
+                    "effectiveTo": "(Current)"
+                }
+            ]
+        },
+        "interestedPersons": [
+            {
+                "name": "ROSHAN SINGH ",
+                "roles": "Director",
+                "ownership": "",
+                "dob": "07-10-1981",
+                "address": "160, Coogee Street, MOUNT HAWTHORN, WA, 6016, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 9345
+            }
+        ],
+        "nonBeneficialOwnership": [
+            {
+                "name": "ROSHAN SINGH ",
+                "entityType": "Individual",
+                "ownershipPercentage": "100%",
+                "address": "160, Coogee Street, MOUNT HAWTHORN, WA, 6016, AUSTRALIA, AU",
+                "country": "",
+                "pcn": "",
+                "id": "",
+                "abn": "",
+                "acn": "",
+                "other": ""
+            }
+        ],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "A FINE BALANCE PTY LTD ",
+                "entityType": "Company",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "14, Green Street, JOONDANNA, WA, 6060, AUSTRALIA, AU",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 9346,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "10\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "11\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "11\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [
+                {
+                    "name": "ROSHAN SINGH ",
+                    "dob": "",
+                    "address": "160, Coogee Street, MOUNT HAWTHORN, WA, 6016, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "100%",
+                    "boPercentage": "0%",
+                    "nonBeneficialOwnership": "100%"
+                }
+            ],
+            "holdingEntities": []
+        },
+        "flagsToInvestigate": [
+            {
+                "colour": "Blue",
+                "entity": "ROSHAN SINGH ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity."
+            },
+            {
+                "colour": "Red",
+                "entity": "ROSHAN SINGH ",
+                "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity."
+            }
+        ],
+        "entitiesDetail": [
+            {
+                "name": "A FINE BALANCE PTY LTD ",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "10\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "11\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "11\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "A FINE BALANCE PTY LTD",
+                    "entityType": "Company",
+                    "companyNumber": "142682513",
+                    "companyNumberStatus": "Registered",
+                    "businessNumber": "12142682513",
+                    "businessNumberStatus": "Active",
+                    "arbn": "",
+                    "registeredOffice": "suite 4, 2, Centro Avenue,  subiaco, WA, 6008, AUSTRALIA, AU",
+                    "principalPlaceOfBusiness": "14, Green Street,  joondanna, WA, 6060, AUSTRALIA, AU",
+                    "mailingAddress": "",
+                    "registeredLocation": "SUBIACO, WA, 6008, AU",
+                    "abrAddress": "WA, 6060 Effective from: 18 Oct 2019",
+                    "website": "afinebalancephysio.com.au",
+                    "email": "reception@afinebalancephysio.com.au",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "743574758",
+                    "dateOfEstablishment": "19 Mar 2010",
+                    "countryOfEstablishment": "Australia",
+                    "typeOfCompany": "Australian Proprietary Company",
+                    "companyClass": "Limited By Shares",
+                    "companySubclass": "Proprietary  Company",
+                    "typeOfNonProfit": "Na",
+                    "phone": "\n                      \n                      \n                    ",
+                    "parentCompany": "",
+                    "lineOfBusiness": "PHYSIOTHERAPHY CLINIC",
+                    "sicCode": "8049: Operates  offices of health practitioner ",
+                    "gstStatus": "Effective from: 01 Apr 2010",
+                    "abnLastUpdated": "18-10-2019",
+                    "nextReviewDate": "19 Mar 2022",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [],
+                "businessNames": [
+                    {
+                        "name": "A FINE BALANCE PHYSIOTHERAPY",
+                        "effectiveFrom": "29 Apr 2010",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "JOONDANNA PHYSIOTHERAPY",
+                        "effectiveFrom": "29 Apr 2010",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "tradingNames": [
+                    {
+                        "name": "A FINE BALANCE PTY LTD",
+                        "effectiveFrom": "24 Mar 2010",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "abrHistoricalDetails": {
+                    "entityName": [
+                        {
+                            "value": "A FINE BALANCE PTY LTD",
+                            "from": "24 Mar 2010",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "abnStatus": [
+                        {
+                            "value": "Active",
+                            "from": "24 Mar 2010",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "entityType": "Australian Private Company",
+                    "gst": [
+                        {
+                            "value": "Registered",
+                            "from": "01 Apr 2010",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "mainBusinessLocation": [
+                        {
+                            "value": "WA 6060",
+                            "from": "18 Oct 2019",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "WA 6052",
+                            "from": "22 Sep 2014",
+                            "to": "18 Oct 2019"
+                        },
+                        {
+                            "value": "WA 6052",
+                            "from": "26 Mar 2010",
+                            "to": "22 Sep 2014"
+                        },
+                        {
+                            "value": "WA 6052",
+                            "from": "24 Mar 2010",
+                            "to": "26 Mar 2010"
+                        }
+                    ],
+                    "businessName": [
+                        {
+                            "value": "A FINE BALANCE PHYSIOTHERAPY",
+                            "from": "29 Apr 2010",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "JOONDANNA PHYSIOTHERAPY",
+                            "from": "29 Apr 2010",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "tradingName": [
+                        {
+                            "name": "A FINE BALANCE PTY LTD",
+                            "effectiveFrom": "24 Mar 2010",
+                            "effectiveTo": "(Current)"
+                        }
+                    ]
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [
+                        {
+                            "documentNumber": "1E6339137",
+                            "classCode": "B",
+                            "classTitle": "B CLASS",
+                            "sharesIssued": "1",
+                            "totalPaidOnShares": "1",
+                            "totalAmountDue": "0"
+                        },
+                        {
+                            "documentNumber": "1E6339137",
+                            "classCode": "ORD",
+                            "classTitle": "ORDINARY SHARES",
+                            "sharesIssued": "100",
+                            "totalPaidOnShares": "100",
+                            "totalAmountDue": "0"
+                        }
+                    ],
+                    "shareholders": [
+                        {
+                            "name": "ROSHAN SINGH ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "160, Coogee Street,  mount hawthorn, WA, 6016, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "B",
+                            "numberOfSharesHeld": 1,
+                            "percentageInShareClass": 1,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "2E0756996",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "ROSHAN SINGH ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "160, Coogee Street,  mount hawthorn, WA, 6016, AUSTRALIA, AU",
+                            "dateOfBirth": "",
+                            "classCode": "ORD",
+                            "numberOfSharesHeld": 100,
+                            "percentageInShareClass": 99,
+                            "beneficiallyHeld": "No",
+                            "paid": "Yes",
+                            "document_num": "2E0756996",
+                            "source": "Illion-ASIC"
+                        }
+                    ],
+                    "partner": []
+                },
+                "officerRoles": [
+                    {
+                        "name": "ROSHAN SINGH",
+                        "officerRole": "Director",
+                        "residentialAddress": "160, Coogee Street,  mount hawthorn, WA, 6016, AUSTRALIA, AU",
+                        "dateOfBirth": "1981-10-7",
+                        "placeOfBirth": "KALGOORLIE (WA)",
+                        "appointedDate": "2010-3-19",
+                        "source": "Illion-ASIC"
+                    }
+                ],
+                "additionalInformation": {
+                    "courtActions": "0",
+                    "enquiries": "4",
+                    "collections": "0",
+                    "directors": "1",
+                    "directorCourtActions": "0",
+                    "directorFailedBusiness": "0",
+                    "tradeReferences": "8"
+                },
+                "generalEnquiries": [
+                    {
+                        "name": "HSBC Bank Australia Limited",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "17 Nov 2021"
+                    },
+                    {
+                        "name": "HSBC Bank Australia Limited",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "25 Oct 2021"
+                    },
+                    {
+                        "name": "BUTN CO PTY LTD",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "23 Jun 2021"
+                    },
+                    {
+                        "name": "BUTN CO PTY LTD",
+                        "type": "",
+                        "amountAud": "",
+                        "date": "15 Jun 2021"
+                    }
+                ],
+                "documentsLodgedWithAsic": [
+                    {
+                        "documentNumber": "2E0756996",
+                        "dateReceived": "11 Jul 2014",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484A2",
+                                "description": "CHANGE MEMBER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "1E9334287",
+                        "dateReceived": "02 May 2013",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484C",
+                                "description": "CHANGE OF PRINCIPAL PLACE OF BUSINESS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484A2",
+                                "description": "CHANGE MEMBER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "1E7859692",
+                        "dateReceived": "28 Oct 2011",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484B",
+                                "description": "CHANGE OF REGISTERED ADDRESS"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484A2",
+                                "description": "CHANGE MEMBER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "1E6339137",
+                        "dateReceived": "19 Mar 2010",
+                        "formCode": "201",
+                        "description": "APPLICATION FOR INCORPORATION (DIVN 1)",
+                        "detailDescription": [
+                            {
+                                "formCode": "201C",
+                                "description": "PROPRIETARY COMPANY"
+                            },
+                            {
+                                "formCode": "484N",
+                                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+                            },
+                            {
+                                "formCode": "484A2",
+                                "description": "CHANGE MEMBER NAME OR ADDRESS"
+                            }
+                        ]
+                    }
+                ],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273198279\u0026path=S-BFUQT1STq1EeNVlRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=5d50e8d3daa0ba9b1de1dd0f2d1787201931e802ac167e538e6210a8ae5598bf",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273198279\u0026path=S-BFUQT1STq1EeNVlRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=f2422a6cd1eb134c16e90a6de5af895b977ab2d62ea3cda9553365868252b08b"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "director, other controller, Ultimate Holding Company",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}

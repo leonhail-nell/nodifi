@@ -7,6 +7,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
@@ -49,9 +50,11 @@ class FakeSimpleKycClient implements Client
         );
     }
 
-    public function getApplicationData(Application $application): array
+    public function getApplicationData(Application $application): GetApplicationDataResponse
     {
-        return $this->respond('simplekyc-api-response-getApplicationData')->json();
+        return new GetApplicationDataResponse(
+            $this->respond('simplekyc-api-response-getApplicationData')->json()
+        );
     }
 
     public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse

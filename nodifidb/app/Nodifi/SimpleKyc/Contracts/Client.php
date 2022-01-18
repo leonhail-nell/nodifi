@@ -6,6 +6,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
@@ -40,7 +41,7 @@ interface Client
     /**
      * Get a specific application (get-data).
      */
-    public function getApplicationData(Application $application): array;
+    public function getApplicationData(Application $application): GetApplicationDataResponse;
 
     /**
      * Get a specific application report.

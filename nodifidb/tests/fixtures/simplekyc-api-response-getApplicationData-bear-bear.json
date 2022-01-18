@@ -1,0 +1,428 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "9725-7992-5566-4261",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "",
+            "skycReference": "9725-7992-5566-4261",
+            "customerReference": "PositiveLendingSolutions-Nodifi-61e4f1a30c0dc",
+            "createdOn": "17\/01\/2022 at 03:33 PM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "BEAR BEAR PTY LTD "
+        },
+        "businessOverview": {
+            "legalBusinessName": "BEAR BEAR PTY LTD",
+            "entityType": "Company",
+            "companyNumber": "122636668",
+            "companyNumberStatus": "Registered",
+            "businessNumber": "",
+            "businessNumberStatus": "",
+            "arbn": "",
+            "registeredOffice": "40, Wallangra Road,  dover heights, NSW, 2030, AUSTRALIA, AU",
+            "principalPlaceOfBusiness": "40, Wallangra Road,  dover heights, NSW, 2030, AUSTRALIA, AU",
+            "mailingAddress": "",
+            "registeredLocation": "DOVER HEIGHTS, NSW, 2030, AU",
+            "abrAddress": "",
+            "website": "",
+            "email": "",
+            "previousStateOfNumber": "",
+            "previousStateOfRegistration": "",
+            "duns": "755362279",
+            "dateOfEstablishment": "13 Nov 2006",
+            "countryOfEstablishment": "Australia",
+            "typeOfCompany": "Australian Proprietary Company",
+            "companyClass": "Limited By Shares",
+            "companySubclass": "Proprietary  Company",
+            "typeOfNonProfit": "Na",
+            "phone": "",
+            "parentCompany": "",
+            "lineOfBusiness": "CAFE",
+            "sicCode": "5812: Operates eating places ",
+            "gstStatus": "",
+            "abnLastUpdated": "",
+            "nextReviewDate": "13 Nov 2022",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "",
+            "legalBusinessNameOnAbr": ""
+        },
+        "reportSummary": [
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "CAROLINE JANE BLIGH",
+                "dateOfBirth": "1968-2-29",
+                "address": "40, Wallangra Road, DOVER HEIGHTS, NSW, 2030, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            },
+            {
+                "sources": [
+                    {
+                        "source": "Green ID",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    },
+                    {
+                        "source": "World Check",
+                        "extractDate": "",
+                        "status": "Not Run"
+                    }
+                ],
+                "name": "SIMON DOMINIC BLIGH",
+                "dateOfBirth": "1967-9-29",
+                "address": "40, Wallangra Road, DOVER HEIGHTS, NSW, 2030, AUSTRALIA, AU",
+                "placeOfBirth": "",
+                "birthStateCountry": "",
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+            "entityName": [],
+            "abnStatus": [],
+            "entityType": "",
+            "gst": [],
+            "mainBusinessLocation": [],
+            "businessName": [],
+            "tradingName": []
+        },
+        "interestedPersons": [
+            {
+                "name": "CAROLINE JANE BLIGH ",
+                "roles": "Shareholder, Director",
+                "ownership": "50%",
+                "dob": "29-02-1968",
+                "address": "40, Wallangra Road, DOVER HEIGHTS, NSW, 2030, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10235
+            },
+            {
+                "name": "SIMON DOMINIC BLIGH ",
+                "roles": "Shareholder, Director",
+                "ownership": "50%",
+                "dob": "29-09-1967",
+                "address": "40, Wallangra Road, DOVER HEIGHTS, NSW, 2030, AUSTRALIA, AU",
+                "country": "AU",
+                "signatory": "Unknown",
+                "idVerification": "Unknown",
+                "proofOfAddress": "Unknown",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10236
+            }
+        ],
+        "nonBeneficialOwnership": [],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "BEAR BEAR PTY LTD ",
+                "entityType": "Company",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "40, Wallangra Road, DOVER HEIGHTS, NSW, 2030, AUSTRALIA, AU",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10237,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [
+                {
+                    "name": "SIMON DOMINIC BLIGH ",
+                    "dob": "29-09-1967",
+                    "address": "40, Wallangra Road, DOVER HEIGHTS, NSW, 2030, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "50%",
+                    "boPercentage": "50%",
+                    "nonBeneficialOwnership": "0%"
+                },
+                {
+                    "name": "CAROLINE JANE BLIGH ",
+                    "dob": "29-02-1968",
+                    "address": "40, Wallangra Road, DOVER HEIGHTS, NSW, 2030, AUSTRALIA, AU",
+                    "country": "AU",
+                    "totalPercentage": "50%",
+                    "boPercentage": "50%",
+                    "nonBeneficialOwnership": "0%"
+                }
+            ],
+            "holdingEntities": []
+        },
+        "flagsToInvestigate": [
+            {
+                "colour": "Blue",
+                "entity": "BEAR BEAR PTY LTD ",
+                "flagDetail": "No GST Registration"
+            }
+        ],
+        "entitiesDetail": [
+            {
+                "name": "BEAR BEAR PTY LTD ",
+                "sources": [
+                    {
+                        "source": "Illion-ASIC",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "BEAR BEAR PTY LTD",
+                    "entityType": "Company",
+                    "companyNumber": "122636668",
+                    "companyNumberStatus": "Registered",
+                    "businessNumber": "",
+                    "businessNumberStatus": "",
+                    "arbn": "",
+                    "registeredOffice": "40, Wallangra Road,  dover heights, NSW, 2030, AUSTRALIA, AU",
+                    "principalPlaceOfBusiness": "40, Wallangra Road,  dover heights, NSW, 2030, AUSTRALIA, AU",
+                    "mailingAddress": "",
+                    "registeredLocation": "DOVER HEIGHTS, NSW, 2030, AU",
+                    "abrAddress": "",
+                    "website": "",
+                    "email": "",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "755362279",
+                    "dateOfEstablishment": "13 Nov 2006",
+                    "countryOfEstablishment": "Australia",
+                    "typeOfCompany": "Australian Proprietary Company",
+                    "companyClass": "Limited By Shares",
+                    "companySubclass": "Proprietary  Company",
+                    "typeOfNonProfit": "Na",
+                    "phone": "",
+                    "parentCompany": "",
+                    "lineOfBusiness": "CAFE",
+                    "sicCode": "5812: Operates eating places ",
+                    "gstStatus": "",
+                    "abnLastUpdated": "",
+                    "nextReviewDate": "13 Nov 2022",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [],
+                "businessNames": [],
+                "tradingNames": [],
+                "abrHistoricalDetails": {
+                    "entityName": [],
+                    "abnStatus": [],
+                    "entityType": "",
+                    "gst": [],
+                    "mainBusinessLocation": [],
+                    "businessName": [],
+                    "tradingName": []
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [
+                        {
+                            "documentNumber": "",
+                            "classCode": "ORD",
+                            "classTitle": "ORDINARY",
+                            "sharesIssued": "2",
+                            "totalPaidOnShares": "2",
+                            "totalAmountDue": "0"
+                        }
+                    ],
+                    "shareholders": [
+                        {
+                            "name": "SIMON DOMINIC BLIGH ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "40, Wallangra Road,  dover heights, NSW, 2030, AUSTRALIA, AU",
+                            "dateOfBirth": "29-09-1967",
+                            "classCode": "ORD",
+                            "numberOfSharesHeld": 1,
+                            "percentageInShareClass": 50,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "5E1613161",
+                            "source": "Illion-ASIC"
+                        },
+                        {
+                            "name": "CAROLINE JANE BLIGH ",
+                            "entityType": "person",
+                            "cn": "",
+                            "address": "40, Wallangra Road,  dover heights, NSW, 2030, AUSTRALIA, AU",
+                            "dateOfBirth": "29-02-1968",
+                            "classCode": "ORD",
+                            "numberOfSharesHeld": 1,
+                            "percentageInShareClass": 50,
+                            "beneficiallyHeld": "Yes",
+                            "paid": "Yes",
+                            "document_num": "7E7411837",
+                            "source": "Illion-ASIC"
+                        }
+                    ],
+                    "partner": []
+                },
+                "officerRoles": [
+                    {
+                        "name": "SIMON DOMINIC BLIGH",
+                        "officerRole": "Director",
+                        "residentialAddress": "40, Wallangra Road,  dover heights, NSW, 2030, AUSTRALIA, AU",
+                        "dateOfBirth": "1967-9-29",
+                        "placeOfBirth": "LEEDS, WEST YORKSHIRE (UNITED KINGDOM)",
+                        "appointedDate": "2006-11-13",
+                        "source": "Illion-ASIC"
+                    },
+                    {
+                        "name": "CAROLINE JANE BLIGH",
+                        "officerRole": "Director",
+                        "residentialAddress": "40, Wallangra Road,  dover heights, NSW, 2030, AUSTRALIA, AU",
+                        "dateOfBirth": "1968-2-29",
+                        "placeOfBirth": "WEST SUSSEX (UNITED KINGDOM)",
+                        "appointedDate": "2006-11-13",
+                        "source": "Illion-ASIC"
+                    }
+                ],
+                "additionalInformation": {
+                    "courtActions": "0",
+                    "enquiries": "0",
+                    "collections": "0",
+                    "directors": "2",
+                    "directorCourtActions": "0",
+                    "directorFailedBusiness": "0",
+                    "tradeReferences": "0"
+                },
+                "generalEnquiries": [],
+                "documentsLodgedWithAsic": [
+                    {
+                        "documentNumber": "7E7411837",
+                        "dateReceived": "25 Oct 2015",
+                        "formCode": "484",
+                        "description": "CHANGE TO COMPANY DETAILS",
+                        "detailDescription": [
+                            {
+                                "formCode": "484B",
+                                "description": "CHANGE OF REGISTERED ADDRESS"
+                            },
+                            {
+                                "formCode": "484C",
+                                "description": "CHANGE OF PRINCIPAL PLACE OF BUSINESS"
+                            },
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            },
+                            {
+                                "formCode": "484A2",
+                                "description": "CHANGE MEMBER NAME OR ADDRESS"
+                            }
+                        ]
+                    },
+                    {
+                        "documentNumber": "5E1613161",
+                        "dateReceived": "13 Nov 2006",
+                        "formCode": "201",
+                        "description": "APPLICATION FOR INCORPORATION (DIVN 1)",
+                        "detailDescription": [
+                            {
+                                "formCode": "201C",
+                                "description": "PROPRIETARY COMPANY"
+                            },
+                            {
+                                "formCode": "484C",
+                                "description": "CHANGE OF PRINCIPAL PLACE OF BUSINESS"
+                            },
+                            {
+                                "formCode": "484A1",
+                                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+                            },
+                            {
+                                "formCode": "484A2",
+                                "description": "CHANGE MEMBER NAME OR ADDRESS"
+                            }
+                        ]
+                    }
+                ],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273198929\u0026path=S-BFUQT1STqFlMNVlRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=765a1f34908789e3a5aa29f9211eab0e034c25c4131cb82c0a4c6fd2c88fe350",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273198929\u0026path=S-BFUQT1STqFlMNVlRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=1a4442e62e69f8d08136b6f03efd45a98f199682034dc9febc2c5f5491424988"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "director, other controller, Ultimate Holding Company",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}

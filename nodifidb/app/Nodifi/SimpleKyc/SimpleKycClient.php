@@ -8,6 +8,7 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
@@ -105,15 +106,17 @@ class SimpleKycClient implements Client
         return new GetApplicationResponse(
             $this->post('/get-full-tree/get-full-tree', [
                 'id' => $application->applicationId,
-            ])->snapshot()->json()
+            ])->json()
         );
     }
 
-    public function getApplicationData(Application $application): array
+    public function getApplicationData(Application $application): GetApplicationDataResponse
     {
-        return $this->post('/get-data/get-data', [
-            'applicationId' => $application->applicationId,
-        ])->json();
+        return new GetApplicationDataResponse(
+            $this->post('/get-data/get-data', [
+                'applicationId' => $application->applicationId,
+            ])->json()
+        );
     }
 
     public function getApplicationTreeServices(Application $application): ApplicationTreeServicesResponse

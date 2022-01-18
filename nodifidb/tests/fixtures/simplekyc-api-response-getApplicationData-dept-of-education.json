@@ -1,0 +1,523 @@
+{
+    "response": true,
+    "message": "Get App has successfully",
+    "applicationId": "4153-4004-9725-1676",
+    "responseCode": "SKYC-200",
+    "data": {
+        "reportDetails": {
+            "businessNumber": "40300173822",
+            "skycReference": "4153-4004-9725-1676",
+            "customerReference": "PositiveLendingSolutions-Nodifi-61e4fda1cbc08",
+            "createdOn": "17\/01\/2022 at 04:24 PM",
+            "userId": "positivelendingsolutions user",
+            "userGroup": "positivelendingsolutions",
+            "primaryCustomer": "DEPARTMENT OF EDUCATION "
+        },
+        "businessOverview": {
+            "legalBusinessName": "DEPARTMENT OF EDUCATION",
+            "entityType": "Government Body",
+            "companyNumber": "",
+            "companyNumberStatus": "",
+            "businessNumber": "40300173822",
+            "businessNumberStatus": "Active",
+            "arbn": "",
+            "registeredOffice": "",
+            "principalPlaceOfBusiness": "",
+            "mailingAddress": "",
+            "registeredLocation": "",
+            "abrAddress": "NSW, 2150 Effective from: 04 May 2020",
+            "website": "",
+            "email": "",
+            "previousStateOfNumber": "",
+            "previousStateOfRegistration": "",
+            "duns": "",
+            "dateOfEstablishment": "",
+            "countryOfEstablishment": "",
+            "typeOfCompany": "",
+            "companyClass": "",
+            "companySubclass": "",
+            "typeOfNonProfit": "Na",
+            "phone": "",
+            "parentCompany": "",
+            "lineOfBusiness": "",
+            "sicCode": "",
+            "gstStatus": "Effective from: 01 Jul 2000",
+            "abnLastUpdated": "13-05-2021",
+            "nextReviewDate": "",
+            "dateDeRegistered": "",
+            "typeOfTrust": "",
+            "typeOfDistribution": "",
+            "legalBusinessNameOnAbr": ""
+        },
+        "reportSummary": [],
+        "formerNames": [],
+        "businessNames": [
+            {
+                "name": "School Infrastructure",
+                "effectiveFrom": "13 May 2021",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "Public Schools NSW, Macquarie Park",
+                "effectiveFrom": "07 Sep 2020",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "Public Schools NSW, Tamworth",
+                "effectiveFrom": "07 Sep 2020",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "Public Schools NSW, Ultimo",
+                "effectiveFrom": "07 Sep 2020",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "Public Schools NSW, Wagga Wagga",
+                "effectiveFrom": "07 Sep 2020",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "State Training Services",
+                "effectiveFrom": "15 Aug 2019",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "Training Services NSW",
+                "effectiveFrom": "15 Aug 2019",
+                "effectiveTo": "(Current)"
+            },
+            {
+                "name": "KIMBERWALLI",
+                "effectiveFrom": "11 Dec 2018",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "tradingNames": [
+            {
+                "name": "NSW DEPARTMENT OF EDUCATION AND TRAINING",
+                "effectiveFrom": "20 Apr 2000",
+                "effectiveTo": "(Current)"
+            }
+        ],
+        "abrHistoricalDetails": {
+            "entityName": [
+                {
+                    "value": "DEPARTMENT OF EDUCATION",
+                    "from": "15 Jul 2015",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Department of Education",
+                    "from": "01 Jul 2015",
+                    "to": "15 Jul 2015"
+                },
+                {
+                    "value": "Department of Education and Communities",
+                    "from": "08 Apr 2011",
+                    "to": "01 Jul 2015"
+                },
+                {
+                    "value": "NSW DEPARTMENT OF EDUCATION AND TRAINING",
+                    "from": "09 May 2000",
+                    "to": "08 Apr 2011"
+                },
+                {
+                    "value": "NSW DEPARTMENT OF SCHOOL EDUCATION",
+                    "from": "01 Nov 1999",
+                    "to": "09 May 2000"
+                }
+            ],
+            "abnStatus": [
+                {
+                    "value": "Active",
+                    "from": "01 Nov 1999",
+                    "to": "(Current)"
+                }
+            ],
+            "entityType": "State Government Entity",
+            "gst": [
+                {
+                    "value": "Registered",
+                    "from": "01 Jul 2000",
+                    "to": "(Current)"
+                }
+            ],
+            "mainBusinessLocation": [
+                {
+                    "value": "NSW 2150",
+                    "from": "04 May 2020",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "NSW 2000",
+                    "from": "23 Jul 2015",
+                    "to": "04 May 2020"
+                },
+                {
+                    "value": "NSW 2000",
+                    "from": "22 Sep 2014",
+                    "to": "23 Jul 2015"
+                },
+                {
+                    "value": "NSW 2000",
+                    "from": "15 Jan 2014",
+                    "to": "22 Sep 2014"
+                },
+                {
+                    "value": "NSW 2000",
+                    "from": "05 Feb 2001",
+                    "to": "15 Jan 2014"
+                }
+            ],
+            "businessName": [
+                {
+                    "value": "School Infrastructure",
+                    "from": "13 May 2021",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Public Schools NSW, Macquarie Park",
+                    "from": "07 Sep 2020",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Public Schools NSW, Tamworth",
+                    "from": "07 Sep 2020",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Public Schools NSW, Ultimo",
+                    "from": "07 Sep 2020",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Public Schools NSW, Wagga Wagga",
+                    "from": "07 Sep 2020",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "State Training Services",
+                    "from": "15 Aug 2019",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "Training Services NSW",
+                    "from": "15 Aug 2019",
+                    "to": "(Current)"
+                },
+                {
+                    "value": "KIMBERWALLI",
+                    "from": "11 Dec 2018",
+                    "to": "(Current)"
+                }
+            ],
+            "tradingName": [
+                {
+                    "name": "NSW DEPARTMENT OF EDUCATION AND TRAINING",
+                    "effectiveFrom": "20 Apr 2000",
+                    "effectiveTo": "(Current)"
+                }
+            ]
+        },
+        "interestedPersons": [],
+        "nonBeneficialOwnership": [],
+        "unidentified": [],
+        "intermediateBeneficialOwnership": [
+            {
+                "name": "DEPARTMENT OF EDUCATION ",
+                "entityType": "Government Body",
+                "roles": "Primary Costumer",
+                "ownershipPercentage": "100%",
+                "address": "",
+                "country": "AU",
+                "pepAndSanctions": "Not Checked",
+                "pcn": "",
+                "id": 10368,
+                "abn": "",
+                "acn": "",
+                "other": "",
+                "sources": [
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    }
+                ],
+                "nameScreening": [],
+                "mediaCheck": []
+            }
+        ],
+        "ultimateOwnership": {
+            "naturalPeople": [],
+            "holdingEntities": []
+        },
+        "flagsToInvestigate": [],
+        "entitiesDetail": [
+            {
+                "name": "DEPARTMENT OF EDUCATION ",
+                "sources": [
+                    {
+                        "source": "Google Maps Snapshots",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    },
+                    {
+                        "source": "ASIC Connect",
+                        "extractDate": "17\/01\/2022",
+                        "status": "No Match Found"
+                    }
+                ],
+                "entityDetails": {
+                    "legalBusinessName": "DEPARTMENT OF EDUCATION",
+                    "entityType": "Government Body",
+                    "companyNumber": "",
+                    "companyNumberStatus": "",
+                    "businessNumber": "40300173822",
+                    "businessNumberStatus": "Active",
+                    "arbn": "",
+                    "registeredOffice": "",
+                    "principalPlaceOfBusiness": "",
+                    "mailingAddress": "",
+                    "registeredLocation": "",
+                    "abrAddress": "NSW, 2150 Effective from: 04 May 2020",
+                    "website": "",
+                    "email": "",
+                    "previousStateOfNumber": "",
+                    "previousStateOfRegistration": "",
+                    "duns": "",
+                    "dateOfEstablishment": "",
+                    "countryOfEstablishment": "",
+                    "typeOfCompany": "",
+                    "companyClass": "",
+                    "companySubclass": "",
+                    "typeOfNonProfit": "Na",
+                    "phone": "",
+                    "parentCompany": "",
+                    "lineOfBusiness": "",
+                    "sicCode": "",
+                    "gstStatus": "Effective from: 01 Jul 2000",
+                    "abnLastUpdated": "13-05-2021",
+                    "nextReviewDate": "",
+                    "dateDeRegistered": "",
+                    "typeOfTrust": "",
+                    "typeOfDistribution": "",
+                    "legalBusinessNameOnAbr": ""
+                },
+                "formerNames": [],
+                "businessNames": [
+                    {
+                        "name": "School Infrastructure",
+                        "effectiveFrom": "13 May 2021",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "Public Schools NSW, Macquarie Park",
+                        "effectiveFrom": "07 Sep 2020",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "Public Schools NSW, Tamworth",
+                        "effectiveFrom": "07 Sep 2020",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "Public Schools NSW, Ultimo",
+                        "effectiveFrom": "07 Sep 2020",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "Public Schools NSW, Wagga Wagga",
+                        "effectiveFrom": "07 Sep 2020",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "State Training Services",
+                        "effectiveFrom": "15 Aug 2019",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "Training Services NSW",
+                        "effectiveFrom": "15 Aug 2019",
+                        "effectiveTo": "(Current)"
+                    },
+                    {
+                        "name": "KIMBERWALLI",
+                        "effectiveFrom": "11 Dec 2018",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "tradingNames": [
+                    {
+                        "name": "NSW DEPARTMENT OF EDUCATION AND TRAINING",
+                        "effectiveFrom": "20 Apr 2000",
+                        "effectiveTo": "(Current)"
+                    }
+                ],
+                "abrHistoricalDetails": {
+                    "entityName": [
+                        {
+                            "value": "DEPARTMENT OF EDUCATION",
+                            "from": "15 Jul 2015",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Department of Education",
+                            "from": "01 Jul 2015",
+                            "to": "15 Jul 2015"
+                        },
+                        {
+                            "value": "Department of Education and Communities",
+                            "from": "08 Apr 2011",
+                            "to": "01 Jul 2015"
+                        },
+                        {
+                            "value": "NSW DEPARTMENT OF EDUCATION AND TRAINING",
+                            "from": "09 May 2000",
+                            "to": "08 Apr 2011"
+                        },
+                        {
+                            "value": "NSW DEPARTMENT OF SCHOOL EDUCATION",
+                            "from": "01 Nov 1999",
+                            "to": "09 May 2000"
+                        }
+                    ],
+                    "abnStatus": [
+                        {
+                            "value": "Active",
+                            "from": "01 Nov 1999",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "entityType": "State Government Entity",
+                    "gst": [
+                        {
+                            "value": "Registered",
+                            "from": "01 Jul 2000",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "mainBusinessLocation": [
+                        {
+                            "value": "NSW 2150",
+                            "from": "04 May 2020",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "NSW 2000",
+                            "from": "23 Jul 2015",
+                            "to": "04 May 2020"
+                        },
+                        {
+                            "value": "NSW 2000",
+                            "from": "22 Sep 2014",
+                            "to": "23 Jul 2015"
+                        },
+                        {
+                            "value": "NSW 2000",
+                            "from": "15 Jan 2014",
+                            "to": "22 Sep 2014"
+                        },
+                        {
+                            "value": "NSW 2000",
+                            "from": "05 Feb 2001",
+                            "to": "15 Jan 2014"
+                        }
+                    ],
+                    "businessName": [
+                        {
+                            "value": "School Infrastructure",
+                            "from": "13 May 2021",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Public Schools NSW, Macquarie Park",
+                            "from": "07 Sep 2020",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Public Schools NSW, Tamworth",
+                            "from": "07 Sep 2020",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Public Schools NSW, Ultimo",
+                            "from": "07 Sep 2020",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Public Schools NSW, Wagga Wagga",
+                            "from": "07 Sep 2020",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "State Training Services",
+                            "from": "15 Aug 2019",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "Training Services NSW",
+                            "from": "15 Aug 2019",
+                            "to": "(Current)"
+                        },
+                        {
+                            "value": "KIMBERWALLI",
+                            "from": "11 Dec 2018",
+                            "to": "(Current)"
+                        }
+                    ],
+                    "tradingName": [
+                        {
+                            "name": "NSW DEPARTMENT OF EDUCATION AND TRAINING",
+                            "effectiveFrom": "20 Apr 2000",
+                            "effectiveTo": "(Current)"
+                        }
+                    ]
+                },
+                "primaryCustomerCheckedAsic": [],
+                "ultimateBosCheckedAsic": [],
+                "acncDetails": [],
+                "ownershipStructure": {
+                    "issuedCapital": [],
+                    "shareholders": [],
+                    "partner": []
+                },
+                "officerRoles": [],
+                "additionalInformation": [],
+                "generalEnquiries": [],
+                "documentsLodgedWithAsic": [],
+                "austrac": [],
+                "fairTrading": [],
+                "trusts": [],
+                "professionalRegisterVerification": []
+            }
+        ],
+        "googleSearchScreenshots": [],
+        "googleNewsScreenshots": [],
+        "weblinks": {
+            "tree": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273200625\u0026path=S-BFUQT1STqF1MOtmRCFVUtM1LpBXYtUWZyR3L-S\u0026signature=39a4784dad9308616b474eb0aed3ff734aa4217492fe26ea9faa078683c91eb5",
+            "report": "https:\/\/sandbox.simplekyc.com\/autologin\/134?expires=2273200625\u0026path=S-BFUQT1STqF1MOtmRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S\u0026signature=d0e5af9daf8a60203a7235292363f45bbcf75273755d1fc7ee27a9ec6846198d"
+        },
+        "settingsApplied": {
+            "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People\u00b4s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People\u00b4s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+            "beneficialOwnershipControl": "director, signatory",
+            "beneficialOwnershipUltimateControl": {
+                "beneficialOwnershipThreshold": ">= 25%",
+                "ownershipCalculationMethod": "Total Outstanding Shares",
+                "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+            },
+            "jointOwnershipSettings": "Duplicated over shareholding entities",
+            "visualTreeAutomaticPullSettings": {
+                "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+                "stopIfHitMaximumOfRegistryPulls": "6",
+                "stopIfNonBeneficiallyOwned": "No",
+                "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+            }
+        }
+    }
+}
