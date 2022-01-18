@@ -56,7 +56,7 @@ class Parties extends DataTransferObject
 
     public Attributes $attributes;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\EntityRole[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\EntityRole[] */
     public ?array $entity_roles;
 
     public int $depth;

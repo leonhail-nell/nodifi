@@ -90,7 +90,7 @@ class Detail extends DataTransferObject
 
     public string $hash;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\EntityRole[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\EntityRole[] */
     public ?array $entity_roles;
 
     public array $shareStructure;

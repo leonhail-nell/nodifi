@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
+namespace App\Nodifi\SimpleKyc\Resources\Response;
 
 use Spatie\DataTransferObject\DataTransferObject;
 
