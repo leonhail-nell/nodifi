@@ -70,7 +70,7 @@ class TermsBaseData
         ],
         [
             'slug' => 'plenti-balloon-001',
-            'description' => null,
+            'description' => 'Plenti Asset where there is a balloon',
             'content' => 'plenti/plenti-balloon-001.jsonc',
         ],
 
@@ -85,27 +85,27 @@ class TermsBaseData
 
         [
             'slug' => 'now-accuracy-001',
-            'description' => null,
+            'description' => '*single application',
             'content' => 'now/now-accuracy-001.jsonc',
         ],
         [
             'slug' => 'now-privacy-001',
-            'description' => null,
+            'description' => '*single application',
             'content' => 'now/now-privacy-001.jsonc',
         ],
         [
             'slug' => 'now-discretionary-expenses-001',
-            'description' => null,
+            'description' => '*single application',
             'content' => 'now/now-discretionary-expenses-001.jsonc',
         ],
         [
             'slug' => 'now-electronic-communication-001',
-            'description' => null,
+            'description' => '*single application',
             'content' => 'now/now-electronic-communication-001.jsonc',
         ],
         [
             'slug' => 'now-equifax-verification-exchange-001',
-            'description' => null,
+            'description' => '*single application',
             'content' => 'now/now-equifax-verification-exchange-001.jsonc',
         ],
 
@@ -113,27 +113,27 @@ class TermsBaseData
 
         [
             'slug' => 'now-accuracy-002',
-            'description' => null,
+            'description' => '*joint application',
             'content' => 'now/now-accuracy-002.jsonc',
         ],
         [
             'slug' => 'now-privacy-002',
-            'description' => null,
+            'description' => '*joint application',
             'content' => 'now/now-privacy-002.jsonc',
         ],
         [
             'slug' => 'now-discretionary-expenses-002',
-            'description' => null,
+            'description' => '*joint application',
             'content' => 'now/now-discretionary-expenses-002.jsonc',
         ],
         [
             'slug' => 'now-electronic-communication-002',
-            'description' => null,
+            'description' => '*joint application',
             'content' => 'now/now-electronic-communication-002.jsonc',
         ],
         [
             'slug' => 'now-equifax-verification-exchange-002',
-            'description' => null,
+            'description' => '*joint application',
             'content' => 'now/now-equifax-verification-exchange-002.jsonc',
         ],
     ];
