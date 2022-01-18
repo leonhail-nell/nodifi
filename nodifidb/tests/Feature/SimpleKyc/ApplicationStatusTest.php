@@ -6,7 +6,7 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\OperationalStatus;
-use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\SimpleKycError;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
@@ -36,7 +36,7 @@ class ApplicationStatusTest extends TestCase
 
         $this->assertTrue($this->client->isOk());
 
-        $this->assertInstanceOf(ApplicationStatusResponse::class, $response);
+        $this->assertInstanceOf(GetApplicationStatusResponse::class, $response);
         $this->assertTrue($response->applicationComplete());
         $this->assertTrue($response->overallComplete());
         $this->assertTrue($response->isOk());

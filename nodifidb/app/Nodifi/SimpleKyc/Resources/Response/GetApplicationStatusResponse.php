@@ -4,7 +4,7 @@ namespace App\Nodifi\SimpleKyc\Resources\Response;
 
 use Spatie\DataTransferObject\DataTransferObject;
 
-class ApplicationStatusResponse extends DataTransferObject
+class GetApplicationStatusResponse extends DataTransferObject
 {
     public const COMPLETE = 'complete';
 

@@ -4,12 +4,12 @@ namespace App\Nodifi\SimpleKyc\Contracts;
 
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
-use App\Nodifi\SimpleKyc\Resources\Response\ApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\ApplicationTreeServicesResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use DateTime;
 use Illuminate\Contracts\Support\MessageBag;
 use Zttp\ZttpResponse;
@@ -51,7 +51,7 @@ interface Client
     /**
      * Get the status of an existing application.
      */
-    public function getApplicationStatus(Application $application): ApplicationStatusResponse;
+    public function getApplicationStatus(Application $application): GetApplicationStatusResponse;
 
     /**
      * Get all services available for a given application.
