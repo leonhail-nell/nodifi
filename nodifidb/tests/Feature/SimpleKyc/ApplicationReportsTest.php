@@ -51,7 +51,7 @@ class ApplicationReportsTest extends TestCase
      * @test
      * @group SimpleKyc-Integration
      */
-    public function it_handles_a_report_that_does_not_exist()
+    public function it_handles_fetching_a_report_for_an_application_that_does_not_exist()
     {
         $this->expectException(SimpleKycClientException::class);
         $this->expectExceptionCode(SimpleKycError::CODE_NOT_FOUND);
@@ -59,6 +59,9 @@ class ApplicationReportsTest extends TestCase
         $this->client->getAllApplicationReports(
             Application::forId('this-app-is-invalid')
         );
+
+        $this->assertTrue($this->client->notFound());
+    }
 
     /**
      * @test
