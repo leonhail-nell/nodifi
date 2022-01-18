@@ -10,7 +10,7 @@ use Tests\TestCase;
 
 class CreateApplicationTest extends TestCase
 {
-    protected Client $client;
+    protected FakeSimpleKycClient $client;
 
     public function setUp(): void
     {
