@@ -5,7 +5,6 @@ namespace Tests\Unit\SimpleKyc;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\SimpleKycError;
-use InvalidArgumentException;
 use Tests\TestCase;
 
 class ApiErrorTest extends TestCase
@@ -101,9 +100,11 @@ class ApiErrorTest extends TestCase
      */
     public function it_accounts_for_unhandled_error_codes()
     {
-        $this->expectException(InvalidArgumentException::class);
-
-        SimpleKycError::fromCode('SK-999-99');
+        tap(SimpleKycClientException::fromResponse(
+            $this->fixture('simplekyc-api-error-detailed-unknown-code')
+        ), function (SimpleKycClientException $exception) {
+            $this->assertSame('Unhandled error `SK-999-9`: Unhandled error code.', $exception->getMessage());
+        });
     }
 
     /**

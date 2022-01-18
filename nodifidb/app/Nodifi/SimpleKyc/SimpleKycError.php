@@ -2,8 +2,6 @@
 
 namespace App\Nodifi\SimpleKyc;
 
-use InvalidArgumentException;
-
 class SimpleKycError
 {
     public const CODE_BAD_REQUEST = 400;
@@ -44,10 +42,6 @@ class SimpleKycError
 
     protected function __construct(string $code)
     {
-        if (! array_key_exists($code, $this->errors)) {
-            throw new InvalidArgumentException("Error code `{$code}` is unknown.");
-        }
-
         $this->code = $code;
     }
 
@@ -83,6 +77,6 @@ class SimpleKycError
 
     public function __toString()
     {
-        return $this->errors[$this->code];
+        return $this->errors[$this->code] ?? '';
     }
 }
