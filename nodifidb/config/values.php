@@ -825,5 +825,8 @@ return [
             ],
         ],
     ],
-
+    'sources' => [
+        'seed',
+        'api',
+    ],
 ];
