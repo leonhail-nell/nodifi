@@ -1,0 +1,12 @@
+{
+  "errorId": "ERROR-400",
+  "message": "No additional details.",
+  "informationLink": "",
+  "details": { 
+      "errorCode": "SK-999-9",
+      "issue": "",
+      "field": "",
+      "location": "",
+      "value": ""
+  }
+}

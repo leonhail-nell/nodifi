@@ -111,11 +111,66 @@ class ApiErrorTest extends TestCase
      * @test
      * @group SimpleKyc-Unit
      */
+    public function it_accounts_for_unhandled_error_codes_with_no_details()
+    {
+        tap(SimpleKycClientException::fromResponse(
+            $this->fixture('simplekyc-api-error-detailed-unknown-code-no-details')
+        ), function (SimpleKycClientException $exception) {
+            $this->assertSame('Unhandled error `SK-999-9`: No additional details.', $exception->getMessage());
+        });
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc-Unit
+     */
+    public function it_handles_exception_codes()
+    {
+        foreach (['response', 'statusCode'] as $key) {
+            $error = [$key => SimpleKycError::CODE_UNAUTHORISED];
+
+            $this->assertSame(SimpleKycError::CODE_UNAUTHORISED, SimpleKycClientException::code($error));
+        }
+
+        $error = ['errorId' => SimpleKycError::ERROR_UNAUTHORISED];
+
+        $this->assertSame(SimpleKycError::CODE_UNAUTHORISED, SimpleKycClientException::code($error));
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc-Unit
+     */
+    public function it_handles_converting_error_identifiers()
+    {
+        foreach (['ERROR-400' => 400, 'ERROR-500' => 500] as $error => $code) {
+            $this->assertSame($code, SimpleKycClientException::code(['errorId' => $error]));
+        }
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc-Unit
+     */
     public function it_handles_not_found_errors()
     {
         $this->assertTrue(
             SimpleKycError::isNotFound($this->fixture('simplekyc-api-error-detailed-not-found'))
         );
+    }
+
+    /**
+     * @test
+     * @group SimpleKyc-Unit
+     */
+    public function it_handles_server_errors()
+    {
+        tap(SimpleKycClientException::serverError(
+            $this->fixture('simplekyc-api-error-server')
+        ), function (SimpleKycClientException $exception) {
+            $this->assertSame('Service unavailable', $exception->getMessage());
+            $this->assertSame(500, $exception->getCode());
+        });
     }
 
     public function authorisationErrorProvider(): array

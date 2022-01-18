@@ -1,0 +1,12 @@
+{
+  "errorId": "ERROR-400",
+  "message": "Unhandled error code.",
+  "informationLink": "",
+  "details": { 
+      "errorCode": "SK-999-9",
+      "issue": "Unhandled error code.",
+      "field": "",
+      "location": "",
+      "value": ""
+  }
+}
