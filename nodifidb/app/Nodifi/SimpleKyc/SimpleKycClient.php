@@ -102,6 +102,15 @@ class SimpleKycClient implements Client
         );
     }
 
+    public function getApplicationStatus(Application $application): GetApplicationStatusResponse
+    {
+        return  new GetApplicationStatusResponse(
+            $this->post('/get-status/get-status', [
+                'applicationId' => $application->applicationId,
+            ])->json()
+        );
+    }
+
     public function getApplication(Application $application): GetApplicationResponse
     {
         return new GetApplicationResponse(
@@ -116,25 +125,6 @@ class SimpleKycClient implements Client
         return new GetApplicationDataResponse(
             $this->post('/get-data/get-data', [
                 'applicationId' => $application->applicationId,
-            ])->json()
-        );
-    }
-
-    public function getApplicationTreeServices(Application $application): GetApplicationTreeServicesResponse
-    {
-        return new GetApplicationTreeServicesResponse(
-            $this->post('/get-tree-services/get-tree-services', [
-                'id' => $application->applicationId,
-            ])->json()
-        );
-    }
-
-    public function getApplicationTreeService(Application $application, string $service): GetApplicationTreeServiceResponse
-    {
-        return new GetApplicationTreeServiceResponse(
-            $this->post('/get-tree-item/get-tree-item', [
-                'id' => $application->applicationId,
-                'service' => $service,
             ])->json()
         );
     }
@@ -159,11 +149,21 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getApplicationStatus(Application $application): GetApplicationStatusResponse
+    public function getApplicationTreeServices(Application $application): GetApplicationTreeServicesResponse
     {
-        return  new GetApplicationStatusResponse(
-            $this->post('/get-status/get-status', [
-                'applicationId' => $application->applicationId,
+        return new GetApplicationTreeServicesResponse(
+            $this->post('/get-tree-services/get-tree-services', [
+                'id' => $application->applicationId,
+            ])->json()
+        );
+    }
+
+    public function getApplicationTreeService(Application $application, string $service): GetApplicationTreeServiceResponse
+    {
+        return new GetApplicationTreeServiceResponse(
+            $this->post('/get-tree-item/get-tree-item', [
+                'id' => $application->applicationId,
+                'service' => $service,
             ])->json()
         );
     }

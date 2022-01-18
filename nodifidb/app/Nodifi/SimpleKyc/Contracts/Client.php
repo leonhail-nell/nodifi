@@ -23,16 +23,16 @@ interface Client
     public function createApplication(Application $application): Application;
 
     /**
-     * Get all available reports for the given application.
-     */
-    public function getApplicationReports(Application $application): GetApplicationReportsResponse;
-
-    /**
      * Get all applications created between two dates.
      *
      * If $createdTo is omitted, the $createdFrom value will be used.
      */
     public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse;
+
+    /**
+     * Get the status of an existing application.
+     */
+    public function getApplicationStatus(Application $application): GetApplicationStatusResponse;
 
     /**
      * Get a specific application (get-full-tree).
@@ -45,14 +45,14 @@ interface Client
     public function getApplicationData(Application $application): GetApplicationDataResponse;
 
     /**
+     * Get all available reports for the given application.
+     */
+    public function getApplicationReports(Application $application): GetApplicationReportsResponse;
+
+    /**
      * Get a specific application report.
      */
     public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse;
-
-    /**
-     * Get the status of an existing application.
-     */
-    public function getApplicationStatus(Application $application): GetApplicationStatusResponse;
 
     /**
      * Get all services available for a given application.
@@ -103,4 +103,9 @@ interface Client
      * Determine if the last recorded request had a client error.
      */
     public function hasClientError(): bool;
+
+    /**
+     * Store a snapshot of the request as fixture data for testing.
+     */
+    public function snapshot(): self;
 }

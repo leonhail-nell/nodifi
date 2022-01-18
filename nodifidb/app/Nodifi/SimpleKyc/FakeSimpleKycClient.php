@@ -30,17 +30,17 @@ class FakeSimpleKycClient implements Client
         );
     }
 
-    public function getApplicationReports(Application $application): GetApplicationReportsResponse
-    {
-        return new GetApplicationReportsResponse(
-            $this->respond('simplekyc-api-response-getAllApplicationReports')->json()
-        );
-    }
-
     public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse
     {
         return GetApplicationsResponse::fromResponse(
             $this->respond('simplekyc-api-response-getApplications')->json()
+        );
+    }
+
+    public function getApplicationStatus(Application $application): GetApplicationStatusResponse
+    {
+        return new GetApplicationStatusResponse(
+            $this->respond('simplekyc-api-response-getApplicationStatus')->json()
         );
     }
 
@@ -58,17 +58,17 @@ class FakeSimpleKycClient implements Client
         );
     }
 
+    public function getApplicationReports(Application $application): GetApplicationReportsResponse
+    {
+        return new GetApplicationReportsResponse(
+            $this->respond('simplekyc-api-response-getAllApplicationReports')->json()
+        );
+    }
+
     public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse
     {
         return new GetApplicationReportResponse(
             $this->respond('simplekyc-api-response-getApplicationReport')->json()
-        );
-    }
-
-    public function getApplicationStatus(Application $application): GetApplicationStatusResponse
-    {
-        return new GetApplicationStatusResponse(
-            $this->respond('simplekyc-api-response-getApplicationStatus')->json()
         );
     }
 
