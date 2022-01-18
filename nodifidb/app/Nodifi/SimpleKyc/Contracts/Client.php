@@ -9,6 +9,7 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
 use DateTime;
 use Illuminate\Contracts\Support\MessageBag;
@@ -61,7 +62,7 @@ interface Client
     /**
      * Get a specific service from the application data tree.
      */
-    public function getApplicationTreeService(Application $application, string $service);
+    public function getApplicationTreeService(Application $application, string $service): GetApplicationTreeServiceResponse;
 
     /**
      * Update an existing application.
