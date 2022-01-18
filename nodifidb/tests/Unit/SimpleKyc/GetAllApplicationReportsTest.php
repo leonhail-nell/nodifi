@@ -6,7 +6,7 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\FakeSimpleKycClient;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Report;
-use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportsResponse;
 use Illuminate\Support\Facades\App;
 use Tests\TestCase;
 
@@ -29,11 +29,11 @@ class GetAllApplicationReportsTest extends TestCase
      */
     public function it_transforms_get_application_reports_responses()
     {
-        $response = $this->client->getAllApplicationReports(
+        $response = $this->client->getApplicationReports(
             Application::forId('8200-2396-7882-4078')
         );
 
-        $this->assertInstanceOf(ApplicationReportsResponse::class, $response);
+        $this->assertInstanceOf(GetApplicationReportsResponse::class, $response);
         $this->assertContainsOnlyInstancesOf(Report::class, $response->reports);
 
         $this->assertTrue($response->response);

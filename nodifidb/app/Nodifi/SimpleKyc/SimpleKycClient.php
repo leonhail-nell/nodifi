@@ -5,9 +5,9 @@ namespace App\Nodifi\SimpleKyc;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
-use App\Nodifi\SimpleKyc\Resources\Response\ApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
@@ -139,9 +139,9 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getAllApplicationReports(Application $application): ApplicationReportsResponse
+    public function getApplicationReports(Application $application): GetApplicationReportsResponse
     {
-        return new ApplicationReportsResponse(
+        return new GetApplicationReportsResponse(
             $this->post('/get-all-reports/get-all-reports', [
                 'applicationId' => $application->applicationId,
             ])->json()
