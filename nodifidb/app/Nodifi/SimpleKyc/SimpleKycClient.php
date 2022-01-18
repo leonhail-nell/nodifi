@@ -145,11 +145,11 @@ class SimpleKycClient implements Client
     public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse
     {
         return new GetApplicationReportResponse(
-            $this->post('/get-report/get-report', dump([
+            $this->post('/get-report/get-report', [
                 'applicationId' => $application->applicationId,
                 'hash' => $hash,
                 'type' => $type,
-            ]))->json()
+            ])->json()
         );
     }
 
