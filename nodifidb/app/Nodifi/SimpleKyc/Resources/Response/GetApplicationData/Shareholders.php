@@ -2,10 +2,14 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use DateTime;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Shareholders extends DataTransferObject
 {
+    use ParsesDates;
+
     public string $name;
 
     public string $entityType;
@@ -14,7 +18,7 @@ class Shareholders extends DataTransferObject
 
     public string $address;
 
-    public string $dateOfBirth;
+    public ?DateTime $dateOfBirth;
 
     public string $classCode;
 
@@ -32,6 +36,7 @@ class Shareholders extends DataTransferObject
 
     public function __construct(array $parameters)
     {
+        $parameters['dateOfBirth'] = $this->parseDate(data_get($parameters, 'dateOfBirth'));
         $parameters['percentageInShareClass'] = (float) data_get($parameters, 'percentageInShareClass');
 
         parent::__construct($parameters);

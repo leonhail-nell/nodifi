@@ -3,6 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use DateTime;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Attributes extends DataTransferObject
@@ -11,8 +12,7 @@ class Attributes extends DataTransferObject
 
     public ?string $source;
 
-    /** @var \DateTime|bool|null */
-    public $GST;
+    public ?DateTime $GST;
 
     public ?string $CompanyType;
 

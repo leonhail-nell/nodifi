@@ -70,7 +70,7 @@ class Detail extends DataTransferObject
     /** @var string[] */
     public array $manualRoleList;
 
-    public string $dob;
+    public ?DateTime $dob;
 
     public string $source;
 
@@ -105,6 +105,7 @@ class Detail extends DataTransferObject
     {
         $parameters['BO'] = (float) data_get($parameters, 'BO');
         $parameters['POADate'] = $this->parseDate(data_get($parameters, 'POADate'));
+        $parameters['dob'] = $this->parseDate(data_get($parameters, 'dob'));
 
         parent::__construct($parameters);
     }

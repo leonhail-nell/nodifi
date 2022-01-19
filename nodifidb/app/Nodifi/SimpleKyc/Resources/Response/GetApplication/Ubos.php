@@ -2,10 +2,14 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use DateTime;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Ubos extends DataTransferObject
 {
+    use ParsesDates;
+
     public int $id;
 
     public string $type;
@@ -18,7 +22,15 @@ class Ubos extends DataTransferObject
 
     public Detail $detail;
 
-    public string $created_at;
+    public DateTime $created_at;
 
-    public string $updated_at;
+    public DateTime $updated_at;
+
+    public function __construct(array $parameters)
+    {
+        $parameters['created_at'] = $this->parseDate(data_get($parameters, 'created_at'));
+        $parameters['updated_at'] = $this->parseDate(data_get($parameters, 'updated_at'));
+
+        parent::__construct($parameters);
+    }
 }

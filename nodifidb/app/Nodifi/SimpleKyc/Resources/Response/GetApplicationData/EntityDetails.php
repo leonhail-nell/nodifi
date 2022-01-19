@@ -2,10 +2,14 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use DateTime;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class EntityDetails extends DataTransferObject
 {
+    use ParsesDates;
+
     public string $legalBusinessName;
 
     public string $entityType;
@@ -40,7 +44,7 @@ class EntityDetails extends DataTransferObject
 
     public string $duns;
 
-    public string $dateOfEstablishment;
+    public ?DateTime $dateOfEstablishment;
 
     public string $countryOfEstablishment;
 
@@ -62,15 +66,25 @@ class EntityDetails extends DataTransferObject
 
     public string $gstStatus;
 
-    public string $abnLastUpdated;
+    public ?DateTime $abnLastUpdated;
 
-    public string $nextReviewDate;
+    public ?DateTime $nextReviewDate;
 
-    public string $dateDeRegistered;
+    public ?DateTime $dateDeRegistered;
 
     public string $typeOfTrust;
 
     public string $typeOfDistribution;
 
     public string $legalBusinessNameOnAbr;
+
+    public function __construct(array $parameters)
+    {
+        $parameters['dateOfEstablishment'] = $this->parseDate(data_get($parameters, 'dateOfEstablishment'), 'd-m-Y');
+        $parameters['abnLastUpdated'] = $this->parseDate(data_get($parameters, 'abnLastUpdated'), 'd-m-Y');
+        $parameters['nextReviewDate'] = $this->parseDate(data_get($parameters, 'nextReviewDate'), 'd M Y');
+        $parameters['dateDeRegistered'] = $this->parseDate(data_get($parameters, 'dateDeRegistered'), 'd M Y');
+
+        parent::__construct($parameters);
+    }
 }

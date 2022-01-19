@@ -2,16 +2,20 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use DateTime;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class ReportSummary extends DataTransferObject
 {
+    use ParsesDates;
+
     /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\Sources[] */
     public array $sources;
 
     public string $name;
 
-    public string $dateOfBirth;
+    public ?DateTime $dateOfBirth;
 
     public string $address;
 
@@ -22,4 +26,11 @@ class ReportSummary extends DataTransferObject
     public $nameScreening;
 
     public $mediaCheck;
+
+    public function __construct(array $parameters)
+    {
+        $parameters['dateOfBirth'] = $this->parseDate(data_get($parameters, 'dateOfBirth'));
+
+        parent::__construct($parameters);
+    }
 }

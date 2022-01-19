@@ -2,21 +2,32 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use DateTime;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class ReportDetails extends DataTransferObject
 {
+    use ParsesDates;
+
     public string $businessNumber;
 
     public string $skycReference;
 
     public string $customerReference;
 
-    public string $createdOn;
+    public ?DateTime $createdOn;
 
     public string $userId;
 
     public string $userGroup;
 
     public string $primaryCustomer;
+
+    public function __construct(array $parameters)
+    {
+        $parameters['createdOn'] = $this->parseDate(data_get($parameters, 'createdOn'), 'd/m/Y \a\t h:i A');
+
+        parent::__construct($parameters);
+    }
 }
