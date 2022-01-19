@@ -11,7 +11,7 @@ class GetApplicationTreeServicesResponse extends DataTransferObject
     public string $status;
 
     /** @param string[] */
-    public $services;
+    public array $services;
 
     public function __construct(array $parameters)
     {
