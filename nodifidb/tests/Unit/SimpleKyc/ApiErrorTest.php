@@ -169,7 +169,7 @@ class ApiErrorTest extends TestCase
             $this->fixture('simplekyc-api-error-server')
         ), function (SimpleKycClientException $exception) {
             $this->assertSame('Service unavailable', $exception->getMessage());
-            $this->assertSame(500, $exception->getCode());
+            $this->assertSame(SimpleKycError::CODE_SERVER_ERROR, $exception->getCode());
         });
     }
 
@@ -183,7 +183,9 @@ class ApiErrorTest extends TestCase
             $this->fixture('simplekyc-api-error-detailed-server')
         ), function (SimpleKycClientException $exception) {
             $this->assertSame('Internal Server Error', $exception->getMessage());
-            $this->assertSame(500, $exception->getCode());
+            $this->assertSame(SimpleKycError::CODE_SERVER_ERROR, $exception->getCode());
+        });
+    }
 
     /**
      * @test
