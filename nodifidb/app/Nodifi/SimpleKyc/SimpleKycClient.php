@@ -15,7 +15,9 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
 use DateTime;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
@@ -269,6 +271,21 @@ class SimpleKycClient implements Client
     public function errors(): MessageBag
     {
         return $this->errors;
+    }
+
+    public function snapshot(): self
+    {
+        if (App::isLocal()) {
+            $caller = data_get(debug_backtrace(), '1.function');
+            $date = Date::now()->format('YmdHis');
+
+            file_put_contents(
+                base_path("tests/fixtures/simplekyc-api-{$caller}-{$date}.json"),
+                json_encode($this->json(), JSON_PRETTY_PRINT | JSON_HEX_APOS | JSON_HEX_AMP)
+            );
+        }
+
+        return $this;
     }
 
     protected function init(): void

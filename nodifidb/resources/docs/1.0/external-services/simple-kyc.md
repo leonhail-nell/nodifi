@@ -433,6 +433,10 @@ hasClientError(): bool
 
 Store a snapshot of the last completed request as fixture data for further analysis or testing.
 
+<larecipe-card type="info">
+    This method is only available as part of the `SimpleKycClient` and will only record JSON data in the `local` application environment.
+</larecipe-card>
+
 ```php
 // Signature
 snapshot(): self
