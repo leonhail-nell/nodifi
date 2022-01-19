@@ -79,12 +79,12 @@ interface Client
     public function updateApplication(Application $application);
 
     /**
-     * Return the full response from the last request.
+     * Return the full response from the previous request.
      */
     public function response(): ?ZttpResponse;
 
     /**
-     * Return the JSON payload from the last recorded response.
+     * Return the JSON payload from the previous request.
      */
     public function json(): array;
 
@@ -94,7 +94,7 @@ interface Client
     public function errors(): MessageBag;
 
     /**
-     * Return the status code from the last recorded response.
+     * Return the status code from the previous request.
      */
     public function status(): int;
 
@@ -104,12 +104,12 @@ interface Client
     public function isOk(): bool;
 
     /**
-     * Determine if the last recorded request resulted in a not found error.
+     * Determine if the previous request resulted in a not found error.
      */
     public function notFound(): bool;
 
     /**
-     * Determine if the last recorded request had a client error.
+     * Determine if the previous request resulted in a client error.
      */
     public function hasClientError(): bool;
 
