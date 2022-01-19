@@ -13,6 +13,7 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
+use BadMethodCallException;
 use DateTime;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Contracts\Support\MessageBag;
@@ -92,8 +93,12 @@ class FakeSimpleKycClient implements Client
         );
     }
 
+    /**
+     * @throws \BadMethodCallException
+     */
     public function updateApplication(Application $application)
     {
+        throw new BadMethodCallException('`updateApplication` is not implemented');
     }
 
     public function response(): ?ZttpResponse

@@ -14,6 +14,7 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
+use BadMethodCallException;
 use DateTime;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -172,8 +173,12 @@ class SimpleKycClient implements Client
         );
     }
 
+    /**
+     * @throws \BadMethodCallException
+     */
     public function updateApplication(Application $application)
     {
+        throw new BadMethodCallException('`updateApplication` is not implemented');
     }
 
     /**
