@@ -6,19 +6,28 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 class SummaryInformation extends DataTransferObject
 {
-    public string $CourtActionsCount;
+    public int $CourtActionsCount;
 
-    public string $EnquiriesCount;
+    public int $EnquiriesCount;
 
-    public string $CollectionsCount;
+    public int $CollectionsCount;
 
-    public string $DirectorsCount;
+    public int $DirectorsCount;
 
-    public string $DefaultsCount;
+    public int $DefaultsCount;
 
-    public string $DirectorCourtActionCount;
+    public int $DirectorCourtActionCount;
 
-    public string $DirectorFailedBusinessesCount;
+    public int $DirectorFailedBusinessesCount;
 
-    public string $TradeReferencesCount;
+    public int $TradeReferencesCount;
+
+    public function __construct(array $parameters)
+    {
+        foreach ($parameters as $key => $value) {
+            $parameters[$key] = (int) $value;
+        }
+
+        parent::__construct($parameters);
+    }
 }
