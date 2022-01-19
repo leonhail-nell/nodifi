@@ -52,16 +52,16 @@ class Personal extends BaseApi
         $lenderSubs = $this->application->lenderSubs;
         $lenderSub = $lenderSubs->where('name', self::LENDER_NAME)->first();
 
-        if (is_null($lenderSub)) {
-            $response = $this->postSubmitApp();
+        // if (is_null($lenderSub)) {
+        $response = $this->postSubmitApp();
 
-            $lenderSub = new LenderSub;
-            $lenderSub->application()->associate($this->application);
-            $lenderSub->application;
-            $lenderSub->external_reference = $response['data']['pcr_id'] ?? null;
-            $lenderSub->name = self::LENDER_NAME;
-            $lenderSub->save();
-        }
+        $lenderSub = new LenderSub;
+        $lenderSub->application()->associate($this->application);
+        $lenderSub->application;
+        $lenderSub->external_reference = $response['data']['pcr_id'] ?? null;
+        $lenderSub->name = self::LENDER_NAME;
+        $lenderSub->save();
+        // }
     }
 
     protected function postSubmitApp()
@@ -77,13 +77,12 @@ class Personal extends BaseApi
             abort('400', $response['message']);
         } else {
             $response = json_decode($response, true);
-            if (isset($response['message'])){
+            if (isset($response['message'])) {
                 abort('400', $response['message']);
             } else {
                 return $response;
             }
         }
-
     }
 
     protected function postAccessSeeker()
