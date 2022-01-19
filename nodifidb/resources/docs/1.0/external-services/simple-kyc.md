@@ -19,6 +19,14 @@
     - [getApplicationTreeServices](#method-getApplicationTreeServices)
     - [getApplicationTreeService](#method-getApplicationTreeService)
     - [updateApplication](#method-updateApplication)
+- [Supporting methods](#supporting-methods)
+    - [response](#supporting-method-response)
+    - [json](#supporting-method-json)
+    - [errors](#supporting-method-errors)
+    - [status](#supporting-method-status)
+    - [isOk](#supporting-method-isOk)
+    - [notFound](#supporting-method-notFound)
+    - [hasClientError](#supporting-method-hasClientError)
 - [Sample data](#sample-data)
 - [Sample responses](#sample-responses)
 
@@ -345,6 +353,97 @@ if ($response->response === true) {
 ```php
 // Signature
 updateApplication(Application $application);
+```
+
+<a name="supporting-methods">
+## Supporting methods
+
+<a name="supporting-method-response" />
+### `response`
+
+Return the full response object from the previous request.
+
+```php
+// Signature
+response(): ?ZttpResponse
+```
+
+<a name="supporting-method-json" />
+### `json`
+
+Return the JSON payload from the previous request.
+
+```php
+// Signature
+json(): array
+```
+
+<a name="supporting-method-errors" />
+### `errors`
+
+When a `ValidationException` was thrown, this method will return a `MessageBag` instance for the erroneous data.
+
+```php
+// Signature
+errors(): MessageBag
+```
+
+<a name="supporting-method-status" />
+### `status`
+
+Return the HTTP status code from the previous request.
+
+```php
+// Signature
+status(): int
+```
+
+<a name="supporting-method-isOk" />
+### `isOk`
+
+Determine if the previous request was successful.
+
+```php
+// Signature
+isOk(): bool
+```
+
+<a name="supporting-method-notFound" />
+### `notFound`
+
+Determine if the previous request resulted in a not found error.
+
+```php
+// Signature
+notFound(): bool
+```
+
+<a name="supporting-method-hasClientError" />
+### `hasClientError`
+
+Determine if the previous request resulted in a client error.
+
+```php
+// Signature
+hasClientError(): bool
+```
+
+<a name="supporting-method-snapshot" />
+### `snapshot`
+
+Store a snapshot of the last completed request as fixture data for further analysis or testing.
+
+```php
+// Signature
+snapshot(): self
+
+// Example
+$response = $client->getApplication(
+    Application::forId('8200-2396-7882-4078')
+);
+
+// Saves to tests/fixtures/simplekyc-api-<callee>-<YmdHis>.json
+$client->snapshot();
 ```
 
 <a name="sample-data" />
