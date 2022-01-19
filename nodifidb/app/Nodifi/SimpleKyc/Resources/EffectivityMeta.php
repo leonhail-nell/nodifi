@@ -3,6 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use Carbon\CarbonInterface;
 use DateTime;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
@@ -20,9 +21,9 @@ class EffectivityMeta extends DataTransferObject
 
     public string $value;
 
-    public DateTime $effectiveFrom;
+    public CarbonInterface $effectiveFrom;
 
-    public ?DateTime $effectiveTo;
+    public ?CarbonInterface $effectiveTo;
 
     public function __construct(array $parameters)
     {
