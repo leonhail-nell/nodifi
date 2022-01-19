@@ -2,6 +2,7 @@
 
 - [Vendor documentation](#vendor-documentation)
 - [Client SDK](#client-sdk)
+    - [Configuration](#client-configuration)
 - [Authentication](#authentication)
     - [Refreshing tokens](#refreshing-tokens)
 - [Application resource](#application-resource)
@@ -43,6 +44,19 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use Illuminate\Support\Facades\App;
 
 $client = App::make(Client::class);
+```
+
+<a name="client-configuration" />
+### Configuration
+
+Configuration of the API client is via variables defined in the `.env` file.
+
+```ini
+# SimpleKYC credentials
+SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY=
+SIMPLEKYC_API_BASE_URL=https://sandbox-aus-api.simplekyc.com
+SIMPLEKYC_API_USERNAME=
+SIMPLEKYC_API_PASSWORD=
 ```
 
 <a name="authentication" />
