@@ -66,8 +66,11 @@ class FakeSimpleKycClient implements Client
         );
     }
 
-    public function getApplicationReport(Application $application, string $hash, ?ApplicationReportType $type = null): GetApplicationReportResponse
-    {
+    public function getApplicationReport(
+        Application $application,
+        string $hash,
+        ?ApplicationReportType $type = null
+    ): GetApplicationReportResponse {
         return new GetApplicationReportResponse(
             $this->respond('simplekyc-api-response-getApplicationReport')->json()
         );
@@ -80,8 +83,10 @@ class FakeSimpleKycClient implements Client
         );
     }
 
-    public function getApplicationTreeService(Application $application, string $service): GetApplicationTreeServiceResponse
-    {
+    public function getApplicationTreeService(
+        Application $application,
+        string $service
+    ): GetApplicationTreeServiceResponse {
         return new GetApplicationTreeServiceResponse(
             $this->respond('simplekyc-api-response-getApplicationTreeService-ubos')->json()
         );

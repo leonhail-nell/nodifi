@@ -61,7 +61,11 @@ interface Client
      *
      * The $hash parameter is obtained from the response of a getApplicationReports request.
      */
-    public function getApplicationReport(Application $application, string $hash, ?ApplicationReportType $type = null): GetApplicationReportResponse;
+    public function getApplicationReport(
+        Application $application,
+        string $hash,
+        ?ApplicationReportType $type = null
+    ): GetApplicationReportResponse;
 
     /**
      * List all of the services associated with the given application.
@@ -71,7 +75,10 @@ interface Client
     /**
      * Fetch the data tree for a service service returned from a getApplicationTreeServices request.
      */
-    public function getApplicationTreeService(Application $application, string $service): GetApplicationTreeServiceResponse;
+    public function getApplicationTreeService(
+        Application $application,
+        string $service
+    ): GetApplicationTreeServiceResponse;
 
     /**
      * Update an existing application.

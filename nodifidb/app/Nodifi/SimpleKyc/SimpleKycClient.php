@@ -137,8 +137,11 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getApplicationReport(Application $application, string $hash, ?ApplicationReportType $type = null): GetApplicationReportResponse
-    {
+    public function getApplicationReport(
+        Application $application,
+        string $hash,
+        ?ApplicationReportType $type = null
+    ): GetApplicationReportResponse {
         return new GetApplicationReportResponse(
             $this->post('/get-report/get-report', [
                 'applicationId' => $application->applicationId,
@@ -157,8 +160,10 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getApplicationTreeService(Application $application, string $service): GetApplicationTreeServiceResponse
-    {
+    public function getApplicationTreeService(
+        Application $application,
+        string $service
+    ): GetApplicationTreeServiceResponse {
         return new GetApplicationTreeServiceResponse(
             $this->post('/get-tree-item/get-tree-item', [
                 'id' => $application->applicationId,
