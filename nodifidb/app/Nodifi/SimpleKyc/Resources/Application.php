@@ -16,6 +16,9 @@ class Application extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
+    /**
+     * This option is used only when the object is instantiated from an API response.
+     */
     public ?int $id;
 
     public ?string $applicationId;
