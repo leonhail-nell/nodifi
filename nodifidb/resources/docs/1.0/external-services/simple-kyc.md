@@ -19,6 +19,7 @@
     - [getApplicationTreeServices](#method-getApplicationTreeServices)
     - [getApplicationTreeService](#method-getApplicationTreeService)
     - [updateApplication](#method-updateApplication)
+- [Sample data](#sample-data)
 - [Sample responses](#sample-responses)
 
 Simple KYC (SKYC) is a data provider that aggregates multiple sources to allow simplified and consolidated client onboarding.
@@ -344,6 +345,17 @@ if ($response->response === true) {
 // Signature
 updateApplication(Application $application);
 ```
+
+<a name="sample-data" />
+## Sample data
+
+During development, and using the sandbox API, you will only be able to create applications and fetch data for companies in SKYC's [test data](https://developer.simplekyc.com/documentation/kyc-onboard/test-data) list.<br><br>
+
+The entities in the test data list are cached, so no ASIC lookup fee is associated with these calls.<br><br>
+
+These entities are used for all integration testing in order to provide "real" data, without incurring charges.<br><br>
+
+You may also lookup non-incorporated entities with the ABR as there are no costs incurred for this.
 
 <a name="sample-responses" />
 ## Sample responses
