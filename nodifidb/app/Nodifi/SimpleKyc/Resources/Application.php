@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\SimpleKyc\Resources;
 
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use DateTime;
-use Illuminate\Support\Facades\Date;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 /**
@@ -14,6 +14,8 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
  */
 class Application extends FlexibleDataTransferObject
 {
+    use ParsesDates;
+
     public ?int $id;
 
     public ?string $applicationId;
@@ -44,9 +46,7 @@ class Application extends FlexibleDataTransferObject
             $parameters['referenceId'] = $this->referenceId();
         }
 
-        if (isset($parameters['createdAt']) && ! $parameters['createdAt'] instanceof DateTime) {
-            $parameters['createdAt'] = Date::parse($parameters['createdAt']);
-        }
+        $parameters['createdAt'] = $this->parseDate(data_get($parameters, 'createdAt'));
 
         parent::__construct($parameters);
     }

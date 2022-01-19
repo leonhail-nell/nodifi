@@ -2,25 +2,27 @@
 
 namespace App\Nodifi\SimpleKyc\Resources;
 
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use DateTime;
-use Illuminate\Support\Carbon;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class OperationalStatus extends DataTransferObject
 {
+    use ParsesDates;
+
     public const COMPLETE = 'complete';
 
     public string $item;
 
     public string $status;
 
-    public DateTime $dateTime;
+    public ?DateTime $dateTime;
 
-    public function __construct(array $params)
+    public function __construct(array $parameters)
     {
-        return parent::__construct(array_merge($params, [
-            'dateTime' => Carbon::parse(data_get($params, 'dateTime')),
-        ]));
+        $parameters['dateTime'] = $this->parseDate(data_get($parameters, 'dateTime'));
+
+        parent::__construct($parameters);
     }
 
     public function isComplete(): bool
