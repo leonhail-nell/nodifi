@@ -19,49 +19,57 @@ use Zttp\ZttpResponse;
 interface Client
 {
     /**
-     * Create a new application, returning the application ID for subsequent requests.
+     * Create a new application within the SKYC platform.
+     *
+     * You must provide either the abn or acn parameter, or use one of
+     * either of the forBusiness or forCompany static constructors.
      */
     public function createApplication(Application $application): Application;
 
     /**
-     * Get all applications created between two dates.
+     * Find all applications that were created between the given dates.
      *
-     * If $createdTo is omitted, the $createdFrom value will be used.
+     * When the $createdTo argument is omitted, the $createdFrom value will be used.
      */
     public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse;
 
     /**
-     * Get the status of an existing application.
+     * Check on the lookup status before proceeding with additional processing.
+     *
+     * As SKYC aggregates data from multiple third party sources, additional
+     * information will not be immediately available for extra processing.
      */
     public function getApplicationStatus(Application $application): GetApplicationStatusResponse;
 
     /**
-     * Get a specific application (get-full-tree).
+     * Fetch the data for a specific application from a createApplication request.
      */
     public function getApplication(Application $application): GetApplicationResponse;
 
     /**
-     * Get a specific application (get-data).
+     * Fetch a more comprehensive dataset for a specific application from a createApplication request.
      */
     public function getApplicationData(Application $application): GetApplicationDataResponse;
 
     /**
-     * Get all available reports for the given application.
+     * Fetch all reports available for the given application.
      */
     public function getApplicationReports(Application $application): GetApplicationReportsResponse;
 
     /**
-     * Get a specific application report.
+     * Fetch the specific report for the given application.
+     *
+     * The $hash parameter is obtained from the response of a getApplicationReports request.
      */
     public function getApplicationReport(Application $application, string $hash, ?ApplicationReportType $type = null): GetApplicationReportResponse;
 
     /**
-     * Get all services available for a given application.
+     * List all of the services associated with the given application.
      */
     public function getApplicationTreeServices(Application $application): GetApplicationTreeServicesResponse;
 
     /**
-     * Get a specific service from the application data tree.
+     * Fetch the data tree for a service service returned from a getApplicationTreeServices request.
      */
     public function getApplicationTreeService(Application $application, string $service): GetApplicationTreeServiceResponse;
 

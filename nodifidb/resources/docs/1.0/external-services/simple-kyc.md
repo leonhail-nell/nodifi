@@ -168,7 +168,7 @@ if ($response->response) {
 <a name="method-getApplicationStatus" />
 ### `getApplicationStatus`
 
-As the SKYC API aggregates data from multiple data providers, the results will not be available right away in all situations.<br>
+As SKYC aggregates data from multiple third party sources, additional information will not be immediately available for extra processing.<br>
 
 ```php
 // Signature
@@ -197,12 +197,13 @@ You can check the application completion status using the `applicationComplete` 
 <a name="method-getApplication" />
 ### `getApplication`
 
-Fetch the data for a specific `applicationId` from a `createApplication` request.
+Fetch the data for a specific application created from a `createApplication` request.
 
 ```php
 // Signature
 getApplication(Application $application): GetApplicationResponse
 
+// Example
 $response = $client->getApplication(
     Application::forId('3929-1272-4948-3539');
 );
@@ -239,7 +240,7 @@ if ($response->response === true) {
 <a name="method-getApplicationReports" />
 ### `getApplicationReports`
 
-Fetch all reports available for the given `applicationId`.
+Fetch all reports available for the given application.
 
 ```php
 // Signature
