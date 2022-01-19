@@ -4,7 +4,21 @@
 - [Client SDK](#client-sdk)
 - [Authentication](#authentication)
     - [Refreshing tokens](#refreshing-tokens)
-- [Available methods](#available-methods)
+- [Application resource](#application-resource)
+    - [Class constructor](#class-constructor)
+    - [Named constructors](#named-constructors)
+- [Client methods](#available-methods)
+    - [createApplication](#method-createApplication)
+    - [getApplications](#method-getApplications)
+    - [getApplicationStatus](#method-getApplicationStatus)
+    - [getApplication](#method-getApplication)
+    - [getApplicationData](#method-getApplicationData)
+    - [getApplicationReports](#method-getApplicationReports)
+    - [getApplicationReport](#method-getApplicationReport)
+    - [getApplicationTreeServices](#method-getApplicationTreeServices)
+    - [getApplicationTreeService](#method-getApplicationTreeService)
+    - [updateApplication](#method-updateApplication)
+- [Sample responses](#sample-responses)
 
 Simple KYC (SKYC) is a data provider that aggregates multiple sources to allow simplified and consolidated client onboarding.
 
@@ -14,7 +28,7 @@ Simple KYC (SKYC) is a data provider that aggregates multiple sources to allow s
 
 ## Vendor documentation
 
-Documentation for the API is provided, though is incomplete and in some places incorrect. To minimise disruption of working with the data, a client SDK has been developed in order to allow rapid development of the integration with the Nodifi platform.
+Documentation for the API is provided, though is incomplete and in some places incorrect. To minimise disruption of working with the data, a client SDK has been developed in order to allow rapid development of the integration with the Nodifi platform.<br><br>
 
 This handles the request/response lifecycle with the SKYC and returns all the available information in structured Data Transfer Objects (DTOs).
 
@@ -33,43 +47,280 @@ $client = App::make(Client::class);
 
 Authentication to the SKYC API is handled in two parts:
 
-1. A `Ocp-Apim-Subscription-Key` header
-r. A short-lived token passed using the `Authorization: Bearer <token>` header
+1. An `Ocp-Apim-Subscription-Key` header
+1. A short-lived token passed using the `Authorization: Bearer <token>` header
 
-As the token is short-lived (12 hours), the token itself is stored in a cache key denoted by `SimpleKycClient::TOKEN_CACHE_KEY`.
+As the token is short-lived (12 hours), the token itself is stored in a cache key denoted by `SimpleKycClient::TOKEN_CACHE_KEY`.<br><br>
 
-It is not necessary to login or directly reference this key, but the life cycle is as follows:
+It is not necessary to login or directly reference this key, but the life cycle is as follows:<br><br>
 
-Whenever the client is resolved from the container, it will initialise itself and perform a login process to establish a valid token. This token is then cached for a period of 11 hours, to avoid situations where an overlap in times leaves us with an invalid token.
+Whenever the client is resolved from the container, it will initialise itself and perform a login process to establish a valid token. This token is then cached for a period of 11 hours, to avoid situations where an overlap in times leaves us with an invalid token.<br><br>
 
 In the event that a valid token does not exist in the cache and cannot be retrieved from the SKYC API, a `SimpleKycClientException` will be thrown.
 
 ### Refreshing tokens
 
-Should a request be made to the SKYC API that returns an unauthorised response, the `SimpleKycClient` will attempt to refresh the token one time, then retry the request.
+Should a request be made to the SKYC API that returns an unauthorised response, the `SimpleKycClient` will attempt to refresh the token one time, then retry the request.<br><br>
 
 If this process fails, a `SimpleKycClientException` will be thrown.
+
+## Application resource
+
+The `App\Nodifi\SimpleKyc\Resources\Application` DTO is used to encapsulate the unique application ID when making requests to the SKYC API, as well as creating new application requests.
+
+This is the only resource you will typically need to initialise yourself, via a number of different methods.
+
+### Class constructor
+
+If you need specific control over the parameters being passed to the DTO, you may use normal class constructor behaviour, passing a key/value array as the only argument.
+
+```php
+use App\Nodifi\SimpleKyc\Resources\Application;
+
+$application = new Application([
+    'applicationId' => '1111-2222-3333-4444',
+    'referenceId' => 'PositiveLendingSolutions-Nodifi-a1b2c3d4',
+    'abn' => '12345678901',
+    'acn' => '123456789',
+]);
+```
+
+When a key is omitted from the constructor parameters, it will be stripped and a default value of `null` assigned.
+
+### Named constructors
+
+The `Application` resource includes a number of named constructors to shortcut instantiation of the object for specific use cases.
+
+* `forId` - when instantiating a resource to lookup an existing application in the SKYC API
+* `forBusiness` - when instantiating a resource for an ABN.
+* `forCompany` - when instantiating a resource for an ACN
 
 ## Available methods
 
 ### `createApplication`
 
+Create a new application within the SKYC platform. You must provide _either_ the `abn` or `acn` parameter, or use one of either the `forBusiness` or `forCompany` static constructors.<br>
+
+```php
+// Signature
+createApplication(Application $application): Application
+
+// Example
+$application = $client->createApplication(
+    Application::forBusiness('12142682513')
+);
+
+if ($application->applicationId) {
+    // Application was successfully created
+}
+```
+<br>
+
+A `referenceId` value is required, however, a unique string of the format `PositiveLendingSolutions-Nodifi-<unique_id>` will be generated if none is specified.<br><br>
+
+An `Application` resource will be returned n successful creation, which will have the `applicationId` parameter set. This value should be used for subsequent operations on that application.
+
 ### `getApplications`
 
-### `getApplication`
+Find all applications that were created between the given dates. When the `$createdTo` argument is omitted, the `$createdFrom` value will be used.
 
-### `getApplicationData`
+```php
+// Signature
+getApplications(
+    DateTime $createdFrom, 
+    ?DateTime $createdTo = null
+): GetApplicationsResponse
 
-### `getAllApplicationReports`
+// Example
+$response = $client->getApplications(now());
 
-### `getApplicationReport`
+if ($response->response) {
+    /** @var \App\Nodifi\SimpleKyc\Resources\Application[] */
+    $response->applications
+}
+```
 
 ### `getApplicationStatus`
 
-### `getApplicationTreeServices`
+As the SKYC API aggregates data from multiple data providers, the results will not be available right away in all situations.<br>
+
+```php
+// Signature
+getApplicationStatus(Application $application): GetApplicationStatusResponse
+
+// Example
+$response = $client->getApplicationStatus(
+    Application::forId('8200-2396-7882-4078')
+);
+
+if ($response->overallComplete()) {
+    /** @var \App\Nodifi\SimpleKyc\Resources\OperationalStatus[] */
+    $response->operationalStatus
+}
+```
+<br>
+
+Sending a request with `getApplicationStatus` allows you to check on the lookup status before proceeding with additional processing.<br><br>
+
+You can check the application completion status using the `applicationComplete` method, as well as checking the overall completion status using the `overallComplete` method on the `GetApplicationStatusResponse` object.
+
+<larecipe-card type="info">
+    In future, we anticipate having the ability to provide SKYC with a callback URL, and they will send an update when the application processing is complete.
+</larecipe-card>
+
+### `getApplication`
+
+Fetch the data for a specific `applicationId` from a `createApplication` request.
+
+```php
+// Signature
+getApplication(Application $application): GetApplicationResponse
+
+$response = $client->getApplication(
+    Application::forId('3929-1272-4948-3539');
+);
+
+if ($response->response === true) {
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Data */
+    $response->data
+}
+```
+
+### `getApplicationData`
+
+Similarly to [`getApplication`](#method-getApplication), fetch the data for a specific `applicationId` from a `createApplication` request.<br><br>
+
+This method provides a much more comprehensive data output than that provided by `getApplication`.
+
+```php
+// Signature
+getApplicationData(Application $application): GetApplicationDataResponse
+
+// Example
+$response = App::make(Client::class)
+    ->getApplicationData(
+        Application::forId('3929-1272-4948-3539')
+    );
+
+if ($response->response === true) {
+    /** @var \App\Nodifi\Simple\Resources\Response\GetApplicationData\Data */
+    $response->data
+}
+```
+
+### `getApplicationReports`
+
+Fetch all reports available for the given `applicationId`.
+
+```php
+// Signature
+getApplicationReports(Application $application): GetAllApplicationReportsResponse
+
+// Example
+$response = App::make(Client::class)
+    ->getApplicationReports(
+        Application::forId('8200-2396-7882-4078')
+    );
+
+if ($response->response === true) {
+    /** @var \App\Nodifi\SimpleKyc\Resources\Report[] */
+    $response->reports
+}
+```
+<br>
+
+The `Report` resource provides the report `name`, `hash` (for use with the [`getApplicationReport`](#method-getApplicationReport) method), `documentType`, and `url`.<br><br>
+
+Note that the `url` value is a <em>signed URL</em> and will expire so should be considered invalid if not used immediately.
+
+### `getApplicationReport`
+
+Fetch a specific report for the given application.<br><br>
+
+The `$hash` parameter is obtained from running [`getApplicationReports`](#method-getApplicationReports).<br><br>
+
+The `$type` parameter will default to `ApplicationReportType::url()` when not specified.
+
+```php
+// Signature
+getApplicationReport(
+    Application $application,
+    string $hash,
+    ?ApplicationReportType $type = null
+): GetApplicationReportResponse
+
+// Example
+$response = $client->getApplicationReport(
+    $application = Application::forId('3929-1272-4948-3539'),
+    '10293c121e7d627da34c8f4fac82cd9570d6cfc0'
+);
+
+if ($response->response === true) {
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReport\Data */
+    @response->data
+}
+```
 
 ### `getApplicationTreeServices`
+
+List all of the services associated with the given application.<br><br>
+
+The values from the response's `$services` property can be used for a subsequent [`getApplicationTreeService`](#method-getApplicationTreeService) request.
+
+```php
+// Signature
+getApplicationTreeServices(Application $application): GetApplicationTreeServicesResponse
+
+// Example
+$response = $client->getApplicationTreeServices(
+    Application::forId('3285-4024-4257-4958')
+);
+
+if ($response->response) {
+    /** @var string[] */
+    $response->services
+}
+```
+
+### `getApplicationTreeService`
+
+Fetch the data tree for a specific service returned from a [`getApplicationTreeServices`](#method-getApplicationTreeServices) request.
+
+```php
+// Signature
+getApplicationTreeService(Application $application, string $service): GetApplicationTreeServiceResponse
+
+// Example
+$response = $client->getApplicationTreeService(
+    Application::forId('3285-4024-4257-4958'),
+    'ubos'
+);
+
+if ($response->response === true) {
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeService\Data */
+    $response->data
+}
+```
 
 ### `updateApplication`
 
-Not currently implemented
+<larecipe-card type="info">
+    This method is not currently used or implemented.
+</larecipe-card>
+
+```php
+// Signature
+updateApplication(Application $application);
+```
+
+## Sample responses
+
+Sample responses for each of the [client methods](#available-methods) are included in the `tests/fixtures` folder of the repository as `*.json` files.<br><br>
+
+These sample responses are saved in the format of `simplekyc-api-response-<method>.json` and map to the corresponding client method name.<br><br>
+
+In some scenarious, such as with `getApplication` and `getApplicationData`, there are results sets for specific entities i.e. `simplekyc-api-response-getApplication-credit-data-solutions.json` and `simplekyc-api-response-getApplicationData-illion-nominees.json`.<br><br>
+
+These entity-specific responses allow you to better understand the data structures for different entity types i.e. trust, partnership, etc.<br><br>
+
+With relevant editor integrations (such as VSCode's [Intelephense](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client) plugin), you will be able to get automatic completion of the response objects directly.
