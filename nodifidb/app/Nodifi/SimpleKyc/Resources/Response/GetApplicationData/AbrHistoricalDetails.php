@@ -6,7 +6,7 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 class AbrHistoricalDetails extends DataTransferObject
 {
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\EntityName[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\EffectivityMeta[] */
     public array $entityName;
 
     /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\AbnStatus[] */
@@ -14,15 +14,15 @@ class AbrHistoricalDetails extends DataTransferObject
 
     public string $entityType;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\Gst[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\EffectivityMeta[] */
     public array $gst;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\MainBusinessLocation[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\EffectivityMeta[] */
     public array $mainBusinessLocation;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\BusinessName[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\EffectivityMeta[] */
     public array $businessName;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\TradingName[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\EffectivityMeta[] */
     public array $tradingName;
 }

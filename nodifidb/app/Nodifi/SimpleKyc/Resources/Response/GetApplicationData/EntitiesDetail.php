@@ -15,10 +15,10 @@ class EntitiesDetail extends DataTransferObject
 
     public $formerNames;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\BusinessNames[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\EffectivityMeta[] */
     public array $businessNames;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\TradingNames[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\EffectivityMeta[] */
     public array $tradingNames;
 
     public AbrHistoricalDetails $abrHistoricalDetails;
