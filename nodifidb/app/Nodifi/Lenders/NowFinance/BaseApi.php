@@ -108,7 +108,7 @@ abstract class BaseApi
             $response = $client->request('POST', $this->url, $this->request);
             $response = $response->getBody()->getContents();
         } catch (\Exception $exception) {
-            if (config('app.env') == 'production') {
+            if (config('app.env') == 'production' && $endpoint != 'getCustomerRate') {
                 $data = [
                     'application' => $this->application,
                     'api-endpoint' => $endpoint,

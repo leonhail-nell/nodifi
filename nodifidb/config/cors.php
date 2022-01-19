@@ -21,6 +21,8 @@ if (env('APP_ENV') != 'production') {
         '*.2nodifi.cloud',
         '*.3nodifi.cloud',
         '*.1nodificloud.com',
+        '*.2nodificloud.com',
+        '*.3nodificloud.com',
         '*.dev-nodifi.com.au',
     ]);
 }
