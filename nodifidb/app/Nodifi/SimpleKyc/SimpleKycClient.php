@@ -3,6 +3,7 @@
 namespace App\Nodifi\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
+use App\Nodifi\SimpleKyc\Enum\ApplicationReportType;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
@@ -138,13 +139,17 @@ class SimpleKycClient implements Client
         );
     }
 
-    public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse
+    public function getApplicationReport(Application $application, string $hash, ?ApplicationReportType $type = null): GetApplicationReportResponse
     {
+        if (is_null($type)) {
+            $type = ApplicationReportType::url();
+        }
+
         return new GetApplicationReportResponse(
             $this->post('/get-report/get-report', [
                 'applicationId' => $application->applicationId,
                 'hash' => $hash,
-                'type' => $type,
+                'type' => $type->value,
             ])->json()
         );
     }

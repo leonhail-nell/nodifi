@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\SimpleKyc\Contracts;
 
+use App\Nodifi\SimpleKyc\Enum\ApplicationReportType;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
@@ -52,7 +53,7 @@ interface Client
     /**
      * Get a specific application report.
      */
-    public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse;
+    public function getApplicationReport(Application $application, string $hash, ?ApplicationReportType $type = null): GetApplicationReportResponse;
 
     /**
      * Get all services available for a given application.

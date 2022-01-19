@@ -3,6 +3,7 @@
 namespace App\Nodifi\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
+use App\Nodifi\SimpleKyc\Enum\ApplicationReportType;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
@@ -65,7 +66,7 @@ class FakeSimpleKycClient implements Client
         );
     }
 
-    public function getApplicationReport(Application $application, string $hash, string $type): GetApplicationReportResponse
+    public function getApplicationReport(Application $application, string $hash, ?ApplicationReportType $type = null): GetApplicationReportResponse
     {
         return new GetApplicationReportResponse(
             $this->respond('simplekyc-api-response-getApplicationReport')->json()

@@ -23,6 +23,7 @@
         "lcobucci/jwt": "3.3.3",
         "socialiteproviders/okta": "^4.1",
         "spatie/data-transfer-object": "^2.8",
+        "spatie/enum": "^3.11",
         "stancl/tenancy": "^2.3",
         "symfony/process": "^4.4",
         "webpatser/laravel-uuid": "^3.0",

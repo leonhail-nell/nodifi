@@ -3,6 +3,7 @@
 namespace Tests\Unit\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Contracts\Client;
+use App\Nodifi\SimpleKyc\Enum\ApplicationReportType;
 use App\Nodifi\SimpleKyc\FakeSimpleKycClient;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationReportResponse;
@@ -31,7 +32,7 @@ class GetApplicationReportTest extends TestCase
         $response = $this->client->getApplicationReport(
             $application = Application::forId('8200-2396-7882-4078'),
             '22c6201c95171783fab988d70c74a96973362488',
-            'url'
+            ApplicationReportType::url()
         );
 
         $this->assertInstanceOf(GetApplicationReportResponse::class, $response);
