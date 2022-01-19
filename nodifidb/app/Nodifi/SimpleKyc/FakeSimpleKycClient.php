@@ -56,7 +56,7 @@ class FakeSimpleKycClient implements Client
     public function getApplicationData(Application $application): GetApplicationDataResponse
     {
         return new GetApplicationDataResponse(
-            $this->respond('simplekyc-api-response-getApplicationData')->json()
+            $this->respond('simplekyc-api-response-getApplicationData-a-fine-balance')->json()
         );
     }
 
