@@ -6,5 +6,5 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 class Attributes extends DataTransferObject
 {
-	public string $source;
+    public string $source;
 }
