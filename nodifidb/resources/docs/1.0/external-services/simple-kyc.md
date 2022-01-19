@@ -7,7 +7,7 @@
 - [Application resource](#application-resource)
     - [Class constructor](#class-constructor)
     - [Named constructors](#named-constructors)
-- [Client methods](#available-methods)
+- [Client methods](#client-methods)
     - [createApplication](#method-createApplication)
     - [getApplications](#method-getApplications)
     - [getApplicationStatus](#method-getApplicationStatus)
@@ -26,12 +26,14 @@ Simple KYC (SKYC) is a data provider that aggregates multiple sources to allow s
 - [SKYC Developer portal](https://developer.simplekyc.com/landing)
 - [API integration development](https://app.clickup.com/t/1ufxbfp)
 
+<a name="vendor-documentation" />
 ## Vendor documentation
 
 Documentation for the API is provided, though is incomplete and in some places incorrect. To minimise disruption of working with the data, a client SDK has been developed in order to allow rapid development of the integration with the Nodifi platform.<br><br>
 
 This handles the request/response lifecycle with the SKYC and returns all the available information in structured Data Transfer Objects (DTOs).
 
+<a name="client-sdk" />
 ## Client SDK
 
 The client SDK is bound to Laravel's service container as a singleton and may be resolved when interactions with the API are required.
@@ -43,6 +45,7 @@ use Illuminate\Support\Facades\App;
 $client = App::make(Client::class);
 ```
 
+<a name="authentication" />
 ## Authentication
 
 Authentication to the SKYC API is handled in two parts:
@@ -58,18 +61,21 @@ Whenever the client is resolved from the container, it will initialise itself an
 
 In the event that a valid token does not exist in the cache and cannot be retrieved from the SKYC API, a `SimpleKycClientException` will be thrown.
 
+<a name="refreshing-tokens" />
 ### Refreshing tokens
 
 Should a request be made to the SKYC API that returns an unauthorised response, the `SimpleKycClient` will attempt to refresh the token one time, then retry the request.<br><br>
 
 If this process fails, a `SimpleKycClientException` will be thrown.
 
+<a name="application-resource" />
 ## Application resource
 
 The `App\Nodifi\SimpleKyc\Resources\Application` DTO is used to encapsulate the unique application ID when making requests to the SKYC API, as well as creating new application requests.
 
 This is the only resource you will typically need to initialise yourself, via a number of different methods.
 
+<a name="class-constructor" />
 ### Class constructor
 
 If you need specific control over the parameters being passed to the DTO, you may use normal class constructor behaviour, passing a key/value array as the only argument.
@@ -87,6 +93,7 @@ $application = new Application([
 
 When a key is omitted from the constructor parameters, it will be stripped and a default value of `null` assigned.
 
+<a name="named-constructors" />
 ### Named constructors
 
 The `Application` resource includes a number of named constructors to shortcut instantiation of the object for specific use cases.
@@ -95,8 +102,10 @@ The `Application` resource includes a number of named constructors to shortcut i
 * `forBusiness` - when instantiating a resource for an ABN.
 * `forCompany` - when instantiating a resource for an ACN
 
-## Available methods
+<a name="client-methods" />
+## Client methods
 
+<a name="method-createApplication" />
 ### `createApplication`
 
 Create a new application within the SKYC platform. You must provide _either_ the `abn` or `acn` parameter, or use one of either the `forBusiness` or `forCompany` static constructors.<br>
@@ -120,6 +129,7 @@ A `referenceId` value is required, however, a unique string of the format `Posit
 
 An `Application` resource will be returned n successful creation, which will have the `applicationId` parameter set. This value should be used for subsequent operations on that application.
 
+<a name="method-getApplications" />
 ### `getApplications`
 
 Find all applications that were created between the given dates. When the `$createdTo` argument is omitted, the `$createdFrom` value will be used.
@@ -140,6 +150,7 @@ if ($response->response) {
 }
 ```
 
+<a name="method-getApplicationStatus" />
 ### `getApplicationStatus`
 
 As the SKYC API aggregates data from multiple data providers, the results will not be available right away in all situations.<br>
@@ -168,6 +179,7 @@ You can check the application completion status using the `applicationComplete` 
     In future, we anticipate having the ability to provide SKYC with a callback URL, and they will send an update when the application processing is complete.
 </larecipe-card>
 
+<a name="method-getApplication" />
 ### `getApplication`
 
 Fetch the data for a specific `applicationId` from a `createApplication` request.
@@ -186,6 +198,7 @@ if ($response->response === true) {
 }
 ```
 
+<a name="method-getApplicationData" />
 ### `getApplicationData`
 
 Similarly to [`getApplication`](#method-getApplication), fetch the data for a specific `applicationId` from a `createApplication` request.<br><br>
@@ -208,6 +221,7 @@ if ($response->response === true) {
 }
 ```
 
+<a name="method-getApplicationReports" />
 ### `getApplicationReports`
 
 Fetch all reports available for the given `applicationId`.
@@ -233,6 +247,7 @@ The `Report` resource provides the report `name`, `hash` (for use with the [`get
 
 Note that the `url` value is a <em>signed URL</em> and will expire so should be considered invalid if not used immediately.
 
+<a name="method-getApplicationReport" />
 ### `getApplicationReport`
 
 Fetch a specific report for the given application.<br><br>
@@ -261,6 +276,7 @@ if ($response->response === true) {
 }
 ```
 
+<a name="method-getApplicationTreeServices" />
 ### `getApplicationTreeServices`
 
 List all of the services associated with the given application.<br><br>
@@ -282,6 +298,7 @@ if ($response->response) {
 }
 ```
 
+<a name="method-getApplicationTreeService" />
 ### `getApplicationTreeService`
 
 Fetch the data tree for a specific service returned from a [`getApplicationTreeServices`](#method-getApplicationTreeServices) request.
@@ -302,6 +319,7 @@ if ($response->response === true) {
 }
 ```
 
+<a name="method-updateApplication" />
 ### `updateApplication`
 
 <larecipe-card type="info">
@@ -313,6 +331,7 @@ if ($response->response === true) {
 updateApplication(Application $application);
 ```
 
+<a name="sample-responses" />
 ## Sample responses
 
 Sample responses for each of the [client methods](#available-methods) are included in the `tests/fixtures` folder of the repository as `*.json` files.<br><br>
