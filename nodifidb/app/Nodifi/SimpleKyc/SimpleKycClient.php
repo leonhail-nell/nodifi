@@ -235,7 +235,7 @@ class SimpleKycClient implements Client
     public function json(): array
     {
         if (! $this->response()) {
-            return json_encode([]);
+            return [];
         }
 
         return $this->response()->json();
