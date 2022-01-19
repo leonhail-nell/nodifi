@@ -184,6 +184,18 @@ class ApiErrorTest extends TestCase
         ), function (SimpleKycClientException $exception) {
             $this->assertSame('Internal Server Error', $exception->getMessage());
             $this->assertSame(500, $exception->getCode());
+
+    /**
+     * @test
+     * @group SimpleKyc-Unit
+     */
+    public function it_handles_errors_with_no_info()
+    {
+        tap(SimpleKycClientException::fromResponse(
+            $this->fixture('simplekyc-api-error-no-info')
+        ), function (SimpleKycClientException $exception) {
+            $this->assertSame('Info not available', $exception->getMessage());
+            $this->assertSame(SimpleKycError::CODE_BAD_REQUEST, $exception->getCode());
         });
     }
 
