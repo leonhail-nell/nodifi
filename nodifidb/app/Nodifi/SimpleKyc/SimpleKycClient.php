@@ -93,14 +93,10 @@ class SimpleKycClient implements Client
 
     public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse
     {
-        if (is_null($createdTo)) {
-            $createdTo = $createdFrom;
-        }
-
         return GetApplicationsResponse::fromResponse(
             $this->post('/get-apps/get-apps', [
                 'created_from' => $createdFrom->format('Y-m-d'),
-                'created_to' => $createdFrom->format('Y-m-d'),
+                'created_to' => ($createdTo ?? $createdFrom)->format('Y-m-d'),
             ])->json()
         );
     }
@@ -143,15 +139,11 @@ class SimpleKycClient implements Client
 
     public function getApplicationReport(Application $application, string $hash, ?ApplicationReportType $type = null): GetApplicationReportResponse
     {
-        if (is_null($type)) {
-            $type = ApplicationReportType::url();
-        }
-
         return new GetApplicationReportResponse(
             $this->post('/get-report/get-report', [
                 'applicationId' => $application->applicationId,
                 'hash' => $hash,
-                'type' => $type->value,
+                'type' => ($type ?? ApplicationReportType::url())->value,
             ])->json()
         );
     }
