@@ -18,6 +18,7 @@
     - [getApplicationTreeService](#method-getApplicationTreeService)
     - [updateApplication](#method-updateApplication)
 - [Supporting methods](#supporting-methods)
+- [Faking requests](#faking-requests)
 - [Sample data](#sample-data)
 - [Sample responses](#sample-responses)
 
@@ -440,6 +441,44 @@ $response = $client->getApplication(
 // Saves to tests/fixtures/simplekyc-api-<callee>-<YmdHis>.json
 $client->snapshot();
 ```
+
+<a name="faking-requests" />
+## Faking requests
+
+A fake implementation of the `App\Nodifi\SimpleKyc\Contracts\Client` contract is provided as `App\Nodifi\SimpleKyc\FakeSimpleKycClient`.<br><br>
+
+This client can be used to mock responses without hitting the SKYC API directly, providing a quicker feedback loop.<br><br>
+
+See `tests/Unit/SimpleKyc` for examples of the fake client's usage.<br><br>
+
+To use the fake client, first, bind the implementation to the container:
+
+```php
+App::singleton(Client::class, FakeSimpleKycClient::class);
+```
+
+Now when resolving the `Client` from the container, a fake will be returned that always uses fixture data taken from `tests/fixtures`.<br><br>
+
+```php
+$client->getApplication(Application::forId('anything-will-do'));
+
+// Returns a `GetApplicationDataResponse` for `tests/fixtures/simplekyc-api-response-getApplicationData.json`
+```
+<br>
+If you have taken a [`snapshot`](#supporting-method-snapshot) of a response that you would like to pass through the corresponding fake client, you may do so with the `overrideResponse` method, passing it the fixture name (without `.json` extension).
+
+```php
+$client
+    ->overrideResponse('simplekyc-api-response-getApplicationData-interesting-response')
+    ->getApplicationData();
+
+// Returns a `GetApplicationDataResponse` for `tests/fixtures/simplekyc-api-response-getApplicationData-interesting-response.json`
+```
+
+<larecipe-card type="info">
+    Note that the JSON data must be in a format compatible with the relevant response object you are calling<br><br>
+    That is, you should not pass a <code>getApplicationData</code> snapshot to the <code>getApplicationStatus</code> method.
+</larecipe-card>
 
 <a name="sample-data" />
 ## Sample data
