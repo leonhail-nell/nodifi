@@ -8,14 +8,14 @@ use Illuminate\Support\Facades\Date;
 
 trait ParsesDates
 {
-    public function parseDate(?string $date): ?DateTime
+    public function parseDate(?string $date, ?string $format = null): ?DateTime
     {
         if (is_null($date)) {
             return null;
         }
 
         try {
-            return Date::parse($date);
+            return is_null($format) ? Date::parse($date) : Date::createFromFormat($format, $date);
         } catch (InvalidFormatException $e) {
             // no-op
         }
