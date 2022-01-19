@@ -273,9 +273,9 @@ class SimpleKycClient implements Client
 
     protected function init(): void
     {
-        $this->errors = new MessageBag;
+        $this->errors = new MessageBag();
 
-        $this->request = tap(new PendingZttpRequest, function (PendingZttpRequest $request) {
+        $this->request = tap(new PendingZttpRequest(), function (PendingZttpRequest $request) {
             $request
                 ->asFormParams()
                 ->accept('application/json')
@@ -291,7 +291,7 @@ class SimpleKycClient implements Client
     protected function login(): void
     {
         $token = Cache::remember(self::TOKEN_CACHE_KEY, $this->tokenTimeout, function () {
-            $response = (new PendingZttpRequest)->accept('application/json')->withHeaders([
+            $response = (new PendingZttpRequest())->accept('application/json')->withHeaders([
                 'User-Agent' => self::USER_AGENT,
                 'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
             ])->post($this->url('/login/login'), [
@@ -344,6 +344,6 @@ class SimpleKycClient implements Client
 
     protected function clearErrors(): void
     {
-        $this->errors = new MessageBag;
+        $this->errors = new MessageBag();
     }
 }
