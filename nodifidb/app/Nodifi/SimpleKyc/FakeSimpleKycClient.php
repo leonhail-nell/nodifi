@@ -103,7 +103,7 @@ class FakeSimpleKycClient implements Client
 
     public function errors(): MessageBag
     {
-        return new MessageBag;
+        return new MessageBag();
     }
 
     public function status(): int
