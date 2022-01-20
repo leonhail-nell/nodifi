@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Address extends DataTransferObject
@@ -12,7 +12,13 @@ class Address extends DataTransferObject
 
     public string $type;
 
-    public array $lines;
+    /** @var null|array */
+    public $addressLine;
+
+    public ?string $iso3166CountryCode;
+
+    /** @var null|array */
+    public $lines;
 
     public ?string $unit;
 
@@ -22,31 +28,35 @@ class Address extends DataTransferObject
 
     public ?string $neighbourhood;
 
-    public string $city;
+    public ?string $city;
 
-    public string $postalCode;
+    public ?string $locality;
 
-    public string $state;
+    public ?string $postalCode;
 
-    public string $country;
+    public ?string $postCode;
 
-    public string $country_name;
+    public ?string $state;
+
+    public ?string $country;
+
+    public ?string $country_name;
 
     public ?string $pafId;
 
-    public ?DateTime $startDate;
+    public ?CarbonInterface $startDate;
 
-    public ?DateTime $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?string $coords;
 
     public ?string $careOf;
 
-    public bool $main;
+    public ?bool $main;
 
-    public bool $formatted;
+    public ?bool $formatted;
 
-    public string $unformattedAddress;
+    public ?string $unformattedAddress;
 
     public ?string $po_box;
 
@@ -72,8 +82,8 @@ class Address extends DataTransferObject
 
     public ?string $sourceRole;
 
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Raw[] */
-    public array $raw;
+    /** @var null|\App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Raw[] */
+    public ?array $raw;
 
     public ?bool $modified;
 

@@ -44,8 +44,6 @@ class ApplicationStatusTest extends TestCase
         $this->assertNotEmpty($response->operationalStatus);
         $this->assertContainsOnlyInstancesOf(OperationalStatus::class, $response->operationalStatus);
 
-        $this->assertTrue($response->operationalStatus[0]->isComplete());
-
         $this->assertMatchesObjectSnapshot($response);
     }
 
