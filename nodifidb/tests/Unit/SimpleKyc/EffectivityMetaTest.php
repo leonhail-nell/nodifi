@@ -99,6 +99,11 @@ class EffectivityMetaTest extends TestCase
                 ['organisationName' => 'DUN BRADSTREET (NOMINEES) PTY. LIMITED', 'startDate' => '2015-11-26', 'endDate' => '2018-06-13'],
                 ...['DUN BRADSTREET (NOMINEES) PTY. LIMITED', Date::parse('2015-11-26'), '2015-11-26', Date::parse('2018-06-13'), '2018-06-13'],
             ],
+
+            'Current ACNC Registration' => [
+                ['status' => 'Registered', 'from' => '2012-12-03', 'to' => '0001-01-01'],
+                ...['Registered', Date::parse('2012-12-03'), '2012-12-03', null, null],
+            ],
         ];
     }
 }

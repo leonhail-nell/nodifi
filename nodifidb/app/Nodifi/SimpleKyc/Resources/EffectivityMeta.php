@@ -23,10 +23,6 @@ class EffectivityMeta extends DataTransferObject
 
     public ?string $value;
 
-    public CarbonInterface $effectiveFrom;
-
-    public ?CarbonInterface $effectiveTo;
-
     public function __construct(array $parameters)
     {
         parent::__construct([

@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Date;
 
 trait ParsesDates
 {
+    public ?CarbonInterface $effectiveFrom;
+
+    public ?CarbonInterface $effectiveTo;
+
     public function parseDate(?string $date, ?string $format = null): ?CarbonInterface
     {
         if (blank($date)) {
