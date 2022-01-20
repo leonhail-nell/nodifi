@@ -21,7 +21,7 @@ class EffectivityMeta extends DataTransferObject
 
     public const DATE_ACTIVE_TO = '0001-01-01';
 
-    public string $value;
+    public ?string $value;
 
     public CarbonInterface $effectiveFrom;
 
@@ -36,7 +36,7 @@ class EffectivityMeta extends DataTransferObject
         ]);
     }
 
-    protected function normaliseValue(array $parameters): string
+    protected function normaliseValue(array $parameters): ?string
     {
         if (Arr::has($parameters, 'value')) {
             return Arr::get($parameters, 'value');

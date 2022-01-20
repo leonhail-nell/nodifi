@@ -16,7 +16,7 @@ class EffectivityMetaTest extends TestCase
      */
     public function it_correctly_parses_meta_for_value_from_and_current_to(
         array $parameters,
-        string $value,
+        ?string $value,
         DateTime $from,
         string $fromString,
         ?DateTime $to,
@@ -88,6 +88,11 @@ class EffectivityMetaTest extends TestCase
             'Current entity status' => [
                 ['entityStatusCode' => 'Active', 'effectiveFrom' => '2006-01-01', 'effectiveTo' => '0001-01-01'],
                 ...['Active', Date::parse('2006-01-01'), '2006-01-01', null, null],
+            ],
+
+            'Item without value' => [
+                ['effectiveFrom' => '2006-10-01', 'effectiveTo' => '2020-12-16'],
+                ...[null, Date::parse('2006-10-01'), '2006-10-01', Date::parse('2020-12-16'), '2020-12-16'],
             ],
         ];
     }
