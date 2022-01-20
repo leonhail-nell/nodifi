@@ -24,8 +24,12 @@ trait ParsesDates
         return null;
     }
 
-    public function parseDateArray(array $parameters): CarbonInterface
+    public function parseDateArray(array $parameters): ?CarbonInterface
     {
+        if (empty($parameters)) {
+            return null;
+        }
+
         if (Arr::has($parameters, 'Hour', 'Minute', 'Second')) {
             return Date::parse(vsprintf('%s-%s-%s %s:%s:%s', [
                 Arr::get($parameters, 'Year'),

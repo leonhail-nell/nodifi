@@ -32,14 +32,18 @@ class ParsesDatesTest extends TestCase
      * @group SimpleKyc-Unit
      * @dataProvider parsesDateArraysProvider
      */
-    public function it_can_parse_date_arrays(array $parameters, string $expected)
+    public function it_can_parse_date_arrays(array $parameters, ?string $expected)
     {
         $mock = $this->getMockForTrait(ParsesDates::class);
 
         $date = $mock->parseDateArray($parameters);
 
-        $this->assertInstanceOf(CarbonInterface::class, $date);
-        $this->assertSame($expected, $date->toDateTimeString());
+        if (is_null($expected)) {
+            $this->assertNull($date);
+        } else {
+            $this->assertInstanceOf(CarbonInterface::class, $date);
+            $this->assertSame($expected, $date->toDateTimeString());
+        }
     }
 
     public function parsesDateStringsProvider()
@@ -57,6 +61,7 @@ class ParsesDatesTest extends TestCase
     public function parsesDateArraysProvider()
     {
         return [
+            [[], null],
             [['Year' => '1958', 'Month' => '12', 'Day' => '22'], '1958-12-22 00:00:00'],
             [['Year' => '2021', 'Month' => '11', 'Day' => '5', 'Hour' => '10', 'Minute' => '48', 'Second' => '10'], '2021-11-05 10:48:10'],
         ];
