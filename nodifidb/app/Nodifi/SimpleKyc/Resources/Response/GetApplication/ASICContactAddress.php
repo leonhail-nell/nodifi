@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use App\Nodifi\SimpleKyc\Resources\Response\Address;
+use App\Nodifi\SimpleKyc\Resources\Response\ASICAddress;
 use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -11,7 +11,7 @@ class ASICContactAddress extends DataTransferObject
 {
     use ParsesDates;
 
-    public Address $Address;
+    public ASICAddress $Address;
 
     public CarbonInterface $StartDate;
 

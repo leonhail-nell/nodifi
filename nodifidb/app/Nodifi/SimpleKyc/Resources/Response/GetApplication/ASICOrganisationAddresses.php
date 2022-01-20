@@ -6,6 +6,6 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 class ASICOrganisationAddresses extends DataTransferObject
 {
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ASICOrganisationAddress[] */
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\ASICAddress[] */
     public array $ASICOrganisationAddress;
 }

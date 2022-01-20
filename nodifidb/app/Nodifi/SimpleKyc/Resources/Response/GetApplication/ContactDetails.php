@@ -2,11 +2,12 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
+use App\Nodifi\SimpleKyc\Resources\Response\ASICAddress;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class ContactDetails extends DataTransferObject
 {
-    public ASICContactAddress $ASICContactAddress;
+    public ?ASICAddress $ASICContactAddress;
 
     public PhoneNum $PhoneNum;
 
