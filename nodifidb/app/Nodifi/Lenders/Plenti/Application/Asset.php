@@ -17,11 +17,10 @@ class Asset extends BaseApi
 
     const LENDER_PREFIX = 'aux_plenti_';
 
-    protected $updateURL = 'FinanceQuote/application/';
+    private $endpoint = 'lenderApplication?version=v2';
 
-    protected $param = "?version=v2";
-
-    private $request, $endpoint, $payload;
+    private $request;
+    private $payload;
 
     protected function runLender()
     {
@@ -36,7 +35,7 @@ class Asset extends BaseApi
 
         $this->setPostRequest();
 
-        $response = $this->post($this->request, $this->endpoint.$this->param);
+        $response = $this->post($this->request, $this->endpoint);
 
         if (is_array($response)) {
             abort('400', $response['message']);
@@ -75,21 +74,21 @@ class Asset extends BaseApi
     private function setPostRequest()
     {
         $this->request = $this->setRequest(self::LOAN_TYPE, $this->payload);
-        $this->endpoint = config('services.' . $this->name . '.full-app.url');
-
     }
 
     private function setPatchRequest()
     {
-        $appId = [
-            'ApplicationId' => $this->referenceId,
-        ];
+        // note: this function is not being used. If it is to be used, you will need to define $this->updateURL or refactor
 
-        $payloadwithAppId = array_merge($appId, $this->payload);
+        // $appId = [
+        //     'ApplicationId' => $this->referenceId,
+        // ];
 
-        $this->request = $this->setRequest(self::LOAN_TYPE, $payloadwithAppId);
+        // $payloadwithAppId = array_merge($appId, $this->payload);
 
-        $this->endpoint = $this->updateURL.'/'.$this->referenceId.'/userquote';
+        // $this->request = $this->setRequest(self::LOAN_TYPE, $payloadwithAppId);
+
+        // $this->endpoint = $this->updateURL.'/'.$this->referenceId.'/userquote';
     }
 
     protected function preparePayload()
@@ -230,7 +229,7 @@ class Asset extends BaseApi
                 'broker' => [
                     'brokerEmail' => $isLocal ? 'carol.he+positivelending2@plenti.com.au' : $broker->email,
                     'brokerageAmount' => $brokerageAmount ?? 0,
-                    'rateDiscount' => $loan->customer_discount_rate ?? 0,
+                    'rateDiscount' => $loan->customer_discount_rate * 100 ?? 0,
                 ],
                 'debts' => $debtsArr, // * Debts can be 1 or more
                 'loan' => [
