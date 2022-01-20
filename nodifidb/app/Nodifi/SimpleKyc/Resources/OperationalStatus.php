@@ -24,9 +24,4 @@ class OperationalStatus extends DataTransferObject
 
         parent::__construct($parameters);
     }
-
-    public function isComplete(): bool
-    {
-        return $this->status === self::COMPLETE;
-    }
 }
