@@ -84,6 +84,11 @@ class EffectivityMetaTest extends TestCase
                 ['name' => 'AUSTRALIAN COLLEGE OF PSYCHODRAMA', 'effectiveFrom' => '17 May 2000', 'effectiveTo' => '08 Nov 2000'],
                 ...['AUSTRALIAN COLLEGE OF PSYCHODRAMA', Date::parse('17 May 2000'), '2000-05-17', Date::parse('08 Nov 2000'), '2000-11-08'],
             ],
+
+            'Current entity status' => [
+                ['entityStatusCode' => 'Active', 'effectiveFrom' => '2006-01-01', 'effectiveTo' => '0001-01-01'],
+                ...['Active', Date::parse('2006-01-01'), '2006-01-01', null, null],
+            ],
         ];
     }
 }

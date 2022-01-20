@@ -19,6 +19,8 @@ class EffectivityMeta extends DataTransferObject
 
     public const DATE_CURRENT = '(Current)';
 
+    public const DATE_ACTIVE_TO = '0001-01-01';
+
     public string $value;
 
     public CarbonInterface $effectiveFrom;
@@ -38,6 +40,10 @@ class EffectivityMeta extends DataTransferObject
     {
         if (Arr::has($parameters, 'value')) {
             return Arr::get($parameters, 'value');
+        }
+
+        if (Arr::has($parameters, 'entityStatusCode')) {
+            return Arr::get($parameters, 'entityStatusCode');
         }
 
         return Arr::get($parameters, 'name');
@@ -75,7 +81,7 @@ class EffectivityMeta extends DataTransferObject
             $value = Arr::get($parameters, 'effectiveTo');
         }
 
-        if ($value === self::DATE_CURRENT) {
+        if (in_array($value, [self::DATE_CURRENT, self::DATE_ACTIVE_TO])) {
             return null;
         }
 
