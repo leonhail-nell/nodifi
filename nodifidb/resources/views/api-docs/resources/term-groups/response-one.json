@@ -4,7 +4,7 @@
         "id": "1",
         "attributes": {
             "slug": "plenti-submission-terms-1",
-            "source": "seed"
+            "source": "api"
         },
         "relationships": {
             "terms": {

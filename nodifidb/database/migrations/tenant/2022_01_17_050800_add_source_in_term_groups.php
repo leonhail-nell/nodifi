@@ -14,7 +14,7 @@ class AddSourceInTermGroups extends Migration
     public function up()
     {
         Schema::table('term_groups', function (Blueprint $table) {
-            $table->string('source', 50)->after('description');
+            $table->string('source', 50)->after('description')->nullable();
         });
     }
 
