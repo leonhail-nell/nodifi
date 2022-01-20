@@ -3,7 +3,6 @@
 namespace App\Nodifi\SimpleKyc\Resources;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use Carbon\CarbonInterface;
 use DateTime;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
@@ -44,6 +43,10 @@ class EffectivityMeta extends DataTransferObject
 
         if (Arr::has($parameters, 'organisationName')) {
             return Arr::get($parameters, 'organisationName');
+        }
+
+        if (Arr::has($parameters, 'status')) {
+            return Arr::get($parameters, 'status');
         }
 
         return Arr::get($parameters, 'name');
