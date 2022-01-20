@@ -37,17 +37,6 @@ class GetApplicationDataTest extends TestCase
         $this->assertInstanceOf(GetApplicationDataResponse::class, $response);
     }
 
-    /**
-     * @test
-     * @group SimpleKyc-Unit
-     */
-    public function it_handles_gst_validity_dates()
-    {
-        $response = $this->client->getApplicationData(Application::forId('3929-1272-4948-3539'));
-
-        $this->markTestIncomplete('Ensure we handle dates');
-    }
-
     public function getApplicationDataResponseProvider()
     {
         return [
