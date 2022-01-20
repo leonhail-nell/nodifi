@@ -2,13 +2,13 @@
 
 namespace App\Nodifi\SimpleKyc\Concerns;
 
+use Carbon\CarbonInterface;
 use Carbon\Exceptions\InvalidFormatException;
-use DateTime;
 use Illuminate\Support\Facades\Date;
 
 trait ParsesDates
 {
-    public function parseDate(?string $date, ?string $format = null): ?DateTime
+    public function parseDate(?string $date, ?string $format = null): ?CarbonInterface
     {
         if (is_null($date)) {
             return null;
