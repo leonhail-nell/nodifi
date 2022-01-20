@@ -10,7 +10,7 @@ trait ParsesDates
 {
     public function parseDate(?string $date, ?string $format = null): ?CarbonInterface
     {
-        if (is_null($date)) {
+        if (blank($date)) {
             return null;
         }
 
