@@ -6,5 +6,5 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 class Request extends DataTransferObject
 {
-	public IdentifierSearchRequest $identifierSearchRequest;
+    public IdentifierSearchRequest $identifierSearchRequest;
 }

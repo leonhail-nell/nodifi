@@ -6,5 +6,5 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 class ASICOrganisationDetails extends DataTransferObject
 {
-	public ASICOrganisationDetailsItem $ASICOrganisationDetailsItem;
+    public ASICOrganisationDetailsItem $ASICOrganisationDetailsItem;
 }
