@@ -12,7 +12,7 @@ class ContactDetails extends DataTransferObject
 
     public ?PhoneNum $PhoneNum;
 
-    public string $Email;
+    public ?string $Email;
 
-    public string $Website;
+    public ?string $Website;
 }

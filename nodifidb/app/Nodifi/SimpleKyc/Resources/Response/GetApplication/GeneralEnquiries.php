@@ -6,6 +6,6 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 class GeneralEnquiries extends DataTransferObject
 {
-    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Enquiry[] */
-    public array $Enquiry;
+    /** @var null|\App\Nodifi\SimpleKyc\Resources\Response\Enquiry[] */
+    public ?array $Enquiry;
 }

@@ -14,7 +14,7 @@ class IndustriesSicCode extends DataTransferObject
 
     public function __construct(array $parameters)
     {
-        $parameters['SICCode'] = $this->normaliseArray(data_get($parameters, 'SICCode', []), 'SICCode');
+        $parameters['SICCode'] = $this->normaliseArray(data_get($parameters, 'SICCode', []), 'Code');
 
         parent::__construct($parameters);
     }

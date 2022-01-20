@@ -18,6 +18,7 @@ class ServiceList extends DataTransferObject
 
     public string $service;
 
+    /** @var null|string|\App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList\Data */
     public $data;
 
     public string $status;

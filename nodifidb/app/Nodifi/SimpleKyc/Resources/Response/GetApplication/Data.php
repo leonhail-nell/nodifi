@@ -2,10 +2,13 @@
 
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
+use App\Nodifi\SimpleKyc\Concerns\NormaliseArray;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Data extends DataTransferObject
 {
+    use NormaliseArray;
+
     public string $country;
 
     public string $url;
@@ -15,7 +18,8 @@ class Data extends DataTransferObject
     /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Ubos[] */
     public array $ubos;
 
-    public $nominee;
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Nominee[] */
+    public array $nominee;
 
     public $unknown;
 
@@ -25,7 +29,8 @@ class Data extends DataTransferObject
 
     public string $pdf_report;
 
-    public $cdds;
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Cdds[] */
+    public array $cdds;
 
     /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Flags[] */
     public array $flags;
@@ -33,7 +38,8 @@ class Data extends DataTransferObject
     /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\Parties[] */
     public array $parties;
 
-    public $ultimate_ownership;
+    /** @var \App\Nodifi\SimpleKyc\Resources\Response\Person[] */
+    public ?array $ultimate_ownership;
 
     /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList[] */
     public array $service_list;
@@ -41,4 +47,11 @@ class Data extends DataTransferObject
     public $id_verification_results;
 
     public Pc $pc;
+
+    public function __construct(array $parameters)
+    {
+        $parameters['nominee'] = array_values($this->normaliseArray(data_get($parameters, 'nominee'), 'id'));
+
+        parent::__construct($parameters);
+    }
 }
