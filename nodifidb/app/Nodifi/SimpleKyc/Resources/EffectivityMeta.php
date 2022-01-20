@@ -3,9 +3,8 @@
 namespace App\Nodifi\SimpleKyc\Resources;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Date;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class EffectivityMeta extends DataTransferObject
@@ -52,7 +51,7 @@ class EffectivityMeta extends DataTransferObject
         return Arr::get($parameters, 'name');
     }
 
-    protected function normaliseDate(array $parameters, string $field): ?DateTime
+    protected function normaliseDate(array $parameters, string $field): ?CarbonInterface
     {
         if ($field === self::DATE_FROM) {
             return $this->parseFrom($parameters);
@@ -65,7 +64,7 @@ class EffectivityMeta extends DataTransferObject
         return null;
     }
 
-    protected function parseFrom(array $parameters): ?DateTime
+    protected function parseFrom(array $parameters): ?CarbonInterface
     {
         if (Arr::has($parameters, 'from')) {
             $value = Arr::get($parameters, 'from');
@@ -75,10 +74,10 @@ class EffectivityMeta extends DataTransferObject
             $value = Arr::get($parameters, 'startDate');
         }
 
-        return Date::parse($value);
+        return $this->parseDate($value);
     }
 
-    protected function parseTo(array $parameters): ?DateTime
+    protected function parseTo(array $parameters): ?CarbonInterface
     {
         if (Arr::has($parameters, 'to')) {
             $value = Arr::get($parameters, 'to');
@@ -92,6 +91,6 @@ class EffectivityMeta extends DataTransferObject
             return null;
         }
 
-        return Date::parse($value);
+        return $this->parseDate($value);
     }
 }

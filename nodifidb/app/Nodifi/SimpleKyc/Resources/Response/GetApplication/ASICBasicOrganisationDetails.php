@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class ASICBasicOrganisationDetails extends DataTransferObject
@@ -20,13 +20,13 @@ class ASICBasicOrganisationDetails extends DataTransferObject
 
     public string $RegIncorpIn;
 
-    public DateTime $RegIncorpDate;
+    public CarbonInterface $RegIncorpDate;
 
     public string $GovernanceType;
 
-    public DateTime $ExtractDate;
+    public CarbonInterface $ExtractDate;
 
-    public DateTime $ReviewDate;
+    public CarbonInterface $ReviewDate;
 
     public function __construct(array $parameters)
     {

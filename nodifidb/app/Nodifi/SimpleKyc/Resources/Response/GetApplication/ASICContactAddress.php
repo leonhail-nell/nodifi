@@ -4,7 +4,7 @@ namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use App\Nodifi\SimpleKyc\Resources\Response\Address;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class ASICContactAddress extends DataTransferObject
@@ -13,11 +13,11 @@ class ASICContactAddress extends DataTransferObject
 
     public Address $Address;
 
-    public DateTime $StartDate;
+    public CarbonInterface $StartDate;
 
     public function __construct(array $parameters)
     {
-        $parameters['StartDate'] = $this->parseDate(data_get($parameters, 'StartDate'));
+        $parameters['StartDate'] = $this->parseDateArray(data_get($parameters, 'StartDate'));
 
         parent::__construct($parameters);
     }

@@ -4,7 +4,7 @@ namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use App\Nodifi\SimpleKyc\Resources\Response\Address;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Detail extends DataTransferObject
@@ -56,7 +56,7 @@ class Detail extends DataTransferObject
 
     public ?string $POA;
 
-    public ?DateTime $POADate;
+    public ?CarbonInterface $POADate;
 
     public bool $UBO;
 
@@ -70,7 +70,7 @@ class Detail extends DataTransferObject
     /** @var string[] */
     public array $manualRoleList;
 
-    public ?DateTime $dob;
+    public ?CarbonInterface $dob;
 
     public string $source;
 

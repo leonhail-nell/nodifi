@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeService;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Data extends DataTransferObject
@@ -22,9 +22,9 @@ class Data extends DataTransferObject
 
     public Detail $detail;
 
-    public DateTime $created_at;
+    public CarbonInterface $created_at;
 
-    public DateTime $updated_at;
+    public CarbonInterface $updated_at;
 
     public function __construct(array $parameters)
     {

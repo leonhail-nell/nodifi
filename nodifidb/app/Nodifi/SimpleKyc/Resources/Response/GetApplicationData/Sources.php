@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Sources extends DataTransferObject
@@ -12,7 +12,7 @@ class Sources extends DataTransferObject
 
     public string $source;
 
-    public ?DateTime $extractDate;
+    public ?CarbonInterface $extractDate;
 
     public string $status;
 

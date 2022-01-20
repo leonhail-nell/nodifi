@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class ASICOrganisationDetailsItem extends DataTransferObject
@@ -14,9 +14,9 @@ class ASICOrganisationDetailsItem extends DataTransferObject
 
     public string $OrganisationName;
 
-    public DateTime $StartDate;
+    public CarbonInterface $StartDate;
 
-    public DateTime $NameStartDate;
+    public CarbonInterface $NameStartDate;
 
     public string $CompanyStatus;
 

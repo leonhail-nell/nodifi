@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class OperationalStatus extends DataTransferObject
@@ -16,7 +16,7 @@ class OperationalStatus extends DataTransferObject
 
     public string $status;
 
-    public ?DateTime $dateTime;
+    public ?CarbonInterface $dateTime;
 
     public function __construct(array $parameters)
     {

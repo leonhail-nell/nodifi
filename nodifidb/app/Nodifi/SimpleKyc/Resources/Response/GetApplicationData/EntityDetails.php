@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class EntityDetails extends DataTransferObject
@@ -44,7 +44,7 @@ class EntityDetails extends DataTransferObject
 
     public string $duns;
 
-    public ?DateTime $dateOfEstablishment;
+    public ?CarbonInterface $dateOfEstablishment;
 
     public string $countryOfEstablishment;
 
@@ -66,11 +66,11 @@ class EntityDetails extends DataTransferObject
 
     public string $gstStatus;
 
-    public ?DateTime $abnLastUpdated;
+    public ?CarbonInterface $abnLastUpdated;
 
-    public ?DateTime $nextReviewDate;
+    public ?CarbonInterface $nextReviewDate;
 
-    public ?DateTime $dateDeRegistered;
+    public ?CarbonInterface $dateDeRegistered;
 
     public string $typeOfTrust;
 

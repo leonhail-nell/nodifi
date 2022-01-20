@@ -4,7 +4,7 @@ namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use App\Nodifi\SimpleKyc\Resources\Response\Address;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Parties extends DataTransferObject
@@ -32,7 +32,7 @@ class Parties extends DataTransferObject
 
     public float $BO;
 
-    public ?DateTime $incorporationDate;
+    public ?CarbonInterface $incorporationDate;
 
     public ?string $manualUBO;
 

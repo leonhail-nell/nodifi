@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class GeneralEnquiries extends DataTransferObject
@@ -16,7 +16,7 @@ class GeneralEnquiries extends DataTransferObject
 
     public string $amountAud;
 
-    public ?DateTime $date;
+    public ?CarbonInterface $date;
 
     public function __construct(array $parameters)
     {

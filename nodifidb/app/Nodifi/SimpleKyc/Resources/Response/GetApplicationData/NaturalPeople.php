@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class NaturalPeople extends DataTransferObject
@@ -12,7 +12,7 @@ class NaturalPeople extends DataTransferObject
 
     public string $name;
 
-    public ?DateTime $dob;
+    public ?CarbonInterface $dob;
 
     public string $address;
 

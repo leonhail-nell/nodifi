@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class BusinessOverview extends DataTransferObject
@@ -66,11 +66,11 @@ class BusinessOverview extends DataTransferObject
 
     public string $gstStatus;
 
-    public ?DateTime $abnLastUpdated;
+    public ?CarbonInterface $abnLastUpdated;
 
-    public ?DateTime $nextReviewDate;
+    public ?CarbonInterface $nextReviewDate;
 
-    public ?DateTime $dateDeRegistered;
+    public ?CarbonInterface $dateDeRegistered;
 
     public string $typeOfTrust;
 

@@ -4,7 +4,7 @@ namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use App\Nodifi\SimpleKyc\Resources\Response\Address;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Pc extends DataTransferObject
@@ -127,7 +127,7 @@ class Pc extends DataTransferObject
 
     public bool $isTrust;
 
-    public ?DateTime $incorporationDate;
+    public ?CarbonInterface $incorporationDate;
 
     public bool $display;
 
@@ -141,11 +141,11 @@ class Pc extends DataTransferObject
 
     public ?string $entityClass;
 
-    public ?DateTime $inceptionDate;
+    public ?CarbonInterface $inceptionDate;
 
     public ?string $inceptionLocation;
 
-    public ?DateTime $appointedDate;
+    public ?CarbonInterface $appointedDate;
 
     /** @var \App\Nodifi\SimpleKyc\Resources\Response\Address[] */
     public array $addressList;

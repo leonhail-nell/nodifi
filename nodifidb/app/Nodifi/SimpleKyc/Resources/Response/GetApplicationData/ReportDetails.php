@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class ReportDetails extends DataTransferObject
@@ -16,7 +16,7 @@ class ReportDetails extends DataTransferObject
 
     public string $customerReference;
 
-    public ?DateTime $createdOn;
+    public ?CarbonInterface $createdOn;
 
     public string $userId;
 

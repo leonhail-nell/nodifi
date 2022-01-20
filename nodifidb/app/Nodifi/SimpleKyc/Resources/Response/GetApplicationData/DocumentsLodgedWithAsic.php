@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class DocumentsLodgedWithAsic extends DataTransferObject
@@ -12,7 +12,7 @@ class DocumentsLodgedWithAsic extends DataTransferObject
 
     public string $documentNumber;
 
-    public ?DateTime $dateReceived;
+    public ?CarbonInterface $dateReceived;
 
     public string $formCode;
 

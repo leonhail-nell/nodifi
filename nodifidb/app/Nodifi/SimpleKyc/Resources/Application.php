@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 /**
@@ -33,7 +33,7 @@ class Application extends FlexibleDataTransferObject
 
     public ?string $type;
 
-    public ?DateTime $createdAt;
+    public ?CarbonInterface $createdAt;
 
     public ?string $user;
 

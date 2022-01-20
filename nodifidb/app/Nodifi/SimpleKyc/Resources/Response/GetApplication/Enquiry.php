@@ -3,14 +3,14 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use DateTime;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Enquiry extends DataTransferObject
 {
     use ParsesDates;
 
-    public DateTime $Date;
+    public CarbonInterface $Date;
 
     public string $Name;
 
