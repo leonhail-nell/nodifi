@@ -46,6 +46,10 @@ class EffectivityMeta extends DataTransferObject
             return Arr::get($parameters, 'entityStatusCode');
         }
 
+        if (Arr::has($parameters, 'organisationName')) {
+            return Arr::get($parameters, 'organisationName');
+        }
+
         return Arr::get($parameters, 'name');
     }
 
@@ -68,6 +72,8 @@ class EffectivityMeta extends DataTransferObject
             $value = Arr::get($parameters, 'from');
         } elseif (Arr::has($parameters, 'effectiveFrom')) {
             $value = Arr::get($parameters, 'effectiveFrom');
+        } elseif (Arr::has($parameters, 'startDate')) {
+            $value = Arr::get($parameters, 'startDate');
         }
 
         return Date::parse($value);
@@ -79,6 +85,8 @@ class EffectivityMeta extends DataTransferObject
             $value = Arr::get($parameters, 'to');
         } elseif (Arr::has($parameters, 'effectiveTo')) {
             $value = Arr::get($parameters, 'effectiveTo');
+        } elseif (Arr::has($parameters, 'endDate')) {
+            $value = Arr::get($parameters, 'endDate');
         }
 
         if (in_array($value, [self::DATE_CURRENT, self::DATE_ACTIVE_TO])) {

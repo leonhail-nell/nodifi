@@ -94,6 +94,11 @@ class EffectivityMetaTest extends TestCase
                 ['effectiveFrom' => '2006-10-01', 'effectiveTo' => '2020-12-16'],
                 ...[null, Date::parse('2006-10-01'), '2006-10-01', Date::parse('2020-12-16'), '2020-12-16'],
             ],
+
+            'Former name' => [
+                ['organisationName' => 'DUN BRADSTREET (NOMINEES) PTY. LIMITED', 'startDate' => '2015-11-26', 'endDate' => '2018-06-13'],
+                ...['DUN BRADSTREET (NOMINEES) PTY. LIMITED', Date::parse('2015-11-26'), '2015-11-26', Date::parse('2018-06-13'), '2018-06-13'],
+            ],
         ];
     }
 }
