@@ -30,9 +30,9 @@ class ASICBasicOrganisationDetails extends DataTransferObject
 
     public function __construct(array $parameters)
     {
-        $parameters['RegIncorpDate'] = $this->parseDate(data_get($parameters, 'RegIncorpDate'));
-        $parameters['ExtractDate'] = $this->parseDate(data_get($parameters, 'ExtractDate'));
-        $parameters['ReviewDate'] = $this->parseDate(data_get($parameters, 'ReviewDate'));
+        $parameters['RegIncorpDate'] = $this->parseDateArray(data_get($parameters, 'RegIncorpDate'));
+        $parameters['ExtractDate'] = $this->parseDateArray(data_get($parameters, 'ExtractDate'));
+        $parameters['ReviewDate'] = $this->parseDateArray(data_get($parameters, 'ReviewDate'));
 
         parent::__construct($parameters);
     }
