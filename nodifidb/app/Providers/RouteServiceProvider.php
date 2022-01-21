@@ -46,10 +46,10 @@ class RouteServiceProvider extends ServiceProvider
         // The code after this requires a database connection.
         if ($this->hasDbConnection() && Schema::connection('central')->hasTable('domains')) {
             // Tenants domain config.
-            $request = app(\Illuminate\Http\Request::class);
-            $domain = explode('/', explode('//', $request->url())[1])[0];
-            if (count($domain = Domain::where('domain', $domain)->get()) > 0) {
-                $database = Config::get('tenancy.database.prefix').$domain[0]->tenant_id;
+            $host = request()->getHost();
+
+            if ($domain = Domain::firstWhere('domain', $host)) {
+                $database = Config::get('tenancy.database.prefix').$domain->tenant_id;
                 Config::set('database.connections.mysql.database', $database);
                 Config::set('auth.guards.api.provider', 'tenant_users');
             }
