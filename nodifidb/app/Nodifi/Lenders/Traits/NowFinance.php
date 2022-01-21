@@ -218,7 +218,7 @@ trait NowFinance
         foreach ($expenses as $expense) {
             $details['general_wellbeing'] += ($expense->living_food_and_clothing + $expense->living_lifestyle + $expense->living_insurance);
 
-            $details['residence_cost'] += ($expense->living_utilities_and_rates + $expense->living_tv_and_communications + $expense->living_insurance);
+            $details['residence_cost'] += ($expense->living_utilities_and_rates + $expense->living_tv_and_communications);
 
             $details['transport_insurance'] += $expense->living_transport;
 
@@ -296,6 +296,7 @@ trait NowFinance
                 $address = $occupancy->address->makeHidden($excludedFields);
                 $fullAddress = implode(' ', $address->toArray());
                 $street_type = in_array(strtoupper($address->street_type), $enums['street']) ? strtoupper($address->street_type) : 'STREET';
+                $country = ! empty($enums['state'][$address->state]) ? 'australia' : null;
 
                 $currAddresses = [
                     $prefix.'address' => $fullAddress,
@@ -306,7 +307,7 @@ trait NowFinance
                     $prefix.'current_postcode' => $address->postcode,
                     $prefix.'current_suburb' => $address->suburb,
                     $prefix.'current_state' => $enums['state'][$address->state],
-                    $prefix.'current_country' => $address->country,
+                    $prefix.'current_country' => $country,
                 ];
 
                 $addresses = array_merge($addresses, $currAddresses);
