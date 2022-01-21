@@ -157,7 +157,7 @@ trait NowFinance
                 $details[$prefix.$situation.'other_employment_description'] = $income->kind->name;
             }
 
-            $incomeAfterTax = $this->getIncomeAfterTax($income->net_income, $income->overtime_pay_monthly_net, $income->work_allowance_net_monthly, $income->income_period);
+            $incomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $income->income_period);
 
             $details[$prefix.'income_after_tax'] = $incomeAfterTax;
             $details[$prefix.'income_frequency'] = $enums['income_frequency'][$income->income_period];
@@ -181,8 +181,9 @@ trait NowFinance
                 $details[$prefix.'sales_incentive_commission'] = $sic;
             } else {
                 if ($income->income_situation == 'Secondary') {
-                    if (! empty($income->net_income)) {
-                        $details[$prefix.'other_income_after_tax'] += round($income->net_income);
+                    if (! empty($income->net_monthly_amount)) {
+                        $otherIncomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $income->income_period);
+                        $details[$prefix.'other_income_after_tax'] += $otherIncomeAfterTax;
                         $details[$prefix.'other_income_frequency'] = $enums['income_frequency'][$income->income_period];
                         $details[$prefix.'other_income_description'] = 'Secondary Income';
                     }
@@ -193,7 +194,7 @@ trait NowFinance
         return $details;
     }
 
-    public function getIncomeAfterTax($netIncome, $overtimePayMonthlyNet, $workAllowanceNetMonthly, $incomePeriod)
+    public function getIncomeAfterTax($netMonthlyAmount, $incomePeriod)
     {
         $frequencyValue = [
             'Monthly' => 1,
@@ -201,7 +202,7 @@ trait NowFinance
             'Weekly' => 4.333,
         ];
 
-        return round($netIncome + ($overtimePayMonthlyNet / $frequencyValue[$incomePeriod]) + ($workAllowanceNetMonthly / $frequencyValue[$incomePeriod]));
+        return round($netMonthlyAmount / $frequencyValue[$incomePeriod]);
     }
 
     public function getLivingExpensesDetails($expenses, $enums)
