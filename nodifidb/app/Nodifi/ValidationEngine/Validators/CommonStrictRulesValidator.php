@@ -34,11 +34,17 @@ class CommonStrictRulesValidator extends Validator
             return;
         }
 
+        if ($resource->requestMethodIsUpdate()) {
+            if ($resource->record()->slug === $attributes['slug']) {
+                return; // ignore if payload slug value is same as the existing slug value for the targeted record (it's only replacing itself, it remains unique)
+            }
+        }
+
         $type = $resource->type();
 
-        $activeEmailDoesntExist = Resources::getClass("$type")::where(['slug' => $attributes['slug']])->doesntExist();
+        $slugDoesntExist = Resources::getClass("$type")::where(['slug' => $attributes['slug']])->doesntExist();
 
         $this->errorMessage = 'Slug is already in use.';
-        $this->passed = $activeEmailDoesntExist;
+        $this->passed = $slugDoesntExist;
     }
 }

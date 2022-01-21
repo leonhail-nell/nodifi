@@ -19,7 +19,6 @@ class DatabaseSeeder extends Seeder
         $this->call(EventsTableSeeder::class);
         $this->call(SoftwaresTableSeeeder::class);
         $this->call(MappingsTableSeeder::class);
-        $this->call(TermsAndConditionContent::class);
-
+        $this->call(TermSeeder::class);
     }
 }

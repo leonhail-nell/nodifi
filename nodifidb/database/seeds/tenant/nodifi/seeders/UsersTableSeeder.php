@@ -11,7 +11,7 @@ class UsersTableSeeder extends UserSeeder
     {
         if (config('app.env') === 'production') {
 
-            /*
+            /**
              * note:
              * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
              * * Roles that are here replace the existing roles the user already has if the seeder is re-run
@@ -45,7 +45,7 @@ class UsersTableSeeder extends UserSeeder
             ];
         } else {
 
-            /*
+            /**
              * note:
              * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
              * * Roles that are here replace the existing roles the user already has if the seeder is re-run

@@ -122,7 +122,7 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search('read', 'group', ['users', 'user-settings']),
                     $this->permissions::search('read', 'group', Resources::FAM_SYSTEM),
                     $this->permissions::search(['create', 'read', 'update'], 'group', ['applications', 'quote-settings', 'flow-statuses', 'step-statuses']),
-                    $this->permissions::search(['create', 'read'], 'group', array_merge(Resources::FAM_FIXED, ['file-notes'])),
+                    $this->permissions::search(['create', 'read',], 'group', array_merge(Resources::FAM_FIXED)),
                     $this->permissions::search(self::CRUD, 'group', Resources::FAM),
                 ]),
             ],
@@ -173,7 +173,7 @@ class RolesTableSeeder extends Seeder
         $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, Resources::FAM_FIXED, [
             'organisations', 'users', 'user-preferences',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
-            'quote-settings', 'quotes', 'file-notes', 'groups', 'term-groups',
+            'quote-settings', 'quotes','groups','term-groups'
         ]);
 
         $permissions = $this->ids([
@@ -263,8 +263,8 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search(self::CRUD, $level, Resources::FAM),
                     $this->permissions::search(self::CRUD, $level, ['applications', 'flow-statuses', 'step-statuses']),
                     $this->permissions::search(self::CRUD, $level, 'quote-settings'),
-                    $this->permissions::search(['create', 'read'], $level, array_merge(Resources::FAM_FIXED, ['file-notes'])),
-                    $this->permissions::search('read', $level, ['events', 'event-logs']),
+                    $this->permissions::search(['create', 'read'], $level, array_merge(Resources::FAM_FIXED)),
+                    $this->permissions::search('read', $level, ['events', 'event-logs'])
                 ]);
             break;
 

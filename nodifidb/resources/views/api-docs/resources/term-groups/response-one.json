@@ -3,7 +3,8 @@
         "type": "term-groups",
         "id": "1",
         "attributes": {
-            "slug": "plenti-submission-terms-1"
+            "slug": "plenti-submission-terms-1",
+            "source": "api"
         },
         "relationships": {
             "terms": {
