@@ -105,6 +105,7 @@ class Personal extends BaseApi
     {
         $liabilities = $this->primaryApplicant->liabilities()->get();
 
+        $originationFee = $this->getOriginationFeeCriteria($this->loan->lead_loan_amount);
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
         $this->isJointApplication = ($this->calculation->application_type == 'Consumer - Joint') ? 1 : 0;
@@ -122,6 +123,8 @@ class Personal extends BaseApi
 
             'access_seeker_authorisation' => true,
             'secured_application' => '0',
+
+            'origination_fee' => $originationFee,
         ]);
     }
 
