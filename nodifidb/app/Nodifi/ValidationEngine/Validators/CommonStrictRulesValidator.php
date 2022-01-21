@@ -4,7 +4,6 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
-use Log;
 
 class CommonStrictRulesValidator extends Validator
 {
@@ -34,7 +33,7 @@ class CommonStrictRulesValidator extends Validator
         if (! isset($attributes['slug'])) {
             return;
         }
-        
+
         if ($resource->requestMethodIsUpdate()) {
             if ($resource->record()->slug === $attributes['slug']) {
                 return; // ignore if payload slug value is same as the existing slug value for the targeted record (it's only replacing itself, it remains unique)
