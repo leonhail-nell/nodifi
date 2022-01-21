@@ -15,8 +15,8 @@
 //    return $request->user();
 //});
 
-use App\Http\Helpers\RouteHelpers as Helpers;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
 $requestsPerMinute = config('app.requests_per_minute'); // default
@@ -47,7 +47,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
         // Proxies
         Route::middleware(['auth.token', 'auth:api', 'nodifi.services'])->group(function () {
-            if (! Helpers::isCLI()) {
+            if (! App::runningInConsole()) {
                 Route::prefix('run')->group(function () {
                     Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run');
                     Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run');

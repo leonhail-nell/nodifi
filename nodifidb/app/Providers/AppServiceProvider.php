@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\RouteHelpers;
 use App\Http\Helpers\Tests\CommonHelpers;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
@@ -12,6 +11,7 @@ use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
@@ -57,7 +57,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // if (RouteHelpers::isCLI())
+        // if (App::runningInConsole())
         // {
         //     Log::debug('Boot from CLI');
         //     if(app()->runningInConsole()){
