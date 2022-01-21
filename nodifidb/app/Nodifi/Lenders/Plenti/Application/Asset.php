@@ -78,15 +78,17 @@ class Asset extends BaseApi
 
     private function setPatchRequest()
     {
-        $appId = [
-            'ApplicationId' => $this->referenceId,
-        ];
+        // note: this function is not being used. If it is to be used, you will need to define $this->updateURL or refactor
 
-        $payloadwithAppId = array_merge($appId, $this->payload);
+        // $appId = [
+        //     'ApplicationId' => $this->referenceId,
+        // ];
 
-        $this->request = $this->setRequest(self::LOAN_TYPE, $payloadwithAppId);
+        // $payloadwithAppId = array_merge($appId, $this->payload);
 
-        $this->endpoint = $this->updateURL.'/'.$this->referenceId.'/userquote';
+        // $this->request = $this->setRequest(self::LOAN_TYPE, $payloadwithAppId);
+
+        // $this->endpoint = $this->updateURL.'/'.$this->referenceId.'/userquote';
     }
 
     protected function preparePayload()

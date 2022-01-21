@@ -9,9 +9,9 @@ class ClientSeeder extends PassportClientSeeder
     protected function clients(): array
     {
         return [
-            'motorscout',
-            'cybercx-1',
-            'cybercx-2',
+        	'motorscout',
+        	'cybercx-1',
+        	'cybercx-2',
             'dealercell',
         ];
     }

@@ -44,4 +44,18 @@ return [
             'relationship' => 'committer',
         ],
     ],
+    [
+        "id" => "4",
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'record',
+        'validator' => 'CanRelateRecord',
+        'data' => [
+            "related" => [
+                "relationship" => "committed-users",
+                "type" => "users"
+            ]
+        ]
+    ],
 ];

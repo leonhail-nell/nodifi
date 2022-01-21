@@ -12,6 +12,11 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use App\Http\Helpers\DataHelpers;
+use Exception;
+
+
+use App\Nodifi\Services\SalesforceLeadToCaseService;
 
 class ScenarioCompleted implements ShouldQueue
 {
@@ -143,18 +148,18 @@ class ScenarioCompleted implements ShouldQueue
     {
         $finalJSONList = [
 
-            'Finance_For_Business_Purposes__c' => $lead->finance_for_business_purposes,
-            'Additional_Information__c'        => $lead->notes,
-            'Subject'                          => 'Scenario - '.self::sanitizeName($lead->name),
-            'Description'                      => $lead->description,
-            'Strengths__c'                     => $lead->strengths,
-            'Concerns__c'                      => $lead->concerns,
-            'ABN__c'                           => $lead->business_1_abn_number ?? null,
-            'GST_Registered__c'                => (strtolower($lead->business_1_gst_registered) == 'yes' ? true : false) ?? null,
-            'Financials_Available__c'          => $lead->financials_available,
-            'Partition__c'                     => self::$partition,
-            'Channel__c'                       => self::$channel,
-            'RecordTypeID'                     => '0128w0000004HV2AAM',
+            "Finance_For_Business_Purposes__c" => $lead->finance_for_business_purposes,
+            "Additional_Information__c"        => $lead->notes,
+            "Subject"                          => "Scenario - " . DataHelpers::sanitizeNames($lead->name),
+            "Description"                      => $lead->description,
+            "Strengths__c"                     => $lead->strengths,
+            "Concerns__c"                      => $lead->concerns,
+            "ABN__c"                           => $lead->business_1_abn_number ?? null,
+            "GST_Registered__c"                => (strtolower($lead->business_1_gst_registered) == "yes" ? true : false)  ?? null,
+            "Financials_Available__c"          => $lead->financials_available,
+            "Partition__c"                     => self::$partition,
+            "Channel__c"                       => self::$channel,
+            "RecordTypeID"                     => "0128w0000004HV2AAM"
 
         ];
 
@@ -169,8 +174,4 @@ class ScenarioCompleted implements ShouldQueue
         return json_encode($finalJSONList);
     }
 
-    public static function sanitizeName($name)
-    {
-        return str_replace("'", '`', $name);
-    }
 }
