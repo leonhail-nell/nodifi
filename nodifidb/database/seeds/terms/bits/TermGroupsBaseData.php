@@ -57,7 +57,7 @@ class TermGroupsBaseData
             'slug' => 'now-pl-submission-joint',
             'description' => 'Used for Now Finance Personal Loan submissions for JOINT applicants',
             'terms' => [
-                "now-accuracy-002a",
+                "now-accuracy-002",
                 "now-privacy-002",
                 "now-discretionary-expenses-002",
                 "now-electronic-communication-002",

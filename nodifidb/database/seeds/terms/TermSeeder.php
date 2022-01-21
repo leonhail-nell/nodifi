@@ -34,8 +34,9 @@ class TermSeeder extends Seeder
     /**
      * This will associate terms to term group
      */
-    private function attachTermToTermGroup($termGroupData) {
-        foreach($termGroupData as $group) {
+    private function attachTermToTermGroup($termGroupData)
+    {
+        foreach ($termGroupData as $group) {
             $groupRec = TermGroup::where('slug', $group['slug'])->first();
             $this->removeRelationship($groupRec->id);
             $terms = Term::whereIn('slug', $group['terms'])->get();
@@ -51,13 +52,18 @@ class TermSeeder extends Seeder
      * This will seed the data in db. Update on exist and create if non
      * it will return tha
      */
-    private function seedTerms($termsData) {
-        foreach($termsData as $term) {
-            Term::updateOrCreate([
-                'slug'        => $term['slug'],
-                'description' => $term['description'],
-                'content'     => $term['content'],
-            ]);
+    private function seedTerms($termsData)
+    {
+        foreach ($termsData as $term) {
+            Term::firstOrCreate(
+                [
+                    'slug'        => $term['slug'],
+                ],
+                [
+                    'description' => $term['description'],
+                    'content'     => $term['content'],
+                ],
+            );
         }
     }
 
@@ -65,26 +71,28 @@ class TermSeeder extends Seeder
      * This will seed the data in db. Update on exist and create if non
      * it will return tha
      */
-    private function seedTermGroup($termGroupData) {
-       foreach($termGroupData as $group) {
-        TermGroup::updateOrCreate([
+    private function seedTermGroup($termGroupData)
+    {
+        foreach ($termGroupData as $group) {
+            TermGroup::updateOrCreate([
             'slug'        => $group['slug'],
             'source'      => 'seed',
             'description' => $group['description'],
         ]);
-       }
+        }
     }
 
     /**
      * This will delete relationship of terms and term group
      */
-    private function removeRelationship($termGroupId) {
+    private function removeRelationship($termGroupId)
+    {
         DB::table('term_term_group')->where('term_group_id', $termGroupId)->delete();
     }
 
     /**
      * Parse contents to the and reconstruct the
-     * data. 
+     * data.
      */
     protected function parseContentFilesToArrays($termData = [])
     {
@@ -95,7 +103,7 @@ class TermSeeder extends Seeder
         foreach ($termData as $term) {
             $filePath = $folderPath.'/'.$term['content'];
             // check if file exits
-            if (!file_exists($filePath)){
+            if (!file_exists($filePath)) {
                 Log::debug('TermSeeder: ' . $filePath . ' does not exist. Skipping');
                 continue;
             }
@@ -115,7 +123,8 @@ class TermSeeder extends Seeder
     /**
      * convert jsonc contents to json readable value
      */
-    private function readJsoncContent($contents) {
+    private function readJsoncContent($contents)
+    {
         // lets remove the comments
         $content = preg_replace('!/\*.*?\*/!s', '', $contents);
         $content = preg_replace('/\n\s*\n/', "\n", $content);
@@ -123,5 +132,4 @@ class TermSeeder extends Seeder
         $termContent = json_decode($content, true);
         return $termContent['content'] ?? '';
     }
-
 }

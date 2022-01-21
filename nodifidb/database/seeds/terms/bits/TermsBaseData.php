@@ -32,17 +32,17 @@ class TermsBaseData
         [
             'slug' => 'test-1',
             'description' => 'Test term 1',
-            'content' => 'test/test-1.jsonc',
+            'content' => 'test/test-term-1.jsonc',
         ],
         [
             'slug' => 'test-2',
             'description' => 'Test term 2',
-            'content' => 'test/test-2.jsonc',
+            'content' => 'test/test-term-2.jsonc',
         ],
         [
             'slug' => 'test-3',
             'description' => 'Test term 3',
-            'content' => 'test/test-3.jsonc',
+            'content' => 'test/test-term-3.jsonc',
         ],
 
         /**
