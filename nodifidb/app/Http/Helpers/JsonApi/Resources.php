@@ -16,7 +16,8 @@ class Resources
         'loans', 'locations', 'occupancies', 'parts',
         'people', 'purchases', 'references', 'bids', 'bid-lenders',
         'leads', 'aux-plenti-people', 'aux-plenti-loans',
-        'aux-plenti-incomes','lender-subs','aux-now-finance-expenses'
+        'aux-plenti-incomes','lender-subs','aux-now-finance-expenses',
+        'aux-now-finance-incomes'
     ];
 
     const FAM_SYSTEM = [

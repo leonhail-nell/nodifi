@@ -66,6 +66,12 @@ return [
                 'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
             ],
             [
+                'page'           => 'resource-aux-now-finance-incomes',
+                'plural'         => 'aux-now-finance-incomes',
+                'singular'       => 'aux-now-finance-income',
+                'build-examples' => ['post', 'get-all', 'get-one', 'patch', 'delete'],
+            ],
+            [
                 'page'           => 'resource-bids',
                 'plural'         => 'bids',
                 'singular'       => 'bid',
@@ -459,6 +465,10 @@ return [
                                 'label' => 'Aux Now Finance Expenses',
                                 'url'   => 'resource-aux-now-finance-expenses',
                             ],
+                            [
+                                'label' => 'Aux Now Finance Incomes',
+                                'url'   => 'resource-aux-now-finance-incomes',
+                            ]
                         ],
                     ],
 

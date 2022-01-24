@@ -417,6 +417,11 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasOne('application');
                     $relation->hasOne('expense'); 
                 });
+                
+                $api->resource('aux-now-finance-incomes')->relationships(function ($relation) {
+                    $relation->hasOne('application');
+                    $relation->hasOne('income'); 
+                });
 
                 $api->resource('events')->relationships(function ($relation) {
                     $relation->hasMany('event-logs');

@@ -104,6 +104,7 @@ return [
         'aux-plenti-incomes' => \App\Models\Application\Auxiliary\Plenti\Income::class,
         'aux-plenti-loans' => \App\Models\Application\Auxiliary\Plenti\Loan::class,
         'aux-now-finance-expenses' => \App\Models\Application\Auxiliary\NowFinance\Expense::class,
+        'aux-now-finance-incomes' => \App\Models\Application\Auxiliary\NowFinance\Income::class,
 
         // flex
         'blocks'        => \App\Models\Flex\Block::class,

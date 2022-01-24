@@ -34,7 +34,7 @@ class Income extends AuxModel
     // base `route`
     public $baseRoute = '{prefix}now_finance_incomes';
     // foreign key name
-    protected const FOREIGN_KEY_NAME = 'expense_id';
+    protected const FOREIGN_KEY_NAME = 'income_id';
 
     /*
     * ****************************************
@@ -46,7 +46,7 @@ class Income extends AuxModel
     {
         return [
             'application'       => null,
-            'expense'            => null,
+            'income'            => null,
 
         ];
     }

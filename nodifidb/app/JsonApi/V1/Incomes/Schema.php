@@ -20,6 +20,9 @@ class Schema extends BaseSchema
             'validations' => 'exclude',
             'aux-incomes'      => [
                 self::DATA => function () use ($resource) {
+                    
+                    dd($resource->auxIncomes()->get());
+                    
                     return $resource->auxIncomes()->get();
                 },
             ],
