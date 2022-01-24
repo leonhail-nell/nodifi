@@ -153,10 +153,14 @@ class LeadCompleted implements ShouldQueue
 
     public static function leadData($lead)
     {
+        $loanType = self::getLeadLoanType($lead);
+        $posPath = ($loanType == 'Unsecured Personal Loan' || $loanType == 'Business Funding' || $loanType == 'Property') ? 'LPA - Loan' : 'LPA - Roles';
+        $isPMC = $lead->where('form', 'Price My Car')->exists();
+
         $finalJSONList = [
 
             'Finance_For_Business_Purposes__c'  =>      $lead->finance_for_business_purposes,
-            'Loan_Type__c'                      =>      self::getLeadLoanType($lead),
+            'Loan_Type__c'                      =>      $loanType ?? null,
             'Bypass_Dupecheck__c'               =>      true,
             'Email'                             =>      $lead->person_1_email,
             'FirstName'                         =>      $lead->person_1_first_name,
@@ -169,14 +173,17 @@ class LeadCompleted implements ShouldQueue
             'From_Positive_Path__c'             =>      false,
             'Latest_Comment__c'                 =>      null,
             'Lead_Creation_Method__c'           =>      'Frontend Load',
-            'Positive_Path_Latest_Screen__c'    =>      'LPA - Roles',
+            'Positive_Path_Latest_Screen__c'    =>      $posPath,
             'Selected_Path__c'                  =>      'Lead Preliminary Assessment',
             'Stage__c'                          =>      'Open',
             'Status'                            =>      'New',
             'Channel__c'                        =>      self::$channel,
             'Partition__c'                      =>      self::$partition,
             'NODIFI_Submission_Type__c'         =>      'Lead',
-
+            'Lead_Loan_Amount__c'               =>      $lead->purchase_1_purchase_price ?? null,
+            'Purchase_Price__c'                 =>      $lead->purchase_1_purchase_price ?? null,
+            'Is_FullApp__c'                     =>      false,
+            'LeadSource'                        =>      $isPMC ? 'Price My Car' : null
         ];
 
         // * Set Introducer / Introducer Support -------------------------
