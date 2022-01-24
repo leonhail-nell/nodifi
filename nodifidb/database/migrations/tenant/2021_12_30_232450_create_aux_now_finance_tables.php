@@ -14,14 +14,20 @@ class CreateAuxNowFinanceTables extends Migration
     public function up()
     {
         Schema::create('aux_now_finance_expenses', function (Blueprint $table) {
-
             $table->increments('id');
             $table->unsignedInteger('application_id');
             $table->unsignedInteger('expense_id');
             $table->float('accommodations_payed_by_partner')->nullable();
             $table->float('living_expenses_payed_by_partner')->nullable();
             $table->timestamps();
+        });
 
+        Schema::create('aux_now_finance_incomes', function (Blueprint $table) {
+            $table->increments('id');
+            $table->unsignedInteger('application_id');
+            $table->unsignedInteger('income_id');
+            $table->boolean('partner_employed')->nullable();
+            $table->timestamps();
         });
     }
 
@@ -32,6 +38,7 @@ class CreateAuxNowFinanceTables extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('aux_now_finance_expenses');
+        Schema::drop('aux_now_finance_expenses');
+        Schema::drop('aux_now_finance_incomes');
     }
 }

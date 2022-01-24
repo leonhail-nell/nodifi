@@ -67,11 +67,12 @@ $resources = [
         'aux-plenti-loans'   => ['Loan',  null, '53'],
         'aux-plenti-incomes' => ['Income',  null, '54'],
     ],
-    
+
     'App\Models\Application\Auxiliary\NowFinance' => [
-        'aux-now-finance-expenses'  => ['Expense' ,  null, '59']
+        'aux-now-finance-expenses'  => ['Expense',  null, '59'],
+        'aux-now-finance-incomes'   => ['Income',  null, '60'],
     ],
-    
+
     'App\Models\Flex' => [
         'blocks'        => ['Block', null, '27'],
         'components'    => ['Component', null, '28'],
