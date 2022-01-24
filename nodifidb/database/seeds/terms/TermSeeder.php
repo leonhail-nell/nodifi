@@ -62,7 +62,7 @@ class TermSeeder extends Seeder
                 [
                     'description' => $term['description'],
                     'content'     => $term['content'],
-                ],
+                ]
             );
         }
     }
