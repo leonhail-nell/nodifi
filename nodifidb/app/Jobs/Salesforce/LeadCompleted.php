@@ -180,7 +180,7 @@ class LeadCompleted implements ShouldQueue
             'Channel__c'                        =>      self::$channel,
             'Partition__c'                      =>      self::$partition,
             'NODIFI_Submission_Type__c'         =>      'Lead',
-            'Lead_Loan_Amount__c'               =>      $lead->lead_loan_amount ?? null,
+            'Lead_Loan_Amount__c'               =>      $lead->purchase_1_purchase_price ?? null,
             'Purchase_Price__c'                 =>      $lead->purchase_1_purchase_price ?? null,
             'Is_FullApp__c'                     =>      false,
             'LeadSource'                        =>      $isPMC ? 'Price My Car' : null
