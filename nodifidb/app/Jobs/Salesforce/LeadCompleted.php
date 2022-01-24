@@ -164,7 +164,7 @@ class LeadCompleted implements ShouldQueue
             'Bypass_Dupecheck__c'               =>      true,
             'Email'                             =>      $lead->person_1_email,
             'FirstName'                         =>      $lead->person_1_first_name,
-            'LastName'                          =>      $lead->person_1_last_name,
+            'LastName'                          =>      $lead->person_1_last_name ?? 'Unknown',
             'MiddleName'                        =>      $lead->person_1_middle_name,
             'MobilePhone'                       =>      $lead->person_1_mobile,
             'Inbound_Submission_Comments__c'    =>      $lead->notes,
