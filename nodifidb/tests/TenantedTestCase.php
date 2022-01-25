@@ -25,33 +25,20 @@ abstract class TenantedTestCase extends TestCase
     use CleansUpTenants;
     use DatabaseMigrations;
 
-    public const UNIVERSAL_TENANT_ID = 'bd8115f0-0911-4b08-abe4-ffb4e880082c';
-
-    public function setUp(): void
-    {
-        parent::setUp();
-
-        Config::set([
-            'tenancy.database.prefix' => 'test_dat_',
-        ]);
-
-        // Initialising a universal tenant allows us to always have the same
-        // tenant database created in testing to cover most testint cases.
-        $this->initUniversalTenant();
-    }
-
-    protected function createTenant(array $data = [], string $domain = 'testing.localhost'): Tenant
+    public function createTenant(array $data = [], string $domain = 'testing.localhost'): Tenant
     {
         try {
-            return Tenant::create($domain, $data);
+            $tenant = Tenant::create($domain, $data);
         } catch (TenantDatabaseAlreadyExistsException $e) {
             // The test database already exists, so just create the central record
             Config::set([
                 'tenancy.create_database' => false,
             ]);
 
-            return Tenant::create($domain, $data);
+            $tenant = Tenant::create($domain, $data);
         }
+
+        return $tenant;
     }
 
     public function __call($name, $arguments)
@@ -65,6 +52,18 @@ abstract class TenantedTestCase extends TestCase
         }
     }
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Config::set([
+            'tenancy.database.prefix' => 'test_dat_',
+        ]);
+
+        // Initialising a universal tenant allows us to always have the same
+        // tenant database created in testing to cover most testint cases.
+        $this->initUniversalTenant();
+    }
 
     protected function tearDown(): void
     {
@@ -76,10 +75,10 @@ abstract class TenantedTestCase extends TestCase
     protected function initUniversalTenant(): Tenant
     {
         try {
-            $tenant = tenancy()->findById(static::UNIVERSAL_TENANT_ID);
+            $tenant = tenancy()->findById(TenantDatabaseState::UNIVERSAL_TENANT_ID);
         } catch (TenantDoesNotExistException $e) {
             $tenant = $this->createTenant([
-                'id' => static::UNIVERSAL_TENANT_ID,
+                'id' => TenantDatabaseState::UNIVERSAL_TENANT_ID,
             ]);
         }
 
