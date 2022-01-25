@@ -11,6 +11,7 @@ use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Database\Events\MigrationsStarted;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
 use Stancl\Tenancy\Exceptions\DomainsOccupiedByOtherTenantException;
 use Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedException;
@@ -86,7 +87,7 @@ class TenantAdminTest extends TestCase
     /** @test */
     public function it_disallows_access_from_unauthorised_domains()
     {
-        config(['tenancy.exempt_domains' => []]);
+        Config::set(['tenancy.exempt_domains' => []]);
 
         $this->expectException(TenantCouldNotBeIdentifiedException::class);
 
