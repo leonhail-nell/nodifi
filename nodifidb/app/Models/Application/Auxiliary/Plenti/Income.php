@@ -16,6 +16,7 @@ class Income extends AuxModel
     protected $fillable = [
         'industry',
         'occupation',
+        'partner_employed',
     ];
 
     /**
@@ -27,6 +28,7 @@ class Income extends AuxModel
        'id'                                    => 'integer',
        'industry'                              => 'string',
        'occupation'                            => 'string',
+       'partner_employed'                      => 'integer',
        'created_at'                            => 'datetime',
        'updated_at'                            => 'datetime',
    ];
