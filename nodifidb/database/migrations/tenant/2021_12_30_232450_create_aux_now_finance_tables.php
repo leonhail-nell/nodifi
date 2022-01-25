@@ -26,7 +26,7 @@ class CreateAuxNowFinanceTables extends Migration
             $table->increments('id');
             $table->unsignedInteger('application_id');
             $table->unsignedInteger('income_id');
-            $table->boolean('partner_employed')->nullable();
+            $table->tinyInteger('partner_employed')->nullable();
             $table->timestamps();
         });
     }
