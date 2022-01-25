@@ -22,6 +22,7 @@ use TestingSeeder;
  */
 abstract class TenantedTestCase extends TestCase
 {
+    use CleansUpTenants;
     use DatabaseMigrations;
 
     public const UNIVERSAL_TENANT_ID = 'bd8115f0-0911-4b08-abe4-ffb4e880082c';
@@ -62,6 +63,14 @@ abstract class TenantedTestCase extends TestCase
 
             return User::firstWhere('username', 'testing.'.Str::snake($type));
         }
+    }
+
+
+    protected function tearDown(): void
+    {
+        $this->cleanupTenants();
+
+        parent::tearDown();
     }
 
     protected function initUniversalTenant(): Tenant
