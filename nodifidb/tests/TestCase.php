@@ -16,4 +16,24 @@ abstract class TestCase extends BaseTestCase
             ? json_decode(file_get_contents($path), true)
             : [];
     }
+
+    public function centralUser(): User
+    {
+        // Create a user without attaching any tenanted resources
+        return tap(factory(User::class)->make(), function (User $user): void {
+            // Central user does not use updated_at; disable timestamps and set created_at manually
+            $user->timestamps = false;
+            $user->created_at = now();
+
+            // Central user does not have email_verified_at
+            unset($user->email_verified_at);
+
+            $user->save();
+        });
+    }
+
+    public function simulateProduction(): void
+    {
+        Flex::shouldReceive('isInProduction')->andReturn(true);
+    }
 }
