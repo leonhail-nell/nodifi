@@ -4,13 +4,11 @@ namespace Tests\Feature\Permissions;
 
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Tenanted;
-use Tests\TestCase;
+use Tests\TenantedTestCase;
 
-class UserResourceTest extends TestCase
+class UserResourceTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
-    use Tenanted;
 
     /** @test */
     public function it_can_list_all_users_for_admin_users()
