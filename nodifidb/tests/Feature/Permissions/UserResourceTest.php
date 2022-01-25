@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Permissions;
 
+use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -10,37 +12,37 @@ class UserResourceTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
 
-    /** @test */
-    public function it_can_list_all_users_for_admin_users()
+    /**
+     * @test
+     * @dataProvider userTypeProvider
+     */
+    public function it_shows_only_permitted_user_resources(string $actor, array $visible)
     {
-        Passport::actingAs($this->getAdmin());
+        // Parse the string actor to corresponding method i.e. admin_user to getAdminUser
+        $actor = Str::studly($actor);
 
-        $this
-            ->withResourceType('users')
-            ->doSearch()
-            ->assertStatus(200)
-            ->assertJsonFragment(['username' => 'testing.admin'])
-            ->assertJsonFragment(['username' => 'testing.app_manager'])
-            ->assertJsonFragment(['username' => 'testing.app_viewer'])
-            ->assertJsonFragment(['username' => 'testing.user_manager'])
-            ->assertJsonFragment(['username' => 'testing.group_user_manager'])
-            ->assertJsonFragment(['username' => 'testing.user']);
+        Passport::actingAs(
+            $actor = call_user_func([$this, "get{$actor}"])
+        );
+
+        $response = $this->withResourceType('users')->doSearch();
+
+        $response->assertStatus(200);
+
+        $response->assertFetchedMany(
+            Resources::getModel('users')->whereIn('username', $visible)->get()
+        );
     }
 
-    /** @test */
-    public function it_does_not_list_all_users_for_a_regular_user()
+    public function userTypeProvider(): array
     {
-        Passport::actingAs($this->getUser());
-
-        $this
-            ->withResourceType('users')
-            ->doSearch()
-            ->assertStatus(200)
-            ->assertJsonFragment(['username' => 'testing.user'])
-            ->assertJsonMissing(['username' => 'testing.admin'])
-            ->assertJsonMissing(['username' => 'testing.app_manager'])
-            ->assertJsonMissing(['username' => 'testing.app_viewer'])
-            ->assertJsonMissing(['username' => 'testing.user_manager'])
-            ->assertJsonMissing(['username' => 'testing.group_user_manager']);
+        return [
+            ['user', ['testing.user']],
+            ['admin', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
+            ['app_manager', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
+            ['app_viewer', ['testing.user', 'testing.admin', 'testing.app_manager', 'testing.app_viewer', 'testing.user_manager', 'testing.group_user_manager']],
+            ['user_manager', ['testing.user_manager']],
+            ['group_user_manager', ['testing.group_user_manager']],
+        ];
     }
 }
