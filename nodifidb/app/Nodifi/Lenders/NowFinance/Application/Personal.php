@@ -107,7 +107,7 @@ class Personal extends BaseApi
 
         $orginationFeeCriteria = $this->getOriginationFeeCriteria($loan->lead_loan_amount);
         $originationFee = min($loan->requested_broker_fee, $orginationFeeCriteria);
-        
+
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
         $this->isJointApplication = ($this->calculation->application_type == 'Consumer - Joint') ? 1 : 0;
@@ -143,6 +143,9 @@ class Personal extends BaseApi
         $auxExpenses = $this->application->auxExpenses()->get();
         $auxExpense = LenderHelpers::aux($auxExpenses, self::LENDER_PREFIX.'expenses');
 
+        $auxIncomes = $this->application->auxIncomes()->get();
+        $auxIncome = LenderHelpers::aux($auxIncomes, 'aux_plenti_incomes');
+
         $termGroup = ($this->isJointApplication) ? self::NOW_FINANCE_JOINT_SLUG : self::NOW_FINANCE_INDIVIDUAL_SLUG;
 
         $params = [$this->application, $termGroup, $this->termSlugs, $this->isJointApplication];
@@ -159,7 +162,7 @@ class Personal extends BaseApi
             'customer_id'=> "$customerId",
             'hash'=> "$hash",
 
-            'partner_employed'=> 0,
+            'partner_employed'=> $auxIncome->partner_employed,
             'accommodations_payed_by_partner'=> $accommodationPayedByPartner,
             'living_expenses_payed_by_partner'=> $livingExpensesPayedByPartner,
         ]);
