@@ -114,7 +114,7 @@ class BaseData
         ['name' => 'PurchaseEditor5'],
         ['name' => 'QuoteTool2'],
         ['name' => 'AppOwnerInfo1'],
-        ['name' => 'Image1']
+        ['name' => 'Image1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -191,6 +191,5 @@ class BaseData
                 $layout->spaces()->save($space);
             }
         }
-
     }
 }
