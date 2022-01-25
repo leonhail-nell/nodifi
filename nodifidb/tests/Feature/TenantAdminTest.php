@@ -15,11 +15,20 @@ use Illuminate\Support\Facades\Event;
 use Stancl\Tenancy\Exceptions\DomainsOccupiedByOtherTenantException;
 use Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedException;
 use Stancl\Tenancy\Tenant;
+use Tests\CleansUpTenants;
 use Tests\TestCase;
 
 class TenantAdminTest extends TestCase
 {
+    use CleansUpTenants;
     use DatabaseMigrations;
+
+    protected function tearDown(): void
+    {
+        $this->cleanupTenants();
+
+        parent::tearDown();
+    }
 
     /** @test */
     public function it_disallows_tenant_creation_in_production_without_an_authorised_user()
